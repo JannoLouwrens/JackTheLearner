@@ -2251,17 +2251,17 @@
         "T2.12": 41.97,
         "VO.01": 188.51,
         "detached:chain_A.log": 379.62,
-        "detached:chain_B.log": 1229.66,
-        "detached:chain_C.log": 1220.18,
-        "detached:chain_D.log": 591.18,
-        "detached:chain_b20a.log": 185.66,
-        "detached:chain_b20b.log": 186.36,
+        "detached:chain_B.log": 1241.0,
+        "detached:chain_C.log": 1242.04,
+        "detached:chain_D.log": 602.11,
+        "detached:chain_b20a.log": 207.95,
+        "detached:chain_b20b.log": 208.51,
         "detached:chain_s01.log": 380.99,
         "detached:chain_s23.log": 409.13,
-        "detached:sat_launch.log": 2388.0,
+        "detached:sat_launch.log": 2410.46,
         "detached:w48_launch.log": 2958.71
       },
-      "used_s": 13892.92
+      "used_s": 14003.95
     }
   },
   "last_child_s": {
