@@ -2299,11 +2299,11 @@
         "detached:chain_B.log": 194.46,
         "detached:chain_C.log": 830.67,
         "detached:chain_D.log": 297.25,
-        "detached:chain_b20a.log": 422.5,
-        "detached:chain_b20b.log": 421.06,
-        "detached:sat_launch.log": 18.04
+        "detached:chain_b20a.log": 549.36,
+        "detached:chain_b20b.log": 547.55,
+        "detached:sat_launch.log": 22.81
       },
-      "used_s": 3190.84
+      "used_s": 3448.96
     }
   },
   "last_child_s": {
