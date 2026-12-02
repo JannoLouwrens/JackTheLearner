@@ -2511,10 +2511,12 @@
         "VO.01": 146.08,
         "W.1": 21.13,
         "W0.PL": 93.77,
+        "detached:chain_C3.log": 22.57,
+        "detached:chain_C4.log": 22.92,
         "detached:chain_b20_relaunch15.log": 69.18,
         "detached:xl00_rerun_1202.log": 1809.81
       },
-      "used_s": 5415.2
+      "used_s": 5460.69
     }
   },
   "last_child_s": {
