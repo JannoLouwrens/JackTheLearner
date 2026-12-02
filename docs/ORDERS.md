@@ -274,7 +274,7 @@ reads (pointers only).
 *Order of work: **S23** → **S20** (closes with J18's read) → **S17** →
 Next-up. A fix a RUNNING Jack kernel needs goes first (ruling 54).*
 
-### S23 — A watcher must not abandon a kernel that Kaggle is still going to run
+### S23 — DONE `503567b1` — A watcher must not abandon a kernel that Kaggle is still going to run
 part: (machine — the free GPU; standing objective 3) · stage: — · step: —
 **Why.** A's seed 12 sat `queued` 6.2 h; the watcher quit at 37.8 ks,
 called the submit failed, tried Colab, and stopped the chain — the kernel
@@ -294,6 +294,7 @@ result line), so an unharvested run is printed, not found by luck.
 Running chains untouched. No new organ, no new cron line.
 serves: philosophy 5, 6 · standing objective 3.
 **done when:** the planted test passes and the pre-check prints 0 unharvested kernels after J14's harvest.
+state: 12-02 DONE `503567b1` — planted 4/4 (`python -m tests.test_gpu_watcher_queue`); `idle_skip.py check` prints `unharvested: 0` live (names seed 12 if J14's harvest commit is ignored). Old `orphaned_dispatches` block removed from `run status`. A by-hand harvest is recognised by a commit message naming the slug.
 
 ### S20 — The harness reads its first look when ten runs are home; round 1-L gets a reader
 part: (machine — the judge of stage 1 and 2; card line 4) · stage: 1 · step: —
@@ -326,6 +327,8 @@ branches: Colab still fails at the next real submit → leave the code, note the
 - ANSWERED 13:58 (ruling 78, applied): J14 — default A stands: no extension; seeds 13–14 would need ≤ 420.1 @100K and ≤ 783.5 @200K against a lowest seen seed of 575.9 / 818.3 — an extension that cannot change the verdict is not bought. Named miss ABOVE at 3 seeds, final; next is the diff vs official `ec526b9`; the ≈ 10 T4-h stay with J33 (2). | was: QUESTION (JACK, J14) A2-v1S-enc MISS ABOVE (583.3 / 837.7); A no extension / B run seeds 13–14.
 
 ## DONE (kept one day)
+
+- **S23** (`503567b1`, 12-02): queue time no longer counts against a Kaggle watcher's timeout; a give-up says ABANDONED and never fails over; the JACK pre-check lists COMPLETE-but-unharvested kernels.
 
 - **J31** (`5b0b1e73`, `bdc21d5a`): stage 2's rule drafted with the memory condition (the dark-eye probe), `terminal_obs="dying"`, and a 10-line OPEN table. Still a DRAFT; a sitting freezes it (see the note under J35).
 - **J32 repair** (`2c9b9911`, 12-02): the pilot's 9 units were refused at assembly by a code bug, not lost — 22 of 25 runs recovered whole.
