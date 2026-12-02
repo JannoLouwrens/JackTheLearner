@@ -32,6 +32,23 @@ OURS BESIDE THEIRS (configs/pomdp/pendulum/v/rnn.yml + the model files):
   init                         Mlp fanin/0.1, last +-3e-3, pi +-1e-3  same; embedders = torch default (theirs: plain nn.Linear too)
   CPU threads                  default                           1 (box is shared; declared)
 Any other difference found later is a bug in the port, not a choice.
+
+CHUNKED STORED-STATE REPLAY (ORDERS J34 (4); stage2_a_vs_b row 12; PRIORS §6 R2D2 2019).
+Option `c["chunk"] = (L, burn)`; absent / None = the whole-episode learner above, unchanged.
+His lives run 10^3-10^4 decisions, so whole-life sequences cannot be replayed; the record's
+form is R2D2's: store the recurrent state at every step while acting, replay a fixed-length
+window starting from the STORED state, run the first `burn` steps without gradient to refresh
+it, and take the loss only on the remaining L - burn steps; a window never crosses an episode
+end. Settings beside R2D2's (Kapturowski et al. 2019, ICLR):
+  setting              R2D2                                  ours
+  sequence / burn-in   80 / 40, adjacent windows overlap 40  (L, burn) given; stage 2 row 12: 64 / 32
+  window start         fixed grid, stride 40                 uniform in [0, T-L] per episode  (DIFFERS)
+  stored state         acting network's, per step            actor: acting state; critic: its encoder
+                                                             stepped beside the actor while acting (R2D2
+                                                             has one net; SAC has two)  (DIFFERS)
+  target net state     same stored state, own burn-in        same (critic's stored state, target burns in)
+  priority             TD-error prioritised                  uniform  (DIFFERS; Ni's replay is uniform)
+The misaligned SAC update is Ni's, applied to the window: L+1 observations, L actions.
 """
 import argparse, json, time
 import numpy as np
@@ -101,8 +118,8 @@ class Critic(nn.Module):
         self.q1 = mlp(c["rnn"] + self.enc.inp, c["layers"], 1)
         self.q2 = mlp(c["rnn"] + self.enc.inp, c["layers"], 1)
 
-    def forward(self, pa, r, o, a):
-        h, _ = self.enc(pa, r, o)
+    def forward(self, pa, r, o, a, h=None):
+        h, _ = self.enc(pa, r, o, h)
         z = torch.cat([h, self.sc(torch.cat([o, a], -1))], -1)
         return self.q1(z), self.q2(z)
 
@@ -157,21 +174,62 @@ class BrainBMem:
         self.eps = st["eps"]; self.rng.bit_generator.state = st["np_rng"]; torch.set_rng_state(st["torch_rng"])
 
     def update(self):
-        """One SAC update on a batch of whole episodes (their policy_rnn.forward, misalignment kept)."""
+        """One SAC update on a batch of whole episodes (their policy_rnn.forward, misalignment kept),
+        or, with c["chunk"], on stored-state windows with burn-in (see the module docstring).
+        Returns the loss terms per sequence."""
         idx = self.rng.integers(len(self.eps), size=self.c["batch"])
+        if self.c.get("chunk"):
+            return self._update_core(*self._chunk_batch(idx))
         B = {k: torch.cat([self.eps[i][k] for i in idx], 1) for k in ("pa", "r", "o", "a", "d")}
+        return self._update_core(B, None, None, 0)
+
+    def _chunk_batch(self, idx):
+        """Windows of L actions (L+1 observations) inside each sampled episode, with the stored
+        actor and critic states at the window's first observation."""
+        L, burn = self.c["chunk"]
+        if not 0 <= burn < L:
+            raise ValueError(f"burn-in {burn} must be in [0, {L})")
+        B = {k: [] for k in ("pa", "r", "o", "a", "d")}; ha, hc = ([], []), ([], [])
+        for i in idx:
+            e = self.eps[i]; T = e["a"].shape[0]
+            if T < L:
+                raise ValueError(f"episode of {T} steps is shorter than the window {L}")
+            s0 = int(self.rng.integers(T - L + 1))
+            for k in ("pa", "r", "o"):
+                B[k].append(e[k][s0:s0 + L + 1])
+            for k in ("a", "d"):
+                B[k].append(e[k][s0:s0 + L])
+            for j in (0, 1):
+                ha[j].append(e["ha"][j][s0]); hc[j].append(e["hc"][j][s0])
+        B = {k: torch.cat(v, 1) for k, v in B.items()}
+        st = lambda h: tuple(torch.stack(x, 0).unsqueeze(0).contiguous() for x in h)   # (1, batch, rnn)
+        return B, st(ha), st(hc), burn
+
+    @staticmethod
+    def _burn(enc, pa, r, o, h0, burn):
+        """Refresh a stored state over the first `burn` steps, no gradient."""
+        with torch.no_grad():
+            return enc(pa[:burn], r[:burn], o[:burn], h0)[1]
+
+    def _update_core(self, B, ha0, hc0, burn):
         pa, r, o, a, d = B["pa"], B["r"], B["o"], B["a"], B["d"]       # pa,r,o: T+1 ; a,d: T
+        hct0 = hc0
+        if burn:
+            ha0 = self._burn(self.actor.enc, pa, r, o, ha0, burn)
+            hct0 = self._burn(self.critic_t.enc, pa, r, o, hc0, burn)
+            hc0 = self._burn(self.critic.enc, pa, r, o, hc0, burn)
+            pa, r, o, a, d = pa[burn:], r[burn:], o[burn:], a[burn:], d[burn:]
         alpha = self.log_alpha.exp().detach()
         with torch.no_grad():
-            na, nlp, _ = self.actor(pa, r, o)                            # actions at every o[t], t=0..T
-            q1t, q2t = self.critic_t(pa, r, o, na)
+            na, nlp, _ = self.actor(pa, r, o, h=ha0)                     # actions at every o[t]
+            q1t, q2t = self.critic_t(pa, r, o, na, h=hct0)
             v = torch.min(q1t, q2t) - alpha * nlp
             y = r[1:] + (1 - d) * self.c["gamma"] * v[1:]
-        q1, q2 = self.critic(pa, r, o, torch.cat([a, a[-1:]], 0))       # pad last; dropped below
+        q1, q2 = self.critic(pa, r, o, torch.cat([a, a[-1:]], 0), h=hc0)  # pad last; dropped below
         lc = F.mse_loss(q1[:-1], y) + F.mse_loss(q2[:-1], y)
         self.oc.zero_grad(); lc.backward(); self.oc.step()
-        na, nlp, _ = self.actor(pa, r, o)
-        q1p, q2p = self.critic(pa, r, o, na)
+        na, nlp, _ = self.actor(pa, r, o, h=ha0)
+        q1p, q2p = self.critic(pa, r, o, na, h=hc0)
         la = (alpha * nlp - torch.min(q1p, q2p))[:-1].mean()
         self.oa.zero_grad(); la.backward(); self.oa.step()
         lal = -(self.log_alpha * (nlp[:-1].detach() + self.target_ent)).mean()
@@ -179,12 +237,23 @@ class BrainBMem:
         with torch.no_grad():
             for p, pt in zip(self.critic.parameters(), self.critic_t.parameters()):
                 pt.mul_(1 - self.c["tau"]).add_(self.c["tau"] * p)
+        return int(y.shape[0])
 
     def rollout(self, env, random=False, deterministic=False, learn=True):
         o, _ = env.reset(seed=int(self.rng.integers(2**31)))
         pa, rr, oo, aa, dd = [np.zeros(1, np.float32)], [np.zeros(1, np.float32)], [o], [], []
         h, ret = None, 0.0
+        store = learn and bool(self.c.get("chunk"))
+        if store:                       # hs_*[t] = state BEFORE consuming input t, t = 0..T
+            z = lambda: torch.zeros(1, 1, self.c["rnn"])
+            hs_a, hs_c = [(z(), z())], [(z(), z())]
         for t in range(self.c["ep_len"]):
+            if store:
+                with torch.no_grad():
+                    x = [torch.as_tensor(v).view(1, 1, -1) for v in (pa[-1], rr[-1], oo[-1])]
+                    hs_c.append(self.critic.enc(*x, hs_c[-1])[1])
+                    if random:
+                        hs_a.append(self.actor.enc(*x, hs_a[-1])[1])
             if random:
                 a = self.rng.uniform(-1, 1, 1).astype(np.float32)
             else:
@@ -192,6 +261,8 @@ class BrainBMem:
                     x = [torch.as_tensor(v).view(1, 1, -1) for v in (pa[-1], rr[-1], oo[-1])]
                     at, _, h = self.actor(*x, h=h, deterministic=deterministic)
                 a = at.view(-1).numpy()
+                if store:
+                    hs_a.append(h)
             o, r, te, tr, _ = env.step(a); ret += r
             pa.append(a); rr.append(np.array([r], np.float32)); oo.append(o); aa.append(a)
             dd.append(np.array([float(te)], np.float32))
@@ -199,7 +270,11 @@ class BrainBMem:
                 break
         if learn:
             T = lambda L: torch.as_tensor(np.stack(L)).unsqueeze(1)
-            self.eps.append(dict(pa=T(pa), r=T(rr), o=T(oo), a=T(aa), d=T(dd)))
+            ep = dict(pa=T(pa), r=T(rr), o=T(oo), a=T(aa), d=T(dd))
+            if store:                   # (T+1, rnn) per part of the LSTM state
+                ep["ha"] = tuple(torch.cat([x[j].view(1, -1) for x in hs_a], 0) for j in (0, 1))
+                ep["hc"] = tuple(torch.cat([x[j].view(1, -1) for x in hs_c], 0) for j in (0, 1))
+            self.eps.append(ep)
         return ret, len(aa)
 
 
@@ -297,9 +372,11 @@ if __name__ == "__main__":
     ap.add_argument("--out", default=None); ap.add_argument("--threads", type=int, default=1)
     ap.add_argument("--carry", default=None); ap.add_argument("--stop-at", type=int, default=None)
     ap.add_argument("--deadline", type=float, default=None)
+    ap.add_argument("--chunk", default=None, help="L,burn: stored-state windows with burn-in (J34 (4))")
     a = ap.parse_args()
+    c = dict(CFG, chunk=tuple(int(x) for x in a.chunk.split(","))) if a.chunk else CFG
     torch.set_num_threads(a.threads)
     if a.cmd == "timing":
         timing(a.seed, a.updates)
     else:
-        run_seed(a.seed, a.out, carry=a.carry, stop_at=a.stop_at, deadline=a.deadline)
+        run_seed(a.seed, a.out, c, carry=a.carry, stop_at=a.stop_at, deadline=a.deadline)
