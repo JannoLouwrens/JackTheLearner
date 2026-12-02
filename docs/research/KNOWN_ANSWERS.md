@@ -1030,6 +1030,32 @@ Kaggle `jack-ladder-1795227930`, COMPLETE, watcher exited clean (`/data/jack-log
 - Seen, descriptive: `Loss/state_loss` (KL) rises 1.14 @3k → 3.02 @20k while reconstruction falls — the posterior using more of the senses; no claim.
 - Cost for the pilot draft: 300k decisions at 18.7 dec/s ≈ 4.5 T4-h a run (an upper figure: compile time amortises), not ruling 62's ≈ 1.6 h. sheeprl reports sps_train 29 vs sps_env 186: the slow part is training, not his world.
 
+### Row A2-v1S-enc — ADDENDUM 12-02 15:40: the code diff vs official `ec526b9` that the miss branch orders (source read; no run; no verdict changed)
+
+J14, ruling 78's "next": the matched-encoder arm missed ABOVE (583.3 / 837.7), so the remaining build differences were
+read in source. Theirs = danijar/dreamerv3 `ec526b9` (`/data/src/dreamerv3_e01491f`, `git show ec526b9:…`); ours =
+sheeprl 0.8.5 as the kernels install it (`pip sheeprl==0.8.5`; the PyPI wheel's `data/buffers.py` and
+`algos/dreamer_v2/utils.py` were downloaded and are byte-identical to the probe venv's, which match their RECORD hashes).
+
+| setting | theirs | ours | reading |
+|---|---|---|---|
+| update count | `Ratio(512 / batch_steps 1024)` on a step counting decisions × 4 envs (logged × repeat 2) | `replay_ratio 0.5` on policy_step = decisions × 4 envs | SAME |
+| replay size | 1e6 | 500,000 | cannot bind: ≤ 100K transitions an env-set at 200K frames |
+| pretrain | 1 step | 0 | cannot bind: one gradient step |
+| prefill | `train_fill = max(batch_steps 1024, 0)` random steps | `learning_starts 1024`, uniform-random actions | SAME |
+| weight init | `winit normal, fan avg`; reward/critic heads outscale 0 | trunc-normal fan-avg; same heads zero-scaled | SAME (read only, not tested) |
+| sampling: what a sample is | every step of a worker's stream closes a 64-step window (stride 1, `overlap None`); FIFO remover; `selectors.Uniform` draws one window per batch row, with replacement | per row: env drawn uniformly, then a start uniform in that env's buffer, valid starts `[0, pos−64]`, with replacement | SAME in distribution: envs run in lockstep, so each env holds equally many windows and "uniform over all windows" = "uniform env, then uniform start" |
+| sampling: episode edges | windows cross resets; `is_first[0]` forced True | windows cross resets; chunk start forced `is_first` | SAME (the carried `state[0]` the official `agent.train` passes on is masked by that forced `is_first`) |
+| sampling: freshness | `embodied.Prefetch`, 8 loaders, `prefetch=4`: a batch can be drawn ≈ 4–5 batches early (≈ 8–10 env steps at 0.5 updates a step) | sampled at train time from the current buffer (2 updates an iteration) | DIFFERS, theirs staler by ≲ 10 env steps of ≥ 1,024 held; cannot plausibly move return by +65 |
+| online queue | `replay_online: False` | `buffer.online: False` (default) | SAME |
+| precision | float16 | 32-true | DIFFERS, named (ruling 67); untestable here — the fp16 cell crashed and is closed unrun |
+
+- **Reading:** of everything the miss branch named (precision, replay, pretrain, init, sampling order), only precision is
+  left as a recipe-level difference that could move learning speed, and it cannot be run on our build. Not read yet:
+  **reward/action row alignment** (which reward and action sit beside which observation in a stored row, both codes) —
+  the last item on ruling 78's list; it is source-read work, no GPU.
+- Nothing here re-scores a seed, moves a band or reopens the miss: A2-v1S-enc stays a **named miss, ABOVE**, final at 3.
+
 ### A's smoke, per-sense keys (Next-up 1, §18 item 2) — **(1)–(3) hold; (4) not comparable** (11-21 05:45)
 
 Colab GPU session `ladder-1795237765` (Kaggle refused: 2-session cap held by ear + needs-hidden), rc 0, receipt 1,433 s; `/data/jack-logs/brain_a/in_world/inworld_per_sense.json`. Same rule as the flat smoke (`in_world.py` docstring), same seed 0, body motor, 20k decisions, compile on; only change: `keys=per_sense` (5 encoder AND decoder mlp keys: vision, audio, touch, proprio, needs). GPU model not recorded by the job.
