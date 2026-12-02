@@ -52,7 +52,7 @@ measured on this world and frozen in the prereg.
 CORRECTION: the 0.021 m/step above averaged in steps parked against the
 cooling food; homing on an EDIBLE food closes 0.0635 m/step (median).
 
-RESULT after re-registration (2026-12-02 ~18:30, box, jack-std, nice 19,
+RESULT after re-registration (2026-12-02 ~17:05, box, jack-std, nice 19,
 T = 4000, 127 CPU-s; scorer = edible-only targets, score = min(1, (d0 -
 d_end) / min(d0 - R_CONTACT, V_STEP*D)), V_STEP 0.0635, R_CONTACT 0.679;
 home() targets the nearest edible food; MARGIN 0.3 unchanged): PASS.
