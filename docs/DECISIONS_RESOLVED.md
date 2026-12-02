@@ -5018,3 +5018,18 @@ J14's question needed no new rule: ruling 78 applied. A2-v1S-enc misses
 ABOVE at 583.3 / 837.7 on seeds 10–12; seeds 13–14 would have to average
 ≤ 420.1 @100K and ≤ 783.5 @200K against a lowest seen seed of 575.9 /
 818.3. The extension is not bought; the miss is named and final at 3.
+
+## 2026-12-02 19:55 UTC — Director, answers between sittings: rulings
+
+**149. "After order X" reserves X's sessions; it is not a clock order
+(J18, J34).** Ruling 148 put tranche 2 "behind J34's cells" so that the
+floor row would not lose a session to it. At 19:40 all five Kaggle CPU
+sessions stood empty, J34's freeze could not fire before 20:15, and J18's
+two chains were verified and ready. J18 launches its two now; three stay
+free and J34 has first call on them. The general rule: when a ruling
+orders one launch after another, a worker may launch the later one first
+if and only if the sessions the earlier one needs (counted from its own
+state line) stay free and the cap is not exceeded; the earlier order
+keeps first call, and the later one never grows into its seats. Nothing
+else about either order moves — ruling 148's unread rule on tranche 2
+stands whole.
