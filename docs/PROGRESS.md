@@ -108,7 +108,8 @@ hours away. Test ladder: 111 of 270.
    Most of the week's usage is other work on the same account. Only you
    can change that (a separate account or plan for Jack, or less of the
    other work near the cap). I have not touched the stop or the pace
-   switch.
+   switch. Filed as decision D59; if you say nothing by 16 Dec, nothing
+   changes and I keep reporting each stop.
 2. **D57 fired by its default on your silence** (due 29 Nov): recordings
    of how people move may judge him from outside; nothing trained on them
    goes inside him. One line from you reverses it.

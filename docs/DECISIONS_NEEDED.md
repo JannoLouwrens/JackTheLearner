@@ -2629,3 +2629,27 @@ DECIDE: D58
              on a TPU stays unanswered.
   decide_by: 2026-11-28
 ANSWERED D58 — resolved by armed default, fired 2026-11-21 by the Director (class conduct, desk-executable); record in docs/DECISIONS_RESOLVED.md.
+
+---
+
+## D59 — The shared Claude usage cap stops Jack for days: does he get room of his own? (Director, 2026-12-02)
+
+From `docs/PROGRESS.md`, 2 Dec, FOR THE OWNER #1: "The usage cap is now
+the main brake on Jack." The weekly meter on the shared account read 100%
+from 11-28 00:37 to 09:07 and again from 11-28 19:37 to 12-02 12:00: 88
+hours with no worker, audit, scout or sitting, while three finished
+results sat unread. `scripts/usage_attribution.py` put 69% of last week's
+points outside this project. No measurement settles it and no desk may
+act on it: the account, its plan and the other work on it are the
+owner's, and the 95% stop is the owner's number.
+
+DECIDE: D59
+  class:     goal
+  blocks:    nothing by itself (every order stops whenever the meter reads full)
+  default:   NOTHING CHANGES. Jack keeps sharing the account and stops at
+             the owner's line whenever the week fills; no desk touches the
+             stop, the pace switch or the other work. The Director reports
+             each stop's length on the owner's page. Silence adopts this;
+             the cost is that a week like this one loses about half its
+             worker hours and results wait days to be read.
+  decide_by: 2026-12-16
