@@ -75,6 +75,23 @@ cartpole-swingup_sparse, 150k, 5 seeds → 541.1 vs band 726.9–826.1; both fau
   407.7 @150k while Q still climbed 80 → 105 and critic loss sat at its run high (.48) — the J10 1M-s1 and E2c shape,
   so a keep candidate can be checked on a 150k DMC row before a 300k run in his world.
 
+## Brain A lines (§31; entered 2026-12-02 by ORDERS Next-up 2 — text only, no round opened)
+
+Held OUTSIDE the candidate list on purpose: `experiments.forge.pool` is brain B's checker
+(walls `reach|keep` against the SBX SAC baseline above, at most 20 lines, 18 used), and
+these lines change brain A (sheeprl DreamerV3, the `a2_size_s_enc` build), not B. They are
+written so the checker does not parse them; a brain-A round needs its own base and wall
+names first. **Base for every line:** brain A as `prereg/a2_size_s_enc.md` built it — which
+today is a named MISS ABOVE its band at 3 seeds (J14, 583.3 vs 438–518 @100K), so A has no
+reproduced base yet. Every line changes ONE thing; none is a full reset of A's world model
+(§31 (5): 2607.19749 says the world model is the part that does not forget).
+
+- A-M1 · source: published · change: replay = short FIFO + long reservoir, deaths and meals kept (in place of `in_world.py:173`'s run-length FIFO) · prior: §31 (5) — Kessler 2211.15944 (Continual-Dreamer, DreamerV2): FIFO has lost early-task data by 2–4M steps (Fig. 4), reservoir "robustly mitigates forgetting"; Minigrid 3 × 0.75M, 20 seeds, avg perf 0.72 ± 0.24, forgetting −0.11 ± 0.30 (Tab. 1); ARROW 2603.11395 (DreamerV3, 2 × 512 seqs × T 512): "substantially less forgetting", but a larger long share "degrades forward transfer" (AR25 → AR75) · ready: code · note: no gradient cost; Kessler's 50:50 recent/reservoir minibatch "causes inconsistent effects" — the split is a setting to list as differing
+- A-M2 · source: published · change: training window 64 → 256 with the GRU state carried across chunks (TBTT) (in place of `brain_a/rows.py:42`'s 16 × 64) · prior: §31 (1) — R2I 2403.04253 Fig. 22: trained on 64-step sequences, episodes > 64 steps score ZERO, 256 robust; Pasukonis 2210.13383 Tab. 3, Memory Maze at 100M: 28.2/20.4/11.6/4.1 → 33.2/31.4/21.4/5.6 with TBTT · ready: code · note: cost ≈ linear in length; known-answer check first (§31: BSuite memory_len 30 succeeds, 100 fails at window 64; CPU-minutes a length)
+- A-M3 · source: published · change: replay priority = visit count + world-model loss (Curious Replay), not a reward bonus · prior: §31 (6) — Curious Replay 2306.15934: DreamerV3 on Crafter 1M **19.4 ± 1.6 vs 14.5 ± 1.6** uniform, 10 seeds; it HURTS sparse cartpole swingup · ready: code · note: untested on a changing buffer or with needs; Crafter 1M is GPU-days a seed, so only an unbanded 200k read vs the uniform twin is affordable (§31 known-answer line)
+- A-M4 · source: published · change: actor-only slow-copy reset — the fast actor periodically reset to its own slow EMA copy; world model and critic untouched · prior: §31 (5) — Hare & Tortoise 2406.02596 (abstract: plasticity kept without losing knowledge; Atari-100k; code dojeon-ai/hare-tortoise); 2607.19749 (abstract): DreamerV3-family agents forget even with an unbounded buffer, world-model retention ~1.0, the actor collapses · ready: code · note: no number read in the primary text of either (abstracts only) — the weakest prior of the four
+- A-C0 · source: control · change: NONE — window 64, uniform FIFO replay, no reset, the same seeds as every line · prior: §31 forge lines ("control: window 64 uniform FIFO, same seeds") · ready: knob · note: each line must beat this, not each other
+
 ## What the forge would run first (a suggestion; the Director ranks)
 
 A **keep** round on E-food, because that is where the baseline already eats and the measured

@@ -684,6 +684,66 @@
       "ok": true,
       "week": "2026-W47"
     },
+    "jannolouwrens/jack-ladder-1795824068": {
+      "backend": "kaggle",
+      "hours": 5.2379,
+      "ok": true,
+      "week": "2026-W48"
+    },
+    "jannolouwrens/jack-ladder-1795825269": {
+      "backend": "kaggle",
+      "hours": 1.3862,
+      "ok": true,
+      "week": "2026-W48"
+    },
+    "jannolouwrens/jack-ladder-1795830285": {
+      "backend": "kaggle",
+      "hours": 1.3509,
+      "ok": true,
+      "week": "2026-W48"
+    },
+    "jannolouwrens/jack-ladder-1795835472": {
+      "backend": "kaggle",
+      "hours": 0.1127,
+      "ok": true,
+      "week": "2026-W48"
+    },
+    "jannolouwrens/jack-ladder-1795836553": {
+      "backend": "kaggle",
+      "hours": 0.6649,
+      "ok": true,
+      "week": "2026-W48"
+    },
+    "jannolouwrens/jack-ladder-1795839680": {
+      "backend": "kaggle",
+      "hours": 0.4062,
+      "ok": true,
+      "week": "2026-W48"
+    },
+    "jannolouwrens/jack-ladder-1795843580": {
+      "backend": "kaggle",
+      "hours": 4.8073,
+      "ok": true,
+      "week": "2026-W48"
+    },
+    "jannolouwrens/jack-ladder-1795844239": {
+      "backend": "kaggle",
+      "hours": 0.3873,
+      "ok": true,
+      "week": "2026-W48"
+    },
+    "jannolouwrens/jack-ladder-1795852411": {
+      "backend": "kaggle",
+      "hours": 0.3702,
+      "ok": true,
+      "week": "2026-W48"
+    },
+    "jannolouwrens/jack-ladder-1795867241": {
+      "backend": "kaggle",
+      "hours": 4.357,
+      "ok": true,
+      "week": "2026-W48"
+    },
     "jannolouwrens/jack-tpu-1795187561": {
       "backend": "kaggle-tpu",
       "hours": 0.0,
@@ -1265,6 +1325,12 @@
       "hours": 0.0018,
       "ok": false,
       "week": "2026-W47"
+    },
+    "ladder-1795905056": {
+      "backend": "colab",
+      "hours": 10.4908,
+      "ok": false,
+      "week": "2026-W48"
     }
   },
   "opening_balances": {
@@ -1664,6 +1730,10 @@
       "colab_failed": 0.1898,
       "kaggle": 28.2134,
       "kaggle_failed": 0.1687
+    },
+    "2026-W48": {
+      "colab_failed": 10.4908,
+      "kaggle": 19.0806
     }
   }
 }

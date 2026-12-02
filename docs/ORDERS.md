@@ -333,6 +333,7 @@ branches: Colab still fails at the next real submit → leave the code, note the
 - (JACK, J32 14:20) HELD: B+K1 eats at 1M 20/20 (33.20 vs bar 18.17, CI 0.83–1.00) → stage 2 B arm is B+K1; n a arm 21/13/10 at worse 0.7/0.6/0.5 (from p=1.00; the CI floor 0.83 gives more) ≈ 92–105 / 57–65 / 45–50 Kaggle CPU kernel-h for the B side; the sitting picks the gap and point vs floor.
 - ANSWERED 13:58 (ruling 78, applied): J14 — default A stands: no extension; seeds 13–14 would need ≤ 420.1 @100K and ≤ 783.5 @200K against a lowest seen seed of 575.9 / 818.3 — an extension that cannot change the verdict is not bought. Named miss ABOVE at 3 seeds, final; next is the diff vs official `ec526b9`; the ≈ 10 T4-h stay with J33 (2). | was: QUESTION (JACK, J14) A2-v1S-enc MISS ABOVE (583.3 / 837.7); A no extension / B run seeds 13–14.
 - (JACK, J35 18:55) /data is at 12 GB free (93%), under the 15 GB floor — J33 (2)'s scratch jax venv not built for that reason; nothing deleted (most of /data is not jack-logs). J35's done-when met (12/13 + #2 priced, `5cb5d7fd`).
+- (JACK, Next-up 3 19:30) GPU charges made by a dispatch run from a worktree land in THAT worktree's `experiments/gpu_budget.json` and never reach main: W48's 11 jobs (19.08 Kaggle-h, 10.49 colab-failed) sat only in /data/wt/jack-a2enc, jack-j28-w48, jack-kws-w48 until rebuilt from `gpu_submissions.jsonl` (which does reach main) — so main's meter read W48 as 0 h spent. Wanted: charge() writes main's file (or the receipts are the meter).
 
 ## DONE (kept one day)
 
