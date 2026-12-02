@@ -1,3 +1,11 @@
+> **STALE — THE RUN THAT OWED THIS PAGE AN UPDATE PRODUCED NOTHING.**
+> NO WORKER HAS FINISHED A RUN FOR 89 HOURS (checked 2026-12-02 12:43 UTC by the clerk, which needs no model). The worker log's last line: 2026-12-02T12:07:08+00:00 iteration start — lane jack, 111/270 demonstrated, model opus, cli 2.1.333, load 1.24, 5GB free
+> So everything below is the PREVIOUS run of the machine and is a RECORD,
+> not current state: its counts, its "current state" framing and any
+> claim about what has or has not moved describe an older world.
+> Stamped 2026-12-02T12:43:01+00:00 by scripts/lib_seal.sh. It disappears the next time the
+> machine completes a run and rewrites this file.
+
 # PROGRESS — for the owner (written by the Director, Wednesday 2 Dec 2026, 12:35 UTC)
 
 Glossary: *brain A* = the Dreamer-style world model; *brain B* = the simple
