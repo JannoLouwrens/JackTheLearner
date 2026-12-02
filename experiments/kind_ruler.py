@@ -68,6 +68,23 @@ RULE — DECLARED BEFORE ANY VALIDATION WORLD IS LIVED (this commit).
   Cannot say: anything about bins16 or a learner; that T5 is the right
   measure for a camera eye.
 
+RESULT — 2026-12-02 23:55 UTC, rule frozen at `6e9b2155` (pushed before
+the run), the one read (`/data/jack-logs/kind_ruler/validate.json`,
+1,938 CPU-s). THE RULER CAN FAIL: V1, V2, V3 all hold; 8 of 8 ignite, t1
+equal in every arm.
+  T5 (decisions, first meal to fifth, censored 2,501), worlds 3101-3108:
+    told   383 / 2501 / 575 / 644 / 752 / 753 / 567 / 615   median 630
+    yoked, yoked-noext, held8: 2501 on all 8 (meals after t1: 0-1 each)
+  Beside, gating nothing: live (his mouth's table) 2501 / 2501 / 575 / 644 /
+  752 / 753 / 2501 / 856, median 805, censored 3; equals told on 4 worlds.
+  live-noext median 1,627, censored 4 (3108: 1 meal against live's 14 —
+  unlearning pays once). live's first imprint on food 6 of 8; 3101 named
+  the wall, struck it, and never ate again in the window.
+  CAVEAT, said plainly: yoked's imprints were on food 0 of 10 (on own_kind's
+  unrelocated judge 22 of 65) — after a respawn a look 200-1,000 decisions
+  old is from another layout. So yoked here is an easy must-fail. The race
+  should carry a harder twin as well: a uniformly random LIT kind at the bite.
+
     python -m experiments.kind_ruler dev [workers] [seeds...]
     python -m experiments.kind_ruler validate [workers]
 """

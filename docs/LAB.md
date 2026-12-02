@@ -52,66 +52,33 @@ Folded 2026-11-12 23:40 (was 20 KB): full text of every entry is in git
   untrained .082 — the label; food wears one of 4 colour sets by world);
   11-21 **one parent's voice, pitch-warped** DEAD (+2.2 points, bar +5.0).
 
-- 11-21 · **The mouth names it, the eye remembers backwards** (Vision
-  encoder; `hindsight_eye.py`; long form in git at `a04f095d`) · imprint the
-  colour of the NEAREST ray at each meal. As a plain count table **.890**
-  of looks point at food (simulator-taught net .829, yoked .000, 20/20
-  worlds); as a ring NET on the same marks .434 DEAD. Reflex on the carried
-  table: 50 meals vs babble 2, yoked 0. **ALIVE, ENTERED** (ruling 84).
-  Unrun: the net with the table as its teacher. Philosophy 1–4.
+- Folded 12-02 (long forms in git at `bf55a099`): 11-21 **hindsight eye**
+  (`hindsight_eye.py`) ALIVE, ENTERED (ruling 84): imprint the nearest ray's
+  colour at each meal, count table .890 of looks on food, reflex 50 meals vs
+  babble 2; 11-22 **lit from empty** (`live_eye.py`) ALIVE, ENTERED: 70 vs
+  babble 12, yoked 27, unlearning NEEDED; 11-24 **fed once** (Curriculum)
+  DEAD at pilot (1,038 vs 1,712, the name was wrong 7 of 15); 11-25
+  **own bins** DEAD (own 65 = handed 65, yoked 17); 11-25 **name all in
+  reach** DEAD (6 vs 19, bar 9.5); 11-26 **own kind** (`own_kind.py`) DEAD
+  BY ITS RULE: live 73, yoked 57 — on the kind paint both sit on the regrow
+  ceiling, so the twin did not fail (ruling 134 asks for a ruler that can).
 
-- 11-22 · **The hindsight eye lit from EMPTY, and unlearning** (Vision
-  encoder; `live_eye.py`; long form in git at `07d2e7b7`) · from an empty
-  table, 8 fresh worlds, meals in the 2,500 decisions after the first:
-  **live 70 vs babble 12, yoked 27; ahead 8/8 and 6/8. ALIVE, ENTERED.**
-  Unlearning NEEDED (2 of 8 births lock on a wrong first imprint); patience
-  10 s forgot real food. First babbled meal: decision 176–6,424. Unrun:
-  patience learned from his own regrow waits. Philosophy 1–4.
-
-- 11-24 · **Fed once, then weaned** (Curriculum, VACANT; `fed_once.py`;
-  long form at `a04f095d`) · a parent's hand names food once. **DEAD AT
-  THE PILOT**: first own meal median 1,038 vs born 1,712, ahead on 1 of 6
-  dev worlds (bar 5). Died on the NAME: only 8 of 15 hand-fed meals had
-  food on the nearest ray. Found: the reflex can wedge (2,983 decisions at
-  a food never reached). Philosophy 1, 3, 4, 5.
-
-- 11-25 · **The class is his own: closeness bins fed by his mouth** (Vision
-  encoder; `own_bins.py`; long form in git at `d02afb31`) · the record's 16
-  food bins with the class filled by his live table. **DEAD BY ITS RULE**
-  (ahead of yoked on 5 of 7 worlds, bar 6): own 65 = handed class 65, yoked
-  17, babble 10. Lost on one wrong FIRST imprint (own 0, handed 9) and one
-  lucky twin. 16 bins cost nothing against 128 rays. Philosophy 2, 3, 4.
-
-- 11-25 · **Name everything in reach, let going unfed cross names off**
-  (Vision encoder; `first_imprint.py`; long form in git at `07d2e7b7`) ·
-  **DEAD BY ITS RULE** (6 vs handed 19 in the one wrong-nearest world, bar
-  9.5): set 74, one-name 79, handed 102, yoked 12, babble 19 over 10 worlds.
-  Lock-out repaired (0 → 6) but each extra name costs a 400-decision wait.
-  Unexplained twice: the handed class eating 18–19 where regrow allows ~9.
-  Philosophy 3, 4, 5.
-
-- 11-26 · **Which KIND feeds him: the mouth-taught table on the kind paint,
-  and carried into the next world** (Vision encoder, BY DEFAULT; PLAN
-  "Learning to eat" / "Eye" / "Memory" right columns; ORDERS "Lab's next
-  unit"; `own_kind.py`, rule first `07d2e7b7`). New reason: `paint="kind"`
-  exists — 5 kinds x 16 bins, the same in every world, nothing says which
-  feeds. Bet: (1) from five empty counts his mouth names the kind (11-22's
-  worlds and bars); (2) the table he ends a world with feeds him from birth
-  in the next, as much as a forager told the channel. Kill: 11-22's rule;
-  carry under 0.9 of told. Prior: §28 (the paying class is learned by
-  gradient over 2M+ steps everywhere; bees 1-3 visits), §26, Rescorla-Wagner
-  1972 (from memory) — a table, our size. **DEAD BY ITS RULE: the control
-  did not fail.** Meals after the first, 8 worlds: **live 73, babble 12,
-  yoked 57** (over yoked on 3 of 8, 1.3x; bar 6 and 2x); told 84. With five
-  names, a random imprint plus going unfed finds food inside the window and
-  both sit on the regrow ceiling (~9): the ruler cannot tell the mouth's
-  name from cross-off on this eye. Beside, NOT READ by the rule: first
-  imprint on food 7 of 8; no unlearning 56 (one lock-out); carried from
-  birth 74 vs told 83, twin 55, babble 12 — first meal at decision ~54
-  (median) where babble takes ~943; one world lost whole to a WRONG table
-  carried (the other seven: 74 = told 73). Not entered. Return with a ruler
-  that can fail: a no-unlearning twin and a measure under the ceiling
-  (decisions from first meal to fifth). END-FIT 2, 5. Philosophy 1, 3, 4.
+- 12-02 · **A ruler that can fail on the kind eye** (Vision encoder; ruling
+  134/140, ORDERS "the lab's next unit"; `kind_ruler.py`, rule frozen and
+  pushed `6e9b2155` before the run). Bet: decisions from first meal to
+  fifth separates a namer that KNOWS food (`told`) from guess-and-cross-off
+  (`yoked`). Kill: told not faster on 6 of 8 worlds and 1.5x by median.
+  Prior: own_kind's ceiling; no published forager is judged on time to
+  re-find a class after one meal (§26/§28). **Dev found the plain measure
+  dead**: on 1101 all six arms ate every 251 decisions (T5 1003 each) —
+  parked on the item, eating its regrowth. Fix: RELOCATE after every meal
+  (forced respawn, food re-laid). **CAN FAIL**, 8 fresh worlds 3101-3108:
+  told median **630** (7 of 8 reached), yoked / its no-unlearning twin /
+  babble censored 8 of 8. Beside: his own mouth's table median 805 (equals
+  told on 4, lost 3 — one wall named first never recovered); without
+  unlearning 1,627. Caveat: yoked's imprints were 0 of 10 on food here, an
+  easy twin — the race adds a random-lit-kind twin. Ruler EXISTS → INBOX.
+  END-FIT 2. Philosophy 3, 4, 5.
 
 - 11-26 · forge pool: scout N2 entered as **K9** (resets with the critic's
   layer norm off) + its control **C4**, round 2 only (ruling 129); pool ok 18.
