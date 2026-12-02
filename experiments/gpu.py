@@ -1130,6 +1130,9 @@ def _push_refused(rc: int, out: str) -> bool:
     return rc != 0 or "error" in out.lower()
 
 
+QUEUE_MAX_S = 24 * 3600.0   # S23: a kernel queued longer than this is abandoned
+
+
 def _kaggle_poll(kid: str, timeout_s: float, t_open: float) -> tuple[str, float, str]:
     """Poll `kernels status` to a terminal state -> (status, billable_s, note).
 
@@ -1141,22 +1144,38 @@ def _kaggle_poll(kid: str, timeout_s: float, t_open: float) -> tuple[str, float,
     Otherwise bill up to the last answer. The meter opens at the first
     RUNNING answer, not at push: a kernel QUEUED for a session spends no
     quota (S15 (3): `…268291` billed 10.02 h, Kaggle ran it 5.09 h).
+    S23: time spent QUEUED does not count against `timeout_s` (seed 12 sat
+    queued 6.2 h, the watcher quit at 37.8 ks and the kernel then ran whole,
+    unharvested); past QUEUE_MAX_S of queue the poll gives up. A poll that
+    gives up returns the LAST status seen, "queued" (billed 0) or "running" —
+    `submit` abandons such a kernel and never fails over beside it.
     """
     deadline = time.time() + timeout_s
     seen_at, fail_since, note, queued = None, None, "", None
+    last, queued_s, prev = "queued", 0.0, time.time()
     while time.time() < deadline:
         time.sleep(20)
         rc, s_out, s_err = _run([KAGGLE, "kernels", "status", kid], 120)
+        now = time.time()
         if rc != 0 or "404 client error" in (s_out + s_err).lower():
-            fail_since = fail_since or time.time()
+            fail_since = fail_since or now
             note = " ".join((s_err or s_out).split())[:200]
-            if time.time() - fail_since >= NOSESSION_S:
+            if now - fail_since >= NOSESSION_S:
                 if seen_at is None:
                     return "nosession", 0.0, note
                 return "status-failed", seen_at - t_open, note
+            prev = now
             continue
-        fail_since, seen_at = None, time.time()
+        fail_since, seen_at = None, now
         low = s_out.lower()
+        if "queued" in low:
+            deadline += now - prev          # queue time is not run time
+            queued_s += now - prev
+            if queued_s >= QUEUE_MAX_S:
+                return "queued", 0.0, f"queued {queued_s:.0f}s"   # ran nothing yet
+        elif "running" in low:
+            last = "running"
+        prev = now
         if queued is None:                 # first answer: was it waiting?
             queued = "queued" in low
         elif queued and "running" in low:
@@ -1165,7 +1184,8 @@ def _kaggle_poll(kid: str, timeout_s: float, t_open: float) -> tuple[str, float,
             return "complete", time.time() - t_open, ""
         if "error" in low or "cancel" in low:
             return "error", time.time() - t_open, ""
-    return "queued", time.time() - t_open, note
+    # Still queued: nothing ran, nothing is billed; a reattach bills its log.
+    return last, (time.time() - t_open) if last == "running" else 0.0, note
 
 
 _REUSED_SLUGS: set[str] = set()
@@ -1487,55 +1507,6 @@ def last_submission(log: Optional[Path] = None) -> Optional[dict]:
     return recs[-1] if recs else None
 
 
-def orphaned_dispatches(rows: Optional[list[dict]] = None,
-                        pid_alive=None) -> list[dict]:
-    """Dispatches whose watcher died before any result row landed — lost work
-    the log records half of and nothing used to read.
-
-    Three scars, one per organ that paid: T2.01 v3's waiter (SIGPIPEd ~80 min),
-    T2.04's watcher (2026-08-14, dead 53 min into a 1 h kernel — begat
-    `dispatch.sh`), and T1.09 (2026-09-01 23:11 — dispatched AROUND
-    `dispatch.sh` as a session child, dead at session end, kernel COMPLETE and
-    unharvested until the next iteration went digging on a hunch). The guard
-    that exists is launch-side and must be invoked; this is the harvest-side
-    detector for when it is bypassed or fails, wired into `run status` so the
-    loss self-reports on the one page every iteration reads.
-
-    The predicate that survives noise: a spec's LAST row in the log is an
-    attempt, and that attempt's pid is dead. A live pid is a watcher mid-run
-    (not a fault); a later row for the same spec — result or fresh attempt —
-    means some lane already picked the loss up (the JACK_REUSE_KERNEL reattach
-    writes its own attempt+result pair, so a recovered orphan goes quiet
-    instead of alarming forever). Rows with no `spec` field predate the
-    receipt fix and are skipped: nothing joinable, nothing actionable.
-    """
-    if rows is None:
-        rows = submissions()
-    if pid_alive is None:
-        def pid_alive(pid):
-            try:
-                os.kill(int(pid), 0)
-                return True
-            except (OSError, ValueError, TypeError):
-                return False
-    last_by_spec: dict[str, dict] = {}
-    for r in rows:
-        spec = r.get("spec")
-        if spec:
-            last_by_spec[spec] = r
-    out = []
-    for spec, r in sorted(last_by_spec.items()):
-        if r.get("phase") != "attempt" or pid_alive(r.get("pid")):
-            continue
-        ts = r.get("ts")
-        slug = (f"jack-ladder-{int(ts)}"
-                if isinstance(ts, (int, float)) else None)
-        out.append({"spec": spec, "spec_phase": r.get("spec_phase", ""),
-                    "backend": r.get("backend"), "iso": r.get("iso"),
-                    "pid": r.get("pid"), "slug": slug})
-    return out
-
-
 def submit(script: Path, prefer: str = "colab", est_hours: float = 0.1,
            gpu: str = "T4", timeout_s: int = 900,
            fetch: Optional[list[str]] = None,
@@ -1705,6 +1676,17 @@ def submit(script: Path, prefer: str = "colab", est_hours: float = 0.1,
             # merger never has to (wrongly) re-read HEAD at harvest time.
             res.head = head
             return res
+        if res.message.startswith(("status=queued", "status=running")):
+            # S23: Kaggle still holds this kernel and will run it. A second
+            # backend beside it is two copies of one seed — the worse failure.
+            said = f"ABANDONED {res.job_id} {res.message.split(' ')[0]}"
+            print(said, file=sys.stderr, flush=True)
+            _record_submission({"phase": "abandoned", "ts": time.time(),
+                                "attempt_id": attempt_id, "backend": backend,
+                                "job_id": res.job_id}, journal)
+            return JobResult(backend, False, job_id=res.job_id, head=head,
+                             message=f"{said} — no failover; harvest with "
+                                     f"JACK_REUSE_KERNEL once it is COMPLETE")
         attempts.append(f"{backend}: {res.message}")
 
     return JobResult(order[-1], False, head=head,

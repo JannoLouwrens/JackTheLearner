@@ -115,6 +115,48 @@ def kaggle_status(slug: str) -> str:
     return p.stdout.split("KernelWorkerStatus.", 1)[1].split('"')[0].strip()
 
 
+def receipts() -> list[dict]:
+    """Receipt rows from EVERY worktree: a chain launched from /data/wt/* writes
+    its result line to that worktree's copy (J32's relaunch, 12-02)."""
+    p = subprocess.run(["git", "-C", str(REPO), "worktree", "list", "--porcelain"],
+                       capture_output=True, text=True)
+    roots = [l[9:] for l in p.stdout.splitlines() if l.startswith("worktree ")]
+    rows = []
+    for r in roots or [str(REPO)]:
+        try:
+            rows += [json.loads(l) for l in
+                     Path(r, "experiments/gpu_submissions.jsonl").read_text().splitlines()
+                     if l.strip()]
+        except (OSError, ValueError):
+            continue
+    return rows
+
+
+def unharvested(slugs=our_slugs, status=kaggle_status, rows=receipts,
+                logged=None, days: float = 8) -> list[str]:
+    """S23 (2): our kernels Kaggle reports COMPLETE with no ok result line in any
+    receipt log and no commit message naming the slug (a by-hand harvest) —
+    seed 12 lay so three days. Print-only; anything unreadable is skipped."""
+    if logged is None:
+        logged = lambda s: bool(subprocess.run(
+            ["git", "-C", str(REPO), "log", "--all", "-1", "--format=%h",
+             "--fixed-strings", f"--grep={s}"], capture_output=True, text=True).stdout.strip())
+    ok = {str(r.get("job_id", "")).rsplit("/", 1)[-1] for r in rows()
+          if r.get("phase") == "result" and r.get("ok")}
+    out = []
+    for s in slugs():
+        e = s.rsplit("-", 1)[-1]
+        if (not s.startswith("jack-") or not e.isdigit() or s in ok
+                or time.time() - int(e) > days * 86400):
+            continue
+        try:
+            if status(s) == "COMPLETE" and not logged(s):
+                out.append(s)
+        except Unreadable:
+            continue
+    return out
+
+
 def orders_changed_after(ts: float) -> str | None:
     def git(*a):
         return subprocess.run(["git", "-C", str(REPO), *a], capture_output=True, text=True)
@@ -171,8 +213,19 @@ def decide(state: dict, live: set[str], in_flight, status, orders) -> tuple[bool
 
 def check() -> int:
     state = load_state()
-    skip, why = decide(state, detached_keys(), kaggle_in_flight, kaggle_status,
-                       orders_changed_after)
+    try:
+        left = unharvested()
+    except Unreadable as e:
+        left = []
+        print(f"unharvested: unreadable ({e})")
+    if left:
+        print(f"UNHARVESTED {len(left)} kernel(s) COMPLETE on Kaggle, no result here: "
+              + " ".join(left) + " — harvest with JACK_REUSE_KERNEL")
+        skip, why = False, "an unharvested kernel is waiting"
+    else:
+        print("unharvested: 0")
+        skip, why = decide(state, detached_keys(), kaggle_in_flight, kaggle_status,
+                           orders_changed_after)
     print(why)
     if skip:
         state["skips"] = state.get("skips", 0) + 1
@@ -222,7 +275,19 @@ def test() -> int:
         ok = got == want
         bad += not ok
         print(f"{'ok  ' if ok else 'FAIL'} {name}: skip={got} — {why}")
-    print(f"{len(cases) - bad}/{len(cases)} planted cases")
+    st_of = {"jack-cpu-9000000001": "COMPLETE", "jack-cpu-9000000002": "COMPLETE",
+             "jack-ladder-9000000003": "COMPLETE", "jack-cpu-9000000004": "RUNNING"}
+    got = unharvested(slugs=lambda: list(st_of) + ["recorder-eval"],
+                      status=st_of.get, logged=lambda s: s.endswith("3"),
+                      rows=lambda: [{"phase": "result", "ok": True,
+                                     "job_id": "u/jack-cpu-9000000002"},
+                                    {"phase": "result", "ok": False,
+                                     "job_id": "u/jack-cpu-9000000001"}], days=1e9)
+    ok = got == ["jack-cpu-9000000001"]
+    bad += not ok
+    print(f"{'ok  ' if ok else 'FAIL'} unharvested: only the complete, unreceipted, "
+          f"uncommitted kernel is listed — {got}")
+    print(f"{len(cases) + 1 - bad}/{len(cases) + 1} planted cases")
     return 1 if bad else 0
 
 
