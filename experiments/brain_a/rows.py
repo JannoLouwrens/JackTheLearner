@@ -113,15 +113,17 @@ def score_at(episodes, point_env: int):
     return sum(xs) / len(xs) if xs else None
 
 
-def judge(row: str, per_seed: dict, control_episodes) -> dict:
-    """per_seed: {seed: [(end_env_step, return)]}. Returns the row's verdict per the rule above."""
+def judge(row: str, per_seed: dict, control_episodes, scorer=None) -> dict:
+    """per_seed: {seed: [(end_env_step, return)]}. Returns the row's verdict per the rule above.
+    `scorer` = the window; None = the frozen rows' (0.9 P, P] (score_at), byte for byte."""
+    scorer = scorer or score_at
     pts = ROWS[row]["points"]
     out = {"row": row, "seeds": sorted(per_seed), "points": {}}
     verdict = "PASS"
     for p, (m, sd) in sorted(pts.items()):
         lo, hi = band(m, sd)
-        scores = {s: score_at(eps, p) for s, eps in per_seed.items()}
-        ctrl = score_at(control_episodes, p)
+        scores = {s: scorer(eps, p) for s, eps in per_seed.items()}
+        ctrl = scorer(control_episodes, p)
         rec = {"band": (lo, hi), "scores": scores, "control": ctrl}
         if any(v is None for v in scores.values()) or ctrl is None:
             rec["reading"] = "VOID (no episode in window)"
@@ -298,7 +300,8 @@ def run_row(row: str, seeds, out_dir: str, device: str = "cuda", control: bool =
     return res
 
 
-def judge_files(row: str, paths) -> dict:
+def judge_files(row: str, paths, scorer=None, seeds=SEEDS, ext_seeds=EXTENSION_SEEDS,
+                expect_cmd=None) -> dict:
     """Box side: merge one or more kernel files for a row (base + extension) and apply the rule.
     Cut, failed or unstarted runs are left out of per_seed, so judge() sees them as missing ->
     reported, never scored as zeros."""
@@ -309,6 +312,9 @@ def judge_files(row: str, paths) -> dict:
             if not ok:
                 notes.append(f"{r['name']}: not complete ({r.get('not_started') or r.get('rc')}, cut={r.get('cut')})")
                 continue
+            if expect_cmd is not None and list(r.get("cmd") or [])[3:-2] != expect_cmd(r["seed"], r["control"]):
+                notes.append(f"{r['name']}: VOID (its command differs from the frozen arm's overrides)")
+                continue
             eps = [(s, ret) for s, ret, _ in r["episodes"]]
             if r["control"]:
                 ctrl = eps
@@ -316,8 +322,8 @@ def judge_files(row: str, paths) -> dict:
                 per_seed[r["seed"]] = eps
     if ctrl is None or not per_seed:
         return {"row": row, "verdict": "NOT JUDGED", "notes": notes, "seeds": sorted(per_seed)}
-    want = set(SEEDS) | (set(EXTENSION_SEEDS) if set(EXTENSION_SEEDS) & set(per_seed) else set())
-    out = judge(row, per_seed, ctrl)
+    want = set(seeds) | (set(ext_seeds) if set(ext_seeds) & set(per_seed) else set())
+    out = judge(row, per_seed, ctrl, scorer)
     missing = sorted(want - set(per_seed))
     if missing:
         out["verdict"] = "NOT JUDGED"
@@ -483,6 +489,43 @@ _pos.environ["PIP_CONSTRAINT"] = "/tmp/jack_torch_pin.txt"
 """
 
 
+# SCORE (J14 (2)) — the prereg's § Score window (ruling 78): the band was computed on the official
+# file's bins {P-20K, P-10K, P}, np.histogram [lo, hi) labelled by the right edge, i.e. env steps
+# [P - 30K, P). Score at P = mean return of training episodes ENDING in [P - 30K, P); none = VOID.
+# Printed beside, NOT read: the frozen rows.py window (0.9 P, P] and the half-open twin (P - 30K, P].
+ENC_SEEDS = (10, 11, 12)
+ENC_EXT_SEEDS = (13, 14)
+ENC_WINDOW = 30_000
+
+
+def score_enc(episodes, point_env: int):
+    xs = [ret for step, ret in episodes if point_env - ENC_WINDOW <= step < point_env]
+    return sum(xs) / len(xs) if xs else None
+
+
+def score_enc_twin(episodes, point_env: int):
+    xs = [ret for step, ret in episodes if point_env - ENC_WINDOW < step <= point_env]
+    return sum(xs) / len(xs) if xs else None
+
+
+def enc_expect_cmd(seed: int, control: bool) -> list:
+    """The overrides the frozen arm's kernel builds (run_one minus the interpreter and the two
+    per-session keys fabric.accelerator / log_root)."""
+    return overrides(V1S_ROW, seed, control, enc_base())
+
+
+def enc_score(paths) -> dict:
+    out = judge_files(V1S_ROW, paths, scorer=score_enc, seeds=ENC_SEEDS, ext_seeds=ENC_EXT_SEEDS,
+                      expect_cmd=enc_expect_cmd)
+    out["window"] = "[P-30K, P) (prereg a2_size_s_enc § Score window, ruling 78)"
+    out["beside_not_read"] = {
+        "(0.9P, P] frozen rows.py": judge_files(V1S_ROW, paths, seeds=ENC_SEEDS, ext_seeds=ENC_EXT_SEEDS,
+                                                expect_cmd=enc_expect_cmd).get("points"),
+        "(P-30K, P] half-open twin": judge_files(V1S_ROW, paths, scorer=score_enc_twin, seeds=ENC_SEEDS,
+                                                 ext_seeds=ENC_EXT_SEEDS, expect_cmd=enc_expect_cmd).get("points")}
+    return out
+
+
 def kernel_body_enc_timing() -> str:
     return ENC_TORCH_PIN_LINES + _kernel_head() + _KERNEL_TAIL_ENC_TIMING
 
@@ -553,7 +596,8 @@ def main(argv) -> int:
     enc-timing           (arm A2-v1S-enc: the timing cell, Colab T4, seed 10; rates only, no score)
     v1s-kernel SEED [--control] [--est=H]   (arm A2-v1S: one seed per kernel)
     enc-kernel SEED [--control]             (arm A2-v1S-enc: one seed per kernel, Kaggle GPU)
-    v1s-score            (judge every harvested A2-v1S file by row A2's rule)"""
+    v1s-score            (judge every harvested A2-v1S file by row A2's rule)
+    enc-score            (judge every harvested A2-v1S-enc file, window [P-30K, P) per its prereg)"""
     _os.makedirs(OUT, exist_ok=True)
     cmd = argv[1] if len(argv) > 1 else ""
     if cmd == "smoke":
@@ -633,6 +677,11 @@ def main(argv) -> int:
         dst = _os.path.join(OUT, name.replace("brain_a_", ""))
         open(dst, "w").write(_json.dumps(result_json(sub, name)))
         print("WROTE", dst, flush=True)
+        return 0
+    if cmd == "enc-score":         # A2-v1S-enc, window [P-30K, P) per its prereg (J14 (2))
+        import glob
+        paths = sorted(glob.glob(_os.path.join(OUT, "v1s_enc_s*.json")))
+        print(_json.dumps(enc_score(paths), indent=1, default=str))
         return 0
     if cmd == "v1s-score":
         import glob
