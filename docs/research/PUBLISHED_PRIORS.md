@@ -1245,3 +1245,7 @@ Deferred: R2I (A100-days), Director/THICK, R2-Dreamer (only once the eye is pixe
 **Forge lines (for FORGE_POOL.md, brain A; the Director enters them):** A-M1 replay short FIFO + reservoir (Kessler/ARROW) · A-M2 TBTT + window 256 (R2I Fig. 22, Pasukonis Tab. 3) · A-M3 Curious Replay priority (2306.15934) · A-M4 actor-only slow-copy reset (Hare & Tortoise; 2607.19749) · control: window 64 uniform FIFO, same seeds.
 
 **Not verified:** Nature version of Dohare; LED-WM, LEXA, Choreographer, Dreaming, TIA, Iso-Dream and four others beyond abstracts (list in long form); R2-/NE-Dreamer figure-only; sheeprl 1m recurrent width not read; every "Expect" is inference.
+
+## 32. Taste as a sense for Jack: what embodied learners do with a gustatory signal, what it costs, and whether it helps foraging over sight and touch (2026-12-02; answers INBOX `RESEARCH:` SESSION 11-28 09:40, the owner's "will he taste"; plan part "Learning to eat", seat Taste, TA.03, M3)
+
+*Skeleton committed at minute 6; sub-agents researching. Long form: `/data/jack-research/taste_1202/`.*
