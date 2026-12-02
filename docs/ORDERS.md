@@ -317,6 +317,7 @@ branches: Colab still fails at the next real submit → leave the code, note the
 - RESEARCH: (11-28 09:40 SESSION, owner asked "will he taste") Taste as a sense for Jack: what published embodied learners use a taste or gustatory signal (good vs bad food, spoiled food that sickens later, learned food aversion as in conditioned taste aversion), how it is encoded, what it costs to learn, and whether it helps foraging over sight and touch alone. Note what the Inventor's "remember the colour of what I just ate" already covers. Answer as a PUBLISHED_PRIORS section; mark measured vs inferred.
 - RESEARCH (JACK, J28 cell 1): walker venue — which jax/brax/playground triple runs Playground PPO on Kaggle's T4 image (brax 0.14.2 + jax 0.11.1 breaks on `device_put_replicated`; a second CUDA PJRT plugin is also registered). §29 'ours'. (J33 (2) tries the box-verified pin once meanwhile.)
 - RESEARCH (JACK, J33 11-28 12:30): A2-off has no readable band — wanted: any published DreamerV3 (official code, any 2024+ preset) cartpole_swingup score WITH an interval or per-seed values at ≤ 200K frames, or a per-seed curve file. See `prereg/a2_official.md`.
+- (OUTSIDER 2026-12-02) docs/OUTSIDER.md is new: the living brain's harness discards meals (survival.py:63 γ 0.95 = 4 s horizon vs ~3,500 decisions between meals; :68 a 256-row ring sees each meal ~4 times; :130 per-segment advantage normalisation lets noise weigh half a meal), so FORAGER_RACE's NONE CLEARS judged the harness, not the arms.
 
 ## DONE (kept one day)
 
