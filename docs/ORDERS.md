@@ -158,7 +158,7 @@ branches: HELD → stage 2's B arm is B+K1 at the n the formula gives; INBOX one
 serves: M3 (stage 2 sized by evidence), M7 · philosophy 1, 3, 4, 6.
 **done when:** the one read is written.
 state: 12-02 12:20 (JACK) Chains a/b ended 11-29/30 with 0 units home — a code bug, not the data (`r1_run.resumable` read the record's arm, not the cell key); fixed `2c9b9911` (planted test, mutant caught). Frozen rule/reader/pin untouched.
-state: `j24_launch assemble` put units 2,3,4,6,7,8,9 home: 22/25 runs at 1M. Left: s2002 (980k) + s2013 (960k), relaunched ONCE (units 1 5, worktree at `2c9b9911`).
+state: `j24_launch assemble` put units 2,3,4,6,7,8,9 home: 22/25 runs at 1M. 12:50: unit 1 HOME (s2002 seg 2, 135 lives) → 23/25. Left: s2013, unit 5 seg 2 RUNNING (jack-cpu-1796214804, log `chain_b20_relaunch15.log`); then the one read.
 
 ### J34 — The race's memory condition: build the dark-eye option and run its must-fail floor
 part: His brain + His world · stage: 1 (ready-list: "the rule of the race written down") · step: 4 · prior: §6, §9; `prereg/stage2_a_vs_b.md` § memory condition (J31, `5b0b1e73`); rulings 137, 138, 144
