@@ -30,6 +30,25 @@ speed-limited (root command -> body speed unmeasured). Next: measure the
 body's homing speed v on this world; if v*D < d0 the margin is unreachable
 by construction and (a) must be re-registered on a reachable quantity, said
 in the commit — or the homing script is wrong (check its yaw sign first).
+
+DIAGNOSIS (2026-12-02 ~17:40, probes /tmp/j34probe, 10 + ~50 CPU-s, no ledger):
+- yaw sign is NOT it: homing with +yaw, -yaw, or a world-frame command all
+  move 0.0210 m/step and close 0.019-0.020 m/step for the first 150 steps.
+- body speed v = 0.021 m/step -> at most 0.17 / 0.34 / 0.67 m in D 8/16/32,
+  vs RAY_MAX_RANGE 8 m. Keep-heading's windows open at d0 median 4.9-5.1 m
+  (2.2-7.7): a PERFECT memory could score only ~v*D/d0 = 0.04/0.07/0.16 there.
+- the memory arm's windows open at d0 median 0.32 / 0.22 / 0.18 m: it homed in
+  the previous window, ate ONCE, and the eaten food stays where it is on a
+  66.9 s cooldown (RESPAWN_FLOORFOOD_S; drives eats on contact, food is not
+  moved) — the body is at contact distance from a food it cannot eat, so
+  there is nothing to close (eaten 2/1/1 windows; closed 0.003-0.006 m/step
+  at D 16/32). The scorer counts a cooling food as "the food seen".
+So (a)'s 0.3 margin on the raw score is unreachable BY CONSTRUCTION on this
+body, and the planted memory case is degenerate. Not lowered. Fix owed in the
+apparatus (re-registration, reason in the commit): score only foods that are
+edible at onset (respawn timer passed), and normalise by the reachable
+distance: (d0 - d_end) / min(d0 - r_contact, v*D) with v and r_contact
+measured on this world and frozen in the prereg.
 """
 import math
 import sys
