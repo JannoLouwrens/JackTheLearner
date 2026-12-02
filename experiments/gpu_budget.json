@@ -1331,6 +1331,12 @@
       "hours": 10.4908,
       "ok": false,
       "week": "2026-W48"
+    },
+    "jannolouwrens/jack-ladder-1796243409": {
+      "backend": "kaggle",
+      "hours": 0.7377,
+      "ok": true,
+      "week": "2026-W48"
     }
   },
   "opening_balances": {
@@ -1464,6 +1470,15 @@
       "job_id": "jannolouwrens/jack-ladder-1795268291",
       "used_hours": 33.3148,
       "week": "2026-W47"
+    },
+    {
+      "at": "2026-12-02T21:15:00",
+      "backend": "kaggle",
+      "billed_hours": 0.7377,
+      "est_hours": 0.5,
+      "job_id": "jannolouwrens/jack-ladder-1796243409",
+      "kind": "per_job",
+      "week": "2026-W48"
     }
   ],
   "projections": [
@@ -1733,7 +1748,7 @@
     },
     "2026-W48": {
       "colab_failed": 10.4908,
-      "kaggle": 19.0806
+      "kaggle": 19.8183
     }
   }
 }
