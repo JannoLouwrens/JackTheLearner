@@ -1050,10 +1050,11 @@ sheeprl 0.8.5 as the kernels install it (`pip sheeprl==0.8.5`; the PyPI wheel's 
 | online queue | `replay_online: False` | `buffer.online: False` (default) | SAME |
 | precision | float16 | 32-true | DIFFERS, named (ruling 67); untestable here — the fp16 cell crashed and is closed unrun |
 
-- **Reading:** of everything the miss branch named (precision, replay, pretrain, init, sampling order), only precision is
-  left as a recipe-level difference that could move learning speed, and it cannot be run on our build. Not read yet:
-  **reward/action row alignment** (which reward and action sit beside which observation in a stored row, both codes) —
-  the last item on ruling 78's list; it is source-read work, no GPU.
+| row alignment | driver row = `{**obs, **acts}`: obs_t with the reward that arrived with it, and the action taken from it; RSSM gets `prev_actions = [carried, action[:-1]]`, masked to 0 by `is_first` (`nets.py` obs_step) | row = obs_t, `rewards` = the step's reward written on the NEXT row (`dreamer_v3.py:837`), action taken from obs_t; `batch_actions = [0, actions[:-1]]` | SAME (reward clipping off: `env.clip_rewards: False`) |
+
+- **Reading:** every item of ruling 78's list is now read (precision, replay, pretrain, init, sampling order, row
+  alignment). Only **precision** (fp16 vs 32-true) and the ≲ 10-step prefetch staleness differ; precision cannot be run
+  on our build. No source-level build fault was found to explain the faster-than-published curve.
 - Nothing here re-scores a seed, moves a band or reopens the miss: A2-v1S-enc stays a **named miss, ABOVE**, final at 3.
 
 ### A's smoke, per-sense keys (Next-up 1, §18 item 2) — **(1)–(3) hold; (4) not comparable** (11-21 05:45)
