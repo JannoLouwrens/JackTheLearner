@@ -180,12 +180,17 @@ def steer(close: np.ndarray, table: dict):
 
 
 def cell(arm: str, seed: int, after: int = AFTER, cap: int = CAP,
-         table0: dict | None = None) -> dict:
+         table0: dict | None = None, relocate: bool = False) -> dict:
+    """relocate (kind_ruler, 12-02; default off = own_kind byte for byte): on
+    every meal from the first on, starve the body (e = 1e-4, as
+    test_jack_env_layout forces respawns) so the next decision respawns it with
+    every food re-laid (random_layout) - each later meal is a fresh search."""
     from experiments.world_card import Held
     birth = arm in BIRTH_ARMS
-    imprinting = arm in ("live", "live-noext", "yoked", "carried", "carried-yoked")
+    imprinting = arm in ("live", "live-noext", "yoked", "yoked-noext",
+                         "carried", "carried-yoked")
     ext = arm in ("live", "yoked", "carried", "carried-yoked")
-    yoked = arm in ("yoked", "carried-yoked")
+    yoked = arm in ("yoked", "yoked-noext", "carried-yoked")
     w = make_env(seed)
     pol = Held(seed, 8)
     rng = np.random.RandomState(seed * 7919 + 5)
@@ -200,6 +205,9 @@ def cell(arm: str, seed: int, after: int = AFTER, cap: int = CAP,
     hist: list = []
     last, t1, meals_after, deaths = int(info["meals"]), None, 0, 0
     meal_at: list[int] = []
+    meal_item: list[str] = []
+    relocations = 0
+    ate0 = dict(info.get("ate_total", {}))
     steered = imprints = on_food = ext_n = ext_food = 0
     first_imprint = None
     t0, i = time.process_time(), 0
@@ -222,6 +230,11 @@ def cell(arm: str, seed: int, after: int = AFTER, cap: int = CAP,
         last = int(info["meals"])
         if ate:
             meal_at.append(i)
+            at = info.get("ate_total", {})
+            meal_item.append(",".join(k for k in sorted(at) if at[k] > ate0.get(k, 0)))
+            if relocate and not (term or trunc):
+                w.env.w.drives.state.e = 1e-4
+                relocations += 1
             if t1 is None:
                 t1 = i
                 if arm == "told":
@@ -252,6 +265,7 @@ def cell(arm: str, seed: int, after: int = AFTER, cap: int = CAP,
             pol.new_life()
             deaths += 1
             last = int(info["meals"])
+        ate0 = dict(info.get("ate_total", ate0))
         i += 1
     return {"arm": arm, "seed": seed, "t1": t1, "meals_after": meals_after,
             "meals_birth": sum(m < after for m in meal_at),
@@ -259,6 +273,7 @@ def cell(arm: str, seed: int, after: int = AFTER, cap: int = CAP,
             "imprints": imprints, "imprints_on_food": on_food,
             "first_imprint": first_imprint,
             "extinctions": ext_n, "extinctions_of_food": ext_food,
+            "meal_at": meal_at, "meal_item": meal_item, "relocations": relocations,
             "table0": {str(k): v for k, v in sorted((table0 or {}).items())},
             "table": {str(k): v for k, v in sorted(table.items())},
             "cpu_s": round(time.process_time() - t0, 1)}
