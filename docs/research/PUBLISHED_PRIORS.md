@@ -1248,4 +1248,41 @@ Deferred: R2I (A100-days), Director/THICK, R2-Dreamer (only once the eye is pixe
 
 ## 32. Taste as a sense for Jack: what embodied learners do with a gustatory signal, what it costs, and whether it helps foraging over sight and touch (2026-12-02; answers INBOX `RESEARCH:` SESSION 11-28 09:40, the owner's "will he taste"; plan part "Learning to eat", seat Taste, TA.03, M3)
 
-*Skeleton committed at minute 6; sub-agents researching. Long form: `/data/jack-research/taste_1202/`.*
+Long form: `/data/jack-research/taste_1202/` (A agents, B credit, C value, D gaps; PDFs in `pdfs/`, `dl/`). Biology of CTA is already in `FROZEN_VS_PLASTIC.md` §8.4 and is not repeated here.
+
+**Already known** ([V] read in primary text this pass)
+- No published embodied agent we found has a separate taste channel: edibility arrives as colour + reward/energy (Ackley & Littman 1991; MFEC Labyrinth apples/lemons; Animal-AI; Avalon's 10 fruits, no poison; Crafter ripe/unripe) [V except Animal-AI].
+- Stanley, Bryant & Miikkulainen 2003 "dangerous foraging": pain/pleasure inputs fire 20 of 750 steps after eating, look uninformative, must taste one to know; NEAT pop 500: FIXED-weight nets solve 5/5 by gen 350, Hebbian nets only 3/5 in 500 [V]. Evolved one-trial avoidance, immediate signal.
+- Beer & Chiel 2008: an Aplysia-style agent with a delayed "gut" reinforcement input, the nearest published delayed-sickness analogue [V].
+- NetHack: tainted corpses kill 10-19 turns after eating; the 2021 winner (AutoAscend) avoids them by a HAND table (poisonous, acidic, age >= 50 turns); no neural agent reported learning it; GPT-4o (BALROG 2024) "often dies from rotten food" [V].
+- Credit at our delay: gamma^150 = 4.6e-4 at gamma 0.95; with GAE 0.855^150 = 6e-11 [V arithmetic]. RUDDER tabular grid, delay d=100 (reward 150 steps late): 4,147 episodes vs MC 119,568, Q(lambda) 466,531 already at d=40 [V Table A1]. Synthetic Returns: delayed Catch 20/20 at 6e7 steps, IMPALA 13/20 at 2e8 [V]. TVT key-to-door (~450 steps): only TVT learned, ~1e9 steps [V/fig]. Ni et al. 2023: LSTM and transformer both fail at credit length 250 in a few M steps [V].
+- Which cue binds to sickness is species-shaped: rats taste, quail colour (Wilcoxon et al. 1971) [V abstract]; taste POTENTIATES a weak smell/colour cue (Rusiniak 1979; Rowe & Guilford 1996 chicks: colour aversion only with pyrazine) [V abstract/secondary].
+- Positive taste learning: flavour + 16% intragastric glucose -> 74% preference by test 2 in rats (Sclafani) [V snippet]; salt appetite is sodium-specific (Richter 1936) [V secondary].
+- One-trial human CTA: Bernstein 1978, 21% vs 67%/73% chose the paired ice cream (§8.4).
+
+**Candidates**
+1. **Dedicated associator (TA.02's `aversion.py`, seated by test, no arm held).** Store taste traces, bind a later illness to them once, keyed on content. Proven: biology; in agents only as evolved circuits (Stanley) and a 2025 spiking-trace preprint [abstract only]. Ours: 0.983 avoidance after one trial, DQN null ate 196-218 toxic meals at zero discrimination. Weakness: its windows and routing are an innate structure (a declared reflex prior, values learned). Expect: one trial, at any budget.
+2. **Learned return redistribution in the brain (RUDDER / Synthetic Returns / TVT).** Learn which past state predicts the later loss and move the reward there. Proven at 1e7-1e9 steps (Atari, DM Lab). Strength: general, no taste-specific wiring. Weakness: many exposures, not one; fails >= 250 steps in Ni. Expect at 1M decisions: learns only if toxic meals are frequent (hundreds), never one-trial.
+3. **Taste as a trunk input that potentiates the eye (`hindsight_eye` run backwards).** On illness, imprint the colour of what was eaten 30 s ago, gated by the taste trace (Rowe & Guilford). Proven: birds; never in an agent. Expect: only helps where looks differ; useless on plants.py's identical twins.
+
+**What "remember the colour of what I just ate" already covers** (`hindsight_eye.py`, ruling 84): which COLOUR feeds, anchored at the mouth, 8 s back, positive only (.890 of looks at food). It does not cover harm, the 30 s delay, or identical-looking food; it is the quail half of Wilcoxon, the reward half of CTA.
+
+**Ours beside theirs**
+| Setting | published | ours | cost |
+|---|---|---|---|
+| taste channel | none separate; colour + reward | 5-d on ingestion, `plants.py:84-106` | differs; no prior to borrow |
+| delay | NetHack 10-19 turns; Stanley 0; rat 1-6 h | 30 s = 150 decisions, `plants.py:132` | ours longer than any agent result |
+| look of poison | Stanley uninformative; Animal-AI coloured | identical twin, `plants.py:24,111` | taste is the only bit |
+| discount | TVT 0.96 + transport; SR 0.90 + SR | 0.95, no transport, `survival.py:63` | plain RL cannot reach 150 back |
+| living world | n/a | NO taste, NO toxic food, `jack_env.py` | TA.03 has no venue; taste cannot be load-bearing today |
+
+**Known-answer check.** Candidate 2: RUDDER's tabular grid at d=100, ~4,147 episodes vs MC ~119,568 (Table A1), CPU, minutes. Candidate 1: TA.02 is its own check (Bernstein-shaped choice). Candidate 3: none published.
+
+**What the record does NOT answer (worth our compute)**
+- E1 TA.03 in the world he lives in: toxic twin + taste into `jack_env`, taste ablated vs placebo. Predict: taste-off eats toxic at the safe rate; taste-on + associator cuts toxic meals >= 80% (inferred). CPU, one order.
+- E2 Can a learned path replace the fast path? SR-style redistribution on the TA.02 fixture. Predict: >= 100 toxic meals to discriminate, never one; plain PPO at gamma 0.95 zero (DQN null agrees). CPU hours.
+- E3 2x2 look predictive x taste on/off, toxic bites per life. Predict (Rusiniak, Rowe): taste-off fails only when looks are identical; taste-on learns a predictive look faster.
+- E4 Flavour-nutrient preference (taste of the richer food becomes preferred): no agent result; unknown.
+- Nobody has ablated a contact-taste channel against sight-only in an agent. That gap is ours.
+
+**Not verified:** Wilcoxon 1971 numbers; Todd & Miller 1991; Gittleman & Harvey 1980; Animal-AI, Minecraft, XLand, Polyworld food rules (from memory); NetHack Fig. 9 counts; TVT step counts (figure); 2025 CTA spiking model beyond abstract; human flavour-nutrient (fragile: 2017/2020 nulls).
