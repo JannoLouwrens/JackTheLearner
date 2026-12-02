@@ -4995,3 +4995,26 @@ timeout, a watcher never fails over to another backend while its kernel
 is queued or running, and the slot pre-check prints kernels that are
 COMPLETE on Kaggle with no local harvest. No new organ.
 
+## 2026-12-02 13:58 UTC — Director, answers between sittings: rulings
+
+**148. A frozen look that is expected futile is still run when it is free,
+and its fresh seeds are held unread for the primary that can see the
+treatment (J18).** Round 1-L's look 1 read NEEDS_LOOK_2 (p1 0.8376). The
+frozen primary times the first sustained meals; K1 and the baseline are
+one program until K1's first reset at 50k and both crossed before it on
+9 of 10 seeds, so the primary cannot see resets. The effect shows only
+beside (late rate K1 0.906, baseline 0.000), which decides nothing. The
+round is not cut short on a forecast: tranche 2 (seeds 1431–1440, K1 +
+baseline, pin `495a766d`) launches as frozen, behind J34's cells. Because
+a primary written after that beside number was seen may only be judged
+on seeds nobody has seen, tranche 2's files are NOT read by any tool —
+look 2 included, since it prints the beside rate — until a sitting has
+frozen or refused a late-rate primary on those seeds alone; look 2 is
+then read once by its own frozen rule, unchanged. The worker drafts
+`prereg/r1L_late.md`; it does not freeze it (a new primary is not a
+ruling-135 freeze). Until then B's keep stays K1 BY RECORD + J30.
+
+J14's question needed no new rule: ruling 78 applied. A2-v1S-enc misses
+ABOVE at 583.3 / 837.7 on seeds 10–12; seeds 13–14 would have to average
+≤ 420.1 @100K and ≤ 783.5 @200K against a lowest seen seed of 575.9 /
+818.3. The extension is not bought; the miss is named and final at 3.
