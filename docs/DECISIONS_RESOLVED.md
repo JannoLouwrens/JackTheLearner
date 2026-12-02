@@ -4963,8 +4963,11 @@ Ruling 137 says no brain is chosen on visible food alone; J31 drafted the
 dark-eye probe and named an option (`eye_blackout`) nobody has built.
 Four free CPU sessions stand empty. The option is ordered with default =
 today's world, and the draft's VALIDATION row only is fixed in the order
-(keep-heading script, memoryless B+K1, B-mem; D 8/16/32/64; seeds
-2101–2105) so a worker can freeze it under ruling 135. It judges no brain.
+(as the draft words it: J30's sighted cell with the eye dark at rate
+1/500 for D ∈ {8, 16, 32, 64} decisions, memoryless B+K1 against the
+keep-heading script on the same onsets, seeds 2101–2103, 500k) so a worker
+can freeze it under ruling 135. B-mem enters only after its replay is
+chunked and its known-answer row re-passed. It judges no brain.
 Its floor must be able to fail: if memoryless B beats the keep-heading
 script at D ≥ 16, the condition is VOID and returns to a sitting.
 

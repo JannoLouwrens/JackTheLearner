@@ -160,29 +160,37 @@ serves: M3 (stage 2 sized by evidence), M7 · philosophy 1, 3, 4, 6.
 state: 12-02 12:20 (JACK) Chains a/b ended 11-29/30 with 0 units home — a code bug, not the data (`r1_run.resumable` read the record's arm, not the cell key); fixed `2c9b9911` (planted test, mutant caught). Frozen rule/reader/pin untouched.
 state: `j24_launch assemble` put units 2,3,4,6,7,8,9 home: 22/25 runs at 1M. Left: s2002 (980k) + s2013 (960k), relaunched ONCE (units 1 5, worktree at `2c9b9911`).
 
-### J34 — The race's memory condition: build the dark-eye option, time B-mem in his world, run its must-fail floor
+### J34 — The race's memory condition: build the dark-eye option and run its must-fail floor
 part: His brain + His world · stage: 1 (ready-list: "the rule of the race written down") · step: 4 · prior: §6, §9; `prereg/stage2_a_vs_b.md` § memory condition (J31, `5b0b1e73`); rulings 137, 138, 144
 prior: published — Animal-AI L7 lights-out and the passive T-Maze: memoryless agents fall to chance as the dark gap grows, recurrent ones hold (§9: memory rows A 0.65 / 0.59 vs B 0.04 / 0.00). Ours: B-mem REPRODUCES Ni's row (−172.63, twin −1490); nothing with memory has run in his world.
 **Why.** Ruling 137: no brain is chosen on visible food alone. J31 drafted
 the condition and named an option nobody has built; four CPU sessions
 stand empty.
-**Ruled (144) — fixed here:** option `eye_blackout=D` in `jack_env.py`
-(default None = today's world, byte-identical): food is seen, then the
-eye reads dark for D decisions, exactly as J31's draft words it. Row =
-the draft's VALIDATION row only (no brain is judged): arms keep-heading
-script, memoryless B+K1, B-mem; D ∈ {8, 16, 32, 64}; seeds 2101–2105;
-length and score as the draft says. **Floor that must hold: memoryless B
-does not beat the keep-heading script at D ≥ 16; if it does the condition
-is VOID** and goes back to a sitting.
-**Do.** (1) Build the option + planted tests (default byte-identical on
-r1L's lock inputs; with D set the eye rows are dark for exactly D
-decisions; a mutant that never darkens is caught). (2) Keep-heading
-script on the box (< 15 CPU-min) at each D — its score is the floor's
-number. (3) B-mem is a NEW learner shape in his world: timing cell on one
-Kaggle CPU kernel (ruling 99), kernels and hours into the draft. (4)
-`prereg/memory_floor.md` from the lines above + the prior; freeze under
-ruling 135 (INBOX line, 3 hours); launch self-advancing chains.
-branches: the draft's wording does not determine when the dark starts → take the Animal-AI form (dark from the first decision after food is first in view) and say so in the prereg. · timing says the row exceeds 60 kernel-h → drop D = 64 first, then seeds to 3; say so before freezing. · B-mem cannot run in his world without a change to the learner → name the change, run arms 1–2 only, INBOX.
+**Ruled (144) — fixed here, from the draft's own § "The form" (l. 173–216):**
+option `eye_blackout=(ρ, D set)` in `jack_env.py`, default `None` =
+today's world byte for byte; at rate ρ a decision every eye channel reads
+its no-hit value for D decisions, D drawn from the set; needs, proprio,
+touch and mouth stay on. The draft's ONE validation row, no brain judged:
+J30's sighted cell (B + K1, `paint="kind"`, `eye="bins16"`,
+`terminal_obs="dying"`) with `eye_blackout=(1/500, (8, 16, 32, 64))`,
+seeds 2101–2103, 500k decisions; score and late-half read exactly as the
+draft's § Score; `keep-heading` (repeat the last lit action) replayed on
+the same frozen onsets. **Floor that must hold: memoryless B does not beat
+keep-heading at D ≥ 16 (per-run means); if it does the form is VOID** and
+returns to a sitting before any race seed.
+**Do.** (1) Build the option + planted tests (default equals today's
+stream on r1L's lock inputs; with it set the eye is dark for exactly D
+decisions and nothing else changes; a mutant that never darkens is
+caught). (2) The keep-heading replay and the scorer, with a planted case
+each way (a scripted "memory" agent beats the floor; a random one does
+not). (3) `prereg/memory_floor.md` from the lines above + the prior;
+freeze under ruling 135 (INBOX line, 3 hours); launch as J30's cells were
+(same learner shape → J30 is the timing cell; ≈ 3 kernels × 6.5 h),
+self-advancing, `JACK_WATCHER=cpu`. (4) Beside, text + box only: B-mem
+cannot enter until its replay is chunked (stored state + burn-in, R2D2
+40 of 80, §6) — build that as an option whose default is today's B-mem,
+planted test, and PRICE the B-7 re-run it then owes; do not launch it.
+branches: the blackout changes J30's cell at ρ = 0 in any byte → the option is wrong, fix before freezing. · memoryless B beats the floor → VOID, written; INBOX first line; nothing re-drawn by a worker. · B ties the floor (the predicted result) → the form stands; write the measured gap and the share §8 needs into the draft's OPEN line. · a kernel dies → relaunch once from its last whole carry.
 serves: M3, M6 (memory) · philosophy 3, 4, 7.
 **done when:** the option is in with its tests, the floor row is frozen and its chains run with paths in a state line.
 
