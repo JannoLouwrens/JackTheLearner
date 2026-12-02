@@ -1,9 +1,9 @@
 # memory_floor — can sight-free motion beat the dark-eye probe? (J34 (3))
 
-**STATUS: DRAFT 2026-12-02 (JACK, ORDERS J34 (3), ruling 144). Freeze under
-ruling 135: freeze-intent INBOX line posted with this draft; freezes ≥ 3 h
-later, unanswered, ONLY once every "build owed" below is BUILT with its
-planted test. Until then nothing here binds.**
+**STATUS: FROZEN 2026-12-02 20:16 UTC (JACK, ORDERS J34 (3), ruling 135):
+freeze-intent INBOX line posted 17:15 with the draft (`c560ae16`), unanswered
+3 h; all three builds owed BUILT with planted tests (`1e4ba872`). Nothing
+below is moved after this line (ruling 114).**
 
 This is the ONE validation row of stage 2's memory condition
 (`stage2_a_vs_b.md` § "The race world's memory condition", ruling 137). It
