@@ -73,17 +73,29 @@ gap(run, D) = B's late-half mean − keep-heading's late-half mean.
   is home; 1 of 3 home → no verdict.
 
 ## Builds owed before freezing (each with a planted test)
-1. The race runner's hook: `j24_launch` variant `memfloor` (own folder
-   `/data/jack-logs/memory_floor/`) that trains the J30 cell with the option
-   on, runs the `DarkScorer` on the brain env and the keep-heading shadow
-   env beside it, and writes both scorers' rows into the carry (bit-equal
-   across segments, as `tests/test_j24_chain.py`).
-2. Which act the shadow uses while lit — `OPEN:` deterministic predict vs
-   the same stochastic draw the brain trains on; the test must show the
-   shadow's lit actions equal the brain policy's on identical obs.
-3. Cost: the shadow adds one env step + one policy forward a decision.
-   `OPEN:` measured ratio on a 2k-decision probe; J30's 6.5 h a 500k cell
-   × that ratio = the kernel-h line, ≤ 7.5 h segments.
+1. BUILT 12-02 (J34, `tests/test_memfloor_chain.py`): `j24_launch --variant
+   memfloor` (arm `MF-bins16` = `pilot_b2.PILOT_MF_ARMS`, B20-bins16's settings
+   with resets 50k..450k + `eye_blackout`; folder
+   `/data/jack-logs/memory_floor/chains`). `j24_chain` runs the `DarkScorer`
+   on the brain env and steps the keep-heading shadow once per brain step in
+   an SB3 callback; both scorers, the shadow env and its state are carried in
+   `memfloor.pkl` (a carry without it is REFUSED). Test PASS: unbroken ==
+   carried in 3 new-process segments (both scorers' rows, lives, actor
+   weights); the shadow is inert (same actor + lives as a no-op callback).
+2. CHOSEN 12-02: the shadow's lit act is the brain's OWN stochastic draw
+   (`predict(deterministic=False)`: with use_sde sbx samples with the held
+   `noise_key` and does not split it; the runner refuses a non-sde learner).
+   Why not the deterministic mean: it hands keep-heading a cleaner heading
+   than B ever had — a stronger floor, i.e. a looser must-fail control. Test:
+   on every post-warm-up step the shadow's act on the brain's obs equals the
+   brain's action exactly; the deterministic mutant is caught.
+3. MEASURED 12-02: 1,920 decisions, seed 951, warm-up 150, with vs without
+   the shadow (no-op callback): 111.2 vs 93.9 CPU-s -> ratio 1.18
+   (`/data/jack-logs/memory_floor/cost_probe_{mf,noop}.json`). The probe's
+   blackout is dense (1/30), so it skips more shadow forwards than 1/500
+   will: a lower bound. J30's 6.5 h a 500k cell x 1.18 = 7.7 h > the 7.5 h
+   segment cap -> each cell runs as 2 self-advancing segments (the runner
+   cuts and carries on the deadline); ~23 CPU kernel-h for the row.
 
 ## Not claimed
 Nothing about any brain's memory. A STANDS says only that the floor is not

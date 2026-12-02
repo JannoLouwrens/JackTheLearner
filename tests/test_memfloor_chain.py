@@ -7,6 +7,9 @@
              the memfloor callback replaced by a no-op has equal actor
              weights and lives.
   planted    a carry whose memfloor.pkl is deleted is REFUSED.
+  lit act    (build 2) on EVERY step, the shadow's lit act applied to the
+             brain's own obs equals the action the brain took; the mutant
+             (deterministic mean) is caught.
 
 Short runs (T 960 = 5 chunks of 192, warm-up 150, smoke seed 951 — never
 2101-2103), with the blackout made dense (rho 1/30, D 8/16) so windows occur;
@@ -29,7 +32,7 @@ ARM = "MF-bins16"
 
 
 def _child(argv):
-    """child <carry> <max_chunks|-> <out> [noop]"""
+    """child <carry> <max_chunks|-> <out> [noop|check|det]"""
     from experiments import pilot_b as pb
     pb.WARMUP, pb.TRACE_EVERY = WARM, TRACE
     from experiments import pilot_b2, j24_chain
@@ -42,6 +45,9 @@ def _child(argv):
             def _on_step(self):
                 return True
         j24_chain._mf_callback = lambda *a: Noop()
+    if argv[4:] in (["check"], ["det"]):
+        j24_chain.MF_CHECK_LIT = True
+        j24_chain.MF_LIT_DETERMINISTIC = argv[4:] == ["det"]
     import sbx
     keep, orig = {}, sbx.SAC.learn
 
@@ -96,12 +102,17 @@ def main():
     print("identity (unbroken == carried 3 segments):", "PASS" if ok_id else "FAIL")
     ok_inert = u["_actor"] == n["_actor"] and _strip(u)["lives"] == _strip(n)["lives"]
     print("inert (no-op callback: same actor + lives):", "PASS" if ok_inert else "FAIL")
+    k = _seg(work / "ck", "-", work / "k.json", "check")["memfloor"]["lit_check"]
+    m = _seg(work / "cd", "-", work / "d.json", "det")["memfloor"]["lit_check"]
+    ok_lit = k[0] == T - WARM and k[1] == k[0] and m[1] < m[0]
+    print(f"lit act: shadow == brain's action {k[1]}/{k[0]}; deterministic mutant "
+          f"{m[1]}/{m[0]}:", "PASS" if ok_lit else "FAIL")
     (work / "cm" / "memfloor.pkl").unlink()
     p = _seg(work / "cm", "-", work / "m.json", ok=False)
     ok_ref = p.returncode != 0 and "memfloor.pkl" in p.stderr
     print("planted (carry without memfloor.pkl refused):", "PASS" if ok_ref else "FAIL")
     shutil.rmtree(work, ignore_errors=True)
-    assert ok_id and ok_inert and ok_ref
+    assert ok_id and ok_inert and ok_ref and ok_lit
     print("PASS")
 
 

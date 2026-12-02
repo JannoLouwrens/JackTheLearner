@@ -44,6 +44,22 @@ B20_ONLY = ("B20-bins16", "B20-bins16-blind")
 MF_ONLY = ("MF-bins16",)
 CARRIED_ARMS = J24_ONLY + J24K1_ONLY + B20_ONLY + MF_ONLY
 MF_FILE = "memfloor.pkl"
+# The shadow's lit act (memory_floor.md build 2, OPEN -> chosen 12-02): the
+# brain's OWN stochastic draw. With use_sde, sbx samples with the policy's
+# held `noise_key` and a stochastic predict does not split it, so on the same
+# obs the shadow acts exactly as the brain acts (the test checks it on every
+# step, and catches the deterministic mean as a mutant). The deterministic
+# mean would hand keep-heading a cleaner heading than B ever had: a stronger
+# floor, i.e. a looser must-fail control.
+MF_LIT_DETERMINISTIC = False      # tests only (the mutant)
+MF_CHECK_LIT = False              # tests only
+MF_LIT_ATOL = 0.0                # exact: measured max |diff| 0.0 over 810 steps
+
+
+def _mf_lit_act(model, norm_obs):
+    import numpy as np
+    return np.asarray(model.predict(norm_obs, deterministic=MF_LIT_DETERMINISTIC)[0][0],
+                      dtype=np.float32)
 
 
 def _mf_fresh(world, seed: int) -> dict:
@@ -57,11 +73,14 @@ def _mf_fresh(world, seed: int) -> dict:
 
 def _mf_callback(model, venv, st: dict):
     """Per brain step: score the brain env, then step the keep-heading shadow
-    once (lit: the brain's CURRENT deterministic policy on the shadow obs,
-    normalised by the brain's normaliser without updating it; dark: the last
-    lit action). Touches no learner state, no replay, no RNG key."""
+    once (lit: `_mf_lit_act` on the shadow obs, normalised by the brain's
+    normaliser without updating it; dark: the last lit action). Touches no
+    learner state, no replay, no RNG key (tests/test_memfloor_chain.py)."""
     import numpy as np
     from stable_baselines3.common.callbacks import BaseCallback
+    if not getattr(model.policy, "use_sde", False):
+        raise rr.Refused("j24_chain: memfloor's shadow needs use_sde (a plain-SAC "
+                         "stochastic predict would split the brain's key)")
 
     class MF(BaseCallback):
         def _on_training_start(self):
@@ -70,14 +89,24 @@ def _mf_callback(model, venv, st: dict):
 
         def _on_step(self):
             info, done = self.locals["infos"][0], bool(self.locals["dones"][0])
+            # tests: the shadow's act on the brain's obs (warm-up acts are random)
+            if MF_CHECK_LIT and model.num_timesteps > model.learning_starts:
+                # SB3 stores new_obs into _last_obs AFTER on_step: here it is
+                # still the obs the brain's action was chosen from
+                got = _mf_lit_act(model, model._last_obs)
+                ck = st.setdefault("lit_check", [0, 0, 0.0])
+                dif = float(np.max(np.abs(got - np.asarray(self.locals["actions"][0],
+                                                           dtype=np.float32))))
+                ck[0] += 1
+                ck[1] += int(dif <= MF_LIT_ATOL)
+                ck[2] = max(ck[2], dif)
             st["bs"].step(model.env.envs[0].unwrapped, st["bprev"], None, done, info)
             st["bprev"] = np.array(venv.get_original_obs()[0], copy=True)
             sh = st["shadow"]
             if st["sdark"] and st["kh_last"] is not None:
                 a = st["kh_last"]
             else:
-                a = np.asarray(model.predict(venv.normalize_obs(st["sobs"][None]),
-                                             deterministic=True)[0][0], dtype=np.float32)
+                a = _mf_lit_act(model, venv.normalize_obs(st["sobs"][None]))
                 st["kh_last"] = a
             o2, _r, term, trunc, sinfo = sh.step(a)
             sdone = bool(term or trunc)
@@ -99,7 +128,9 @@ def _mf_record(st: dict, T: int) -> dict:
         out[name] = {"rows": sc.rows, "unseen": sc.unseen, "cut": sc.cut,
                      "touching": sc.touching, "late": late_means(sc.rows, T)}
     out["compare"] = compare(out["brain"]["late"], out["keep_heading"]["late"])
-    out["shadow_lit_act"] = "deterministic"
+    out["shadow_lit_act"] = "deterministic" if MF_LIT_DETERMINISTIC else "brain_stochastic"
+    if "lit_check" in st:
+        out["lit_check"] = list(st["lit_check"])
     return json.loads(json.dumps(out, default=float))
 
 
