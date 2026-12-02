@@ -1177,3 +1177,8 @@ Frozen before any seed (rulings 33, 70, 106). N7-kws stays VOID; this is the one
 - Late meals a life (lives starting ≥ 250k), sighted / blind / shuffled-bin: s941 32.03 / 3.43 / 2.59 · s942 17.74 / 4.84 / 1.78 · s943 32.45 / 1.75 / 2.70; means **27.41** / 3.34 / 2.36 → above both 3/3, 27.41 ≥ 6.68 → **EATS**.
 - Beside it, unchanged: J24 (same eye, world, seeds, twins, plain SAC) 0.229 / 0.887 / 2.338 → NOT SHOWN AT 500k. The one difference is the resets — the record's cure for a learner that stops learning (Nikishin 2022; Nauman 2024) reproduces its direction here.
 - Debts: 500k only; the blind twin also climbs late (2.6–8.0 meals a life by 450k); per-geom paint untested (ruling 111). Window table and touch counts: `WORLD_CARD.md` § J30.
+
+## Row J32 — his world: brain B + K1 still eats at 1M on the kind eye, 20 seeds: **HOLDS** (12-02, Kaggle CPU chains b20; read ONCE `pilot_b20_read` at pin `01d1857a`)
+- Not a record row (no published small agent still improving at the end of a long life, §20): his own known answer, frozen bar "≥ 15 of 20 seeds end above twice the blind-twin mean", read once.
+- Late meals a life (start ≥ 500k): sighted 33.20 ± 3.29 (25.89–39.10); blind twin mean 9.09 → bar 18.17; **20/20 above** (share 1.00, CI 0.83–1.00) → **HOLDS**. n a arm for 80 % power at worse-arm 0.7 / 0.6 / 0.5: 21 / 13 / 10 (from the point 1.00; larger from the CI floor).
+- Debts: the blind twin climbs to 1M (9.40 late, 13.0 last window); last-window dip probably censoring, unmeasured; per-geom paint untested (ruling 111). Windows: `WORLD_CARD.md` § J32.

@@ -331,6 +331,7 @@ never fewer runs (§8).
 | 11 | B-mem core: Ni's LSTM-128 vs GRU-256 (Settings) | race both on `B-7` (velocity-only Pendulum, 4 seeds, 51k) — the GRU arm only; LSTM is home | 1 Kaggle CPU kernel | a free session |
 | 12 | B-mem in his world: chunked stored-state replay + burn-in (Memory condition) | build it, re-pass `B-7` with chunk 64 / burn-in 32 on the same frozen band | 1 kernel after build | the build |
 | 13 | ρ and the "holds the dark" share (Memory condition) | the validation row: J30's cell + `eye_blackout`, memoryless B vs keep-heading, 3 seeds × 500k | ≈ 20 kernel-h | `eye_blackout` built + its default test |
+| 14 | n a arm for the B side (Seeds) | **ANSWERED by J32 12-02 (HOLDS, 20/20, share 1.00, CI 0.83–1.00):** 80 % power, exact Boschloo 0.05 — worse arm 0.7 → 21, 0.6 → 13, 0.5 → 10 a arm, computed from the point 1.00 (larger from the CI floor 0.83 — the sitting picks which); B arm at 1M ≈ 4.4–5 Kaggle CPU kernel-h a run (pilot_b20 § Compute: 25 runs ≈ 110–125 kernel-h) → 10 / 13 / 21 runs ≈ 45–50 / 57–65 / 92–105 kernel-h | read | sitting |
 
 Rows 1–3 above are closed (1 MISSES, 2 unmeasured — fp16 crashed, fp32
 stands; 3 DONE). Cheapest first: 10, 8 (text), 6 (box), then 11, 12, 13.
