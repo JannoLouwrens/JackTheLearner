@@ -49,6 +49,20 @@ apparatus (re-registration, reason in the commit): score only foods that are
 edible at onset (respawn timer passed), and normalise by the reachable
 distance: (d0 - d_end) / min(d0 - r_contact, v*D) with v and r_contact
 measured on this world and frozen in the prereg.
+CORRECTION: the 0.021 m/step above averaged in steps parked against the
+cooling food; homing on an EDIBLE food closes 0.0635 m/step (median).
+
+RESULT after re-registration (2026-12-02 ~18:30, box, jack-std, nice 19,
+T = 4000, 127 CPU-s; scorer = edible-only targets, score = min(1, (d0 -
+d_end) / min(d0 - R_CONTACT, V_STEP*D)), V_STEP 0.0635, R_CONTACT 0.679;
+home() targets the nearest edible food; MARGIN 0.3 unchanged): PASS.
+Windows memory 51 / random 62 / kh 60 (unseen 17/6/8, cut 0, touching 0).
+D 8/16/32: memory 0.895 / 0.783 / 0.722 (n 21/16/14), random 0.105 /
+-0.038 / 0.078, keep-heading -0.043 / -0.049 / -0.118 (n 23/17/20).
+(a) gaps +0.94 / +0.83 / +0.84; (b) random-KH +0.15 / +0.01 / +0.20 (< 0.3,
+but the reach normaliser does lift random off zero — the floor margin a
+prereg freezes must sit above this); (c) 50 common onsets, D equal; (e)
+mutant caught.
 """
 import math
 import sys
@@ -56,7 +70,7 @@ import sys
 import numpy as np
 
 from experiments.jack_env import JackEnv
-from experiments.memory_floor import (keep_heading_act, late_means,
+from experiments.memory_floor import (edible, keep_heading_act, late_means,
                                       root_xy, food_xy_named, run_one)
 from experiments.tests.test_jack_env_blackout import cell_kw
 
@@ -83,6 +97,7 @@ def home(obs, env):
     from experiments.fast_sim import body_yaw
     p = root_xy(env)
     foods = food_xy_named(env)
+    foods = {n: f for n, f in foods.items() if edible(env, n)} or foods
     q = min(foods.values(), key=lambda f: np.linalg.norm(f - p))
     v = (q - p) / max(np.linalg.norm(q - p), 1e-6)
     y = body_yaw(env.w)
@@ -116,6 +131,7 @@ def main():
            (("memory", mem), ("random", rnd), ("kh", kh))}
     for k, sc in (("memory", mem), ("random", rnd), ("kh", kh)):
         print(k, "windows", len(sc.rows), "unseen", sc.unseen, "cut", sc.cut,
+              "touching", sc.touching,
               {d: (v["n"], round(v["mean"], 3)) for d, v in res[k].items()})
     for d in BO[1]:
         m, r, k = (res[a].get(d, {"n": 0, "mean": math.nan}) for a in ("memory", "random", "kh"))

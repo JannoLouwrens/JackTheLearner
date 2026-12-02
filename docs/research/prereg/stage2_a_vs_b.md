@@ -185,6 +185,18 @@ the default equals today's stream comes with it).
 closed to THAT food over the dark window, divided by its onset distance
 (1 = reached it in the dark; ≤ 0 = moved away). Per run, the mean over
 blackouts in the LATE half (ruling 65), by D.
+RE-REGISTERED 12-02 (J34 (2), before any brain was scored; the planted
+perfect-memory script FAILED to clear the floor on the text above BY
+CONSTRUCTION, `2edd12bb`): (i) the target is the nearest floor food
+EDIBLE at onset — an eaten food stays put on its 66.9 s cooldown, so the
+old text counted a food the body was touching and could not eat; (ii)
+score = min(1, (d0 − d_end) / min(d0 − R_CONTACT, V_STEP·D)) — the share
+of the distance the body COULD close in D decisions, not of d0 (the body
+closes ~0.06 m a decision; keep-heading's windows open ~5 m out, so the
+raw share caps a perfect memory near 0.1–0.4). d0 ≤ R_CONTACT is not
+scored. V_STEP 0.0635 m and R_CONTACT 0.679 m are measured medians on
+J30's sighted cell (seeds 2101–2103, `experiments/memory_floor.py`),
+FROZEN; the raw share is kept on every row beside it.
 
 **The floor that must not be beaten by sight-free motion (the must-fail
 control).** `keep-heading`: a script with no memory that, from the dark
