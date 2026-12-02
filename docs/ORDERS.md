@@ -240,6 +240,8 @@ on/off): the same.
 branches: #6's traces differ → that is a finding against every carried run: INBOX first line, name the first differing step; do not touch the reads. · a check's wording needs a run > 15 CPU-min → price it, do not launch.
 serves: PLAN stage 1 "the harness passes its own checks" · philosophy 4, 5.
 **done when:** `HARNESS_CHECKS.md` reads 11 of 13 or better, with #2 and #9 paid or priced.
+state: 12-02 18:55 (JACK) **HARNESS_CHECKS reads 12 of 13 PASS + #2 PRICED → done-when met.** #6 PASS: carry identity re-run at the runs' own pins — r1L `495a766d` 13/13 (7 arms incl. K1 reset + death after a load; 4 planted broken carries differ), j24_chain at J32's `01d1857a` and HEAD ALL PASS; short cells only (T 576), said in the row. #9 PASS: trace on/off byte-identical lives (control differs) 3/3 at HEAD + memfloor inert.
+state: #2 NOT payable from home runs: r1L lr0 has 2 runs (crossed 0/2 vs K1 10/10), compare_looks needs 10; J32 blind twins are not lr 0. Row that pays: E-food-lr0 s1423–1430 at `495a766d`, 2 kernels × ~16 h ≈ 32 kernel-h, look 1 ONCE — not launched (Director's to seat). Worktrees /data/jack-logs/wt_r1L_495a, wt_b20_01d1 (removable).
 
 **J31 (stage 2's rule, DRAFT `5b0b1e73`) is not an order today:** it is
 frozen at a sitting once J18's keep, J14's gate 2, J32's n and J34's
