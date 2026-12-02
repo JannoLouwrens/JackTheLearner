@@ -19,6 +19,7 @@ Short runs (T 576 = 3 chunks of 192, warm-up 150, trace window 64, smoke seed
 
     taskset -c 3 nice -n 19 /data/venvs/jack-std/bin/python tests/test_j24_chain.py
 """
+import contextlib
 import json
 import subprocess
 import sys
@@ -100,6 +101,14 @@ def _strip(rec):
     return r
 
 
+@contextlib.contextmanager
+def _scratch(prefix):
+    """A /data/tmp work dir removed on exit, pass or fail: each run's carries are
+    ~200 MB and four leaked runs held 852 MB of a /data under its floor (12-02)."""
+    with tempfile.TemporaryDirectory(prefix=prefix, dir="/data/tmp" if Path("/data/tmp").is_dir() else None) as d:
+        yield Path(d)
+
+
 def _carried(work, arm, *plant):
     tag = arm + "".join("_" + p for p in plant)
     d = work / f"carry_{tag}"
@@ -111,44 +120,44 @@ def _carried(work, arm, *plant):
 
 
 def test_identity_and_planted():
-    work = Path(tempfile.mkdtemp(prefix="j24chain_", dir="/data/tmp" if Path("/data/tmp").is_dir() else None))
-    for arm in ARMS:
-        u = _seg("unbroken", arm, SEED, "-", "-", work / f"u_{arm}.json")
-        c = _carried(work, arm)
-        assert u["decisions"] == c["decisions"] == T, arm
-        assert len(c["segments"]) == 3 and c["segments"][1]["resumed_from"], arm
-        assert _strip(u) == _strip(c), f"{arm}: carried cell is not the unbroken one"
-        assert u["_actor"] == c["_actor"], f"{arm}: actor weights differ"
-        print(f"identity {arm}: {len(u['lives'])} lives, {len(u.get('trace', []))} trace rows",
-              flush=True)
-    p = _carried(work, "K-bins16-shuffled", "no_norm")
-    u = json.loads((work / "u_K-bins16-shuffled.json").read_text())
-    assert u["_actor"] != p["_actor"], "planted: dropping the normaliser changed nothing"
-    print("planted no_norm differs", flush=True)
+    with _scratch("j24chain_") as work:
+        for arm in ARMS:
+            u = _seg("unbroken", arm, SEED, "-", "-", work / f"u_{arm}.json")
+            c = _carried(work, arm)
+            assert u["decisions"] == c["decisions"] == T, arm
+            assert len(c["segments"]) == 3 and c["segments"][1]["resumed_from"], arm
+            assert _strip(u) == _strip(c), f"{arm}: carried cell is not the unbroken one"
+            assert u["_actor"] == c["_actor"], f"{arm}: actor weights differ"
+            print(f"identity {arm}: {len(u['lives'])} lives, {len(u.get('trace', []))} trace rows",
+                  flush=True)
+        p = _carried(work, "K-bins16-shuffled", "no_norm")
+        u = json.loads((work / "u_K-bins16-shuffled.json").read_text())
+        assert u["_actor"] != p["_actor"], "planted: dropping the normaliser changed nothing"
+        print("planted no_norm differs", flush=True)
 
 
 def test_k1_identity_and_planted():
-    work = Path(tempfile.mkdtemp(prefix="j24k1chain_", dir="/data/tmp" if Path("/data/tmp").is_dir() else None))
-    arm = "K1-bins16-shuffled"
-    u = _seg("unbroken", arm, SEED, "-", "-", work / f"u_{arm}.json")
-    c = _carried(work, arm)
-    assert u["param_resets"] == c["param_resets"] == K1_SHORT, (u.get("param_resets"), c.get("param_resets"))
-    assert u["param_resets_done"] == c["param_resets_done"] == 3
-    assert _strip(u) == _strip(c), f"{arm}: carried K1 cell is not the unbroken one"
-    assert u["_actor"] == c["_actor"], f"{arm}: K1 actor weights differ"
-    print(f"identity {arm}: {len(u['lives'])} lives, resets done 3 in both", flush=True)
-    k = _seg("unbroken", "K-bins16-shuffled", SEED, "-", "-", work / "u_K.json")
-    assert k["_actor"] != u["_actor"], "planted: K1's resets changed nothing"
-    d = work / "carry_tamper"
-    _seg("carried", arm, SEED, d, 1, work / "t_0.json")
-    m = json.loads((d / "carry.json").read_text())
-    assert m["param_resets_done"] == 1, m.get("param_resets_done")
-    m["param_resets_done"] = 0
-    (d / "carry.json").write_text(json.dumps(m) + "\n")
-    p = subprocess.run([sys.executable, __file__, "child", "carried", arm, str(SEED), str(d),
-                        "-", str(work / "t_1.json")], cwd=REPO, capture_output=True, text=True)
-    assert p.returncode != 0 and "lost its reset schedule" in p.stderr, p.stderr[-800:]
-    print("planted: K differs from K1; a rewritten reset count is refused", flush=True)
+    with _scratch("j24k1chain_") as work:
+        arm = "K1-bins16-shuffled"
+        u = _seg("unbroken", arm, SEED, "-", "-", work / f"u_{arm}.json")
+        c = _carried(work, arm)
+        assert u["param_resets"] == c["param_resets"] == K1_SHORT, (u.get("param_resets"), c.get("param_resets"))
+        assert u["param_resets_done"] == c["param_resets_done"] == 3
+        assert _strip(u) == _strip(c), f"{arm}: carried K1 cell is not the unbroken one"
+        assert u["_actor"] == c["_actor"], f"{arm}: K1 actor weights differ"
+        print(f"identity {arm}: {len(u['lives'])} lives, resets done 3 in both", flush=True)
+        k = _seg("unbroken", "K-bins16-shuffled", SEED, "-", "-", work / "u_K.json")
+        assert k["_actor"] != u["_actor"], "planted: K1's resets changed nothing"
+        d = work / "carry_tamper"
+        _seg("carried", arm, SEED, d, 1, work / "t_0.json")
+        m = json.loads((d / "carry.json").read_text())
+        assert m["param_resets_done"] == 1, m.get("param_resets_done")
+        m["param_resets_done"] = 0
+        (d / "carry.json").write_text(json.dumps(m) + "\n")
+        p = subprocess.run([sys.executable, __file__, "child", "carried", arm, str(SEED), str(d),
+                            "-", str(work / "t_1.json")], cwd=REPO, capture_output=True, text=True)
+        assert p.returncode != 0 and "lost its reset schedule" in p.stderr, p.stderr[-800:]
+        print("planted: K differs from K1; a rewritten reset count is refused", flush=True)
 
 
 def test_refusals():

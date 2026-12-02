@@ -4397,3 +4397,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
   Philosophy served: 3 (the race's memory condition gets its must-fail floor measured before any brain is chosen on visible food alone) and 4 (a control that can fail, frozen before its first seed).
 - 2026-12-02 20:31 · JACK · J33 (2) (J18 tranche 2 + J34 floor running on Kaggle, unread; C3/C4 still QUEUED 40 min while the 3 later floor kernels RUN — watchers alive; J14/J32/J35 done) · /data was back at 18 GB, so the body's jax check ran in a scratch venv (1.5 GB, removed after): `jax.device_put_replicated` works on jax 0.7.2/0.8.3/0.9.2, raises on 0.10.0/0.10.2/0.12.1; brax 0.14.2's PPO + playground 0.2.0 import and WalkerWalk loads on every version. Pinned the newest passing (jax 0.9.2 + brax 0.14.2 + playground 0.2.0, mujoco/mjx 4.1.0, flax 0.12.6) in `mjx_timing.py`'s preamble with a planted test that an unpinned-jax mutant fails (`52d4a1a7`). Re-ran the cell once on Kaggle (`jack-ladder-1796243409`, 20:30, 0.5 h est) from worktree `/data/wt/jack-j33-mjx`. §29 updated.
   Philosophy served: 4 (a failure fixed, not filed — the body cell's death traced to an unpinned dependency and re-run) and 6 (W48's expiring free GPU spent on the body's venue before Saturday).
+
+## 2026-12-02 21:35 · SYSTEM
+- No open SYSTEM order advanceable (S20 waits on J18's read, S17 on a real Colab submit); took the INBOX /data leak.
+- `tests/test_j24_chain.py`: work dirs via `_scratch()` (TemporaryDirectory) — removed pass or fail; K1 test re-run 3.5 min, PASS, 0 dirs left.
+- `scripts/tmp_reaper.sh`: skips /data/tmp/gpu (its own reaper keeps outputs with no copy; the generic one would have rm'd it whole).
+- /data 18 GB free; 5.2 GB of 11-25/11-28 DreamerV3 checkpoints held in /data/tmp/gpu — asked the Director keep/drop in INBOX.

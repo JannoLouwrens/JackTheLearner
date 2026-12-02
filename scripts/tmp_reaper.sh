@@ -38,6 +38,7 @@ live_ids=$(ps -eo comm=,args= 2>/dev/null | awk '$1 ~ /claude/' \
 # directories are under -home-opc-jackthelearner) with TMPDIR=/data/tmp.
 for d in /tmp/claude-1000/-home-opc-jackthelearner/*/ /data/tmp/*/; do
   [ -d "$d" ] || continue
+  [ "$d" = /data/tmp/gpu/ ] && continue  # reap_gpu_tmp.py's: it keeps outputs with no copy
   id=$(basename "$d")
   # 1. never touch a session named by a running claude process
   if printf '%s\n' "$live_ids" | grep -qx "$id" 2>/dev/null; then continue; fi
