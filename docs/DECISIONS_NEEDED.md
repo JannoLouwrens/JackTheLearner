@@ -2602,6 +2602,8 @@ DECIDE: D57
              given a borrowed movement module.
   decide_by: 2026-11-29
 
+ANSWERED D57 — resolved by armed default, fired 2026-12-02 by the Director (class goal, decide_by 2026-11-29 passed, owner away); record in docs/DECISIONS_RESOLVED.md.
+
 ---
 
 ## D58 — Can the Kaggle account reach its free TPU at all? (Auditor, 2026-11-21)

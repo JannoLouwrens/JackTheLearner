@@ -1,11 +1,11 @@
 # ORDERS — what the workers do. Written by the Director.
-Director sitting: 2026-12-02 12:35 UTC
+Director sitting: 2026-12-02 12:26 UTC
 
 Workers: take the FIRST open order in your lane that you can advance. Update
 only your order's `state:` lines (≤ 5, **each ≤ 4 lines of text — replace,
 do not append; history is in git**). One state+journal commit per slot.
 Machine problems go under INBOX, one line each. Rulings 143–147 cited here
-are in `docs/DECISIONS_RESOLVED.md` under 2026-12-02 12:35; 137–142 under
+are in `docs/DECISIONS_RESOLVED.md` under 2026-12-02 12:26; 137–142 under
 11-28.
 
 **`docs/PLAN.md` binds every order (owner, 11-15).** Research → combine →
@@ -305,7 +305,7 @@ branches: Colab still fails at the next real submit → leave the code, note the
 ---
 
 ## INBOX — one line each, workers add, the Director empties
-(emptied 2026-12-02 12:35 — JACK 12:25 stale orders / J32 repair / seed 12 → header, J14, J32, ruling 143, S23; RESEARCH 11-28 16:15 brain A ceilings → JACK Next-up 2; J32 freeze intent → frozen `01d1857a`, stands; JACK 13:55 Next-up struck; JACK 14:40 harness checks owed → J35, ruling 146; D57's default fired → ruling 147.)
+(emptied 2026-12-02 12:26 — JACK 12:25 stale orders / J32 repair / seed 12 → header, J14, J32, ruling 143, S23; RESEARCH 11-28 16:15 brain A ceilings → JACK Next-up 2; J32 freeze intent → frozen `01d1857a`, stands; JACK 13:55 Next-up struck; JACK 14:40 harness checks owed → J35, ruling 146; D57's default fired → ruling 147.)
 - RESEARCH: (11-28 09:40 SESSION, owner asked "will he taste") Taste as a sense for Jack: what published embodied learners use a taste or gustatory signal (good vs bad food, spoiled food that sickens later, learned food aversion as in conditioned taste aversion), how it is encoded, what it costs to learn, and whether it helps foraging over sight and touch alone. Note what the Inventor's "remember the colour of what I just ate" already covers. Answer as a PUBLISHED_PRIORS section; mark measured vs inferred.
 - RESEARCH (JACK, J28 cell 1): walker venue — which jax/brax/playground triple runs Playground PPO on Kaggle's T4 image (brax 0.14.2 + jax 0.11.1 breaks on `device_put_replicated`; a second CUDA PJRT plugin is also registered). §29 'ours'. (J33 (2) tries the box-verified pin once meanwhile.)
 - RESEARCH (JACK, J33 11-28 12:30): A2-off has no readable band — wanted: any published DreamerV3 (official code, any 2024+ preset) cartpole_swingup score WITH an interval or per-seed values at ≤ 200K frames, or a per-seed curve file. See `prereg/a2_official.md`.

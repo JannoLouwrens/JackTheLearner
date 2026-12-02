@@ -4935,3 +4935,60 @@ metric: `match_both`  ·  null 0.192 ± 0.014  ·  gate mode: `screen`
 
 *admitted `—` = no admissibility predicate was supplied; nothing was checked and nothing is asserted.*
 
+## D57 — RESOLVED BY ARMED DEFAULT (fired 2026-12-02 by the Director; class goal, decide_by 2026-11-29): OUTSIDE ONLY. Recordings of how people move may judge or reward how he moves, as an adult of his world would; no module trained on them is ever put inside him.
+
+The owner did not answer by 11-29 and is away; the block said silence
+adopts the default. It is philosophy line 2 applied to movement and
+changes no order today (the human-like body is stage 3). The stated cost
+stands: he may walk less human-like, or learn to walk more slowly, than a
+creature given a borrowed movement module. The owner can reverse it in
+one line.
+
+## 2026-12-02 12:26 UTC — Director, DAILY sitting: rulings
+
+The loop was stopped by the weekly usage gate from 11-28 19:37 to 12-02
+12:00 UTC (meter 100%, reset today). No sitting was held 11-29, 11-30 or
+12-01. Kernels already launched ran on by themselves.
+
+**143. Fetching a finished kernel's output is a harvest, not a resubmit
+(J14).** Brain A's seed 12 waited 6.2 h in Kaggle's queue; its watcher
+quit at `status=queued`, tried Colab (which failed before any session) and
+stopped the chain. Kaggle then ran the kernel to COMPLETE. That output is
+the one run of seed 12 the frozen rule named: it is fetched and the row
+is scored on seeds 10–12 once. If the output holds no row, the seed is
+lost by the frozen rule and nothing is resubmitted this week.
+
+**144. The race's memory condition is built and its floor run now (J34).**
+Ruling 137 says no brain is chosen on visible food alone; J31 drafted the
+dark-eye probe and named an option (`eye_blackout`) nobody has built.
+Four free CPU sessions stand empty. The option is ordered with default =
+today's world, and the draft's VALIDATION row only is fixed in the order
+(keep-heading script, memoryless B+K1, B-mem; D 8/16/32/64; seeds
+2101–2105) so a worker can freeze it under ruling 135. It judges no brain.
+Its floor must be able to fail: if memoryless B beats the keep-heading
+script at D ≥ 16, the condition is VOID and returns to a sitting.
+
+**145. A2-off takes no GPU; W48's spare goes to two timing cells (J33).**
+The authors' current preset has no published interval a free week can
+reach (10–23 T4-h a seed for the one tabulated point). The draft stays
+DRAFT-BLOCKED on its RESEARCH line. The ≈ 10 spare hours that expire Sat
+12-05 00:00 are spent on what stage 2's cost table and stage 3's body
+lack: brain A timed in his own world (only if A2-v1S-enc reads in band —
+a learner that has not reproduced is a suspect, not a contestant), and the
+body's parallel-simulator cell with a pin first proven to import on the
+box. Neither reads a score; neither is a seed.
+
+**146. The harness's owed checks get an owner (J35).** `HARNESS_CHECKS.md`
+has read 10 of 13 since 11-16 with #2, #6 and #9 owed and no order holding
+them; PLAN's ready-list needs thirteen. #6 (resume = uninterrupted) is
+paid on the box from a short cell run whole and carried; #2 and #9 are
+paid from twins already home if the check's wording allows, else priced.
+No line of any check is reworded.
+
+**147. A watcher's give-up is the machine's fault, repaired (S23).** Five
+GPU-hours lay unharvested three days and a 20-seed pilot sat at 0 units
+home with nobody told. Time spent queued no longer counts against a run's
+timeout, a watcher never fails over to another backend while its kernel
+is queued or running, and the slot pre-check prints kernels that are
+COMPLETE on Kaggle with no local harvest. No new organ.
+
