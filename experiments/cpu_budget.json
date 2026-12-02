@@ -2498,9 +2498,11 @@
         "T2.12": 42.56,
         "VO.01": 146.08,
         "W.1": 21.13,
-        "W0.PL": 93.77
+        "W0.PL": 93.77,
+        "detached:chain_b20_relaunch15.log": 23.91,
+        "detached:xl00_rerun_1202.log": 1227.61
       },
-      "used_s": 2844.32
+      "used_s": 4095.84
     }
   },
   "last_child_s": {
