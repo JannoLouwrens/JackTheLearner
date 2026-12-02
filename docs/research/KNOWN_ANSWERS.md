@@ -70,6 +70,7 @@ For B, a row counts for `ours` (SBX SAC + LayerNorm) only when `lib` (the unmodi
 | A | A3 | DMC ball_in_cup_catch, size 1m, 3 seeds | 200K 931–967 | 956.1 | **in band** |
 | A | smoke | his world, 20k, 1 seed | — (no published number) | (1)–(4) hold | not a record row — a smoke |
 | B+K1 | J30 | his world, kind eye `bins16`, 500k, seeds 941–943, sighted vs blind + shuffled-bin twins | — (no published number; J24's EATS bar: above both twins 3/3 AND mean ≥ 2× higher twin) | sighted 27.41 / blind 3.34 / shuffled 2.36 (3/3 above both) | **EATS** — his own known answer, not a record row (`WORLD_CARD.md` § J30); J24 plain SAC 0.229 stays NOT SHOWN beside it |
+| B+K1 vs B | r1L look 1 | E-food, rung L 1M, seeds 1421–1430, lock `9d3feb7e`, pin `495a766d` | — (no published long-life number, §20) | primary crossing: K1 10/10, baseline 9/10, identical times on 9 seeds; late-half rate K1 0.906 / K2 0.827 / baseline 0.000 / twin 0.007 | **NEEDS_LOOK_2** (p1 0.8376) — his own answer, not a record row; FORGE.md 12-02 |
 
 **B in one line:** reproduces on Pendulum (1b), MountainCarContinuous (3/3b), reacher-easy (B-6b) and reacher-hard on
 the reference's test (B-6c-2, 11-25); three named misses on DMC stay (B-5, B-6a, B-6c), of which 6c was mostly our
