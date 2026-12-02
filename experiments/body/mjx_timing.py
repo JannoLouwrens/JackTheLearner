@@ -24,6 +24,13 @@ OUT = Path("/data/jack-logs/body")
 FETCH = "mjx_timing.json"
 TIMESTEPS = 10_000_000
 EST_HOURS = 0.5
+# J33 (2), box-verified 12-02 (scratch venv /data/venvs/j33-jaxprobe, CPU): with brax 0.14.2 +
+# playground 0.2.0 (mujoco/mjx 4.1.0 resolved), `jax.device_put_replicated` WORKS on jax 0.7.2,
+# 0.8.3, 0.9.2 (deprecation warning only) and RAISES on 0.10.0, 0.10.2, 0.12.1 (Kaggle's 11-28
+# death was 0.11.1). Newest passing = 0.9.2; brax/playground import and WalkerWalk loads on all.
+# The unpinned `jax[cuda12]` of the 11-28 cell resolved to 0.11.1 and died at ppo/train.py:756.
+PINS = ["jax[cuda12]==0.9.2", "jaxlib==0.9.2", "brax==0.14.2", "playground==0.2.0",
+        "mujoco==4.1.0", "mujoco-mjx==4.1.0", "flax==0.12.6"]
 
 _JOB = r'''
 import subprocess as _s, sys as _y, json, os, time
@@ -37,7 +44,7 @@ def sh(cmd, tmo):
         return {"rc": "TIMEOUT", "wall_s": round(time.time() - t0, 1)}
 def save(): json.dump(res, open(os.path.join(out, __FETCH__), "w"), indent=1)
 res["gpu"] = sh(["nvidia-smi", "--query-gpu=name,memory.total", "--format=csv,noheader"], 60); save()
-res["install"] = sh([_y.executable, "-m", "pip", "install", "-q", "jax[cuda12]", "playground==0.2.0"], 1800); save()
+res["install"] = sh([_y.executable, "-m", "pip", "install", "-q"] + __PINS__, 1800); save()
 PROBE = r"""
 import functools, json, time, jax
 from mujoco_playground import registry, wrapper
@@ -81,7 +88,7 @@ print("DONE", flush=True); save()
 
 
 def job_body() -> str:
-    return _JOB.replace("__FETCH__", repr(FETCH)).replace("__STEPS__", str(TIMESTEPS))
+    return _JOB.replace("__FETCH__", repr(FETCH)).replace("__STEPS__", str(TIMESTEPS)).replace("__PINS__", repr(PINS))
 
 
 def main(argv) -> int:

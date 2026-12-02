@@ -16,7 +16,21 @@ def test_installs_a_real_pypi_name_and_forces_the_jax_path():
     impl="warp" — the cell must install `playground==0.2.0` and time the JAX/MJX path."""
     b = M.job_body()
     install = [l for l in b.splitlines() if '"pip", "install"' in l]
-    assert len(install) == 1 and '"playground==0.2.0"' in install[0]
+    assert len(install) == 1 and "'playground==0.2.0'" in install[0]
     assert '"mujoco_playground"' not in install[0]
     probe = b.split('PROBE = r"""')[1].split('"""')[0]
     assert 'config_overrides={"impl": "jax"}' in probe and "VERSIONS " in probe
+
+
+def test_preamble_carries_the_box_verified_jax_triple():
+    """J33 (2): brax 0.14.2 calls jax.device_put_replicated, removed by jax 0.10.0; the unpinned
+    11-28 install got 0.11.1 and died. The install line must carry the pinned triple exactly, and
+    an unpinned jax (the mutant that killed the cell) must not pass this check."""
+    def pinned(body):
+        line = [l for l in body.splitlines() if '"pip", "install"' in l][0]
+        return all("'%s'" % p in line for p in ("jax[cuda12]==0.9.2", "brax==0.14.2", "playground==0.2.0"))
+    b = M.job_body()
+    assert pinned(b) and "__PINS__" not in b
+    mutant = b.replace("'jax[cuda12]==0.9.2'", "'jax[cuda12]'")
+    assert not pinned(mutant)
+    compile(b, "job", "exec")
