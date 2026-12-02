@@ -140,7 +140,9 @@ launcher would have (`v1s_enc_s12.json`, beside `v1s_enc_s10_c.json` and
 branches: in band → gate 2 of `stage2_a_vs_b.md` and gate 1 of `pilot_a.md` read met (draft text); J33 (1) may run. · a miss → a miss, written; nothing is re-run; J33 (1) does not run. · the kernel's output holds no row file (it died inside) → seed 12 is a LOST seed by the frozen rule, the row is read as the rule says for two seeds or left unread if it says nothing — do not resubmit this week.
 serves: M3 · PLAN "brain A reproduced" · standing objective 3 · philosophy 3, 4.
 **done when:** A2-v1S-enc is scored on its seeds.
-state: 12-02 (Director) seeds 10, 11 on disk; seed 12 COMPLETE on Kaggle (checked 12:23), not on disk.
+state: 12-02 13:45 (JACK) (1) HARVESTED: `kaggle kernels output …1795867241` → `_s12_raw/`; row file placed as `rows/v1s_enc_s12.json` — whole: rc 0, not cut, last episode at policy step 100,000 (= 200K env steps), 200 episodes, wall 18,881 s (5.24 T4-h). Replay memmaps (1.1 GB) deleted: /data was at 17 GB free.
+state: Receipt gap: the 11-28 result row says ok=false, `status=queued`, charge 15,685 s — the real run is 18,881 s; not yet corrected (Next-up 3's W48 row should use 18,881).
+state: (2) NOT SCORED: `rows.py` has no scorer for this arm (`score`/`v1s-score` glob other files, and use the (0.9P, P] window; the prereg reads [P−30K, P) with (0.9P, P] beside). Next: add `enc-score` per the prereg's § Score window + planted tests (a seed in band, one VOID with no episode in the window, the control below), then score s10_c/s11/s12 ONCE.
 
 ### J32 — The pilot stage 2 is sized by: read it when the last two runs are home
 part: Learning to eat + His brain (B) · stage: 1 → 2 · step: 4 · prior: §8, §21, §28; `prereg/pilot_b20.md` FROZEN `01d1857a`; rulings 135, 138, 141
