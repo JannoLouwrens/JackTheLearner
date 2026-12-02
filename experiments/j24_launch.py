@@ -189,7 +189,8 @@ print("DONE", flush=True)
 """
 
 
-def job_body(seed: int, pin: str, segment: int = 0, T: int | None = None) -> str:
+def job_body(seed: int, pin: str, segment: int = 0, T: int | None = None,
+             cl: list | None = None) -> str:
     """One seed's kernel, segment `segment` (0 = fresh, n > 0 = resume from the
     mounted segment n-1). Refuses a short pin, a segment out of range, a seed
     not the prereg's, and a pin whose prereg is not FROZEN."""
@@ -199,7 +200,14 @@ def job_body(seed: int, pin: str, segment: int = 0, T: int | None = None) -> str
         raise rr.Refused("j24_launch: --pin must be a full 40-hex commit sha")
     if not 0 <= int(segment) < rr.MAX_SEGMENTS:
         raise rr.Refused(f"j24_launch: segment {segment}; at most {rr.MAX_SEGMENTS} kernels a run")
-    cl = cells(seed)
+    full = cells(seed)
+    if cl is None:
+        cl = full
+    else:   # a continuation runs ONLY the runs its prior segment carried (12-02:
+            # unit 1's seg 2 re-ran its finished s2001, found no carry, refused)
+        cl = [tuple(c) for c in cl]
+        if not cl or any(c not in full for c in cl):
+            raise rr.Refused(f"j24_launch: cells {cl} are not a part of seed {seed}'s {full}")
     text = prereg_at(pin)
     if not frozen(text):
         raise rr.Refused(f"j24_launch: {PREREG} at {pin[:10]} is not FROZEN — "
@@ -252,7 +260,7 @@ def kernel(seed: int, pin: str, segment: int = 0) -> dict:
         if not job or "/" not in str(job):
             raise rr.Refused(f"j24_launch: segment {segment - 1} names no kernel to mount")
         sources = [job]
-    body = job_body(seed, pin, segment)
+    body = job_body(seed, pin, segment, cl=cl if segment else None)
     fetch = [SUMMARY] + [n for a, sd in cl
                          for n in (cell_file(a, sd), partial_file(Path(cell_file(a, sd))).name)]
     sub = submit(build_job(body), prefer="kaggle-cpu", est_hours=EST_HOURS,
@@ -363,6 +371,36 @@ def _from_artifacts(artifacts: dict, cl: list) -> dict | None:
     return {"cells": res, "assembled": True} if found else None
 
 
+def resume_point(seed: int) -> int:
+    """First segment of `seed` not home (0 = nothing home). Segments are
+    contiguous by construction (kernel refuses a gap)."""
+    n = 0
+    while seg_file(seed, n).exists():
+        n += 1
+    return n
+
+
+def assemble_home(seed: int, pin: str) -> dict:
+    """A seed whose segments are all home and whose last carries nothing on ->
+    OUT/<tag>_s<seed>.json via `rr.assemble` (its refusals intact). Refuses a seed
+    already assembled, one with nothing home, a last segment still carrying
+    (unless it is the last allowed), and a pin other than the run's."""
+    if raw_file(seed).exists():
+        raise rr.Refused(f"j24_launch: {raw_file(seed)} is already home — a seed runs once")
+    n = resume_point(seed)
+    if not n:
+        raise rr.Refused(f"j24_launch: s{seed} has no segment home")
+    segs = [json.loads(seg_file(seed, i).read_text()) for i in range(n)]
+    if any(p.get("pin") != pin for p in segs):
+        raise rr.Refused("j24_launch: assembling a run on a pin it did not run on")
+    if rr.resumable(segs[-1]) and n < rr.MAX_SEGMENTS:
+        raise rr.Refused(f"j24_launch: s{seed} segment {n - 1} still carries "
+                         f"{rr.resumable(segs[-1])} on — run segment {n}")
+    raw = rr.assemble(segs)
+    raw_file(seed).write_text(json.dumps(raw, indent=1) + "\n")
+    return raw
+
+
 def chain(seeds: list, pin: str, sleep=time.sleep, kernel_fn=None) -> dict:
     """Each seed's segments back to back (one Kaggle session held). A refused or
     failed seed is logged and the chain goes on; the launcher's guard (dirt,
@@ -370,7 +408,16 @@ def chain(seeds: list, pin: str, sleep=time.sleep, kernel_fn=None) -> dict:
     kernel_fn = kernel_fn or kernel
     done = {}
     for seed in seeds:
-        seg, waits = 0, 0
+        seg, waits = resume_point(seed), 0   # a re-launched chain picks up where its
+        if seg and not raw_file(seed).exists() and not rr.resumable(   # segments stop
+                json.loads(seg_file(seed, seg - 1).read_text())):
+            try:                             # all home, nothing carried: assemble only
+                assemble_home(seed, pin)
+                done[seed] = "home"
+            except rr.Refused as e:
+                done[seed] = f"refused: {e}"
+            print(f"CHAIN {TAG} s{seed}: {done[seed]}", flush=True)
+            continue
         while True:
             try:
                 r = kernel_fn(seed, pin, seg)
@@ -400,7 +447,7 @@ def chain(seeds: list, pin: str, sleep=time.sleep, kernel_fn=None) -> dict:
 def main(argv):
     import argparse
     p = argparse.ArgumentParser()
-    p.add_argument("cmd", choices=["cell", "job", "kernel", "chain", "timing"])
+    p.add_argument("cmd", choices=["cell", "job", "kernel", "chain", "timing", "assemble"])
     p.add_argument("--arm")
     p.add_argument("--seed", type=int)
     p.add_argument("--T", type=int)
@@ -428,6 +475,13 @@ def main(argv):
         kernel(a.seed, a.pin, a.segment)
     elif a.cmd == "chain":
         chain(a.seeds or list(SEEDS), a.pin)
+    elif a.cmd == "assemble":
+        for sd in a.seeds or list(SEEDS):
+            try:
+                assemble_home(sd, a.pin)
+                print(f"s{sd}: assembled -> {raw_file(sd)}", flush=True)
+            except rr.Refused as e:
+                print(f"s{sd}: refused: {e}", flush=True)
     elif a.cmd == "timing":
         timing(a.pin, a.T or TIMING_T)
 

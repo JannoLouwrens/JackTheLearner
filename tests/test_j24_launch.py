@@ -150,7 +150,13 @@ def test_chain_carries_waits_out_the_guard_and_goes_on():
         if seed == 943:
             raise RuntimeError("kaggle said no")
         return {}
-    done = jl.chain([941, 942, 943], HEAD, sleep=slept.append, kernel_fn=fake)
+    real = (jl.OUT, jl.SEGS)
+    with tempfile.TemporaryDirectory() as t:
+        _dirs(t)
+        try:
+            done = jl.chain([941, 942, 943], HEAD, sleep=slept.append, kernel_fn=fake)
+        finally:
+            jl.OUT, jl.SEGS = real
     assert calls == [(941, 0), (941, 1), (941, 2), (942, 0), (942, 0), (943, 0)], calls
     assert done[941] == "home" and done[942] == "home" and done[943].startswith("failed")
     assert slept == [rr.GUARD_WAIT_S]
@@ -233,6 +239,70 @@ def test_b20_variant_packs_25_cells_at_1m_and_refuses_a_draft():
         jl.set_variant("j24")
     assert (jl.PREREG, jl.ARMS, jl.OUT, jl.SEGS, jl.TAG, jl.SEEDS, jl.PACK, jl.RUN_T) == j24
     assert jl.cells(941) == [(a, 941) for a in jc.J24_ONLY]
+
+
+def _j32_cell(arm, seed, cut):
+    """A record shaped like J32's real ones: arm "b" (the brain), the cell's arm in pilot_arm."""
+    return {"arm": "b", "pilot_arm": arm, "seed": seed, "lives": [1],
+            **({"cut": True, "resumable": True} if cut else {"decisions": 1000000})}
+
+
+def _j32_seg(i, cells, pin=None):
+    return {"cells": {f"{a}_s{sd}": _j32_cell(a, sd, cut) for a, sd, cut in cells},
+            "round": "b20", "rung": "J24", "pin": pin or HEAD, "spec_sha256": "x",
+            "segment": i, "kernel": {"job_id": f"u/k{i}", "duration_s": 10.0}}
+
+
+def test_j32_segments_carry_by_cell_key_and_assemble():
+    """12-02: all 9 pilot_b20 units refused at assembly (resumable read the record's
+    arm "b", not the cell key) and units 1/5's seg 2 re-ran a finished cell (no carry,
+    kernel refused). Planted on J32's real record shape."""
+    j24 = (jl.PREREG, jl.ARMS, jl.OUT, jl.SEGS, jl.TAG, jl.SEEDS, jl.PACK, jl.RUN_T)
+    A, B = "B20-bins16", "B20-bins16-blind"
+    s0 = _j32_seg(0, [(A, 2001, True), (A, 2002, True), (A, 2003, True)])
+    s1 = _j32_seg(1, [(A, 2001, False), (A, 2002, True), (A, 2003, False)])
+    assert rr.resumable(s0) == [(A, 2001), (A, 2002), (A, 2003)]
+    assert rr.resumable(s1) == [(A, 2002)]
+    assert rr.resumable(_j32_seg(0, [(B, 2005, True)])) == [(B, 2005)], "'-blind' arm name"
+    s1all = _j32_seg(1, [(A, 2001, False), (A, 2002, False), (A, 2003, False)])
+    raw = rr.assemble([s0, s1all])
+    assert set(raw["cells"]) == {f"{A}_s{s}" for s in (2001, 2002, 2003)}
+    assert all(c["decisions"] == 1000000 for c in raw["cells"].values())
+    assert refused(lambda: rr.assemble([s0, _j32_seg(1, [(A, 2001, False)])])), \
+        "a segment that dropped a carried run still refuses"
+    try:
+        jl.set_variant("b20")
+        cont = with_prereg(FROZEN, lambda: jl.job_body(1, HEAD, 2, cl=rr.resumable(s1)))
+        ast.parse(cont)
+        assert repr([(A, 2002)]) in cont and "2001" not in cont and "2003" not in cont
+        assert refused(lambda: with_prereg(FROZEN, lambda: jl.job_body(1, HEAD, 2,
+                                                                          cl=[(A, 2004)]))), \
+            "a continuation cannot run another unit's cell"
+        assert refused(lambda: with_prereg(FROZEN, lambda: jl.job_body(1, HEAD, 2, cl=[])))
+        with tempfile.TemporaryDirectory() as t:
+            _dirs(t)
+            jl.SEGS.mkdir()
+            assert refused(lambda: jl.assemble_home(1, HEAD)), "nothing home"
+            jl.seg_file(1, 0).write_text(__import__("json").dumps(s0))
+            jl.seg_file(1, 1).write_text(__import__("json").dumps(s1))
+            assert jl.resume_point(1) == 2
+            assert refused(lambda: jl.assemble_home(1, HEAD)), "s2002 still carries"
+            calls = []
+            done = jl.chain([1], HEAD, sleep=lambda s: None,
+                            kernel_fn=lambda sd, pin, seg: calls.append((sd, seg)) or {})
+            assert calls == [(1, 2)], f"a re-launched chain resumes at seg 2, not 0: {calls}"
+            jl.seg_file(2, 0).write_text(__import__("json").dumps(
+                _j32_seg(0, [(A, 2004, True), (A, 2005, True), (A, 2006, True)])))
+            jl.seg_file(2, 1).write_text(__import__("json").dumps(
+                _j32_seg(1, [(A, 2004, False), (A, 2005, False), (A, 2006, False)])))
+            assert refused(lambda: jl.assemble_home(2, "f" * 40)), "other pin"
+            done = jl.chain([2], HEAD, sleep=lambda s: None,
+                            kernel_fn=lambda *a: (_ for _ in ()).throw(AssertionError("ran")))
+            assert done[2] == "home" and jl.raw_file(2).exists(), done
+            assert refused(lambda: jl.assemble_home(2, HEAD)), "a seed assembles once"
+    finally:
+        jl.set_variant("j24")
+    assert (jl.PREREG, jl.ARMS, jl.OUT, jl.SEGS, jl.TAG, jl.SEEDS, jl.PACK, jl.RUN_T) == j24
 
 
 if __name__ == "__main__":

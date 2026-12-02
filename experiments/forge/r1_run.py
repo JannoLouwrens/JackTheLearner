@@ -796,9 +796,17 @@ def seg_file(rung: str, name: str, segment: int) -> Path:
 
 
 def resumable(payload: dict) -> list:
-    """(arm, seed) of the runs a segment saved to carry on."""
-    return [(r["arm"], r["seed"]) for r in payload["cells"].values()
-            if r.get("resumable") and r.get("cut")]
+    """(arm, seed) of the runs a segment saved to carry on, read off the CELL KEY
+    `{arm}_s{seed}` the segment filed each run under — not the record's `arm`
+    field: a J24/J32 record says arm "b" (the brain) and carries the cell's arm
+    as `pilot_arm`, so the old field read refused all 9 pilot_b20 units at
+    assembly (12-02). For r1's cells key and field agree (same answer)."""
+    out = []
+    for k, r in payload["cells"].items():
+        if r.get("resumable") and r.get("cut"):
+            arm, _, seed = k.rpartition("_s")
+            out.append((arm, int(seed)))
+    return out
 
 
 def assemble(segs: list) -> dict:
