@@ -196,6 +196,7 @@ planted test, and PRICE the B-7 re-run it then owes; do not launch it.
 branches: the blackout changes J30's cell at ρ = 0 in any byte → the option is wrong, fix before freezing. · memoryless B beats the floor → VOID, written; INBOX first line; nothing re-drawn by a worker. · B ties the floor (the predicted result) → the form stands; write the measured gap and the share §8 needs into the draft's OPEN line. · a kernel dies → relaunch once from its last whole carry.
 serves: M3, M6 (memory) · philosophy 3, 4, 7.
 **done when:** the option is in with its tests, the floor row is frozen and its chains run with paths in a state line.
+state: 12-02 16:20 (JACK) (1) DONE: `eye_blackout=(rho, Ds)` in `jack_env.py` (bins16 only; private stream [seed, 0xB1AC], one u+D draw a step → onsets depend on seed + step count alone, keep-heading replays them; dark = vision 0 on step obs, dying obs and reborn obs; info `eye_dark`/`eye_dark_onset`). `test_jack_env_blackout` PASS: default == HEAD golden 2/2, other senses/reward byte-equal, exactly D dark steps, onsets action-independent, never-dark mutant caught, 3 refusals. Next: (2) keep-heading replay + scorer with planted cases each way, then (3) prereg.
 
 ### J33 — W48's spare GPU (≈ 10 h, gone Sat 00:00): brain A timed in his own world, and the body's cell again
 part: His brain (A) + Body and movement (cell 0) · stage: 1 · step: 3 → 4 · prior: §2, §29; `prereg/pilot_a.md` (DRAFT); `KNOWN_ANSWERS.md` "A's smoke in his world"; rulings 86, 96, 124, 139, 145

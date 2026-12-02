@@ -294,6 +294,21 @@ experiments/tests/test_jack_env_options.py). Ours beside theirs:
                          the body, the world and its random streams are the
                          geom paint's exactly.
                          Proof: experiments/tests/test_jack_env_paint.py.
+  eye_blackout=None     J34, ruling 144 (prereg/stage2_a_vs_b.md "The form").
+                         None = today: nothing drawn, nothing touched.
+                         (rho, (D, ...)): eye="bins16" only. At each step a
+                         private stream ([seed, 0xB1AC], never the world's)
+                         draws u and D, always both, so the onsets are a
+                         function of (seed, step count) alone and replay
+                         identically for any actor (keep-heading's "same
+                         frozen onsets"). When the eye is lit and u < rho the
+                         next D observations handed out (step's o, the
+                         dying obs, the reborn obs reset() returns) read
+                         vision = 0, bins16's no-hit value; needs, proprio,
+                         touch, audio untouched; the world is never told.
+                         info["eye_dark"] (0/1) and info["eye_dark_onset"]
+                         (D on the onset step, else 0) say so.
+                         Proof: experiments/tests/test_jack_env_blackout.py.
   motor_frame="world"   J12 (2). "world" = today. "body": action[6:8] is a
                          push (forward, left) along the body's own heading,
                          turned into the world ONCE at the start of each
@@ -427,7 +442,8 @@ class JackEnv(gym.Env):
                  native_substep: bool = False,
                  eye_frame: str = "world",
                  motor_frame: str = "world",
-                 paint: str = "geom"):
+                 paint: str = "geom",
+                 eye_blackout: Optional[tuple] = None):
         # e0: birth AND respawn energy, exactly survival.run_survival's e0.
         if j0 is None or alpha is None:
             c = default_cal()
@@ -524,6 +540,19 @@ class JackEnv(gym.Env):
         if native_substep and not self.lazy_contact_audio:
             raise ValueError("native_substep requires lazy_contact_audio=True")
         self.native_substep = bool(native_substep)
+        # J34, ruling 144, default None = today (docstring "eye_blackout").
+        if eye_blackout is not None:
+            rho, ds = eye_blackout
+            ds = tuple(int(x) for x in ds)
+            if eye != "bins16":
+                raise ValueError("eye_blackout is built for eye='bins16' only")
+            if not 0.0 < float(rho) < 1.0 or not ds or min(ds) < 1:
+                raise ValueError(f"eye_blackout needs 0<rho<1 and D>=1, got "
+                                 f"{eye_blackout!r}")
+            eye_blackout = (float(rho), ds)
+        self.eye_blackout = eye_blackout
+        self._bo_rng = None
+        self._bo_left = 0
         self._ep_decisions = 0
         self._truncated = False
         self._seed = int(seed)
@@ -544,6 +573,9 @@ class JackEnv(gym.Env):
             sampler = self._near_food_spawn
         elif self.spawn_clear is not None:
             sampler = self._clear_spawn
+        if self.eye_blackout is not None:
+            self._bo_rng = np.random.default_rng([seed, 0xB1AC])
+            self._bo_left = 0
         self.w = W0(seed=seed, j0=self.j0, alpha=self.alpha, lethal=True,
                     diary=self.diary, spawn_sampler=sampler)
         self.w.capture_dying_obs = self.terminal_obs == "dying"
@@ -839,6 +871,28 @@ class JackEnv(gym.Env):
     def _obs(o: dict) -> np.ndarray:
         return np.concatenate([o[k] for k in SENSES]).astype(np.float32)
 
+    def _blackout_step(self, o: np.ndarray, info: dict) -> np.ndarray:
+        """J34: one draw pair a step; darkens o (and the held reborn obs)."""
+        rho, ds = self.eye_blackout
+        u = float(self._bo_rng.random())
+        d = int(ds[int(self._bo_rng.integers(len(ds)))])
+        onset = 0
+        if self._bo_left == 0 and u < rho:
+            self._bo_left, onset = d, d
+        info["eye_dark_onset"] = onset
+        info["eye_dark"] = int(self._bo_left > 0)
+        if self._bo_left > 0:
+            self._bo_left -= 1
+            from experiments.fast_sim import BINS, N_KINDS
+            nv = BINS * N_KINDS              # bins16's vision, first in SENSES
+            o = o.copy()
+            o[:nv] = 0.0
+            if self._pending_obs is not None:
+                p = self._pending_obs.copy()
+                p[:nv] = 0.0
+                self._pending_obs = p
+        return o
+
     def _meals(self) -> int:
         return int(sum(self.w.drives.ate_total.values()))
 
@@ -910,6 +964,8 @@ class JackEnv(gym.Env):
             # position as the default) and wait for reset(); the transition
             # that ends the life carries the body that died.
             o = self._obs(w.dying_obs)
+        if self.eye_blackout is not None:
+            o = self._blackout_step(o, info)
         dr = float(d_before - d_after)
         if self.reward == "homeo-dr":
             r = dr
