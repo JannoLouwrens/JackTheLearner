@@ -119,7 +119,8 @@ def make_world(seed: int, move_cost_dial: bool = False,
                food_floor_only: bool = False, reward: str = REWARD,
                eye_frame: str = "world", motor_frame: str = "world",
                native_substep: bool = False, eye: str | None = None,
-               paint: str | None = None, terminal_obs: str | None = None):
+               paint: str | None = None, terminal_obs: str | None = None,
+               eye_blackout: tuple | None = None):
     """The pilot's world. `eye` (J17): None = JackEnv's own default eye, the
     call below unchanged; only J17's arms name one. eye_frame / motor_frame default "world" = the f-card's
     world byte for byte (the floor cards never pass them); the pilot's runs get
@@ -132,6 +133,8 @@ def make_world(seed: int, move_cost_dial: bool = False,
         kw["paint"] = paint
     if terminal_obs is not None:         # J32 arms only (ruling 138); None = the old call
         kw["terminal_obs"] = terminal_obs
+    if eye_blackout is not None:         # J34 memfloor arm only; None = the old call
+        kw["eye_blackout"] = tuple(eye_blackout)
     return JackEnv(seed=seed, difficulty=DIFFICULTY, reward=reward,
                    random_needs=NEEDS_S_TRP, random_layout=True,
                    lazy_contact_audio=True, spawn_clear=SPAWN_CLEAR_R,
@@ -602,10 +605,20 @@ PILOT_B20_ARMS = {"B20-" + a[3:]: dict(J24K1_ARMS[a], param_resets=list(B20_RESE
                                         terminal_obs="dying")
                   for a in ("K1-bins16", "K1-bins16-blind")}
 
+# ---- J34 DRAFT (prereg/memory_floor.md, NOT frozen) -------------------------
+# J30's sighted cell (B20-bins16's settings, 500k, resets 50k..450k) plus the
+# dark-eye option. SEPARATE dict; every dict above byte-identical.
+MF_T = 500_000
+MF_SEEDS = (2101, 2102, 2103)
+MF_BLACKOUT = (1 / 500, (8, 16, 32, 64))
+PILOT_MF_ARMS = {"MF-bins16": dict(PILOT_B20_ARMS["B20-bins16"],
+                                   param_resets=list(J24K1_RESETS),
+                                   eye_blackout=[MF_BLACKOUT[0], list(MF_BLACKOUT[1])])}
+
 
 def arm_cfg(arm: str) -> dict:
     for d in (PILOT_ARMS, E2C_ARMS, E2C_AUTO_ARMS, J17_ARMS, J17_HUNT_ARMS, J24_ARMS,
-              J24K1_ARMS, PILOT_B20_ARMS):
+              J24K1_ARMS, PILOT_B20_ARMS, PILOT_MF_ARMS):
         if arm in d:
             return d[arm]
     raise KeyError(arm)
@@ -625,7 +638,9 @@ def pilot_world(arm: str, food_floor_only: bool, eye_frame: str = "world",
                          reward=c["reward"], eye_frame=eye_frame,
                          motor_frame=motor_frame,
                          native_substep=native_substep, eye=c.get("eye"),
-                         paint=c.get("paint"), terminal_obs=c.get("terminal_obs"))
+                         paint=c.get("paint"), terminal_obs=c.get("terminal_obs"),
+                         eye_blackout=(None if c.get("eye_blackout") is None else
+                                       (c["eye_blackout"][0], tuple(c["eye_blackout"][1]))))
         if c.get("shuffled") == "bins":
             from experiments.blind_eye import ShuffledBins   # J24's bins twin
             return ShuffledBins(env, seed)

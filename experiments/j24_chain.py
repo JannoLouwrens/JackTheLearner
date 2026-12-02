@@ -20,6 +20,7 @@ segment a new process, == the unbroken `run_pilot_cell` — every life row,
 every trace row, every actor weight — for all three J24 arms.
 """
 import json
+import os
 import time
 from pathlib import Path
 
@@ -37,7 +38,69 @@ J24K1_ONLY = ("K1-bins16", "K1-bins16-blind", "K1-bins16-shuffled")
 # J32 DRAFT (prereg/pilot_b20.md): J30's sighted K1 cell and its blind twin at
 # 1M with terminal_obs="dying" (pilot_b2.PILOT_B20_ARMS). Same carry path.
 B20_ONLY = ("B20-bins16", "B20-bins16-blind")
-CARRIED_ARMS = J24_ONLY + J24K1_ONLY + B20_ONLY
+# J34 DRAFT (prereg/memory_floor.md): J30's sighted cell + eye_blackout; the
+# DarkScorer runs on the brain env and on a keep-heading SHADOW env stepped
+# once per brain step, both carried bit-equal in `memfloor.pkl`.
+MF_ONLY = ("MF-bins16",)
+CARRIED_ARMS = J24_ONLY + J24K1_ONLY + B20_ONLY + MF_ONLY
+MF_FILE = "memfloor.pkl"
+
+
+def _mf_fresh(world, seed: int) -> dict:
+    from experiments.memory_floor import DarkScorer
+    from experiments.forge import r1_run as _rr
+    sh = _rr.carried_lives_cls()(world(seed))
+    sobs, _ = sh.reset(seed=seed)
+    return {"bs": DarkScorer(), "ks": DarkScorer(), "shadow": sh, "sobs": sobs,
+            "kh_last": None, "sdark": False, "bprev": None}
+
+
+def _mf_callback(model, venv, st: dict):
+    """Per brain step: score the brain env, then step the keep-heading shadow
+    once (lit: the brain's CURRENT deterministic policy on the shadow obs,
+    normalised by the brain's normaliser without updating it; dark: the last
+    lit action). Touches no learner state, no replay, no RNG key."""
+    import numpy as np
+    from stable_baselines3.common.callbacks import BaseCallback
+
+    class MF(BaseCallback):
+        def _on_training_start(self):
+            if st["bprev"] is None:
+                st["bprev"] = np.array(venv.get_original_obs()[0], copy=True)
+
+        def _on_step(self):
+            info, done = self.locals["infos"][0], bool(self.locals["dones"][0])
+            st["bs"].step(model.env.envs[0].unwrapped, st["bprev"], None, done, info)
+            st["bprev"] = np.array(venv.get_original_obs()[0], copy=True)
+            sh = st["shadow"]
+            if st["sdark"] and st["kh_last"] is not None:
+                a = st["kh_last"]
+            else:
+                a = np.asarray(model.predict(venv.normalize_obs(st["sobs"][None]),
+                                             deterministic=True)[0][0], dtype=np.float32)
+                st["kh_last"] = a
+            o2, _r, term, trunc, sinfo = sh.step(a)
+            sdone = bool(term or trunc)
+            st["ks"].step(sh.unwrapped, st["sobs"], o2, sdone, sinfo)
+            st["sdark"] = bool(sinfo.get("eye_dark", 0))
+            st["sobs"] = o2
+            if sdone:
+                st["sobs"], _ = sh.reset()
+                st["sdark"] = False
+            return True
+    return MF()
+
+
+def _mf_record(st: dict, T: int) -> dict:
+    from experiments.memory_floor import compare, late_means
+    out = {}
+    for k, name in (("bs", "brain"), ("ks", "keep_heading")):
+        sc = st[k]
+        out[name] = {"rows": sc.rows, "unseen": sc.unseen, "cut": sc.cut,
+                     "touching": sc.touching, "late": late_means(sc.rows, T)}
+    out["compare"] = compare(out["brain"]["late"], out["keep_heading"]["late"])
+    out["shadow_lit_act"] = "deterministic"
+    return json.loads(json.dumps(out, default=float))
 
 
 def carry_name(arm: str, seed: int) -> str:
@@ -88,6 +151,7 @@ def run_cell_carried(arm: str, seed: int, T: int, *, carry_dir, resume_from=None
     venv = VecNormalize(DummyVecEnv([lambda: rr.carried_lives_cls()(
                             world(seed), partial_path=partial_path)]),
                         norm_obs=True, norm_reward=False, clip_obs=10.0)
+    mf = c.get("eye_blackout") is not None
     want = {"j24_arm": arm, "seed": int(seed), "T": int(T), "cfg": json.loads(json.dumps(c)),
             "chunk": int(chunk), "warmup": int(pb.WARMUP), "trace_every": int(pb.TRACE_EVERY)}
     if src is None:
@@ -95,6 +159,7 @@ def run_cell_carried(arm: str, seed: int, T: int, *, carry_dir, resume_from=None
         model = pb.make_b(venv, seed, T, lr, use_sde=True, gamma=c["gamma"],
                           ent_coef=ent_coef, param_resets=param_resets)
         tr, meta = [], dict(want, wall_s=0.0, cpu_s=0.0, segments=[])
+        mst = _mf_fresh(world, seed) if mf else None
     else:
         model, tr, meta = rr._carry_load(src, venv, SAC, want, plant=plant)
         if int(model.num_timesteps) != meta["decisions"] or meta["decisions"] % chunk:
@@ -102,6 +167,13 @@ def run_cell_carried(arm: str, seed: int, T: int, *, carry_dir, resume_from=None
         if (list(getattr(model, "param_resets", None) or []) != list(param_resets or [])
                 or int(getattr(model, "reset_idx", 0)) != meta.get("param_resets_done", 0)):
             raise rr.Refused(f"j24_chain: the carry at {src} lost its reset schedule")
+        mst = None
+        if mf:
+            import pickle
+            if not (Path(src) / MF_FILE).is_file():
+                raise rr.Refused(f"j24_chain: the carry at {src} has no {MF_FILE}")
+            with open(Path(src) / MF_FILE, "rb") as f:
+                mst = pickle.load(f)
     w = model.env.envs[0]
     w.partial_path = None if partial_path is None else Path(partial_path)
     if trace:
@@ -116,9 +188,11 @@ def run_cell_carried(arm: str, seed: int, T: int, *, carry_dir, resume_from=None
         if deadline is not None and n == 0 and time.time() >= deadline:
             break
         t0 = time.time()
+        cbs = ([pb._trace_callback(tr, pb.TRACE_EVERY)] if trace else []) + (
+            [_mf_callback(model, venv, mst)] if mf else [])
         model.learn(total_timesteps=int(chunk), progress_bar=False,
                     reset_num_timesteps=model.num_timesteps == 0,
-                    **({"callback": pb._trace_callback(tr, pb.TRACE_EVERY)} if trace else {}))
+                    **({"callback": cbs[0] if len(cbs) == 1 else cbs} if cbs else {}))
         slowest, n = max(slowest, time.time() - t0), n + 1
         if model.num_timesteps % chunk:
             raise RuntimeError(f"j24_chain: a chunk ended off its boundary at "
@@ -136,6 +210,11 @@ def run_cell_carried(arm: str, seed: int, T: int, *, carry_dir, resume_from=None
                             **({} if param_resets is None else
                                {"param_resets_done": int(model.reset_idx)})),
                        plant=plant)
+        if mf:
+            import pickle
+            with open(Path(carry_dir) / (MF_FILE + ".tmp"), "wb") as f:
+                pickle.dump(mst, f, protocol=pickle.HIGHEST_PROTOCOL)
+            os.replace(Path(carry_dir) / (MF_FILE + ".tmp"), Path(carry_dir) / MF_FILE)
         return {"arm": "b", "pilot_arm": arm, "seed": int(seed), "T": int(T), "cut": True,
                 "resumable": True, "decisions": int(model.num_timesteps),
                 "lives": lives, "carry": carry_name(arm, seed), "wall_s": round(wall, 1),
@@ -167,4 +246,7 @@ def run_cell_carried(arm: str, seed: int, T: int, *, carry_dir, resume_from=None
         rec["shuffled"] = True if c["shuffled"] is True else c["shuffled"]
     rec["paint"] = c["paint"]
     rec["segments"] = segs
+    if mf:
+        rec["eye_blackout"] = c["eye_blackout"]
+        rec["memfloor"] = _mf_record(mst, int(T))
     return rec

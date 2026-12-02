@@ -53,6 +53,11 @@ VARIANTS = {
     "b20": {"prereg": "docs/research/prereg/pilot_b20.md", "arms": jc.B20_ONLY,
             "out": Path("/data/jack-logs/pilot_b20/chains"), "tag": "b20",
             "timing": Path("/data/jack-logs/pilot_b20/timing_kernel.json")},
+    # J34 DRAFT (prereg/memory_floor.md): MF-bins16 (J30's cell + eye_blackout)
+    # on 2101-2103, 500k, DarkScorer + keep-heading shadow in the carry.
+    "memfloor": {"prereg": "docs/research/prereg/memory_floor.md", "arms": jc.MF_ONLY,
+                 "out": Path("/data/jack-logs/memory_floor/chains"), "tag": "mf",
+                 "timing": Path("/data/jack-logs/memory_floor/timing_kernel.json")},
 }
 
 
@@ -80,6 +85,9 @@ def set_variant(name: str) -> None:
         from experiments.pilot_b2 import B20_T
         PACK, RUN_T = b20_pack(), B20_T
         SEEDS = tuple(sorted(PACK))
+    elif name == "memfloor":
+        from experiments.pilot_b2 import MF_SEEDS, MF_T
+        PACK, RUN_T, SEEDS = None, MF_T, MF_SEEDS
     else:
         PACK, RUN_T, SEEDS = None, None, (941, 942, 943)
 
