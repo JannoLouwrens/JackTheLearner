@@ -364,6 +364,30 @@ experiments/tests/test_jack_env_options.py). Ours beside theirs:
                          under terminal_obs="dying" every meal would read as
                          a death. Same placement rule, no death.
                          Proof: experiments/tests/test_jack_env_relocate.py.
+  hindsight=None        J38 owed item 2 (prereg/eye_race.md, arms C-hind /
+                         T-noext / T-randlit). None = today, nothing drawn,
+                         obs unchanged. "live" | "noext" | "randlit" (eye=
+                         "bins16" only) APPENDS 17 floats LAST (after taste):
+                         16 = the bins16 closeness row of the kind his table
+                         names (top count; a tie = elementwise max over the
+                         tied kinds), 1 = "the table has an entry". The table
+                         is the lab's (own_kind.cell, pins NEAR .13 /
+                         PATIENCE 400 unmoved): at every decision that ate,
+                         +1 for the closest lit kind in the look he acted on
+                         ("randlit": a kind drawn from the 5 on a private
+                         stream [seed, 0x41D5], one draw per meal, the meal's
+                         kind never read); on every decision that did not
+                         eat, each tabled kind lit nearer than NEAR in that
+                         look adds 1 unfed, and past PATIENCE leaves the
+                         table ("noext": never). DEVIATION from the lab,
+                         for the sitting: the lab counts unfed only while
+                         its reflex steers at the kind; a learner has no
+                         reflex, so "near" alone counts. The table is HIS:
+                         kept across deaths and resets, cleared only when
+                         the world is rebuilt (new seed). Built from the
+                         looks he is handed (after eye_blackout).
+                         info: hind_table {kind: count}.
+                         Proof: experiments/tests/test_jack_env_hindsight.py.
   motor_frame="world"   J12 (2). "world" = today. "body": action[6:8] is a
                          push (forward, left) along the body's own heading,
                          turned into the world ONCE at the start of each
@@ -501,7 +525,8 @@ class JackEnv(gym.Env):
                  eye_blackout: Optional[tuple] = None,
                  taste: bool = False,
                  toxic: Optional[tuple] = None,
-                 relocate_after_meal: bool = False):
+                 relocate_after_meal: bool = False,
+                 hindsight: Optional[str] = None):
         # e0: birth AND respawn energy, exactly survival.run_survival's e0.
         if j0 is None or alpha is None:
             c = default_cal()
@@ -622,6 +647,17 @@ class JackEnv(gym.Env):
             raise ValueError("relocate_after_meal needs spawn_clear (the "
                              "body must land > R m from every food)")
         self.relocate_after_meal = bool(relocate_after_meal)
+        # J38 owed item 2, default None = today (docstring "hindsight").
+        if hindsight not in (None, "live", "noext", "randlit"):
+            raise ValueError(f"hindsight must be None/live/noext/randlit, "
+                             f"got {hindsight!r}")
+        if hindsight is not None and eye != "bins16":
+            raise ValueError("hindsight is built for eye='bins16' only")
+        self.hindsight = hindsight
+        self._hind_rng = None
+        self._hind_table: dict = {}
+        self._hind_unfed: dict = {}
+        self._hind_vis = None
         self._reloc_rng = None
         self.relocations = 0
         self._tox = None
@@ -636,6 +672,8 @@ class JackEnv(gym.Env):
         self._pending_obs = o
         if self.taste:
             o = self._taste_obs(o, 0)
+        if self.hindsight is not None:
+            o = self._hind_obs(o)
         self.action_space = spaces.Box(-1.0, 1.0, (self.w.action_dim,), np.float32)
         self.observation_space = spaces.Box(-np.inf, np.inf, o.shape, np.float32)
         self._died = False
@@ -657,6 +695,9 @@ class JackEnv(gym.Env):
         if self.relocate_after_meal:
             self._reloc_rng = np.random.RandomState([seed, 0x4E10])
             self.relocations = 0
+        if self.hindsight is not None:
+            self._hind_rng = np.random.RandomState([seed, 0x41D5])
+            self._hind_table, self._hind_unfed, self._hind_vis = {}, {}, None
         self.w = W0(seed=seed, j0=self.j0, alpha=self.alpha, lethal=True,
                     diary=self.diary, spawn_sampler=sampler)
         self.w.capture_dying_obs = self.terminal_obs == "dying"
@@ -1023,6 +1064,56 @@ class JackEnv(gym.Env):
         w.mujoco.mj_rnePostConstraint(w.model, w.data)
         self.relocations += 1
 
+    # J38 owed item 2: the lab's outcome table as 17 extra senses.
+    HIND_NEAR = 0.13      # own_kind / live_eye NEAR, unmoved
+    HIND_PATIENCE = 400   # own_kind / live_eye PATIENCE, unmoved
+
+    def _hind_vision(self, o: np.ndarray) -> np.ndarray:
+        from experiments.fast_sim import BINS, N_KINDS
+        return np.asarray(o[:BINS * N_KINDS], np.float32).reshape(N_KINDS, BINS)
+
+    def _hind_obs(self, o: np.ndarray) -> np.ndarray:
+        """Append the 17 channels for the look `o` (the one handed out) and
+        remember its vision as the look the next decision acts on."""
+        from experiments.fast_sim import BINS
+        close = self._hind_vision(o)
+        self._hind_vis = close.copy()
+        ch = np.zeros(BINS + 1, np.float32)
+        t = self._hind_table
+        if t:
+            top = max(t.values())
+            for k in sorted(t):
+                if t[k] == top:
+                    ch[:BINS] = np.maximum(ch[:BINS], close[k])
+            ch[BINS] = 1.0
+        return np.concatenate([o, ch]).astype(np.float32)
+
+    def _hind_update(self, eats: int) -> None:
+        """After a decision: imprint on a meal, count unfed near otherwise."""
+        from experiments.fast_sim import N_KINDS
+        close = self._hind_vis
+        t, u = self._hind_table, self._hind_unfed
+        if eats > 0:
+            if self.hindsight == "randlit":
+                c = int(self._hind_rng.randint(N_KINDS))
+            elif close is None or close.max() <= 0:
+                c = None
+            else:
+                c = int(np.unravel_index(int(close.argmax()), close.shape)[0])
+            if c is not None:
+                t[c] = t.get(c, 0) + 1
+                u[c] = 0
+            return
+        if close is None or self.hindsight == "noext":
+            return
+        for k in sorted(t):
+            lit = close[k] > 0
+            if lit.any() and float((1.0 - close[k][lit]).min()) < self.HIND_NEAR:
+                u[k] = u.get(k, 0) + 1
+                if u[k] > self.HIND_PATIENCE:
+                    del t[k]
+                    u[k] = 0
+
     def _taste_obs(self, o: np.ndarray, eats: int,
                    toxic_eats: int = 0) -> np.ndarray:
         """J40: append the 5-d taste vector (plants.TASTE_KEYS). Zero on
@@ -1061,6 +1152,8 @@ class JackEnv(gym.Env):
         o, self._pending_obs = self._pending_obs, None
         if self.taste:              # the reborn / held look: nothing in the mouth
             o = self._taste_obs(o, 0)
+        if self.hindsight is not None:
+            o = self._hind_obs(o)
         continuing = self._truncated and not self._died
         self._died = False
         self._truncated = False
@@ -1138,6 +1231,10 @@ class JackEnv(gym.Env):
         if self.taste:
             o = self._taste_obs(o, eats, toxic_eats)
             info["tasted"] = int(eats > 0)
+        if self.hindsight is not None:
+            self._hind_update(eats)
+            o = self._hind_obs(o)
+            info["hind_table"] = dict(self._hind_table)
         dr = float(d_before - d_after)
         if self.reward == "homeo-dr":
             r = dr
