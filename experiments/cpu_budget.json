@@ -2515,16 +2515,25 @@
         "VO.01": 292.75,
         "W.1": 42.29,
         "W0.PL": 187.65,
-        "detached:chain_C3.log": 180.64,
-        "detached:chain_C4.log": 181.29,
+        "detached:chain_C3.log": 254.2,
+        "detached:chain_C4.log": 254.58,
         "detached:chain_b20_relaunch15.log": 69.18,
-        "detached:chain_s2101.log": 159.93,
-        "detached:chain_s2102.log": 159.63,
-        "detached:chain_s2103.log": 159.84,
+        "detached:chain_s2101.log": 233.25,
+        "detached:chain_s2102.log": 233.03,
+        "detached:chain_s2103.log": 234.03,
         "detached:mjx_timing_1202.log": 337.79,
         "detached:xl00_rerun_1202.log": 1809.81
       },
-      "used_s": 7930.51
+      "used_s": 8298.27
+    },
+    "2026-12-03": {
+      "by_spec": {
+        "detached:chain_C3.log": 10.35,
+        "detached:chain_C4.log": 10.44,
+        "detached:chain_s2101.log": 10.38,
+        "detached:chain_s2102.log": 10.34
+      },
+      "used_s": 41.51
     }
   },
   "last_child_s": {
