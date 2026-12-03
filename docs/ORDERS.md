@@ -146,6 +146,8 @@ serves: M3, M7 ("he keeps learning") · philosophy 1, 3, 4.
 **done when:** both verdicts are in `FORGE.md` and the keep line is in `stage2_a_vs_b.md`.
 state: 12-02 13:25 (JACK) LOOK 1 READ ONCE: NEEDS_LOOK_2, p1 0.8376; books whole. S20 closed with it.
 state: 12-03 05:10 (JACK) tranche 2: seg 0 home for all 5 cells; seg 1 RUNNING C3 `jack-cpu-1796269652`, C4 `jack-cpu-1796269062`; logs `/data/jack-logs/forge/r1L/chains/chain_C{3,4}.log`; nothing read.
+state: 12-03 13:30 (JACK) steps 1–2 DONE: `r1L_late.md` FROZEN `09ce3928` (ruling 153 terms only); reader `experiments/forge/r1L_late_read.py` + own judge lock `4a5f8c6f` (`forge/locks/r1L_late/`). Tests 8/8 on synthetic lives (10/0, 6/1 p .0228 pass; 7/2 p .0414, null, K1-lower not; crash = 0 counted); 5 mutants caught. Tranche 2: `L_g2-0` home (UNOPENED); C3 seg `jack-cpu-1796299420`, C4 `-1796295188` RUNNING.
+state: next: when all 20 runs are home run ONLY `python -m experiments.forge.r1L_late_read` ONCE — it prints the frozen look 2 (`r1L_read.read` tranches **1,2**, unchanged) AND Test A from one command. Do NOT also run `r1L_read --tranches 2`: tranche 2 alone is a look-1-shaped read, not look 2 (step (3)'s text slips here). Output → `reads.jsonl` by script, verdicts → `FORGE.md`, `KNOWN_ANSWERS.md`, keep line → `stage2_a_vs_b.md`.
 
 ### J35 — Harness check #2 (the judge tells a never-learning copy from a learner): read it when r1M is home
 part: The science lab · stage: 1 (ready-list: "the harness's thirteen checks passed") · step: 4 · prior: §8; `HARNESS_CHECKS.md`; rulings 146, 150, 151
