@@ -6,6 +6,8 @@ submit failed, fell over to Colab, and the kernel then ran whole, unharvested.
    (queue time does not count against the timeout)
 2. RUNNING past the timeout -> ABANDONED, Colab never called
 3. QUEUED past QUEUE_MAX_S -> ABANDONED, Colab never called, billed 0
+4. RUNNING -> 429 for 4.5 h -> COMPLETE is harvested (12-03 J36: a 429 burst
+   ended the watch as status-failed and a COMPLETE kernel went unharvested)
 Control: a true ERROR still fails over to Colab.
 
 Run: python -m tests.test_gpu_watcher_queue  (CLI, clock and backends stubbed)
@@ -40,6 +42,9 @@ def answers(seq):
 
     def run(cmd, timeout):
         last[0] = next(it, last[0])
+        if last[0] == "429":            # the CLI's real text, 12-03 wait_s2k.log
+            return 1, "", ("429 Client Error: Too Many Requests for url: https://api."
+                           "kaggle.com/v1/kernels.KernelsApiService/GetKernelSessionStatus")
         return 0, f'has status "KernelWorkerStatus.{last[0]}"', ""
     return run
 
@@ -98,6 +103,10 @@ def main():
           and res.billed_h == 0.0,
           "queued past QUEUE_MAX_S is abandoned, no failover:",
           (res.message[:50], colab, res.billed_h))
+    # 4: 429 burst (20 polls, ~4.5 h blind, backing off to 900 s) between RUNNING and COMPLETE
+    res, colab, _ = through_submit(["RUNNING"] * 5 + ["429"] * 20 + ["COMPLETE"], 30000)
+    check(res.ok and colab == 0, "a 429 burst backs off and harvests the complete kernel:",
+          (res.ok, res.message[:60], colab))
     # control: a true error fails over
     res, colab, ph = through_submit(["QUEUED"] * 3 + ["RUNNING"] * 2 + ["ERROR"], 1000)
     check(not res.ok and colab == 1 and "abandoned" not in ph,

@@ -1168,11 +1168,25 @@ def _kaggle_poll(kid: str, timeout_s: float, t_open: float) -> tuple[str, float,
     """
     deadline = time.time() + timeout_s
     seen_at, fail_since, note, queued = None, None, "", None
-    last, queued_s, prev = "queued", 0.0, time.time()
+    last, queued_s, prev, backoff = "queued", 0.0, time.time(), 0
     while time.time() < deadline:
         time.sleep(20)
         rc, s_out, s_err = _run([KAGGLE, "kernels", "status", kid], 120)
         now = time.time()
+        if "429 client error" in (s_out + s_err).lower():
+            # A rate limit is Kaggle's API, not the kernel: back off, never end
+            # the watch on it (12-03 14:25 a 429 burst ended five watchers and
+            # a COMPLETE kernel went unharvested). Blind queue time stays queue.
+            if last == "queued":
+                deadline += now - prev
+                queued_s += now - prev
+                if queued_s >= QUEUE_MAX_S:
+                    return "queued", 0.0, "429 while queued"
+            backoff = min(2 * (backoff or 30), 900)
+            time.sleep(backoff - 20)
+            prev = time.time()
+            continue
+        backoff = 0
         if rc != 0 or "404 client error" in (s_out + s_err).lower():
             fail_since = fail_since or now
             note = " ".join((s_err or s_out).split())[:200]
