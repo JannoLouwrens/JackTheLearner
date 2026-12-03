@@ -285,6 +285,7 @@ serves: philosophy 5, 6 · standing objective 3.
 **done when:** the planted test passes and a real J36/J37 charge shows in main with no hand copy.
 state: 12-03 (SYSTEM) Built `9288104a`: `gpu.BUDGET_FILE` resolves to main's checkout via git common-dir; planted test 1/1, mutant caught.
 Open half: worktrees cut BEFORE 9288104a (J36 `jack-w1`/`jack-w1b`, J37's) still charge locally — keep the hand copy for those; first worktree cut after it closes the order.
+12-03 (SYSTEM) J37's `/data/wt/jack-a2off` is at b0b6ccae, which contains the fix — its first real charge appearing in main closes this.
 
 ### S25 — The dead-man banner must not lie after a usage stop
 part: (machine — what the system tells the owner; card line 4) · stage: — · step: —
@@ -298,6 +299,7 @@ test with a fake `ladder.log`: stop → reset → no stamp for 8 unpaused
 hours; stamp → rc=0 → banner gone. Smaller or equal line count.
 serves: philosophy 4, 5.
 **done when:** the planted test passes.
+state: 12-03 (SYSTEM) DONE `a5976967`: `dead_man_check` in lib_seal.sh; planted 4/4, 2 mutants caught; production lines −4 net.
 
 ### S17 — A failed Colab submit must not leave an orphan session
 part: (machine — the free GPU; standing objective 3) · stage: — · step: —
