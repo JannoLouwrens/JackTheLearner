@@ -816,6 +816,12 @@
       "ok": false,
       "week": "2026-W48"
     },
+    "jannolouwrens/jack-ladder-1796308493": {
+      "backend": "kaggle",
+      "hours": 1.0996,
+      "ok": true,
+      "week": "2026-W48"
+    },
     "jannolouwrens/jack-ladder-1796308674": {
       "backend": "kaggle",
       "hours": 0.0,
@@ -990,6 +996,12 @@
       "ok": false,
       "week": "2026-W48"
     },
+    "jannolouwrens/jack-ladder-1796317532": {
+      "backend": "kaggle",
+      "hours": 1.0924,
+      "ok": true,
+      "week": "2026-W48"
+    },
     "jannolouwrens/jack-ladder-1796317675": {
       "backend": "kaggle",
       "hours": 0.0,
@@ -1117,6 +1129,138 @@
       "week": "2026-W48"
     },
     "jannolouwrens/jack-ladder-1796324090": {
+      "backend": "kaggle",
+      "hours": 0.0,
+      "ok": false,
+      "week": "2026-W48"
+    },
+    "jannolouwrens/jack-ladder-1796324395": {
+      "backend": "kaggle",
+      "hours": 0.0,
+      "ok": false,
+      "week": "2026-W48"
+    },
+    "jannolouwrens/jack-ladder-1796324700": {
+      "backend": "kaggle",
+      "hours": 0.0,
+      "ok": false,
+      "week": "2026-W48"
+    },
+    "jannolouwrens/jack-ladder-1796325006": {
+      "backend": "kaggle",
+      "hours": 0.0,
+      "ok": false,
+      "week": "2026-W48"
+    },
+    "jannolouwrens/jack-ladder-1796325311": {
+      "backend": "kaggle",
+      "hours": 0.0,
+      "ok": false,
+      "week": "2026-W48"
+    },
+    "jannolouwrens/jack-ladder-1796325617": {
+      "backend": "kaggle",
+      "hours": 0.0,
+      "ok": false,
+      "week": "2026-W48"
+    },
+    "jannolouwrens/jack-ladder-1796325923": {
+      "backend": "kaggle",
+      "hours": 0.0,
+      "ok": false,
+      "week": "2026-W48"
+    },
+    "jannolouwrens/jack-ladder-1796326229": {
+      "backend": "kaggle",
+      "hours": 0.0,
+      "ok": false,
+      "week": "2026-W48"
+    },
+    "jannolouwrens/jack-ladder-1796326534": {
+      "backend": "kaggle",
+      "hours": 0.0,
+      "ok": false,
+      "week": "2026-W48"
+    },
+    "jannolouwrens/jack-ladder-1796326840": {
+      "backend": "kaggle",
+      "hours": 1.086,
+      "ok": true,
+      "week": "2026-W48"
+    },
+    "jannolouwrens/jack-ladder-1796326975": {
+      "backend": "kaggle",
+      "hours": 0.0,
+      "ok": false,
+      "week": "2026-W48"
+    },
+    "jannolouwrens/jack-ladder-1796327281": {
+      "backend": "kaggle",
+      "hours": 0.0,
+      "ok": false,
+      "week": "2026-W48"
+    },
+    "jannolouwrens/jack-ladder-1796327587": {
+      "backend": "kaggle",
+      "hours": 0.0,
+      "ok": false,
+      "week": "2026-W48"
+    },
+    "jannolouwrens/jack-ladder-1796327892": {
+      "backend": "kaggle",
+      "hours": 0.0,
+      "ok": false,
+      "week": "2026-W48"
+    },
+    "jannolouwrens/jack-ladder-1796328197": {
+      "backend": "kaggle",
+      "hours": 0.0,
+      "ok": false,
+      "week": "2026-W48"
+    },
+    "jannolouwrens/jack-ladder-1796328502": {
+      "backend": "kaggle",
+      "hours": 0.0,
+      "ok": false,
+      "week": "2026-W48"
+    },
+    "jannolouwrens/jack-ladder-1796328807": {
+      "backend": "kaggle",
+      "hours": 0.0,
+      "ok": false,
+      "week": "2026-W48"
+    },
+    "jannolouwrens/jack-ladder-1796329113": {
+      "backend": "kaggle",
+      "hours": 0.0,
+      "ok": false,
+      "week": "2026-W48"
+    },
+    "jannolouwrens/jack-ladder-1796329419": {
+      "backend": "kaggle",
+      "hours": 0.0,
+      "ok": false,
+      "week": "2026-W48"
+    },
+    "jannolouwrens/jack-ladder-1796329724": {
+      "backend": "kaggle",
+      "hours": 0.0,
+      "ok": false,
+      "week": "2026-W48"
+    },
+    "jannolouwrens/jack-ladder-1796330030": {
+      "backend": "kaggle",
+      "hours": 0.0,
+      "ok": false,
+      "week": "2026-W48"
+    },
+    "jannolouwrens/jack-ladder-1796330336": {
+      "backend": "kaggle",
+      "hours": 0.0,
+      "ok": false,
+      "week": "2026-W48"
+    },
+    "jannolouwrens/jack-ladder-1796330640": {
       "backend": "kaggle",
       "hours": 0.0,
       "ok": false,
@@ -2120,7 +2264,7 @@
     },
     "2026-W48": {
       "colab_failed": 10.4908,
-      "kaggle": 19.8183,
+      "kaggle": 23.0963,
       "kaggle_failed": 0.0
     }
   }
