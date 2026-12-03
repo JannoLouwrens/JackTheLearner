@@ -92,9 +92,9 @@ def test_rate_verdict_stops_only_above_3_t4_hours():
     assert A.rate_verdict(3600, 0)["stop"] is True and A.rate_verdict(3600, 0)["projected_s"] is None
 
 
-def _slow(tmp_path, first, sleep):
-    f = tmp_path / f"slow_{first}.py"
-    head = f"print({_lines(first)!r}, flush=True)\n" if first else ""
+def _slow(tmp_path, first, sleep, flush=True):
+    f = tmp_path / f"slow_{first}_{int(flush)}.py"
+    head = f"print({_lines(first)!r}, flush={flush})\n" if first else ""
     f.write_text("import time\n" + head + f"time.sleep({sleep})\n")
     return (sys.executable, str(f))
 
@@ -118,6 +118,15 @@ def test_kernel_body_runs_one_seed_into_its_own_file():
     t = A.kernel_body(30, twin=True)
     assert "[(30, True)]" in t and "'brain_a_a2off_s30_twin.json'" in t
     compile(b, "kernel", "exec")
+
+
+def test_rate_check_sees_a_child_that_never_flushes():
+    """sheeprl prints without flush (A2-off s30 was cut at 84,000 steps: the 1-h check read 0 from a
+    block-buffered log). An unflushed 4,000-step child must still be seen and run on."""
+    tmp_path = pathlib.Path(tempfile.mkdtemp())
+    r = A.run_one(30, False, str(tmp_path), "cpu", cmd_prefix=_slow(tmp_path, 4000, 2, flush=False),
+                  rate_check_s=0.5)
+    assert r["rate"] and r["rate"]["policy_step"] == 4000 and not r["cut"] and r["rc"] == 0, r
 
 
 if __name__ == "__main__":

@@ -162,7 +162,10 @@ def run_one(seed: int, twin: bool, out_dir: str, device: str = "cuda", deadline:
     rec = {"name": name, "row": "A2-off", "seed": seed, "twin": twin, "cmd": cmd, "cut": False, "unit": None,
            "rate": None}
     with open(logf, "w") as log:
-        p = _sp.Popen(cmd, cwd=out_dir, stdout=log, stderr=_sp.STDOUT)
+        # PYTHONUNBUFFERED: sheeprl prints episode lines without flush; to a file Python block-buffers
+        # (8 KB), so the 1-h rate check read 0 steps and cut s30 at 84,000 (projected 2.38 T4-h).
+        p = _sp.Popen(cmd, cwd=out_dir, stdout=log, stderr=_sp.STDOUT,
+                      env=dict(_os.environ, PYTHONUNBUFFERED="1"))
         while p.poll() is None:
             _time.sleep(0.2 if cmd_prefix else 5)
             if rec["unit"] is None:
