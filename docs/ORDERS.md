@@ -235,6 +235,8 @@ row; no run.
 branches: the default stream differs in any byte → fix before commit; never push a changed default. · world files would need editing outside `jack_env.py` options → stop, INBOX what and why.
 serves: M5/M2 ("every human sense", a world that can kill him) · philosophy 1, 5.
 **done when:** the option and its tests are in; the E1 draft exists.
+state: 12-03 09:45 (JACK) part 1 BUILT `c3063a0d`: `JackEnv(taste=True)` appends plants.py's 5-d taste LAST, nonzero only on the look after a decision that ate (private stream [seed,0x7A57], SAFE's vector). `test_jack_env_taste` PASS: default == blackout GOLDEN 2/2 byte for byte; 6,000 random looks, taste lit on exactly the 2 eat steps, 0 non-taste diffs vs twin incl. reborn obs; always-on mutant caught.
+state: next: toxic twin — one floor food flagged toxic (same kind paint), eating it draws TOXIC's taste and queues plants.Toxicology's integrity loss on drives `i` (DELAY_S 30 s). Open choice: dose per meal — jack_env eats a whole food and plants' curve makes dose 1 lethal (I 1.16 > 1); write the dose taken beside theirs, test the cost lands 150 decisions late. Then draft E1 (text).
 
 **J31 (stage 2's rule, DRAFT `5b0b1e73`) is not an order today.** Its OPEN
 table now holds J32's n — **ruled 155: 21 runs an arm** — and J34's floor;
