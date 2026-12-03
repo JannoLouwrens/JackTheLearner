@@ -60,6 +60,19 @@ def test_no_extension_seed_is_accepted():
     raise AssertionError("seed 33 was accepted")
 
 
+
+def test_lost_runs_are_not_judged_ruling_163():
+    """A cut, crashed, unit-failed or episode-less run is LOST: never scored from a partial window."""
+    whole = {"episodes": [[190_000, 800.0, 0]], "cut": False, "rc": 0, "unit": {"ok": True}}
+    assert A.run_lost(whole) is None
+    for bad, why in [({"cut": True}, "cut"), ({"rc": 1}, "rc 1"), ({"rc": None}, "rc None"),
+                     ({"unit": {"ok": False}}, "unit check not ok"), ({"episodes": None}, "no episode list")]:
+        assert A.run_lost(dict(whole, **bad)) == why, bad
+    seeds = {s: _life(800) for s in A.SEEDS}      # a crash at 190K still has episodes in the window
+    r = A.judge(seeds, _life(0, twin=True), {32: "rc 1"})
+    assert r["verdict"] == "NOT JUDGED" and "32" in r["why"]
+    assert A.judge(seeds, _life(0, twin=True), {})["verdict"] == "REPRODUCES"
+
 if __name__ == "__main__":
     for _n, _f in list(globals().items()):
         if _n.startswith("test_"):

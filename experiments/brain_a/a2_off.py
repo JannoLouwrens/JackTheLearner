@@ -36,12 +36,30 @@ def score(episodes, point: int):
     return sum(xs) / len(xs) if xs else None
 
 
-def judge(per_seed: dict, twin_episodes) -> dict:
-    """per_seed: {seed: [(end_env_step, return)]}; twin_episodes: the lr-0 copy's, or None."""
+def run_lost(r: dict):
+    """Ruling 163: a run cut (stop rule or deadline), crashed (rc != 0), failed its unit check, or with
+    no episode list is LOST -> its seed is NOT JUDGED, never scored from a partial window. None = whole."""
+    if r.get("episodes") is None:
+        return "no episode list"
+    if r.get("cut"):
+        return "cut"
+    if r.get("rc") not in (0,):
+        return f"rc {r.get('rc')}"
+    if not (r.get("unit") or {}).get("ok"):
+        return "unit check not ok"
+    return None
+
+
+def judge(per_seed: dict, twin_episodes, lost: dict = None) -> dict:
+    """per_seed: {seed: [(end_env_step, return)]}; twin_episodes: the lr-0 copy's, or None.
+    lost: {seed or "twin": why} from run_lost; any entry -> NOT JUDGED (ruling 163, no substitute)."""
     extra = sorted(set(per_seed) - set(SEEDS))
     if extra:
         raise ValueError(f"A2-off is judged on seeds {SEEDS} only; refused: {extra}")
     out = {"row": "A2-off", "band": BAND, "window": "(P-40K, P]", "seeds": sorted(per_seed)}
+    if lost:
+        out.update(verdict="NOT JUDGED", why=f"lost runs (ruling 163): {lost}", lost=lost)
+        return out
     missing = sorted(set(SEEDS) - set(per_seed))
     scores = {s: score(e, POINT) for s, e in per_seed.items()}
     twin = score(twin_episodes, POINT) if twin_episodes is not None else None
@@ -425,15 +443,20 @@ def main(argv, root: str = None, _submit=None) -> int:
         if unsized:     # OPEN 2: the size is compared before any score is read
             print("REFUSED: no size1m OK print in", [_os.path.basename(p) for p in unsized], "- nothing scored.")
             return 5
+        lost = {}
         for p in files:
             for r in (_json.load(open(p)) or {}).get("runs", []):
+                why = run_lost(r)
+                if why:
+                    lost["twin" if r.get("twin") else r["seed"]] = why
+                    continue
                 # runner files hold (env_step, return, env_index); judge() wants (env_step, return)
-                eps = None if r.get("episodes") is None else [(e[0], e[1]) for e in r["episodes"]]
+                eps = [(e[0], e[1]) for e in r["episodes"]]
                 if r.get("twin"):
                     twin_eps = eps
                 else:
                     per_seed[r["seed"]] = eps
-        print(_json.dumps(judge(per_seed, twin_eps), indent=1, default=str))
+        print(_json.dumps(judge(per_seed, twin_eps, lost), indent=1, default=str))
         return 0
     print(main.__doc__)
     return 2
