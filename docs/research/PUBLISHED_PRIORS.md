@@ -93,6 +93,8 @@ Long form: `$N/dreamer_engineering.md` (108 KB); the 11-15 text whole: `/data/ja
 
 Long form (file-and-line parameters): `$N/world_needs_curriculum.md` (114 KB).
 
+> RE-CHECK IN PROGRESS 2026-12-03 16:15 UTC (RESEARCH, rule 4: oldest never-re-checked section; serves M2). Notes: `/data/jack-research/sec3r_{A,B,C}/`.
+
 **Already known**
 - **The first meal is big and near.** One meal restores 44–100% of the need bar in Crafter, Avalon, Neural MMO and Animal-AI; at Avalon's easiest setting food is 0.5 m in front of the agent. Small meals (10%) work only with dense, fully sensed, instantly re-placed food and long lives (the two-resource ant: 10 items in 144 m², a per-type range sensor longer than the arena, a 6,667-step passive lifetime).
 - **Life is long vs passive death:** capped at 30× the passive time to death in Crafter (10,000 vs 338 steps) and 34× in Neural MMO. Resources can be sensed from the start position. Every life is a new layout; no level repeats.
