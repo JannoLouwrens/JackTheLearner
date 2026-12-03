@@ -3,137 +3,132 @@
 > Rewritten each sweep (Mon, Thu), ≤ 12 KB; history in `FIELD_WATCH_LOG.md`.
 > Nominates arms; adopts nothing, changes no spec, threshold or decision.
 
-**Sweep:** 2026-11-26 (Thu). New papers 11-17 → 11-25 on all six fronts, memory
-from 10-30, q-bio.NC for the week (first time enumerated), software record.
-The log has no line for Mon 11-23; cause not knowable from this desk.
+**Sweep:** 2026-12-03 (Thu). New papers 11-24 → 12-02. The log has no line for
+Mon 11-30; why is not knowable from this desk (second missed Monday in a row, after 11-23).
 
-**Marks.** [V] short quote or table cell relayed from page text · [V†] a
-summariser's extraction (HTML past ~40k chars) · [c] source not opened ·
-[R] read in this repo today. Every paper reached me through a fetch agent that
-caps quotes at 125 characters: no abstract was read whole.
+**Marks.** [V] short quote relayed from the page text · [V†] a summariser's
+extraction (HTML cut at ~40k chars; it contradicted the verbatim text on
+2611.34635 and 2611.40967, so [V†] numbers are weak) · [c] source not opened ·
+[R] read in this repo today. Fetch agents cap quotes at ~120 characters: no
+abstract was read whole.
 
 ## Coverage
 
-| Front | Enumerated (rows in window) | Opened |
+| Front | Enumerated (in-window rows) | Opened |
 |---|---|---|
-| 1 Cores | DreamerV3 (4), TD-MPC2 (1), model-based RL (7), active inference (2), world model (3), plasticity (1) | 7 papers |
-| 2 Fusion, senses | multimodal world model (2), tactile RL (3), interoception (1), body schema (1); modality imbalance, olfaction, odor, homeostatic RL (0 each) | 3 |
-| 3 Memory | episodic + RL (3), continual RL (7), loss of plasticity (2), replay + sleep (1); complementary learning systems, working memory (0) | 5 |
-| 4 Curriculum | API only: UED (1), intrinsic motivation (2), Craftax (3); autotelic, open-ended, learning progress (0) | none cleared |
-| 5 Worlds | release pages; API: survival + hunger (0) | 4 pages |
-| 6 Adults, ears | API: keyword spotting (2), VLM reward (16+), child-directed speech (1); vocal learning, language advice, grounded words (0) | 3 |
-| Biology | q-bio.NC past week, 42 entries, 4 on topic | 3 |
+| 1 Cores | world model cs.LG (≥30, ~10 more past the cut unseen), model-based RL (11), plasticity+RL (2), active inference (2), continual RL (0) | 3 |
+| 2 Fusion, senses | modality+world model (8), tactile RL (2), olfaction (5), homeostatic/interoception (2), body schema/proprioception (17), multimodal from-scratch RL (0) | 2 |
+| 3 Memory | episodic memory + agent (8) | 1 |
+| 4 Curriculum | UED/open-ended (30, nearly all LLM-agent), curriculum+RL (12), Crafter/Craftax (3), learning progress/autotelic (5), intrinsic motivation/curiosity (**0**) | 1 |
+| 5 Worlds | survival+agent (3), MuJoCo benchmark (6) | none |
+| 6 Adults, ears | cs.SD past week (97 titles; 1–43 verbatim, 44–97 summary only); 2 web searches | none |
+| Biology | q-bio.NC + learning (18) | none |
 
-**Gaps (not "nothing found").** `arxiv.org/search` answered ~20 pages, then
-HTTP 429 on 23: fronts 4, 5, 6 went through the API host at 15–25 rows a
-query, a thinner net. Front 5: one API query, one web search, both empty —
-weak evidence of absence. No ASR / TTS release-card sweep ("TTS Lite", 112M,
-CPU, is [c]). SBX and dm-control on PyPI unread (bot challenge). 2611.29888
-(replay in noisy RNNs) HTML 404. Humanoid and procedural-world queries never ran.
+**Gaps (not "nothing found").** The export.arxiv.org API returned **HTTP 429 on
+13 of 13** front-6 queries (keyword spotting, vocal learning, grounded language,
+VLM reward, language feedback, TTS), in two tries. Front 6 rests on one cs.SD
+listing and web searches, which is a thin net. MuJoCo / dreamerv3 / MLX / Craftax record checks
+**not done** this sweep (search found no 4.x notes; GitHub not fetched), so the
+11-16 `mujoco>=3.1.0` hazard is carried forward without being re-checked. PDFs of 2611.36588 and
+2611.37737 not read (no HTML version).
 
 ---
 
 ## NOMINATIONS
 
-### N1 — Measure the moment after a change at 15-step resolution (hand-over gate `LF.06`; "learn then lose")
+### N1 — A published known-answer for the `wm-efe` arm: EFE planning from scratch (Learning core; Deliberation)
 
-**Source.** *The Stability Gap in Continual Reinforcement Learning*,
-arXiv:2611.26252 (11-19); code `github.com/sebapusch/stability-gap-drl` [V].
-Whole HTML read by the fetch agent, no truncation.
+**Source.** *Planning with Expected Free Energy in Learned World Models*,
+arXiv:2611.36588 (11-26). Abstract only; no code, no HTML.
 
-**Verified.** Tasks keep dynamics and reward and differ only by an orthogonal
-transform of the observation [V]. DQN and SAC-D on CartPole, DDPG and SAC on
-InvertedPendulum; two hidden layers of 256; settings tuned on 10 seeds, results
-on **50 new seeds**, 95% bootstrap intervals [V]. Old-task performance is
-evaluated **every 15 steps for the first 30,000 steps** of each new task [V].
-"All four algorithms exhibit a sharp, substantial drop in previous-task
-performance after at least one task transition" [V] — and it persists when the
-optimiser state and the replay buffer are kept, when exploration is reset, and
-under IQM [V]. Weights interpolated between checkpoints show large dips for DQN
-and DDPG, not for SAC-D or SAC [V]. Numbers are in figures only; total steps
-per task and hardware not found.
+**Verified [V].** Gradient-descent planning on expected free energy through a
+learned world model with neural features and a Bayesian last layer; "The agent
+has no value function or learned policy", "starting from scratch", one fixed
+configuration. Tenth episode: pendulum upright "in 75% of the steps",
+cart-pole 89%, acrobot 21%, beating PETS, PETS + a per-problem tuned
+exploration bonus, MBPO and SAC (baseline numbers not in the abstract).
+**Built-in must-fail:** "Without the epistemic terms, the same agent does not
+reach the goal in its tenth episode" on pendulum, mountain car and acrobot.
+Sizes, seeds, steps and hardware not stated.
 
-**Seat / arena.** Death & persistence (VACANT; `LF.02`, `XL.*`) and END-FIT row 2,
-whose hand-over gate `LF.06` is built and parked [R]. Not a method: a
-**measurement arm and a known-answer**. (a) The CartPole / SAC-D row is our
-size — a published result brain B's family can reproduce (LESSONS 17). (b) Any
-gate reading "still learning without losing what he knew" samples the old skill
-densely straight after the change and prints the minimum, not the end value.
-`MEMORY.md:39` cites only the supervised original (2306.01904) [R].
+**Seat / arena.** Learning core (`LC.*`, its `wm-efe` arm) and Deliberation
+(VACANT, `DP.00`). `wm-efe` (the same world model plus a K=5 ensemble
+epistemic term [R]) ate 0 / 0 meals in the forager race
+(`FORAGER_RACE.md:17`), and OUTSIDER calls that race a verdict on the harness,
+not on the arms [R]. LESSONS 17 says a learner should reproduce a published number before it
+races. This paper gives one at our size: pendulum at episode 10, with the
+epistemic-off twin as the control that must fail. No repo hit for the paper [R].
 
-**Cost.** CPU minutes a seed (2×256 on CartPole); 50 seeds is their number, not a need.
+**Cost.** Classic control on CPU. Ten episodes × 4 tasks × ≥3 seeds × 2 arms
+(epistemic on/off). Likely CPU-hours, but per-step gradient planning is of
+unknown cost: pilot one pendulum episode first.
 
-**Might win:** a transient collapse is invisible to an end-of-task score, and
-in a world that kills a transient is a death; CHAMPIONS records "loses it in
-10 of 10" for brain B [R]. **Might lose:** (i) their change rotates the
-observation — a hand-over changes nothing he senses, so the gap may not appear;
-(ii) four classic-control tasks, no effect sizes in text; (iii) a symptom, no
-cure; (iv) the forge's loss happens with NO task change, which this paper does
-not study.
+**Might win:** it separates "the epistemic term does nothing" (the arm dies
+on pendulum too) from "the harness starved it" (the arm reproduces 75% and
+the ablation fails as published). Either outcome is a finding the forager race could not
+give. **Might lose:** (i) abstract only, with no sizes, seeds or code, so the
+reproduction target may be under-specified; (ii) our `wm-efe` may not
+plan by gradient on EFE, so a miss could be a method mismatch; (iii) four
+dense-dynamics toy tasks with no needs and no death; (iv) planning per step may
+not fit 9,000-step lives.
 
-### N2 — Resets WITHOUT layer norm, as one more forge candidate (Learning core, brain B)
+### N2 — Published kin for the seated ring: a fixed circulant memory as a scored-and-ineligible twin, and MemoryS11 as its known-answer (Working memory)
 
-**Source.** *Towards Understanding the Impact of Plasticity Loss on RL in
-Stochastic Environments*, arXiv:2610.42100 (10-30; EWRL 2026); code
-`github.com/PhilippBordne/noisy-plasticity` [V].
+**Source.** *CORA: Cognitive Representations for Recurrent Episodic Memory in
+RL*, arXiv:2611.40967 (11-30); code
+`git.cai.simtech.uni-stuttgart.de/public-projects/CORA` [V].
 
-**Verified.** SAC on three DeepMind Control tasks with controlled observation
-and action noise, "one million environment steps with default hyperparameters",
-replay ratios 1 / 4 / 8, "mean and std over 5 seeds per method and its best
-replay ratio" [V]. Four arms: plain, layer norm, resets, resets + layer norm
-[V]. **"Resetting alone outperforms resets combined with LN at all three
-observation noise levels"** [V]; resets help on the two harder tasks and more
-as observation noise grows [V†]; under action noise no consistent ranking [V].
-No scores in text — figures only; the authors do not test the mechanism [V†].
+**Verified [V].** The memory update is m_{t+1} = x_t + γ·circulant(φ(1))·m_t:
+a fixed rotation-like binding by circular convolution, "fixed during the
+lifetime of the model". The encoder uses fixed random vectors; the linear layer,
+actor and critic are trained with PPO. MiniGrid DynamicObstacles / DoorKey /
+MemoryS11 at 0.5M / 2.5M / 5M steps, **5 seeds**. Parameters: CORA 296,968 vs
+PPO-TrXL 2,629,160 and PPO-Mamba 2,362,456. A probe on MemoryS11 (1,000 episodes) decodes
+the cue at **98.8% (1.5)** vs Mamba2 **79.3% (16.2)**, majority 51.6% (the text
+says 80.2%, the table says 79.3%). Memoryless PPO-CNN sits at 0.5 reward (chance). The
+final-reward curves are in figures only; hardware is not stated; γ is given
+as 0.95 in the text and 0.995 in the table.
 
-**Seat / arena.** Learning core, forge pool. `FORGE_POOL.md` has LayerNorm on
-the critic ON in the baseline ("lost 10/10") and K1 = resets on top of it [R].
-The paper's one clean sentence is about exactly that pairing. Arm for a LATER
-round (round 1's terms are frozen, untouched): K1 with the critic's layer norm
-off, beside K1 as written. Control: the baseline with layer norm off and no resets.
+**Seat / arena.** Working memory, BY VERDICT (`WM.02`, ring 0.902 ± 0.196,
+1,031 params, with no-rotation −0.047 failing [R]). CORA is an independent published
+instance of the same mechanism: a decaying rotating register. Two uses:
+(a) a **BY RECORD** anchor. Run the seated ring on MemoryS11 through CORA's
+harness and reproduce its reward and probe. (b) A twin with the rotation
+**fixed**, not learned (CORA's form). The plastic-only decree makes it
+scored-and-ineligible, but if it ties the learned ring, the ring's learned
+angles have not earned their parameters (GOAL: "components must EARN their
+parameters"). Enters `WM.01` / `WM.02` as an arm. Their thresholds stay untouched.
 
-**Cost.** One candidate at the forge's own run size, on Kaggle CPU kernels.
+**Cost.** 5M PPO steps × 5 seeds on MiniGrid on CPU; Kaggle CPU kernels at
+~600 steps/s (their SPS, hardware unknown) is ~2.3 h a seed per arm.
 
-**Might win:** his eye is the noisy channel (J17: the critic runs away on eye
-content [R]) — the regime where the paper's ordering is clearest. **Might
-lose:** (i) PRIORS §21's recipe (BRO, SimBa) puts layer norm IN, on far more
-tasks than three; (ii) their noise is added Gaussian, his is content;
-(iii) "best replay ratio per method" is a per-arm selection; (iv) effect size
-unknown — no number reached me.
+**Might win:** a one-bit cue held across a corridor is exactly what the ring
+claims, a public harness with a published probe is cheap, and LAB already lists
+"angle init ×4 (0.106)" as dead [R], so whether learned angles matter is an open
+question. **Might lose:** (i) CORA's encoder only works on grid observations (the
+authors' stated limit), so only the recurrence transfers; (ii) MemoryS11 is
+easy, so ring, CORA and TrXL may all hit the ceiling and the race separates nothing;
+(iii) no in-text final rewards; (iv) `WM.02` already PASSES, so this buys
+evidence and nothing else.
 
 ---
 
 ## EVIDENCE ON LIVE NOMINATIONS
 
-- **11-19 N3 (teacher-proposed curriculum) — a point against the cheap form.**
-  arXiv:2611.25742 (11-19): a VLM names goals for a PPO learner in
-  Craftax-Classic at every step. The open model as shipped (Qwen3-VL-8B)
-  scores **26.7 ± 3.3 vs PPO alone 24.8 ± 5.7** (5 seeds, 5M steps, ± is std)
-  [V]; fine-tuned on 2M samples built with closed models, on four H100s, it
-  reaches 34.9 ± 0.7 [V]. No shuffled-goal control, no code. An untuned free
-  adult consulted every step is inside the noise of no adult — which favours
-  N3's write-the-order-once form.
-- **11-12 N1 (judge gate; "yes, queued" [R]).** arXiv:2611.22854, code: a
-  pairwise judge seeing only rollout frames picked the better candidate in
-  169 / 180 comparisons, confidence poorly calibrated (ECE 0.157) [V†]. The
-  judges are closed GPT-5.x, $227 in calls [V†] — not free, no open judge tried.
-- **11-16 N1 (pink noise) was run:** `PILOT_B.md:163` — "not seen at this rung" [R]. Closed as tested.
-- Still unentered, no repo hit [R]: 11-19 N1 (2609.38598), N2 (2609.39151),
-  N3 (2610.04604); 11-12 N2 (2611.07327); 11-11 N1–N3.
-
-## CHECKS ON THE RECORD
-
-- **MLX 0.32.5 (11-25)** [V]: "Fix strided_scan reading/writing out-of-bounds".
-  So a scan primitive exists (0.32.3: "shapeless compilation of scan
-  operations" [V†]) and had a memory bug through 0.32.4. PRIORS §11 lists scan
-  as missing — likely stale; any Mac-port rung (J21) that touches scan should
-  record its MLX version.
-- **MuJoCo:** 4.0.1 (11-11) still newest [V]; unreleased notes already remove
-  `mjContact.H` [V]. `requirements.txt:23` still `mujoco>=3.1.0`, unbounded [R]
-  — the 11-16 hazard stands.
-- **mujoco_playground v1.1.0 (11-23)** [V]; notes point to an off-site changelog, unread.
-- `danijar/dreamerv3` head still `e01491f` (10-04) [V]; Craftax 1.7.0 [V];
-  TD-MPC2 no successor announced [V]. SBX, dm-control: unread.
+- **11-26 N1 (stability gap, held for `LF.06` by ruling 129 [R]).**
+  SpireZero, arXiv:2611.37737 (code `github.com/void-echo/sls2-rl`): a small
+  agent learning Slay the Spire 2 from its own play, followed through real game
+  patches. A single-card patch was "repaired within hours without loss of earlier
+  skill". A patch spread over 40 cards was repaired "only slowly", and "abandoned
+  options are rarely found again" [V]. This adds a third failure beside the dip:
+  he can **stop looking** for what a change made good again. A hand-over gate
+  should probe for re-discovery, not only retention. Abstract only; size and
+  seeds not stated.
+- **11-26 N2 (resets without LN):** entered as forge K9 with control C4
+  (`FORGE_POOL.md:35–36`, ruling 129) [R]. No new paper.
+- **Load-balancing neurons** (watchlist): now also Rainbow on Atari, "matches
+  or exceeds reset-based methods" [V]. Compute is still unknown, so it stays.
+- Still unentered, no repo hit [R]: 11-19 N1–N3, 11-12 N2, 11-11 N1–N3.
 
 ---
 
@@ -141,33 +136,34 @@ unknown — no number reached me.
 
 | Item | What it is | Promote on |
 |---|---|---|
-| **When a world model needs context** 2610.06651v2 | DreamerV3 (9.7M), 3 seeds, 1M steps, **one 24 GB L4** [V†]. Where a per-episode variable is decodable from current state and action (R² ≥ 0.93) a context encoder adds little; context-blind Dreamer leads at slow drift, conditioning wins as drift grows, several gaps inside two standard errors [V†]. A pre-test for any "world changes between lives" arm: probe decodability first. Anonymous code. | PRIORS' food-re-drawn fork ordered; a named repo. |
-| **VIBES** 2611.34641 | Dreamer, pixel reconstruction replaced by an adversarial sufficiency term, **3.26M**; under distractors 701 ± 29 vs DreamerV3-12M 277 ± 10 (5 seeds), term removed 606 ± 27; a tie without distractors [V†]. No code. | Code; brain A failing on eye content as B does. |
-| **Can a world model doubt?** 2611.34830 | Uncertainty read from a DreamerV3 prior is attenuated by the recurrent path; the posterior recovers it but is unusable in imagination [V†]. One model per family, H200. Bears on disagreement curiosity on brain A. | A second instance; code. |
-| **Spectral successor features** 2611.26504 | Eigenvectors of the transition graph as a fixed basis; goal moves cost "only brief drops" [V]. Online variant sees its cell index; walls never changed; no numbers, no code. Kin to the carried place key (ruling 63). | Layout change; a from-senses basis. |
-| **Load-balancing neurons** 2611.32691 | Firing-rate thresholds, no trained weights; ~+1 point over resets on continual CIFAR / ImageNet [V†]. A100, 11M nets. | An RL result at our size; code. |
-| **HaM-World** 2605.05951v3, code | TD-MPC2 + memory; abstract (91.9) and extracted table (117.9 vs 107.7) disagree. | Numbers reconciled. |
-| Carried | Evolutionary Neuroplastic Agent (re-read: 0.0% at threshold on HalfCheetah vs SAC 47.1% [V†]); the seven other 11-19 items. | As 11-19. |
+| **ZeroHero** 2611.34635 | Agents under 50M params, randomly initialised, first trained on an LLM adult's trajectories (Crafter: 85,074 transitions across 384 worlds), then PPO. SFT reaches 8.61–8.74 achievements vs the adult's ~12, and PPO + alignment 15.4 vs plain PPO 14.3 [V]. Sizes disagree (abstract under 50M, intro under 10M), the teacher's name disagrees, and there are no seeds or spread. **No PPO-from-scratch at equal steps.** The "adult demonstrates" form of a Curriculum arm (`CR.01`). | A PPO-from-scratch control at equal steps; seeds; code. |
+| **JEP-AV / AVJ-WM** 2611.37579 | One transformer over video, audio or both on a shared time axis with 500 ms chunk targets. It plans to sound goals at 19.1% vs ≤ 5.1% for diffusion world models [V]. Frozen-encoder evaluation, sizes not stated. The first fusion paper in eleven sweeps with a shared-state planning result (`UB.10`). | Sizes; a from-scratch small variant; code. |
+| **M-TaSA** 2612.00827 | Learns to predict self-touch from proprioception plus tactile history (a learned body reference), then freezes it for the policy. Allegro hand, 46 → 70% overall, 41 → 64% on unseen objects, 10 trials per object [V]. Body schema (`UB.14`, VACANT). | Kept plastic; seeds; a simulator result. |
+| **Stone Island** 2612.03487 | A multi-agent common-pool world with hidden collapse thresholds and survival deadlines. "Conscience" agents reach 81% success with 4% collapse after 6M steps [V]. No code. Other minds (GEN.02). | Code; a single-agent needs variant. |
+| **Tartar** 2611.38733 [c] | "A Lightweight Raw-Waveform Keyword Spotting Model". Title from a summary only. Candidate for a small ear of his own. | Abstract read: params, trained from scratch? |
+| Carried | VIBES 2611.34641 (now also "SOTA on DCS", no number); context encoders 2610.06651v2; RSSM uncertainty 2611.34830; spectral successor features 2611.26504; HaM-World 2605.05951. | As 11-26. |
 
-**Biology, one line.** A ring model moving from narrow to wide excitation
-(2611.28601, rate units, no learner): wide bumps hold **7–10 items against ≥ 40**
-for narrow, relax 35–60× slower, and need a 35–230× stronger cue to add an item
-[V†] — capacity is bought with fragility; a dial the seated ring (`WM.02`) has
-not turned.
+**Biology, one line.** Nothing on development, replay or critical periods in
+the window. The nearest: a local learning rule that writes to short-term synapses
+solves delayed XOR at 0.96 (BPTT 0.99), where e-prop stays at chance
+(2611.41080, code) [V†]. This is a plasticity rule, not a learner.
 
 ---
 
 ## NO-ACTION
 
-- **Cores:** nothing at our size in a needs world. 2611.34656: a coding agent reads the simulator's source and writes the policy — nobody's brain. CommDreamer 2611.24244: no seeds.
-- **Fusion:** tenth sweep without a paper. Tactile work rides π0.5 or human demonstrations; in 2611.32101 touch is a training reward only, absent at deployment [V].
-- **Body schema:** 2611.22713 imitates on a frozen DINOv2; schema removed 24 / 90 vs 75 / 90, one seed [V†].
-- **Memory / retrieval:** no episodic-store paper for a from-scratch agent since 10-30. 2611.07327 (11-12 N2) unchanged.
-- **Curiosity / UED / open-ended:** nothing new past 2611.13113 (11-11).
-- **Worlds:** no new survival, needs or crafting world found (thin search).
-- **Smell, taste, needs, interoception:** zero rows; 2611.27795 is a wellbeing framework.
-- **Ears / voice:** no from-scratch small ear in window. 2606.16807 finds words in speech from image captions using frozen HuBERT and three captioners (spotting 85.3 vs 53.8) [V] — an adult's method, never his.
+- **Cores:** nothing at our size in a needs world. LION (52–123× fewer steps) is multi-agent StarCraft; TGI and SWAN are GPU locomotion.
+- **Fusion:** no from-scratch multi-sense agent. SniffQA 2612.02438 (e-nose + images) is a VLM QA benchmark.
+- **Episodic retrieval:** nothing for a from-scratch store. CogArch 2612.02741 finds episodic recall *lowers* accuracy when a similar past problem is recalled (1.5B LLM) [V†], a caution, not an arm.
+- **Curiosity:** zero rows in window. Dark-Zero 2611.41583 uses a learning-progress reward for a generator, but for image enhancement. FEAST 2611.33827 warns that allocation by progress can starve weak skills.
+- **Curriculum / UED:** no embodied UED paper. 2612.01350 (more practice on failed references) is musculoskeletal tracking with no numbers.
+- **Worlds:** no cheap survival or crafting simulator. LiveCraft 2611.40397 and EviCraft 2611.32765 are Minecraft for frontier agents. Subterra 2611.38817 (MuJoCo tunnel, 5 seeds) has no needs.
+- **Smell, taste, needs, interoception:** no agent paper. The homeostasis hits are an LLM analogy and a loss term.
+- **Voice:** no self-learned vocalisation in the cs.SD titles.
+- **Adults:** Rumble-2-Flash (500M, Apache-2.0, 11-18) [c]; CPU speed unknown. TranscribePsy-250M 2612.01891 [c]. Neither was checked for CPU use as a listener.
 
-**Philosophy served:** 4 (a gate that samples the dip, not the end), 3 (an arm
-the forge's own baseline makes askable; a live nomination weakened by new
-evidence), 7 (hand-over row), 2 (adults sorted from parts), 5.
+**Philosophy served:** 3 (a dead arm given a fair, published re-test; a seated
+winner given a published rival and a fixed-twin challenge), 4 (both
+nominations carry a control that must fail), 7 (re-discovery after a change
+added to the hand-over gate's evidence), 2 (adults kept outside: ZeroHero's
+teacher is data, a frozen encoder is a reference).
