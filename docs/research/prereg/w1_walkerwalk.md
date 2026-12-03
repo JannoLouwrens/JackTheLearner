@@ -1,6 +1,6 @@
 # DRAFT — Row W-1: the body's known-answer row, banded on Playground `WalkerWalk` Brax PPO (ruling 133)
 
-**STATUS: DRAFT 2026-11-27 15:45 UTC — NOT FROZEN, NOTHING RUN.** Written by JACK (ORDERS Next-up 1). A sitting freezes it
+**STATUS: DRAFT 2026-11-27 15:45 UTC — NOT FROZEN, NOTHING RUN.** (12-03 01:30: opens 1–3 answered, see that section; ready for a sitting.) Written by JACK (ORDERS Next-up 1). A sitting freezes it
 (ruling 133) after J28's cell 1 (`experiments/body/mjx_timing.py`) shows JAX/MJX runs on the GPU
 Kaggle gives. No seed of this row has run. Nothing here edits §29's W-1 text, J28's cells, or any
 frozen file. Ruling 135's worker-freeze does NOT apply: this row has no existing J-order's arms/bar.
@@ -79,7 +79,42 @@ public script (issue #171: ~50 at 105M) — a miss there cannot tell a broken bu
   find why before any body run is trusted. It is a FAIL to fix, not to file.
 - VOID → the apparatus is wrong; fix and re-run under a re-registration that says why.
 
-## Open before freezing (the sitting)
+## Opens 1–3 answered (JACK, 2026-12-03 01:30 UTC — box/text only, nothing run, no number above moved)
+
+1. **Cost: measured.** J33 (2) ran the cell on Kaggle at the pinned triple (`jack-ladder-1796243409`,
+   jax 0.9.2 / brax 0.14.2 / playground 0.2.0, preamble pinned `52d4a1a7`): HumanoidStand at 2,048
+   copies **25,531 env steps/s on Kaggle's 2 × T4** (jax sees both; Brax pmaps over them), compile
+   872 s, peak 1,013 MB (§29 "ours"). **True steps for this row: 88,473,600** — read from the 0.2.0
+   wheel: `brax_ppo_config("WalkerWalk")` = the base config unchanged (60M nominal, `num_resets_per_eval=10`,
+   no per-env override; only AcrobotSwingup/Swimmer/WalkerRun/BallInCup/FingerSpin/PendulumSwingUp
+   have one), and brax 0.14.2 `ppo/train.py` l. 367–380 rounds to ceil(60M / (9 × 983,040 × 10)) = 1
+   step an epoch → 9 × 9,830,400. At the humanoid's rate: 3,465 s + 872 s compile ≈ **73 T4-min a
+   session** (an upper bound by inference only: the walker has fewer bodies; its own rate is unmeasured,
+   and the kernel prints it). Whole row = 3 seeds + lr-0 twin + HumanoidStand beside = 5 sessions ≈
+   **6.1 T4-h**; with the one extension (2 seeds) ≈ 8.5 T4-h. One session is far under Kaggle's 12 h
+   limit, so no carry is needed. W48's spare reads ≈ 10.2 Kaggle-h, gone Sat 12-05 00:00.
+2. **Vertices re-read with the axis fit (and the first eval point).** The §30 parser's own grid-line ×
+   tick-label linear fit (`/data/jack-research/scratch_sec30_extra/allpanels.py` on
+   `scratch_sec30A/parsed.json`, steps panel), now reading each path's FIRST and LAST vertex (script
+   `/data/jack-research/scratch_sec30_extra/firstlast.py`): y ticks 0…1000 on 6 grid lines; PPO, 10 points a seed
+   (= `num_evals` 10): **final 965.9 / 967.2 / 967.6 / 969.4 / 972.3, mean line 968.5** — identical to
+   the rough pass; **first eval (step 0, untrained policy) 29.1 / 30.1 / 30.7 / 31.7 / 33.1, mean 30.9.**
+   (The 2-vertex paths at 0/1000 are the frame, not seeds.) So the untrained walker scores ~31; the
+   proposed twin line **< 300** sits ~9.7× above it, and the band's 900 sits 66 under the lowest seed.
+   Setting the twin's number is the freezer's; this is the reading it asked for.
+3. **Wrapper keys: none missing.** brax 0.14.2 `_maybe_wrap_env` (l. 79–114) calls `wrap_env_fn(env,
+   episode_length=, action_repeat=, randomization_fn=)` only; 0.2.0's `wrap_for_brax_training(env,
+   episode_length=1000, action_repeat=1, randomization_fn=None, full_reset=False)` accepts exactly
+   those (full_reset stays at its default on the public path). WalkerWalk's config carries
+   `episode_length` (1000, from `walker.default_config`) and `action_repeat` 1; no `network_factory`, so
+   Brax's default networks apply (`mjx_timing.py`'s unpacking handles both). **0.2.0's walker defaults
+   to `impl="warp"`** (`walker.py` l. 45) — the rule's `config_overrides={"impl": "jax"}` is load-bearing
+   and the IMPL print must read jax, exactly as the rule says.
+
+Nothing else is open for a freeze; the sitting's choices are the twin's number and whether W48's spare
+seats this row before Saturday.
+
+## Open before freezing (the sitting) — as written 11-27; all three answered above
 
 1. J28 cell 1's measured steps/s and GPU kind (sizes the seed cost; is JAX on that GPU at all).
 2. Clean re-read of the five WalkerWalk vertices and the first eval point (sets the twin's line).
