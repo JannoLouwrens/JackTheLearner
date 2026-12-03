@@ -1,7 +1,9 @@
 """eye_race_read — the ONE reader of `docs/research/prereg/eye_race.md` (J38).
 
 Reads the rule lines 1-5 of the prereg in their written order, once:
-  1. VOID       a cell missing/not whole, or relocations != meals in a cell
+  1. VOID       a cell missing/not whole, or relocations != meal steps by the
+                living body (`meal_steps_alive`) in a cell — DRAFT reading of
+                the prereg's "relocation count != its meal count", see below
   2. NOT JUDGED (ruler)   F-blind mean late rate >= 0.5 x H-bins16 mean (3201-3205)
   3. NOT JUDGED (budget)  H-bins16 > F-blind on < 4 of 5 shared seeds,
                           or H-bins16 mean < 2 x F-blind mean
@@ -15,8 +17,17 @@ Refuses (never judges): an unfrozen prereg; a seed outside 3201-3220; a twin
 or floor cell outside 3201-3205; a missing cell; main arms with unequal seed
 sets. A cell file is `er_<arm>_s<seed>.json` with keys
 `late_rate` (meals / 1,000 decisions over decisions >= 250,000),
-`meals`, `relocations`, `complete` (bool) — the race chain must write exactly
-these (it is not built yet; this reader fixes the contract).
+`meals`, `relocations`, `meal_steps_alive`, `complete` (bool), written by
+`j24_chain.er_cell` (`j24_launch --variant race export`).
+
+Why meal STEPS by the LIVING body (12-03, before any freeze): the world
+relocates once per decision in which he ate and did not die
+(`jack_env.step`). Two foods eaten in one decision are 2 meals, 1
+relocation; a meal on the decision he dies is followed by rebirth, not a
+relocation. Comparing raw meals would VOID the race on either event, a
+clause firing on the world's legal behaviour. The prereg's OPEN 7 carries
+this for the sitting; a record without `meal_steps_alive` falls back to
+`meals` (the literal clause).
 
 Built on synthetic cells only. Nothing here has read a real race cell.
 """
@@ -95,9 +106,10 @@ def judge(cells: dict) -> dict:
            "means": {a: float(np.mean(list(rate[a].values()))) for a in rate}}
     # 1. VOID
     bad = [f"{a}/s{s}" for a in cells for s, c in cells[a].items()
-           if not c.get("complete") or int(c["relocations"]) != int(c["meals"])]
+           if not c.get("complete")
+           or int(c["relocations"]) != int(c.get("meal_steps_alive", c["meals"]))]
     if bad:
-        return {**out, "verdict": "VOID", "line": 1, "why": f"not whole / relocations != meals: {bad}"}
+        return {**out, "verdict": "VOID", "line": 1, "why": f"not whole / relocations != living meal steps: {bad}"}
     H = [rate["H-bins16"][s] for s in SHARED_SEEDS]
     F = [rate["F-blind"][s] for s in SHARED_SEEDS]
     C5 = [rate["C-hind"][s] for s in SHARED_SEEDS]

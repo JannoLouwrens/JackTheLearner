@@ -42,8 +42,15 @@ B20_ONLY = ("B20-bins16", "B20-bins16-blind")
 # DarkScorer runs on the brain env and on a keep-heading SHADOW env stepped
 # once per brain step, both carried bit-equal in `memfloor.pkl`.
 MF_ONLY = ("MF-bins16",)
-CARRIED_ARMS = J24_ONLY + J24K1_ONLY + B20_ONLY + MF_ONLY
+# J38 DRAFT (prereg/eye_race.md, NOT frozen): the eye race's five arms
+# (pilot_b2.PILOT_ER_ARMS) on the relocated world. A counter callback reads
+# each step's info (meals, relocated) and is carried in `racecount.json`; it
+# touches no learner state (tests/test_eye_race_chain.py).
+ER_ONLY = ("H-bins16", "C-hind", "T-randlit", "T-noext", "F-blind")
+CARRIED_ARMS = J24_ONLY + J24K1_ONLY + B20_ONLY + MF_ONLY + ER_ONLY
 MF_FILE = "memfloor.pkl"
+ER_FILE = "racecount.json"
+ER_WINDOW = 50_000                # beside-table window (prereg "Beside")
 # The shadow's lit act (memory_floor.md build 2, OPEN -> chosen 12-02): the
 # brain's OWN stochastic draw. With use_sde, sbx samples with the policy's
 # held `noise_key` and a stochastic predict does not split it, so on the same
@@ -134,6 +141,74 @@ def _mf_record(st: dict, T: int) -> dict:
     return json.loads(json.dumps(out, default=float))
 
 
+def _er_fresh(T: int) -> dict:
+    """The race counter. late_from = T // 2 (ruling 65's late half; 250,000 at 500k)."""
+    return {"prev": None, "meals": 0, "late_meals": 0, "meal_steps": 0,
+            "meal_steps_alive": 0, "relocated": 0, "eats_on_death": 0,
+            "late_from": int(T) // 2, "windows": {}}
+
+
+def _er_callback(model, st: dict):
+    """Per brain step: meals eaten this step (diff of the world's cumulative
+    `info["meals"]`), relocations (`info["relocated"]`). Decision index =
+    model.num_timesteps (SB3 increments it before on_step); a meal at index
+    > late_from is late. Reads info only."""
+    from stable_baselines3.common.callbacks import BaseCallback
+
+    class ER(BaseCallback):
+        def _on_training_start(self):
+            if st["prev"] is None:
+                st["prev"] = int(model.env.envs[0].unwrapped._meals())
+
+        def _on_step(self):
+            info, done = self.locals["infos"][0], bool(self.locals["dones"][0])
+            if "relocated" not in info:
+                raise rr.Refused("j24_chain: an eye-race cell without relocate_after_meal")
+            m = int(info["meals"])
+            eats = m - st["prev"]
+            if eats < 0:
+                raise RuntimeError(f"j24_chain: the world's meal count fell {st['prev']} -> {m}")
+            st["prev"] = m
+            st["relocated"] += int(info["relocated"])
+            if eats:
+                n = int(model.num_timesteps)
+                st["meals"] += eats
+                st["meal_steps"] += 1
+                # a done that is not SB3's truncation (the life cap) is a death
+                if done and not info.get("TimeLimit.truncated", False):
+                    st["eats_on_death"] += eats
+                else:
+                    st["meal_steps_alive"] += 1
+                if n > st["late_from"]:
+                    st["late_meals"] += eats
+                w = str((n - 1) // ER_WINDOW)
+                st["windows"][w] = st["windows"].get(w, 0) + eats
+            return True
+    return ER()
+
+
+def er_cell(rec: dict) -> dict:
+    """A finished (or cut / failed) carried record -> the reader's cell contract
+    `er_<arm>_s<seed>.json` (experiments/eye_race_read.py). `complete` only for
+    a record that ran all T decisions with no error; anything else is written
+    with complete False, never invented."""
+    T = int(rec.get("T") or 0)
+    race = rec.get("race") or {}
+    complete = bool(race and not rec.get("cut") and not rec.get("error")
+                    and rec.get("rc", 0) == 0 and int(rec.get("decisions", -1)) == T)
+    out = {"arm": rec.get("pilot_arm"), "seed": rec.get("seed"), "T": T, "complete": complete}
+    if not race:
+        return out
+    late_n = T - int(race["late_from"])
+    out.update(late_rate=1000.0 * race["late_meals"] / late_n if late_n > 0 else float("nan"),
+               meals=int(race["meals"]), relocations=int(race["relocated"]),
+               meal_steps_alive=int(race["meal_steps_alive"]),
+               eats_on_death=int(race["eats_on_death"]), late_meals=int(race["late_meals"]),
+               late_from=int(race["late_from"]), windows=race["windows"],
+               hindsight=rec.get("hindsight"))
+    return out
+
+
 def carry_name(arm: str, seed: int) -> str:
     return f"j24carry_{arm}_s{seed}"
 
@@ -183,6 +258,7 @@ def run_cell_carried(arm: str, seed: int, T: int, *, carry_dir, resume_from=None
                             world(seed), partial_path=partial_path)]),
                         norm_obs=True, norm_reward=False, clip_obs=10.0)
     mf = c.get("eye_blackout") is not None
+    er = arm in ER_ONLY
     want = {"j24_arm": arm, "seed": int(seed), "T": int(T), "cfg": json.loads(json.dumps(c)),
             "chunk": int(chunk), "warmup": int(pb.WARMUP), "trace_every": int(pb.TRACE_EVERY)}
     if src is None:
@@ -191,6 +267,7 @@ def run_cell_carried(arm: str, seed: int, T: int, *, carry_dir, resume_from=None
                           ent_coef=ent_coef, param_resets=param_resets)
         tr, meta = [], dict(want, wall_s=0.0, cpu_s=0.0, segments=[])
         mst = _mf_fresh(world, seed) if mf else None
+        est = _er_fresh(T) if er else None
     else:
         model, tr, meta = rr._carry_load(src, venv, SAC, want, plant=plant)
         if int(model.num_timesteps) != meta["decisions"] or meta["decisions"] % chunk:
@@ -205,7 +282,17 @@ def run_cell_carried(arm: str, seed: int, T: int, *, carry_dir, resume_from=None
                 raise rr.Refused(f"j24_chain: the carry at {src} has no {MF_FILE}")
             with open(Path(src) / MF_FILE, "rb") as f:
                 mst = pickle.load(f)
+        est = None
+        if er:
+            if not (Path(src) / ER_FILE).is_file():
+                raise rr.Refused(f"j24_chain: the carry at {src} has no {ER_FILE}")
+            est = json.loads((Path(src) / ER_FILE).read_text())
+            if est.get("late_from") != int(T) // 2:
+                raise rr.Refused(f"j24_chain: the carry at {src} counts late from "
+                                 f"{est.get('late_from')}, not {int(T) // 2}")
     w = model.env.envs[0]
+    if er and est["prev"] is not None and int(w.unwrapped._meals()) != est["prev"]:
+        raise rr.Refused("j24_chain: the carried race counter does not match the carried world")
     w.partial_path = None if partial_path is None else Path(partial_path)
     if trace:
         w.trace_ref = tr
@@ -220,7 +307,8 @@ def run_cell_carried(arm: str, seed: int, T: int, *, carry_dir, resume_from=None
             break
         t0 = time.time()
         cbs = ([pb._trace_callback(tr, pb.TRACE_EVERY)] if trace else []) + (
-            [_mf_callback(model, venv, mst)] if mf else [])
+            [_mf_callback(model, venv, mst)] if mf else []) + (
+            [_er_callback(model, est)] if er else [])
         model.learn(total_timesteps=int(chunk), progress_bar=False,
                     reset_num_timesteps=model.num_timesteps == 0,
                     **({"callback": cbs[0] if len(cbs) == 1 else cbs} if cbs else {}))
@@ -246,6 +334,9 @@ def run_cell_carried(arm: str, seed: int, T: int, *, carry_dir, resume_from=None
             with open(Path(carry_dir) / (MF_FILE + ".tmp"), "wb") as f:
                 pickle.dump(mst, f, protocol=pickle.HIGHEST_PROTOCOL)
             os.replace(Path(carry_dir) / (MF_FILE + ".tmp"), Path(carry_dir) / MF_FILE)
+        if er:
+            (Path(carry_dir) / (ER_FILE + ".tmp")).write_text(json.dumps(est))
+            os.replace(Path(carry_dir) / (ER_FILE + ".tmp"), Path(carry_dir) / ER_FILE)
         return {"arm": "b", "pilot_arm": arm, "seed": int(seed), "T": int(T), "cut": True,
                 "resumable": True, "decisions": int(model.num_timesteps),
                 "lives": lives, "carry": carry_name(arm, seed), "wall_s": round(wall, 1),
@@ -280,4 +371,11 @@ def run_cell_carried(arm: str, seed: int, T: int, *, carry_dir, resume_from=None
     if mf:
         rec["eye_blackout"] = c["eye_blackout"]
         rec["memfloor"] = _mf_record(mst, int(T))
+    if er:
+        u = w.unwrapped
+        rec["terminal_obs"] = c.get("terminal_obs")
+        rec["relocate_after_meal"] = bool(c.get("relocate_after_meal"))
+        rec["hindsight"] = c.get("hindsight")
+        rec["race"] = dict({k: v for k, v in est.items() if k != "prev"},
+                           env_meals=int(u._meals()), env_relocations=int(u.relocations))
     return rec

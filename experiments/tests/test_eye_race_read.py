@@ -74,6 +74,36 @@ def test_line1_void_relocations_and_incomplete():
     assert ER.judge(w)["verdict"] == "VOID"
 
 
+def test_line1_counts_living_meal_steps_not_raw_meals():
+    # two foods in one decision (2 meals, 1 relocation) and a meal on the death
+    # decision (no relocation, rebirth) are the world's legal behaviour: no VOID
+    w = world(H=2.0, C=3.0)
+    w["C-hind"][3210] = dict(cell(3.0, meals=90, reloc=87), meal_steps_alive=87)
+    assert ER.judge(w)["verdict"] == "HINDSIGHT_TAKES_SEAT"
+    # a living meal step left unrelocated still VOIDs
+    w["C-hind"][3210] = dict(cell(3.0, meals=90, reloc=86), meal_steps_alive=87)
+    assert ER.judge(w)["verdict"] == "VOID"
+
+
+def test_line5_is_unpaired():
+    # A big shared seed effect with a small, perfectly consistent challenger edge:
+    # a PAIRED test rejects (p ~ 2/2^20); the frozen UNPAIRED test must not.
+    w = world(H=2.0, C=2.0, spread=0.0)
+    for i, s in enumerate(MAIN):
+        base = 2.0 + 0.4 * i
+        w["H-bins16"][s] = cell(base)
+        w["C-hind"][s] = cell(base + 0.05)
+    v = ER.judge(w)
+    assert v["line"] == 5 and v["verdict"] == "NOT_DISTINGUISHED" and v["p"] > 0.5, v
+    from scipy.stats import permutation_test
+    import numpy as np
+    a = np.array([w["C-hind"][s]["late_rate"] for s in MAIN])
+    b = np.array([w["H-bins16"][s]["late_rate"] for s in MAIN])
+    paired = permutation_test((a, b), lambda x, y: np.mean(x - y), permutation_type="samples",
+                              n_resamples=20000, random_state=1).pvalue
+    assert paired < 0.001, paired     # the case discriminates: paired would seat C-hind
+
+
 def test_noext_decides_nothing():
     a, b = ER.judge(world(H=2.0, C=3.0, N=0.0)), ER.judge(world(H=2.0, C=3.0, N=9.0))
     assert a["verdict"] == b["verdict"] == "HINDSIGHT_TAKES_SEAT" and a["p"] == b["p"]

@@ -241,6 +241,69 @@ def test_b20_variant_packs_25_cells_at_1m_and_refuses_a_draft():
     assert jl.cells(941) == [(a, 941) for a in jc.J24_ONLY]
 
 
+def test_race_variant_packs_55_cells_at_500k_refuses_the_draft_and_exports():
+    """J38: --variant race reads eye_race.md (a DRAFT today -> no job, as a plant
+    too), packs H/C on 3201-3220 + three twins on 3201-3205 three a kernel into 19
+    units (a seed's holder and challenger in one unit), runs 500k, own folder;
+    `export` writes the reader's er_<arm>_s<seed>.json from assembled units, once,
+    complete only for whole records; back to j24 restores."""
+    import json
+    from experiments.pilot_b2 import PILOT_ER_ARMS
+    from experiments import eye_race_read as ER
+    j24 = (jl.PREREG, jl.ARMS, jl.OUT, jl.SEGS, jl.TAG, jl.SEEDS, jl.PACK, jl.RUN_T)
+    try:
+        jl.set_variant("race")
+        assert jl.PREREG == "docs/research/prereg/eye_race.md"
+        assert set(jc.ER_ONLY) == set(PILOT_ER_ARMS) and set(jc.ER_ONLY) <= set(jc.CARRIED_ARMS)
+        assert not jl.frozen(jl.prereg_at(HEAD)), "eye_race.md is a DRAFT at HEAD"
+        assert refused(lambda: jl.job_body(1, HEAD)), "no race job on the real draft"
+        assert refused(lambda: with_prereg(DRAFT, lambda: jl.job_body(1, HEAD)))
+        assert jl.SEEDS == tuple(range(1, 20))
+        assert [len(jl.cells(u)) for u in jl.SEEDS] == [3] * 18 + [1]
+        flat = [c for u in jl.SEEDS for c in jl.cells(u)]
+        assert len(set(flat)) == 55, "no cell twice"
+        for a in ("H-bins16", "C-hind"):
+            assert sorted(s for x, s in flat if x == a) == list(ER.ALL_SEEDS)
+        for a in ("T-randlit", "T-noext", "F-blind"):
+            assert sorted(s for x, s in flat if x == a) == list(ER.SHARED_SEEDS)
+        unit = {c: u for u in jl.SEEDS for c in jl.cells(u)}
+        same = sum(unit[("H-bins16", s)] == unit[("C-hind", s)] for s in ER.ALL_SEEDS)
+        assert same == 18, f"holder and challenger share a kernel on {same}/20 seeds"
+        b = with_prereg(FROZEN, lambda: jl.job_body(1, HEAD))
+        ast.parse(b)
+        assert repr(jl.cells(1)) in b and "'er'" in b and "500000" in b and "1000000" not in b
+        assert jl.raw_file(19) == Path("/data/jack-logs/j38/race/chains/er_s19.json")
+        real = (jl.OUT, jl.SEGS)
+        with tempfile.TemporaryDirectory() as t:
+            _dirs(t)
+            race = {"meals": 30, "late_meals": 20, "meal_steps": 29, "meal_steps_alive": 28,
+                    "relocated": 28, "eats_on_death": 1, "late_from": 250000, "windows": {"5": 20}}
+            whole = {"pilot_arm": "x", "T": 500000, "decisions": 500000, "rc": 0,
+                     "race": race, "hindsight": None, "lives": []}
+            cl = jl.cells(1)
+            raw = {"pin": HEAD, "kernel": {"job_id": ["u/k0"]}, "cells": {
+                f"{a}_s{s}": dict(whole, pilot_arm=a, seed=s) for a, s in cl}}
+            raw["cells"][f"{cl[2][0]}_s{cl[2][1]}"].update(cut=True, decisions=480000)
+            jl.raw_file(1).write_text(json.dumps(raw))
+            wrote = jl.export_race()
+            assert sorted(wrote) == sorted(f"er_{a}_s{s}.json" for a, s in cl), wrote
+            got = ER.load(Path(t) / "cells")
+            h = got["H-bins16"][3201]
+            assert h["complete"] is True and abs(h["late_rate"] - 0.08) < 1e-12
+            assert (h["meals"], h["relocations"], h["meal_steps_alive"]) == (30, 28, 28)
+            assert got[cl[2][0]][3201]["complete"] is False, "a cut record is not complete"
+            assert jl.export_race() == [], "a cell is written once"
+            raw["cells"].pop(f"{cl[0][0]}_s{cl[0][1]}")
+            jl.raw_file(2).write_text(json.dumps(dict(raw, cells={
+                f"{a}_s{s}": dict(whole, pilot_arm=a, seed=s) for a, s in jl.cells(1)})))
+            assert refused(lambda: jl.export_race([2])), "a unit holding another unit's cells"
+        jl.OUT, jl.SEGS = real
+    finally:
+        jl.set_variant("j24")
+    assert refused(lambda: jl.export_race()), "export is the race variant's"
+    assert (jl.PREREG, jl.ARMS, jl.OUT, jl.SEGS, jl.TAG, jl.SEEDS, jl.PACK, jl.RUN_T) == j24
+
+
 def _j32_cell(arm, seed, cut):
     """A record shaped like J32's real ones: arm "b" (the brain), the cell's arm in pilot_arm."""
     return {"arm": "b", "pilot_arm": arm, "seed": seed, "lives": [1],

@@ -58,6 +58,13 @@ VARIANTS = {
     "memfloor": {"prereg": "docs/research/prereg/memory_floor.md", "arms": jc.MF_ONLY,
                  "out": Path("/data/jack-logs/memory_floor/chains"), "tag": "mf",
                  "timing": Path("/data/jack-logs/memory_floor/timing_kernel.json")},
+    # J38 DRAFT (prereg/eye_race.md, NOT frozen): 55 cells (H-bins16 + C-hind on
+    # 3201-3220, T-randlit / T-noext / F-blind on 3201-3205) packed 3 a kernel
+    # (er_pack: a pair + a twin, then pairs) -> 19 UNITS; 500k (pilot_b2.ER_T). `export` writes the
+    # reader's cell files er_<arm>_s<seed>.json into OUT/cells.
+    "race": {"prereg": "docs/research/prereg/eye_race.md", "arms": jc.ER_ONLY,
+             "out": Path("/data/jack-logs/j38/race/chains"), "tag": "er",
+             "timing": Path("/data/jack-logs/j38/race/timing_kernel.json")},
 }
 
 
@@ -67,6 +74,21 @@ def b20_pack() -> dict:
     flat = ([("B20-bins16", s) for s in B20_SEEDS]
             + [("B20-bins16-blind", s) for s in B20_BLIND_SEEDS])
     return {i // 3 + 1: flat[i:i + 3] for i in range(0, len(flat), 3)}
+
+
+def er_pack() -> dict:
+    """{unit: [(arm, seed), ...]} — 19 units for 55 cells. Units 1-15: the pair
+    (H-bins16, C-hind) of seed 3201+i plus ONE twin/floor cell (T-randlit,
+    T-noext, F-blind on 3201, then 3202, ...); then the pairs of 3216-3220 three
+    a unit in order. 18 of 20 pairs share a kernel (same machine, same load);
+    every arm meets the same 3-cell kernels."""
+    from experiments.pilot_b2 import ER_SEEDS, ER_TWIN_SEEDS
+    twins = [(a, s) for s in ER_TWIN_SEEDS for a in ("T-randlit", "T-noext", "F-blind")]
+    pairs = [[("H-bins16", s), ("C-hind", s)] for s in ER_SEEDS]
+    units = [pairs[i] + [twins[i]] for i in range(len(twins))]
+    rest = [c for p in pairs[len(twins):] for c in p]
+    units += [rest[i:i + 3] for i in range(0, len(rest), 3)]
+    return {i + 1: u for i, u in enumerate(units)}
 
 
 PACK = None          # {unit: cells} for a packed variant; None = one seed's ARMS a kernel
@@ -84,6 +106,10 @@ def set_variant(name: str) -> None:
     if name == "b20":
         from experiments.pilot_b2 import B20_T
         PACK, RUN_T = b20_pack(), B20_T
+        SEEDS = tuple(sorted(PACK))
+    elif name == "race":
+        from experiments.pilot_b2 import ER_T
+        PACK, RUN_T = er_pack(), ER_T
         SEEDS = tuple(sorted(PACK))
     elif name == "memfloor":
         from experiments.pilot_b2 import MF_SEEDS, MF_T
@@ -409,6 +435,33 @@ def assemble_home(seed: int, pin: str) -> dict:
     return raw
 
 
+def export_race(units=None) -> list:
+    """race variant: every assembled unit raw file -> OUT/cells/er_<arm>_s<seed>.json
+    (`jc.er_cell`, the reader's contract). Writes a cell once; a unit not home is
+    skipped (the reader refuses a missing cell, it is never invented)."""
+    if TAG != "er":
+        raise rr.Refused("j24_launch: export is the race variant's (--variant race)")
+    out, wrote = OUT / "cells", []
+    out.mkdir(parents=True, exist_ok=True)
+    for u in units or list(SEEDS):
+        if not raw_file(u).exists():
+            continue
+        raw = json.loads(raw_file(u).read_text())
+        want = {f"{a}_s{sd}" for a, sd in cells(u)}
+        if set(raw["cells"]) != want:
+            raise rr.Refused(f"j24_launch: unit {u} holds {sorted(raw['cells'])}, not {sorted(want)}")
+        for key, rec in raw["cells"].items():
+            arm, _, sd = key.rpartition("_s")
+            f = out / f"er_{arm}_s{sd}.json"
+            if f.exists():
+                continue
+            cell = jc.er_cell(rec)
+            cell.update(unit=int(u), pin=raw.get("pin"), job_id=raw["kernel"]["job_id"])
+            f.write_text(json.dumps(cell, indent=1) + "\n")
+            wrote.append(f.name)
+    return wrote
+
+
 def chain(seeds: list, pin: str, sleep=time.sleep, kernel_fn=None) -> dict:
     """Each seed's segments back to back (one Kaggle session held). A refused or
     failed seed is logged and the chain goes on; the launcher's guard (dirt,
@@ -455,7 +508,8 @@ def chain(seeds: list, pin: str, sleep=time.sleep, kernel_fn=None) -> dict:
 def main(argv):
     import argparse
     p = argparse.ArgumentParser()
-    p.add_argument("cmd", choices=["cell", "job", "kernel", "chain", "timing", "assemble"])
+    p.add_argument("cmd", choices=["cell", "job", "kernel", "chain", "timing", "assemble",
+                                      "export"])
     p.add_argument("--arm")
     p.add_argument("--seed", type=int)
     p.add_argument("--T", type=int)
@@ -490,6 +544,8 @@ def main(argv):
                 print(f"s{sd}: assembled -> {raw_file(sd)}", flush=True)
             except rr.Refused as e:
                 print(f"s{sd}: refused: {e}", flush=True)
+    elif a.cmd == "export":
+        print("wrote", export_race(a.seeds), flush=True)
     elif a.cmd == "timing":
         timing(a.pin, a.T or TIMING_T)
 

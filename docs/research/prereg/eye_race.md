@@ -104,6 +104,13 @@ Order of reading, one command, once:
 1. **VOID** if any arm's cell is not home whole after one relaunch from its
    last whole carry, or any cell's relocation count ≠ its meal count (the
    option's own print).
+   OPEN 7 (sitting; found 12-03 building the counter): the world relocates
+   once per DECISION in which he ate and lived — two foods in one decision are
+   2 meals / 1 relocation, and a meal on his death decision is followed by
+   rebirth, not a move. Read literally, this clause VOIDs the race on legal
+   world behaviour. Default (reader as built): compare relocations with meal
+   decisions by the living body (`meal_steps_alive`); raw meals and
+   `eats_on_death` printed beside.
 2. **Ruler broken → NOT JUDGED (ruler):** `F-blind`'s mean late rate ≥ 0.5 ×
    `H-bins16`'s mean on seeds 3201–3205 — the relocated world cannot tell
    sight from none.
@@ -187,7 +194,7 @@ relocated spread is J30's. On 5 Kaggle CPU sessions, full ≈ 4 days, half
    channels all zero before the first meal; lit kind = the meal's nearest kind;
    unlearned after 400 unfed decisions (not in `noext`); `randlit` never reads
    the meal's kind.
-3. **Arms dict BUILT 12-03 (`pilot_b2.PILOT_ER_ARMS`, `test_eye_race_arms` PASS: older dicts untouched, each arm = B20-bins16 + resets 50k..450k + relocation + only its named change; C-hind's first 122 numbers == H-bins16's over 13 forced meals/relocations; mutants no-relocation / wrong-hindsight caught). Chain/launcher and reader NOT built.** Arms dict, chain/launcher (J24's chain with `--variant race`), reader
+3. **Arms dict BUILT 12-03 (`pilot_b2.PILOT_ER_ARMS`, `test_eye_race_arms` PASS: older dicts untouched, each arm = B20-bins16 + resets 50k..450k + relocation + only its named change; C-hind's first 122 numbers == H-bins16's over 13 forced meals/relocations; mutants no-relocation / wrong-hindsight caught). Reader BUILT 12-03 `5fae14ed` (`experiments/eye_race_read.py`, 13/13 incl. the paired-for-unpaired mutant now caught). Chain/launcher BUILT 12-03 (`j24_launch --variant race`: 55 cells → 19 units of 3, a seed's H/C pair in one unit on 18 of 20 seeds, 500k, refuses a draft; `export` writes the reader's cell files; `j24_chain` carries a meal/relocation counter in `racecount.json`; `tests/test_eye_race_chain.py` identity/inert/counts/contract/planted PASS, scripted counter 4 mutants caught).** Arms dict, chain/launcher (J24's chain with `--variant race`), reader
    refusing an unfrozen file, a seed outside 3201–3220, a twin outside
    3201–3205, a missing cell; planted verdicts each way per rule line.
 4. **MEASURED 12-03 19:21 (`experiments/eye_race_timing.py`, pilot: smoke seed 3299, 20k, box nice 19, two cells side by side; raw `/data/jack-logs/j38/timing/`).** A box timing of one 20k cell with both options on vs off (ruling 99): C-hind (relocation + live table) 35.11 CPU-ms a decision vs B20-bins16 (J30's cell, both off) 34.43 → the two options cost **+2.0 %** (the price table assumed < 1 %; one seed, shared box — inside noise either way, the table's 110–121 / 70–77 kernel-h stand within ~2 %). Box rate → ≈ 4.9 CPU-h a 500k cell single-threaded. **His own meals name food:** of C-hind's 27 meals, the table imprinted food 24, obstacle 3, wall/water/panel/nothing 0 (89 % food) — the 18:50 forced-drop artifact (wall/obstacle 4/4) does not carry to meals he walks to, at least in his first 20k decisions; the race's `table accuracy` beside-line will say whether it holds at 500k.
