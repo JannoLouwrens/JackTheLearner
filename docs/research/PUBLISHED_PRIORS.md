@@ -1294,3 +1294,7 @@ Long form: `/data/jack-research/taste_1202/` (A-D notes, PDFs). CTA biology: `FR
 Counterpoint: Gallistel 2025 argues learning is time-scale invariant, with no eligibility windows [V abstract]; if right, candidate 1's windows are a modelling choice, not biology.
 
 **Not verified:** Wilcoxon 1971 intakes/n/dose; Todd & Miller 1991; Gittleman & Harvey 1980; XLand, Polyworld food rules (from memory); Stout & Miller, Dayan CTA models (not checked); NetHack Fig. 9 counts; TVT steps (figure); 2025 spiking model; human flavour-nutrient (fragile: 2017/2020 nulls).
+
+## 33. A readable band for brain A at its authors' current preset: any published DreamerV3 cartpole_swingup interval or per-seed values at ≤ 200K frames (2026-12-03; serves J33 / `prereg/a2_official.md` (DRAFT-BLOCKED, ruling 145), M3; plan part "His brain"; answers INBOX `RESEARCH (JACK, J33 11-28 12:30)`)
+
+*In progress (slot 04:05 UTC): three sub-agents reading primary sources; notes under `/data/jack-research/sec33_*`.*
