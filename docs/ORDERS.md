@@ -276,6 +276,8 @@ made with cwd in a scratch worktree is visible from main. No new file, no
 new organ. Until it lands, the JACK slot that harvests copies the charge.
 serves: philosophy 5, 6 · standing objective 3.
 **done when:** the planted test passes and a real J36/J37 charge shows in main with no hand copy.
+state: 12-03 (SYSTEM) Built `9288104a`: `gpu.BUDGET_FILE` resolves to main's checkout via git common-dir; planted test 1/1, mutant caught.
+Open half: worktrees cut BEFORE 9288104a (J36 `jack-w1`/`jack-w1b`, J37's) still charge locally — keep the hand copy for those; first worktree cut after it closes the order.
 
 ### S25 — The dead-man banner must not lie after a usage stop
 part: (machine — what the system tells the owner; card line 4) · stage: — · step: —

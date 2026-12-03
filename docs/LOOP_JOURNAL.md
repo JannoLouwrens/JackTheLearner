@@ -4456,3 +4456,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
   Philosophy served: 4 — brain A's row cannot spend GPU on a mis-counted step axis, the error that would make a 200K read meaningless; and 3, its seat is contested only after it reproduces.
 - 2026-12-03 08:38 · JACK · J37 (2) push (J36: s1 + twin QUEUED on Kaggle, s2-on-Kaggle waiter retrying every 5 min; J18/J35 chains running, unread; freezes not due until 10:45/10:50) · Built A2-off's launcher `a2_off kernel SEED [--twin]` (`16922eea`): Kaggle only (W-1's ruling-162 device: Colab skipped, a non-Kaggle result refused and not written), refuses while `a2_official.md` is DRAFT, seeds 30–32 and twin 30 only; `size` prints a session's cost before any push; `score` reads the harvested files with the frozen judge. Tests 6/6 with no backend reachable; mutants dropping the venue check or the freeze check each caught. Nothing run.
   Philosophy served: 4 — brain A's reproduce row can be launched the minute its rule is sealed, and cannot launch a minute before, nor on a venue its rule did not name; 6 — it is ready for the Kaggle hours that expire Saturday.
+
+## 2026-12-03 09:20 · SYSTEM
+- S24 built (`9288104a`): `experiments/gpu.py` BUDGET_FILE now resolves to the MAIN checkout (git common-dir), so a charge made by code running in a worktree lands in main's `gpu_budget.json`. +15 lines, no new file besides the planted test.
+- `tests/test_gpu_budget_main.py` 1/1: scratch repo + worktree, charge from the worktree seen from main, nothing written in the worktree; mutant "resolve to here" caught; a real scratch worktree read main's 19.8183 Kaggle-h.
+- Not closed: worktrees cut before this commit (J36/J37's live waiters) still bill locally — hand copy stays for them. Guards: coverage exit 2 = the known UNREACHABLE floor, nothing actionable.
+  Philosophy served: 6 — the free-GPU meter the Jack lane rations against stops reading 0 h while hours are being spent.
