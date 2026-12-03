@@ -309,6 +309,18 @@ experiments/tests/test_jack_env_options.py). Ours beside theirs:
                          info["eye_dark"] (0/1) and info["eye_dark_onset"]
                          (D on the onset step, else 0) say so.
                          Proof: experiments/tests/test_jack_env_blackout.py.
+  taste=False           J40 (1 of 2: the channel; the toxic twin is owed).
+                         False = today: nothing drawn, obs unchanged. True:
+                         obs gains plants.py's 5-d taste vector LAST (sweet,
+                         bitter, sour, salt, umami), zero on every look except
+                         the one a step hands out after a decision that ate;
+                         then SAFE's taste + N(0, .06) from a private stream
+                         ([seed, 0x7A57]). info["tasted"] 0/1. Ours beside
+                         theirs (PUBLISHED_PRIORS 32): no published embodied
+                         agent has a separate taste channel (colour + reward
+                         only); ours borrows TA.02's plants.py vector,
+                         delivered at ingestion only, as a tongue would.
+                         Proof: experiments/tests/test_jack_env_taste.py.
   motor_frame="world"   J12 (2). "world" = today. "body": action[6:8] is a
                          push (forward, left) along the body's own heading,
                          turned into the world ONCE at the start of each
@@ -443,7 +455,8 @@ class JackEnv(gym.Env):
                  eye_frame: str = "world",
                  motor_frame: str = "world",
                  paint: str = "geom",
-                 eye_blackout: Optional[tuple] = None):
+                 eye_blackout: Optional[tuple] = None,
+                 taste: bool = False):
         # e0: birth AND respawn energy, exactly survival.run_survival's e0.
         if j0 is None or alpha is None:
             c = default_cal()
@@ -551,6 +564,8 @@ class JackEnv(gym.Env):
                                  f"{eye_blackout!r}")
             eye_blackout = (float(rho), ds)
         self.eye_blackout = eye_blackout
+        self.taste = bool(taste)
+        self._taste_rng = None
         self._bo_rng = None
         self._bo_left = 0
         self._ep_decisions = 0
@@ -560,6 +575,8 @@ class JackEnv(gym.Env):
         self._build(self._seed)
         o = self._obs(self.w.observe())
         self._pending_obs = o
+        if self.taste:
+            o = self._taste_obs(o, 0)
         self.action_space = spaces.Box(-1.0, 1.0, (self.w.action_dim,), np.float32)
         self.observation_space = spaces.Box(-np.inf, np.inf, o.shape, np.float32)
         self._died = False
@@ -576,6 +593,8 @@ class JackEnv(gym.Env):
         if self.eye_blackout is not None:
             self._bo_rng = np.random.default_rng([seed, 0xB1AC])
             self._bo_left = 0
+        if self.taste:
+            self._taste_rng = np.random.RandomState([seed, 0x7A57])
         self.w = W0(seed=seed, j0=self.j0, alpha=self.alpha, lethal=True,
                     diary=self.diary, spawn_sampler=sampler)
         self.w.capture_dying_obs = self.terminal_obs == "dying"
@@ -893,6 +912,18 @@ class JackEnv(gym.Env):
                 self._pending_obs = p
         return o
 
+    def _taste_obs(self, o: np.ndarray, eats: int) -> np.ndarray:
+        """J40: append the 5-d taste vector (plants.TASTE_KEYS). Zero on
+        every look except one handed out by a step whose decision contained
+        an eat event; then one draw of plants.SAFE.taste (every food in
+        jack_env is safe today) from a private stream ([seed, 0x7A57]), so
+        the world's stream is never touched."""
+        from experiments.plants import SAFE, TASTE_DIM
+        t = np.zeros(TASTE_DIM, dtype=np.float32)
+        if eats > 0:
+            t[:] = SAFE.taste(self._taste_rng)
+        return np.concatenate([o, t]).astype(np.float32)
+
     def _meals(self) -> int:
         return int(sum(self.w.drives.ate_total.values()))
 
@@ -916,6 +947,8 @@ class JackEnv(gym.Env):
             # no observation held (e.g. reset mid-life): the world's next one
             self._pending_obs = self._obs(self.w.observe())
         o, self._pending_obs = self._pending_obs, None
+        if self.taste:              # the reborn / held look: nothing in the mouth
+            o = self._taste_obs(o, 0)
         continuing = self._truncated and not self._died
         self._died = False
         self._truncated = False
@@ -966,6 +999,9 @@ class JackEnv(gym.Env):
             o = self._obs(w.dying_obs)
         if self.eye_blackout is not None:
             o = self._blackout_step(o, info)
+        if self.taste:
+            o = self._taste_obs(o, eats)
+            info["tasted"] = int(eats > 0)
         dr = float(d_before - d_after)
         if self.reward == "homeo-dr":
             r = dr
