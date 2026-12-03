@@ -89,38 +89,47 @@ Long form: `$N/dreamer_engineering.md` (108 KB); the 11-15 text whole: `/data/ja
 
 **Not verified:** #140 (one user, seeds unknown); the Nature methods text (arXiv v2 read instead); 2607.19749 beyond its abstract; 2310.15017 read via a summariser; EVAAA step budgets; r2dreamer's "5× faster"; sheeprl #336's date stamp.
 
-## 3. His world, needs and staging: how worlds that taught agents were built (2026-11-15; serves J5, J7, M2; need clocks, fire, cooking, shelter)
+## 3. His world, needs and staging: how worlds that taught agents were built (re-checked 2026-12-03 against 2024–26 work; written 11-15; serves M2, J5, J7; need clocks, fire, cooking, shelter)
 
-Long form (file-and-line parameters): `$N/world_needs_curriculum.md` (114 KB).
+Long form: `/data/jack-research/sec3r_long.md` (the 11-15 text verbatim + three part notes, sources in `sec3r_{A,B,C}/`); older parameters `$N/world_needs_curriculum.md`.
 
-> RE-CHECK IN PROGRESS 2026-12-03 16:15 UTC (RESEARCH, rule 4: oldest never-re-checked section; serves M2). Notes: `/data/jack-research/sec3r_{A,B,C}/`.
+**Already known** (NEW = 12-03)
+- First meal big and near: 44–100% of the bar in Crafter, Avalon, Neural MMO, Animal-AI. Lives capped ~30× passive death; every life a new layout. **Ours is the outlier:** floor meal 8% (`drives.py:68`), supply only ~1/5-time activity; at our learning rung d=0.75 a meal is 31% (`jack_env.py:446`).
+- NEW, tiny meals do work, but only expensively: Yoshida 2024 PNAS Nexus (pgae540), ant, 20 rays/food type, meal 10%, passive death 6,667 steps, PPO, **≈1.5×10^8 steps**, episodic resets (Figs 3–4).
+- NEW, the nearest twin to ours: Yoshida 2024 bioRxiv 10.1101/2024.06.03.597087, RealAnt + 20 rays + energy and motor temperature, PPO 3×10^8 steps, 20 seeds; rests to cool after heat shock, regulates heat before foraging (Fig 4b–c); **never found cooling without a handed "cooling posture" action**.
+- NEW, a persistent world defeated all three learner kinds: AgarCL 2025 ([2505.18347](https://arxiv.org/abs/2505.18347)), no reset, respawn in the same world, DQN/PPO/SAC 160M frames: full game learned by none; passive decay halved scores and **SAC learned nothing non-trivial under decay**; halving food hurt all; S&P / ReDo / CBP no consistent gain (exploration, credit).
+- NEW, continuing SAC with no resets: most runs fail from too little exploration; an entropy "α-toggle" when 100-step reward is flat recovered it (CoLLAs 2025, [2512.06252](https://arxiv.org/abs/2512.06252), Reacher, 1M steps, Figs 4, 9–11).
+- Dial, CORRECTED: Avalon eat 0.716 vs 0.001 (IMPALA 50M, Tab. 1) is human-normalised score, and the 0.001 arm drew U[0,1] over worlds a beginner cannot score in — mostly "never train where reward is impossible", which d0 = 0.75 already does. **Do not expect Avalon-sized effects from adding the gate.**
+- Regret-based designers ≈ uniform, re-confirmed: Craftax 1B (PLR ≥ DR ≈ ACCEL, Fig 7); Kinetix 5B (App. L); SFL learnability p(1−p) ([2408.15099](https://arxiv.org/abs/2408.15099)) ≈ DR on average, wins only on the hardest 1–10% (Figs 3a, 7a); PLR/ACCEL replay levels already 84–97% solved (Tab. 5).
+- NEW, at our 1M scale curricula can hurt: EnvGen Crafter PPO ([2403.12014](https://arxiv.org/abs/2403.12014), Tab. 2): none 29.9, hand easy→hard 26.8, adversarial 26.8, LLM-adapted 32.2; world change every 0.012M steps < every 0.12M.
+- Ecological RL: 0→70% one grid task, +resets 95%; change p 0.5 < 0.1 (Fig 6).
+- Craftax-Classic at 1M steps, NEW: best transformer world model 69.66% reward (Dedieu 2025, [2502.01591](https://arxiv.org/abs/2502.01591), 58.5M params, Tab. 1); model-free 55.5%; DreamerV3 re-run 47.2% (the quoted 53.2% is Crafter). Full Craftax 7.2%.
+- Chains, NEW: DreamerV3 v2 ([2301.04104](https://arxiv.org/abs/2301.04104)): diamonds in 10/10 seeds by 1×10^8 steps, 200M params, includes furnace + iron ingot — smelting from scratch, but crafting is one abstract action and blocks break faster. Full Craftax 1B: no progress past floor 2; eat-plant ignored by PPO-RNN. **Still: no from-scratch agent makes fire, cooks for its own hunger, or uses shelter for warmth**. Fort 6×10^9, shelter 3–12×10^9, meat-on-heat ≤2M, tree 1M: not re-read.
 
-**Already known**
-- **The first meal is big and near.** One meal restores 44–100% of the need bar in Crafter, Avalon, Neural MMO and Animal-AI; at Avalon's easiest setting food is 0.5 m in front of the agent. Small meals (10%) work only with dense, fully sensed, instantly re-placed food and long lives (the two-resource ant: 10 items in 144 m², a per-type range sensor longer than the arena, a 6,667-step passive lifetime).
-- **Life is long vs passive death:** capped at 30× the passive time to death in Crafter (10,000 vs 338 steps) and 34× in Neural MMO. Resources can be sensed from the start position. Every life is a new layout; no level repeats.
-- **OUR WORLD IS THE OUTLIER** (from `experiments/drives.py`, arithmetic): a floor meal is 8% of the bar, the smallest of any world reviewed; two floor foods on 66.9 s timers supply 0.0024/s vs a basal drain of 0.0017/s, enough for about a fifth-time activity level; the ladder apple carries ~62% of the maximum intake. A sustained life therefore needs the HARDEST skill first, the reverse of every published teachable world. (Constants were calibrated on the humanoid: confirm for the rover.)
-- **A success-gated difficulty dial has the largest measured effect:** 0.716 vs 0.001 on Avalon's eat task (50M steps); 57% wins vs none in another study. One ceiling per skill, each life drawn uniformly below it, up on success and down on failure in small steps.
-- In a no-reset life, helpful starting conditions that wear off beat reward shaping on every task compared, and a world that changes by itself took success from 0% to 70% (Ecological RL). Regret-based level designers did not beat plain randomisation (Craftax, Kinetix).
-- **Degenerate optima on record (§13):** stationary for ~1.3 billion steps under a "needs above half" reward (ForageWorld); ending a hard life on purpose (EVAAA; its −100 death penalty = ~44 steps at one bound); pulled off-task by a hand-added sub-reward.
-- Expected order of learning (Crafter): drink or the adjacent resource first (5×10^4–10^5 steps), mobile food later (12–26% of episodes at 10^6), delayed farming never. 3-D with a curriculum at 5×10^7 steps (Avalon): eating 0.7 of human, moving to food 0.3–0.4, tools and composed tasks 0.00–0.16.
-- From scratch in physics worlds: fort-building ~6×10^9 steps; shelter construction 3–12×10^9 samples; one shaped "put meat on a heat source" step ≤ 2M; tree-chopping 1M. **No from-scratch agent makes fire, cooks for its own hunger, or uses shelter for warmth.**
+**Candidates** (staging; 11-15's "take as-is" designs and rung order stand: long form)
+1. *Fixed entry rung (today).* Proven here (J30, J32). Expect: holds; no growth past 0.75.
+2. *Per-food success gate* (`dial_curriculum.py`, Avalon adapted to one life): each spawn d~U[0.75, c], c ±0.005 on eaten-before-25% / not. Expect: c climbs slowly; modest gain over 1; mainly a safe step-down when starving.
+3. *Learnability sampler* (light SFL): 5 bins of d in [0.75, 1], weight p(1−p)+0.02, 50/50 with uniform. Expect: ≈ uniform on average, gain only near d=1.
+4. *Abundance that wears off + rare self-relocating food* (Ecological RL): taper to target over ~300k decisions, relocation p kept low. Expect: best no-reset record; untested in physics.
 
-**Take as-is** (designs with code; parameters in the long form)
-- Eat and drink by a distance test (0.5–1.0 m) with immediate re-placement at a new random position. Rays that report WHAT they hit (type plus distance). A smell that grows as 1/distance; a few thermal readings around the body. The hanging food needs a sense that can register it; horizontal rays cannot.
-- Crafter's need arithmetic as the template: several bars, each emptied in ~190–280 steps awake, health lost only while a bar is empty and regained while none is, half-speed drains asleep; sleep as a commitment; a smooth day-night cycle. Random starting needs each life.
-- Physics devices: grab by weld within 0.25 m; lock by freezing joints; transformations as "near, touching or held, then remove and spawn"; per-object temperature with cooked and burnt thresholds.
-- Staging: scarcity is the dial, not the starting point. Meal size, item count, distance and respawn delay are functions of a ceiling d (today's world near d = 1); some lives unassisted from day one; progress judged only on fixed unassisted layouts at d = 1; an adult's help is a world setting tied to d, absent part of every life. Accept a stage only if a random or do-nothing policy neither always fails nor succeeds enough.
-- Rungs in the order the record says is learnable: eat at the mouth → drive to visible food → food and water → warmth from an existing fire → night and sleep → one-contact gathering → feed a fire → cook → enter, close, then build a shelter.
+**Ours beside theirs**
+| Setting | Published | Ours | Cost |
+|---|---|---|---|
+| Meal | 10–100% | 31% at d=0.75; 8% at d=1 | small meals priced at 10^8 PPO steps |
+| Reset | new world per life | same room (`jack_env.py` "lives persist") | AgarCL: SAC fails under decay |
+| Dial | per episode, success-gated | fixed per run (`j24_bins_forager.py:81`) | lose step-down when stuck |
+| Food sense | ray per food type | 16 rays, kind paint | §28 |
+| Heat | own motor heat, handed cooling posture | wetness/temp channel (`drives.py:103-123`), parked | discovery without the handed action failed |
+| Change rate | ≥0.12M steps per world change | — | sets any gate's step size |
 
-**Reproduce first** (in our simulator, before our own findings are trusted)
-- The two-resource ant as published (authors' `trp_env` and PPO settings): survival ~49,700 of 60,000 steps after 41.7M steps. Then the rover in the same arena: it should reach the cap sooner; if not, the fault is in his senses, actions or learner.
-- Dense ray-sensed food collection: replay learners pass at ~1.4–1.7×10^5 decisions, PPO at ~7.5×10^5.
-- The curriculum contrast: uniform sampling near zero, gated ceiling clearly above (published 0.001 vs 0.716).
-- Minutes on a CPU: the authors' 8×8 grid where environment shaping beats reward shaping (0% vs 70%).
+**Known-answer check:** Craftax-Classic symbolic PPO (Craftax_Baselines `ppo.py`, lr 7e-4, 256 envs, γ 0.97) at 5M steps: score 24.8±5.7%, reward 11.9±1.1 (SGRL [2509.22008](https://arxiv.org/abs/2509.22008), Tab. 1, 5 seeds); est. < 2 h on a free CPU, unmeasured. trp_env (49,700/60,000 after 41.7M) stays the physics check, > 2 h.
 
-**The last 10%** (long form): a need-driven two-step chain in physics (free the fruit, then eat); warmth from a fire he must keep fed; making fire (predicted: not from undirected play at 10^7 decisions); cooking for his own hunger with no shaped reward (predicted: only with early provisioning); shelter for warmth and sleep (entering and closing: 10^6–10^7; building from parts: beyond a free budget unless much simplified); one value estimate per need; provisioning that fades in a persistent life.
+**What the record does NOT answer** (worth our compute)
+- Scarcity as the dial in one persistent life: nobody. Gate (2) vs fixed (1) vs uniform U[0.75,1], B + K1, 1M decisions, 10 seeds ≈ 30 kernel-h. Predict: gate ≥ fixed by a small margin, uniform lowest.
+- Does α-toggle (or K1 resets) carry B past AgarCL's decay failure at d=1? 3 seeds ≈ 9 kernel-h; predict resets suffice, d=1 still unsustained at 1M.
+- Fire, cooking, shelter for his own needs: unpublished at any budget; predict each link ≈ 10× steps (inferred from Craftax plateaus).
 
-**Not verified:** EVAAA's true need rates (runtime configs unpublished; its reward: §13); no ablation of meal size or food distance alone exists in any survival world; the entry settings at which a ray-sensing rover's random policy eats must be measured here.
+**Not verified:** Nature 2025 DreamerV3 text (paywalled; v2 arXiv read); EVAAA staged curriculum and need rates; SGRL PPO observation type; Moon et al., Simulus numbers; OMNI-EPIC; PPO 100B on Craftax-Classic ([2610.14186](https://arxiv.org/abs/2610.14186), snippet only); 5M-step CPU wall-clock.
 
 ## 4. Body, movement and simulation speed (2026-11-15; serves the paused `D1.0`, `T2.01`, M4, J1's speed table; the control path)
 
