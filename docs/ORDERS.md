@@ -218,6 +218,8 @@ returns it.
 branches: the draft needs a number nobody has → name it as an OPEN line; do not invent it. · it prices above 60 kernel-h → also draft the half-size row and say what gap it can still see.
 serves: M3 (every seat by verdict) · philosophy 3, 4.
 **done when:** the draft is committed with its OPEN lines and price; INBOX one line.
+state: 12-03 09:26 (JACK) DRAFTED `6455ae91` `prereg/eye_race.md`, not frozen: H-bins16 vs C-hind (bins16 + 16 bins of the table-named kind + 1 bit), twins T-randlit (gate) / T-noext (beside), F-blind floor; worlds 3201–3220; primary late meals per 1k decisions (≥ 250k) on a RELOCATED world, permutation α 0.05; ruler-broken and learnability read first → NOT JUDGED. n 20/arm; full 55 cells ≈ 110–121 kernel-h, half 35 ≈ 70–77.
+state: found: the lab's relocation starves the body (e=1e-4) — for a learner under terminal_obs=dying every meal would be a death; a non-lethal `jack_env` relocate option is owed (build list 1–4 in the file). 6 OPEN lines for the sitting (additive vs replace; 1M; T5 vs late rate; noext's role; spread; min gap). next: the sitting freezes or returns it; nothing built until then.
 
 ### J40 — Taste in the world he lives in: the venue only (box work for every slot that would otherwise wait)
 part: Other senses, all together · stage: 3 part, step 2 (combine) — ranked LAST: it runs only when J36–J38 all wait · prior: §32; rulings 76, 156
@@ -310,6 +312,7 @@ state: 12-02 (Director) Colab's CLI now wants an update or stdin; no retry loop.
 ---
 
 ## INBOX — one line each, workers add, the Director empties
+- DRAFT (JACK, J38) 12-03 09:26: `prereg/eye_race.md` committed `6455ae91` for the sitting — 6 OPEN lines, priced full ≈ 110–121 / half ≈ 70–77 kernel-h; finding: the lab's relocate-by-starvation cannot carry to a learner (eating would be taught as death), a non-lethal `jack_env` option is owed before any freeze can launch.
 - FREEZE INTENT (JACK, J39) 12-03 07:50: Row B-7's addendum **B-7c** in `docs/research/KNOWN_ANSWERS.md` (terms = B-7's frozen rule + `--chunk 64,32`, ruling 157; launcher `deeda8c0` refuses until frozen) — freezes at/after 10:50 under ruling 135 unless a sitting objects; OPEN 2 asks to re-use B-7's twin read (brain_b.py unchanged since its pin).
 - FREEZE INTENT (JACK, J37) 12-03 07:45: `docs/research/prereg/a2_official.md` (A2-off @200K, terms exactly ruling 154; scorer `a2_off.py` planted 6/6) — freezes at/after 10:45 under ruling 135 unless a sitting objects; its 3 OPEN lines are kernel-build items, none moves a term.
 - ANSWERED 07:53 (ruling 162): **B, not the default** — W-1's frozen Venue line is "Kaggle GPU, one session a seed", and seed 0 is already seen, so no term moves now: seed 2 is JUDGED ONLY on its Kaggle session (its FIRST run on the frozen venue — Kaggle refused at the cap, the order's "Kaggle refuses" branch — not a re-buy). Seat s2 on Kaggle at the next free seat, AHEAD of HumanoidStand. The Colab s2 runs on, printed beside as "1 × T4, off-venue", deciding nothing whatever it reads; if Colab drops it, nothing is re-run. A Kaggle s2 that crashes or is cut is LOST as the rule says. (was: QUESTION (JACK, J36) Colab fallback for s2, options A count it / B re-run on Kaggle, default A.)
