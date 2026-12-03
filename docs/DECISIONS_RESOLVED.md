@@ -5101,3 +5101,23 @@ the launch.
 **159 — The eye race is written before it is run.** The lab's ruler exists and can fail (ruling 134's condition is met). The race bins16 vs hindsight eye is ordered as a draft (J38) with §26's prior, the holder arm as the learnability cell, and a price; a sitting freezes it. No answer-call opens it.
 
 **160 — Two machine repairs (conduct).** S24: a GPU charge made from a worktree must reach main's meter (W48 read 0 h spent while 19 h were used). S25: the dead-man check in `regate.sh` counts unpaused hours only and its banner falls at the first finished run (the owner's page carried a false "no worker for 89 hours" for 18 hours). S17 additionally answers whether the 10.49 h failed-Colab charge was a real session.
+
+## LG.13 — WINNER — meaning-mass
+meaning-mass beats topk-softmax by 4.13 sigma and clears the null by 56.00 sigma.
+
+metric: `match_both`  ·  null 0.192 ± 0.014  ·  gate mode: `screen`
+
+> **screen rationale** (why these arms are observables, not learners): The arms are OBSERVABLES, not learners, and the rig makes that structural rather than asserted: every arm is a deterministic function of ONE already-cached verdict table (1588 frozen log-probabilities, content-hash keyed) that no arm can perturb, and no arm has a parameter fitted to anything. A low score is therefore a property of the RULE and not evidence that its run broke, which is exactly the case `validity` mode would mis-VOID. The gate is unmoved at 3 sigma and MIN_FINISHERS still applies. Declared in advance and not expected to bind: LG.10's published incumbent reads match 0.60-0.78 against a 0.18 null, so the mode is on the record before any arm number exists rather than switched on after a VOID.
+
+| arm | mean | sigma over null | gate | admitted | cost |
+|---|---|---|---|---|---|
+| meaning-mass | 1.000 | 56.00 | pass | — | 1.0 |
+| topk-softmax | 0.850 | 18.13 | pass | — | 2.0 |
+| softmax-full | 0.694 | 8.59 | pass | — | 1.0 |
+| topk-uniform | 0.661 | 32.52 | pass | — | 1.0 |
+| control:state-free-prompt | 0.064 | -5.02 | FAIL | — | 1.0 |
+
+*admitted `—` = no admissibility predicate was supplied; nothing was checked and nothing is asserted.*
+
+
+**161 — Field watch 12-03, two nominations: not now, both kept.** N1 (arXiv:2611.36588, a published known-answer for the home-made `wm-efe` arm): no — abstract only, no sizes, seeds or code, so there is no number a build could be held to yet; it is the row `wm-efe` would take under PLAN's "fair chance for our own brains" once the paper's code exists, and the scout re-checks it. N2 (CORA, arXiv:2611.40967, MemoryS11 as a known-answer for the seated ring plus a fixed-rotation twin): no order in stage 1 — memory is a stage-3 part at step 1 and `WM.02` passes; entered as the memory part's reproduce-row candidate for when stage 3 opens it (it has code and 5 seeds).
