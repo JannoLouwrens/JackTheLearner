@@ -4417,3 +4417,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
   Philosophy served: 3 and 4 — the race's memory condition now has a must-fail floor that held, measured before any brain is chosen; and the body's reproduce row can launch the slot it is frozen.
 - 2026-12-03 03:00 · JACK · J34 owed receipts (J18 tranche 2 C3/C4 RUNNING by `kaggle kernels status`, C3 seg 0 landed, unread per ruling 148; J14 awaits close; J32/J33/J35/Next-up done) · Paid J34's last owed item: the floor kernels' 6 receipt rows (3 attempts + 3 COMPLETE, 19.9–20.5 ks) sat only in worktree `/data/wt/jack-mf` — copied into main's `gpu_submissions.jsonl` (`64f7584e`), worktree removed; `idle_skip check` unharvested 0. QUESTION to the Director: 3 Kaggle CPU sessions idle with no order to seat them (default leave idle).
   Philosophy served: 6 weakly (free sessions named so they are not wasted); the creature did not move. Third check-mostly slot since the sessions filled — the lane still has no box/text work queued while it waits.
+
+## 2026-12-03 03:12 · SYSTEM
+- No advanceable SYSTEM order (S20 waits on J18's read, S17 on a real Colab submit); took Next-up (u).
+- `scripts/launch_detached.sh` exports `JACK_WATCHER=cpu` when unset for `forge.r1_run chain` / `j24_launch chain` (both prefer kaggle-cpu), before admit + setsid; a set value is kept (`b0d40471`).
+- Live probes through the real launcher caught a first-draft miss (`r1_run chain` without `--round` did not match), fixed; 5/5 cases now right. Running chains untouched.
+- Guards: nothing actionable; coverage's exit 2 is the UNREACHABLE 100-vs-104 floor, noted in INBOX, not chased.
+  Philosophy served: 5/6 — one hand-typed flag every JACK chain launch needed is now the launcher's default.
