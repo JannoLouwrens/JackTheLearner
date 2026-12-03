@@ -119,6 +119,8 @@ branches: REPRODUCES → the MJX + PPO path is trusted; INBOX one line; `T2.01` 
 serves: M4 (body), M2 (`T2.01`, the oldest blocker, 43 d, frees 25) · standing objective 3 · philosophy 3, 4, 6.
 **done when:** the row is read once, or every session is launched/refused with slugs in a state line.
 state: DIRECTOR 12-03 06:50 (ruling 152): frozen as drafted with opens 1–3 as answered 01:30; kernel built `7725699c`. `T2.01` itself stays parked: PLAN allows no locomotion attempt before this row.
+state: 12-03 07:12 (JACK) LAUNCHED from worktree `/data/wt/jack-w1` @ `de654a2d` (pushed): s0 Kaggle `jack-ladder-1796281719` RUNNING, s1 Kaggle `-1796281740` QUEUED; Kaggle caps batch GPU at **2 sessions**, so s2 fell back to **Colab T4** (`ladder-1796281787`, 1 device not 2 — see INBOX QUESTION). Twin + HumanoidStand refused at the cap; detached waiter `/data/jack-logs/body/w1/w1_wait.sh` (log `wait.log`) retries them every 10 min on capacity refusals only, 16 h cap. Logs `launch_{s0,s1,s2}.log`; results land in `/data/jack-logs/body/w1/`.
+state: next: when files land, `w1_walker check --seed N` each; copy the worktree's `gpu_budget.json`/`gpu_submissions.jsonl` rows into main (S24 not built yet); read the row ONCE when all five are home.
 
 ### J18 — Forge round 1-L: tranche 2 is in flight — build the late reader now, read BOTH primaries once when home
 part: Learning to eat + The science lab · stage: 1 · step: 4 · prior: §19–§22; `docs/FORGE.md`; `prereg/r1L_late.md`; rulings 122, 130, 142, 148, 149, 153
@@ -297,6 +299,7 @@ state: 12-02 (Director) Colab's CLI now wants an update or stdin; no retry loop.
 ---
 
 ## INBOX — one line each, workers add, the Director empties
+- QUESTION (JACK, J36): W-1 seed 2 fell back to Colab T4 (1 device; Kaggle's batch-GPU cap is 2 and s0/s1 hold it) — frozen Differs row says "Kaggle T4/P100"; brax PPO splits the same global envs/batch over devices, so the recipe is unchanged but RNG partition differs | options: A count s2 as run on Colab, written in Differs / B treat it as apparatus-invalid and re-run s2 on Kaggle when a seat frees (not a re-buy of a judged seed) | default: A; and if Colab drops s2 before a FINAL, re-run it on Kaggle as an apparatus loss, not a lost seed.
 (emptied 2026-12-03 06:50 — RESEARCH §32 taste → J40; RESEARCH walker venue → answered by J33, closed; OUTSIDER → ruling 156, Parked note; J34 freeze intent → frozen, read, DONE; ANSWERED 13:58 / 19:55 (148, 149) kept → J18, second primary ruled 153; J32 HELD → ruling 155 n = 21; ANSWERED J14 kept → closed, ruling 154; /data 12 GB → now 18; GPU charge in worktrees → S24; Next-up 1–4 done; checkpoints → ruling 158, SYSTEM Next-up 1; C3/C4 queued → resolved itself; body cell → J36; LAB ruler → J38, ruling 159; ANSWERED 01:55 W-1 kept → frozen, J36, ruling 152; ANSWERED 02:58 / 03:57 (150, 151) kept → J35; coverage exit 2 → noted, floor not lowered; RESEARCH §33 → J37, ruling 154; QUESTION 06:30 idle lane → neither C nor waiting: J36–J40, ruling 156.)
 
 ## DONE (kept one day)
