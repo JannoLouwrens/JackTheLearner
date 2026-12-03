@@ -190,7 +190,7 @@ relocated spread is J30's. On 5 Kaggle CPU sessions, full ≈ 4 days, half
 3. **Arms dict BUILT 12-03 (`pilot_b2.PILOT_ER_ARMS`, `test_eye_race_arms` PASS: older dicts untouched, each arm = B20-bins16 + resets 50k..450k + relocation + only its named change; C-hind's first 122 numbers == H-bins16's over 13 forced meals/relocations; mutants no-relocation / wrong-hindsight caught). Chain/launcher and reader NOT built.** Arms dict, chain/launcher (J24's chain with `--variant race`), reader
    refusing an unfrozen file, a seed outside 3201–3220, a twin outside
    3201–3205, a missing cell; planted verdicts each way per rule line.
-4. A box timing of one 20k cell with both options on vs off (ruling 99).
+4. **MEASURED 12-03 19:21 (`experiments/eye_race_timing.py`, pilot: smoke seed 3299, 20k, box nice 19, two cells side by side; raw `/data/jack-logs/j38/timing/`).** A box timing of one 20k cell with both options on vs off (ruling 99): C-hind (relocation + live table) 35.11 CPU-ms a decision vs B20-bins16 (J30's cell, both off) 34.43 → the two options cost **+2.0 %** (the price table assumed < 1 %; one seed, shared box — inside noise either way, the table's 110–121 / 70–77 kernel-h stand within ~2 %). Box rate → ≈ 4.9 CPU-h a 500k cell single-threaded. **His own meals name food:** of C-hind's 27 meals, the table imprinted food 24, obstacle 3, wall/water/panel/nothing 0 (89 % food) — the 18:50 forced-drop artifact (wall/obstacle 4/4) does not carry to meals he walks to, at least in his first 20k decisions; the race's `table accuracy` beside-line will say whether it holds at 500k.
 
 ## Settings that differ from the published record
 One environment; 500k not 1–3e6; a relocation after each meal (no published
