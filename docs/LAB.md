@@ -82,3 +82,15 @@ Folded 2026-11-12 23:40 (was 20 KB): full text of every entry is in git
 
 - 11-26 · forge pool: scout N2 entered as **K9** (resets with the critic's
   layer norm off) + its control **C4**, round 2 only (ruling 129); pool ok 18.
+
+- 12-03 · **Learn only in sleep** (Memory and sleep / Consolidation; PLAN
+  right column "concentrated sleep vs the same learning spread evenly";
+  `sleep_burst.py`). Bet: brain B loses nothing if ALL its updates wait for
+  a night (D decisions awake, then D updates idle) — then the awake Jack
+  needs only inference on a person's machine (END-FIT 2). Kill, declared
+  before the run: on B's reproduced row 1 (Pendulum, 20k, seeds 0–4)
+  sleep1000's final skill worse than even's by > 50, or its lived return
+  worse by > 15 %; VOID if never-learns ctrl lives above −1000. Prior: SPEQ
+  (1 preprint) bursts win only with dropout; deployment-efficient RL
+  (Matsushima 2021) — plain SAC with few policy updates does badly; no
+  day-length equal-update number published. Budget: ~1 CPU-h, reachable.
