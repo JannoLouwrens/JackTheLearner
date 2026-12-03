@@ -5059,3 +5059,25 @@ one session stays free for the next sitting. What is NOT covered: a race
 between designs. The lab's bins16-vs-hindsight-eye race (ruling 140; the
 ruler exists and can fail, `6e9b2155`) needs its own order and a frozen
 rule, and is held for the sitting.
+
+**151. A frozen round is never edited to seat a new row; the row runs under
+a sibling rule that differs only in what it lists (J35 #2, 12-03 03:57).**
+Ruling 150's row could not run as worded: round 1-L's frozen tranches name
+the never-trains twin only for seeds 1421/1422, the runner refuses any
+cell its rule does not list, and editing r1L's rule would break its lock.
+The worker built `rounds/r1M/spec.json` — r1L's rule with round, question,
+frozen_by, the seed/tranche list (E-food-lr0, 1423–1430) and the budget
+(2 kernels, 40 kernel-h) changed and nothing else — on branch `r1M-lr0`,
+pin `35f328b3` = `495a766d` plus that one file (checked: one file in the
+diff; arm, twin and world settings, metric hash, W, T identical). It is
+frozen as built and its two kernels launch now, at least one CPU session
+left empty for the sitting. The read is `experiments/forge/check2_read`
+(`4f99da2b`, written before any r1M run exists), ONCE, when all eight are
+home: PASS iff A_DIFFERS; any other reading is check #2 FAILED. No word
+of ruling 150's pass line, loss rule or unread rule moves. The general
+rule: when a frozen rule cannot name a row a ruling has seated, the worker
+writes a sibling whose code is byte-identical to the parent's pin and
+whose settings are the parent's verbatim, builds the reader before the
+runs, and may freeze it under ruling 127(c); the parent's files, lock and
+reader are not touched, and neither sibling nor reader is edited after
+the launch.
