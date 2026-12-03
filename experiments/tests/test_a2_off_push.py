@@ -50,8 +50,9 @@ def test_frozen_reader():
     assert A.prereg_frozen("**STATUS: FROZEN 12-03**\n")
     assert A.prereg_frozen("STATUS: FROZEN 12-03 (ruling 135)\n")
     assert not A.prereg_frozen("STATUS: DRAFT\nSTATUS: FROZEN\n"), "the first status line decides"
-    # the real file is DRAFT today: nothing may push on it
-    assert not A.prereg_frozen(pathlib.Path(A.PREREG).read_text())
+    # the real file was DRAFT until 12-03 10:45; it is FROZEN now (ruling 135), and the reader
+    # must say so — the planted cases above keep the DRAFT refusal tested
+    assert A.prereg_frozen(pathlib.Path(A.PREREG).read_text())
 
 
 @_patched

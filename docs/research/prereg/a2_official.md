@@ -1,6 +1,6 @@
-# A2-off — brain A at the authors' CURRENT preset, read at 200K: DRAFT (freeze intent posted, ruling 135)
+# A2-off — brain A at the authors' CURRENT preset, read at 200K: FROZEN 12-03 10:45 (ruling 135)
 
-STATUS: DRAFT — NOT FROZEN. No seed may run on this file until it is stamped FROZEN.
+STATUS: FROZEN 2026-12-03 10:45 UTC (JACK) under ruling 135 — intent posted in ORDERS INBOX 07:45, 3 h passed, no sitting objected. No term below moves; OPEN 2 (the layer-by-layer size print vs Ext. Data Table 4) is apparatus still owed before any score is read; OPEN 3 takes its default (lr-0 = rows.py's frozen `learning_starts = 2 × total`).
 Order J37; ruling 154 (terms), ruling 135 (freeze after a 3 h INBOX intent). Re-drafted
 2026-12-03 07:45 UTC (JACK) from ruling 154 + PUBLISHED_PRIORS §33. The 11-28 "DRAFT-BLOCKED"
 text (no band at an affordable frame count) is in git history (`git log -- this file`); §33 found
