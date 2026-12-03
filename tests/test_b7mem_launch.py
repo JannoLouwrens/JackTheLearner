@@ -144,6 +144,48 @@ def test_chain():
     assert seen == [(0, 0), (0, 1), (1, 0), (1, 0), (1, 1), (2, 0)] and slept == [bl.GUARD_WAIT_S]
 
 
+def _with_c_row(f):
+    """Run f with row_at returning HEAD's frozen B-7 row plus a B-7c FREEZE mark."""
+    real = bl.row_at
+    bl.row_at = lambda pin: real(pin) + bl.CHUNK_FROZEN_MARK + " (planted)** test\n"
+    try:
+        return f()
+    finally:
+        bl.row_at = real
+
+
+def test_chunk_b7c_guard_and_composed_config():
+    """J39 (1): --chunk 64,32 reaches brain_b_mem's argv; refused until B-7c is FROZEN;
+    only the ruled chunk; the default job carries no chunk."""
+    plain = bl.job_body(0, HEAD, 0)
+    ast.parse(plain)
+    assert "'--chunk'" not in plain and '"chunk": None' in plain and "+ []" in plain
+    if not bl.frozen_c(bl.row_at(HEAD)):      # until the addendum is sealed, no chunked job
+        assert refused(lambda: bl.job_body(0, HEAD, 0, chunk=(64, 32)))
+    for bad in ("64,0", "32,16", "200,0"):
+        assert refused(lambda: bl.parse_chunk(bad)), bad
+    assert bl.parse_chunk("64,32") == (64, 32) and bl.parse_chunk(None) is None
+    body = _with_c_row(lambda: bl.job_body(1, HEAD, 0, chunk=(64, 32)))
+    ast.parse(body)
+    assert "+ ['--chunk', '64,32']" in body and '"chunk": [64, 32]' in body
+    assert "'b7c_s1.carry'" in body and "'b7c_s1.json'" in body and "b7mem_s1" not in body
+    assert "frozen_c(_row) if [64, 32]" in body
+
+
+def test_chunk_kernel_writes_own_files():
+    d = _tmp_out()
+    bl.OUT_C = d / "b7c"
+    s0, c0 = _fake(51000, complete=True, job="u/kc")
+    bodies = []
+    r = _with_c_row(lambda: bl.kernel(2, HEAD, 0, chunk=(64, 32),
+                                      submit_fn=lambda b, **k: (bodies.append(b), s0(b, **k))[1]))
+    assert c0[0]["fetch"] == [bl.SUMMARY, "b7c_s2.json"]
+    assert "'--chunk', '64,32'" in bodies[0]
+    assert bl.seg_file(2, 0, (64, 32)).exists() and not bl.seg_file(2, 0).exists()
+    assert bl.raw_file(2, (64, 32)).exists() and not bl.raw_file(2).exists()
+    assert r["chunk"] == [64, 32] and "next_segment" not in r
+
+
 if __name__ == "__main__":
     fails = 0
     for name, f in list(globals().items()):
