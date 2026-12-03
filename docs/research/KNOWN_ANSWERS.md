@@ -1203,7 +1203,7 @@ Frozen before any seed (rulings 33, 70, 106). N7-kws stays VOID; this is the one
   - **Ours beside theirs:** | setting | Ni 2022 (and B-7) | B-7c | — | replay unit | whole 200-step episode, zero initial state | 64-step window, stored LSTM state at its start, first 32 steps burn-in (no loss) | — | everything else | as B-7 | as B-7 |. R2D2's own setting (80-step windows, 40 burn-in, Atari) differs; 64/32 is ruling 157's, kept.
   - **Apparatus already checked:** `tests.test_brain_b_mem_chunk` 5/5 (bit-equal to whole-window at chunk = (200, 0); carry bit-equal); `tests/test_b7mem_launch.py` 9/9 (the chunk reaches the run's argv; the job refuses until this addendum carries its FREEZE mark).
   - **Read:** B-7's reader `experiments/b7_read.py` unchanged in judgement, pointed at the b7c files.
-  - **OPEN 1 (apparatus):** `b7_read` hard-codes `b7mem_s<seed>.json`; it needs a file-stem option with a planted test before the read — no judge code changes.
+  - **OPEN 1 (apparatus) — CLOSED 12-03:** `b7_read --chunked` reads `b7c_s<seed>.json`, same judgement; refuses an unfrozen B-7c and any file without chunk [64, 32] (`tests/test_b7_read.py` 10/10, 2 mutants caught).
   - **OPEN 2 (for the sitting):** the twin `B7flat` is memoryless Brain B and never replays windows, so `--chunk` cannot reach it; B-7's twin read (−1490.23, 11-28) is that same code. Default: **re-use B-7's twin read** (saves ≈ 4 kernel-h) unless `brain_b.py` moved since `4caae6c3` (`git diff 4caae6c3 -- experiments/brain_b.py`), in which case re-run B7flat seeds 0–3 as one chain. Checked 12-03: no diff — re-use holds today.
   - **Cost:** 4 seeds × 1–3 Kaggle CPU segments of 7.5 h (B-7's seeds each finished in one segment); chunked updates are no costlier per sampled step.
 

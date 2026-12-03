@@ -9,7 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import tempfile  # noqa: E402
 
 from experiments import b7_read  # noqa: E402
-from experiments.b7mem_launch import FROZEN_MARK  # noqa: E402
+from experiments.b7mem_launch import CHUNK_FROZEN_MARK, FROZEN_MARK  # noqa: E402
 
 PIN = "c" * 40
 FROZEN_ROW = f"## Row B-7 x\n{FROZEN_MARK} ...\n"
@@ -75,6 +75,47 @@ def test_real_freeze_commit():
     """The real pre-freeze commit is refused and the real freeze commit accepted."""
     from experiments.b7mem_launch import frozen, row_at
     assert frozen(row_at("c848d888")) and not frozen(row_at("c848d888^"))
+
+
+C_ROW = FROZEN_ROW + f"{CHUNK_FROZEN_MARK} ...\n"
+
+
+def _plant_c(tmp, level, chunk=(64, 32)):
+    """B-7c files (b7c_s*), twin as B-7's."""
+    m, f = _plant(tmp, level, -1490.0)
+    for s in range(4):
+        r = json.loads((m / f"b7mem_s{s}.json").read_text())
+        r["chunk"] = list(chunk) if chunk else None
+        (m / f"b7c_s{s}.json").write_text(json.dumps(r))
+        (m / f"b7mem_s{s}.json").unlink()
+    return m, f
+
+
+def _refused(f):
+    try:
+        f()
+    except b7_read.Refused:
+        return True
+    return False
+
+
+def test_b7c_reads_same_judgement(tmp_path):
+    m, f = _plant_c(tmp_path, -172.0)
+    assert b7_read.read(m, f, row_fn=lambda p: C_ROW, chunked=True)["verdict"] == "REPRODUCES"
+
+
+def test_b7c_miss(tmp_path):
+    m, f = _plant_c(tmp_path, -300.0)
+    assert b7_read.read(m, f, row_fn=lambda p: C_ROW, chunked=True)["verdict"] == "MISS"
+
+
+def test_b7c_refuses_unfrozen_addendum_and_unchunked_files(tmp_path):
+    (tmp_path / "a").mkdir(); (tmp_path / "b").mkdir()
+    m, f = _plant_c(tmp_path / "a", -172.0)
+    assert _refused(lambda: b7_read.read(m, f, row_fn=lambda p: FROZEN_ROW, chunked=True))
+    m2, f2 = _plant_c(tmp_path / "b", -172.0, chunk=None)
+    assert _refused(lambda: b7_read.read(m2, f2, row_fn=lambda p: C_ROW, chunked=True))
+    assert _refused(lambda: b7_read.read(m, f, row_fn=lambda p: C_ROW))   # B-7 stem absent
 
 
 if __name__ == "__main__":

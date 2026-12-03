@@ -24,7 +24,7 @@ import argparse
 import json
 from pathlib import Path
 
-from experiments.b7mem_launch import OUT as MEM_DIR, SEEDS, frozen, row_at
+from experiments.b7mem_launch import OUT as MEM_DIR, OUT_C, SEEDS, frozen, frozen_c, row_at
 from experiments.brain_b_mem import b7_seed_score
 
 FLAT_DIR = Path("/data/jack-logs/j29")
@@ -42,20 +42,29 @@ def _load(path: Path) -> dict:
     return json.loads(path.read_text())
 
 
-def read(mem_dir: Path = MEM_DIR, flat_dir: Path = FLAT_DIR, row_fn=row_at) -> dict:
-    mem = {s: _load(Path(mem_dir) / f"b7mem_s{s}.json") for s in SEEDS}
+def read(mem_dir: Path = MEM_DIR, flat_dir: Path = FLAT_DIR, row_fn=row_at,
+         chunked: bool = False) -> dict:
+    """`chunked` = row B-7c (J39, ruling 157): the same judgement on `b7c_s<seed>.json`,
+    each of which must say chunk [64, 32], at a pin where the B-7c addendum is FROZEN."""
+    stem = "b7c" if chunked else "b7mem"
+    mem = {s: _load(Path(mem_dir) / f"{stem}_s{s}.json") for s in SEEDS}
+    if chunked:
+        bad = [s for s, r in mem.items() if r.get("chunk") != [64, 32]]
+        if bad:
+            raise Refused(f"b7_read: B-7c seed file(s) {bad} do not carry chunk [64, 32]")
     flat = {s: _load(Path(flat_dir) / f"b7flat_s{s}.json") for s in SEEDS}
     pins = {r.get("pin") for r in mem.values()}
     if len(pins) != 1 or None in pins:
         raise Refused(f"b7_read: B7mem raw files carry pins {sorted(map(str, pins))}, need one")
     pin = pins.pop()
-    if not frozen(row_fn(pin)):
-        raise Refused(f"b7_read: row B-7 is not FROZEN at pin {pin}")
+    if not (frozen_c if chunked else frozen)(row_fn(pin)):
+        raise Refused(f"b7_read: row B-7{'c' if chunked else ''} is not FROZEN at pin {pin}")
     for s, r in flat.items():
         if r.get("arm") != "B7flat":
             raise Refused(f"b7_read: b7flat_s{s} is arm {r.get('arm')!r}, not the twin B7flat")
 
-    out = {"rule": "KNOWN_ANSWERS B-7 FROZEN c848d888", "pin": pin, "band": list(BAND)}
+    out = {"rule": ("KNOWN_ANSWERS B-7c (B-7 FROZEN c848d888 + chunk 64,32)" if chunked
+                    else "KNOWN_ANSWERS B-7 FROZEN c848d888"), "pin": pin, "band": list(BAND)}
     lost = [s for s, r in mem.items() if r.get("lost") or not r.get("complete")]
     flat_lost = [s for s, r in flat.items() if not r.get("complete")]
     out["twin_seed_scores"] = {s: (None if s in flat_lost else b7_seed_score(r["evals"]))
@@ -81,10 +90,14 @@ def read(mem_dir: Path = MEM_DIR, flat_dir: Path = FLAT_DIR, row_fn=row_at) -> d
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--mem", default=str(MEM_DIR)); ap.add_argument("--flat", default=str(FLAT_DIR))
-    ap.add_argument("--out", default=str(MEM_DIR / "b7_read.json"))
+    ap.add_argument("--out", default=None)
+    ap.add_argument("--chunked", action="store_true", help="row B-7c (J39): b7c_s* files")
     a = ap.parse_args(argv)
+    if a.chunked and a.mem == str(MEM_DIR):
+        a.mem = str(OUT_C)
+    a.out = a.out or str(Path(a.mem) / ("b7c_read.json" if a.chunked else "b7_read.json"))
     try:
-        r = read(Path(a.mem), Path(a.flat))
+        r = read(Path(a.mem), Path(a.flat), chunked=a.chunked)
     except Refused as e:
         print(f"REFUSED {e}")
         return 2

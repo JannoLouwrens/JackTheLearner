@@ -196,8 +196,8 @@ branches: REPRODUCES → chunked B-mem is the race's memory control; write it in
 serves: M3, M6 (memory) · philosophy 3, 4.
 **done when:** B-7c is scored, or frozen with chains running and slugs in a state line.
 state: 12-03 07:50 (JACK) (1) DONE `deeda8c0`: `b7mem_launch --chunk 64,32` → the run's argv; own files `b7c_s*` under `/data/jack-logs/j39/b7c`; refuses unless the B-7c FREEZE mark is in the pinned row; only (64,32). Tests 9/9, a mutant dropping the chunk caught by 2; chunk tests 5/5.
-state: (2) addendum B-7c DRAFTED under Row B-7 in `KNOWN_ANSWERS.md` (terms = B-7 unchanged + chunk; ours-beside-theirs); freeze intent in INBOX (freezable ≥ 10:50). OPEN 1: `b7_read` hard-codes `b7mem_s<seed>.json` → add a stem option + planted test. OPEN 2: twin re-use (brain_b.py unchanged since `4caae6c3`).
-state: next: build OPEN 1; after 10:50 stamp the mark as a line starting `- **FROZEN B-7c` inside Row B-7, commit, push, then `b7mem_launch chain --seeds 0 --pin <full sha> --chunk 64,32` (JACK_WATCHER=cpu, clean worktree) in the free CPU seat.
+state: (2) addendum B-7c DRAFTED under Row B-7 in `KNOWN_ANSWERS.md` (terms = B-7 unchanged + chunk; ours-beside-theirs); freeze intent in INBOX (freezable ≥ 10:50). OPEN 1 DONE: `b7_read --chunked` reads `b7c_s*` with the same judgement, refuses an unfrozen B-7c or a file without chunk [64,32]; tests 10/10, 2 mutants caught (jack-std). OPEN 2: twin re-use (brain_b.py unchanged since `4caae6c3`).
+state: next: after 10:50 stamp the mark as a line starting `- **FROZEN B-7c` inside Row B-7, commit, push, then `b7mem_launch chain --seeds 0 --pin <full sha> --chunk 64,32` (JACK_WATCHER=cpu, clean worktree) in the free CPU seat.
 
 ### J38 — The eye's seat: bins16 against the lab's hindsight eye — write the race's rule (text today, no seed)
 part: Eye + Learning to eat · stage: 1 (ready-list: "the eye researched and designed") · step: 4 · prior: §26, §28; `LAB.md` 12-02 (`kind_ruler.py`, rule `6e9b2155`); rulings 102, 134, 140, 159
