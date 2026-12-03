@@ -57,4 +57,26 @@ Continuation of `r1` (lock `2eb2c0f4`; control: C1/C2 (plain variation, Random('
 
 Primary: K1 against E-food by `harness.compare`, W = 2, T = 1,000,000.
 
-Rule frozen; no run read yet.
+**Look 1, attempt 1** (2026-11-28 09:23 UTC, reader output sha256 `80e5080dcd31`): the reader REFUSED — runs missing (re-run their kernel from 495a766d8c): [('E-food-lr0', 1421), ('E-food-lr0', 1422), ('K2', 1421), ('K2', 1422), ('K2', 1423), ('K2', 1424), ('K2', 1425), ('K2', 1426), ('K2', 1427), ('K2', 1428), ('K2', 1429), ('K2', 1430)]
+
+Note: Refused: K2 x10 and the twin x2 were not yet home; not re-run (ruling 142).
+
+**Look 1, attempt 2** (2026-12-02 13:23 UTC, reader output sha256 `fc22319fb854`): primary K1 against E-food — **NEEDS_LOOK_2**, p1 0.8376. This is the round's only verdict; the rate below decides nothing.
+
+| arm | rung-M late-half sustained rate, mean (beside, decides nothing) | per seed |
+|---|---|---|
+| `K1` | 0.906 | 0.86 0.93 0.88 0.91 0.93 0.95 0.85 0.93 0.91 0.90 |
+| `E-food` | 0.000 | 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 |
+| `K2` | 0.827 | 0.87 0.88 0.92 0.98 0.90 0.91 0.92 0.00 0.96 0.93 |
+| `E-food-lr0` | 0.007 | 0.00 0.01 |
+
+```
+PRIMARY K1 vs E-food: NEEDS_LOOK_2 at look 1  p1 0.8376  p2 nan  (n_perm 2000, seed 0, pin 495a766d8c)
+check #13 books: {'K1': 10, 'E-food': 10, 'K2': 10, 'E-food-lr0': 2}  crossed: {'K1': 10, 'E-food': 9}  not ok: {}
+  K1          rung-M late-half rate mean 0.906  0.86 0.93 0.88 0.91 0.93 0.95 0.85 0.93 0.91 0.90
+  E-food      rung-M late-half rate mean 0.000  0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00
+  K2          rung-M late-half rate mean 0.827  0.87 0.88 0.92 0.98 0.90 0.91 0.92 0.00 0.96 0.93
+  E-food-lr0  rung-M late-half rate mean 0.007  0.00 0.01
+```
+
+Note: Measured after the read from the same records, NOT by the reader: K1 and the baseline cross at the identical decision on 9 of 10 seeds (20,560-47,411), all before K1's first reset at 50,000, when the paired runs are still the same program; only s1428 differs (K1 71,263, baseline never). The primary therefore measures 'learns to eat once', which the baseline also does before forgetting (late rate 0.000). Ruling 148: tranche 2 runs as frozen and is NOT read until the sitting rules on a late-rate primary judged on tranche 2's seeds only (draft prereg/r1L_late.md, not frozen).

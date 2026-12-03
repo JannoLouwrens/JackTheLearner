@@ -9,12 +9,16 @@ Reads `experiments/forge/rounds/<round>/{spec.json,results.jsonl[,long.json]}`
 and `experiments/forge/one_number.json`. A pure function of those files: no
 dates of its own, so `--check` is stable. `long.json` (optional, written after
 rung L is judged by `experiments/harness`) is {candidate: "verdict text"}.
+A continuation round's `reads.jsonl` (optional) is the transcript of each
+time its reader ran: verbatim output + sha256, re-hashed here.
 The synthetic round of `--dry` never reaches the real scoreboard.
 """
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
+import re
 import sys
 import tempfile
 from pathlib import Path
@@ -55,9 +59,70 @@ def render_continuation(round_dir: Path, *, require_committed: bool = True) -> l
     if pr:
         out += [f"Primary: {pr.get('a')} against {pr.get('b')} by `harness.compare`, "
                 f"W = {pr.get('W')}, T = {pr.get('T'):,}.", ""]
+    reads = render_reads(round_dir)
+    if reads:
+        return out + reads
     res = round_dir / "results.jsonl"
     out += [("Rows present; the verdict is its own reader's, not this board's."
              if res.is_file() else "Rule frozen; no run read yet."), ""]
+    return out
+
+
+_PRIMARY = re.compile(r"^PRIMARY (\S+) vs (\S+): (\S+) at look (\d+)\s+p1 (\S+)\s+p2 (\S+)")
+_BESIDE = re.compile(r"^\s+(\S+)\s+rung-M late-half rate mean (\S+)\s+(.*)$")
+READ_KEYS = {"look", "attempt", "at", "file", "sha256", "text", "note"}
+
+
+def load_reads(round_dir: Path) -> list:
+    """`reads.jsonl`: one row per time a continuation round's reader was run,
+    carrying the reader's printed output VERBATIM and its sha256. The board
+    re-hashes the text, so a hand-edited verdict is refused, not rendered.
+    The reader prints and writes nothing; this file is the transcript."""
+    p = round_dir / "reads.jsonl"
+    if not p.is_file():
+        return []
+    rows = []
+    for n, line in enumerate(p.read_text().splitlines(), 1):
+        if not line.strip():
+            continue
+        r = json.loads(line)
+        if set(r) != READ_KEYS:
+            raise Refused(f"reads.jsonl line {n}: keys {sorted(r)} are not {sorted(READ_KEYS)}")
+        if hashlib.sha256(r["text"].encode()).hexdigest() != r["sha256"]:
+            raise Refused(f"reads.jsonl line {n}: the text does not hash to its sha256 (edited by hand?)")
+        first = r["text"].splitlines()[0] if r["text"].strip() else ""
+        if not (first.startswith("REFUSED:") or _PRIMARY.match(first)):
+            raise Refused(f"reads.jsonl line {n}: not a reader's output (first line {first[:40]!r})")
+        rows.append(r)
+    keys = [(r["look"], r["attempt"]) for r in rows]
+    if len(set(keys)) != len(keys) or keys != sorted(keys):
+        raise Refused("reads.jsonl: (look, attempt) repeated or out of order")
+    return rows
+
+
+def render_reads(round_dir: Path) -> list:
+    try:
+        rows = load_reads(round_dir)
+    except (Refused, ValueError) as e:
+        return [f"Reads NOT shown — refused: {e}", ""]
+    out = []
+    for r in rows:
+        lines = r["text"].splitlines()
+        tag = f"**Look {r['look']}, attempt {r['attempt']}** ({r['at']} UTC, reader output sha256 `{r['sha256'][:12]}`)"
+        m = _PRIMARY.match(lines[0])
+        if not m:
+            out += [f"{tag}: the reader REFUSED — {lines[0][len('REFUSED:'):].strip()}", ""]
+        else:
+            a, b, verdict, _, p1, _ = m.groups()
+            out += [f"{tag}: primary {a} against {b} — **{verdict}**, p1 {p1}. "
+                    "This is the round's only verdict; the rate below decides nothing.", "",
+                    "| arm | rung-M late-half sustained rate, mean (beside, decides nothing) | per seed |",
+                    "|---|---|---|"]
+            out += [f"| `{bm.group(1)}` | {bm.group(2)} | {bm.group(3)} |"
+                    for bm in map(_BESIDE.match, lines[1:]) if bm]
+            out.append("")
+            out += ["```", *lines, "```", ""]
+        out += [f"Note: {r['note']}", ""]
     return out
 
 
