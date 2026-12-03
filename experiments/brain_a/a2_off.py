@@ -206,3 +206,89 @@ def kernel_body(seed: int, twin: bool = False) -> str:
     from experiments.brain_a.rows import _kernel_head
     return _kernel_head() + (_KERNEL_TAIL.replace("__PLAN__", repr([(seed, twin)]))
                              .replace("__FETCH__", repr(fetch_name(seed, twin))))
+
+
+# ---- push (J37 (2)): one seed per Kaggle session, Kaggle ONLY, refused until the rule is FROZEN ----
+PREREG = "docs/research/prereg/a2_official.md"
+OUT = "/data/jack-logs/brain_a/a2off"
+EST_HOURS = {False: 2.5, True: 1.0}   # seed ~2.1 T4-h (§2 rate) + install; twin takes no gradient step
+
+
+def prereg_frozen(text: str) -> bool:
+    """The FIRST status line decides; asterisks ignored. A line merely mentioning FROZEN is not it."""
+    status = [l.strip().strip("*").strip() for l in text.splitlines()
+              if l.strip().lstrip("*").startswith("STATUS:")]
+    return bool(status) and status[0].startswith("STATUS: FROZEN")
+
+
+def local_name(seed: int, twin: bool) -> str:
+    return fetch_name(seed, twin).replace("brain_a_", "")
+
+
+def size_line(seed: int, twin: bool) -> str:
+    """OPEN 2's print: what one session costs before it is pushed (the branch stops a seed > 3 T4-h)."""
+    return (f"SIZE A2-off s{seed}{' twin' if twin else ''}: {TOTAL_POLICY:,} policy steps, "
+            f"est {EST_HOURS[twin]} T4-h, stop rule > 3 T4-h at the first hour's rate, "
+            f"box watcher {DEADLINE_S / 3600:.1f} h")
+
+
+def main(argv, root: str = None, _submit=None) -> int:
+    """kernel SEED [--twin]   (one session, Kaggle only; refused unless a2_official.md is FROZEN)
+    size SEED [--twin]     (print the session's size, push nothing)
+    score                  (judge every harvested a2off file; run ONCE, by the order)"""
+    import glob
+    root = root or _os.path.dirname(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+    cmd = argv[1] if len(argv) > 1 else ""
+    twin = "--twin" in argv
+    seeds = [int(a) for a in argv[2:] if a.isdigit()]
+    if cmd in ("kernel", "size"):
+        if len(seeds) != 1:
+            print("one seed per session, from", SEEDS)
+            return 2
+        try:
+            overrides(seeds[0], twin)
+        except ValueError as e:
+            print("REFUSED:", e)
+            return 2
+        print(size_line(seeds[0], twin), flush=True)
+        if cmd == "size":
+            return 0
+        if not prereg_frozen(open(_os.path.join(root, PREREG)).read()):
+            print(f"REFUSED: {PREREG} is not FROZEN (ruling 135). Nothing submitted.")
+            return 3
+        if _submit is None:
+            from experiments.gpu import submit as _submit
+        from experiments.gpu import build_job, result_json
+        # Kaggle only: gpu.submit skips Colab when the timeout exceeds JACK_ITER_DEADLINE (w1_walker's
+        # ruling-162 device); a refusal stays a refusal and the next seat is waited for.
+        _os.environ["JACK_ITER_DEADLINE"] = str(_time.time())
+        name = fetch_name(seeds[0], twin)
+        sub = _submit(build_job(kernel_body(seeds[0], twin)), prefer="kaggle", est_hours=EST_HOURS[twin],
+                      timeout_s=int(DEADLINE_S + 1800), fetch=[name], fetch_only=True)
+        print("SUBMIT", sub.backend, sub.ok, sub.job_id, sub.message, flush=True)
+        if not sub.ok:
+            return 1
+        if sub.backend != "kaggle":
+            print(f"REFUSED: came back from {sub.backend}; A2-off runs on Kaggle only. Not written.")
+            return 4
+        _os.makedirs(OUT, exist_ok=True)
+        dst = _os.path.join(OUT, local_name(seeds[0], twin))
+        open(dst, "w").write(_json.dumps(result_json(sub, name)))
+        print("WROTE", dst, flush=True)
+        return 0
+    if cmd == "score":
+        per_seed, twin_eps = {}, None
+        for p in sorted(glob.glob(_os.path.join(OUT, "a2off_s*.json"))):
+            for r in (_json.load(open(p)) or {}).get("runs", []):
+                if r.get("twin"):
+                    twin_eps = r.get("episodes")
+                else:
+                    per_seed[r["seed"]] = r.get("episodes")
+        print(_json.dumps(judge(per_seed, twin_eps), indent=1, default=str))
+        return 0
+    print(main.__doc__)
+    return 2
+
+
+if __name__ == "__main__":
+    _sys.exit(main(_sys.argv))
