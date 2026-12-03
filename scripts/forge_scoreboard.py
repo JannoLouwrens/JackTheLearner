@@ -70,6 +70,13 @@ def render_continuation(round_dir: Path, *, require_committed: bool = True) -> l
 
 _PRIMARY = re.compile(r"^PRIMARY (\S+) vs (\S+): (\S+) at look (\d+)\s+p1 (\S+)\s+p2 (\S+)")
 _BESIDE = re.compile(r"^\s+(\S+)\s+rung-M late-half rate mean (\S+)\s+(.*)$")
+# The two-primary output of `r1L_late_read` (ruling 153: look 2 of the frozen
+# log-rank AND Test A, printed by ONE command so neither is chosen on the other).
+_PRIMARY1 = re.compile(r"^PRIMARY 1 \(frozen log-rank\) (\S+) vs (\S+): (\S+) at look (\d+)\s+p1 (\S+)\s+p2 (\S+)")
+_PRIMARY2 = re.compile(r"^PRIMARY 2 \(r1L_late, Test A\) (\S+) vs (\S+) on (\S+): (.+?)\s+"
+                       r"keepers (\d+)/(\d+) vs (\d+)/(\d+)\s+Boschloo p (\S+) \(alpha (\S+)\)")
+_LATE = re.compile(r"^\s+(\S+)\s+late_rate ((?:\d\.\d\d ?)+)$")
+_SANITY = re.compile(r"^\s+sanity \(decides nothing\): (.*)$")
 READ_KEYS = {"look", "attempt", "at", "file", "sha256", "text", "note"}
 
 
@@ -91,7 +98,12 @@ def load_reads(round_dir: Path) -> list:
         if hashlib.sha256(r["text"].encode()).hexdigest() != r["sha256"]:
             raise Refused(f"reads.jsonl line {n}: the text does not hash to its sha256 (edited by hand?)")
         first = r["text"].splitlines()[0] if r["text"].strip() else ""
-        if not (first.startswith("REFUSED:") or _PRIMARY.match(first)):
+        if _PRIMARY1.match(first):
+            second = (r["text"].splitlines() + ["", ""])[1]
+            if not _PRIMARY2.match(second):
+                raise Refused(f"reads.jsonl line {n}: PRIMARY 1 without PRIMARY 2 on the next line "
+                              "(ruling 153: both primaries come from one command)")
+        elif not (first.startswith("REFUSED:") or _PRIMARY.match(first)):
             raise Refused(f"reads.jsonl line {n}: not a reader's output (first line {first[:40]!r})")
         rows.append(r)
     keys = [(r["look"], r["attempt"]) for r in rows]
@@ -110,7 +122,9 @@ def render_reads(round_dir: Path) -> list:
         lines = r["text"].splitlines()
         tag = f"**Look {r['look']}, attempt {r['attempt']}** ({r['at']} UTC, reader output sha256 `{r['sha256'][:12]}`)"
         m = _PRIMARY.match(lines[0])
-        if not m:
+        if _PRIMARY1.match(lines[0]):
+            out += render_two_primaries(tag, lines)
+        elif not m:
             out += [f"{tag}: the reader REFUSED — {lines[0][len('REFUSED:'):].strip()}", ""]
         else:
             a, b, verdict, _, p1, _ = m.groups()
@@ -124,6 +138,26 @@ def render_reads(round_dir: Path) -> list:
             out += ["```", *lines, "```", ""]
         out += [f"Note: {r['note']}", ""]
     return out
+
+
+def render_two_primaries(tag: str, lines: list) -> list:
+    """`r1L_late_read`'s output: two verdicts, the late rate per seed, a sanity line."""
+    a, b, v1, look, p1, p2 = _PRIMARY1.match(lines[0]).groups()
+    _, _, seeds, v2, ka, na, kb, nb, p, alpha = _PRIMARY2.match(lines[1]).groups()
+    out = [f"{tag}: two primaries from one command (ruling 153).", "",
+           f"- Primary 1, frozen log-rank, {a} against {b}: **{v1}** at look {look}, p1 {p1}, p2 {p2}.",
+           f"- Primary 2, Test A (late keepers, rate ≥ 0.5), seeds {seeds} only: **{v2}** — "
+           f"keepers {ka}/{na} vs {kb}/{nb}, Boschloo p {p} (alpha {alpha}).", ""]
+    late = [lm for lm in map(_LATE.match, lines[2:]) if lm]
+    if late:
+        out += [f"| arm | late-half sustained rate per seed, {seeds} (Test A counts the runs ≥ 0.5) |",
+                "|---|---|"]
+        out += [f"| `{lm.group(1)}` | {lm.group(2).strip()} |" for lm in late]
+        out.append("")
+    sanity = [sm.group(1) for sm in map(_SANITY.match, lines[2:]) if sm]
+    if sanity:
+        out += [f"Sanity, decides nothing: {sanity[0]}.", ""]
+    return out + ["```", *lines, "```", ""]
 
 
 def render_round(round_dir: Path, *, require_committed: bool = True) -> list:
