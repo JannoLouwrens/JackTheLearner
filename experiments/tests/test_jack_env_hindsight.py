@@ -16,6 +16,14 @@ test_jack_env_relocate does (`placed`).
     draw whatever the meal's kind (two foods, same draw sequence).
 (f) MUTANTS caught: channels from the wrong kind; imprint that ignores the
     meal (always kind 0); unlearning that never fires.
+
+RESULT (2026-12-03, box, jack-std, nice 19, ~3 wall-min): PASS. (a) 2/2 ==
+golden. (b) 139 = 122+17, all zero. (c) 4/4 - but the closest kind at a meal
+forced ON the food is wall (3) or obstacle (2), never food: the food under
+him is outside the rays. The rule is the lab's; whether a learner's own
+meals see food at the mouth is owed to item 4. (d) live {} / noext {2: 1}.
+(e) {1: 1} both foods = the private draw. (f) 3/3 caught. First run hung:
+the loop counted to the mutant's PATIENCE (1e9); now counts to the pin.
 """
 import numpy as np
 
@@ -74,7 +82,7 @@ def main():
         near = np.zeros((N_KINDS, BINS), np.float32)
         near[2, 3] = 0.95                     # kind 2 at distance .05 < NEAR
         e._hind_table, e._hind_unfed = {2: 1}, {}
-        for _ in range(e.HIND_PATIENCE + 1):
+        for _ in range(JackEnv.HIND_PATIENCE + 1):   # the pin, not the mutant's
             e._hind_vis = near
             e._hind_update(0)
         return e._hind_table

@@ -181,7 +181,7 @@ relocated spread is J30's. On 5 Kaggle CPU sessions, full ≈ 4 days, half
    for byte, planted on r1L's lock inputs; a planted case that a meal moves the
    body ≥ 1.55 m with drives untouched and no `terminated`; a mutant that
    relocates by starvation is caught).
-2. `jack_env.py` option for the hindsight channels (`hindsight=None|"live"|
+2. **BUILT 12-03 (`74303a9e`, `test_jack_env_hindsight` PASS; unfed counts on "near" alone — no reflex; forced-on-food meals imprint wall/obstacle 4/4, see ORDERS J38).** `jack_env.py` option for the hindsight channels (`hindsight=None|"live"|
    "noext"|"randlit"`), eye="bins16" only: the lab's table inside the env
    wrapper, fed from `info["meals"]` and the nearest ray at the meal; planted:
    channels all zero before the first meal; lit kind = the meal's nearest kind;
