@@ -1295,6 +1295,53 @@ Counterpoint: Gallistel 2025 argues learning is time-scale invariant, with no el
 
 **Not verified:** Wilcoxon 1971 intakes/n/dose; Todd & Miller 1991; Gittleman & Harvey 1980; XLand, Polyworld food rules (from memory); Stout & Miller, Dayan CTA models (not checked); NetHack Fig. 9 counts; TVT steps (figure); 2025 spiking model; human flavour-nutrient (fragile: 2017/2020 nulls).
 
-## 33. A readable band for brain A at its authors' current preset: any published DreamerV3 cartpole_swingup interval or per-seed values at ≤ 200K frames (2026-12-03; serves J33 / `prereg/a2_official.md` (DRAFT-BLOCKED, ruling 145), M3; plan part "His brain"; answers INBOX `RESEARCH (JACK, J33 11-28 12:30)`)
+## 33. A readable band for brain A at its authors' current preset: DreamerV3 cartpole_swingup with an interval or per-seed values at ≤ 200K frames (2026-12-03; serves J33 / `prereg/a2_official.md` (DRAFT-BLOCKED, ruling 145), J14's named miss, M3; plan part "His brain"; answers INBOX `RESEARCH (JACK, J33 11-28 12:30)`)
 
-*In progress (slot 04:05 UTC): three sub-agents reading primary sources; notes under `/data/jack-research/sec33_*`.*
+Long form: `/data/jack-research/sec33_{A,B,C,D,E}/notes.md` (files, sha256, Nature supplement PDF, path scripts). Frames = env frames. Nothing below was measured by us unless it says "ours".
+
+**Answer:** **yes, at 200K.** The Nature paper's DMC proprio runs ARE the current preset, and the supplement's curves are vector paths that can be read to about ±0.1. That makes a 200K band readable, at about 2.1 T4-h a seed (inf). There is no published point at 100K.
+
+**Already known**
+- **Nature 2025 (s41586-025-08744-2), Extended Data Table 2, "DMC Proprio" row:** model size 1M, replay ratio 1024, action repeat 1, 16 envs, 1M env steps, 1.5 GPU-days. Ext. Data Table 4 defines size 1M as hidden 64, 512 recurrent units, 4 codes. That is the repo's current `dmc_proprio` (since `f8817c4`); equating "replay ratio" with `train_ratio` is unverified. Methods: 5 seeds, mean ± 1 std.
+- **Supplement MOESM1, Fig. 5 (p. 10, embedded vector `curves_dmcp.pdf`)**, Dreamer cartpole_swingup, read from the path coordinates (sec33_E). The curve has points every 40K only:
+
+| env steps (= decisions, repeat 1) | mean | ± 1 std |
+|---|---|---|
+| 80K | 346.8 | 19.6 |
+| 100K | 496.1 | 37.9 (**interpolated** between 80K and 120K, not a point) |
+| 120K | 645.4 | 56.1 |
+| **200K** | **811.4** | **29.4** (a real point) |
+| 1M | 862.7 | (Table 5: 852) |
+
+- **There is no Source Data deposit.** "Datapoints in the code repository" is false for proprio: the repo's `scores/` was last touched at `2411f7d` (2024-04), and its proprio file is still the 2023 v1 runs (18 tasks to 490K, S, repeat 2). Ours, on the (P−30K, P] window: 478.2 ± 22.6 @100K, 777.8 ± 21.3 @200K, which are `rows.py`'s bands. At the exact point P it reads 527.7 / 787.7.
+- **The only v2-agent per-seed file ≤ 200K is from pixels:** `dmc_vision-dreamerv3.json.gz` @`2411f7d`, 10 seeds, frames at repeat 2. On our window: 529.3 (sd 140.8) @100K; 784.2 (sd 98.2) @200K.
+- **TD-MPC2 `results/dreamerv3/cartpole-swingup.csv`** (`332f19e`, sha `e0aaa784…`): official code, S, ratio 512 (paper appendix), 3 seeds. The unit is **frames** (author replies in issues #45 and #59: the step count is multiplied by the action repeat). 100K: 637 / 719 / 674 (676.7 ± 40.8); 200K: 801 / 812 / 774 (795.6 ± 19.5). **The same S/512 recipe re-run reads ≈ 150 above the v1 file at 100K**, where our A2-v1S (610.0) and -enc (583.3) also read. At 200K it matches.
+- **SimBa `results/dreamerv3.csv`** (`7d0358b`): 3 seeds, recipe not stated. 100K 746.8 ± 82.0, 200K 855.7 ± 11.5. The unit is UNRESOLVED (the code says frames; the curve overlaps the official one best at x × 1.8), so it is not pooled.
+- **MR.Q** (12m/512, 10 seeds): 736 [591, 838] at 1M frames only. **EfficientZero V2** Table 1 "Proprio 50k" 527.7 is a copy of the v1 point.
+
+**Candidates**
+1. **A2-off read at 200K against Nature Fig. 5.** The current preset unchanged, official repo `e01491f` → our port. Band, if written in `rows.py`'s convention (mean ± 2 × spread): **811.4 ± 58.8 = 752.6–870.2** (inf; the paper's std is over 5 seeds, and whether it is sample or population is unknown). Cost: 1 gradient step per frame, so 200K steps; at our 25.9 steps/s (1m, T4, compiled) that is **≈ 2.1 T4-h a seed**, and 3 seeds + twin ≈ 6.5–8.5 T4-h. That fits the order's 3 T4-h-a-seed rule, which the 1M read (10.7 T4-h) did not.
+2. **A 120K point as well** (645.4 ± 56.1, band 533–758 by the same convention, inf): it comes free inside the 200K run and catches a slow start. It is wide and sits on the steep part of the curve.
+3. **Keep v1 S/512 as A2-v1S's reference, with TD-MPC2 beside it.** The two disagree by 3.7 sd at 100K, so a "MISS ABOVE" at 100K on that recipe is weak evidence of a build fault (inf). That is a prior, not a reread.
+
+**Ours beside theirs (A2-off vs Nature)**
+| setting | Nature Fig. 5 | ours | same? |
+|---|---|---|---|
+| code | official JAX | sheeprl `dreamer_v3_5` port (`rows.py:74`) | port vs official |
+| size | 1M | 1m (A2) | same |
+| train ratio | 1024 | 512 (`rows.py:78`) | **differs**: set 1.0 for A2-off |
+| repeat | 1 | 2 (`rows.py:63,77`) | **differs**: set 1 |
+| envs | 16 | 4 (`rows.py:77`) | differs; changes the batch timing, not the ratio |
+| x axis | env steps = decisions | `algo.total_steps` = decisions | 200K → total_steps 200,000 at repeat 1 |
+| score | 40K-binned curve (binning vs smoothing unverified) | 30K window | a reader must match the 40K bin (P−40K, P] |
+| seeds | 5, mean ± std | 3 + twin | a 3-seed mean against 5-seed spread: say so |
+
+**Known-answer check:** for the official code, Fig. 5 at 200K is the check (811 ± 29). Our port is held to the same band. Wall-clock is about 2.1 T4-h a seed (inf from our 1m speed; the current preset's 16 envs untimed). No CPU-kernel version exists: on the box CPU at 0.19 steps/s, 200K steps is about 12 days.
+
+**What the record does NOT answer**
+1. **The 100K point for the current preset.** It is not plotted, so nobody knows it. Our A2-off run would be the first; predict 400–600 (interpolation 496 ± 38, the curve steep).
+2. **Whether the Fig. 5 std is over seeds of 40K-binned means.** A 3-seed run cannot settle this; read it as written.
+3. **Why the v1 file reads low at 100K against TD-MPC2's re-run of the same recipe.** Not worth compute; it bears only on how strong J14's "ABOVE" miss is.
+4. sheeprl / NM512 / r2dreamer / openrlbenchmark files: unchecked.
+
+**Not verified:** "replay ratio" = `train_ratio`; std sample vs population, and binning vs smoothing; the 16-env timing; that the 2024 pixel file used the 12m/512 preset; whether TD-MPC2's ×repeat post-processing was applied to the DreamerV3 file itself; SimBa's unit; the papers agent C named from memory (SimbaV2, BRO, MAD-TD, TWISTER, STORM…; not read).
