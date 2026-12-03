@@ -1,43 +1,62 @@
-# A2-off — brain A at the authors' own preset: DRAFT, BLOCKED (no band at an affordable frame count)
+# A2-off — brain A at the authors' CURRENT preset, read at 200K: DRAFT (freeze intent posted, ruling 135)
 
-STATUS: DRAFT — NOT FROZEN. No seed may run on this file. Order J33 (1); ruling 139.
-Written 2026-11-28 12:30 UTC (JACK). Nothing below was measured by us unless it says "ours".
+STATUS: DRAFT — NOT FROZEN. No seed may run on this file until it is stamped FROZEN.
+Order J37; ruling 154 (terms), ruling 135 (freeze after a 3 h INBOX intent). Re-drafted
+2026-12-03 07:45 UTC (JACK) from ruling 154 + PUBLISHED_PRIORS §33. The 11-28 "DRAFT-BLOCKED"
+text (no band at an affordable frame count) is in git history (`git log -- this file`); §33 found
+the band it lacked. Nothing below was measured by us unless it says "ours".
 
-## What the order asked
-cartpole_swingup, the official preset unchanged; band = MR.Q's interval at the
-frames it was read at, taken from the source; seeds 30–32, twin (lr 0) on 30;
-if one seed to the band's frame count costs > 3 T4-h, read at the EARLIEST
-frame count the source tabulates.
+## Published number (the known answer)
+Nature 2025 (s41586-025-08744-2), supplement MOESM1 Fig. 5 (vector `curves_dmcp.pdf`, read from
+the path coordinates, §33 / `/data/jack-research/sec33_E/`): DreamerV3 at the DMC-proprio preset of
+Ext. Data Table 2 (size 1M, replay ratio 1024, action repeat 1, 16 envs), 5 seeds, mean ± 1 std:
+- **200K env steps: 811.4 ± 29.4** (a real plotted point) — the row is read here.
+- 120K: 645.4 ± 56.1 — printed beside, decides nothing.
+Five of five published seeds reach ~811 at 200K: the task is learnable at this size.
 
-## What the source says (checked 12:25, primary files)
-1. **MR.Q's DreamerV3 number is NOT the current preset.** MR.Q (arXiv
-   2501.16142, App. B.4, `scratch_sec2r_B/dl_mrq/mrq.txt` l.1459) re-ran
-   danijar/dreamerv3 at commit **`251910d` (2024-07-29)**, "author-suggested
-   hyperparameters from the DMC benchmark", "modified slightly to match our
-   evaluation protocol", action repeat 2. At `251910d`, `dmc_proprio` =
-   **`size12m`, train_ratio 512** (configs.yaml l.232–237, local clone
-   `scratch_sec2r_A/dl/repo`). The current preset (since `f8817c4`,
-   2024-12-07; head `e01491f`) is **`size1m`, train_ratio 1024, repeat 1** —
-   for which no score is published at any frame count (§2).
-2. **Only one frame count is tabulated:** Table 5, FINAL at 500K agent steps
-   (= 1M frames): cartpole_swingup **736 [591, 838]**, a 95 % bootstrap CI of
-   the 10-seed MEAN — not a per-seed band.
-3. **No per-step DreamerV3 curve is released.** `facebookresearch/MRQ`
-   `results/dmc_results.txt` (fetched 12:25, 606,073 B, sha256 `dee06808…`,
-   copy `/data/jack-research/mrq_results/`) holds MR.Q's own per-seed curves
-   only (every 5k steps, 10 seeds); DreamerV3's runs are figures only.
+## The rule (ruling 154 — not the worker's to move)
+- Task: DMC `cartpole_swingup`, proprio (state vector), the official preset unchanged except the
+  differences listed below.
+- Seeds **30, 31, 32**. Never-trains twin: seed 30, learning rate 0 (no gradient changes weights).
+- Score of a run at P = mean return of training episodes ENDING in **(P − 40K, P]** (the curve's
+  40K bin; env steps = decisions at repeat 1). No episode in the window = NOT JUDGED.
+- **REPRODUCES iff the 3-seed mean @200K lies in 752.6 – 870.2** (rows.py's convention, mean ± 2
+  × the published std). Above → MISS ABOVE; below → MISS BELOW.
+- The twin must score **below 752.6** @200K, else the row is **VOID** (the window or task would not
+  separate learning from not learning).
+- **No extension.** A lost seed or twin = NOT JUDGED, never re-bought on another seed.
+- Scorer: `experiments/brain_a/a2_off.py` (`judge`), planted cases each way in
+  `experiments/tests/test_a2_off.py` (6/6 PASS 12-03; mutants "window closed on the left" and
+  "twin never voids" both caught). It refuses any seed outside 30–32.
 
-## Cost (inferred from our T4 timings, §2 "ours")
-- `251910d` preset to 500K agent steps: 500K × 512 / 1024 = 250K gradient
-  steps at size12m; ours: 1m 25.9 steps/s, S 2.76 → 12m ≈ 3–6 → **≈ 12–23 T4-h a seed**.
-- current preset to 1M frames: 1M × 1024 / 1024 = 1M steps at 1m, 25.9/s →
-  **≈ 10.7 T4-h a seed**, and no band to read it against.
-Both exceed the order's 3 T4-h, and the earliest tabulated count IS the final one.
+## Ours beside theirs
+| setting | Nature Fig. 5 | ours (A2-off) | same? |
+|---|---|---|---|
+| code | official JAX (`e01491f` preset) | sheeprl `dreamer_v3_5` port (`rows.py` BASE) | port vs official — the thing under test |
+| size | 1M (hidden 64, 512 rec., 4 codes) | `dreamer_v3_5_1M` | same by name; layer-by-layer check is OPEN 2 |
+| train / replay ratio | 1024 | `algo.replay_ratio=1.0` (= 1024 / (16 × 64)) | same if "replay ratio" = `train_ratio` (unverified, §33) |
+| action repeat | 1 | `env.action_repeat=1` | same |
+| envs | 16 | 4 | **differs** — changes batch timing, not the ratio |
+| x axis | env steps = decisions | `algo.total_steps=200000` | same at repeat 1 |
+| score | 40K-binned curve | episodes ending in (P−40K, P] | binning vs smoothing unverified (§33) |
+| seeds | 5, mean ± std | 3 + lr-0 twin, mean | a 3-seed mean against a 5-seed spread — said here, not corrected |
+| hardware | GPU (1.5 GPU-days for 1M) | Kaggle / Colab T4, 1 seed per session | apparatus |
 
-## So
-The order's branch fires: "the source tabulates no interval at an affordable
-frame count → do not invent a band: RESEARCH line, order waits." No band is
-chosen here; seeds, twin and reader are not written. Two facts for whoever
-re-sizes the row: (a) a band from MR.Q belongs to `251910d`/12m/512, not to
-the current preset; (b) a 3-seed mean set against a 10-seed-mean CI is a
-different test from A1–A3's per-seed bands and must say so.
+## Cost (inferred, ours)
+200K gradient steps a seed at 25.9 steps/s (size 1m, T4, compiled; §2 "ours") ≈ **2.1 T4-h a
+seed**; 3 seeds + twin (the twin takes no gradient steps) ≈ 6.5–8.5 T4-h. If a seed's first-hour
+rate projects > 3 T4-h, it is stopped, the rate written, INBOX (order J37's branch).
+
+## Launch (order J37 (2))
+After J36's five sessions are seated: as many seeds as W48's spare still takes before Sat 00:00
+(Kaggle's refusal is the truth), the rest on W49 from Sat 00:05. Score ONCE into `KNOWN_ANSWERS.md`.
+
+## OPEN (for the freeze; none moves a term above)
+1. **Kernel not built.** `rows.py`'s parser and unit check assume repeat 2 (env step = 2 ×
+   policy_step; first episode line at policy_step 2,000). A2-off's kernel needs its own: at repeat 1
+   with 4 envs the first episode line reads policy_step = 4,000 and env step = policy_step. Built
+   and planted before any launch; `rows.py` itself stays untouched.
+2. Size 1M layer-by-layer against Ext. Data Table 4 (hidden 64, 512 recurrent, 4 codes) — a print
+   at kernel start, compared before any score is read.
+3. The twin's lr-0 mechanism: `rows.py`'s frozen twin used `learning_starts = 2 × total` (no
+   gradient step). Default: the same mechanism here (it is the arm's established "never trains").

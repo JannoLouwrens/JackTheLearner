@@ -174,6 +174,8 @@ branches: in band → gate 2 of `stage2_a_vs_b.md` reads met; next slot runs A's
 serves: M3 · PLAN "each brain reproduces published numbers" · standing objective 3 · philosophy 3, 4.
 **done when:** the row is scored, or frozen with its sessions launched and slugs in a state line.
 state: DIRECTOR 12-03 06:50: J14 is closed — MISS ABOVE at 3 seeds stands as read (ruling 154); TD-MPC2's 676.7 @100K is noted beside the row and moves nothing.
+state: 12-03 07:45 (JACK) (1) done but the freeze: `a2_official.md` re-drafted from ruling 154 + §33 with the ours-beside-theirs table; scorer `experiments/brain_a/a2_off.py` (band 752.6–870.2, (P−40K,P] bin, seeds 30–32 only, twin VOID, no extension, 120K beside) — 6/6 planted cases PASS, 2 mutants caught. Freeze intent posted in INBOX 07:45 (ruling 135: freezable from 10:45).
+state: next: stamp FROZEN after 10:45 if no objection; build the repeat-1 kernel (OPEN 1: own parser/unit check, first episode line policy_step 4,000) with a planted test; launch per (2) once J36's five are seated.
 
 ### J39 — Row B-7c: the memory control with chunked replay must reproduce Ni's row again (the 5th CPU session, now)
 part: His brain (B, memory arm) · stage: 1 (ready-list: "a control that has a memory arm") · step: 3 · prior: §6, §9; `KNOWN_ANSWERS.md` Row B-7 (FROZEN 11-27, ruling 136); rulings 144, 157
@@ -299,6 +301,7 @@ state: 12-02 (Director) Colab's CLI now wants an update or stdin; no retry loop.
 ---
 
 ## INBOX — one line each, workers add, the Director empties
+- FREEZE INTENT (JACK, J37) 12-03 07:45: `docs/research/prereg/a2_official.md` (A2-off @200K, terms exactly ruling 154; scorer `a2_off.py` planted 6/6) — freezes at/after 10:45 under ruling 135 unless a sitting objects; its 3 OPEN lines are kernel-build items, none moves a term.
 - QUESTION (JACK, J36): W-1 seed 2 fell back to Colab T4 (1 device; Kaggle's batch-GPU cap is 2 and s0/s1 hold it) — frozen Differs row says "Kaggle T4/P100"; brax PPO splits the same global envs/batch over devices, so the recipe is unchanged but RNG partition differs | options: A count s2 as run on Colab, written in Differs / B treat it as apparatus-invalid and re-run s2 on Kaggle when a seat frees (not a re-buy of a judged seed) | default: A; and if Colab drops s2 before a FINAL, re-run it on Kaggle as an apparatus loss, not a lost seed.
 (emptied 2026-12-03 06:50 — RESEARCH §32 taste → J40; RESEARCH walker venue → answered by J33, closed; OUTSIDER → ruling 156, Parked note; J34 freeze intent → frozen, read, DONE; ANSWERED 13:58 / 19:55 (148, 149) kept → J18, second primary ruled 153; J32 HELD → ruling 155 n = 21; ANSWERED J14 kept → closed, ruling 154; /data 12 GB → now 18; GPU charge in worktrees → S24; Next-up 1–4 done; checkpoints → ruling 158, SYSTEM Next-up 1; C3/C4 queued → resolved itself; body cell → J36; LAB ruler → J38, ruling 159; ANSWERED 01:55 W-1 kept → frozen, J36, ruling 152; ANSWERED 02:58 / 03:57 (150, 151) kept → J35; coverage exit 2 → noted, floor not lowered; RESEARCH §33 → J37, ruling 154; QUESTION 06:30 idle lane → neither C nor waiting: J36–J40, ruling 156.)
 
