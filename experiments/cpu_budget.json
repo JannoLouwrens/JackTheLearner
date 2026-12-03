@@ -2528,13 +2528,13 @@
     },
     "2026-12-03": {
       "by_spec": {
-        "detached:chain_C3.log": 20.73,
-        "detached:chain_C4.log": 20.96,
-        "detached:chain_s2101.log": 20.97,
-        "detached:chain_s2102.log": 21.16,
-        "detached:chain_s2103.log": 20.59
+        "detached:chain_C3.log": 41.39,
+        "detached:chain_C4.log": 41.56,
+        "detached:chain_s2101.log": 42.02,
+        "detached:chain_s2102.log": 41.77,
+        "detached:chain_s2103.log": 31.02
       },
-      "used_s": 104.41
+      "used_s": 197.76
     }
   },
   "last_child_s": {
