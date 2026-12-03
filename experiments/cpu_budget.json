@@ -2571,10 +2571,11 @@
         "T1.05": 63.37,
         "T1.13": 10.93,
         "T2.12": 41.58,
-        "detached:chain_C3.log": 686.46,
-        "detached:chain_C4.log": 687.35,
-        "detached:chain_E1.log": 394.63,
-        "detached:chain_E2.log": 393.68,
+        "detached:chain_C3.log": 799.25,
+        "detached:chain_C4.log": 798.94,
+        "detached:chain_E1.log": 495.55,
+        "detached:chain_E2.log": 494.07,
+        "detached:chain_s0.log": 202.33,
         "detached:chain_s2101.log": 244.32,
         "detached:chain_s2102.log": 208.27,
         "detached:chain_s2103.log": 228.35,
@@ -2585,9 +2586,9 @@
         "detached:launch_twin.log": 7.63,
         "detached:ld_watcher_probe.log": 0.18,
         "detached:wait.log": 40.97,
-        "detached:wait2.log": 66.37
+        "detached:wait2.log": 242.69
       },
-      "used_s": 6062.4
+      "used_s": 6866.74
     }
   },
   "last_child_s": {
