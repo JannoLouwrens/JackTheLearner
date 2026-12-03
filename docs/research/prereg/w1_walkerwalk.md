@@ -1,9 +1,6 @@
-# DRAFT — Row W-1: the body's known-answer row, banded on Playground `WalkerWalk` Brax PPO (ruling 133)
+# Row W-1 (FROZEN 12-03): the body's known-answer row, banded on Playground `WalkerWalk` Brax PPO (ruling 133)
 
-**STATUS: DRAFT 2026-11-27 15:45 UTC — NOT FROZEN, NOTHING RUN.** (12-03 01:30: opens 1–3 answered, see that section; ready for a sitting.) Written by JACK (ORDERS Next-up 1). A sitting freezes it
-(ruling 133) after J28's cell 1 (`experiments/body/mjx_timing.py`) shows JAX/MJX runs on the GPU
-Kaggle gives. No seed of this row has run. Nothing here edits §29's W-1 text, J28's cells, or any
-frozen file. Ruling 135's worker-freeze does NOT apply: this row has no existing J-order's arms/bar.
+**STATUS: FROZEN 2026-12-03 06:50 UTC by the Director's sitting (ruling 152; ruling 133 reserved this freeze to a sitting).** Frozen as drafted, with opens 1–3 as answered 12-03 01:30 below: seeds 0, 1, 2; REPRODUCES iff every seed ≥ 900; never-trains twin (seed 0, lr 0) must end **< 300** (paper's untrained first eval 29.1–33.1) else VOID; the one extension as written; HumanoidStand seed 0 beside, deciding nothing; true steps 88,473,600; pinned triple `52d4a1a7`; kernel `7725699c`. No seed had run when this line was written. No term moves after it. (Drafted 2026-11-27 15:45 by JACK; the "proposed / open until the freeze" wording below is the draft's and is closed by this line.)
 
 ## Why this row exists
 
