@@ -83,6 +83,34 @@ def test_runner_keeps_a_good_run_and_kills_a_miscounted_one():
     assert bad["unit"]["ok"] is False and bad["rc"] != 0     # killed before it finished
 
 
+def test_rate_verdict_stops_only_above_3_t4_hours():
+    # 2.1 T4-h pace (§2: 25.9 steps/s): 1 h -> 93,240 steps -> projects 2.15 h, runs on
+    v = A.rate_verdict(3600, 93_240)
+    assert not v["stop"] and abs(v["projected_s"] - 7722) < 1
+    assert A.rate_verdict(3600, 66_667)["stop"] is False          # projects 2.99999 h
+    assert A.rate_verdict(3600, 66_666)["stop"] is True           # projects 3.00002 h
+    assert A.rate_verdict(3600, 0)["stop"] is True and A.rate_verdict(3600, 0)["projected_s"] is None
+
+
+def _slow(tmp_path, first, sleep):
+    f = tmp_path / f"slow_{first}.py"
+    head = f"print({_lines(first)!r}, flush=True)\n" if first else ""
+    f.write_text("import time\n" + head + f"time.sleep({sleep})\n")
+    return (sys.executable, str(f))
+
+
+def test_runner_applies_the_first_hour_rate_rule_itself():
+    import time
+    tmp_path = pathlib.Path(tempfile.mkdtemp())
+    t0 = time.time()        # nothing ended in the "first hour" (0.5 s here) -> projects inf -> stopped
+    stuck = A.run_one(30, False, str(tmp_path), "cpu", cmd_prefix=_slow(tmp_path, 0, 30), rate_check_s=0.5)
+    assert stuck["rate"]["stop"] and stuck["cut"] and time.time() - t0 < 15, stuck
+    # 4,000 steps in 0.5 s projects 25 s: runs to its own end, rate written
+    fast = A.run_one(30, False, str(tmp_path), "cpu", cmd_prefix=_slow(tmp_path, 4000, 2), rate_check_s=0.5)
+    assert fast["rate"] and not fast["rate"]["stop"] and not fast["cut"] and fast["rc"] == 0, fast
+    assert fast["rate"]["policy_step"] == 4000
+
+
 def test_kernel_body_runs_one_seed_into_its_own_file():
     b = A.kernel_body(31)
     assert "[(31, False)]" in b and "'brain_a_a2off_s31.json'" in b

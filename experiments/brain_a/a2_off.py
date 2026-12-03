@@ -132,10 +132,26 @@ def unit_check(text: str):
                 f"{FIRST_EPISODE_POLICY_STEP} for {list(range(NUM_ENVS))})")
 
 
+# The prereg's stop rule ("a seed's first-hour rate projects > 3 T4-h -> stopped, the rate written"):
+# a running Kaggle session's log is invisible to the box, so the KERNEL applies it to itself. Clock =
+# the sheeprl process's own wall time (install excluded); projection = elapsed x 200K / last
+# episode-end policy_step (compile warm-up counted against it: conservative). Checked once.
+RATE_CHECK_S = 3600
+RATE_STOP_S = 3 * 3600
+
+
+def rate_verdict(elapsed_s: float, last_step: int) -> dict:
+    proj = float("inf") if last_step <= 0 else elapsed_s * TOTAL_POLICY / last_step
+    return {"elapsed_s": round(elapsed_s, 1), "policy_step": int(last_step),
+            "projected_s": None if proj == float("inf") else round(proj, 1),
+            "stop": proj > RATE_STOP_S}
+
+
 def run_one(seed: int, twin: bool, out_dir: str, device: str = "cuda", deadline: float = None,
-            cmd_prefix: tuple = None) -> dict:
+            cmd_prefix: tuple = None, rate_check_s: float = RATE_CHECK_S) -> dict:
     """One unmodified sheeprl process; killed at once on a failed unit check (no GPU time spent on a
-    mis-counted axis); SIGINT at the deadline, the cut run kept and marked. `cmd_prefix` = tests."""
+    mis-counted axis); SIGINT at the deadline, the cut run kept and marked; SIGINT at the first-hour
+    rate check if it projects > 3 T4-h (rec["rate"]["stop"]). `cmd_prefix` = tests."""
     name = f"{TAG}_s{seed}" + ("_twin" if twin else "")
     logdir = _os.path.join(out_dir, "logs_" + name)
     cmd = list(cmd_prefix or [_sys.executable, "-m", "sheeprl"]) + overrides(seed, twin) + [
@@ -143,7 +159,8 @@ def run_one(seed: int, twin: bool, out_dir: str, device: str = "cuda", deadline:
     logf = _os.path.join(out_dir, name + ".log")
     print("RUN", name, " ".join(cmd), flush=True)
     t0 = _time.time()
-    rec = {"name": name, "row": "A2-off", "seed": seed, "twin": twin, "cmd": cmd, "cut": False, "unit": None}
+    rec = {"name": name, "row": "A2-off", "seed": seed, "twin": twin, "cmd": cmd, "cut": False, "unit": None,
+           "rate": None}
     with open(logf, "w") as log:
         p = _sp.Popen(cmd, cwd=out_dir, stdout=log, stderr=_sp.STDOUT)
         while p.poll() is None:
@@ -156,6 +173,18 @@ def run_one(seed: int, twin: bool, out_dir: str, device: str = "cuda", deadline:
                     if not u[0]:
                         p.kill()
                         break
+            if rec["rate"] is None and _time.time() - t0 >= rate_check_s:
+                steps = [int(m.group(1)) for m in EP_RE.finditer(open(logf, errors="replace").read())]
+                rec["rate"] = rate_verdict(_time.time() - t0, max(steps, default=0))
+                print("RATE", name, _json.dumps(rec["rate"]), flush=True)
+                if rec["rate"]["stop"]:
+                    rec["cut"] = True
+                    p.send_signal(_signal.SIGINT)
+                    try:
+                        p.wait(120)
+                    except _sp.TimeoutExpired:
+                        p.kill()
+                    break
             if deadline is not None and _time.time() > deadline:
                 rec["cut"] = True
                 p.send_signal(_signal.SIGINT)
