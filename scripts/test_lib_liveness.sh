@@ -410,6 +410,25 @@ printf '\n--- review_liveness: the paused organ ---\n'
     && REPO="$WORK" review_liveness say ) >/dev/null 2>&1
 chk "a paused Review is not reported dead" "$?" "0"
 
+printf '\n--- dead_man_check: usage-stop hours do not count; rc=0 clears (S25) ---\n'
+W11="$TMP/repo11"; mkdir -p "$W11/docs"; git -C "$W11" init -q
+git -C "$W11" config user.email t@t; git -C "$W11" config user.name t
+printf '# PROGRESS\n\nthe page\n' > "$W11/docs/PROGRESS.md"; cp "$W11/docs/PROGRESS.md" "$TMP/orig.md"
+git -C "$W11" add -A; git -C "$W11" commit -q -m init
+at() { date -u -d "$1" -Iseconds; }
+L="$TMP/ladder.log"
+{ echo "$(at '100 hours ago') iteration end rc=0 — x"
+  for h in 90 50 20 1; do echo "$(at "$h hours ago") STOPPED at 100% weekly usage — paused"; done; } > "$L"
+( cd "$W11" && dead_man_check "$L" say ) >/dev/null 2>&1
+chk "99 h since rc=0, but stopped until 1 h ago: no stamp" "$(grep -c 'STALE — ' "$W11/docs/PROGRESS.md")" "0"
+sed -i '$d' "$L"
+( cd "$W11" && dead_man_check "$L" say ) >/dev/null 2>&1
+chk "stop lifted 20 h ago, no run since: stamped, counting unpaused hours" "$(grep -c 'FOR 20 UNPAUSED HOURS' "$W11/docs/PROGRESS.md")" "1"
+echo "$(at '1 minute') iteration end rc=0 — x" >> "$L"
+( cd "$W11" && dead_man_check "$L" say ) >/dev/null 2>&1
+chk "a run finishing after the stamp removes the banner, page intact" "$(cmp -s "$TMP/orig.md" "$W11/docs/PROGRESS.md" && echo same)" "same"
+chk "and the removal is committed" "$(git -C "$W11" status --porcelain | wc -l)" "0"
+
 printf '\n'
 [ "$FAIL" -eq 0 ] && { printf 'all green\n'; exit 0; }
 printf '%s test(s) FAILED\n' "$FAIL"; exit 1

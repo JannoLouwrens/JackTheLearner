@@ -32,28 +32,11 @@ pause_gate say || exit 0
 
 cd "$REPO" || exit 0
 
-# THE DEAD-MAN CHECK. Every other liveness check in this project lives inside an
-# organ that needs a model, a readable meter and a working login — so the
-# failures that stop ALL of them (an expired login, an unreadable meter, the
-# disk floor, a launcher that will not start) were reported nowhere the owner
-# looks, by organs that were themselves down. This clerk needs none of those. If
-# no worker has finished a run for 8 hours and nothing is paused, it stamps the
-# owner's page with the reason — the worker log's own last line — and pushes.
-# It only ever ADDS a banner (lib_seal.sh's stale_output, which refuses a dirty
-# file and never stamps twice); the Director's next sitting clears it.
+# THE DEAD-MAN CHECK (lib_seal.sh's dead_man_check): every other liveness check
+# lives inside an organ that needs a model, a readable meter and a login, so the
+# failures that stop ALL of them were reported nowhere. This clerk needs none.
 . "$REPO/scripts/lib_seal.sh"
-LAST_OK=$(grep -a 'iteration end rc=0' /data/jack-logs/ladder.log 2>/dev/null | tail -1 | cut -d' ' -f1)
-if [ -n "$LAST_OK" ]; then
-  LAST_S=$(date -d "$LAST_OK" +%s 2>/dev/null || echo 0)
-  AGE_H=$(( ( $(date +%s) - LAST_S ) / 3600 ))
-  if [ "$LAST_S" -gt 0 ] && [ "$AGE_H" -ge 8 ]; then
-    WHY=$(grep -aE '^[0-9]{4}-[0-9]{2}-[0-9]{2}T' /data/jack-logs/ladder.log | tail -1 | cut -c1-220)
-    say "DEAD-MAN: no worker run has finished for ${AGE_H} h — last log line: ${WHY}"
-    stale_output docs/PROGRESS.md "machine" \
-      "NO WORKER HAS FINISHED A RUN FOR ${AGE_H} HOURS (checked $(date -u '+%F %H:%M') UTC by the clerk, which needs no model). The worker log's last line: ${WHY}" \
-      say && git push -q origin HEAD 2>/dev/null
-  fi
-fi
+dead_man_check /data/jack-logs/ladder.log say && git push -q origin HEAD 2>/dev/null
 
 # Tenant safety, same floors the builder uses: this box serves paying customers
 # and a clerical sweep is never worth making one of them slow.
@@ -66,19 +49,10 @@ FREE_GB=$(df -BG --output=avail / | tail -1 | tr -dc '0-9')
 # here, a day after their last write (scripts/reap_gpu_tmp.py). Touches no repo file.
 say "gpu tmp: $(nice -n 19 "$PY" scripts/reap_gpu_tmp.py --apply 2>&1 | tail -1)"
 
-# STREAM, DO NOT BUFFER. The first version did `OUT=$(...)` and wrote the log
-# only after the sweep returned, so a sweep killed partway logged NOTHING while
-# having really re-bought five certificates (2026-09-28 10:25: ME.11.B, ME.11.C,
-# PS.08, T0.27, T0.28 all ran and landed, and the log's last line was the pause
-# test from twenty minutes earlier). Their rows were only committed because the
-# builder's own pace-skip bookkeeping found them orphaned.
-#
-# That is a lesson this project has already paid for once, on a different lane:
-# the LC.03 registered run printed nothing for 15 hours and taught that liveness
-# is worker CPU time, not log bytes. A log that appears only on success cannot
-# report a failure, which is the one thing a log is for. `-u` keeps python from
-# holding lines back; the read loop stamps and appends each as it arrives, and
-# TMP keeps a copy for the commit message because the loop runs in a subshell.
+# STREAM, DO NOT BUFFER: a buffered first version logged NOTHING for a sweep
+# killed partway that had re-bought five certificates (2026-09-28). `-u` and the
+# read loop append each line as it arrives; TMP keeps a copy for the commit
+# message because the loop runs in a subshell.
 TMP=$(mktemp) || exit 0
 trap 'rm -f "$TMP"' EXIT
 say "sweep start — $("$PY" scripts/regate.py --list 2>/dev/null | tail -1 | tr -d '\n')"

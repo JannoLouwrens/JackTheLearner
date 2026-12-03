@@ -277,6 +277,28 @@ withdrawn. The banner clears itself the next time the organ completes." -- "$fil
   return 0
 }
 
+# dead_man_check <ladder.log> [say-fn]  (from the repo root; regate.sh). Stamps
+# docs/PROGRESS.md after 8 UNPAUSED hours with no worker `rc=0` (clock = later of
+# the last rc=0 and the last usage-stop/.paused line) and clears its own banner at
+# the first rc=0 after the stamp. S25 scar: an 88-h usage stop read as death 43 min
+# after the reset, and the banner stood 18 h while six runs finished.
+dead_man_check() {
+  local log="$1" say="${2:-:}" f=docs/PROGRESS.md ok since h why st
+  ok=$(date -d "$(grep -a 'iteration end rc=0' "$log" 2>/dev/null | tail -1 | cut -d' ' -f1)" +%s 2>/dev/null) || return 1
+  since=$(date -d "$(grep -aE '^[0-9T:+-]+ (STOPPED at [0-9]+% weekly usage|PAUSED — )' "$log" | tail -1 | cut -d' ' -f1)" +%s 2>/dev/null)
+  [ "${since:-0}" -gt "$ok" ] || since=$ok
+  st=$(head -8 "$f" | grep -q 'NO WORKER HAS FINISHED' && head -8 "$f" | grep -o 'Stamped [^ ]*' | cut -d' ' -f2)
+  if [ -n "$st" ] && [ "$(date -d "$st" +%s 2>/dev/null || echo "$ok")" -lt "$ok" ]; then
+    [ -z "$(git status --porcelain -- "$f")" ] || { "$say" "NOT clearing $f — dirty"; return 1; }
+    awk 'n||/^$/{if(n++)print;next}' "$f" > "$f.dm" && mv "$f.dm" "$f" && "$say" "dead-man banner cleared: a run finished after it"
+    git commit -q -m "machine: dead-man banner cleared — a worker run finished after the stamp" -- "$f"; return
+  fi
+  h=$(( ( $(date +%s) - since ) / 3600 )); [ "$h" -ge 8 ] || return 1
+  why=$(grep -aE '^[0-9]{4}-[0-9]{2}-[0-9]{2}T' "$log" | tail -1 | cut -c1-220)
+  "$say" "DEAD-MAN: no worker run has finished for $h unpaused h — last log line: $why"
+  stale_output "$f" machine "NO WORKER HAS FINISHED A RUN FOR $h UNPAUSED HOURS (checked $(date -u '+%F %H:%M') UTC by the clerk, which needs no model). The worker log's last line: $why" "$say"
+}
+
 # seal_output <rc> <repo-relative-output-file> <organ> [say-fn] [max-clean-age-h] [run-start-epoch]
 #
 # THE SIXTH ARGUMENT, added 2026-09-05 (74th audit B1). The signature above
