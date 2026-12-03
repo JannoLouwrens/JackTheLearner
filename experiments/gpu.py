@@ -36,7 +36,23 @@ JOB_ROOT = "/data/tmp/gpu"
 
 COLAB = "/data/venvs/colab/bin/colab"
 KAGGLE = "/data/venvs/kaggle/bin/kaggle"
-BUDGET_FILE = Path(__file__).parent / "gpu_budget.json"
+
+
+def main_checkout(here: Path) -> Path:
+    """The MAIN checkout owning `here` (S24): a worktree's charge must reach
+    main's meter — W48's 19 Kaggle-h were billed only inside three worktrees
+    and main read the week as 0 h. Falls back to `here` outside git."""
+    try:
+        out = subprocess.run(
+            ["git", "-C", str(here), "rev-parse", "--path-format=absolute",
+             "--git-common-dir", "--show-toplevel"], capture_output=True,
+            text=True, timeout=10).stdout.split("\n")
+        return Path(out[0]).parent / Path(here).resolve().relative_to(out[1])
+    except (OSError, subprocess.SubprocessError, IndexError, ValueError):
+        return here
+
+
+BUDGET_FILE = main_checkout(Path(__file__).resolve().parent) / "gpu_budget.json"
 
 # Append-only receipt for every remote dispatch. See `_record_submission`.
 SUBMISSION_LOG = Path(__file__).parent / "gpu_submissions.jsonl"

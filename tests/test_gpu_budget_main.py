@@ -1,0 +1,48 @@
+"""Planted test for S24: a GPU charge made from a worktree reaches main's meter."""
+import os
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from experiments import gpu  # noqa: E402
+
+REPO = Path(__file__).resolve().parent.parent
+
+
+def test_worktree_charge_visible_from_main():
+    with tempfile.TemporaryDirectory(dir="/data/tmp") as d:
+        main, wt = Path(d) / "main", Path(d) / "wt"
+        (main / "experiments").mkdir(parents=True)
+        (main / "experiments" / "x").write_text("x\n")
+        g = ["git", "-c", "user.email=t@t", "-c", "user.name=t"]
+        subprocess.run(g + ["-C", str(main), "init", "-q"], check=True)
+        subprocess.run(g + ["-C", str(main), "add", "experiments/x"], check=True)
+        subprocess.run(g + ["-C", str(main), "commit", "-qm", "x"], check=True)
+        subprocess.run(g + ["-C", str(main), "worktree", "add", "-q", "--detach",
+                            str(wt)], check=True)
+        cwd = os.getcwd()
+        os.chdir(wt)
+        try:
+            path = gpu.main_checkout(wt / "experiments") / "gpu_budget.json"
+            assert path == main.resolve() / "experiments" / "gpu_budget.json", path
+            assert gpu.Budget(path).charge("kaggle", 3600, job_id="planted")
+        finally:
+            os.chdir(cwd)
+        seen = gpu.Budget(main / "experiments" / "gpu_budget.json")
+        assert seen.data["charged_jobs"]["planted"]["hours"] == 1.0
+        assert not (wt / "experiments" / "gpu_budget.json").exists()
+    # Outside git it falls back to the given dir; the real module points at main.
+    with tempfile.TemporaryDirectory(dir="/data/tmp") as d:
+        assert gpu.main_checkout(Path(d)) == Path(d)
+    common = subprocess.run(["git", "-C", str(REPO), "rev-parse",
+                             "--path-format=absolute", "--git-common-dir"],
+                            capture_output=True, text=True).stdout.strip()
+    assert gpu.BUDGET_FILE == Path(common).parent / "experiments" / "gpu_budget.json"
+
+
+if __name__ == "__main__":
+    test_worktree_charge_visible_from_main()
+    print("PASS 1/1")
