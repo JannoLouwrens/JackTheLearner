@@ -75,7 +75,82 @@ def test_planted_config_key_differing_from_the_020_file_reads_void():
 
 
 def test_kernel_refuses_while_the_prereg_is_draft():
-    assert W.prereg_frozen(W.PREREG.read_text()) is False      # today: DRAFT, nothing may launch
+    # was "today: DRAFT"; the sitting froze W-1 12-03 (ruling 152), so the file's state is now FROZEN.
+    # The refusal itself is still pinned by the two synthetic lines below.
+    assert W.prereg_frozen(W.PREREG.read_text()) is True
     assert W.prereg_frozen("x\n**STATUS: FROZEN 2026-12-03 at abc**\n") is True
     assert W.prereg_frozen("**STATUS: DRAFT — NOT FROZEN**") is False
-    assert W.main(["w1_walker", "kernel", "--seed", "0"]) == 3
+    # Against a DRAFT copy, never the real (now FROZEN) file: on the real one this call would push a
+    # live Kaggle session from inside a test.
+    import tempfile
+    from pathlib import Path
+    draft = Path(tempfile.mkdtemp()) / "w1.md"
+    draft.write_text("**STATUS: DRAFT — NOT FROZEN**\n")
+    saved, W.PREREG = W.PREREG, draft
+    try:
+        assert W.main(["w1_walker", "kernel", "--seed", "0"]) == 3
+    finally:
+        W.PREREG = saved
+
+
+def test_kaggle_venue_has_its_own_local_file():
+    """Ruling 162: the Kaggle s2 must not share a file with the off-venue Colab s2."""
+    assert W.local_name("WalkerWalk", 2, None) == W.fetch_name("WalkerWalk", 2, None) == "w1_WalkerWalk_s2.json"
+    assert W.local_name("WalkerWalk", 2, None, "kaggle") == "w1_WalkerWalk_s2.kaggle.json"
+
+
+def _route(tmp, kaggle_msg, venue="kaggle"):
+    """Drive main() -> the REAL gpu.submit routing; backends, budget, receipts, job build stubbed."""
+    import os
+    from experiments import gpu as G
+    calls = []
+    names = ("run_on_kaggle", "run_on_colab", "build_job", "Budget", "_record_submission", "STDOUT_DIR")
+    saved = {n: getattr(G, n) for n in names}
+    saved_dl, saved_out = os.environ.get("JACK_ITER_DEADLINE"), W.OUT
+    real_budget = G.Budget
+    G.run_on_kaggle = lambda *a, **k: (calls.append("kaggle"), G.JobResult("kaggle", False, message=kaggle_msg))[1]
+    G.run_on_colab = lambda *a, **k: (calls.append("colab"), G.JobResult("colab", False, message="stub"))[1]
+    G.build_job = lambda body: tmp / "job.py"
+    G.Budget = lambda *a, **k: real_budget(tmp / "budget.json")
+    G._record_submission = lambda entry, log=None: entry
+    G.STDOUT_DIR = tmp / "stdout"
+    W.OUT = tmp / "out"
+    os.environ.pop("JACK_ITER_DEADLINE", None)
+    try:
+        rc = W.main(["w1", "kernel", "--seed", "2", "--venue", venue])
+    finally:
+        for n, v in saved.items():
+            setattr(G, n, v)
+        W.OUT = saved_out
+        os.environ.pop("JACK_ITER_DEADLINE", None)
+        if saved_dl is not None:
+            os.environ["JACK_ITER_DEADLINE"] = saved_dl
+    return calls, rc
+
+
+def test_kaggle_venue_never_fails_over_to_colab_and_a_capacity_refusal_stays_visible():
+    import tempfile
+    from pathlib import Path
+    msg = "push failed: Maximum batch GPU session count of 2 reached."
+    calls, rc = _route(Path(tempfile.mkdtemp()), msg)
+    assert calls == ["kaggle"] and rc == 1
+    # control: without --venue kaggle the same refusal fails over to Colab (the 07:09 s2 path)
+    calls, rc = _route(Path(tempfile.mkdtemp()), msg, venue="any")
+    assert calls == ["kaggle", "colab"] and rc == 1
+
+
+def test_kaggle_venue_refuses_a_result_from_another_backend(monkeypatch=None):
+    """Planted: if submit ever returned a Colab success, main() must not write the judged file."""
+    import tempfile
+    from pathlib import Path
+    from experiments import gpu as G
+    tmp = Path(tempfile.mkdtemp())
+    saved = (G.submit, G.build_job, W.OUT)
+    G.submit = lambda *a, **k: G.JobResult("colab", True, message="ran")
+    G.build_job = lambda body: tmp / "job.py"
+    W.OUT = tmp / "out"
+    try:
+        rc = W.main(["w1", "kernel", "--seed", "2", "--venue", "kaggle"])
+    finally:
+        G.submit, G.build_job, W.OUT = saved
+    assert rc == 4 and not (tmp / 'out').exists()

@@ -29,7 +29,9 @@ the public trainer path, and 3 (+2) seeds are the draft's "Differs" table.
 import argparse
 import json
 import math
+import os
 import sys
+import time
 from pathlib import Path
 
 from experiments.body.mjx_timing import PINS
@@ -61,6 +63,14 @@ def expected_true_steps(cfg) -> int:
 
 def fetch_name(env: str, seed: int, lr) -> str:
     return "w1_%s_s%d%s.json" % (env, seed, "_lr0" if lr == 0 else "")
+
+
+def local_name(env: str, seed: int, lr, venue: str = "any") -> str:
+    """Where the harvested record lands on this box. `--venue kaggle` (ruling 162) gets its own
+    file, because the off-venue Colab s2 (launched 07:09 by the old code) writes the plain name —
+    the judged Kaggle seed must never be overwritten by, or mistaken for, the beside run."""
+    f = fetch_name(env, seed, lr)
+    return f[:-len(".json")] + ".kaggle.json" if venue == "kaggle" else f
 
 
 def check_lines(lines, env: str, lr=None) -> list:
@@ -170,25 +180,36 @@ def main(argv) -> int:
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--lr", type=float, default=None)
     ap.add_argument("--env", default="WalkerWalk", choices=ENVS)
+    ap.add_argument("--venue", default="any", choices=("any", "kaggle"),
+                    help="kaggle: never fail over to Colab (ruling 162: W-1's frozen venue is Kaggle)")
     a = ap.parse_args(argv[1:])
     fetch = fetch_name(a.env, a.seed, a.lr)
+    local = local_name(a.env, a.seed, a.lr, a.venue)
     if a.cmd == "check":     # re-check a harvested file offline
-        d = json.loads((OUT / fetch).read_text())
+        d = json.loads((OUT / local).read_text())
         void = check_lines(d.get("lines", []), a.env, a.lr)
-        print(json.dumps({"file": fetch, "final": d.get("final"), "void": void}, indent=1))
+        print(json.dumps({"file": local, "final": d.get("final"), "void": void}, indent=1))
         return 0
     if not prereg_frozen(PREREG.read_text()):
         print("REFUSED: %s is not FROZEN (ruling 133: a sitting freezes W-1). Nothing submitted." % PREREG.name)
         return 3
     from experiments.gpu import build_job, result_json, submit
+    if a.venue == "kaggle":
+        # gpu.submit has no T4 "kaggle only" order; its Colab branch is skipped when the job's
+        # timeout exceeds JACK_ITER_DEADLINE (a Colab result cannot outlive its watcher). A
+        # deadline of NOW makes that skip certain, so a Kaggle refusal stays a refusal.
+        os.environ["JACK_ITER_DEADLINE"] = str(time.time())
     sub = submit(build_job(job_body(a.env, a.seed, a.lr)), prefer="kaggle", est_hours=EST_HOURS,
                  timeout_s=int(4 * 3600), fetch=[fetch], fetch_only=True)
     print("SUBMIT", sub.backend, sub.ok, sub.job_id, sub.message, flush=True)
     if not sub.ok:
         return 1
+    if a.venue == "kaggle" and sub.backend != "kaggle":     # belt and braces: never seat it
+        print("REFUSED: --venue kaggle came back from %s; not written." % sub.backend, flush=True)
+        return 4
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / fetch).write_text(json.dumps(result_json(sub, fetch)))
-    print("WROTE", OUT / fetch, flush=True)
+    (OUT / local).write_text(json.dumps(result_json(sub, fetch)))
+    print("WROTE", OUT / local, flush=True)
     return 0
 
 
