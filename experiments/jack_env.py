@@ -309,7 +309,7 @@ experiments/tests/test_jack_env_options.py). Ours beside theirs:
                          info["eye_dark"] (0/1) and info["eye_dark_onset"]
                          (D on the onset step, else 0) say so.
                          Proof: experiments/tests/test_jack_env_blackout.py.
-  taste=False           J40 (1 of 2: the channel; the toxic twin is owed).
+  taste=False           J40 (1 of 2: the channel; toxic twin: `toxic`).
                          False = today: nothing drawn, obs unchanged. True:
                          obs gains plants.py's 5-d taste vector LAST (sweet,
                          bitter, sour, salt, umami), zero on every look except
@@ -321,6 +321,29 @@ experiments/tests/test_jack_env_options.py). Ours beside theirs:
                          only); ours borrows TA.02's plants.py vector,
                          delivered at ingestion only, as a tongue would.
                          Proof: experiments/tests/test_jack_env_taste.py.
+  toxic=None            J40 (2 of 2: the toxic twin). None = today. (food,
+                         dose): that existing food (e.g. "obj1": same geom,
+                         same kind paint, same meal energy - it looks and
+                         feeds like food) also costs integrity, plants.py's
+                         curve: each meal schedules Toxin.ingest(t_end of the
+                         decision, TOXIC, dose) -> illness_total(dose) lost
+                         at a flat rate over [t+30 s, t+50 s), i.e. starting
+                         150 decisions late, taken from i after
+                         drives.decide() and before the death check, so it
+                         can kill ("integrity"). A death clears what is owed
+                         (new body). With taste=True a toxic meal tastes of
+                         plants.TOXIC (bitter .55 vs .10), one draw either
+                         way. info: toxic_meals, toxin_loss (this decision),
+                         toxin_owed. Ours beside theirs: plants.py doses a
+                         fraction q of ONE plant (Q_FIRST .15 = the neophobic
+                         first bite, cost .2017, survivable; q = 1 costs
+                         1.16 > 1, lethal); jack_env eats a whole food per
+                         contact, so the dose per meal is the caller's
+                         written choice - no default. Delay 30 s as
+                         plants.DELAY_S (rat 1-6 h scaled to this world's
+                         starvation horizon; NetHack's tainted corpses
+                         10-19 turns; Stanley 2003 20 of 750 steps).
+                         Proof: experiments/tests/test_jack_env_toxic.py.
   motor_frame="world"   J12 (2). "world" = today. "body": action[6:8] is a
                          push (forward, left) along the body's own heading,
                          turned into the world ONCE at the start of each
@@ -456,7 +479,8 @@ class JackEnv(gym.Env):
                  motor_frame: str = "world",
                  paint: str = "geom",
                  eye_blackout: Optional[tuple] = None,
-                 taste: bool = False):
+                 taste: bool = False,
+                 toxic: Optional[tuple] = None):
         # e0: birth AND respawn energy, exactly survival.run_survival's e0.
         if j0 is None or alpha is None:
             c = default_cal()
@@ -566,6 +590,13 @@ class JackEnv(gym.Env):
         self.eye_blackout = eye_blackout
         self.taste = bool(taste)
         self._taste_rng = None
+        if toxic is not None:
+            name, dose = toxic
+            if not 0.0 < float(dose) <= 1.0:
+                raise ValueError(f"toxic dose must be in (0, 1], got {dose!r}")
+            toxic = (str(name), float(dose))
+        self.toxic = toxic
+        self._tox = None
         self._bo_rng = None
         self._bo_left = 0
         self._ep_decisions = 0
@@ -672,6 +703,8 @@ class JackEnv(gym.Env):
             # (extra foods, dialled meal sizes) when it is made.
             from experiments.native_substep import apply_native_substep
             apply_native_substep(self.w)
+        if self.toxic is not None:
+            self._install_toxin()
 
     def _apply_move_cost(self, scale: float) -> None:
         """J11 (1) `move_cost_dial`: this world's DriveLayer charges
@@ -912,16 +945,49 @@ class JackEnv(gym.Env):
                 self._pending_obs = p
         return o
 
-    def _taste_obs(self, o: np.ndarray, eats: int) -> np.ndarray:
+    def _install_toxin(self) -> None:
+        """J40 (2): the toxic twin. One existing food (same geom, same kind
+        paint, same meal energy) also schedules plants.Toxin's malaise per
+        meal; the loss owed over each decision's [t0, t1) is taken from
+        integrity right after drives.decide() and before W0's death check,
+        so the illness can kill (cause "integrity") in the decision it lands.
+        Works for both step paths: native_substep loads the Python state
+        into C at the top of every decision."""
+        from experiments.plants import Toxin
+        name = self.toxic[0]
+        if name not in self.w.drives._food:
+            raise ValueError(f"toxic food {name!r} is not food in this world "
+                             f"({sorted(self.w.drives._food)})")
+        self._tox = Toxin()
+        self._tox_loss = 0.0
+        L = self.w.drives
+        orig = L.decide
+
+        def decide():
+            t0 = L.t
+            st = orig()
+            t1 = L.t
+            loss = self._tox.pending(t0) - self._tox.pending(t1)
+            self._tox_loss = loss
+            if loss > 0.0:
+                L.state = drives.DriveState(
+                    e=L.state.e, i=float(np.clip(L.state.i - loss, 0.0, 1.0)),
+                    w=L.state.w)
+                st = L.state
+            return st
+        L.decide = decide
+
+    def _taste_obs(self, o: np.ndarray, eats: int,
+                   toxic_eats: int = 0) -> np.ndarray:
         """J40: append the 5-d taste vector (plants.TASTE_KEYS). Zero on
         every look except one handed out by a step whose decision contained
         an eat event; then one draw of plants.SAFE.taste (every food in
         jack_env is safe today) from a private stream ([seed, 0x7A57]), so
         the world's stream is never touched."""
-        from experiments.plants import SAFE, TASTE_DIM
+        from experiments.plants import SAFE, TOXIC, TASTE_DIM
         t = np.zeros(TASTE_DIM, dtype=np.float32)
-        if eats > 0:
-            t[:] = SAFE.taste(self._taste_rng)
+        if eats > 0:      # one draw either way: the stream does not branch
+            t[:] = (TOXIC if toxic_eats > 0 else SAFE).taste(self._taste_rng)
         return np.concatenate([o, t]).astype(np.float32)
 
     def _meals(self) -> int:
@@ -972,8 +1038,25 @@ class JackEnv(gym.Env):
             self._dial_respawn(ate_before)
         eats = self._meals() - meals_before
         self._died = bool(w.died_this_decision)
+        toxic_eats = 0
+        if self.toxic is not None:
+            from experiments.plants import TOXIC
+            name, dose = self.toxic
+            toxic_eats = w.drives.ate_total[name] - ate_before[name]
+            tox_loss = self._tox_loss
+            if self._died:
+                # a new body: the malaise belonged to the one that died
+                from experiments.plants import Toxin
+                self._tox = Toxin()
+            else:
+                for _ in range(toxic_eats):
+                    self._tox.ingest(w.drives.t, TOXIC, dose)
         d_after = D_DEATH if self._died else w.drives.state.d()
         info = self._info()
+        if self.toxic is not None:
+            info["toxic_meals"] = int(toxic_eats)
+            info["toxin_loss"] = float(tox_loss)
+            info["toxin_owed"] = float(self._tox.pending(w.drives.t))
         if self._died:
             # the respawned body's first observation, handed out by reset();
             # the world is NOT rebuilt (lives share one world, as in W0).
@@ -1000,7 +1083,7 @@ class JackEnv(gym.Env):
         if self.eye_blackout is not None:
             o = self._blackout_step(o, info)
         if self.taste:
-            o = self._taste_obs(o, eats)
+            o = self._taste_obs(o, eats, toxic_eats)
             info["tasted"] = int(eats > 0)
         dr = float(d_before - d_after)
         if self.reward == "homeo-dr":

@@ -60,8 +60,8 @@ def run_pair(seed, n, act_seed, env_cls=JackEnv):
 
 
 class AlwaysOn(JackEnv):
-    def _taste_obs(self, o, eats):
-        return super()._taste_obs(o, 1)
+    def _taste_obs(self, o, eats, *rest):     # J40 (2) added toxic_eats
+        return super()._taste_obs(o, 1, *rest)
 
 
 if __name__ == "__main__":
