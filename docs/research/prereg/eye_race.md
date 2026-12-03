@@ -187,7 +187,7 @@ relocated spread is J30's. On 5 Kaggle CPU sessions, full ≈ 4 days, half
    channels all zero before the first meal; lit kind = the meal's nearest kind;
    unlearned after 400 unfed decisions (not in `noext`); `randlit` never reads
    the meal's kind.
-3. Arms dict, chain/launcher (J24's chain with `--variant race`), reader
+3. **Arms dict BUILT 12-03 (`pilot_b2.PILOT_ER_ARMS`, `test_eye_race_arms` PASS: older dicts untouched, each arm = B20-bins16 + resets 50k..450k + relocation + only its named change; C-hind's first 122 numbers == H-bins16's over 13 forced meals/relocations; mutants no-relocation / wrong-hindsight caught). Chain/launcher and reader NOT built.** Arms dict, chain/launcher (J24's chain with `--variant race`), reader
    refusing an unfrozen file, a seed outside 3201–3220, a twin outside
    3201–3205, a missing cell; planted verdicts each way per rule line.
 4. A box timing of one 20k cell with both options on vs off (ruling 99).

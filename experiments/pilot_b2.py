@@ -120,7 +120,9 @@ def make_world(seed: int, move_cost_dial: bool = False,
                eye_frame: str = "world", motor_frame: str = "world",
                native_substep: bool = False, eye: str | None = None,
                paint: str | None = None, terminal_obs: str | None = None,
-               eye_blackout: tuple | None = None):
+               eye_blackout: tuple | None = None,
+               relocate_after_meal: bool | None = None,
+               hindsight: str | None = None):
     """The pilot's world. `eye` (J17): None = JackEnv's own default eye, the
     call below unchanged; only J17's arms name one. eye_frame / motor_frame default "world" = the f-card's
     world byte for byte (the floor cards never pass them); the pilot's runs get
@@ -135,6 +137,10 @@ def make_world(seed: int, move_cost_dial: bool = False,
         kw["terminal_obs"] = terminal_obs
     if eye_blackout is not None:         # J34 memfloor arm only; None = the old call
         kw["eye_blackout"] = tuple(eye_blackout)
+    if relocate_after_meal is not None:  # J38 eye-race arms only; None = the old call
+        kw["relocate_after_meal"] = bool(relocate_after_meal)
+    if hindsight is not None:            # J38 eye-race arms only; None = the old call
+        kw["hindsight"] = hindsight
     return JackEnv(seed=seed, difficulty=DIFFICULTY, reward=reward,
                    random_needs=NEEDS_S_TRP, random_layout=True,
                    lazy_contact_audio=True, spawn_clear=SPAWN_CLEAR_R,
@@ -616,9 +622,30 @@ PILOT_MF_ARMS = {"MF-bins16": dict(PILOT_B20_ARMS["B20-bins16"],
                                    eye_blackout=[MF_BLACKOUT[0], list(MF_BLACKOUT[1])])}
 
 
+# ---- J38 DRAFT (prereg/eye_race.md, NOT frozen) -----------------------------
+# The eye race's five arms: J30's sighted K1 cell (B20-bins16's learner and
+# world, 500k, resets 50k..450k, terminal_obs="dying") on the RELOCATED world
+# (jack_env relocate_after_meal=True, non-lethal), plus ONLY the eye change
+# each arm names. SEPARATE dict; every dict above byte-identical. Nothing
+# launches these until a freeze (the launcher/reader are owed item 3's rest).
+ER_T = 500_000
+ER_SEEDS = tuple(range(3201, 3221))          # main arms H-bins16, C-hind
+ER_TWIN_SEEDS = tuple(range(3201, 3206))     # T-randlit, T-noext, F-blind
+_ER_BASE = dict(PILOT_B20_ARMS["B20-bins16"], param_resets=list(J24K1_RESETS),
+                relocate_after_meal=True)
+PILOT_ER_ARMS = {
+    "H-bins16": dict(_ER_BASE),                           # holder + learnability cell
+    "C-hind": dict(_ER_BASE, hindsight="live"),           # challenger (+17 senses)
+    "T-randlit": dict(_ER_BASE, hindsight="randlit"),     # must-fail twin, same width
+    "T-noext": dict(_ER_BASE, hindsight="noext"),         # beside, deciding nothing
+    "F-blind": dict(PILOT_B20_ARMS["B20-bins16-blind"],   # floor: bins16 all zero
+                    param_resets=list(J24K1_RESETS), relocate_after_meal=True),
+}
+
+
 def arm_cfg(arm: str) -> dict:
     for d in (PILOT_ARMS, E2C_ARMS, E2C_AUTO_ARMS, J17_ARMS, J17_HUNT_ARMS, J24_ARMS,
-              J24K1_ARMS, PILOT_B20_ARMS, PILOT_MF_ARMS):
+              J24K1_ARMS, PILOT_B20_ARMS, PILOT_MF_ARMS, PILOT_ER_ARMS):
         if arm in d:
             return d[arm]
     raise KeyError(arm)
@@ -640,7 +667,9 @@ def pilot_world(arm: str, food_floor_only: bool, eye_frame: str = "world",
                          native_substep=native_substep, eye=c.get("eye"),
                          paint=c.get("paint"), terminal_obs=c.get("terminal_obs"),
                          eye_blackout=(None if c.get("eye_blackout") is None else
-                                       (c["eye_blackout"][0], tuple(c["eye_blackout"][1]))))
+                                       (c["eye_blackout"][0], tuple(c["eye_blackout"][1]))),
+                         relocate_after_meal=c.get("relocate_after_meal"),
+                         hindsight=c.get("hindsight"))
         if c.get("shuffled") == "bins":
             from experiments.blind_eye import ShuffledBins   # J24's bins twin
             return ShuffledBins(env, seed)
@@ -691,6 +720,9 @@ def run_pilot_cell(arm: str, seed: int, food_floor_only: bool,
             rec["paint"] = c["paint"]
     if "terminal_obs" in c:              # J32 only; older records carry no key
         rec["terminal_obs"] = c["terminal_obs"]
+    for k in ("relocate_after_meal", "hindsight"):   # J38 eye-race arms only
+        if k in c:
+            rec[k] = c[k]
     return rec
 
 
