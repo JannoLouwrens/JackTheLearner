@@ -344,6 +344,26 @@ experiments/tests/test_jack_env_options.py). Ours beside theirs:
                          starvation horizon; NetHack's tainted corpses
                          10-19 turns; Stanley 2003 20 of 750 steps).
                          Proof: experiments/tests/test_jack_env_toxic.py.
+  relocate_after_meal=False  J38 owed item 1 (prereg/eye_race.md "The world").
+                         False = today: nothing drawn, nothing moved. True
+                         (needs spawn_clear): after every decision that ate
+                         and did NOT end the life, the SAME body is moved by
+                         this world's own birth rule (spawn_sampler: with
+                         random_layout every food is re-laid first, then the
+                         body is drawn > spawn_clear m from every food, by
+                         the dial's radius if one is set) - from a private
+                         stream ([seed, 0x4E10]) for the body's cell; the
+                         re-lay keeps the layout's own stream. drives.state,
+                         the regrow timers, life, meals_this_life and audio
+                         are untouched; no `terminated`. The look that step
+                         hands out already sees the new place. info:
+                         relocated (0/1), relocations (cumulative).
+                         Ours beside the lab's: own_kind.cell(relocate=True)
+                         moves him by STARVING the body (e = 1e-4) so W0
+                         respawns him - for a reflex harmless, for a learner
+                         under terminal_obs="dying" every meal would read as
+                         a death. Same placement rule, no death.
+                         Proof: experiments/tests/test_jack_env_relocate.py.
   motor_frame="world"   J12 (2). "world" = today. "body": action[6:8] is a
                          push (forward, left) along the body's own heading,
                          turned into the world ONCE at the start of each
@@ -480,7 +500,8 @@ class JackEnv(gym.Env):
                  paint: str = "geom",
                  eye_blackout: Optional[tuple] = None,
                  taste: bool = False,
-                 toxic: Optional[tuple] = None):
+                 toxic: Optional[tuple] = None,
+                 relocate_after_meal: bool = False):
         # e0: birth AND respawn energy, exactly survival.run_survival's e0.
         if j0 is None or alpha is None:
             c = default_cal()
@@ -596,6 +617,13 @@ class JackEnv(gym.Env):
                 raise ValueError(f"toxic dose must be in (0, 1], got {dose!r}")
             toxic = (str(name), float(dose))
         self.toxic = toxic
+        # J38 owed item 1, default False = today (docstring).
+        if relocate_after_meal and spawn_clear is None:
+            raise ValueError("relocate_after_meal needs spawn_clear (the "
+                             "body must land > R m from every food)")
+        self.relocate_after_meal = bool(relocate_after_meal)
+        self._reloc_rng = None
+        self.relocations = 0
         self._tox = None
         self._bo_rng = None
         self._bo_left = 0
@@ -626,6 +654,9 @@ class JackEnv(gym.Env):
             self._bo_left = 0
         if self.taste:
             self._taste_rng = np.random.RandomState([seed, 0x7A57])
+        if self.relocate_after_meal:
+            self._reloc_rng = np.random.RandomState([seed, 0x4E10])
+            self.relocations = 0
         self.w = W0(seed=seed, j0=self.j0, alpha=self.alpha, lethal=True,
                     diary=self.diary, spawn_sampler=sampler)
         self.w.capture_dying_obs = self.terminal_obs == "dying"
@@ -977,6 +1008,21 @@ class JackEnv(gym.Env):
             return st
         L.decide = decide
 
+    def _relocate(self) -> None:
+        """J38 owed item 1: move the living body after a meal by the world's
+        own birth rule (re-lay + > spawn_clear from food), without W0's
+        respawn: no drives.new_body(), no _prev_drive reset, no audio wipe,
+        no life count. The body's cell comes from a private stream."""
+        w = self.w
+        legal = w.legal_spawns()
+        here = (float(w.data.xpos[w.rover_bid][0]),
+                float(w.data.xpos[w.rover_bid][1]))
+        x, y = w.spawn_sampler(legal, self._reloc_rng, here)
+        w._place(float(x), float(y))
+        w.mujoco.mj_forward(w.model, w.data)
+        w.mujoco.mj_rnePostConstraint(w.model, w.data)
+        self.relocations += 1
+
     def _taste_obs(self, o: np.ndarray, eats: int,
                    toxic_eats: int = 0) -> np.ndarray:
         """J40: append the 5-d taste vector (plants.TASTE_KEYS). Zero on
@@ -1038,6 +1084,10 @@ class JackEnv(gym.Env):
             self._dial_respawn(ate_before)
         eats = self._meals() - meals_before
         self._died = bool(w.died_this_decision)
+        relocated = 0
+        if self.relocate_after_meal and eats > 0 and not self._died:
+            self._relocate()
+            relocated = 1
         toxic_eats = 0
         if self.toxic is not None:
             from experiments.plants import TOXIC
@@ -1057,6 +1107,9 @@ class JackEnv(gym.Env):
             info["toxic_meals"] = int(toxic_eats)
             info["toxin_loss"] = float(tox_loss)
             info["toxin_owed"] = float(self._tox.pending(w.drives.t))
+        if self.relocate_after_meal:
+            info["relocated"] = relocated
+            info["relocations"] = int(self.relocations)
         if self._died:
             # the respawned body's first observation, handed out by reset();
             # the world is NOT rebuilt (lives share one world, as in W0).

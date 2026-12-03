@@ -176,8 +176,8 @@ It can see a table that halves search time; it cannot see a 20 % gain if the
 relocated spread is J30's. On 5 Kaggle CPU sessions, full ≈ 4 days, half
 ≈ 2.5 days. No GPU (learner shape is J30's; J33's GPU path is the walker's).
 
-## Owed before a freeze (build, not judge — none started)
-1. `jack_env.py` option `relocate_after_meal` (non-lethal; default None = byte
+## Owed before a freeze (build, not judge — item 1 built 12-03, see below)
+1. **BUILT 12-03 (J38 slot, `test_jack_env_relocate` PASS; moves by the world's own birth rule from a private stream, needs spawn_clear).** `jack_env.py` option `relocate_after_meal` (non-lethal; default None = byte
    for byte, planted on r1L's lock inputs; a planted case that a meal moves the
    body ≥ 1.55 m with drives untouched and no `terminated`; a mutant that
    relocates by starvation is caught).
