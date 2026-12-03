@@ -49647,60 +49647,21 @@
     "ME.1": {
       "amended": [],
       "attempt": 22,
-      "commit": "2993670a",
+      "commit": "74303a9e+dirty",
       "compute_s": null,
       "control_metrics": {
         "recency_only_recall": 0.0,
         "recency_only_recall_std": 0.0
       },
-      "dirty_files": null,
-      "duration_s": 2.03,
+      "dirty_files": [
+        "docs/ORDERS.md",
+        "docs/OWNER_UPDATES.md",
+        "experiments/tests/test_jack_env_hindsight.py"
+      ],
+      "duration_s": 2.02,
       "gpu_job_id": null,
       "hardware": "aarch64/Linux/torch2.8.0+cpu/cpu",
       "history": [
-        {
-          "amended": [],
-          "attempt": 15,
-          "commit": "fbbd1c1",
-          "compute_s": null,
-          "control_metrics": {
-            "recency_only_recall": 0.0,
-            "recency_only_recall_std": 0.0
-          },
-          "dirty_files": null,
-          "duration_s": 1.99,
-          "gpu_job_id": null,
-          "hardware": "aarch64/Linux/torch2.8.0+cpu/cpu",
-          "impl_sha": "9cc0803e128f8d34",
-          "message": "HASH-SALT DIFFERENTIAL CLEAN (salt 1): 4 deciding metric(s) reproduced exactly in a fresh process (+0.8s)",
-          "metrics": {
-            "cued_recall": 0.85,
-            "cued_recall_std": 0.0136355,
-            "distractor_abstention": 1.0,
-            "distractor_abstention_std": 0.0,
-            "distractor_evaluated": 94.666667,
-            "distractor_evaluated_std": 4.921608,
-            "distractor_excluded": 35.333333,
-            "distractor_excluded_std": 4.921608,
-            "events": 1000.0,
-            "events_std": 0.0,
-            "fabricated_abstention": 1.0,
-            "fabricated_abstention_std": 0.0,
-            "recall_after_reload": 0.85,
-            "recall_after_reload_std": 0.0136355
-          },
-          "peak_rss_inherited": false,
-          "peak_rss_mb": 283.3,
-          "preserved_impl": null,
-          "ran_at": "2026-10-26T08:43:31",
-          "seeds": [
-            0,
-            1,
-            2
-          ],
-          "spec_sha": "0bef0b2f1432595f",
-          "status": "PASS"
-        },
         {
           "amended": [],
           "attempt": 16,
@@ -50517,6 +50478,49 @@
           ],
           "spec_sha": "0bef0b2f1432595f",
           "status": "PASS"
+        },
+        {
+          "amended": [],
+          "attempt": 22,
+          "commit": "2993670a",
+          "compute_s": null,
+          "control_metrics": {
+            "recency_only_recall": 0.0,
+            "recency_only_recall_std": 0.0
+          },
+          "dirty_files": null,
+          "duration_s": 2.03,
+          "gpu_job_id": null,
+          "hardware": "aarch64/Linux/torch2.8.0+cpu/cpu",
+          "impl_sha": "9cc0803e128f8d34",
+          "message": "HASH-SALT DIFFERENTIAL CLEAN (salt 1): 4 deciding metric(s) reproduced exactly in a fresh process (+0.8s)",
+          "metrics": {
+            "cued_recall": 0.85,
+            "cued_recall_std": 0.0136355,
+            "distractor_abstention": 1.0,
+            "distractor_abstention_std": 0.0,
+            "distractor_evaluated": 94.666667,
+            "distractor_evaluated_std": 4.921608,
+            "distractor_excluded": 35.333333,
+            "distractor_excluded_std": 4.921608,
+            "events": 1000.0,
+            "events_std": 0.0,
+            "fabricated_abstention": 1.0,
+            "fabricated_abstention_std": 0.0,
+            "recall_after_reload": 0.85,
+            "recall_after_reload_std": 0.0136355
+          },
+          "peak_rss_inherited": false,
+          "peak_rss_mb": 235.6,
+          "preserved_impl": null,
+          "ran_at": "2026-12-03T02:44:29",
+          "seeds": [
+            0,
+            1,
+            2
+          ],
+          "spec_sha": "0bef0b2f1432595f",
+          "status": "PASS"
         }
       ],
       "impl_sha": "9cc0803e128f8d34",
@@ -50538,9 +50542,9 @@
         "recall_after_reload_std": 0.0136355
       },
       "peak_rss_inherited": false,
-      "peak_rss_mb": 235.6,
+      "peak_rss_mb": 238.3,
       "preserved_impl": null,
-      "ran_at": "2026-12-03T02:44:29",
+      "ran_at": "2026-12-03T18:55:40",
       "seeds": [
         0,
         1,
@@ -51998,73 +52002,20 @@
     "ME.11.0": {
       "amended": [],
       "attempt": 22,
-      "commit": "2993670a",
+      "commit": "74303a9e+dirty",
       "compute_s": null,
       "control_metrics": {
         "leaky_null_recall": 1.0,
         "leaky_null_recall_std": 0.0
       },
-      "dirty_files": null,
-      "duration_s": 6.68,
+      "dirty_files": [
+        "docs/ORDERS.md",
+        "experiments/tests/test_jack_env_hindsight.py"
+      ],
+      "duration_s": 6.7,
       "gpu_job_id": null,
       "hardware": "aarch64/Linux/torch2.8.0+cpu/cpu",
       "history": [
-        {
-          "amended": [],
-          "attempt": 11,
-          "commit": "fbbd1c1",
-          "compute_s": null,
-          "control_metrics": {
-            "leaky_null_recall": 1.0,
-            "leaky_null_recall_std": 0.0
-          },
-          "dirty_files": null,
-          "duration_s": 6.75,
-          "gpu_job_id": null,
-          "hardware": "aarch64/Linux/torch2.8.0+cpu/cpu",
-          "impl_sha": "f2ceeeba8721fcf2",
-          "message": "HASH-SALT DIFFERENTIAL CLEAN (salt 1): 5 deciding metric(s) reproduced exactly in a fresh process (+5.5s)",
-          "metrics": {
-            "ambiguous_cues": 12.0,
-            "ambiguous_cues_std": 0.0,
-            "events": 5000.0,
-            "events_std": 0.0,
-            "fixture_hash_seed_only": "9c915329f4755c3e",
-            "hash_stable": 1.0,
-            "hash_stable_std": 0.0,
-            "headline_cues": 160.0,
-            "headline_cues_std": 0.0,
-            "lexical_null_recall": 0.0,
-            "lexical_null_recall_std": 0.0,
-            "max_gold_size": 2.0,
-            "max_gold_size_std": 0.0,
-            "min_family_cell": 75.0,
-            "min_family_cell_std": 0.0,
-            "min_register_cues": 40.0,
-            "min_register_cues_std": 0.0,
-            "min_stratum_positives": 52.0,
-            "min_stratum_positives_std": 0.0,
-            "n_certify": 300.0,
-            "n_certify_std": 0.0,
-            "n_tune": 300.0,
-            "n_tune_std": 0.0,
-            "oracle_ceiling": 1.0,
-            "oracle_ceiling_std": 0.0,
-            "overlap_violations": 0.0,
-            "overlap_violations_std": 0.0
-          },
-          "peak_rss_inherited": false,
-          "peak_rss_mb": 293.6,
-          "preserved_impl": null,
-          "ran_at": "2026-10-26T08:43:15",
-          "seeds": [
-            0,
-            1,
-            2
-          ],
-          "spec_sha": "3c557f073ba01477",
-          "status": "PASS"
-        },
         {
           "amended": [],
           "attempt": 12,
@@ -53128,6 +53079,62 @@
           ],
           "spec_sha": "3c557f073ba01477",
           "status": "PASS"
+        },
+        {
+          "amended": [],
+          "attempt": 22,
+          "commit": "2993670a",
+          "compute_s": null,
+          "control_metrics": {
+            "leaky_null_recall": 1.0,
+            "leaky_null_recall_std": 0.0
+          },
+          "dirty_files": null,
+          "duration_s": 6.68,
+          "gpu_job_id": null,
+          "hardware": "aarch64/Linux/torch2.8.0+cpu/cpu",
+          "impl_sha": "f2ceeeba8721fcf2",
+          "message": "HASH-SALT DIFFERENTIAL CLEAN (salt 1): 5 deciding metric(s) reproduced exactly in a fresh process (+5.5s)",
+          "metrics": {
+            "ambiguous_cues": 12.0,
+            "ambiguous_cues_std": 0.0,
+            "events": 5000.0,
+            "events_std": 0.0,
+            "fixture_hash_seed_only": "9c915329f4755c3e",
+            "hash_stable": 1.0,
+            "hash_stable_std": 0.0,
+            "headline_cues": 160.0,
+            "headline_cues_std": 0.0,
+            "lexical_null_recall": 0.0,
+            "lexical_null_recall_std": 0.0,
+            "max_gold_size": 2.0,
+            "max_gold_size_std": 0.0,
+            "min_family_cell": 75.0,
+            "min_family_cell_std": 0.0,
+            "min_register_cues": 40.0,
+            "min_register_cues_std": 0.0,
+            "min_stratum_positives": 52.0,
+            "min_stratum_positives_std": 0.0,
+            "n_certify": 300.0,
+            "n_certify_std": 0.0,
+            "n_tune": 300.0,
+            "n_tune_std": 0.0,
+            "oracle_ceiling": 1.0,
+            "oracle_ceiling_std": 0.0,
+            "overlap_violations": 0.0,
+            "overlap_violations_std": 0.0
+          },
+          "peak_rss_inherited": false,
+          "peak_rss_mb": 246.6,
+          "preserved_impl": null,
+          "ran_at": "2026-12-03T02:44:20",
+          "seeds": [
+            0,
+            1,
+            2
+          ],
+          "spec_sha": "3c557f073ba01477",
+          "status": "PASS"
         }
       ],
       "impl_sha": "f2ceeeba8721fcf2",
@@ -53162,9 +53169,9 @@
         "overlap_violations_std": 0.0
       },
       "peak_rss_inherited": false,
-      "peak_rss_mb": 246.6,
+      "peak_rss_mb": 249.2,
       "preserved_impl": null,
-      "ran_at": "2026-12-03T02:44:20",
+      "ran_at": "2026-12-03T18:55:31",
       "seeds": [
         0,
         1,
@@ -60590,7 +60597,7 @@
     "ME.8": {
       "amended": [],
       "attempt": 22,
-      "commit": "e43b1c63",
+      "commit": "74303a9e",
       "compute_s": null,
       "control_metrics": {
         "acc_true_cue": 0.0,
@@ -60599,53 +60606,10 @@
         "match_restored_std": 0.0
       },
       "dirty_files": null,
-      "duration_s": 130.54,
+      "duration_s": 151.34,
       "gpu_job_id": null,
       "hardware": "aarch64/Linux/torch2.8.0+cpu/cpu",
       "history": [
-        {
-          "amended": [],
-          "attempt": 10,
-          "commit": "a4349b5",
-          "compute_s": null,
-          "control_metrics": {
-            "acc_true_cue": 0.0,
-            "acc_true_cue_std": 0.0,
-            "match_restored": 1.0,
-            "match_restored_std": 0.0
-          },
-          "dirty_files": null,
-          "duration_s": 109.37,
-          "gpu_job_id": null,
-          "hardware": "aarch64/Linux/torch2.8.0+cpu/cpu",
-          "impl_sha": "f8158d0551bfb841",
-          "message": "HASH-SALT DIFFERENTIAL CLEAN (salt 1): 2 deciding metric(s) reproduced exactly in a fresh process (+106.6s)",
-          "metrics": {
-            "holdout_acc": 1.0,
-            "holdout_acc_std": 0.0,
-            "killed_frac": 1.0,
-            "killed_frac_std": 0.0,
-            "mean_ckpt_step": 15.373333,
-            "mean_ckpt_step_std": 0.89164,
-            "resume_acc": 1.0,
-            "resume_acc_std": 0.0,
-            "resume_vs_zeroed": 0.895833,
-            "resume_vs_zeroed_std": 0.0589256,
-            "zeroed_acc": 0.104167,
-            "zeroed_acc_std": 0.0589256
-          },
-          "peak_rss_inherited": false,
-          "peak_rss_mb": 388.8,
-          "preserved_impl": null,
-          "ran_at": "2026-11-15T08:50:46",
-          "seeds": [
-            0,
-            1,
-            2
-          ],
-          "spec_sha": "21b2fbad6a26bc70",
-          "status": "PASS"
-        },
         {
           "amended": [],
           "attempt": 11,
@@ -61464,10 +61428,53 @@
           ],
           "spec_sha": "21b2fbad6a26bc70",
           "status": "PASS"
+        },
+        {
+          "amended": [],
+          "attempt": 22,
+          "commit": "e43b1c63",
+          "compute_s": null,
+          "control_metrics": {
+            "acc_true_cue": 0.0,
+            "acc_true_cue_std": 0.0,
+            "match_restored": 1.0,
+            "match_restored_std": 0.0
+          },
+          "dirty_files": null,
+          "duration_s": 130.54,
+          "gpu_job_id": null,
+          "hardware": "aarch64/Linux/torch2.8.0+cpu/cpu",
+          "impl_sha": "f8158d0551bfb841",
+          "message": "HASH-SALT DIFFERENTIAL CLEAN (salt 1): 2 deciding metric(s) reproduced exactly in a fresh process (+110.6s)",
+          "metrics": {
+            "holdout_acc": 1.0,
+            "holdout_acc_std": 0.0,
+            "killed_frac": 1.0,
+            "killed_frac_std": 0.0,
+            "mean_ckpt_step": 15.373333,
+            "mean_ckpt_step_std": 0.89164,
+            "resume_acc": 1.0,
+            "resume_acc_std": 0.0,
+            "resume_vs_zeroed": 0.895833,
+            "resume_vs_zeroed_std": 0.0589256,
+            "zeroed_acc": 0.104167,
+            "zeroed_acc_std": 0.0589256
+          },
+          "peak_rss_inherited": false,
+          "peak_rss_mb": 309.2,
+          "preserved_impl": null,
+          "ran_at": "2026-12-03T00:52:54",
+          "seeds": [
+            0,
+            1,
+            2
+          ],
+          "spec_sha": "21b2fbad6a26bc70",
+          "status": "PASS"
         }
       ],
       "impl_sha": "f8158d0551bfb841",
-      "message": "HASH-SALT DIFFERENTIAL CLEAN (salt 1): 2 deciding metric(s) reproduced exactly in a fresh process (+110.6s)",
+      "message": "HASH-SALT DIFFERENTIAL CLEAN (salt 1): 2 deciding metric(s) reproduced exactly in a fresh process (+115.5s)",
       "metrics": {
         "holdout_acc": 1.0,
         "holdout_acc_std": 0.0,
@@ -61483,9 +61490,9 @@
         "zeroed_acc_std": 0.0589256
       },
       "peak_rss_inherited": false,
-      "peak_rss_mb": 309.2,
+      "peak_rss_mb": 309.7,
       "preserved_impl": null,
-      "ran_at": "2026-12-03T00:52:54",
+      "ran_at": "2026-12-03T18:49:01",
       "seeds": [
         0,
         1,
@@ -97351,46 +97358,14 @@
     "T0.01": {
       "amended": [],
       "attempt": 22,
-      "commit": "2993670a",
+      "commit": "bea15118",
       "compute_s": null,
       "control_metrics": {},
       "dirty_files": null,
-      "duration_s": 22.18,
+      "duration_s": 23.19,
       "gpu_job_id": null,
       "hardware": "aarch64/Linux/torch2.8.0+cpu/cpu",
       "history": [
-        {
-          "amended": [],
-          "attempt": 18,
-          "commit": "fbbd1c1",
-          "compute_s": null,
-          "control_metrics": {},
-          "dirty_files": null,
-          "duration_s": 1.66,
-          "gpu_job_id": null,
-          "hardware": "aarch64/Linux/torch2.8.0+cpu/cpu",
-          "impl_sha": "273c9129dc6d19b5",
-          "message": "HASH-SALT DIFFERENTIAL CLEAN (salt 1): 3 deciding metric(s) reproduced exactly in a fresh process (+2.1s)",
-          "metrics": {
-            "declared_deps": 13,
-            "declared_deps_unresolved": "none",
-            "deps_cover_live_modules": 1.0,
-            "failed": "none",
-            "live_modules_unhashed": "none",
-            "modules_imported": 13,
-            "modules_total": 13,
-            "slow_imports": "none"
-          },
-          "peak_rss_inherited": false,
-          "peak_rss_mb": 321.1,
-          "preserved_impl": null,
-          "ran_at": "2026-10-26T08:45:07",
-          "seeds": [
-            0
-          ],
-          "spec_sha": "64f564bba0a5a202",
-          "status": "PASS"
-        },
         {
           "amended": [],
           "attempt": 19,
@@ -98039,6 +98014,41 @@
           ],
           "spec_sha": "64f564bba0a5a202",
           "status": "PASS"
+        },
+        {
+          "amended": [],
+          "attempt": 22,
+          "commit": "2993670a",
+          "compute_s": null,
+          "control_metrics": {},
+          "dirty_files": null,
+          "duration_s": 22.18,
+          "gpu_job_id": null,
+          "hardware": "aarch64/Linux/torch2.8.0+cpu/cpu",
+          "impl_sha": "6d0734ce5974346f",
+          "message": "HASH-SALT DIFFERENTIAL (salt 1): all DECIDING metrics reproduced exactly; 2 non-deciding metric(s) diverged (fastest_import_max_s, load_1m) \u2014 a blemish on numbers nothing gated stands on (+21.3s)",
+          "metrics": {
+            "declared_deps": 13,
+            "declared_deps_unresolved": "none",
+            "deps_cover_live_modules": 1.0,
+            "failed": "none",
+            "fastest_import_max_s": 1.63,
+            "live_modules_unhashed": "none",
+            "load_1m": 3.19,
+            "modules_imported": 13,
+            "modules_total": 13,
+            "retried_imports": "none",
+            "slow_imports": "none"
+          },
+          "peak_rss_inherited": false,
+          "peak_rss_mb": 259.3,
+          "preserved_impl": null,
+          "ran_at": "2026-12-03T02:44:54",
+          "seeds": [
+            0
+          ],
+          "spec_sha": "64f564bba0a5a202",
+          "status": "PASS"
         }
       ],
       "impl_sha": "6d0734ce5974346f",
@@ -98048,18 +98058,18 @@
         "declared_deps_unresolved": "none",
         "deps_cover_live_modules": 1.0,
         "failed": "none",
-        "fastest_import_max_s": 1.63,
+        "fastest_import_max_s": 1.64,
         "live_modules_unhashed": "none",
-        "load_1m": 3.19,
+        "load_1m": 5.05,
         "modules_imported": 13,
         "modules_total": 13,
         "retried_imports": "none",
         "slow_imports": "none"
       },
       "peak_rss_inherited": false,
-      "peak_rss_mb": 259.3,
+      "peak_rss_mb": 262.4,
       "preserved_impl": null,
-      "ran_at": "2026-12-03T02:44:54",
+      "ran_at": "2026-12-03T18:56:06",
       "seeds": [
         0
       ],
@@ -107287,50 +107297,16 @@
     "T0.14": {
       "amended": [],
       "attempt": 22,
-      "commit": "e43b1c63",
+      "commit": "74303a9e",
       "compute_s": null,
       "control_metrics": {
         "train_mode_action_drift": 0.634767
       },
       "dirty_files": null,
-      "duration_s": 23.29,
+      "duration_s": 54.6,
       "gpu_job_id": null,
       "hardware": "aarch64/Linux/torch2.8.0+cpu/cpu",
       "history": [
-        {
-          "amended": [],
-          "attempt": 12,
-          "commit": "c371f36",
-          "compute_s": null,
-          "control_metrics": {
-            "train_mode_action_drift": 0.634767
-          },
-          "dirty_files": null,
-          "duration_s": 14.35,
-          "gpu_job_id": null,
-          "hardware": "aarch64/Linux/torch2.8.0+cpu/cpu",
-          "impl_sha": "bf4aedf22e0cb75f",
-          "message": "HASH-SALT DIFFERENTIAL CLEAN (salt 1): 2 deciding metric(s) reproduced exactly in a fresh process (+14.8s)",
-          "metrics": {
-            "config_obs_dim": 348,
-            "env_obs_dim": 348,
-            "eval_action_drift": 0.0,
-            "eval_mode_after_rollout": true,
-            "eval_value_drift": 0.0,
-            "n_dropout_modules": 36,
-            "obs_dim_matches": true,
-            "train_mode_after_update": true
-          },
-          "peak_rss_inherited": false,
-          "peak_rss_mb": 1896.9,
-          "preserved_impl": null,
-          "ran_at": "2026-10-26T04:45:05",
-          "seeds": [
-            0
-          ],
-          "spec_sha": "07f57563b8009584",
-          "status": "PASS"
-        },
         {
           "amended": [],
           "attempt": 13,
@@ -107976,10 +107952,44 @@
           ],
           "spec_sha": "07f57563b8009584",
           "status": "PASS"
+        },
+        {
+          "amended": [],
+          "attempt": 22,
+          "commit": "e43b1c63",
+          "compute_s": null,
+          "control_metrics": {
+            "train_mode_action_drift": 0.634767
+          },
+          "dirty_files": null,
+          "duration_s": 23.29,
+          "gpu_job_id": null,
+          "hardware": "aarch64/Linux/torch2.8.0+cpu/cpu",
+          "impl_sha": "bf4aedf22e0cb75f",
+          "message": "HASH-SALT DIFFERENTIAL (salt 1): all DECIDING metrics reproduced exactly; 1 non-deciding metric(s) diverged (train_mode_action_drift) \u2014 a blemish on numbers nothing gated stands on (+31.3s)",
+          "metrics": {
+            "config_obs_dim": 348,
+            "env_obs_dim": 348,
+            "eval_action_drift": 0.0,
+            "eval_mode_after_rollout": true,
+            "eval_value_drift": 0.0,
+            "n_dropout_modules": 36,
+            "obs_dim_matches": true,
+            "train_mode_after_update": true
+          },
+          "peak_rss_inherited": false,
+          "peak_rss_mb": 1816.8,
+          "preserved_impl": null,
+          "ran_at": "2026-12-03T00:50:09",
+          "seeds": [
+            0
+          ],
+          "spec_sha": "07f57563b8009584",
+          "status": "PASS"
         }
       ],
       "impl_sha": "bf4aedf22e0cb75f",
-      "message": "HASH-SALT DIFFERENTIAL (salt 1): all DECIDING metrics reproduced exactly; 1 non-deciding metric(s) diverged (train_mode_action_drift) \u2014 a blemish on numbers nothing gated stands on (+31.3s)",
+      "message": "HASH-SALT DIFFERENTIAL (salt 1): all DECIDING metrics reproduced exactly; 1 non-deciding metric(s) diverged (train_mode_action_drift) \u2014 a blemish on numbers nothing gated stands on (+32.6s)",
       "metrics": {
         "config_obs_dim": 348,
         "env_obs_dim": 348,
@@ -107991,9 +108001,9 @@
         "train_mode_after_update": true
       },
       "peak_rss_inherited": false,
-      "peak_rss_mb": 1816.8,
+      "peak_rss_mb": 1823.2,
       "preserved_impl": null,
-      "ran_at": "2026-12-03T00:50:09",
+      "ran_at": "2026-12-03T18:45:55",
       "seeds": [
         0
       ],
@@ -108826,61 +108836,20 @@
     "T0.16": {
       "amended": [],
       "attempt": 22,
-      "commit": "e43b1c63",
+      "commit": "74303a9e+dirty",
       "compute_s": null,
       "control_metrics": {
         "prefix_max_drift": 1.633701,
         "prefix_trained_train_mode": true,
         "prefix_untrained_train_mode": true
       },
-      "dirty_files": null,
-      "duration_s": 35.15,
+      "dirty_files": [
+        "docs/ORDERS.md"
+      ],
+      "duration_s": 97.77,
       "gpu_job_id": null,
       "hardware": "aarch64/Linux/torch2.8.0+cpu/cpu",
       "history": [
-        {
-          "amended": [],
-          "attempt": 11,
-          "commit": "c371f36",
-          "compute_s": null,
-          "control_metrics": {
-            "prefix_max_drift": 1.633701,
-            "prefix_trained_train_mode": true,
-            "prefix_untrained_train_mode": true
-          },
-          "dirty_files": null,
-          "duration_s": 23.56,
-          "gpu_job_id": null,
-          "hardware": "aarch64/Linux/torch2.8.0+cpu/cpu",
-          "impl_sha": "5d8064e13ec06f9e",
-          "message": "HASH-SALT DIFFERENTIAL CLEAN (salt 1): 5 deciding metric(s) reproduced exactly in a fresh process (+24.5s)",
-          "metrics": {
-            "kernels_scanned": 2,
-            "kernels_using_act_deterministic": 2,
-            "kernels_with_raw_forward": 0,
-            "max_shipped_eval_drift": 0.0,
-            "normaliser_mutated_by_eval": true,
-            "train_mode_after_update": true,
-            "trained_any_train_mode": false,
-            "trained_drift": 0.0,
-            "trained_forwards": 4,
-            "trained_mode_restored": true,
-            "unreadable_kernels": 0,
-            "untrained_any_train_mode": false,
-            "untrained_drift": 0.0,
-            "untrained_forwards": 4,
-            "untrained_mode_restored": true
-          },
-          "peak_rss_inherited": false,
-          "peak_rss_mb": 2716.1,
-          "preserved_impl": null,
-          "ran_at": "2026-10-26T04:45:45",
-          "seeds": [
-            0
-          ],
-          "spec_sha": "315e60709c332103",
-          "status": "PASS"
-        },
         {
           "amended": [],
           "attempt": 12,
@@ -109697,10 +109666,53 @@
           ],
           "spec_sha": "315e60709c332103",
           "status": "PASS"
+        },
+        {
+          "amended": [],
+          "attempt": 22,
+          "commit": "e43b1c63",
+          "compute_s": null,
+          "control_metrics": {
+            "prefix_max_drift": 1.633701,
+            "prefix_trained_train_mode": true,
+            "prefix_untrained_train_mode": true
+          },
+          "dirty_files": null,
+          "duration_s": 35.15,
+          "gpu_job_id": null,
+          "hardware": "aarch64/Linux/torch2.8.0+cpu/cpu",
+          "impl_sha": "5d8064e13ec06f9e",
+          "message": "HASH-SALT DIFFERENTIAL (salt 1): all DECIDING metrics reproduced exactly; 1 non-deciding metric(s) diverged (prefix_max_drift) \u2014 a blemish on numbers nothing gated stands on (+57.2s)",
+          "metrics": {
+            "kernels_scanned": 2,
+            "kernels_using_act_deterministic": 2,
+            "kernels_with_raw_forward": 0,
+            "max_shipped_eval_drift": 0.0,
+            "normaliser_mutated_by_eval": true,
+            "train_mode_after_update": true,
+            "trained_any_train_mode": false,
+            "trained_drift": 0.0,
+            "trained_forwards": 4,
+            "trained_mode_restored": true,
+            "unreadable_kernels": 0,
+            "untrained_any_train_mode": false,
+            "untrained_drift": 0.0,
+            "untrained_forwards": 4,
+            "untrained_mode_restored": true
+          },
+          "peak_rss_inherited": false,
+          "peak_rss_mb": 2651.5,
+          "preserved_impl": null,
+          "ran_at": "2026-12-03T00:55:22",
+          "seeds": [
+            0
+          ],
+          "spec_sha": "315e60709c332103",
+          "status": "PASS"
         }
       ],
       "impl_sha": "5d8064e13ec06f9e",
-      "message": "HASH-SALT DIFFERENTIAL (salt 1): all DECIDING metrics reproduced exactly; 1 non-deciding metric(s) diverged (prefix_max_drift) \u2014 a blemish on numbers nothing gated stands on (+57.2s)",
+      "message": "HASH-SALT DIFFERENTIAL (salt 1): all DECIDING metrics reproduced exactly; 1 non-deciding metric(s) diverged (prefix_max_drift) \u2014 a blemish on numbers nothing gated stands on (+58.7s)",
       "metrics": {
         "kernels_scanned": 2,
         "kernels_using_act_deterministic": 2,
@@ -109719,9 +109731,9 @@
         "untrained_mode_restored": true
       },
       "peak_rss_inherited": false,
-      "peak_rss_mb": 2651.5,
+      "peak_rss_mb": 2709.9,
       "preserved_impl": null,
-      "ran_at": "2026-12-03T00:55:22",
+      "ran_at": "2026-12-03T18:52:37",
       "seeds": [
         0
       ],
@@ -112230,7 +112242,7 @@
     "T0.20": {
       "amended": [],
       "attempt": 22,
-      "commit": "2993670a",
+      "commit": "bea15118",
       "compute_s": null,
       "control_metrics": {
         "failed_names": "p3_deleted_family_loses_coverage,p4_mention_must_not_grant_coverage",
@@ -112242,49 +112254,10 @@
         "senses_load_bearing_live": 2.0
       },
       "dirty_files": null,
-      "duration_s": 3.47,
+      "duration_s": 3.54,
       "gpu_job_id": null,
       "hardware": "aarch64/Linux/torch2.8.0+cpu/cpu",
       "history": [
-        {
-          "amended": [],
-          "attempt": 20,
-          "commit": "b7f87a5",
-          "compute_s": null,
-          "control_metrics": {
-            "failed_names": "p3_deleted_family_loses_coverage,p4_mention_must_not_grant_coverage",
-            "inventory_size": 10.0,
-            "properties_checked": 7.0,
-            "properties_failed": 2.0,
-            "registry_size": 260.0,
-            "senses_absent_live": 0.0,
-            "senses_load_bearing_live": 2.0
-          },
-          "dirty_files": null,
-          "duration_s": 3.28,
-          "gpu_job_id": null,
-          "hardware": "aarch64/Linux/torch2.8.0+cpu/cpu",
-          "impl_sha": "d4d8cd17746bdd3b",
-          "message": "HASH-SALT DIFFERENTIAL CLEAN (salt 1): 3 deciding metric(s) reproduced exactly in a fresh process (+2.0s)",
-          "metrics": {
-            "failed_names": "",
-            "inventory_size": 10.0,
-            "properties_checked": 7.0,
-            "properties_failed": 0.0,
-            "registry_size": 260.0,
-            "senses_absent_live": 0.0,
-            "senses_load_bearing_live": 2.0
-          },
-          "peak_rss_inherited": false,
-          "peak_rss_mb": 289.8,
-          "preserved_impl": null,
-          "ran_at": "2026-10-25T16:52:10",
-          "seeds": [
-            0
-          ],
-          "spec_sha": "73bd31d9a47eab38",
-          "status": "PASS"
-        },
         {
           "amended": [],
           "attempt": 21,
@@ -113025,6 +112998,45 @@
           ],
           "spec_sha": "73bd31d9a47eab38",
           "status": "PASS"
+        },
+        {
+          "amended": [],
+          "attempt": 22,
+          "commit": "2993670a",
+          "compute_s": null,
+          "control_metrics": {
+            "failed_names": "p3_deleted_family_loses_coverage,p4_mention_must_not_grant_coverage",
+            "inventory_size": 10.0,
+            "properties_checked": 7.0,
+            "properties_failed": 2.0,
+            "registry_size": 270.0,
+            "senses_absent_live": 0.0,
+            "senses_load_bearing_live": 2.0
+          },
+          "dirty_files": null,
+          "duration_s": 3.47,
+          "gpu_job_id": null,
+          "hardware": "aarch64/Linux/torch2.8.0+cpu/cpu",
+          "impl_sha": "d4d8cd17746bdd3b",
+          "message": "HASH-SALT DIFFERENTIAL CLEAN (salt 1): 3 deciding metric(s) reproduced exactly in a fresh process (+2.3s)",
+          "metrics": {
+            "failed_names": "",
+            "inventory_size": 10.0,
+            "properties_checked": 7.0,
+            "properties_failed": 0.0,
+            "registry_size": 270.0,
+            "senses_absent_live": 0.0,
+            "senses_load_bearing_live": 2.0
+          },
+          "peak_rss_inherited": false,
+          "peak_rss_mb": 254.1,
+          "preserved_impl": null,
+          "ran_at": "2026-12-03T02:45:21",
+          "seeds": [
+            0
+          ],
+          "spec_sha": "73bd31d9a47eab38",
+          "status": "PASS"
         }
       ],
       "impl_sha": "d4d8cd17746bdd3b",
@@ -113039,9 +113051,9 @@
         "senses_load_bearing_live": 2.0
       },
       "peak_rss_inherited": false,
-      "peak_rss_mb": 254.1,
+      "peak_rss_mb": 256.2,
       "preserved_impl": null,
-      "ran_at": "2026-12-03T02:45:21",
+      "ran_at": "2026-12-03T18:56:33",
       "seeds": [
         0
       ],
@@ -130604,7 +130616,7 @@
     "T1.05": {
       "amended": [],
       "attempt": 22,
-      "commit": "2993670a",
+      "commit": "74303a9e+dirty",
       "compute_s": null,
       "control_metrics": {
         "unprotected_construct_delta": 1.652565,
@@ -130614,52 +130626,13 @@
         "unprotected_train_delta": 1.655311,
         "unprotected_train_delta_std": 0.294653
       },
-      "dirty_files": null,
-      "duration_s": 30.4,
+      "dirty_files": [
+        "docs/ORDERS.md"
+      ],
+      "duration_s": 72.16,
       "gpu_job_id": null,
       "hardware": "aarch64/Linux/torch2.8.0+cpu/cpu",
       "history": [
-        {
-          "amended": [],
-          "attempt": 9,
-          "commit": "f474db5",
-          "compute_s": null,
-          "control_metrics": {
-            "unprotected_construct_delta": 1.652565,
-            "unprotected_construct_delta_std": 0.294977,
-            "unprotected_std": 0.0176333,
-            "unprotected_std_std": 0.00020548,
-            "unprotected_train_delta": 1.655311,
-            "unprotected_train_delta_std": 0.294653
-          },
-          "dirty_files": null,
-          "duration_s": 22.38,
-          "gpu_job_id": null,
-          "hardware": "aarch64/Linux/torch2.8.0+cpu/cpu",
-          "impl_sha": "53f37ca7e94a5963",
-          "message": "HASH-SALT DIFFERENTIAL CLEAN (salt 1): 2 deciding metric(s) reproduced exactly in a fresh process (+32.7s)",
-          "metrics": {
-            "construct_delta": 0.0,
-            "construct_delta_std": 0.0,
-            "expected_std": 0.5,
-            "expected_std_std": 0.0,
-            "sentinel_std": 0.505167,
-            "sentinel_std_std": 0.0157019,
-            "train_delta": 0.0,
-            "train_delta_std": 0.0
-          },
-          "peak_rss_inherited": false,
-          "peak_rss_mb": 1452.0,
-          "preserved_impl": null,
-          "ran_at": "2026-10-26T06:51:28",
-          "seeds": [
-            0,
-            1,
-            2
-          ],
-          "spec_sha": "6fc0f15cba5cc1e6",
-          "status": "PASS"
-        },
         {
           "amended": [],
           "attempt": 10,
@@ -131438,6 +131411,47 @@
           ],
           "spec_sha": "6fc0f15cba5cc1e6",
           "status": "PASS"
+        },
+        {
+          "amended": [],
+          "attempt": 22,
+          "commit": "2993670a",
+          "compute_s": null,
+          "control_metrics": {
+            "unprotected_construct_delta": 1.652565,
+            "unprotected_construct_delta_std": 0.294977,
+            "unprotected_std": 0.0176333,
+            "unprotected_std_std": 0.00020548,
+            "unprotected_train_delta": 1.655311,
+            "unprotected_train_delta_std": 0.294653
+          },
+          "dirty_files": null,
+          "duration_s": 30.4,
+          "gpu_job_id": null,
+          "hardware": "aarch64/Linux/torch2.8.0+cpu/cpu",
+          "impl_sha": "53f37ca7e94a5963",
+          "message": "HASH-SALT DIFFERENTIAL CLEAN (salt 1): 2 deciding metric(s) reproduced exactly in a fresh process (+31.7s)",
+          "metrics": {
+            "construct_delta": 0.0,
+            "construct_delta_std": 0.0,
+            "expected_std": 0.5,
+            "expected_std_std": 0.0,
+            "sentinel_std": 0.505167,
+            "sentinel_std_std": 0.0157019,
+            "train_delta": 0.0,
+            "train_delta_std": 0.0
+          },
+          "peak_rss_inherited": false,
+          "peak_rss_mb": 1387.5,
+          "preserved_impl": null,
+          "ran_at": "2026-12-03T02:43:39",
+          "seeds": [
+            0,
+            1,
+            2
+          ],
+          "spec_sha": "6fc0f15cba5cc1e6",
+          "status": "PASS"
         }
       ],
       "impl_sha": "53f37ca7e94a5963",
@@ -131453,9 +131467,9 @@
         "train_delta_std": 0.0
       },
       "peak_rss_inherited": false,
-      "peak_rss_mb": 1387.5,
+      "peak_rss_mb": 1383.1,
       "preserved_impl": null,
-      "ran_at": "2026-12-03T02:43:39",
+      "ran_at": "2026-12-03T18:54:50",
       "seeds": [
         0,
         1,
