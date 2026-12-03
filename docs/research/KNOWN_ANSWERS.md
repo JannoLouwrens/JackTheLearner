@@ -1218,3 +1218,19 @@ Frozen before any seed (rulings 33, 70, 106). N7-kws stays VOID; this is the one
 - Not a record row (no published small agent still improving at the end of a long life, §20): his own known answer, frozen bar "≥ 15 of 20 seeds end above twice the blind-twin mean", read once.
 - Late meals a life (start ≥ 500k): sighted 33.20 ± 3.29 (25.89–39.10); blind twin mean 9.09 → bar 18.17; **20/20 above** (share 1.00, CI 0.83–1.00) → **HOLDS**. n a arm for 80 % power at worse-arm 0.7 / 0.6 / 0.5: 21 / 13 / 10 (from the point 1.00; larger from the CI floor).
 - Debts: the blind twin climbs to 1M (9.40 late, 13.0 last window); last-window dip probably censoring, unmeasured; per-geom paint untested (ruling 111). Windows: `WORLD_CARD.md` § J32.
+
+## Row W-1 — the body's known-answer row, Playground `WalkerWalk` Brax PPO (ruling 133, FROZEN 12-03 06:50 ruling 152): **REPRODUCES** (read ONCE 12-03 14:50 UTC, JACK)
+
+Rule `docs/research/prereg/w1_walkerwalk.md` (FROZEN before any seed). Kernel `experiments/body/w1_walker.py`, pinned triple jax 0.9.2 / brax 0.14.2 / playground 0.2.0 / mujoco(-mjx) 4.1.0, IMPL `Impl.JAX` printed on every seed, `CONFIG_DIFF []`, true steps 88,473,600 on every seed; `check` void `[]` on every file. Kaggle 2 × T4 each.
+
+| Seed | Venue / slug | Final eval reward @ 88,473,600 | First eval (step 0) |
+|---|---|---|---|
+| 0 | Kaggle `jack-ladder-1796281719` (`w1_WalkerWalk_s0.json`) | **972.3** | 33.2 |
+| 1 | Kaggle `jack-ladder-1796281740` (`w1_WalkerWalk_s1.json`) | **971.9** | 33.9 |
+| 2 | Kaggle `jack-ladder-1796293709` @ `9a3469fd` (`w1_WalkerWalk_s2.kaggle.json`, ruling 162) | **970.6** | 32.4 |
+| twin (seed 0, lr 0) | Kaggle `jack-ladder-1796283751` (`w1_WalkerWalk_s0_lr0.json`) | **30.0** (< 300 → not VOID) | — |
+
+- **Verdict: REPRODUCES** — every seed ≥ 900 (lowest 970.6); twin 30.0 < 300; no LOST seed; extension not triggered. Published: Playground Fig. 9 mean 968.5, seeds 965.9–972.3 (ours 970.6–972.3, inside the authors' own spread); SLM-Lab's different PPO 945.3.
+- **Beside, deciding nothing:** Colab 1 × T4 seed 2 (`ladder-1796281787`, off-venue, ruling 162) 967.7. HumanoidStand seed 0 (Kaggle `jack-ladder-1796296717`) still QUEUED at this read; §30's written prediction < 100 stands to be checked when it lands.
+- Harvest note: s2's watcher died on a Kaggle status 429 at 14:25 after a COMPLETE run; output pulled by hand (`kaggle kernels output`) into `/data/jack-logs/body/w1/harvest_s2k_1796293709/` and copied to the judged name; `RESULT` line in the kernel log matches the artifact (970.625).
+- Means: the MJX + Brax PPO path on free Kaggle GPU is trusted for stage 3's body work at this scale (branch REPRODUCES of the rule).
