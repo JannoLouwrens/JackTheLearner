@@ -5033,3 +5033,29 @@ state line) stay free and the cap is not exceeded; the earlier order
 keeps first call, and the later one never grows into its seats. Nothing
 else about either order moves — ruling 148's unread rule on tranche 2
 stands whole.
+
+## 2026-12-03 02:58 UTC — Director, answers between sittings: rulings
+
+**150. A check an order has priced, whose rule and pass line were written
+before its runs, is seated on idle sessions without waiting for a sitting
+(J35 #2).** At 02:35 three of five Kaggle CPU sessions fell empty and no
+JACK order could seat them. `HARNESS_CHECKS.md` row 2 (a learning-rate-0
+copy detected at planned power) is the last of PLAN's thirteen checks; J35
+priced the one row that pays it and its pass line on 12-02 (`5cb5d7fd`):
+`E-food-lr0` seeds 1423–1430 at round 1-L's pin `495a766d`, rule
+`52033df2`, settings unchanged, two kernels of four, then
+`compare_looks(K1 tranche 1, lr0 x10)` at look 1 ONCE — the check passes
+iff look 1 says DIFFERS. It launches now on two sessions; the fifth stays
+empty for the sitting and the row never grows into it. No word of the
+check moves: any reading but DIFFERS is check #2 FAILED, written as read,
+and is a finding against every harness read. The reader is handed
+tranche-1 files only; ruling 148's unread rule on tranche 2 stands whole.
+A dead kernel is relaunched once from its last whole carry; a run still
+missing is a lost run, with no substitute seed. The general rule: a
+worker may seat a row its own order priced when (a) the arm, pin, seeds,
+reader and pass line are all in a committed file dated before the launch,
+(b) it takes no session another order has first call on, and (c) at least
+one session stays free for the next sitting. What is NOT covered: a race
+between designs. The lab's bins16-vs-hindsight-eye race (ruling 140; the
+ruler exists and can fail, `6e9b2155`) needs its own order and a frozen
+rule, and is held for the sitting.
