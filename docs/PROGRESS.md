@@ -112,7 +112,8 @@ all start now.
 
 1. **The usage cap is still the main brake** (decision D59). Nothing
    changes unless you say so by 16 Dec; I report each stop.
-2. Nothing else needs you.
+
+Nothing else needs you.
 
 *This sitting served card lines 3 (brain A's reproduce row moved to a
 band that exists; the eye's seat gets a written race), 4 (two rules frozen
