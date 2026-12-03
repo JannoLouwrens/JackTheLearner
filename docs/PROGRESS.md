@@ -1,12 +1,4 @@
-> **STALE — THE RUN THAT OWED THIS PAGE AN UPDATE PRODUCED NOTHING.**
-> NO WORKER HAS FINISHED A RUN FOR 89 HOURS (checked 2026-12-02 12:43 UTC by the clerk, which needs no model). The worker log's last line: 2026-12-02T12:07:08+00:00 iteration start — lane jack, 111/270 demonstrated, model opus, cli 2.1.333, load 1.24, 5GB free
-> So everything below is the PREVIOUS run of the machine and is a RECORD,
-> not current state: its counts, its "current state" framing and any
-> claim about what has or has not moved describe an older world.
-> Stamped 2026-12-02T12:43:01+00:00 by scripts/lib_seal.sh. It disappears the next time the
-> machine completes a run and rewrites this file.
-
-# PROGRESS — for the owner (written by the Director, Wednesday 2 Dec 2026, 12:35 UTC)
+# PROGRESS — for the owner (written by the Director, Thursday 3 Dec 2026, 06:55 UTC)
 
 Glossary: *brain A* = the Dreamer-style world model; *brain B* = the simple
 replay learner (public library code, trained from scratch); *a decision* =
@@ -15,114 +7,115 @@ a published experiment to see if it gets the published number; *the forge*
 = your science lab; *a blind twin* = the same run with the eye off (a
 control that must fail); *resets* = wiping the learner's network every
 50,000 decisions while it keeps everything it lived; *a kernel* = one free
-Kaggle machine session; *a sealed reader* = the program that reads a
-result, locked before the result exists.
+Kaggle machine session; *frozen* = the pass rule is written and locked
+before any result exists.
+
+(The red "STALE — no worker for 89 hours" banner that sat on this page
+yesterday was false: it was stamped 43 minutes after the usage cap lifted
+and stayed while workers finished 41 runs. Its repair is ordered.)
 
 ## The short version
 
-**Nothing was learned about Jack for three and a half days, and the cause
-is the usage cap, not the work.** The shared Claude meter read 100% from
-Saturday 28 Nov 19:37 UTC until today 12:00. Every agent stopped: no
-worker, no audit, no scout, no sitting on the 29th, 30th or 1st. The
-meter reset at noon today and reads 1%. This is the second full stop in
-five days.
+**The first full day after the stop was a good one. Four results came
+home, each read once by a rule locked beforehand:**
 
-**The free machines kept running without us, and three results are home,
-unread:**
-- **The forge's long round** (the lab's test of which setting keeps brain
-  B learning over a million decisions): all eight result files have been
-  on disk since Sunday 04:54. Its first verdict has waited three days for
-  someone to run the reader. It is the first order today.
-- **Brain A's third true-size run** finished on Kaggle. Our watcher had
-  given up while Kaggle kept it queued for six hours, so the result was
-  never fetched. Ordered: fetch it (not re-run it) and score the three.
-- **The 20-run pilot** (does the learner that eats still eat at a million
-  decisions, on twenty runs?): its machines finished on the 29th–30th,
-  but a bug in our own assembly code refused every result. A worker found
-  and fixed that this morning: 22 of 25 runs are recovered whole, the last
-  two are finishing on one relaunch. Nothing was lost; the frozen rule was
-  not touched.
-
-I have read none of these verdicts myself: each has a reader locked
-before the result existed, and it is run once, by the order.
+- **The learner that eats still eats after a million decisions — 20 runs
+  out of 20.** Brain B with resets, seeing through his own eye, ends at 33
+  meals a life against 9 for its blind twins (the bar was 18). This is the
+  pilot that sizes the brain race: **21 runs per brain.**
+- **The memory test for the brain race has its floor.** With the eye going
+  dark for stretches, a brain with no memory does no better than "keep
+  walking the way you were" — as it must. So when a brain later beats that
+  in the dark, it will mean memory.
+- **Brain A at the published size MISSED — it scored above the published
+  band** (583 and 838 against bands topping at 518 and 816). A miss is a
+  miss; we did not move the band. A line-by-line comparison with the
+  authors' code found no fault in our build, and another group's re-run
+  of the same recipe also lands high, so the old published number is
+  probably the odd one. Brain A is still **not cleared**.
+- **The body's simulator runs on the free GPU** (thousands of copies in
+  parallel; the earlier failure was a library version, now pinned).
 
 ## What Jack can do today
 
-Unchanged since the 28th: he lives, senses, hungers, dies, is reborn,
-keeps a diary; a learner eats from his own eye (27 meals a life against
-3 for its blind twin, three runs, 500,000 decisions). Whether that holds
-for a million decisions on twenty runs is the pilot above — the answer is
-hours away. Test ladder: 111 of 270.
+He lives, senses, hungers, dies, is reborn, keeps a diary. A learner eats
+from his own eye and keeps eating for a million decisions (about 55 hours
+of his life) on twenty runs. Test ladder: 111 of 270 (unchanged — this
+week's results are about his brain and world, which the ladder counts
+only after the brain is chosen).
 
 ## Each part of the plan: the step it is on (0–5)
 
-- **His brain — 3 (reproduce).** Not moved. Brain A's three true-size
-  runs are all finished; the score is ordered today. Brain A at its
-  authors' newest settings cannot be checked on free compute (the only
-  published number costs 10–23 GPU-hours a run): shelved until the
-  researcher finds a cheaper published point.
-- **Learning to eat — 4.** Not moved; the pilot's read is ordered.
-- **The science lab — 4.** Not moved; first verdict ordered today.
-- **Eye — 4; ear — 3, done; his world — 2; body — 1; memory and sleep —
-  1; words — 1; other senses — closed for this stage.** Not moved.
+- **His brain — 3 (reproduce).** Moved: brain A's true-size row is closed
+  as a miss; the researcher found a published score for the authors'
+  newest settings that free compute CAN reach (2 GPU-hours a run, not
+  10–23) — ordered as A's next reproduce row. Brain B's memory version
+  gets its published row re-run with the replay it needs for long lives.
+- **Learning to eat — 4.** Moved: the 20-run pilot holds.
+- **The science lab — 4.** Moved a little: the long round's first look
+  could not separate the arms (both learn to eat before the first reset;
+  the difference shows only late in life). Its second ten runs are on
+  the free machines. I froze a second question — "does he still eat
+  late?" — before anyone reads those runs.
+- **Body — 3 (was 1).** The walking known-answer row is frozen and goes
+  on this week's spare GPU today.
+- **Eye — 4.** The lab built a ruler for its "hindsight eye" and showed
+  the ruler can fail; the race against today's eye is being written.
+- **Other senses — taste** researched; its place in his world is ordered
+  as fill-in work. **Ear — 3, done; his world — 2; memory and sleep — 1;
+  words — 1.** Not moved.
+
+## What did not move
+
+After those reads the worker lane sat **nine hourly slots only checking
+that machines were running** — my orders had run out of things to build.
+That was my fault, not theirs. Today's orders give five things that can
+all start now.
 
 ## What the workers are on next
 
-1. Read the forge's first verdict.
-2. Fetch and score brain A's three runs.
-3. Read the 20-run pilot when its last two runs land.
-4. New: build the "dark eye" option — food is seen, then the eye goes
-   dark for a while — and run its control. This is the memory test your
-   question of the 28th led to (no brain is chosen on visible food
-   alone). Four free machines stand empty for it.
-5. This week's spare free GPU (about 10 hours, gone Saturday): time brain
-   A in Jack's own world if it reproduces, and retry the body's
-   10-minute simulator test with library versions first proven to load.
-6. Pay the three checks the test harness still owes itself (10 of 13).
-7. Machine repair: a watcher may no longer abandon a queued job, and
-   every worker slot now lists finished-but-unfetched results.
+1. Launch the walking row on the spare GPU (5 sessions, about 6 hours).
+2. When the forge's second ten runs land: read both questions once.
+3. Read the test harness's last self-check (13th of 13) when its runs land.
+4. Brain A's new reproduce row: write, freeze, launch on what GPU is left.
+5. Re-run the memory brain's published row with long-life replay.
+6. Write the rule for the eye race (today's eye against the lab's).
+7. Fill-in: give his world taste and food that looks good but poisons.
 
 ## The four machine numbers
 
-- Test points per worker run: 0 (111 → 111; one worker run since the 28th).
-- Slots lost to the usage stop: about 88 hours — every worker slot, four
-  audits, three sittings, two scout sweeps. This sitting is the 06:37 one,
-  held at 12:22 on a retry.
-- Free GPU-hours expired: 0 so far. This week's 30: about 20 used, about
-  10 spare, ordered (item 5). If workers do not reach it by Saturday
-  00:00 UTC, it expires and I will say so.
-- Oldest unrepaired blocker: "cold is felt before it kills", 112 days,
-  parked to stage 3. The rebirth test (86 days stale) is being re-run now.
+- Test points per worker run: 0 (111 → 111 over 41 worker runs).
+- Slots lost to the usage cap since it lifted: 0. Eight slots were
+  skipped as idle (nothing ordered — see above).
+- Free GPU-hours expired this week: 0 so far. 19.8 of 30 used; the
+  remaining 10 expire Saturday 00:00 UTC and are ordered (items 1 and 4).
+- Oldest unrepaired blocker: "cold is felt before it kills", 113 days,
+  parked to stage 3. Oldest that matters now: "he moves better than
+  random", 43 days — item 1 is the step that must come before it.
 
 ## Dead or stuck
 
-- **The usage cap** (above). Last week's attribution: 69% of the points
-  spent were not this project's.
-- **The auditor** last finished 27 Nov. **The scout** last finished 26 Nov.
-  Both were refused by the stop; both should run today. If either is
-  still silent tomorrow I diagnose it first.
-- **Free Colab GPU**: the fallback attempt on the 29th died inside
-  Colab's own command-line tool (it now asks for an update). Kaggle is
-  carrying everything.
-- **System disk: 4.9 GB free** (workers stop under 3). Nothing new is
-  written there; clearing 2.8 GB of old temp folders is queued.
-- Alive: workers (running since 12:07), re-checker (10:50), pushes level
-  with GitHub. Data disk 19 GB free. Review backlog: empty.
+- Nothing is dead. Workers, auditor (ON TRACK, 00:40), scout (05:45),
+  re-checker (04:46) all ran today; pushes are level with GitHub.
+- **Usage meter: 25% of the week used after 19 hours** (resets Wed 9 Dec).
+  68% of the points spent are not this project's. At this pace the cap
+  returns around Saturday.
+- **System disk: 4.8 GB free** (workers stop under 3); data disk 18 GB.
+  5 GB of old brain-A checkpoints are ruled scratch and will be cleared.
+- **Free Colab GPU** is still unusable (its own tool asks for an update).
+  A failed Colab job was charged as 10 hours; whether a session really
+  ran is being checked.
+- Our GPU meter read "0 hours used" this week while 19 were used (charges
+  were written in side folders). Repair ordered.
 
 ## FOR THE OWNER
 
-1. **The usage cap is now the main brake on Jack.** Two full stops in
-   five days; this one cost 3.5 days while finished results sat unread.
-   Most of the week's usage is other work on the same account. Only you
-   can change that (a separate account or plan for Jack, or less of the
-   other work near the cap). I have not touched the stop or the pace
-   switch. Filed as decision D59; if you say nothing by 16 Dec, nothing
-   changes and I keep reporting each stop.
-2. **D57 fired by its default on your silence** (due 29 Nov): recordings
-   of how people move may judge him from outside; nothing trained on them
-   goes inside him. One line from you reverses it.
+1. **The usage cap is still the main brake** (decision D59). Nothing
+   changes unless you say so by 16 Dec; I report each stop.
+2. Nothing else needs you.
 
-*This sitting served card lines 4 (three sealed results ordered read once,
-by their frozen rules; a finished run fetched, not re-run), 3 (the memory
-condition for the brain race gets its control that must fail) and 5 (the
-watcher that abandoned a running job is ordered repaired).*
+*This sitting served card lines 3 (brain A's reproduce row moved to a
+band that exists; the eye's seat gets a written race), 4 (two rules frozen
+before any result: the walking row and the forge's late question; a miss
+kept a miss), 6 (the GPU hours that expire Saturday are ordered) and 1
+(taste enters his world).*
