@@ -30,6 +30,12 @@ echo "LAUNCH $(date -u +%FT%TZ) cwd=$REPO cmd: $*" >> "$LOG"
 # wrapper bills wall per heartbeat, marking overruns, never killing. The
 # read-only `run lane` probe (test_lane_guard.sh) takes no seat (S7(4)).
 PYBIN=/data/venvs/jackthelearner/bin/python
+# Kaggle-CPU chain drivers (`forge.r1_run chain`, `j24_launch chain`, both
+# prefer="kaggle-cpu") are cpu watchers: default JACK_WATCHER=cpu so a missed
+# flag cannot class them gpu or seat them uncounted (S15 (2)). Set = kept.
+case " $* " in *" -m experiments.forge.r1_run "*" chain "*|*" -m experiments.forge.r1_run chain "*|\
+    *" -m experiments.j24_launch chain "*)
+    export JACK_WATCHER="${JACK_WATCHER:-cpu}" ;; esac
 LABEL="${JACK_AWAITING_SPEC:-detached:$(basename "$LOG")}"
 SEAT=; [ "$*" = "$PYBIN -m experiments.run lane" ] && SEAT=--no-seat
 admit_msg=$("$PYBIN" -m experiments.cpu_budget admit "$LABEL" "${JACK_DETACHED_EST_S:-0}" $SEAT 2>&1) || {
