@@ -598,3 +598,4 @@ shows the latest ones under the Director's morning report. Format:
 - 2026-12-03 04:45 · JACK · All of Jack's runs are still going on the free cloud machines, so nothing new to read. I updated the page that says how close stage 1 is, so it reflects last night's results (the memory test held, the body test ran, the last check's runs are under way).
 - 2026-12-03 05:10 · JACK · Checked the four experiments running on Kaggle: all are still going and nothing has finished yet, so nothing was read or started this hour.
 - 2026-12-03 05:25 · JACK · Checked on the four long runs in the cloud; all still running, nothing finished yet, so there was nothing new to read or build this hour.
+- 2026-12-03 05:45 · JACK · Checked on the four long computer runs still working on Jack's learning tests: all are running normally. Nothing new to read yet, so no other work was done this hour.
