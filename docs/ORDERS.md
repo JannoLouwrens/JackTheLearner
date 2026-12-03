@@ -159,7 +159,8 @@ branches: PASS → 13 of 13; the ready-list line is met; INBOX one line. · anyt
 serves: PLAN stage 1 · philosophy 4, 5.
 **done when:** row #2 is written.
 state: 12-03 04:36 (JACK) r1M FROZEN `d78ac7e7` + LAUNCHED: E1 s1423–26 `jack-cpu-1796272498`, E2 s1427–30 `jack-cpu-1796272533`; logs `/data/jack-logs/forge/r1M/chains/chain_E{1,2}.log`, raw → `/data/jack-logs/forge/r1M/raw`.
-state: 12-03 16:45 (JACK) chains E1/E2 died on the 14:25 429 at **seg 1**: g1-0 `jack-cpu-1796298696`, g1-1 `-1796298505`, RUNNING 16:35, home ~19:20. Reattach (zero quota) from `/data/wt/jack-r1M` with `/data/jack-logs/forge/reattach/reattach.py <wt> r1M g1-N 1 35f328b3… - <slug>` — **RELAUNCHED 16:42 after a 16:41 load-guard refusal, watchers ALIVE**; LAUNCH lines in `reattach/r1M_g1-{0,1}.log` are the exact cmds. next: re-launch when load < 6; it waits, files seg 1, pushes seg 2 into the freed seat.
+state: 12-03 21:50 (JACK) **E1 (g1-0) HOME**: seg 2 `jack-cpu-1796324737` (pushed 19:05) filed 21:15 by its reattach watcher → `r1M/raw/L_g1-0.json` (s1423–26: 301/273/281/292 lives; UNOPENED). E2 (g1-1) seg 2 `-1796324686` pushed 19:04, RUNNING on Kaggle at 21:50, watcher pid 2529465 alive; E1's seg 2 took 2 h 10 m, so due any time.
+state: next: when `reattach/r1M_g1-1.log` prints `REATTACH DONE r1M/g1-1` and `L_g1-1.json` exists → `python -m experiments.forge.check2_read --r1m-freeze d78ac7e7` ONCE; row → `HARNESS_CHECKS.md`, `STAGE1_READY.md`.
 
 ### J37 — Brain A's reproduce row at its authors' CURRENT preset, read at 200K (A2-off)
 part: His brain (A) · stage: 1 (ready-list: "brain A reproduced") · step: 3 · prior: §2, §33; `prereg/a2_official.md` (DRAFT-BLOCKED → re-draft); rulings 139, 145, 154
