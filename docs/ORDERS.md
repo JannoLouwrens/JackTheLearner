@@ -235,8 +235,8 @@ row; no run.
 branches: the default stream differs in any byte → fix before commit; never push a changed default. · world files would need editing outside `jack_env.py` options → stop, INBOX what and why.
 serves: M5/M2 ("every human sense", a world that can kill him) · philosophy 1, 5.
 **done when:** the option and its tests are in; the E1 draft exists.
-state: 12-03 09:45 (JACK) part 1 BUILT `c3063a0d`: `JackEnv(taste=True)` appends plants.py's 5-d taste LAST, nonzero only on the look after a decision that ate (private stream [seed,0x7A57], SAFE's vector). `test_jack_env_taste` PASS: default == blackout GOLDEN 2/2 byte for byte; 6,000 random looks, taste lit on exactly the 2 eat steps, 0 non-taste diffs vs twin incl. reborn obs; always-on mutant caught.
-state: next: toxic twin — one floor food flagged toxic (same kind paint), eating it draws TOXIC's taste and queues plants.Toxicology's integrity loss on drives `i` (DELAY_S 30 s). Open choice: dose per meal — jack_env eats a whole food and plants' curve makes dose 1 lethal (I 1.16 > 1); write the dose taken beside theirs, test the cost lands 150 decisions late. Then draft E1 (text).
+state: **DONE `49d21f98`** (12-03 10:19 JACK). Part 1 `c3063a0d` (taste channel). Part 2: `toxic=("obj1", dose)` — obj1 keeps geom/kind paint/meal energy; each meal costs `plants.illness_total(dose)` integrity from +30 s over 20 s, before the death check (can kill); death clears owed; toxic meal tastes of TOXIC. `test_jack_env_toxic` PASS: default == golden 2/2; dose .15: first loss decision 151, total .2017; dose 1.0 → integrity death @239; mutants no-delay / every-food-toxic / tastes-safe caught.
+state: dose per meal = the caller's written choice, no default (plants' .15 first bite survivable; whole food 1.0 lethal). E1 drafted `prereg/ta03_e1.md` (DRAFT, stage 3, no run): T-on / T-off / T-placebo + clean-world control; primary late toxic-meal share; 5 OPEN (dose, associator wiring, budget, n, toxic fraction).
 
 **J31 (stage 2's rule, DRAFT `5b0b1e73`) is not an order today.** Its OPEN
 table now holds J32's n — **ruled 155: 21 runs an arm** — and J34's floor;
@@ -257,7 +257,7 @@ FORAGER_RACE judged the harness; no repair is ordered on a stopped learner
 the MJX + PPO path — published prior from §29, random-policy control,
 seeds; no run.
 2. `docs/research/STAGE1_READY.md` and `KNOWN_ANSWERS.md` A2-v1S-enc: one
-line "closed MISS ABOVE, ruling 154; TD-MPC2 676.7 @100K beside".
+line "closed MISS ABOVE, ruling 154; TD-MPC2 676.7 @100K beside". (done 12-03 10:22 JACK)
 3. `docs/FORGE_POOL.md`: brain A's lines stay outside B's list until J37
 reads; nothing to do unless it reproduces.
 
