@@ -80,3 +80,11 @@ check #13 books: {'K1': 10, 'E-food': 10, 'K2': 10, 'E-food-lr0': 2}  crossed: {
 ```
 
 Note: Measured after the read from the same records, NOT by the reader: K1 and the baseline cross at the identical decision on 9 of 10 seeds (20,560-47,411), all before K1's first reset at 50,000, when the paired runs are still the same program; only s1428 differs (K1 71,263, baseline never). The primary therefore measures 'learns to eat once', which the baseline also does before forgetting (late rate 0.000). Ruling 148: tranche 2 runs as frozen and is NOT read until the sitting rules on a late-rate primary judged on tranche 2's seeds only (draft prereg/r1L_late.md, not frozen).
+
+### r1M — HARNESS CHECK #2 (ORDERS J35, ruling 150): r1L's own E-food-lr0 twin, seeds 1423-1430, run byte-for-byte as r1L ran s1421/1422 (same code as pin 495a766d, every setting of r1L's rule unchanged), so compare_looks(r1L K1 tranche 1, E-food-lr0 x10) can be read at look 1 ONCE. This rule exists only because r1L's frozen tranches name no lr-0 cell past 1422 and r1_run refuses any cell its rule does not list. Original r1L question: LONG LIFE on E-food: does K1 (periodic full resets, the record's best-supported setting) reach W = 2 consecutive sustained lives sooner than the baseline within 1,000,000 decisions — and, beside it and deciding nothing by test, which of K1/K2 still learns late in a long life?
+
+Continuation of `r1` (lock `2eb2c0f4`; control: C1/C2 (plain variation, Random('forge-control-1'/'-2')) ran at r1 rungs S and M; rung M read under lock 2eb2c0f4, pin b9914a75 (705ea61f)). Baseline `E-food` · rung L 1,000,000 decisions × 8 seeds · candidates K1, K2 · budget 160 core-h, 40 kernel-h
+
+Primary: K1 against E-food by `harness.compare`, W = 2, T = 1,000,000.
+
+Rule frozen; no run read yet.
