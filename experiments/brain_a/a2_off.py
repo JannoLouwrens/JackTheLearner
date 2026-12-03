@@ -177,6 +177,105 @@ def run_one(seed: int, twin: bool, out_dir: str, device: str = "cuda", deadline:
     return rec
 
 
+# ---- OPEN 2 (J37): size 1M layer by layer, measured on the BUILT modules, before any score ----
+# The authors' preset (Ext. Data Table 4: hidden 64, 512 recurrent, 4 codes) as the official code
+# spells it: /data/src/dreamerv3_e01491f/dreamerv3/configs.yaml L89-L101 (agent defaults) with
+# `size1m` L120-L123 applied (rssm deter 512 / hidden 64 / classes 4; units 64). Measured from the
+# torch modules sheeprl builds, not from its config keys, so a key the code ignores is caught too.
+EXPECT_1M = {"deter": 512, "blocks": 8, "rssm_hidden": [64], "stoch_x_classes": 32 * 4,
+             "imglayers": 2, "obslayers": 1, "dynlayers": 1,
+             "enc_layers": 3, "enc_units": [64], "dec_layers": 3, "dec_units": [64],
+             "rew_layers": 1, "rew_units": [64], "rew_bins": 255, "con_layers": 1, "con_units": [64],
+             "actor_layers": 3, "actor_units": [64], "critic_layers": 3, "critic_units": [64],
+             "critic_bins": 255}
+PARAMS_NOTE = "~0.64M for a 30-number body (dreamer_engineering.md, 'my count'); beside, decides nothing"
+
+
+def _linears(module, prefix=""):
+    """Ordered (name, in, out, blocks) of every Linear / BlockLinear under `module` (by prefix)."""
+    out = []
+    for n, m in module.named_modules():
+        if not n.startswith(prefix):
+            continue
+        kind = type(m).__name__
+        if kind in ("Linear", "BlockLinear") and hasattr(m, "in_features"):
+            out.append((n, m.in_features, m.out_features, getattr(m, "blocks", 1)))
+    return out
+
+
+def measure_model(wm, actor, critic) -> dict:
+    """The layer-by-layer facts of a built DreamerV3.5 agent (sheeprl 0.8.5 module names)."""
+    def unwrap(m):
+        return getattr(m, "_forward_module", m)
+    enc = _linears(unwrap(wm.encoder))
+    rec = unwrap(wm.rssm.recurrent_model)
+    gates = rec.gates
+    proj = [l for l in _linears(rec) if "projection" in l[0]]
+    dyn = [l for l in _linears(rec) if l[0].startswith("hidden")]
+    trans = _linears(unwrap(wm.rssm.transition_model))
+    rep = _linears(unwrap(wm.rssm.representation_model))
+    dec = _linears(unwrap(wm.observation_model))
+    dec_body = [l for l in dec if "heads" not in l[0]]
+    rew = _linears(unwrap(wm.reward_model))
+    con = _linears(unwrap(wm.continue_model))
+    act = _linears(unwrap(actor))
+    act_body = [l for l in act if "heads" not in l[0]]
+    cri = _linears(unwrap(critic))
+    stoch_in = [l[1] for l in proj if "stochastic" in l[0]]
+    count = lambda *ms: sum(p.numel() for m in ms for p in m.parameters())
+    return {"deter": gates.out_features // 3, "blocks": gates.blocks,
+            "rssm_hidden": sorted({l[2] for l in proj} | {l[2] for l in trans[:-1]} | {l[2] for l in rep[:-1]}),
+            "stoch_x_classes": stoch_in[0] if len(set(stoch_in + [trans[-1][2], rep[-1][2]])) == 1 else
+                               ("MISMATCH", stoch_in, trans[-1][2], rep[-1][2]),
+            "imglayers": len(trans) - 1, "obslayers": len(rep) - 1, "dynlayers": len(dyn),
+            "enc_layers": len(enc), "enc_units": sorted({l[2] for l in enc}),
+            "dec_layers": len(dec_body), "dec_units": sorted({l[2] for l in dec_body}),
+            "rew_layers": len(rew) - 1, "rew_units": sorted({l[2] for l in rew[:-1]}), "rew_bins": rew[-1][2],
+            "con_layers": len(con) - 1, "con_units": sorted({l[2] for l in con[:-1]}),
+            "actor_layers": len(act_body), "actor_units": sorted({l[2] for l in act_body}),
+            "critic_layers": len(cri) - 1, "critic_units": sorted({l[2] for l in cri[:-1]}),
+            "critic_bins": cri[-1][2],
+            "params": {"world_model": count(wm), "actor": count(actor), "critic": count(critic)}}
+
+
+def size_verdict(measured: dict) -> dict:
+    """ok iff every EXPECT_1M key measures exactly; params printed beside, deciding nothing."""
+    bad = {k: (measured.get(k), v) for k, v in EXPECT_1M.items() if measured.get(k) != v}
+    return {"ok": not bad, "mismatch": bad, "params": measured.get("params"), "params_note": PARAMS_NOTE}
+
+
+def build_and_measure(seed: int, twin: bool = False, obs_dim: int = 5, act_dim: int = 1) -> dict:
+    """Compose THIS arm's overrides with sheeprl's own Hydra configs, build the agent on CPU (no
+    env, no step), measure it. cartpole: 5 state numbers, 1 continuous action."""
+    import gymnasium
+    import numpy as np
+    from hydra import compose, initialize_config_module
+    from lightning import Fabric
+    from omegaconf import OmegaConf
+    from sheeprl.algos.dreamer_v3_5.agent import build_agent
+    from sheeprl.utils.utils import dotdict
+    ov = [o for o in overrides(seed, twin) if not o.startswith("algo.compile.")]
+    with initialize_config_module("sheeprl.configs", version_base="1.3"):
+        cfg = compose("config", overrides=ov + ["fabric.accelerator=cpu", "algo.compile.enabled=False"])
+    cfg = dotdict(OmegaConf.to_container(cfg, resolve=True))
+    obs = gymnasium.spaces.Dict({"state": gymnasium.spaces.Box(-np.inf, np.inf, (obs_dim,), np.float32)})
+    wm, actor, critic, _tc, _player = build_agent(Fabric(accelerator="cpu", devices=1), [act_dim], True, cfg, obs)
+    m = measure_model(wm, actor, critic)
+    v = size_verdict(m)
+    v["measured"] = m
+    return v
+
+
+def size_report_lines(v: dict) -> list:
+    m = v.get("measured", {})
+    out = [f"SIZE1M {'OK' if v['ok'] else 'MISMATCH'} (Ext. Data Table 4 / official size1m)"]
+    for k, want in EXPECT_1M.items():
+        got = m.get(k)
+        out.append(f"  {k:16s} ours {got!s:12s} theirs {want!s:12s} {'' if got == want else '<-- DIFFERS'}")
+    out.append(f"  params {v.get('params')}  ({PARAMS_NOTE})")
+    return out
+
+
 def fetch_name(seed: int, twin: bool) -> str:
     return f"brain_a_a2off_s{seed}" + ("_twin" if twin else "") + ".json"
 
@@ -184,11 +283,17 @@ def fetch_name(seed: int, twin: bool) -> str:
 DEADLINE_S = 10.5 * 3600      # Kaggle's session cap is 12 h; a seed is priced at ~2.1 T4-h
 _KERNEL_TAIL = r"""
 import os, time
-from experiments.brain_a.a2_off import run_one, fetch_name, DEADLINE_S
+from experiments.brain_a.a2_off import run_one, fetch_name, DEADLINE_S, build_and_measure, size_report_lines
 _plan = __PLAN__
 _t_end = time.time() + DEADLINE_S
 _res = {"row": "A2-off", "runs": []}
-for _seed, _twin in _plan:
+try:   # OPEN 2: the built model is measured against size1m BEFORE any GPU step; a mismatch runs nothing
+    _res["size1m"] = build_and_measure(*_plan[0])
+except Exception as _e:
+    _res["size1m"] = {"ok": False, "error": repr(_e)[:2000]}
+print("\n".join(size_report_lines(_res["size1m"])) if "measured" in _res["size1m"] else _res["size1m"], flush=True)
+json.dump(_res, open(os.path.join(WORK, __FETCH__), "w"))
+for _seed, _twin in (_plan if _res["size1m"].get("ok") else []):
     _r = run_one(_seed, _twin, WORK, "cuda", _t_end)
     _res["runs"].append(_r)
     json.dump(_res, open(os.path.join(WORK, __FETCH__), "w"))
@@ -235,6 +340,7 @@ def size_line(seed: int, twin: bool) -> str:
 def main(argv, root: str = None, _submit=None) -> int:
     """kernel SEED [--twin]   (one session, Kaggle only; refused unless a2_official.md is FROZEN)
     size SEED [--twin]     (print the session's size, push nothing)
+    layers [SEED]          (OPEN 2: build the model on CPU, print size1m layer by layer; sheeprl venv)
     score                  (judge every harvested a2off file; run ONCE, by the order)"""
     import glob
     root = root or _os.path.dirname(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
@@ -276,14 +382,25 @@ def main(argv, root: str = None, _submit=None) -> int:
         open(dst, "w").write(_json.dumps(result_json(sub, name)))
         print("WROTE", dst, flush=True)
         return 0
+    if cmd == "layers":     # OPEN 2 locally (needs sheeprl 0.8.5: /data/venvs/jack-a-probe)
+        v = build_and_measure(seeds[0] if seeds else SEEDS[0], twin)
+        print("\n".join(size_report_lines(v)))
+        return 0 if v["ok"] else 5
     if cmd == "score":
         per_seed, twin_eps = {}, None
-        for p in sorted(glob.glob(_os.path.join(OUT, "a2off_s*.json"))):
+        files = sorted(glob.glob(_os.path.join(OUT, "a2off_s*.json")))
+        unsized = [p for p in files if not ((_json.load(open(p)) or {}).get("size1m") or {}).get("ok")]
+        if unsized:     # OPEN 2: the size is compared before any score is read
+            print("REFUSED: no size1m OK print in", [_os.path.basename(p) for p in unsized], "- nothing scored.")
+            return 5
+        for p in files:
             for r in (_json.load(open(p)) or {}).get("runs", []):
+                # runner files hold (env_step, return, env_index); judge() wants (env_step, return)
+                eps = None if r.get("episodes") is None else [(e[0], e[1]) for e in r["episodes"]]
                 if r.get("twin"):
-                    twin_eps = r.get("episodes")
+                    twin_eps = eps
                 else:
-                    per_seed[r["seed"]] = r.get("episodes")
+                    per_seed[r["seed"]] = eps
         print(_json.dumps(judge(per_seed, twin_eps), indent=1, default=str))
         return 0
     print(main.__doc__)

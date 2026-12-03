@@ -62,5 +62,15 @@ After J36's five sessions are seated: as many seeds as W48's spare still takes b
    No push subcommand yet (it waits for the freeze).
 2. Size 1M layer-by-layer against Ext. Data Table 4 (hidden 64, 512 recurrent, 4 codes) — a print
    at kernel start, compared before any score is read.
+   **BUILT 12-03 12:40** in `a2_off.py` (no term moved): the kernel composes this arm's overrides,
+   builds the agent on CPU and measures the torch modules (not config keys) against `EXPECT_1M` =
+   official configs.yaml agent defaults + `size1m` (deter 512, hidden 64, stoch 32 × 4 codes, blocks
+   8, img/obs/dyn layers 2/1/1, enc/dec 3 layers, reward/continue 1, actor/critic 3, all 64 units,
+   255 bins); a mismatch runs no GPU step, and `score` refuses any file without an OK print. Ours,
+   measured (probe venv, sheeprl 0.8.5): **all 21 lines match**; params 521,669 + 49,666 + 66,111 =
+   637,446 (beside; nominal "1M"). Real-build mutants deter 1024 / units 128 / 16 codes / the 12M
+   preset each caught. `experiments/tests/test_a2_off_size.py` 5/5 (EXPECT re-derived from the
+   authors' yaml). Found + fixed: `score` passed the runner's (step, return, env) triples to a
+   judge that unpacks pairs — it would have crashed on the first real file.
 3. The twin's lr-0 mechanism: `rows.py`'s frozen twin used `learning_starts = 2 × total` (no
    gradient step). Default: the same mechanism here (it is the arm's established "never trains").
