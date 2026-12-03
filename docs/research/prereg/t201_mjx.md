@@ -1,0 +1,83 @@
+# T2.01 re-registration on the MJX + Brax PPO path — DRAFT (text only, no run)
+
+**STATUS: DRAFT 2026-12-03 15:50 UTC (JACK, ORDERS Next-up 1, after Row W-1 read REPRODUCES).**
+Not frozen; a sitting freezes or returns it. Nothing is built or launched on it. `T2.01` stays
+parked behind this text (ORDERS "Parked or closed").
+
+## Why
+
+`T2.01` ("Locomotion beats a random policy") is a settled FAIL twice (11.16 GPU-h, 2 verdicts;
+best 2.67 σ against a bar of 5) on a home-made torch PPO at ~128 env-steps/s, ~850K steps a seed.
+PLAN step 3 now holds for one GPU learner: our MJX + Brax PPO build reproduced Playground
+WalkerWalk (Row W-1, 972.3 / 971.9 / 970.6, twin 30.0; `KNOWN_ANSWERS.md`). The old trainer
+reproduced nothing. Re-registering T2.01 on the reproduced path replaces a home-made learner
+with a published one (PLAN: "do not write a new home-made learner"). This is a new registration,
+**not** a re-run of the old one: the trainer, the backend and the steps all change; **the claim,
+the bar, the σ rule, the all-seeds rule and the control do not.**
+
+## Found while drafting: the old T2.01 never ran on his body
+
+`experiments/tests/t2_01_locomotion_vs_random.py` → `TrainingPipeline.make_env` →
+`gym.make("Humanoid-v5")` (`TrainingPipeline.py:920`): Gymnasium's stock 17-actuator humanoid on
+CPU MuJoCo, not `assets/humanoid_full.xml` (his body: 59 `<motor>` lines, RK4 + PGS, 50
+iterations). Both old verdicts carry Humanoid-v5's world (LESSONS_CORE 4). Its `COVERS: human-like
+body` was always "a standard humanoid", never "his body".
+
+## Unchanged from the registered spec (registry.py `T2.01`)
+
+- **Claim:** trained policy return exceeds random-action return by ≥ 5 σ.
+- **σ** = max(std of the trained seeds' means, std of random-policy episode returns).
+- **PASS** iff (trained mean − random mean) ≥ 5 σ **AND** every seed beats the random mean.
+- **Control (must fail):** the untrained network, same architecture — here the lr-0 twin, as
+  W-1 used — must NOT clear the same bar; if it does, the row is VOID.
+- **Seeds:** 3 (0, 1, 2). Evaluation deterministic (mean action), as before.
+
+## What changes (ours beside theirs)
+
+| Setting | Old T2.01 | Proposed | Why |
+|---|---|---|---|
+| Trainer | home-made torch PPO (`collect_rollout_vec`) | `brax.training.agents.ppo.train`, the call W-1 reproduced on | PLAN step 3: only a reproduced learner |
+| Backend | CPU MuJoCo, gymnasium | MJX `impl="jax"`, pinned triple `52d4a1a7` (jax 0.9.2, brax 0.14.2, playground 0.2.0) | the path W-1 proved |
+| Venue | Kaggle GPU, wall-clock bounded | Kaggle 2 × T4, one session a seed, step-bounded | W-1: ~25–28 min a seed after install |
+| Steps a seed | ~850K | **OPEN 2** | |
+| Body / task | gymnasium `Humanoid-v5` | **OPEN 1** (default: Brax's MJX `humanoid`, the same Gym-Humanoid task) | |
+| Random baseline | `env.action_space.sample()`, same env | uniform random actions in the same MJX env, ≥ 100 episodes | unchanged in kind |
+
+## OPEN lines (the sitting rules; no number is invented here)
+
+1. **Which body.** (A, default) Brax's MJX `humanoid` — the Gym Humanoid task T2.01 was
+   registered and run on, now on the reproduced backend; a pass reads "a standard humanoid", as
+   the old row always did. (B) his body, `humanoid_full.xml`, ported to MJX: PGS does not exist in
+   MJX, RK4 costs several ×, every-geom-pair contacts run a T4 out of memory (§29, mujoco #2236) —
+   a port is a NEW world (ruling 76) and its own build; no published number exists for it. (B) is
+   what END-FIT row 1 needs, and is stage 3 work; (A) is what PLAN step 3/4 permits now.
+2. **Steps and the published row for (A).** §29: the MJX tutorial humanoid, 20M steps, 3,072
+   copies, ~6 A100-min; 13–18 min on a Colab T4 over 5 runs (mujoco PR #1465, via a summariser).
+   **No final return with a seed spread was extracted** — a research line must read it from the
+   tutorial/Brax before the freeze. Brax's own paper (2106.13281): PPO did not solve its (old)
+   humanoid in 500M — a caution, different physics.
+3. **Can the 5 σ gate fire at all on the chosen task? (learnability, computed here.)** The bar
+   is in raw return units, so the published seed spread decides it. On Playground HumanoidWalk
+   PPO (§29: ~470, seeds 100–720) the 3-seed std is ~250 → 5 σ ≈ 1,250 > the task's 1,000 ceiling:
+   **unpassable by the record itself, whatever our build does**, so that task must not be chosen.
+   HumanoidStand PPO per the paper (795.5, seeds 625.8–851.1, std ~90): 5 σ ≈ 450 < ~790 —
+   passable on paper, but #171 gets ~50 on the public script (§30). For (A) the freezer must
+   write the published spread and show 5 σ < (published mean − random) before freezing; if it
+   cannot, the row is NOT JUDGEABLE on that task and the sitting picks another.
+4. **The twin's bar.** Old text: the untrained net must not clear 5 σ. Keep, and add W-1's
+   finding as a beside print only (twin's final eval).
+5. **Gate on the old spec's dependencies** (`T2.00`, `T1.14`, `T0.09`): they certify the old
+   torch pipeline. Whether the new registration keeps, drops or replaces them is the sitting's;
+   default: replace by "Row W-1 REPRODUCES" (the build this row runs on).
+
+## Price (inferred)
+
+3 seeds + twin on (A) at W-1's rate: 4 sessions × ~0.5–0.75 T4-h ≈ **2–3 T4-h**, if (A)'s step
+count is within 2× of W-1's 88.5M (OPEN 2). (B) is unpriced until a port exists.
+
+## Branches (proposed)
+
+- PASS → T2.01 PASS on "a standard humanoid, MJX + Brax PPO"; frees what the ledger says; the
+  body-port (B) becomes stage 3's next row. · FAIL with twin failing → a real verdict at that
+  step count; diff config against the published row; no re-run without a sitting. · twin passes
+  → VOID. · OPEN 3 fails → do not launch; NOT JUDGEABLE written.

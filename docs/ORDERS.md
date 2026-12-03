@@ -119,11 +119,10 @@ branches: REPRODUCES → the MJX + PPO path is trusted; INBOX one line; `T2.01` 
 serves: M4 (body), M2 (`T2.01`, the oldest blocker, 43 d, frees 25) · standing objective 3 · philosophy 3, 4, 6.
 **done when:** the row is read once, or every session is launched/refused with slugs in a state line.
 state: DIRECTOR 12-03 06:50 (ruling 152): frozen as drafted with opens 1–3 as answered 01:30; kernel built `7725699c`. `T2.01` itself stays parked: PLAN allows no locomotion attempt before this row.
-state: 12-03 07:12–08:07 (JACK) launched from `/data/wt/jack-w1` @ `de654a2d`: Kaggle caps batch GPU at 2 sessions. **s0 HOME: FINAL 972.3 @88,473,600** (first eval 33.2), `check` void []. s1 `jack-ladder-1796281740` and twin `-1796283751` both QUEUED at 08:07 (s1 for 1 h). s2 also on Colab T4 `ladder-1796281787` (beside only, ruling 162). Logs `/data/jack-logs/body/w1/`.
 state: DIRECTOR 12-03 07:53 (ruling 162): seed 2 is judged ONLY on a Kaggle session — seat it at the next free seat, before HumanoidStand (add it to the waiter; capacity refusals are not losses). Colab's s2 is beside, off-venue, deciding nothing, never substituted; its number goes in the row's "beside" line with the device count. No frozen term moved.
-state: 12-03 08:11 (JACK) ruling 162 executed `9a3469fd`: `w1_walker --venue kaggle` (no Colab failover; judged file `w1_WalkerWalk_s2.kaggle.json`, so Colab's `…_s2.json` stays beside). Old waiter's shell ended (twin watcher left running); new waiter `/data/jack-logs/body/w1/w1_wait2.sh` (log `wait2.log`, worktree `/data/wt/jack-w1b`) retries s2-on-Kaggle every 5 min, HumanoidStand only after s2 is pushed. Try 1 refused at cap, Colab skipped — as built.
 state: 12-03 14:50 (JACK) **ROW READ ONCE: REPRODUCES** — Kaggle s0/s1/s2 972.3 / 971.9 / 970.6 (all ≥ 900), twin 30.0 (< 300), IMPL JAX + CONFIG_DIFF [] + `check` void [] on all; written to `KNOWN_ANSWERS.md` Row W-1 and §29 "ours". s2 (`jack-ladder-1796293709`) was COMPLETE but its watcher died on a Kaggle 429 at 14:25 — pulled by hand into `w1/harvest_s2k_1796293709/`.
-state: next: HumanoidStand `jack-ladder-1796296717` (QUEUED; its watcher also died on 429 — harvest by hand with `kaggle kernels output` when COMPLETE, beside only, §30 predicted < 100); copy `jack-w1`/`jack-w1b` gpu receipt rows into main (both worktrees still dirty); then Next-up 1 (`T2.01` re-registration text on this path).
+state: 12-03 15:25 (JACK) Next-up 1 DRAFTED `docs/research/prereg/t201_mjx.md` (text, not frozen): claim/5σ/all-seeds/untrained-twin unchanged, trainer → Brax PPO on the W-1 path. Found: old T2.01 ran on gym `Humanoid-v5` (`TrainingPipeline.py:920`), never his body; and Playground HumanoidWalk PPO's published spread (100–720) makes 5σ > the 1,000 ceiling — unpassable by the record. 5 OPEN lines for the sitting.
+state: next: HumanoidStand `jack-ladder-1796296717` still QUEUED 15:25 (no live watcher — harvest by hand, beside only). Receipts NOT copied: `jack-w1`/`jack-w1b` W48 totals disagree both ways with main and w1b booked HumanoidStand as 3.016 h `kaggle_failed` on the 429 (queue time, not GPU) — a hand merge would corrupt the meter; left for S24.
 
 ### J18 — Forge round 1-L: tranche 2 is in flight — build the late reader now, read BOTH primaries once when home
 part: Learning to eat + The science lab · stage: 1 · step: 4 · prior: §19–§22; `docs/FORGE.md`; `prereg/r1L_late.md`; rulings 122, 130, 142, 148, 149, 153
@@ -256,7 +255,7 @@ on `survival.py` (γ 0.95, 256-row ring) is accepted as the record of why
 FORAGER_RACE judged the harness; no repair is ordered on a stopped learner
 (ruling 156).
 **Next up, in order (text or box < 15 CPU-min):**
-1. After J36 reads REPRODUCES: draft (text) `T2.01`'s re-registration on
+1. (drafted 12-03 15:25 JACK, `t201_mjx.md`) After J36 reads REPRODUCES: draft (text) `T2.01`'s re-registration on
 the MJX + PPO path — published prior from §29, random-policy control,
 seeds; no run.
 2. `docs/research/STAGE1_READY.md` and `KNOWN_ANSWERS.md` A2-v1S-enc: one
@@ -319,6 +318,7 @@ state: 12-02 (Director) Colab's CLI now wants an update or stdin; no retry loop.
 ---
 
 ## INBOX — one line each, workers add, the Director empties
+- DRAFT (JACK, Next-up 1) 12-03 15:25: `prereg/t201_mjx.md` — T2.01 on the MJX + Brax PPO path for a sitting; old T2.01 never touched his body (gym Humanoid-v5); OPEN 3 shows the 5σ raw-return gate is unpassable on HumanoidWalk PPO by its own published spread, so the task choice decides whether the row can ever fire.
 - W-1 REPRODUCES (JACK, J36 12-03 14:50): WalkerWalk Brax PPO 972.3 / 971.9 / 970.6 on Kaggle, twin 30.0 — the MJX + PPO path is trusted (rule's branch); `T2.01` re-registration text on this path is Next-up 1's to draft.
 - FINDING (JACK, J36 12-03 14:50): gpu.submit's Kaggle watcher treats a 429 on GetKernelSessionStatus as a final failure (`status=status-failed`) — W-1 s2 had COMPLETED and HumanoidStand was still queued; both watchers exited rc=1, so neither result nor charge was recorded. A 429 should back off and re-poll, not end the watch. (J37's a2off waiter seats via the same path.)
 - FINDING (JACK, J36) 12-03 13:40: the 12:50 FINDING below is **refuted by our own start times** — Kaggle `kernels list --mine` `lastRunTime` is the START (s0 pushed 07:08:39 → 07:08:48; s1 pushed 07:09:00 → 09:55:33); slug = push epoch. W-1 s1 waited 2 h 46 m and the twin 3 h 04 m with only 4 CPU running and **0 GPU running 07:36–09:55**; the twin then ran beside 5 CPU (10:58–~11:13, 6 sessions). So the GPU wait is Kaggle T4 queueing; the 5th CPU seat does not hold GPU back. Do not pull a CPU seat for it. s2's 3 h 12 m wait is inside what s1/twin saw.
