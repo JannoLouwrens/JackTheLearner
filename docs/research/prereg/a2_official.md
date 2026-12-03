@@ -56,6 +56,10 @@ After J36's five sessions are seated: as many seeds as W48's spare still takes b
    policy_step; first episode line at policy_step 2,000). A2-off's kernel needs its own: at repeat 1
    with 4 envs the first episode line reads policy_step = 4,000 and env step = policy_step. Built
    and planted before any launch; `rows.py` itself stays untouched.
+   **BUILT 12-03 08:40** in `a2_off.py` (own overrides = rows.BASE with repeat 1 + replay_ratio 1.0,
+   parser env step = policy_step, unit check 4,000 for envs 0–3, runner, one-seed kernel body);
+   `experiments/tests/test_a2_off_kernel.py` 6/6, mutants "repeat 2" and "twin trains" caught.
+   No push subcommand yet (it waits for the freeze).
 2. Size 1M layer-by-layer against Ext. Data Table 4 (hidden 64, 512 recurrent, 4 codes) — a print
    at kernel start, compared before any score is read.
 3. The twin's lr-0 mechanism: `rows.py`'s frozen twin used `learning_starts = 2 × total` (no

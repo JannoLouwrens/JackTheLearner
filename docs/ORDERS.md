@@ -177,7 +177,8 @@ serves: M3 · PLAN "each brain reproduces published numbers" · standing objecti
 **done when:** the row is scored, or frozen with its sessions launched and slugs in a state line.
 state: DIRECTOR 12-03 06:50: J14 is closed — MISS ABOVE at 3 seeds stands as read (ruling 154); TD-MPC2's 676.7 @100K is noted beside the row and moves nothing.
 state: 12-03 07:45 (JACK) (1) done but the freeze: `a2_official.md` re-drafted from ruling 154 + §33 with the ours-beside-theirs table; scorer `experiments/brain_a/a2_off.py` (band 752.6–870.2, (P−40K,P] bin, seeds 30–32 only, twin VOID, no extension, 120K beside) — 6/6 planted cases PASS, 2 mutants caught. Freeze intent posted in INBOX 07:45 (ruling 135: freezable from 10:45).
-state: next: stamp FROZEN after 10:45 if no objection; build the repeat-1 kernel (OPEN 1: own parser/unit check, first episode line policy_step 4,000) with a planted test; launch per (2) once J36's five are seated.
+state: 12-03 08:40 (JACK) OPEN 1 BUILT `fe4c4c51`: repeat-1 kernel in `a2_off.py` (overrides = rows.BASE + repeat 1 + replay_ratio 1.0; env step = policy_step; unit check 4,000 envs 0–3, kills a mis-count; one-seed body → `brain_a_a2off_s{N}[_twin].json`); `test_a2_off_kernel` 6/6, mutants repeat-2 + twin-trains caught; rows.py untouched.
+state: next: stamp FROZEN after 10:45 if no objection; add a `kernel SEED [--twin]` push subcommand (build_job/submit like rows.py's enc-kernel, Kaggle only) + OPEN 2 size print; launch per (2) once J36's seats free (Kaggle cap: 2 batch GPU sessions).
 
 ### J39 — Row B-7c: the memory control with chunked replay must reproduce Ni's row again (the 5th CPU session, now)
 part: His brain (B, memory arm) · stage: 1 (ready-list: "a control that has a memory arm") · step: 3 · prior: §6, §9; `KNOWN_ANSWERS.md` Row B-7 (FROZEN 11-27, ruling 136); rulings 144, 157
