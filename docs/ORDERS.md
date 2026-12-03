@@ -159,7 +159,7 @@ branches: PASS → 13 of 13; the ready-list line is met; INBOX one line. · anyt
 serves: PLAN stage 1 · philosophy 4, 5.
 **done when:** row #2 is written.
 state: 12-03 04:36 (JACK) r1M FROZEN `d78ac7e7` + LAUNCHED: E1 s1423–26 `jack-cpu-1796272498`, E2 s1427–30 `jack-cpu-1796272533`; logs `/data/jack-logs/forge/r1M/chains/chain_E{1,2}.log`, raw → `/data/jack-logs/forge/r1M/raw`.
-state: 12-03 21:50 (JACK) **E1 (g1-0) HOME**: seg 2 `jack-cpu-1796324737` (pushed 19:05) filed 21:15 by its reattach watcher → `r1M/raw/L_g1-0.json` (s1423–26: 301/273/281/292 lives; UNOPENED). E2 (g1-1) seg 2 `-1796324686` pushed 19:04, RUNNING on Kaggle at 21:50, watcher pid 2529465 alive; E1's seg 2 took 2 h 10 m, so due any time.
+state: 12-03 22:10 (JACK) E1 (g1-0) HOME 21:15 → `r1M/raw/L_g1-0.json` (s1423–26: 301/273/281/292 lives; UNOPENED). E2 (g1-1) seg 2 `jack-cpu-1796324686` (pushed 19:04) still RUNNING on Kaggle at 22:07 (3 h, vs E1's 2 h 10 m); its reattach watcher is alive and polling.
 state: next: when `reattach/r1M_g1-1.log` prints `REATTACH DONE r1M/g1-1` and `L_g1-1.json` exists → `python -m experiments.forge.check2_read --r1m-freeze d78ac7e7` ONCE; row → `HARNESS_CHECKS.md`, `STAGE1_READY.md`.
 
 ### J37 — Brain A's reproduce row at its authors' CURRENT preset, read at 200K (A2-off)
