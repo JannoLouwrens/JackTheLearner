@@ -67,3 +67,142 @@ def judge(per_seed: dict, twin_episodes) -> dict:
     else:
         out["verdict"] = "MISS ABOVE" if mean > BAND[1] else "MISS BELOW"
     return out
+
+
+# ---------------------------------------------------------------------------------------------
+# KERNEL (prereg OPEN 1). rows.py's runner assumes action repeat 2 (env step = 2 x policy_step, first
+# episode line at policy_step 2,000) and stays untouched; this arm has its own overrides, parser,
+# unit check and runner. sheeprl's policy_step counts decisions x envs, so at repeat 1 with 4 envs a
+# 1,000-frame DMC episode ends at policy_step 4,000 for envs 0-3, and env step = policy_step.
+# The twin (OPEN 3 default): rows.py's mechanism, learning_starts = 2 x total -> no gradient step.
+# ---------------------------------------------------------------------------------------------
+import json as _json
+import os as _os
+import re as _re
+import signal as _signal
+import subprocess as _sp
+import sys as _sys
+import time as _time
+
+ACTION_REPEAT = 1
+NUM_ENVS = 4
+EPISODE_FRAMES = 1000
+FIRST_EPISODE_POLICY_STEP = EPISODE_FRAMES // ACTION_REPEAT * NUM_ENVS   # 4,000
+TOTAL_POLICY = POINT // ACTION_REPEAT                                      # 200,000
+EP_RE = _re.compile(r"policy_step=(\d+), reward_env_(\d+)=([-+0-9.eE]+|nan|inf)")
+TAG = "A2off"
+
+
+def off_base() -> list:
+    """rows.BASE with the two preset changes ruling 154 lists (repeat 1, replay_ratio 1.0 = 1024 /
+    (16 x 64)); everything else byte for byte."""
+    from experiments.brain_a.rows import BASE
+    out = [o for o in BASE if not o.startswith(("env.action_repeat=", "algo.replay_ratio="))]
+    assert len(out) == len(BASE) - 2, "rows.BASE lost a key this arm replaces"
+    return out + [f"env.action_repeat={ACTION_REPEAT}", "algo.replay_ratio=1.0"]
+
+
+def overrides(seed: int, twin: bool = False) -> list:
+    if seed not in SEEDS:
+        raise ValueError(f"A2-off runs seeds {SEEDS} only; refused: {seed}")
+    if twin and seed != TWIN_SEED:
+        raise ValueError(f"the twin is seed {TWIN_SEED}")
+    out = off_base() + ["env.wrapper.domain_name=cartpole", "env.wrapper.task_name=swingup",
+                        f"seed={seed}", f"algo.total_steps={TOTAL_POLICY}"]
+    if twin:
+        out.append(f"algo.learning_starts={2 * TOTAL_POLICY}")
+    return out
+
+
+def parse_episodes(text: str) -> list:
+    """Runner stdout -> [(end_env_step, return, env_index)]; env step = policy_step at repeat 1."""
+    return [(ACTION_REPEAT * int(m.group(1)), float(m.group(3)), int(m.group(2)))
+            for m in EP_RE.finditer(text)]
+
+
+def unit_check(text: str):
+    """None while no episode has ended; else (ok, reason) from the first episode lines."""
+    eps = [(int(m.group(1)), int(m.group(2))) for m in EP_RE.finditer(text)]
+    if not eps:
+        return None
+    first = eps[0][0]
+    envs = sorted(i for s, i in eps if s == first)
+    ok = first == FIRST_EPISODE_POLICY_STEP and envs == list(range(NUM_ENVS))
+    return ok, (f"first episode at policy_step={first} for envs {envs} (expect "
+                f"{FIRST_EPISODE_POLICY_STEP} for {list(range(NUM_ENVS))})")
+
+
+def run_one(seed: int, twin: bool, out_dir: str, device: str = "cuda", deadline: float = None,
+            cmd_prefix: tuple = None) -> dict:
+    """One unmodified sheeprl process; killed at once on a failed unit check (no GPU time spent on a
+    mis-counted axis); SIGINT at the deadline, the cut run kept and marked. `cmd_prefix` = tests."""
+    name = f"{TAG}_s{seed}" + ("_twin" if twin else "")
+    logdir = _os.path.join(out_dir, "logs_" + name)
+    cmd = list(cmd_prefix or [_sys.executable, "-m", "sheeprl"]) + overrides(seed, twin) + [
+        f"fabric.accelerator={device}", f"log_root={logdir}"]
+    logf = _os.path.join(out_dir, name + ".log")
+    print("RUN", name, " ".join(cmd), flush=True)
+    t0 = _time.time()
+    rec = {"name": name, "row": "A2-off", "seed": seed, "twin": twin, "cmd": cmd, "cut": False, "unit": None}
+    with open(logf, "w") as log:
+        p = _sp.Popen(cmd, cwd=out_dir, stdout=log, stderr=_sp.STDOUT)
+        while p.poll() is None:
+            _time.sleep(0.2 if cmd_prefix else 5)
+            if rec["unit"] is None:
+                u = unit_check(open(logf, errors="replace").read())
+                if u is not None:
+                    rec["unit"] = {"ok": u[0], "reason": u[1]}
+                    print("UNIT", name, u[0], u[1], flush=True)
+                    if not u[0]:
+                        p.kill()
+                        break
+            if deadline is not None and _time.time() > deadline:
+                rec["cut"] = True
+                p.send_signal(_signal.SIGINT)
+                try:
+                    p.wait(120)
+                except _sp.TimeoutExpired:
+                    p.kill()
+                break
+        p.wait()
+    text = open(logf, errors="replace").read()
+    if rec["unit"] is None:
+        u = unit_check(text)
+        rec["unit"] = None if u is None else {"ok": u[0], "reason": u[1]}
+    rec["rc"] = p.returncode
+    rec["wall_s"] = round(_time.time() - t0, 1)
+    rec["episodes"] = parse_episodes(text)
+    if rec["rc"] not in (0, None) and not rec["cut"]:
+        rec["log_tail"] = text[-3000:]
+    return rec
+
+
+def fetch_name(seed: int, twin: bool) -> str:
+    return f"brain_a_a2off_s{seed}" + ("_twin" if twin else "") + ".json"
+
+
+DEADLINE_S = 10.5 * 3600      # Kaggle's session cap is 12 h; a seed is priced at ~2.1 T4-h
+_KERNEL_TAIL = r"""
+import os, time
+from experiments.brain_a.a2_off import run_one, fetch_name, DEADLINE_S
+_plan = __PLAN__
+_t_end = time.time() + DEADLINE_S
+_res = {"row": "A2-off", "runs": []}
+for _seed, _twin in _plan:
+    _r = run_one(_seed, _twin, WORK, "cuda", _t_end)
+    _res["runs"].append(_r)
+    json.dump(_res, open(os.path.join(WORK, __FETCH__), "w"))
+    if not (_r["unit"] or {}).get("ok", False):
+        break
+print("RESULT " + json.dumps([(x["name"], x.get("rc"), x.get("cut"), len(x.get("episodes", []))) for x in _res["runs"]]), flush=True)
+print("DONE", flush=True)
+"""
+
+
+def kernel_body(seed: int, twin: bool = False) -> str:
+    """One session = one seed (the twin, when asked, is its own session: lr 0 takes no gradient
+    step, so it is cheap but still a separate file). Same tested install head as every A arm."""
+    overrides(seed, twin)                   # refuses a seed outside the rule before any push
+    from experiments.brain_a.rows import _kernel_head
+    return _kernel_head() + (_KERNEL_TAIL.replace("__PLAN__", repr([(seed, twin)]))
+                             .replace("__FETCH__", repr(fetch_name(seed, twin))))
