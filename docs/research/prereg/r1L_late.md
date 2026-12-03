@@ -1,6 +1,13 @@
 # r1L_late — round 1-L's second primary: does K1 still eat LATE in a long life, on seeds nobody has seen?
 
-**STATUS: DRAFT 2026-12-02 UTC by lane `forge` (ORDERS J18, ruling 148) — NOT FROZEN, NO CODE, NOTHING READ.**
+**STATUS: FROZEN 2026-12-03 UTC (ruling 153; ORDERS J18 step 1) — NOTHING OF TRANCHE 2 READ.**
+**FROZEN TERMS (ruling 153, the sitting's; no other term moved):** OPEN 1 = **Test A** (Boschloo exact
+on keepers, a run keeps eating iff `late_rate >= 0.5`); OPEN 2 = **alpha 0.025**, two-sided, pass only
+with K1 higher; OPEN 3 = read ONCE in the SAME command as the frozen look 2 (`r1L_read`, tranches 1,2),
+so neither is chosen on the other. Judged on seeds 1431-1440 ONLY; one look, no extension; Test B is
+NOT run. OPEN 4 as ruled: B's keep is K1 in every branch (BY VERDICT if either primary differs, else
+BY RECORD + J30 + J32). OPEN 5 printed, decides nothing. Reader: `experiments/forge/r1L_late_read.py`.
+(Draft status, kept for history: DRAFT 2026-12-02 UTC by lane `forge` (ORDERS J18, ruling 148).)
 Ruling 148: "THE SECOND PRIMARY ITSELF IS HELD FOR THE SITTING." This text exists so the
 sitting can rule with a design in front of it; it may change any term. After a freeze no
 term moves. Until then nothing of tranche 2 is read — no `r1L_read`, no `r1L_beside`, no
