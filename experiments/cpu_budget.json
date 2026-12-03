@@ -2585,9 +2585,9 @@
         "detached:launch_twin.log": 7.63,
         "detached:ld_watcher_probe.log": 0.18,
         "detached:wait.log": 40.97,
-        "detached:wait2.log": 49.23
+        "detached:wait2.log": 66.37
       },
-      "used_s": 6045.26
+      "used_s": 6062.4
     }
   },
   "last_child_s": {
