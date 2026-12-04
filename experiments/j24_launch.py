@@ -65,6 +65,12 @@ VARIANTS = {
     "race": {"prereg": "docs/research/prereg/eye_race.md", "arms": jc.ER_ONLY,
              "out": Path("/data/jack-logs/j38/race/chains"), "tag": "er",
              "timing": Path("/data/jack-logs/j38/race/timing_kernel.json")},
+    # J38 OPEN 5 DRAFT (prereg/eye_spread_probe.md): the race's holder H-bins16 on
+    # 3291-3295 + F-blind on 3291 (ersp_pack, 2 units of 3), 500k, own folder.
+    # Same arms/world as "race"; seeds disjoint from the race's, so no peek.
+    "spread": {"prereg": "docs/research/prereg/eye_spread_probe.md", "arms": jc.ER_ONLY,
+               "out": Path("/data/jack-logs/j38/spread/chains"), "tag": "ersp",
+               "timing": Path("/data/jack-logs/j38/race/timing_kernel.json")},
 }
 
 
@@ -91,6 +97,15 @@ def er_pack() -> dict:
     return {i + 1: u for i, u in enumerate(units)}
 
 
+def ersp_pack() -> dict:
+    """{unit: [(arm, seed), ...]} — holder on 3291-3295 then the blind floor on
+    3291, three a unit in order -> 2 units."""
+    from experiments.pilot_b2 import ERSP_FLOOR_SEEDS, ERSP_SEEDS
+    flat = ([("H-bins16", s) for s in ERSP_SEEDS]
+            + [("F-blind", s) for s in ERSP_FLOOR_SEEDS])
+    return {i // 3 + 1: flat[i:i + 3] for i in range(0, len(flat), 3)}
+
+
 PACK = None          # {unit: cells} for a packed variant; None = one seed's ARMS a kernel
 RUN_T = None         # the variant's decisions a cell; None = pilot_b2.J24_T
 
@@ -110,6 +125,10 @@ def set_variant(name: str) -> None:
     elif name == "race":
         from experiments.pilot_b2 import ER_T
         PACK, RUN_T = er_pack(), ER_T
+        SEEDS = tuple(sorted(PACK))
+    elif name == "spread":
+        from experiments.pilot_b2 import ER_T
+        PACK, RUN_T = ersp_pack(), ER_T
         SEEDS = tuple(sorted(PACK))
     elif name == "memfloor":
         from experiments.pilot_b2 import MF_SEEDS, MF_T
@@ -439,8 +458,8 @@ def export_race(units=None) -> list:
     """race variant: every assembled unit raw file -> OUT/cells/er_<arm>_s<seed>.json
     (`jc.er_cell`, the reader's contract). Writes a cell once; a unit not home is
     skipped (the reader refuses a missing cell, it is never invented)."""
-    if TAG != "er":
-        raise rr.Refused("j24_launch: export is the race variant's (--variant race)")
+    if TAG not in ("er", "ersp"):
+        raise rr.Refused("j24_launch: export is the race/spread variants' (--variant race|spread)")
     out, wrote = OUT / "cells", []
     out.mkdir(parents=True, exist_ok=True)
     for u in units or list(SEEDS):

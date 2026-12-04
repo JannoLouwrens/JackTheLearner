@@ -304,6 +304,52 @@ def test_race_variant_packs_55_cells_at_500k_refuses_the_draft_and_exports():
     assert (jl.PREREG, jl.ARMS, jl.OUT, jl.SEGS, jl.TAG, jl.SEEDS, jl.PACK, jl.RUN_T) == j24
 
 
+
+def test_spread_variant_packs_6_cells_off_the_race_seeds_and_refuses_the_draft():
+    """J38 OPEN 5: --variant spread = the race's holder on 3291-3295 + F-blind on
+    3291, 2 units of 3, 500k, own folder and tag; no seed the race runs (no peek);
+    refuses a draft; exports the race's cell contract; back to j24 restores."""
+    import json
+    from experiments.pilot_b2 import PILOT_ER_ARMS
+    from experiments import eye_race_read as ER
+    j24 = (jl.PREREG, jl.ARMS, jl.OUT, jl.SEGS, jl.TAG, jl.SEEDS, jl.PACK, jl.RUN_T)
+    try:
+        jl.set_variant("spread")
+        assert jl.PREREG == "docs/research/prereg/eye_spread_probe.md"
+        assert not jl.frozen(jl.prereg_at(HEAD)), "the probe is a DRAFT at HEAD"
+        assert refused(lambda: jl.job_body(1, HEAD)), "no probe job on the real draft"
+        assert refused(lambda: with_prereg(DRAFT, lambda: jl.job_body(1, HEAD)))
+        assert jl.SEEDS == (1, 2) and [len(jl.cells(u)) for u in jl.SEEDS] == [3, 3]
+        flat = [c for u in jl.SEEDS for c in jl.cells(u)]
+        assert sorted(flat) == sorted([("H-bins16", s) for s in range(3291, 3296)]
+                                      + [("F-blind", 3291)])
+        assert all(a in PILOT_ER_ARMS for a, _ in flat), "the race's own arms, unchanged"
+        assert not {s for _, s in flat} & (set(ER.ALL_SEEDS) | {3299}), "a race seed = a peek"
+        assert jl.RUN_T == 500000 and jl.TAG == "ersp"
+        b = with_prereg(FROZEN, lambda: jl.job_body(2, HEAD))
+        ast.parse(b)
+        assert repr(jl.cells(2)) in b and "'ersp'" in b and "500000" in b
+        assert jl.raw_file(2) == Path("/data/jack-logs/j38/spread/chains/ersp_s2.json")
+        real = (jl.OUT, jl.SEGS)
+        with tempfile.TemporaryDirectory() as t:
+            _dirs(t)
+            race = {"meals": 12, "late_meals": 9, "meal_steps": 12, "meal_steps_alive": 12,
+                    "relocated": 12, "eats_on_death": 0, "late_from": 250000, "windows": {}}
+            whole = {"T": 500000, "decisions": 500000, "rc": 0, "race": race,
+                     "hindsight": None, "lives": []}
+            raw = {"pin": HEAD, "kernel": {"job_id": ["u/k0"]}, "cells": {
+                f"{a}_s{s}": dict(whole, pilot_arm=a, seed=s) for a, s in jl.cells(2)}}
+            jl.raw_file(2).write_text(json.dumps(raw))
+            assert sorted(jl.export_race()) == sorted(
+                f"er_{a}_s{s}.json" for a, s in jl.cells(2))
+            got = json.loads((Path(t) / "cells" / "er_F-blind_s3291.json").read_text())
+            assert got["complete"] is True and abs(got["late_rate"] - 0.036) < 1e-12
+        jl.OUT, jl.SEGS = real
+    finally:
+        jl.set_variant("j24")
+    assert (jl.PREREG, jl.ARMS, jl.OUT, jl.SEGS, jl.TAG, jl.SEEDS, jl.PACK, jl.RUN_T) == j24
+
+
 def _j32_cell(arm, seed, cut):
     """A record shaped like J32's real ones: arm "b" (the brain), the cell's arm in pilot_arm."""
     return {"arm": "b", "pilot_arm": arm, "seed": seed, "lives": [1],

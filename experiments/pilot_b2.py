@@ -631,6 +631,11 @@ PILOT_MF_ARMS = {"MF-bins16": dict(PILOT_B20_ARMS["B20-bins16"],
 ER_T = 500_000
 ER_SEEDS = tuple(range(3201, 3221))          # main arms H-bins16, C-hind
 ER_TWIN_SEEDS = tuple(range(3201, 3206))     # T-randlit, T-noext, F-blind
+# J38 OPEN 5 spread probe DRAFT (prereg/eye_spread_probe.md): the holder alone
+# on 3291-3295 (outside the race's 3201-3220 and the timing smoke 3299, so no
+# race seed is peeked) + one blind floor on 3291. Same arms, same 500k.
+ERSP_SEEDS = tuple(range(3291, 3296))
+ERSP_FLOOR_SEEDS = (3291,)
 _ER_BASE = dict(PILOT_B20_ARMS["B20-bins16"], param_resets=list(J24K1_RESETS),
                 relocate_after_meal=True)
 PILOT_ER_ARMS = {
