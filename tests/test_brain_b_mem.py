@@ -115,8 +115,84 @@ def test_deadline_cut_is_bit_equal():
         pass
 
 
+
+
+def _life_episode(b, env, random):
+    """Drive one PendulumV episode through Life, consuming b.rng exactly as rollout does."""
+    from experiments.brain_b_mem import Life
+    o, _ = env.reset(seed=int(b.rng.integers(2**31)))
+    life = Life(b, o, random=random)
+    for _ in range(b.c["ep_len"]):
+        a = life.act()
+        o, r, te, tr, _ = env.step(a)
+        life.observe(a, r, o, te)
+        if te or tr:
+            break
+    return life.end()
+
+
+def test_life_equals_rollout_bit_for_bit():
+    """J31 (2): stepping a life one decision at a time stores exactly what rollout stores
+    (pa/r/o/a/d and both stored LSTM states), random and policy episodes, chunked."""
+    import torch
+    from experiments.brain_b_mem import BrainBMem, PendulumV, CFG
+    c = dict(CFG, chunk=(64, 32), ep_len=120)
+    b1, b2 = BrainBMem(5, c), None
+    e1 = PendulumV()
+    for rnd in (True, False):
+        b1.rollout(e1, random=rnd)
+    b1.update()                          # torch's RNG is global: update before b2 reseeds it
+    p1 = [p.detach().clone() for p in b1.actor.parameters()]
+    b2 = BrainBMem(5, c); e2 = PendulumV()
+    for rnd in (True, False):
+        ret, n, keep = _life_episode(b2, e2, rnd)
+        assert keep and n == 120
+    assert len(b1.eps) == len(b2.eps) == 2
+    for x, y in zip(b1.eps, b2.eps):
+        for k in ("pa", "r", "o", "a", "d"):
+            assert x[k].shape == y[k].shape and torch.equal(x[k], y[k]), k
+        for k in ("ha", "hc"):
+            for j in (0, 1):
+                assert torch.equal(x[k][j], y[k][j]), (k, j)
+    b2.update()
+    for p, q in zip(p1, b2.actor.parameters()):
+        assert torch.equal(p, q)
+
+
+def test_life_in_his_shape_and_short_life_skipped():
+    """od 122 / ad 8 (S2-B's world): a life >= L is stored and a chunked update runs; a life
+    shorter than L is skipped and counted; act/observe out of order is refused."""
+    import numpy as np
+    from experiments.brain_b_mem import BrainBMem, Life, CFG
+    c = dict(CFG, chunk=(16, 8), batch=4)
+    b = BrainBMem(0, c, od=122, ad=8)
+    rng = np.random.default_rng(0)
+    for n, rnd in ((40, True), (10, False), (30, False)):
+        life = Life(b, rng.normal(size=122))
+        for t in range(n):
+            a = life.act()
+            assert a.shape == (8,) and np.all(np.abs(a) <= 1)
+            life.observe(a, float(rng.normal()), rng.normal(size=122), t == n - 1)
+        life.end()
+    assert len(b.eps) == 2 and b.skipped_lives == 1
+    assert b.eps[0]["o"].shape == (41, 1, 122) and b.eps[0]["a"].shape == (40, 1, 8)
+    assert b.eps[1]["ha"][0].shape == (31, 128)
+    assert b.update() == 8
+    life = Life(b, rng.normal(size=122))
+    def refused(f):
+        try:
+            f()
+        except RuntimeError:
+            return True
+        return False
+    assert refused(lambda: life.observe(np.zeros(8, np.float32), 0.0, rng.normal(size=122), False))
+    life.act()
+    assert refused(life.act) and refused(life.end)
+
+
 if __name__ == "__main__":
     for f in [test_obs_is_velocity_only, test_separate_encoders_and_update_moves_both, test_policy_rollout_bounded,
               test_run_loop_schedule_matches_theirs, test_b7_score_window,
-              test_carry_is_bit_equal, test_deadline_cut_is_bit_equal]:
+              test_carry_is_bit_equal, test_deadline_cut_is_bit_equal,
+              test_life_equals_rollout_bit_for_bit, test_life_in_his_shape_and_short_life_skipped]:
         f(); print("PASS", f.__name__)

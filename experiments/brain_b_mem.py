@@ -146,9 +146,12 @@ class Actor(nn.Module):
 
 
 class BrainBMem:
-    def __init__(self, seed=0, c=CFG):
+    def __init__(self, seed=0, c=CFG, od=1, ad=1):
+        """od / ad default to PendulumV's 1 / 1 (B-7 and B-7c unchanged); his world passes
+        its own (S2-B: od 122, ad 8) and steps through `Life`, one decision at a time."""
         torch.manual_seed(seed); self.rng = np.random.default_rng(seed); self.c = c
-        od, ad = 1, 1
+        self.od, self.ad = int(od), int(ad)
+        od, ad = self.od, self.ad
         self.actor, self.critic, self.critic_t = Actor(od, ad, c), Critic(od, ad, c), Critic(od, ad, c)
         self.critic_t.load_state_dict(self.critic.state_dict())
         self.log_alpha = torch.zeros(1, requires_grad=True); self.target_ent = -float(ad)
@@ -276,6 +279,80 @@ class BrainBMem:
                 ep["hc"] = tuple(torch.cat([x[j].view(1, -1) for x in hs_c], 0) for j in (0, 1))
             self.eps.append(ep)
         return ret, len(aa)
+
+
+class Life:
+    """One life of his, stepped one decision at a time (J31 (2), stage 2's B-mem arm).
+    `rollout` runs a whole Pendulum episode inside one call; his world is driven by its own
+    loop (one decision a step, a life = an episode, lives carried across Kaggle sessions), so
+    the same buffers `rollout` builds are filled here step by step:
+        life = Life(brain, o0); a = life.act(); life.observe(a, r, o, terminated) ... life.end()
+    The stored states follow `rollout`'s convention exactly (hs[t] = state BEFORE input t; the
+    actor's stored state is its acting state). `end()` appends the life to the replay as one
+    episode, unless it is shorter than the chunk window L — such a life is SKIPPED (counted in
+    `brain.skipped_lives`), a setting stage 2's draft lists (a window never pads)."""
+
+    def __init__(self, brain, o0, random=False, deterministic=False, learn=True):
+        self.b, self.random, self.det, self.learn = brain, random, deterministic, learn
+        z1 = lambda n: np.zeros(n, np.float32)
+        self.pa, self.rr, self.oo = [z1(brain.ad)], [z1(1)], [np.asarray(o0, np.float32)]
+        self.aa, self.dd, self.h, self.ret, self.closed = [], [], None, 0.0, False
+        self._pending = None
+        self.store = learn and bool(brain.c.get("chunk"))
+        if self.store:
+            z = lambda: torch.zeros(1, 1, brain.c["rnn"])
+            self.hs_a, self.hs_c = [(z(), z())], [(z(), z())]
+
+    def _x(self):
+        return [torch.as_tensor(v).view(1, 1, -1) for v in (self.pa[-1], self.rr[-1], self.oo[-1])]
+
+    def act(self):
+        if self.closed or self._pending is not None:
+            raise RuntimeError("Life.act: one act per observation, and none after end()")
+        b = self.b
+        if self.store:
+            with torch.no_grad():
+                self.hs_c.append(b.critic.enc(*self._x(), self.hs_c[-1])[1])
+                if self.random:
+                    self.hs_a.append(b.actor.enc(*self._x(), self.hs_a[-1])[1])
+        if self.random:
+            a = b.rng.uniform(-1, 1, b.ad).astype(np.float32)
+        else:
+            with torch.no_grad():
+                at, _, self.h = b.actor(*self._x(), h=self.h, deterministic=self.det)
+            a = at.view(-1).numpy()
+            if self.store:
+                self.hs_a.append(self.h)
+        self._pending = a
+        return a
+
+    def observe(self, a, r, o, terminated):
+        if self.closed or self._pending is None or a is not self._pending:
+            raise RuntimeError("Life.observe: must follow act() with the action it returned")
+        self._pending = None
+        self.ret += float(r)
+        self.pa.append(a); self.rr.append(np.array([r], np.float32))
+        self.oo.append(np.asarray(o, np.float32)); self.aa.append(a)
+        self.dd.append(np.array([float(terminated)], np.float32))
+
+    def end(self):
+        """Close the life; returns (return, decisions, stored?)."""
+        if self._pending is not None:
+            raise RuntimeError("Life.end: an act() has no observe()")
+        self.closed = True
+        b, n = self.b, len(self.aa)
+        L = (b.c.get("chunk") or (0, 0))[0]
+        keep = self.learn and n > 0 and n >= L
+        if keep:
+            T = lambda X: torch.as_tensor(np.stack(X)).unsqueeze(1)
+            ep = dict(pa=T(self.pa), r=T(self.rr), o=T(self.oo), a=T(self.aa), d=T(self.dd))
+            if self.store:
+                ep["ha"] = tuple(torch.cat([x[j].view(1, -1) for x in self.hs_a], 0) for j in (0, 1))
+                ep["hc"] = tuple(torch.cat([x[j].view(1, -1) for x in self.hs_c], 0) for j in (0, 1))
+            b.eps.append(ep)
+        elif self.learn:
+            b.skipped_lives = getattr(b, "skipped_lives", 0) + 1
+        return self.ret, n, keep
 
 
 def timing(seed, updates):
