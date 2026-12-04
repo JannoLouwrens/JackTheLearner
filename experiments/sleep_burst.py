@@ -30,6 +30,11 @@ Kill (declared in docs/LAB.md before the run): sleep1000's 5-seed final mean
 worse than even's by > 50, or its lived mean worse by > 15 % of even's.
 VOID if ctrl's lived mean > -1000.
 
+Bet 1 (12-03, seeds 0-4, judge sleep1000): DEAD by its rule, lived -337.3 vs
+even -292.3 (bar -336.1); final -171.8 vs -161.2 (bar 50).
+Bet 2 (12-04, declared before the run): judge sleep200 on FRESH seeds 5-9,
+same two bars, same VOID rule (arms even,sleep200,ctrl; --judge sleep200).
+
 Run:  nice -n 19 /data/venvs/jack-std/bin/python -m experiments.sleep_burst
           --out /data/jack-logs/lab/sleep_burst --workers 3
 """
@@ -110,7 +115,7 @@ def _job(a_s):
     return r
 
 
-def summarise(rows: list) -> dict:
+def summarise(rows: list, judge: str = "sleep1000") -> dict:
     import statistics as st
     out = {}
     for arm in ARMS:
@@ -124,8 +129,9 @@ def summarise(rows: list) -> dict:
                     "final": round(st.mean(fn), 1),
                     "final_sd": round(st.pstdev(fn), 1),
                     "updates": [r["updates"] for r in rs]}
-    if "even" in out and "sleep1000" in out and "ctrl" in out:
-        e, s, c = out["even"], out["sleep1000"], out["ctrl"]
+    if "even" in out and judge in out and "ctrl" in out:
+        e, s, c = out["even"], out[judge], out["ctrl"]
+        out["judged_arm"] = judge
         void = c["lived"] > -1000
         dead = (e["final"] - s["final"] > 50) or \
                (s["lived"] < e["lived"] - 0.15 * abs(e["lived"]))
@@ -139,6 +145,8 @@ def main(argv=None):
     ap.add_argument("--workers", type=int, default=3)
     ap.add_argument("--arms", default=",".join(ARMS))
     ap.add_argument("--seeds", default=",".join(map(str, SEEDS)))
+    ap.add_argument("--judge", default="sleep1000",
+                    help="arm the kill rule reads (bet 2, 12-04: sleep200)")
     a = ap.parse_args(argv)
     Path(a.out).mkdir(parents=True, exist_ok=True)
     jobs = [(arm, int(s), a.out) for s in a.seeds.split(",")
@@ -146,7 +154,7 @@ def main(argv=None):
     os.nice(0)
     with ProcessPoolExecutor(max_workers=min(3, a.workers)) as ex:
         rows = list(ex.map(_job, jobs))
-    summ = summarise(rows)
+    summ = summarise(rows, a.judge)
     (Path(a.out) / "summary.json").write_text(json.dumps(summ, indent=1))
     print(json.dumps(summ, indent=1))
 

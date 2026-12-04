@@ -94,3 +94,16 @@ Folded 2026-11-12 23:40 (was 20 KB): full text of every entry is in git
   (1 preprint) bursts win only with dropout; deployment-efficient RL
   (Matsushima 2021) — plain SAC with few policy updates does badly; no
   day-length equal-update number published. Budget: ~1 CPU-h, reachable.
+  **DEAD BY ITS RULE by 1.2 points** (5 seeds, `sleep_burst.py`, logs
+  `/data/jack-logs/lab/sleep_burst`): sleep1000 lived −337.3 vs even −292.3
+  (bar −336.1); final −171.8 vs −161.2 (bar 50, held). Ctrl −1230 (failed as
+  required). Beside, unjudged: sleep200 lived −298.9 / final −141.6;
+  sleep4000 lived −471.1 / final −140.6. What he KNOWS after the nights is
+  unhurt at every night length; the cost is waking on a stale policy, mostly
+  early (first 20 lives −949 vs −782; last 50 −189 vs −179). Philosophy 3, 4.
+- 12-04 · **One night per life** (Consolidation; same file, `--judge
+  sleep200`). Bet: a night after EVERY life (200 decisions, 200 updates) costs
+  nothing awake. Seen only on bet 1's seeds, so judged on FRESH seeds 5–9,
+  arms even / sleep200 / ctrl. Kill, declared before the run: sleep200 final
+  worse than even's by > 50, or lived worse by > 15 %; VOID if ctrl lives
+  above −1000. Prior: as above; Pendulum only, not his world.
