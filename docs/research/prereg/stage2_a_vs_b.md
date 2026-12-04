@@ -429,3 +429,19 @@ block. The freeze stays a sitting's (ruling 168).
 - **Not yet packed:** the floors (`B-lr0` ×3, `B-shuffled` ×5) and `B-mem`
   (needs the in-world carried runner, J31 (2) finding). OPEN S11: which floors
   ride stage 2's B chains (default: both, packed after S2-B's 7 units).
+
+### J31 (2), 12-04 14:45 — B-mem's in-world runner: its settings off the published recipe (DRAFT; ruling 168)
+
+`experiments/s2_mem.run_mem_cell` (`23a3d424`) lives B-mem (LSTM-128, chunk 64,32,
+B-7c's reproduced build) in S2-B's own world, carried bit for bit across cuts.
+Every setting that differs from pomdp-baselines' train loop (what B-7/B-7c reproduced):
+
+| # | open line | proposed default | reason |
+|---|---|---|---|
+| S12 | observation normaliser: S2-B runs VecNormalize (clip 10); the recipe and `run_mem_cell` have none | **each arm its own recipe** (B-mem un-normalised) | the reproduced B-7c build has none; adding one is an unreproduced change. Same-normaliser is the other reading — a sitting's choice, it moves an arm's terms |
+| S13 | update cadence: recipe = 1.0 update a step, in a block after each episode; ours = 1 a decision after warmup | **per decision** (S2-B's sbx train_freq 1) | a life is 10^3–10^4 decisions, not a 200-step episode; a block after each life would starve early learning |
+| S14 | warmup in decisions (recipe: init_eps random episodes) | **5,000 random decisions** (S2-B's `learning_starts` class) | a life has no fixed length; counted in decisions as B's are |
+| S15 | lives shorter than the window L = 64 (first 32 burn-in) are skipped, counted (`skipped_lives`) | **skip + count, reported beside the read** | a window never pads (B-7c's build); the count makes the loss visible |
+| S16 | K1 for B-mem: actor, critic, target + their Adams re-init at S2-B's reset decisions; replay (stale LSTM states, burn-in refreshes) and temperature kept | **as written** — B's keep is K1 BY VERDICT (J18) | sbx's `param_resets` keeps replay and temperature; B-mem takes B's keep so the race tests memory, not reset policy |
+
+The per-cell price of B-mem (box timing, below) is the next line of this section.
