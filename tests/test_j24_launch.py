@@ -316,9 +316,11 @@ def test_spread_variant_packs_6_cells_off_the_race_seeds_and_refuses_the_draft()
     try:
         jl.set_variant("spread")
         assert jl.PREREG == "docs/research/prereg/eye_spread_probe.md"
-        assert not jl.frozen(jl.prereg_at(HEAD)), "the probe is a DRAFT at HEAD"
-        assert refused(lambda: jl.job_body(1, HEAD)), "no probe job on the real draft"
-        assert refused(lambda: with_prereg(DRAFT, lambda: jl.job_body(1, HEAD)))
+        # 12-04: the probe was FROZEN at 95a440cb (ruling 164), so HEAD is no longer
+        # a draft; the draft refusal is still planted via with_prereg(DRAFT).
+        assert jl.frozen(jl.prereg_at(HEAD)), "the probe is FROZEN at HEAD (ruling 164)"
+        assert refused(lambda: with_prereg(DRAFT, lambda: jl.job_body(1, HEAD))), \
+            "no probe job on a draft"
         assert jl.SEEDS == (1, 2) and [len(jl.cells(u)) for u in jl.SEEDS] == [3, 3]
         flat = [c for u in jl.SEEDS for c in jl.cells(u)]
         assert sorted(flat) == sorted([("H-bins16", s) for s in range(3291, 3296)]
@@ -344,6 +346,18 @@ def test_spread_variant_packs_6_cells_off_the_race_seeds_and_refuses_the_draft()
                 f"er_{a}_s{s}.json" for a, s in jl.cells(2))
             got = json.loads((Path(t) / "cells" / "er_F-blind_s3291.json").read_text())
             assert got["complete"] is True and abs(got["late_rate"] - 0.036) < 1e-12
+            # the seam the real read crosses: export's cells -> eye_spread_read's loader.
+            # Unit 1 not home -> its 3 holder seeds are LOST, never filled.
+            from experiments import eye_spread_read as SR
+            loaded = SR.load(Path(t) / "cells")
+            assert set(loaded) == {"H-bins16", "F-blind"}
+            assert set(loaded["H-bins16"]) == {3294, 3295} and set(loaded["F-blind"]) == {3291}
+            v = SR.judge(loaded)
+            assert sorted(v["lost"]) == [f"H-bins16/s{s}" for s in (3291, 3292, 3293)]
+            assert v["outcome"] == "TAKE_1M_OR_RETURN", v["outcome"]   # 2 home seeds tie F: 0 > 2F
+            assert v["learnability"]["above_2F_of_5"] == 0
+            assert all(r["relocations"] == r["meal_steps_alive"] for r in v["rows"] if not r.get("LOST"))
+            assert v["spread"]["holder_n"] == 2 and v["spread"]["cv"] == 0.0
         jl.OUT, jl.SEGS = real
     finally:
         jl.set_variant("j24")
