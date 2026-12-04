@@ -257,6 +257,18 @@ def carry_name(arm: str, seed: int) -> str:
     return f"j24carry_{arm}_s{seed}"
 
 
+S2_MEM_CARRY_NEEDS = ("brain.pt", "world.pkl", "carry.json")   # s2_mem._save's files
+
+
+def carry_whole(arm: str, d) -> bool:
+    """Is `d` a whole carry FOR THIS ARM? B-mem's runner (s2_mem) saves its own
+    three files, not sbx's CARRY_NEEDS — read by r1's rule alone, every B-mem
+    carry looked broken and a chain could never resume it (J31, 12-04)."""
+    if arm == "S2-Bmem":
+        return d is not None and all((Path(d) / n).is_file() for n in S2_MEM_CARRY_NEEDS)
+    return rr.carry_whole(d)
+
+
 def _learner_kw(c: dict) -> dict:
     """run_pilot_cell's kwargs for run_b, for a learner arm (same order, same keys)."""
     kw = {} if c["lr"] is None else {"lr": c["lr"]}

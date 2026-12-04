@@ -96,6 +96,24 @@ def test_chain_cell_deadline_cut_resume_equals_whole_and_reads_as_bmem():
             cut = sm.run_mem_cell_carried(SEED, T, carry_dir=f"{d}/s1", deadline=25.0,
                                           clock=clock_from([0]), **kw)
             assert cut["cut"] and cut["decisions"] == 220 and cut["carry"].endswith("S2-Bmem_s7"), cut
+            # 12-04: the chain's find_carry read every carry by r1's sbx file list, so a
+            # real B-mem carry looked broken and segment 2 could never be seated.
+            import shutil
+            from experiments import j24_launch as jl
+            from experiments.forge import r1_run as rr
+            assert cut["carry"] == jc.carry_name("S2-Bmem", SEED)
+            assert jc.carry_whole("S2-Bmem", f"{d}/s1"), "B-mem's own carry reads whole"
+            assert not rr.carry_whole(f"{d}/s1"), "r1's sbx rule cannot see it (the gap)"
+            home = Path(d) / "root" / "k1" / cut["carry"]
+            shutil.copytree(f"{d}/s1", home)
+            assert jl.find_carry(Path(d) / "root", "S2-Bmem", SEED) == home
+            (home / "brain.pt").unlink()                         # planted: a torn carry
+            assert not jc.carry_whole("S2-Bmem", home)
+            try:
+                jl.find_carry(Path(d) / "root", "S2-Bmem", SEED)
+                raise AssertionError("a torn B-mem carry was found whole")
+            except rr.Refused:
+                pass
             fresh = sm._fresh
 
             def no_fresh(*a, **k):                # a resume that silently restarted would

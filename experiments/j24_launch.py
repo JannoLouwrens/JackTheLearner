@@ -78,6 +78,13 @@ VARIANTS = {
     "stage2": {"prereg": "docs/research/prereg/stage2_a_vs_b.md", "arms": jc.S2_ONLY,
                "out": Path("/data/jack-logs/stage2/chains"), "tag": "s2",
                "timing": Path("/data/jack-logs/pilot_b20/timing_kernel.json")},
+    # J31 (2) DRAFT (same prereg; ruling 168): stage 2's memory arm S2-Bmem on S2-B's
+    # own seeds 3001-3021 at S2-B's 1M (s2m_pack, 3 a unit -> 7 units), own folder.
+    # Its SIZE is OPEN S17 (GPU / ratio / n / life): this variant is the draft's
+    # terms as written, and every job refuses until a sitting stamps the rule.
+    "stage2mem": {"prereg": "docs/research/prereg/stage2_a_vs_b.md", "arms": ("S2-Bmem",),
+                  "out": Path("/data/jack-logs/stage2mem/chains"), "tag": "s2m",
+                  "timing": Path("/data/jack-logs/j31/memtime/timing_kernel.json")},
 }
 
 
@@ -123,6 +130,14 @@ def s2_pack() -> dict:
     return {i // 3 + 1: flat[i:i + 3] for i in range(0, len(flat), 3)}
 
 
+def s2m_pack() -> dict:
+    """{unit: [(arm, seed), ...]} — B-mem on S2-B's seeds 3001-3021 in order, 3 a
+    unit -> 7 units. Same seeds as B, so B vs B-mem is paired by world seed."""
+    from experiments.pilot_b2 import S2_SEEDS
+    flat = [("S2-Bmem", s) for s in S2_SEEDS]
+    return {i // 3 + 1: flat[i:i + 3] for i in range(0, len(flat), 3)}
+
+
 PACK = None          # {unit: cells} for a packed variant; None = one seed's ARMS a kernel
 RUN_T = None         # the variant's decisions a cell; None = pilot_b2.J24_T
 
@@ -150,6 +165,10 @@ def set_variant(name: str) -> None:
     elif name == "stage2":
         from experiments.pilot_b2 import S2_T
         PACK, RUN_T = s2_pack(), S2_T
+        SEEDS = tuple(sorted(PACK))
+    elif name == "stage2mem":
+        from experiments.pilot_b2 import S2_T
+        PACK, RUN_T = s2m_pack(), S2_T
         SEEDS = tuple(sorted(PACK))
     elif name == "memfloor":
         from experiments.pilot_b2 import MF_SEEDS, MF_T
@@ -190,7 +209,7 @@ def find_carry(root, arm: str, seed: int) -> Path:
     """The ONE whole J24 carry for (arm, seed) under `root`; none or two -> Refused."""
     name = jc.carry_name(arm, seed)
     hits = sorted(Path(d) for d, _dirs, _f in os.walk(root)
-                  if Path(d).name == name and rr.carry_whole(d))
+                  if Path(d).name == name and jc.carry_whole(arm, d))
     if len(hits) != 1:
         raise rr.Refused(f"j24_launch: {len(hits)} whole carries named {name} under "
                          f"{root}: {[str(h) for h in hits]}")
@@ -507,8 +526,8 @@ def export_s2(units=None) -> list:
     (`jc.s2_cell`, stage2_read's contract; `python -m experiments.stage2_read OUT/cells LOOK`).
     Writes a cell once; a unit not home is skipped (the reader refuses a missing
     run — it is never invented)."""
-    if TAG != "s2":
-        raise rr.Refused("j24_launch: export_s2 is the stage2 variant's (--variant stage2)")
+    if TAG not in ("s2", "s2m"):
+        raise rr.Refused("j24_launch: export_s2 is the stage2 variants' (--variant stage2|stage2mem)")
     out, wrote = OUT / "cells", []
     out.mkdir(parents=True, exist_ok=True)
     for u in units or list(SEEDS):
@@ -613,7 +632,7 @@ def main(argv):
             except rr.Refused as e:
                 print(f"s{sd}: refused: {e}", flush=True)
     elif a.cmd == "export":
-        print("wrote", (export_s2 if TAG == "s2" else export_race)(a.seeds), flush=True)
+        print("wrote", (export_s2 if TAG in ("s2", "s2m") else export_race)(a.seeds), flush=True)
     elif a.cmd == "timing":
         timing(a.pin, a.T or TIMING_T)
 

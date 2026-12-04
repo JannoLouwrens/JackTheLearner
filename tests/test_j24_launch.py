@@ -543,6 +543,29 @@ def test_stage2_export_writes_the_readers_contract_and_the_reader_reads_it():
     assert (jl.PREREG, jl.ARMS, jl.OUT, jl.SEGS, jl.TAG, jl.SEEDS, jl.PACK, jl.RUN_T) == j24
 
 
+def test_stage2mem_variant_packs_bmem_on_bs_seeds_at_1m_and_refuses_the_draft():
+    """J31 (2): --variant stage2mem = B-mem (S2-Bmem) on S2-B's own seeds
+    3001-3021, 3 a unit -> 7 units, 1M, own folder; the draft refuses every job
+    (ruling 168); export writes stage2_read's s2_B-mem_s<seed> files."""
+    j24 = (jl.PREREG, jl.ARMS, jl.OUT, jl.SEGS, jl.TAG, jl.SEEDS, jl.PACK, jl.RUN_T)
+    try:
+        jl.set_variant("stage2mem")
+        assert jl.PREREG == "docs/research/prereg/stage2_a_vs_b.md"
+        assert refused(lambda: jl.job_body(1, HEAD)), "no B-mem job on the real draft"
+        assert jl.SEEDS == tuple(range(1, 8)) and jl.RUN_T == 1_000_000 and jl.TAG == "s2m"
+        flat = [cc for u in jl.SEEDS for cc in jl.cells(u)]
+        assert flat == [("S2-Bmem", s) for s in range(3001, 3022)], "paired with S2-B's seeds"
+        assert jl.OUT != Path("/data/jack-logs/stage2/chains"), "own folder, never B's"
+        assert jc.S2_READER_ARM["S2-Bmem"] == "B-mem"
+        assert refused(lambda: jl.cells(8))
+        b = with_prereg(FROZEN, lambda: jl.job_body(2, HEAD))
+        ast.parse(b)
+        assert repr(jl.cells(2)) in b and "'s2m'" in b and "1000000" in b
+    finally:
+        jl.set_variant("j24")
+    assert (jl.PREREG, jl.ARMS, jl.OUT, jl.SEGS, jl.TAG, jl.SEEDS, jl.PACK, jl.RUN_T) == j24
+
+
 if __name__ == "__main__":
     for k, v in list(globals().items()):
         if k.startswith("test_"):

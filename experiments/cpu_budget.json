@@ -2678,7 +2678,7 @@
         "detached:chain_er2.log": 274.14,
         "detached:chain_er3.log": 273.33,
         "detached:chain_er4.log": 273.3,
-        "detached:chain_er5.log": 262.95,
+        "detached:chain_er5.log": 274.83,
         "detached:chain_ersp1.log": 911.71,
         "detached:chain_ersp2.log": 633.54,
         "detached:r1L_g2-1.log": 326.19,
@@ -2687,9 +2687,9 @@
         "detached:run.log": 20.21,
         "detached:run2.log": 379.78,
         "detached:s17_w48.log": 0.9,
-        "detached:w49.log": 74.6
+        "detached:w49.log": 75.5
       },
-      "used_s": 9253.0
+      "used_s": 9265.78
     }
   },
   "last_child_s": {
