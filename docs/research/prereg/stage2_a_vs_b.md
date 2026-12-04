@@ -382,9 +382,11 @@ block. The freeze stays a sitting's (ruling 168).
   and n 21 was computed for it. Proposed for the freeze (a sitting's to stamp).
 
 **Still waiting on a read (no default needed — the read decides):**
-- **Row 4 — B's keep setting.** Today: **K1 BY RECORD + J30 + J32.** J18's
-  look 2 / Test A (all 20 runs, in flight) either makes it K1 BY VERDICT or
-  leaves it BY RECORD; either way the race's `B` = K1 (J18 "EITHER WAY").
+- **Row 4 — B's keep setting: ANSWERED 12-04 12:45 — B's keep: K1, BY
+  VERDICT.** J18 read once (`r1L_late_read`, all 20 runs): log-rank look 2
+  NOT_DISTINGUISHED (p2 0.5912), Test A A_DIFFERS_LATE — K1 keeps eating late
+  on 10/10 seeds (0.86–0.97), plain B on 0/10 (0.00), Boschloo p < 0.0001.
+  The race's `B` = K1 (FORGE.md 12-04; KNOWN_ANSWERS r1L look 2 row).
 - **Gate 2 — A reproduced.** J37 (A2-off, 811.4 band 752.6–870.2 @200K):
   s30, s31 home whole, s32 seats Sat 12-05 00:05Z. In band → gate 2 met. Miss
   → the draft's "A not cleared" clause governs, and stage 2 is B vs B-mem

@@ -81,6 +81,28 @@ check #13 books: {'K1': 10, 'E-food': 10, 'K2': 10, 'E-food-lr0': 2}  crossed: {
 
 Note: Measured after the read from the same records, NOT by the reader: K1 and the baseline cross at the identical decision on 9 of 10 seeds (20,560-47,411), all before K1's first reset at 50,000, when the paired runs are still the same program; only s1428 differs (K1 71,263, baseline never). The primary therefore measures 'learns to eat once', which the baseline also does before forgetting (late rate 0.000). Ruling 148: tranche 2 runs as frozen and is NOT read until the sitting rules on a late-rate primary judged on tranche 2's seeds only (draft prereg/r1L_late.md, not frozen).
 
+**Look 2, attempt 1** (2026-12-04 12:38 UTC, reader output sha256 `521d13db1a8d`): two primaries from one command (ruling 153).
+
+- Primary 1, frozen log-rank, K1 against E-food: **NOT_DISTINGUISHED** at look 2, p1 0.8376, p2 0.5912.
+- Primary 2, Test A (late keepers, rate ≥ 0.5), seeds 1431-1440 only: **A_DIFFERS_LATE** — keepers 10/10 vs 0/10, Boschloo p 0.0000 (alpha 0.025).
+
+| arm | late-half sustained rate per seed, 1431-1440 (Test A counts the runs ≥ 0.5) |
+|---|---|
+| `K1` | 0.96 0.90 0.91 0.96 0.86 0.91 0.90 0.97 0.88 0.93 |
+| `E-food` | 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 |
+
+Sanity, decides nothing: baseline forgetting REPRODUCED (< 3 of 10 keep).
+
+```
+PRIMARY 1 (frozen log-rank) K1 vs E-food: NOT_DISTINGUISHED at look 2  p1 0.8376  p2 0.5912  (n_perm 2000, seed 0, pin 495a766d8c; books {'K1': 20, 'E-food': 20, 'K2': 10, 'E-food-lr0': 2}; crossed {'K1': 20, 'E-food': 18}; not ok {})
+PRIMARY 2 (r1L_late, Test A) K1 vs E-food on 1431-1440: A_DIFFERS_LATE  keepers 10/10 vs 0/10  Boschloo p 0.0000 (alpha 0.025)  not ok {}
+  K1      late_rate 0.96 0.90 0.91 0.96 0.86 0.91 0.90 0.97 0.88 0.93
+  E-food  late_rate 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00
+  sanity (decides nothing): baseline forgetting REPRODUCED (< 3 of 10 keep)
+```
+
+Note: J18 ONCE: r1L_late_read, all 20 tranche-1+2 runs home (g2-2/g2-4 chains home 12-04); look 2 NOT_DISTINGUISHED p2 0.5912; Test A A_DIFFERS_LATE 10/10 vs 0/10
+
 ### r1M — HARNESS CHECK #2 (ORDERS J35, ruling 150): r1L's own E-food-lr0 twin, seeds 1423-1430, run byte-for-byte as r1L ran s1421/1422 (same code as pin 495a766d, every setting of r1L's rule unchanged), so compare_looks(r1L K1 tranche 1, E-food-lr0 x10) can be read at look 1 ONCE. This rule exists only because r1L's frozen tranches name no lr-0 cell past 1422 and r1_run refuses any cell its rule does not list. Original r1L question: LONG LIFE on E-food: does K1 (periodic full resets, the record's best-supported setting) reach W = 2 consecutive sustained lives sooner than the baseline within 1,000,000 decisions — and, beside it and deciding nothing by test, which of K1/K2 still learns late in a long life?
 
 Continuation of `r1` (lock `2eb2c0f4`; control: C1/C2 (plain variation, Random('forge-control-1'/'-2')) ran at r1 rungs S and M; rung M read under lock 2eb2c0f4, pin b9914a75 (705ea61f)). Baseline `E-food` · rung L 1,000,000 decisions × 8 seeds · candidates K1, K2 · budget 160 core-h, 40 kernel-h
