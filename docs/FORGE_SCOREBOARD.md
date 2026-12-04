@@ -87,4 +87,11 @@ Continuation of `r1` (lock `2eb2c0f4`; control: C1/C2 (plain variation, Random('
 
 Primary: K1 against E-food by `harness.compare`, W = 2, T = 1,000,000.
 
-Rule frozen; no run read yet.
+**Look 1, attempt 1** (2026-12-03 22:23 UTC, reader output sha256 `c530f5f331ba`): harness check #2, K1 against E-food-lr0 — **A_DIFFERS** at look 1, p1 0.0015 → check **PASS**. This judges the judge (can it tell a never-trains copy from a learner?); it scores no candidate and moves no rung.
+
+```
+2026-12-03T22:22:58Z
+CHECK #2 K1 vs E-food-lr0: A_DIFFERS at look 1  p1 0.0015  (n_perm 2000, seed 0; n (10, 10); crossed (10, 0); not ok {})  -> PASS
+```
+
+Note: Harness check #2 (ORDERS J35, ruling 150), run ONCE by JACK as check2_read --r1m-freeze d78ac7e7; the first line is the caller's UTC stamp, not the reader's. K1 = r1L tranche 1 (seen); lr-0 twin = r1L s1421/1422 + r1M s1423-1430. Recorded at 0875f2d1 in HARNESS_CHECKS #2 and STAGE1_READY 5a (13 of 13). It tests the judge, not a candidate.

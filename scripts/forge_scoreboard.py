@@ -77,7 +77,19 @@ _PRIMARY2 = re.compile(r"^PRIMARY 2 \(r1L_late, Test A\) (\S+) vs (\S+) on (\S+)
                        r"keepers (\d+)/(\d+) vs (\d+)/(\d+)\s+Boschloo p (\S+) \(alpha (\S+)\)")
 _LATE = re.compile(r"^\s+(\S+)\s+late_rate ((?:\d\.\d\d ?)+)$")
 _SANITY = re.compile(r"^\s+sanity \(decides nothing\): (.*)$")
+# A harness check's reader (`check2_read`, ORDERS J35): it judges the JUDGE
+# (a never-trains copy told from a learner), scores no candidate.
+_CHECK = re.compile(r"^CHECK #(\d+) (\S+) vs (\S+): (\S+) at look (\d+)\s+p1 (\S+)\s+\((.*)\)\s+-> (PASS|FAILED)$")
+# One leading UTC stamp the CALLER's wrapper wrote (`date -u +%FT%TZ; reader`)
+# is allowed; it stays in the hashed text and is skipped only when parsing.
+_STAMP = re.compile(r"^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$")
 READ_KEYS = {"look", "attempt", "at", "file", "sha256", "text", "note"}
+
+
+def reader_lines(text: str) -> list:
+    """The reader's own lines: the text minus at most one leading caller stamp."""
+    lines = text.splitlines()
+    return lines[1:] if lines and _STAMP.match(lines[0]) else lines
 
 
 def load_reads(round_dir: Path) -> list:
@@ -97,13 +109,18 @@ def load_reads(round_dir: Path) -> list:
             raise Refused(f"reads.jsonl line {n}: keys {sorted(r)} are not {sorted(READ_KEYS)}")
         if hashlib.sha256(r["text"].encode()).hexdigest() != r["sha256"]:
             raise Refused(f"reads.jsonl line {n}: the text does not hash to its sha256 (edited by hand?)")
-        first = r["text"].splitlines()[0] if r["text"].strip() else ""
+        lines = reader_lines(r["text"]) + ["", ""]
+        first = lines[0]
+        cm = _CHECK.match(first)
+        if cm and (cm.group(4) == "A_DIFFERS") != (cm.group(8) == "PASS"):
+            raise Refused(f"reads.jsonl line {n}: check verdict {cm.group(4)} with {cm.group(8)} "
+                          "(the reader passes iff A_DIFFERS)")
         if _PRIMARY1.match(first):
-            second = (r["text"].splitlines() + ["", ""])[1]
+            second = lines[1]
             if not _PRIMARY2.match(second):
                 raise Refused(f"reads.jsonl line {n}: PRIMARY 1 without PRIMARY 2 on the next line "
                               "(ruling 153: both primaries come from one command)")
-        elif not (first.startswith("REFUSED:") or _PRIMARY.match(first)):
+        elif not (first.startswith("REFUSED:") or _PRIMARY.match(first) or cm):
             raise Refused(f"reads.jsonl line {n}: not a reader's output (first line {first[:40]!r})")
         rows.append(r)
     keys = [(r["look"], r["attempt"]) for r in rows]
@@ -119,11 +136,18 @@ def render_reads(round_dir: Path) -> list:
         return [f"Reads NOT shown — refused: {e}", ""]
     out = []
     for r in rows:
-        lines = r["text"].splitlines()
+        lines = reader_lines(r["text"])
         tag = f"**Look {r['look']}, attempt {r['attempt']}** ({r['at']} UTC, reader output sha256 `{r['sha256'][:12]}`)"
         m = _PRIMARY.match(lines[0])
+        cm = _CHECK.match(lines[0])
         if _PRIMARY1.match(lines[0]):
             out += render_two_primaries(tag, lines)
+        elif cm:
+            k, a, b, verdict, look, p1, detail, res = cm.groups()
+            out += [f"{tag}: harness check #{k}, {a} against {b} — **{verdict}** at look {look}, "
+                    f"p1 {p1} → check **{res}**. This judges the judge (can it tell a never-trains "
+                    "copy from a learner?); it scores no candidate and moves no rung.", "",
+                    "```", *r["text"].splitlines(), "```", ""]
         elif not m:
             out += [f"{tag}: the reader REFUSED — {lines[0][len('REFUSED:'):].strip()}", ""]
         else:
