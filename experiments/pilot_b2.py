@@ -648,9 +648,23 @@ PILOT_ER_ARMS = {
 }
 
 
+# ---- J31 (2) DRAFT (prereg/stage2_a_vs_b.md, NOT frozen; ruling 168) ---------
+# Stage 2's B arm: B's keep (K1, BY VERDICT, J18 12-04) on J32's cell exactly
+# (B20-bins16: bins16 eye, kind paint, body frames, terminal_obs "dying", resets
+# every 50k to 950k, 1M decisions) in the RACE world, which carries the memory
+# condition (eye_blackout at J34's measured rho 1/500, D {8,16,32,64}; OPEN S4's
+# default) so the dark-eye score rides the race's own runs. Seeds 3001-3021
+# (OPEN S9's default; never lived by a pilot). SEPARATE dict; every dict above
+# byte-identical. Nothing launches it until a sitting freezes the rule.
+S2_T = 1_000_000
+S2_SEEDS = tuple(range(3001, 3022))
+PILOT_S2_ARMS = {"S2-B": dict(PILOT_B20_ARMS["B20-bins16"],
+                              eye_blackout=[MF_BLACKOUT[0], list(MF_BLACKOUT[1])])}
+
 def arm_cfg(arm: str) -> dict:
     for d in (PILOT_ARMS, E2C_ARMS, E2C_AUTO_ARMS, J17_ARMS, J17_HUNT_ARMS, J24_ARMS,
-              J24K1_ARMS, PILOT_B20_ARMS, PILOT_MF_ARMS, PILOT_ER_ARMS):
+              J24K1_ARMS, PILOT_B20_ARMS, PILOT_MF_ARMS, PILOT_ER_ARMS,
+              PILOT_S2_ARMS):
         if arm in d:
             return d[arm]
     raise KeyError(arm)

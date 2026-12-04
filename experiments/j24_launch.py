@@ -71,6 +71,12 @@ VARIANTS = {
     "spread": {"prereg": "docs/research/prereg/eye_spread_probe.md", "arms": jc.ER_ONLY,
                "out": Path("/data/jack-logs/j38/spread/chains"), "tag": "ersp",
                "timing": Path("/data/jack-logs/j38/race/timing_kernel.json")},
+    # J31 (2) DRAFT (prereg/stage2_a_vs_b.md, NOT frozen; ruling 168): stage 2's
+    # B arm S2-B on 3001-3021 (s2_pack, 7 units of 3), 1M. The rule's prereg has
+    # no `**STATUS: FROZEN` line until a sitting writes one, so every job refuses.
+    "stage2": {"prereg": "docs/research/prereg/stage2_a_vs_b.md", "arms": jc.S2_ONLY,
+               "out": Path("/data/jack-logs/stage2/chains"), "tag": "s2",
+               "timing": Path("/data/jack-logs/pilot_b20/timing_kernel.json")},
 }
 
 
@@ -106,6 +112,13 @@ def ersp_pack() -> dict:
     return {i // 3 + 1: flat[i:i + 3] for i in range(0, len(flat), 3)}
 
 
+def s2_pack() -> dict:
+    """{unit: [(arm, seed), ...]} — stage 2's B arm on 3001-3021, 3 a unit -> 7 units."""
+    from experiments.pilot_b2 import S2_SEEDS
+    flat = [("S2-B", s) for s in S2_SEEDS]
+    return {i // 3 + 1: flat[i:i + 3] for i in range(0, len(flat), 3)}
+
+
 PACK = None          # {unit: cells} for a packed variant; None = one seed's ARMS a kernel
 RUN_T = None         # the variant's decisions a cell; None = pilot_b2.J24_T
 
@@ -129,6 +142,10 @@ def set_variant(name: str) -> None:
     elif name == "spread":
         from experiments.pilot_b2 import ER_T
         PACK, RUN_T = ersp_pack(), ER_T
+        SEEDS = tuple(sorted(PACK))
+    elif name == "stage2":
+        from experiments.pilot_b2 import S2_T
+        PACK, RUN_T = s2_pack(), S2_T
         SEEDS = tuple(sorted(PACK))
     elif name == "memfloor":
         from experiments.pilot_b2 import MF_SEEDS, MF_T

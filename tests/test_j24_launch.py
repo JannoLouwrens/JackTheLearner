@@ -428,6 +428,45 @@ def test_j32_segments_carry_by_cell_key_and_assemble():
     assert (jl.PREREG, jl.ARMS, jl.OUT, jl.SEGS, jl.TAG, jl.SEEDS, jl.PACK, jl.RUN_T) == j24
 
 
+def test_stage2_variant_packs_b_on_21_fresh_seeds_at_1m_and_refuses_the_draft():
+    """J31 (2): --variant stage2 = B's keep (K1) on J32's cell + the race world's
+    dark-eye condition, seeds 3001-3021 (7 units of 3), 1M, own folder. The rule
+    is a DRAFT at HEAD (no `**STATUS: FROZEN` line), so no job builds — ruling
+    168: the freeze is a sitting's. No seed any pilot lived; the arm is J32's
+    cell byte for byte except eye_blackout = J34's measured (rho, D set)."""
+    from experiments import pilot_b2 as P
+    j24 = (jl.PREREG, jl.ARMS, jl.OUT, jl.SEGS, jl.TAG, jl.SEEDS, jl.PACK, jl.RUN_T)
+    try:
+        jl.set_variant("stage2")
+        assert jl.PREREG == "docs/research/prereg/stage2_a_vs_b.md"
+        assert not jl.frozen(jl.prereg_at(HEAD)), "stage 2 is a DRAFT until a sitting"
+        assert refused(lambda: jl.job_body(1, HEAD)), "no stage-2 job on the real draft"
+        assert refused(lambda: with_prereg(DRAFT, lambda: jl.job_body(1, HEAD)))
+        assert set(jc.S2_ONLY) == set(P.PILOT_S2_ARMS) <= set(jc.CARRIED_ARMS)
+        c, b20 = P.arm_cfg("S2-B"), P.PILOT_B20_ARMS["B20-bins16"]
+        assert {k: v for k, v in c.items() if k != "eye_blackout"} == b20, \
+            "S2-B is J32's cell exactly, plus the dark eye only"
+        assert c["eye_blackout"] == P.PILOT_MF_ARMS["MF-bins16"]["eye_blackout"], \
+            "J34's measured rho/D, not a new one"
+        assert c["param_resets"] == list(range(50_000, 1_000_000, 50_000))
+        assert c["terminal_obs"] == "dying"
+        assert jl.SEEDS == tuple(range(1, 8)) and [len(jl.cells(u)) for u in jl.SEEDS] == [3] * 7
+        flat = [cc for u in jl.SEEDS for cc in jl.cells(u)]
+        assert sorted(flat) == [("S2-B", s) for s in range(3001, 3022)]
+        lived = (set(P.B20_SEEDS) | set(P.MF_SEEDS) | set(P.ER_SEEDS) | set(P.ERSP_SEEDS)
+                 | {3299})
+        assert not {s for _, s in flat} & lived, "a pilot's seed in the race"
+        assert refused(lambda: jl.cells(8)) and refused(lambda: jl.cells(3001))
+        assert jl.RUN_T == 1_000_000 and jl.TAG == "s2"
+        b = with_prereg(FROZEN, lambda: jl.job_body(4, HEAD))
+        ast.parse(b)
+        assert repr(jl.cells(4)) in b and "'s2'" in b and "1000000" in b
+        assert jl.raw_file(7) == Path("/data/jack-logs/stage2/chains/s2_s7.json")
+    finally:
+        jl.set_variant("j24")
+    assert (jl.PREREG, jl.ARMS, jl.OUT, jl.SEGS, jl.TAG, jl.SEEDS, jl.PACK, jl.RUN_T) == j24
+
+
 if __name__ == "__main__":
     for k, v in list(globals().items()):
         if k.startswith("test_"):

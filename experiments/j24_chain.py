@@ -47,7 +47,11 @@ MF_ONLY = ("MF-bins16",)
 # each step's info (meals, relocated) and is carried in `racecount.json`; it
 # touches no learner state (tests/test_eye_race_chain.py).
 ER_ONLY = ("H-bins16", "C-hind", "T-randlit", "T-noext", "F-blind")
-CARRIED_ARMS = J24_ONLY + J24K1_ONLY + B20_ONLY + MF_ONLY + ER_ONLY
+# J31 (2) DRAFT (prereg/stage2_a_vs_b.md, NOT frozen): stage 2's B arm = J32's
+# cell + the race world's eye_blackout, 1M; the MF carry path (memfloor.pkl)
+# scores the dark, keyed on the cfg's eye_blackout as MF-bins16 is.
+S2_ONLY = ("S2-B",)
+CARRIED_ARMS = J24_ONLY + J24K1_ONLY + B20_ONLY + MF_ONLY + ER_ONLY + S2_ONLY
 MF_FILE = "memfloor.pkl"
 ER_FILE = "racecount.json"
 ER_WINDOW = 50_000                # beside-table window (prereg "Beside")

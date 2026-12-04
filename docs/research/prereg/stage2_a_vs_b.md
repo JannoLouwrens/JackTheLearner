@@ -407,3 +407,25 @@ block. The freeze stays a sitting's (ruling 168).
 | S9 | race seeds | **3001–3021**, never lived by any pilot or tuning run | fresh seeds (§8 Selection); `stage2_launch` refuses any other list |
 
 **OPEN lines left for the sitting: 9 (S1–S9), plus the two reads (row 4, gate 2).**
+
+### J31 (2), 12-04 13:40 — B's launcher BUILT (DRAFT; ruling 168: nothing launches until a sitting freezes)
+
+- `j24_launch --variant stage2`: arm **`S2-B`** = J32's cell `B20-bins16` byte for
+  byte (K1 resets 50k…950k, `terminal_obs="dying"`, bins16/kind paint, body
+  frames, 1M) **plus** the race world's dark eye at J34's measured
+  `eye_blackout` (1/500, D {8,16,32,64}; S4's default) — the DarkScorer and
+  keep-heading shadow ride the MF carry path. Seeds **3001–3021** (S9's
+  default), 3 a kernel → **7 units**; refuses any other seed, and any pin whose
+  prereg lacks a line beginning `**STATUS: FROZEN` (this page today says
+  `**Status: DRAFT`) — **the freeze must write that exact line**.
+  `tests/test_j24_launch.py` stage2 test; mutant (seeds onto J32's 2001–2021) caught.
+- **Price (measured, J32's own units, same cell, 3 a kernel, 1M):** 11.2–14.9
+  kernel-h a unit (mean 13.2, 2–3 sessions chained) → B ≈ **92 kernel-h ≈ 3.8
+  seat-days**; on 5 Kaggle CPU seats ≈ 2 waves ≈ 1.2 days wall. The dark eye's
+  shadow env cost nothing measurable at 500k (J34: 5.5 h a single cell vs J30's
+  6.5 h estimate), but it has never run 3 a kernel — **OPEN S10: one timing
+  kernel (rulings 86/99) before the first S2-B unit**, default: run it the day
+  of the freeze, < 1 kernel-h.
+- **Not yet packed:** the floors (`B-lr0` ×3, `B-shuffled` ×5) and `B-mem`
+  (needs the in-world carried runner, J31 (2) finding). OPEN S11: which floors
+  ride stage 2's B chains (default: both, packed after S2-B's 7 units).
