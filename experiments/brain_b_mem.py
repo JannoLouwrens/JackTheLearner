@@ -146,15 +146,22 @@ class Actor(nn.Module):
 
 
 class BrainBMem:
-    def __init__(self, seed=0, c=CFG, od=1, ad=1):
+    def __init__(self, seed=0, c=CFG, od=1, ad=1, device="cpu"):
         """od / ad default to PendulumV's 1 / 1 (B-7 and B-7c unchanged); his world passes
-        its own (S2-B: od 122, ad 8) and steps through `Life`, one decision at a time."""
+        its own (S2-B: od 122, ad 8) and steps through `Life`, one decision at a time.
+        `device` (J31 / stage-2 OPEN S17, timing only so far): where the nets live and the update
+        runs. Default "cpu" is every judged row's path, byte-equal (the moves below are no-ops on
+        cpu). On "cuda" the replay stays in host RAM (a 1M life is ~GBs) and each update's batch is
+        copied over; acting runs on the device too. A cuda run is NOT bit-equal to a cpu run
+        (different kernels and RNG stream) — no row has been judged on it."""
         torch.manual_seed(seed); self.rng = np.random.default_rng(seed); self.c = c
+        self.dev = torch.device(device)
         self.od, self.ad = int(od), int(ad)
         od, ad = self.od, self.ad
-        self.actor, self.critic, self.critic_t = Actor(od, ad, c), Critic(od, ad, c), Critic(od, ad, c)
+        self.actor, self.critic, self.critic_t = (m.to(self.dev) for m in
+                                                  (Actor(od, ad, c), Critic(od, ad, c), Critic(od, ad, c)))
         self.critic_t.load_state_dict(self.critic.state_dict())
-        self.log_alpha = torch.zeros(1, requires_grad=True); self.target_ent = -float(ad)
+        self.log_alpha = torch.zeros(1, requires_grad=True, device=self.dev); self.target_ent = -float(ad)
         self.oa = torch.optim.Adam(self.actor.parameters(), c["lr"])
         self.oc = torch.optim.Adam(self.critic.parameters(), c["lr"])
         self.oal = torch.optim.Adam([self.log_alpha], c["alpha_lr"])
@@ -183,7 +190,7 @@ class BrainBMem:
         idx = self.rng.integers(len(self.eps), size=self.c["batch"])
         if self.c.get("chunk"):
             return self._update_core(*self._chunk_batch(idx))
-        B = {k: torch.cat([self.eps[i][k] for i in idx], 1) for k in ("pa", "r", "o", "a", "d")}
+        B = {k: torch.cat([self.eps[i][k] for i in idx], 1).to(self.dev) for k in ("pa", "r", "o", "a", "d")}
         return self._update_core(B, None, None, 0)
 
     def _chunk_batch(self, idx):
@@ -204,8 +211,8 @@ class BrainBMem:
                 B[k].append(e[k][s0:s0 + L])
             for j in (0, 1):
                 ha[j].append(e["ha"][j][s0]); hc[j].append(e["hc"][j][s0])
-        B = {k: torch.cat(v, 1) for k, v in B.items()}
-        st = lambda h: tuple(torch.stack(x, 0).unsqueeze(0).contiguous() for x in h)   # (1, batch, rnn)
+        B = {k: torch.cat(v, 1).to(self.dev) for k, v in B.items()}
+        st = lambda h: tuple(torch.stack(x, 0).unsqueeze(0).contiguous().to(self.dev) for x in h)   # (1, batch, rnn)
         return B, st(ha), st(hc), burn
 
     @staticmethod
@@ -243,6 +250,8 @@ class BrainBMem:
         return int(y.shape[0])
 
     def rollout(self, env, random=False, deterministic=False, learn=True):
+        if self.dev.type != "cpu":
+            raise ValueError("rollout (the Pendulum rows B-7/B-7c) is cpu-only; his world steps through Life")
         o, _ = env.reset(seed=int(self.rng.integers(2**31)))
         pa, rr, oo, aa, dd = [np.zeros(1, np.float32)], [np.zeros(1, np.float32)], [o], [], []
         h, ret = None, 0.0
@@ -300,11 +309,11 @@ class Life:
         self._pending = None
         self.store = learn and bool(brain.c.get("chunk"))
         if self.store:
-            z = lambda: torch.zeros(1, 1, brain.c["rnn"])
+            z = lambda: torch.zeros(1, 1, brain.c["rnn"], device=brain.dev)
             self.hs_a, self.hs_c = [(z(), z())], [(z(), z())]
 
     def _x(self):
-        return [torch.as_tensor(v).view(1, 1, -1) for v in (self.pa[-1], self.rr[-1], self.oo[-1])]
+        return [torch.as_tensor(v).view(1, 1, -1).to(self.b.dev) for v in (self.pa[-1], self.rr[-1], self.oo[-1])]
 
     def act(self):
         if self.closed or self._pending is not None:
@@ -320,7 +329,7 @@ class Life:
         else:
             with torch.no_grad():
                 at, _, self.h = b.actor(*self._x(), h=self.h, deterministic=self.det)
-            a = at.view(-1).numpy()
+            a = at.view(-1).cpu().numpy()
             if self.store:
                 self.hs_a.append(self.h)
         self._pending = a
@@ -346,9 +355,9 @@ class Life:
         if keep:
             T = lambda X: torch.as_tensor(np.stack(X)).unsqueeze(1)
             ep = dict(pa=T(self.pa), r=T(self.rr), o=T(self.oo), a=T(self.aa), d=T(self.dd))
-            if self.store:
-                ep["ha"] = tuple(torch.cat([x[j].view(1, -1) for x in self.hs_a], 0) for j in (0, 1))
-                ep["hc"] = tuple(torch.cat([x[j].view(1, -1) for x in self.hs_c], 0) for j in (0, 1))
+            if self.store:              # stored states go to host RAM with the rest of the replay
+                ep["ha"] = tuple(torch.cat([x[j].view(1, -1) for x in self.hs_a], 0).cpu() for j in (0, 1))
+                ep["hc"] = tuple(torch.cat([x[j].view(1, -1) for x in self.hs_c], 0).cpu() for j in (0, 1))
             b.eps.append(ep)
         elif self.learn:
             b.skipped_lives = getattr(b, "skipped_lives", 0) + 1

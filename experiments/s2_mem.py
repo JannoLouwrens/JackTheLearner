@@ -50,7 +50,7 @@ def k1_reset(b: BrainBMem) -> None:
     """Full net reset; replay, temperature and its optimiser kept (see module doc).
     Draws from torch's global RNG, which the carry holds."""
     c, od, ad = b.c, b.od, b.ad
-    b.actor, b.critic, b.critic_t = Actor(od, ad, c), Critic(od, ad, c), Critic(od, ad, c)
+    b.actor, b.critic, b.critic_t = (m.to(b.dev) for m in (Actor(od, ad, c), Critic(od, ad, c), Critic(od, ad, c)))
     b.critic_t.load_state_dict(b.critic.state_dict())
     b.oa = torch.optim.Adam(b.actor.parameters(), c["lr"])
     b.oc = torch.optim.Adam(b.critic.parameters(), c["lr"])
