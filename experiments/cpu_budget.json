@@ -2644,14 +2644,14 @@
         "T0.29": 176.56,
         "T0.30": 45.58,
         "T0.31": 5.68,
-        "detached:chain_ersp1.log": 33.91,
-        "detached:chain_ersp2.log": 33.67,
+        "detached:chain_ersp1.log": 76.99,
+        "detached:chain_ersp2.log": 76.92,
         "detached:r1L_g2-1.log": 326.19,
-        "detached:r1L_g2-2_fresh.log": 423.58,
-        "detached:r1L_g2-4.log": 433.72,
-        "detached:w49.log": 17.76
+        "detached:r1L_g2-2_fresh.log": 478.09,
+        "detached:r1L_g2-4.log": 477.64,
+        "detached:w49.log": 20.07
       },
-      "used_s": 2709.72
+      "used_s": 2896.79
     }
   },
   "last_child_s": {
