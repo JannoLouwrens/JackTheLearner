@@ -2650,14 +2650,14 @@
         "T0.31": 10.72,
         "T0.33": 2.5,
         "T2.08": 427.64,
-        "detached:chain_ersp1.log": 411.92,
-        "detached:chain_ersp2.log": 412.39,
+        "detached:chain_ersp1.log": 422.61,
+        "detached:chain_ersp2.log": 422.66,
         "detached:r1L_g2-1.log": 326.19,
         "detached:r1L_g2-2_fresh.log": 823.53,
         "detached:r1L_g2-4.log": 584.18,
-        "detached:w49.log": 48.18
+        "detached:w49.log": 48.61
       },
-      "used_s": 5103.89
+      "used_s": 5125.28
     }
   },
   "last_child_s": {
