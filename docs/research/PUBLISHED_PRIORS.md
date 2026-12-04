@@ -135,6 +135,8 @@ Long form: `/data/jack-research/sec3r_long.md` (the 11-15 text verbatim + three 
 
 Long form: `$N/body_motor_simulation.md` (106 sources; a few figures measured here under load, marked).
 
+**RE-CHECK IN PROGRESS 2026-12-04 (RESEARCH, rule 4: oldest section).** Against 2025–26 work and our own rows (W-1 REPRODUCES, HumanoidStand s0 531.3, MJX 25,531 steps/s on a T4). Notes land in `/data/jack-research/sec4r_A|B|C/`. If this line is still here, the slot was killed: the 11-15 text below stands.
+
 **Already known**
 - **Walking without mocap is routine only with thousands of parallel copies and PPO:** 2×10^7–4×10^8 steps; 4–6 minutes on an A100; 13–18 minutes for 3×10^7 steps on a free T4 (one community measurement). Policies are small: 4×32 up to 512-256-128.
 - **In ONE world, a first walk takes ~1M steps with TD-MPC2, BRO or SimBa** (DeepMind Control humanoid-walk 628–672), and the score is at the random floor before ~200k. Plain SAC, PPO, A3C and DreamerV3 sit at the floor for 1–4 million steps. **`T2.01` failing since August is what the record expects at our budgets.**
