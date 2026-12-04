@@ -25,6 +25,16 @@ Settings that differ from the published recipe: none in the config. Hardware (Ka
 the public trainer path, and 3 (+2) seeds are the draft's "Differs" table.
 
     python -m experiments.body.w1_walker kernel --seed 0 [--lr 0] [--env HumanoidStand]
+
+J41 pilot (ruling 165, `docs/research/prereg/t201_pilot.md`): `--steps-mult 2` doubles the run for
+PILOT seeds only (10, 11, 12) — num_timesteps 60M -> 120M nominal and num_evals 10 -> 19, so every
+eval epoch stays 9,830,400 true steps, 88,473,600 is still an eval point and the run ends at
+176,947,200. Those two keys are the pilot's DECLARED differences (check_lines reads them against
+`reference(env, mult)`); everything else is 0.2.0's file. HumanoidWalk enters for the pilot (0.2.0
+has no per-env override for it; episode_length 1000 from humanoid.default_config, read from the
+wheel 12-04). Pilot seeds are governed by `t201_pilot.md`, which must be FROZEN; seeds 0-4 never
+take a multiplier, and HumanoidWalk never runs on them until `t201_mjx.md` freezes. With
+`--steps-mult 1` on seeds 0-4 the job body is byte-for-byte the W-1 body (planted test).
 """
 import argparse
 import json
@@ -40,7 +50,11 @@ REPO = Path(__file__).resolve().parents[2]
 PREREG = REPO / "docs/research/prereg/w1_walkerwalk.md"
 OUT = Path("/data/jack-logs/body/w1")
 EST_HOURS = 1.5          # ~73 T4-min a session (J33's measured rate, an upper bound) + install
-ENVS = ("WalkerWalk", "HumanoidStand")
+ENVS = ("WalkerWalk", "HumanoidStand", "HumanoidWalk")
+PILOT_PREREG = REPO / "docs/research/prereg/t201_pilot.md"
+PILOT_SEEDS = (10, 11, 12)     # J41: seeds T2.01's row never judges (its row seeds are 0, 1, 2)
+MULTS = (1, 2)
+PILOT_EST_HOURS = {1: 1.5, 2: 3.0}   # HumanoidStand s0 x1: probe 3,901 s + install 84 s (12-03)
 
 # playground 0.2.0 wheel, mujoco_playground/config/dm_control_suite_params.py `brax_ppo_config`:
 # the base dict, no per-env override for either env; episode_length from walker.py / humanoid.py
@@ -49,7 +63,30 @@ _BASE = dict(num_timesteps=60_000_000, num_evals=10, reward_scaling=10.0, episod
              normalize_observations=True, action_repeat=1, unroll_length=30, num_minibatches=32,
              num_updates_per_batch=16, discounting=0.995, learning_rate=1e-3, entropy_cost=1e-2,
              num_envs=2048, batch_size=1024, num_resets_per_eval=10)
-REFERENCE = {"WalkerWalk": dict(_BASE), "HumanoidStand": dict(_BASE)}
+REFERENCE = {"WalkerWalk": dict(_BASE), "HumanoidStand": dict(_BASE), "HumanoidWalk": dict(_BASE)}
+
+
+def reference(env: str, mult: int = 1) -> dict:
+    """0.2.0's config, with the pilot's two declared differences when mult > 1: the nominal steps
+    scale by mult and the eval count keeps the same 9 eval epochs per 60M nominal (9*mult + 1)."""
+    if mult not in MULTS:
+        raise ValueError("steps-mult %r not in %r" % (mult, MULTS))
+    ref = dict(REFERENCE[env])
+    if mult != 1:
+        ref["num_timesteps"] = _BASE["num_timesteps"] * mult
+        ref["num_evals"] = (_BASE["num_evals"] - 1) * mult + 1
+    return ref
+
+
+def refusal(env: str, seed: int, mult: int):
+    """Why this (env, seed, mult) may not be submitted, or None. Pure, so it is tested directly."""
+    if mult not in MULTS:
+        return "steps-mult %r not in %r" % (mult, MULTS)
+    if mult != 1 and seed not in PILOT_SEEDS:
+        return "steps-mult %d is for pilot seeds %r only (seed %d)" % (mult, PILOT_SEEDS, seed)
+    if env == "HumanoidWalk" and seed not in PILOT_SEEDS:
+        return "HumanoidWalk runs only on pilot seeds %r until t201_mjx.md freezes" % (PILOT_SEEDS,)
+    return None
 
 
 def expected_true_steps(cfg) -> int:
@@ -61,19 +98,19 @@ def expected_true_steps(cfg) -> int:
     return evals_after_init * per_epoch * per_step * resets
 
 
-def fetch_name(env: str, seed: int, lr) -> str:
-    return "w1_%s_s%d%s.json" % (env, seed, "_lr0" if lr == 0 else "")
+def fetch_name(env: str, seed: int, lr, mult: int = 1) -> str:
+    return "w1_%s_s%d%s%s.json" % (env, seed, "_lr0" if lr == 0 else "", "_x%d" % mult if mult != 1 else "")
 
 
-def local_name(env: str, seed: int, lr, venue: str = "any") -> str:
+def local_name(env: str, seed: int, lr, venue: str = "any", mult: int = 1) -> str:
     """Where the harvested record lands on this box. `--venue kaggle` (ruling 162) gets its own
     file, because the off-venue Colab s2 (launched 07:09 by the old code) writes the plain name —
     the judged Kaggle seed must never be overwritten by, or mistaken for, the beside run."""
-    f = fetch_name(env, seed, lr)
+    f = fetch_name(env, seed, lr, mult)
     return f[:-len(".json")] + ".kaggle.json" if venue == "kaggle" else f
 
 
-def check_lines(lines, env: str, lr=None) -> list:
+def check_lines(lines, env: str, lr=None, mult: int = 1) -> list:
     """Offline + in-kernel apparatus check on the printed lines. Returns VOID reasons ([] = valid).
     The rule's two VOID clauses only: IMPL other than jax; a CONFIG key differing from 0.2.0's file
     (the lr-0 twin's learning_rate is the one declared difference). A missing print is VOID too —
@@ -89,7 +126,7 @@ def check_lines(lines, env: str, lr=None) -> list:
         void.append("no CONFIG line")
     else:
         cfg = json.loads(cfgl[-1])
-        ref = dict(REFERENCE[env])
+        ref = reference(env, mult)
         if lr is not None:
             ref["learning_rate"] = lr
         for k in sorted(set(ref) | set(cfg)):
@@ -101,7 +138,7 @@ def check_lines(lines, env: str, lr=None) -> list:
 _JOB = r'''
 import subprocess as _s, sys as _y, json, os, time
 out = os.environ["JACK_OUT"]
-res = {"row": "W-1", "env": __ENV__, "seed": __SEED__, "lr": __LR__, "prereg": "w1_walkerwalk.md"}
+res = {"row": "W-1", "env": __ENV__, "seed": __SEED__, "lr": __LR__, "prereg": __PREREG__}
 def sh(cmd, tmo):
     t0 = time.time()
     try:
@@ -123,7 +160,7 @@ print("VERSIONS " + json.dumps({k: _md.version(k) for k in ("playground", "jax",
 print("DEVICES", jax.devices(), flush=True)
 env = registry.load(ENV, config_overrides={"impl": "jax"})
 print("IMPL", env.mjx_model.impl, flush=True)
-p = dm_control_suite_params.brax_ppo_config(ENV)
+p = dm_control_suite_params.brax_ppo_config(ENV)__MULT__
 if LR is not None:
     p.learning_rate = LR
 kw = dict(p)
@@ -149,24 +186,63 @@ t0 = time.time()
 ppo.train(environment=env, network_factory=net, progress_fn=prog, seed=SEED,
           wrap_env_fn=wrapper.wrap_for_brax_training, **kw)
 print("FINAL " + json.dumps({"step": last.get("step"), "reward": last.get("eval/episode_reward")}), flush=True)
-"""
-r = sh([_y.executable, "-c", PROBE], 3 * 3600)
+__RANDOM__"""
+r = sh([_y.executable, "-c", PROBE], __PROBE_TMO__)
 res["probe"] = r
 lines = r.get("out", "").splitlines()
 fin = [l for l in lines if l.startswith("FINAL ")]
 res["final"] = json.loads(fin[-1][6:]) if fin and r["rc"] == 0 else None
-res["lines"] = [l for l in lines if l.split(" ", 1)[0] in ("VERSIONS", "IMPL", "CONFIG", "CONFIG_DIFF", "TRUE_STEPS_EXPECTED", "EVAL", "FINAL")]
+res["lines"] = [l for l in lines if l.split(" ", 1)[0] in __TAGS__]
 print("RESULT " + json.dumps({"env": res["env"], "seed": res["seed"], "lr": res["lr"], "final": res["final"]}), flush=True)
 print("DONE", flush=True); save()
 '''
 
 
-def job_body(env: str = "WalkerWalk", seed: int = 0, lr=None) -> str:
+_TAGS = '("VERSIONS", "IMPL", "CONFIG", "CONFIG_DIFF", "TRUE_STEPS_EXPECTED", "EVAL", "FINAL")'
+# Pilot seeds only (J41's read needs T2.01's random baseline on the same env): uniform random
+# actions in [-1, 1], RANDOM_N episodes of episode_length steps, reward summed until done. Runs
+# AFTER training and is guarded, so a fault here prints RANDOM_ERR and cannot cost the curve.
+RANDOM_N = 128
+_RANDOM = r"""try:
+    import jax.numpy as jnp
+    renv = registry.load(ENV, config_overrides={"impl": "jax"})
+    rk = jax.random.PRNGKey(10_000 + SEED)
+    rk, k0 = jax.random.split(rk)
+    st = jax.jit(jax.vmap(renv.reset))(jax.random.split(k0, __N__))
+    rstep = jax.jit(jax.vmap(renv.step))
+    tot = jnp.zeros(__N__); alive = jnp.ones(__N__)
+    for _t in range(kw["episode_length"]):
+        rk, k = jax.random.split(rk)
+        st = rstep(st, jax.random.uniform(k, (__N__, renv.action_size), minval=-1.0, maxval=1.0))
+        tot = tot + alive * st.reward
+        alive = alive * (1.0 - st.done)
+    import numpy as _np
+    tot = _np.asarray(tot, dtype=float)
+    print("RANDOM " + json.dumps({"n": int(tot.size), "mean": float(tot.mean()), "std": float(tot.std(ddof=1)),
+                                  "steps": int(kw["episode_length"]), "wall_s": round(time.time() - t0, 1)}), flush=True)
+except Exception as _e:
+    print("RANDOM_ERR " + repr(_e)[:500], flush=True)
+"""
+
+
+def job_body(env: str = "WalkerWalk", seed: int = 0, lr=None, mult: int = 1) -> str:
     if env not in ENVS:
         raise ValueError(env)
-    return (_JOB.replace("__FETCH__", repr(fetch_name(env, seed, lr))).replace("__ENV__", repr(env))
+    why = refusal(env, seed, mult)
+    if why:
+        raise ValueError(why)
+    ref = reference(env, mult)
+    # mult 1 substitutes exactly the W-1 text (byte-equal body, planted test); mult 2 sets the two
+    # declared keys on 0.2.0's own ConfigDict, then the in-kernel CONFIG_DIFF reads against `ref`.
+    mult_src = "" if mult == 1 else ("\np.num_timesteps = %d\np.num_evals = %d" % (ref["num_timesteps"], ref["num_evals"]))
+    prereg = "w1_walkerwalk.md" if seed not in PILOT_SEEDS else PILOT_PREREG.name
+    return (_JOB.replace("__FETCH__", repr(fetch_name(env, seed, lr, mult))).replace("__ENV__", repr(env))
             .replace("__SEED__", str(int(seed))).replace("__LR__", repr(lr))
-            .replace("__REF__", repr(REFERENCE[env])).replace("__PINS__", repr(PINS)))
+            .replace("__PREREG__", json.dumps(prereg)).replace("__MULT__", mult_src)
+            .replace("__PROBE_TMO__", "3 * 3600" if mult == 1 else "%d * 3600" % (3 * mult))
+            .replace("__RANDOM__", _RANDOM.replace("__N__", str(RANDOM_N)) if seed in PILOT_SEEDS else "")
+            .replace("__TAGS__", _TAGS if seed not in PILOT_SEEDS else _TAGS[:-1] + ', "RANDOM", "RANDOM_ERR")')
+            .replace("__REF__", repr(ref)).replace("__PINS__", repr(PINS)))
 
 
 def prereg_frozen(text: str) -> bool:
@@ -180,17 +256,28 @@ def main(argv) -> int:
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--lr", type=float, default=None)
     ap.add_argument("--env", default="WalkerWalk", choices=ENVS)
+    ap.add_argument("--steps-mult", type=int, default=1, choices=MULTS,
+                    help="J41 pilot only: x2 steps on pilot seeds %r (t201_pilot.md)" % (PILOT_SEEDS,))
     ap.add_argument("--venue", default="any", choices=("any", "kaggle"),
                     help="kaggle: never fail over to Colab (ruling 162: W-1's frozen venue is Kaggle)")
     a = ap.parse_args(argv[1:])
-    fetch = fetch_name(a.env, a.seed, a.lr)
-    local = local_name(a.env, a.seed, a.lr, a.venue)
+    mult = a.steps_mult
+    fetch = fetch_name(a.env, a.seed, a.lr, mult)
+    local = local_name(a.env, a.seed, a.lr, a.venue, mult)
     if a.cmd == "check":     # re-check a harvested file offline
         d = json.loads((OUT / local).read_text())
-        void = check_lines(d.get("lines", []), a.env, a.lr)
+        void = check_lines(d.get("lines", []), a.env, a.lr, mult)
         print(json.dumps({"file": local, "final": d.get("final"), "void": void}, indent=1))
         return 0
-    if not prereg_frozen(PREREG.read_text()):
+    why = refusal(a.env, a.seed, mult)
+    if why:
+        print("REFUSED: %s. Nothing submitted." % why)
+        return 5
+    if a.seed in PILOT_SEEDS:
+        if not (PILOT_PREREG.exists() and prereg_frozen(PILOT_PREREG.read_text())):
+            print("REFUSED: %s is not FROZEN (J41 pilot seeds). Nothing submitted." % PILOT_PREREG.name)
+            return 3
+    elif not prereg_frozen(PREREG.read_text()):
         print("REFUSED: %s is not FROZEN (ruling 133: a sitting freezes W-1). Nothing submitted." % PREREG.name)
         return 3
     from experiments.gpu import build_job, result_json, submit
@@ -199,8 +286,9 @@ def main(argv) -> int:
         # timeout exceeds JACK_ITER_DEADLINE (a Colab result cannot outlive its watcher). A
         # deadline of NOW makes that skip certain, so a Kaggle refusal stays a refusal.
         os.environ["JACK_ITER_DEADLINE"] = str(time.time())
-    sub = submit(build_job(job_body(a.env, a.seed, a.lr)), prefer="kaggle", est_hours=EST_HOURS,
-                 timeout_s=int(4 * 3600), fetch=[fetch], fetch_only=True)
+    est = PILOT_EST_HOURS[mult] if a.seed in PILOT_SEEDS else EST_HOURS
+    sub = submit(build_job(job_body(a.env, a.seed, a.lr, mult)), prefer="kaggle", est_hours=est,
+                 timeout_s=int(4 * 3600 * mult), fetch=[fetch], fetch_only=True)
     print("SUBMIT", sub.backend, sub.ok, sub.job_id, sub.message, flush=True)
     if not sub.ok:
         return 1

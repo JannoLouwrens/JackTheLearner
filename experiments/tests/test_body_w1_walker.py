@@ -154,3 +154,101 @@ def test_kaggle_venue_refuses_a_result_from_another_backend(monkeypatch=None):
     finally:
         G.submit, G.build_job, W.OUT = saved
     assert rc == 4 and not (tmp / 'out').exists()
+
+
+# --- J41 pilot (ruling 165): --steps-mult 2 on pilot seeds only, HumanoidWalk added ---------------
+
+_W1_BODY_SHA = {   # sha256 of job_body before the J41 edit (12-04): the W-1 path must not move
+    ("WalkerWalk", 0, None): "5d6bd5536bdd4b989ce83b53d089fa0f04a39dcde86c8c4c4da01bda2d40f7b0",
+    ("WalkerWalk", 2, 0.0): "99ddcc7aa7198543851c7db5f9f2dc5d376c6547ae44bae413bd62ce1a2bca9e",
+    ("HumanoidStand", 0, None): "b858243f925462df125e7582f835c5bac992ecbdd3808bc9b98ab277dd93c323",
+}
+
+
+def test_default_job_body_is_byte_equal_to_the_w1_body():
+    import hashlib
+    for args, sha in _W1_BODY_SHA.items():
+        assert hashlib.sha256(W.job_body(*args).encode()).hexdigest() == sha, args
+        assert hashlib.sha256(W.job_body(*args, mult=1).encode()).hexdigest() == sha, args
+
+
+def test_x2_doubles_steps_and_keeps_88M_an_eval_point():
+    ref = W.reference("HumanoidWalk", 2)
+    assert (ref["num_timesteps"], ref["num_evals"]) == (120_000_000, 19)
+    assert W.expected_true_steps(ref) == 176_947_200 == 2 * 88_473_600
+    epoch = W.expected_true_steps(ref) // (ref["num_evals"] - 1)
+    assert epoch == 9_830_400 and 88_473_600 % epoch == 0
+    # only the two declared keys differ from 0.2.0's file
+    diff = {k for k in ref if ref[k] != W.REFERENCE["HumanoidWalk"][k]}
+    assert diff == {"num_timesteps", "num_evals"}
+    assert W.reference("HumanoidWalk", 1) == W.REFERENCE["HumanoidWalk"] == W._BASE
+
+
+def test_x2_body_compiles_sets_the_keys_and_gets_its_own_file_and_timeout():
+    b = W.job_body("HumanoidWalk", 10, None, mult=2)
+    compile(b, "job", "exec")
+    p = _probe(b)
+    compile(p, "probe", "exec")
+    assert "p.num_timesteps = 120000000\np.num_evals = 19\n" in p
+    assert "'num_timesteps': 120000000" in p and "'num_evals': 19" in p     # in-kernel REF
+    assert "6 * 3600" in b and repr("w1_HumanoidWalk_s10_x2.json") in b
+    assert '"prereg": "t201_pilot.md"' in b
+    assert "__" not in b.replace("__name__", "")
+    # x1 pilot seeds (HumanoidStand 10, 11): the W-1 config, the pilot's prereg
+    b1 = W.job_body("HumanoidStand", 11, None)
+    assert "p.num_timesteps" not in b1 and '"prereg": "t201_pilot.md"' in b1
+    assert W.fetch_name("HumanoidStand", 11, None) == "w1_HumanoidStand_s11.json"
+
+
+def test_x2_record_checks_clean_against_its_reference_and_void_against_w1s():
+    cfg = W.reference("HumanoidWalk", 2)
+    lines = ["IMPL Impl.JAX", "CONFIG " + json.dumps(cfg, sort_keys=True)]
+    assert W.check_lines(lines, "HumanoidWalk", mult=2) == []
+    void = W.check_lines(lines, "HumanoidWalk")          # read as a x1 seed: two differences
+    assert len(void) == 2
+    # planted: a x2 run whose eval count was not doubled is VOID
+    bad = dict(cfg, num_evals=10)
+    assert W.check_lines(["IMPL Impl.JAX", "CONFIG " + json.dumps(bad)], "HumanoidWalk", mult=2) != []
+
+
+def test_refusals_multiplier_and_walk_on_row_seeds():
+    for seed in range(5):
+        assert W.refusal("HumanoidWalk", seed, 2) and W.refusal("HumanoidStand", seed, 2)
+        assert W.refusal("WalkerWalk", seed, 2)
+        assert W.refusal("HumanoidWalk", seed, 1)               # T2.01 not frozen
+        assert W.refusal("WalkerWalk", seed, 1) is None
+        try:
+            W.job_body("HumanoidWalk", seed, None, mult=2)
+            raise AssertionError("job_body built a x2 body for row seed %d" % seed)
+        except ValueError:
+            pass
+    for seed in W.PILOT_SEEDS:
+        assert W.refusal("HumanoidWalk", seed, 2) is None and W.refusal("HumanoidStand", seed, 1) is None
+    assert W.refusal("HumanoidWalk", 10, 3)
+    assert W.main(["w1", "kernel", "--env", "HumanoidWalk", "--seed", "0", "--steps-mult", "2"]) == 5
+
+
+def test_pilot_seeds_need_the_pilot_prereg_frozen():
+    import tempfile
+    from pathlib import Path
+    draft = Path(tempfile.mkdtemp()) / "t201_pilot.md"
+    draft.write_text("**STATUS: DRAFT**\n")
+    saved, W.PILOT_PREREG = W.PILOT_PREREG, draft
+    try:
+        assert W.main(["w1", "kernel", "--env", "HumanoidWalk", "--seed", "10", "--steps-mult", "2"]) == 3
+        draft.unlink()
+        assert W.main(["w1", "kernel", "--env", "HumanoidStand", "--seed", "10"]) == 3
+    finally:
+        W.PILOT_PREREG = saved
+
+
+def test_pilot_bodies_measure_the_random_baseline_and_keep_its_line():
+    b = W.job_body("HumanoidWalk", 12, None, mult=2)
+    p = _probe(b)
+    compile(p, "probe", "exec")
+    assert p.index('print("FINAL ') < p.index("RANDOM_N") if "RANDOM_N" in p else True
+    assert p.index('print("FINAL ') < p.index('print("RANDOM ') < p.index('print("RANDOM_ERR ')
+    assert "jax.random.split(k0, 128)" in p and "minval=-1.0, maxval=1.0" in p
+    assert '"RANDOM", "RANDOM_ERR")' in b
+    for args in _W1_BODY_SHA:              # row bodies never carry it
+        assert "RANDOM" not in W.job_body(*args)
