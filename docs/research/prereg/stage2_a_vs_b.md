@@ -461,4 +461,23 @@ days wall before any floor).
 |---|---|---|---|
 | S17 | B-mem's size: the update (≈ 97 % of its cost) is a 64-step LSTM-128 chunk batch — (a) Kaggle T4 GPU; (b) update ratio < 1 (e.g. 1 every 4 decisions, ≈ 27 h a cell); (c) fewer seeds than 21; (d) shorter life than 1M | **measure before choosing: one ≤ 1 h timing kernel each on Kaggle T4 and Kaggle CPU (non-race seed, same `t.py`), then the sitting sizes it** | (a) keeps the reproduced recipe's ratio 1.0 and the race's n; (b)/(c)/(d) each move a term of the race (recipe, power, or the 1M life B was judged on) — a sitting's, not the lane's. No published number for this learner's GPU speed at our shape |
 
-**OPEN lines left for the sitting: S1–S17 (S10–S17 added 12-04), plus gate 2 (J37).**
+### J31 (3), 12-04 15:45 — the eating race's reader BUILT (`experiments/stage2_read.py`; DRAFT, ruling 168)
+
+One command per look (`python -m experiments.stage2_read RAW_DIR LOOK`), refusing
+an unfrozen rule, a look already read, a seed outside 3001–3021, a missing or
+cut run, and an absent A. Order: floor VOID (> 1 floor run eats) → bar θ = 2 ×
+F-blind mean (S1 default, from the floor before any main arm) → look-1
+futility → A vs B permutation at α 0.025 a look. B-mem vs B, Boschloo on eating
+counts and reached-and-lost runs are printed beside; `seat` is always empty
+(ruling 137: the battery and dark-eye rows read in the same report, not here).
+Synthetic cells only: planted cases each way, 4 mutants caught (bar 1×, α 0.05,
+look 1 widened, a seat set) — `tests/test_stage2_read.py` ALL PASS. Terms the
+reader needed that the rule does not yet state:
+
+| # | open line | proposed default | reason |
+|---|---|---|---|
+| S18 | look sizes for n 21 | **look 1 = seeds 3001–3010 (floor of n/2), look 2 = all 21** | the rule says "n/2 and n"; 21 is odd — the lower half keeps look 1 conservative |
+| S19 | the test (draft OPEN: permutation on the share, or Boschloo on runs that eat) | **permutation on per-run late meals a life; Boschloo on eating counts beside** | the per-run value carries more than an eat/not bit; J32's 20/20 means Boschloo would sit at its ceiling on B |
+| S20 | the floor arm and its seeds | **F-blind (B, eye blind) on 3001–3005** — 5 runs, J32's twin count | S1's bar needs a blind mean; the launcher (`--variant stage2`) does not yet pack an F-blind arm, nor a per-run file — both are build steps, not terms |
+
+**OPEN lines left for the sitting: S1–S20 (S10–S20 added 12-04), plus gate 2 (J37).**
