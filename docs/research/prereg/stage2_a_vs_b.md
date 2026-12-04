@@ -348,3 +348,60 @@ never fewer runs (§8).
 
 Rows 1–3 above are closed (1 MISSES, 2 unmeasured — fp16 crashed, fp32
 stands; 3 DONE). Cheapest first: 10, 8 (text), 6 (box), then 11, 12, 13.
+
+## J31 (1), 12-04 — the OPEN lines a read now answers, and what is left (DRAFT; ruling 168: built before the freeze, moves no term)
+
+Every line below cites the read that answers it; nothing was run for this
+block. The freeze stays a sitting's (ruling 168).
+
+**Answered by a read (the sitting copies these into the frozen text):**
+- **Gate 1 — B eats in the late half: MET.** J32 (`pilot_b20.md`, read once
+  12-02 at pin `01d1857a`): B + K1 resets on J30's sighted cell (`eye="bins16"`,
+  `paint="kind"`, body frames, `terminal_obs="dying"`), 1M decisions, late
+  meals a life (lives starting ≥ 500k) **33.20 ± 3.29** (25.89–39.10) vs blind
+  twin 9.09 → bar 18.17; **20/20 above**, share CI 0.83–1.00 (`KNOWN_ANSWERS.md`
+  l.1221, `WORLD_CARD.md` l.836). Stage 2's world = that cell (the eye seat
+  held BY VERDICT, J30; J38's race may move it — the race freezes on the eye
+  that holds the seat on the day of the freeze).
+- **Gate 4 — the 20-run pilot: HOME for B's side** (J32 = the PLAN pilot for B;
+  A's half has no pilot and none is affordable before A clears gate 2 — see
+  OPEN S2 below).
+- **n a arm (row 14): 21** (ruling 155; from J32's point 1.00 against a worse
+  arm at 0.7, §8's formula, 80 % power, exact Boschloo 0.05). Large
+  differences only — stated in PLAN's honest limits.
+- **Row 12 / B-mem in his world: BUILT AND RE-EARNED.** `--chunk 64,32` (stored
+  LSTM state at each 64-step window, 32 burn-in) — row **B-7c REPRODUCES**
+  12-03 (J39, ruling 157): arm −175.3 in −190.9…−154.5, twin −1490.2. The
+  race's `B-mem` arm is `brain_b_mem.py` with `chunk=(64, 32)`.
+- **Row 13 / the dark-eye floor: STANDS** (J34, `memory_floor.md` `a6750e5f`):
+  memoryless B beats keep-heading by > 0.20 in 0 of 3 runs at any D; it falls
+  below the floor as D grows. The memory condition is not VOID by momentum;
+  measured noise of the gap: sd 0.11 at D16, 0.43 at D32.
+- **Row 8 — the test: Boschloo exact on runs that eat** is what every frozen
+  read of this lane now uses (J32's sizing, round 1-L's Test A, ruling 153),
+  and n 21 was computed for it. Proposed for the freeze (a sitting's to stamp).
+
+**Still waiting on a read (no default needed — the read decides):**
+- **Row 4 — B's keep setting.** Today: **K1 BY RECORD + J30 + J32.** J18's
+  look 2 / Test A (all 20 runs, in flight) either makes it K1 BY VERDICT or
+  leaves it BY RECORD; either way the race's `B` = K1 (J18 "EITHER WAY").
+- **Gate 2 — A reproduced.** J37 (A2-off, 811.4 band 752.6–870.2 @200K):
+  s30, s31 home whole, s32 seats Sat 12-05 00:05Z. In band → gate 2 met. Miss
+  → the draft's "A not cleared" clause governs, and stage 2 is B vs B-mem
+  only — written then as an OPEN line for the sitting, not decided here.
+
+**Still OPEN — each with the default this lane proposes and its reason:**
+
+| # | open line | proposed default | reason |
+|---|---|---|---|
+| S1 | θ_late: SUSTAINED share vs late meals a life | **late meals a life vs 2 × the blind twin's mean** (J32's bar shape: 18.17 today), a run "eats" iff above | the only form any read has fired on (J32 20/20, twin 0/5 above); the SUSTAINED mark has never been read at 1M on this cell; floors computed BEFORE, as J32 did |
+| S2 | A's side: n, T and pilot | **A at `size1m`, n 21, T 1M** (≈ 231 T4-h = 7.7 quota-weeks) — or A plays the battery and the memory condition only | size S = 1,050 T4-h, out of reach; `size1m` has no published score — the affordable A is the unreproduced A (§ Cost). A cost choice no measurement answers → the sitting |
+| S3 | ceiling on the race's own eye (row 6) | **the J30/J32 sighted B itself as the must-pass ceiling** (20/20 eat), forager-f4 struck | f4 lives on the row128 eye, not bins16; a learner that has already passed on this cell 20/20 is a ceiling that can fail; the box row (< 15 CPU-min) stays available if the sitting wants a script |
+| S4 | ρ (blackout rate) | **1/500**, D ∈ {8, 16, 32, 64} as J34 ran it | the floor was measured at exactly this ρ/D set; moving it unmeasures the floor |
+| S5 | "holds the dark" share | an arm holds at D iff its late-half gap over keep-heading > **0.20 in ≥ 15 of 21 runs** at D ≤ 32 | 0.20 is J34's judged gap; 15/21 mirrors J32's ≥ 15/20 rule; at D32 the gap sd is 0.43, so D32 is expected to read noisy — said now |
+| S6 | seeds per battery task (row 10) | **memory_len / memory_size 5 seeds; umbrella_distract and the delayed rows 10** | §8's two-proportion arithmetic on the published gaps: 0.65 vs 0.04 is ~3 sd at n 5; 0.74 vs 0.30 needs ~10 (arithmetic, unrun — the sitting may re-derive) |
+| S7 | B-mem core: LSTM-128 vs GRU-256 (row 11) | **LSTM-128** (the core that re-earned B-7 and B-7c) | the GRU arm has no row; racing it costs 1 Kaggle CPU kernel and is not on stage 2's path |
+| S8 | the added sense (row 9) | **out of stage 2's verdict**; the tie-breaker becomes cost (B) | no published number, no built design; ruling 137's three rows (eating, battery memory, dark-eye) carry the verdict without it |
+| S9 | race seeds | **3001–3021**, never lived by any pilot or tuning run | fresh seeds (§8 Selection); `stage2_launch` refuses any other list |
+
+**OPEN lines left for the sitting: 9 (S1–S9), plus the two reads (row 4, gate 2).**
