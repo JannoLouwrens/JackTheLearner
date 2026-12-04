@@ -1272,6 +1272,18 @@
       "ok": true,
       "week": "2026-W48"
     },
+    "jannolouwrens/jack-ladder-1796333038": {
+      "backend": "kaggle",
+      "hours": 2.2381,
+      "ok": true,
+      "week": "2026-W48"
+    },
+    "jannolouwrens/jack-ladder-1796333218": {
+      "backend": "kaggle",
+      "hours": 2.1915,
+      "ok": true,
+      "week": "2026-W48"
+    },
     "jannolouwrens/jack-ladder-1796333398": {
       "backend": "kaggle",
       "hours": 0.0,
@@ -1363,6 +1375,66 @@
       "week": "2026-W48"
     },
     "jannolouwrens/jack-ladder-1796337981": {
+      "backend": "kaggle",
+      "hours": 0.0,
+      "ok": false,
+      "week": "2026-W48"
+    },
+    "jannolouwrens/jack-ladder-1796338287": {
+      "backend": "kaggle",
+      "hours": 0.0,
+      "ok": false,
+      "week": "2026-W48"
+    },
+    "jannolouwrens/jack-ladder-1796338594": {
+      "backend": "kaggle",
+      "hours": 0.0,
+      "ok": false,
+      "week": "2026-W48"
+    },
+    "jannolouwrens/jack-ladder-1796338899": {
+      "backend": "kaggle",
+      "hours": 0.0,
+      "ok": false,
+      "week": "2026-W48"
+    },
+    "jannolouwrens/jack-ladder-1796339206": {
+      "backend": "kaggle",
+      "hours": 0.0,
+      "ok": false,
+      "week": "2026-W48"
+    },
+    "jannolouwrens/jack-ladder-1796339512": {
+      "backend": "kaggle",
+      "hours": 0.0,
+      "ok": false,
+      "week": "2026-W48"
+    },
+    "jannolouwrens/jack-ladder-1796339819": {
+      "backend": "kaggle",
+      "hours": 0.0,
+      "ok": false,
+      "week": "2026-W48"
+    },
+    "jannolouwrens/jack-ladder-1796340127": {
+      "backend": "kaggle",
+      "hours": 0.0,
+      "ok": false,
+      "week": "2026-W48"
+    },
+    "jannolouwrens/jack-ladder-1796340434": {
+      "backend": "kaggle",
+      "hours": 0.0,
+      "ok": false,
+      "week": "2026-W48"
+    },
+    "jannolouwrens/jack-ladder-1796340742": {
+      "backend": "kaggle",
+      "hours": 0.0,
+      "ok": false,
+      "week": "2026-W48"
+    },
+    "jannolouwrens/jack-ladder-1796341048": {
       "backend": "kaggle",
       "hours": 0.0,
       "ok": false,
@@ -2366,7 +2438,7 @@
     },
     "2026-W48": {
       "colab_failed": 10.4908,
-      "kaggle": 23.252,
+      "kaggle": 27.6816,
       "kaggle_failed": 0.0
     }
   }

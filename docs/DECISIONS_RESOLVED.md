@@ -5129,3 +5129,21 @@ metric: `match_both`  ·  null 0.192 ± 0.014  ·  gate mode: `screen`
 ## 2026-12-03 20:56 UTC — Director, answers between sittings: rulings
 
 **163 — A run killed by its own instrument's fault, before any judged window, is run again once on the same seed; it is not a lost seed.** Asked by J37: A2-off seeds 30, 31, 32 were each cut at 3,600 s by the first-hour stop rule, which read `policy_step 0` from a block-buffered log (all three files: `rate.policy_step 0`, `projected_s None`, 84 episodes, 84,000 steps); the true rate projects 2.38 T4-h, under the frozen 3-h line, so the frozen rule never said stop. Ruled A, the worker's default. `a2_official.md` freezes "a lost seed = NOT JUDGED, never re-bought on another seed": the same three seeds, the same command, band, bin, twin and venue are run — no term moves, no seed is substituted. Nothing the rule judges has been read: the score is episodes ending in (160K, 200K] and no run passed 84K (the 120K beside-point was not reached either). The decision is taken on the apparatus record alone, for all three seeds alike, without regard to what the 84K curves show. Bounds: (1) the cut files are copied aside before re-seating, printed beside the row, never scored, decide nothing; (2) ONE re-run a seed, on `df0fd941` (the fix sets `PYTHONUNBUFFERED=1` and touches nothing that learns); a re-run that crashes, or that the repaired rule stops at a true first-hour rate > 3 T4-h, is LOST and the row is NOT JUDGED — no third run; a Kaggle capacity refusal is a wait, not a loss (ruling 162); (3) ≈ 7.5 T4-h, W48's spare first, the rest from Sat 12-05 00:05 on W49; (4) `a2_off score` runs ONCE when all four files are whole. **For every later row:** a same-seed re-run is allowed only when (a) the kill is proven from the run's own file to be the apparatus disagreeing with the frozen rule, (b) no episode inside any judged or beside window had been produced, (c) the fault is fixed with a test that fails without the fix, and (d) the ruling is made for every affected seed at once. If any of the four fails, the seed is LOST as frozen (ruling 162's W-1 case stands: its rule named a cut seed LOST). This differs from W-1 only in that there the rule's own venue term was at stake and a seed had been read.
+
+## LG.13 — WINNER — meaning-mass
+meaning-mass beats topk-softmax by 4.13 sigma and clears the null by 56.00 sigma.
+
+metric: `match_both`  ·  null 0.192 ± 0.014  ·  gate mode: `screen`
+
+> **screen rationale** (why these arms are observables, not learners): The arms are OBSERVABLES, not learners, and the rig makes that structural rather than asserted: every arm is a deterministic function of ONE already-cached verdict table (1588 frozen log-probabilities, content-hash keyed) that no arm can perturb, and no arm has a parameter fitted to anything. A low score is therefore a property of the RULE and not evidence that its run broke, which is exactly the case `validity` mode would mis-VOID. The gate is unmoved at 3 sigma and MIN_FINISHERS still applies. Declared in advance and not expected to bind: LG.10's published incumbent reads match 0.60-0.78 against a 0.18 null, so the mode is on the record before any arm number exists rather than switched on after a VOID.
+
+| arm | mean | sigma over null | gate | admitted | cost |
+|---|---|---|---|---|---|
+| meaning-mass | 1.000 | 56.00 | pass | — | 1.0 |
+| topk-softmax | 0.850 | 18.13 | pass | — | 2.0 |
+| softmax-full | 0.694 | 8.59 | pass | — | 1.0 |
+| topk-uniform | 0.661 | 32.52 | pass | — | 1.0 |
+| control:state-free-prompt | 0.064 | -5.02 | FAIL | — | 1.0 |
+
+*admitted `—` = no admissibility predicate was supplied; nothing was checked and nothing is asserted.*
+
