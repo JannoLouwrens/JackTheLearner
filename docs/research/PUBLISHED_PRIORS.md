@@ -131,40 +131,60 @@ Long form: `/data/jack-research/sec3r_long.md` (the 11-15 text verbatim + three 
 
 **Not verified:** Nature 2025 DreamerV3 text (paywalled; v2 arXiv read); EVAAA staged curriculum and need rates; SGRL PPO observation type; Moon et al., Simulus numbers; OMNI-EPIC; PPO 100B on Craftax-Classic ([2610.14186](https://arxiv.org/abs/2610.14186), snippet only); 5M-step CPU wall-clock.
 
-## 4. Body, movement and simulation speed (2026-11-15; serves the paused `D1.0`, `T2.01`, M4, J1's speed table; the control path)
+## 4. Body, movement and simulation speed (re-checked 2026-12-04 against 2025–26 work and our rows W-1, J10-1/2, HumanoidStand s0; written 11-15; serves `T2.01` / `prereg/t201_mjx.md`, paused `D1.0`, M4; plan part "Body and movement")
 
-Long form: `$N/body_motor_simulation.md` (106 sources; a few figures measured here under load, marked).
+Long form: the 11-15 text whole at `/data/jack-research/sec4_as_of_2026-11-15.md`; re-check notes `/data/jack-research/sec4r_A/` (one world), `sec4r_B/` (GPU copies, MJX, Playground issues), `sec4r_C/` (slow brain, hands, curricula). GPU-walker detail: §29/§30.
 
-**RE-CHECK IN PROGRESS 2026-12-04 (RESEARCH, rule 4: oldest section).** Against 2025–26 work and our own rows (W-1 REPRODUCES, HumanoidStand s0 531.3, MJX 25,531 steps/s on a T4). Notes land in `/data/jack-research/sec4r_A|B|C/`. If this line is still here, the slot was killed: the 11-15 text below stands.
+**Question.** What does a humanoid learned from scratch cost: in one world, with thousands of copies, under a slow brain, with hands? What changed since 11-15?
 
 **Already known**
-- **Walking without mocap is routine only with thousands of parallel copies and PPO:** 2×10^7–4×10^8 steps; 4–6 minutes on an A100; 13–18 minutes for 3×10^7 steps on a free T4 (one community measurement). Policies are small: 4×32 up to 512-256-128.
-- **In ONE world, a first walk takes ~1M steps with TD-MPC2, BRO or SimBa** (DeepMind Control humanoid-walk 628–672), and the score is at the random floor before ~200k. Plain SAC, PPO, A3C and DreamerV3 sit at the floor for 1–4 million steps. **`T2.01` failing since August is what the record expects at our budgets.**
-- A CPU can do it: a 29-DoF humanoid walked with no mocap after 10–30M samples, 3×64 networks, 4–15 h on 8 threads, given a mirror-symmetry loss and helping forces that are withdrawn; without the help it only stood or fell (Yu et al. 2018).
-- **The control path (D1's question) is largely answered.** In the two direct tests (SimBa, BRO) a bigger actor neither helped nor hurt; a bigger critic helped. Working humanoid controllers are 4×32 to 512-256-128; the largest from-scratch model acting every step on a humanoid is ~5M parameters. `D1.0`'s reading (the 0.5M controller leads the 57M trunk) is what the record predicts. The exact 57M contest is not in print.
-- **A 0.2 s brain needs a reflex layer.** Published slow brains decide 6–10 times a second over controllers at 30–200 a second; no humanoid balances on decisions slower than 15–20 a second. He decides 5 times a second.
-- Flat learners match hierarchy on shaped walking; hierarchy wins on sparse, long or object tasks, mostly through exploration. Where flat failed and two-level succeeded on humanoids (forage, carry, dribble) the low level came from mocap; Heess 2016 is the no-mocap precedent.
-- **Hands on a walking humanoid are unsolved from scratch:** every HumanoidBench manipulation task misses its target; 10 billion samples gave 56% carry success; tool use emerged only with an abstract grab action.
-- Mocap buys style and exploration, not return. It can judge from outside (a style reward) or be distilled into a module inside him; which is allowed is the owner's rule.
-- Body curricula work when well scheduled (withdrawn forces, strong-to-weak torque limits, a child-then-adult body, hands frozen while learning to walk); a poor schedule can be worse than none.
-- **Physics is not our bottleneck; our loop is.** A stock wheeled car steps 85,000 times a second on one loaded core of this server and a stock humanoid 20,000; the rover world manages ~2,800 because it uses the RK4 integrator (3.7× slower, measured) and does per-sub-step work and ray casts in Python. Published factors for fixing that pattern: 23× (logic moved out of Python), 2–3× (batching).
+- **The one-world ceiling moved. At 1M env steps:** DMC humanoid-walk 925 [918,932], run 465, stand 938 (DR.Q, [2605.11711](https://arxiv.org/abs/2605.11711), 10 seeds). SimbaV2 651/916/194, TD-MPC2 754/658/181, SAC 273/352/116, **PPO and DreamerV3 1/5/0** ([2502.15280](https://arxiv.org/abs/2502.15280), appendix). **Action repeat 2, so "1M" = 500k decisions at 20 Hz.**
+- Gym Humanoid-v4 at 1M: PPO 477 (random 120), DreamerV3 4,217, SimbaV2 10,546, DR.Q 11,239 ([2501.16142](https://arxiv.org/abs/2501.16142)). The old PPO's 2.67 σ is the record's floor.
+- **Actor vs critic (D1): no new ablation.** All 2025–26 methods keep the actor 128–256 wide and grow only the critic. BRC ([2505.23150](https://arxiv.org/abs/2505.23150)) uses a ~256M-param critic; the critic gives 60% of its gain. XQC ([2509.25174](https://arxiv.org/abs/2509.25174)) matches SimbaV2 at about 1/4.5 the parameters.
+- **About 40k samples to walk, with priors** (STRIDE [2611.08857](https://arxiv.org/abs/2611.08857)): XQC, G1 legs only, PD at 50 Hz, symmetry. 2 seeds. Without symmetry or tuned gains, 4/7 and 1/3 runs walk.
+- **With thousands of copies, off-policy beats PPO on wall-clock.** FastTD3 [2505.22642](https://arxiv.org/abs/2505.22642): under 3 A100-h. FastSAC [2512.01996](https://arxiv.org/abs/2512.01996): G1 in 15 min on a 4090. Figures only, 3 seeds. A PPO-tuned reward gave FastTD3 a gait that could not be deployed.
+- **Playground humanoid PPO is contested:**
+  - Issue #171: the maintainer says the paper used `learner.py` and that it "repros", but gives no number.
+  - Issue #265: HumanoidWalk reaches ~20 (run at discount 0.9995).
+  - NaN critic: fixed in main 2026-10-07.
+  - **Ours is the first outside number above ~50:** `ppo.train` with the config unchanged (`experiments/body/w1_walker.py:126,149`), HumanoidStand s0 = 531.3 at 88.47M.
+- **MJX supports RK4; PGS is in neither backend.** Warp runs on a T4 (sm_75). No published T4 speed for Warp, Genesis or Isaac.
+- **Slow brain:** 2025–26 deciders run at 2–5 Hz over a 50 Hz low level (HierKick [2603.00948](https://arxiv.org/abs/2603.00948): 5 over 50 Hz, 89.8%; 2601.03607: balance 50 Hz, mode 3.1 Hz). **Every low level is pre-trained or follows a reference. No study sweeps the rate. No hierarchy learned from scratch walks and also does a second task.**
+- **Hands still miss at 1M** (2605.11711 Tab. 10, best of 7 methods): door 320/600, bookshelf 838/2,000, basketball 182/1,200, walk-with-hands 512/700; only sit passes. FastTD3 claims more at 100M+ (figures).
+- **Curricula:**
+  - Growing body: a muscle biped learned to run only on a child body switched to an adult one, ~3,000 over 6e7 steps, 10 seeds. With no curriculum or a task-only one it only stood. Too fast a schedule failed (Commun. Eng. 2025, PMC12181307, *via summariser*).
+  - Withdrawn assist force (A2CF [2506.23125](https://arxiv.org/abs/2506.23125)): ~2.5× fewer PPO iterations on G1.
+  - Energy alone chooses a gait only on a quadruped so far.
+- **Unchanged from 11-15:** Yu 2018 CPU walk; mocap buys style; our loop is the bottleneck. **Ours:** Gym floor REPRODUCES (J10-1). SBX SAC on Humanoid-v4 PASSES 4/5 on Kaggle CPU (J10-2). WalkerWalk scored 972/972/971 (W-1).
 
-**Take as-is**
-- Simulator: `integrator="implicitfast"` (or Euler); all sub-steps of a decision in one native call; `mujoco.batch`/rollout for several lives per process; `mj_multiRay` or rangefinder sensors for rays. T4: MJX with Brax PPO and the Playground environments. Mac: native MuJoCo on all performance cores (650K humanoid steps/s on an M3 Max, per the docs); no GPU physics there.
-- Reflex walking controller, no mocap: PD joint targets at 20–50 a second; reward and weights from the Playground G1 joystick config, or Yu et al.'s three terms with the mirror loss; termination on torso contact; random pushes; a 3×64 to 512-256-128 MLP. Aids to copy: withdrawn balance and propulsion forces; an effort cost raised only while the task is met; hands frozen at first.
-- One-world learner settings with humanoid evidence: SimBa (actor 1×128 block, critic 2×512 blocks, 2 updates per step, batch 256, weight decay 1e-2) or TD-MPC2 defaults.
-- Two-level design: the brain emits a velocity or target command every 0.1–0.2 s to the reflex controller; a rover-trained brain can be kept as the high level over a new body-specific low level.
+**Candidates**
+1. **One-world SAC family**. Proven at 1M steps with 10 seeds; CPU-sized; one life. Weak: shaped rewards at 20 Hz. Ours: 1M env steps ≈ 4–10 h on a 4-core kernel **(inf)**.
+2. **Parallel PPO on MJX (reproduced, W-1).** About 1 T4-h a seed. Humanoid jumps late, seed-dependent. Needs 2,048 copies, not one life.
+3. **Parallel off-policy on MJX (FastTD3).** Fastest; figures only; nothing to check against.
+4. **His 5 Hz brain over a ≥ 50 Hz learned reflex layer.** How every balancing humanoid works; never both levels from scratch.
 
-**Reproduce first** (cheapest first)
-- Gymnasium Humanoid-v5 floor: random actions 110 ± 30 in 23.5 steps; zero actions 199 ± 3 in 40 steps (seconds).
-- Raw physics speed on each of our machines (minutes). The MJX tutorial humanoid on a T4: its reward curve, wall-clock within 1.5× of 13–18 min.
-- SAC on Gymnasium Humanoid: ~5,200–5,500 at 1M steps (one CPU kernel, hours).
-- The 2018 CPU recipe: walks unaided, symmetry index ~0.01, and the no-help ablation only stands or falls (one 12 h kernel).
-- DeepMind Control humanoid-walk with SimBa or TD-MPC2: 628–668 at 1M, ≤ 2 at 200k (3–30 T4-hours a seed).
+**Ours beside theirs**
 
-**The last 10%** (long form has designs, costs, predictions): one human-like body that both moves and forages, flat vs a frozen reflex controller vs a learning one; how slow the brain may decide; the control-path contest as a clean, checkable test (small actor, large actor, large trunk as critic only, on humanoid-walk, pass mark 600); whether his own energy need yields an economical gait; staged release of the hands; a growing body; the rover brain moved into a walking body; hold, carry and strike with a grab primitive before fingers; throughput on our own machines (predicted: 500–2,000 rover decisions a second per 4-core kernel after the simulator changes, from 28).
+| Setting | Published | Ours | Cost |
+|---|---|---|---|
+| Body | 12–61 actuators | 59 torque motors (`assets/humanoid_full.xml`) | zero action does not stand |
+| Solver | Newton/CG; RK4 works in MJX | RK4 + PGS, 50 iterations (`humanoid_full.xml:24`) | a GPU body needs a new solver |
+| Decision rate | 20 Hz; 50 Hz PD; 2–5 Hz only over 50 Hz | 5 Hz (`w0.py:91-92`) | a reflex layer is owed |
+| Learner | DR.Q/TD-MPC2 | SBX SAC (`humanoid_sac_row.py`) | SAC 273 vs 925 on walk |
+| Actor/critic | 128–256 actor, wide critic | 0.5M controller vs 57M trunk (`D1.0`) | same as the record |
+| HumanoidStand PPO | 795.5, seeds 626–851 | 531.3, 1 seed | below all published seeds |
 
-**Not verified:** MuJoCo Warp on a T4, Kaggle CPU and M4-class figures (none published); the T4 MJX figure is one unmerged measurement; two source conflicts (SAC on humanoid-walk at 1M: 274 vs 2) are flagged in the long form.
+**Known-answer check.**
+- (a) DMC humanoid-stand, SAC with the SimbaV2 net, UTD 2, 1M env steps: **916 [886,945]**. Plain SAC: 352 [225,479]. One to two Kaggle CPU sessions **(inf)**.
+- (b) HumanoidStand via `learner.py` with #171's flags, 60M steps, about 40 T4-min **(inf)**.
+
+**What the record does NOT answer**
+- **The seed spread of our PPO path:** 2 more seeds ≈ 2 T4-h. Prediction: at least one jumps past 600; the mean stays below 795.
+- **Command rate:** a 1/2/5/10 Hz brain over a frozen walker, 3 seeds each, ≈ 10–12 T4-h. Prediction: flat from 2 to 10 Hz, falls at 1 Hz.
+- **Growth vs assist vs none on HIS body:** 3 seeds each ≈ 15 T4-h. Prediction: growth reaches a stable gait 1.5–2.5× sooner.
+- **XQC/DR.Q shrunk to CPU size on his 59 motors:** 1M steps. Prediction: stands, but no walk without PD or symmetry.
+
+**Not verified.** DR.Q's code and CPU cost; XQC, BRC and Fast* per-task numbers (figures only); #171's "repros"; HierKick's rate and A2CF's seeds (abstract only); STRIDE's 40k (our arithmetic); the growth paper (read via a summariser). Unsearched: PQN, SAPG, PQL.
 
 ## 5. Building brain B (the replay learner) and the PPO reference correctly (2026-11-15; serves order J2, M3; plan part "His brain")
 
