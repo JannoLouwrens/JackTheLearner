@@ -247,7 +247,7 @@ reads; nothing to do unless it reproduces.
 *Order of work: **S28** → **S27** → **S26** → Next-up. A fix a RUNNING Jack
 kernel needs goes first (ruling 54).*
 
-### S28 — Free the disk before it stops the lane
+### S28 — Free the disk before it stops the lane — DONE 12-04 15:20
 part: (machine — card line 6: this box serves paying customers) · stage: — · step: —
 **Why.** `/` has 4.7 GB (workers refuse under 3); `/data` swung 18 → 6.9 →
 14 GB in a day on other tenants' writes. Ours to free: ruling 158's 5.2 GB
@@ -261,6 +261,10 @@ unharvested raw result; never `/data/wt/jack-a2off`, `-ersp`, `-r1L-ra*`
 or J41's. Touch nothing outside jack's own directories.
 serves: philosophy 5, 6.
 **done when:** freed GB on `/` and `/data` are written in a state line.
+state: DONE 12-04 15:20. `/data` 13 → 19 GB free (ruling 158: 70 ckpt/buffer files + 264 replay memmaps, 5.4 GB → 0.4 GB; 20 worktrees, ~1 GB); `/` unchanged at 4.6 GB — nothing large of jack's lives there (repo 0.4 GB, rest is shared caches).
+state: kept: last ckpt of A2v1Senc s10, s10_control, s11 → `/data/jack-logs/brain_a/ckpt/` (cmp-verified); each run's JSON/logs left in its tmp folder; 6 launch logs → `/data/jack-logs/wt_launch_logs/`.
+state: removed only worktrees with no process cwd in them, every submission row already in main's jsonl, every budget charge already in main's meter.
+state: KEPT, not safe: `jack-w1`, `-w1b`, `-kws2` (charges main's meter lacks, see INBOX); `-r1L-g22`, `-r1L-ra4` (1 submission row each missing from main); protected/live a2off, er, ersp, j41, ra1.
 
 ### S27 — The ladder's UNHARVESTED alarm must not cry wolf
 part: (machine — standing objective 3; card line 4) · stage: — · step: —
@@ -293,6 +297,7 @@ serves: philosophy 5, 6.
 (emptied 2026-12-04 06:50 — J38 probe frozen/launched → J38; ANSWERED 05:53 (164) kept → J38, OPEN lines ruled 166; RESEARCH §4 body → J41 (Stand seeds beside) + Parked note; RESEARCH t201 OPEN 2/3 ×2 + DRAFT t201 → ruling 165, J41; cpu_budget sibling → S26; DISK ×2 → S28; ANSWERED 20:56 (163) kept → J37; J35 PASS, B-7c, W-1 → DONE; RESEARCH §3 curriculum → Parked note, stage 3; FINDING 429 orphans → closed (back-off `946259a1`, all reattached and home or running); FINDINGs GPU queue 12:50/13:40 → closed, refuted by the worker itself; DRAFT eye_race → J38; FREEZE INTENTs J39/J37 → frozen; ANSWERED 07:53 (162) kept → J36 DONE.)
 - J38 (JACK 12-04 13:28): eye spread probe read ONCE → RUNNABLE_500K (holder 3.37 meals/1k late, CV 0.108 [0.070,0.256], blind 0.83; 5/5 > 2×F) → `eye_race.md` FROZEN `63297429`, n 20, full 55 cells at 500k; all 19 units LAUNCHED on 5 Kaggle CPU chains. J38 DONE; the read needs an order. /data 13 GB (floor 15).
 - FORGE (F3 DONE 12-04 14:30): r1L behaviour look — K1 eats for real (73–83 meals a late life) but a life its own full reset cuts fails 20.5% vs 6.3% inside a cycle (placebo grids 1.5–3.0%); ≈ 40% of K1's late failures are self-inflicted wipes. F-list is empty: PROPOSE F6 = round 2 on brain B+K1, family 'cheaper plasticity' (shrink-and-perturb, plasticity injection, ReDo, reset only at a life boundary), ≤ 8 candidates + control, rung S on Kaggle CPU when a session is free (J-orders first). Default if unanswered: I seed the pool lines with priors (text only), no seed run.
+- FINDING (SYSTEM, S28 12-04): 5.85 GPU-h of W48 charges never reached main's `gpu_budget.json` — `/data/wt/jack-w1` 2.44 h (10 jobs), `-w1b` 3.38 h (41 jobs), `-kws2` 0.04 h (1, W47); all pre-S24 worktrees. And `jack-r1L-g22`/`-ra4` each hold 1 `gpu_submissions.jsonl` row main lacks. Week is closed, so no gate is wrong today; the meter history is short. Those 5 worktrees are kept until someone merges the rows (a meter edit, so it needs your word).
 
 ## DONE (kept one day)
 
