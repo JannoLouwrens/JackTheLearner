@@ -79,6 +79,19 @@ body` was always "a standard humanoid", never "his body".
    passable on paper, but #171 gets ~50 on the public script (§30). For (A) the freezer must
    write the published spread and show 5 σ < (published mean − random) before freezing; if it
    cannot, the row is NOT JUDGEABLE on that task and the sitting picks another.
+   **HumanoidStand on OUR path, read 12-04 02:50 (JACK) from `w1_HumanoidStand_s0.json` (Kaggle,
+   1 seed, beside W-1; nothing new run):** untrained first eval (step 0) **9.63**, eval-episode std
+   **0.58** — the floor the bar is measured from is ~10, and the random-episode std term of σ is
+   negligible, so σ = the trained seeds' std. Evals: 37.1 @9.8M · 53.7 @29.5M · 70.8 @59.0M ·
+   97.5 @68.8M · 202.5 @78.6M · **531.3 @88.47M** (eval-episode std 270 there; still climbing).
+   Arithmetic: PASS needs seed std ≤ (mean − 10)/5 → at our one seed's 531, std ≤ **~104**; at the
+   paper's 795.5, ≤ ~157 (paper's own spread ~90 fits). **The risk this file shows:** at 88.47M our
+   seed is mid-jump (×2.6 in the last 9.8M), so a seed whose jump starts ~10M later would end near
+   ~100–200 and push the 3-seed std far above 104 — the 5σ gate would then fail on jump TIMING, not
+   on whether he learns. If HumanoidStand is chosen, OPEN 2's step count should be set so every
+   published seed has plateaued (inferred: well past 88M; not in the record — the paper's curves
+   stop at ~88M), or the bar read on the task as published (88.47M) with this risk written. One
+   seed, so no spread of ours exists; this is a pilot reading, not a number to freeze on.
 4. **The twin's bar.** Old text: the untrained net must not clear 5 σ. Keep, and add W-1's
    finding as a beside print only (twin's final eval).
 5. **Gate on the old spec's dependencies** (`T2.00`, `T1.14`, `T0.09`): they certify the old
