@@ -11,6 +11,7 @@ Run: /data/venvs/jackthelearner/bin/python -m tests.test_forge_late_on_board
 import atexit
 import contextlib
 import io
+import json
 import shutil
 import tempfile
 from pathlib import Path
@@ -56,7 +57,12 @@ def round_with_r1L_reads():
     """A scratch round holding the committed r1L reads (look 1, attempts 1-2)."""
     d = scratch()
     (d / "spec.json").write_text("{}\n")
-    shutil.copy(F.ROUNDS / "r1L" / "reads.jsonl", d / "reads.jsonl")
+    # look 2 is committed since 12-04 (f5994f91); these tests plant their own look 2,
+    # so the scratch copy holds the look-1 rows only, byte for byte
+    rows = (F.ROUNDS / "r1L" / "reads.jsonl").read_text().splitlines(keepends=True)
+    look1 = [r for r in rows if json.loads(r)["look"] == 1]
+    assert len(look1) == 2, look1
+    (d / "reads.jsonl").write_text("".join(look1))
     return d
 
 

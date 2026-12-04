@@ -9,6 +9,7 @@ The current baseline's sustained-life rate at the entry rung, beside its floor.
 | date | baseline | sustained-life rate | floor | source |
 |---|---|---|---|---|
 | 2026-11-20 | brain B (SAC), arm K world, fixed entropy bonus | 0 (0 sustained lives in any of 25 learner runs, 300k decisions) | not measured as a rate; the same brain never learning eats 0.82 meals a life, the learners 0.08-0.16 | pilot 2 (J11, b4aa10f3), read by its frozen rule |
+| 2026-12-04 | brain B (SAC) + K1 full resets every 50k decisions (B's keep by verdict, ruling 153), E-food world | 0.92 (late half of 1M decisions, 10 fresh seeds 1431-1440, 0.86-0.97; keepers 10/10, Boschloo p < 0.0001) | never-trains twin 0.007 (2 seeds); the old baseline 0.000 on all 20 seeds (learns to eat once, then forgets) | r1L look 2 + Test A (J18, read once, 521d13db1a8d); behaviour look f6a7dc65fd51: eats 73-83 meals a late life, but a life its own reset cuts fails 20.5% vs 6.3% (placebo grids 1.5-3.0%) |
 
 ## Rounds
 

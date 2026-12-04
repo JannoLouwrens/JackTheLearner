@@ -97,12 +97,13 @@ def test_no_reads_file_keeps_the_old_line():
 
 def test_committed_r1L_record_matches_the_reader_files():
     rows = F.load_reads(R1L)
-    assert [(r["look"], r["attempt"]) for r in rows] == [(1, 1), (1, 2)]
+    assert [(r["look"], r["attempt"]) for r in rows] == [(1, 1), (1, 2), (2, 1)]
     for r in rows:
         p = Path(r["file"])
         if p.is_file():                      # the raw read sits on /data, on this box only
             assert hashlib.sha256(p.read_bytes()).hexdigest() == r["sha256"], p
     assert "NEEDS_LOOK_2" in rows[1]["text"] and "p1 0.8376" in rows[1]["text"]
+    assert "NOT_DISTINGUISHED at look 2" in rows[2]["text"] and "A_DIFFERS_LATE" in rows[2]["text"]
 
 
 def test_scoreboard_is_current():

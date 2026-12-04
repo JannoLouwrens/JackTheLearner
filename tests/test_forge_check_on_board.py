@@ -127,7 +127,7 @@ def test_hand_edited_check_is_refused_by_the_board():
 def test_r1L_reads_still_load():
     """The committed r1L transcript renders exactly as before the change."""
     rows = F.load_reads(F.ROUNDS / "r1L")
-    assert [(r["look"], r["attempt"]) for r in rows] == [(1, 1), (1, 2)]
+    assert [(r["look"], r["attempt"]) for r in rows] == [(1, 1), (1, 2), (2, 1)]
     assert "NEEDS_LOOK_2" in "\n".join(F.render_reads(F.ROUNDS / "r1L"))
 
 
