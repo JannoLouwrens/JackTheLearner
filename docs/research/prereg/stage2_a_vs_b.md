@@ -503,3 +503,25 @@ reader needed that the rule does not yet state:
   a sitting that lifts the cap must rule how such a run reads.
 
 **OPEN lines left for the sitting: S1–S21, plus gate 2 (J37). S20 is now built at its default.**
+
+### J31 (2), 12-04 17:30 — B-mem made a chain cell `c7aa1034` (DRAFT; ruling 168)
+
+- `S2-Bmem` runs through the same chain as S2-B (`j24_chain.run_cell_carried` →
+  `s2_mem.run_mem_cell_carried`): same world builder (S2-B's, dark eye included —
+  `eye_blackout` is in JackEnv), same seeds, K1 resets at S2-B's decisions; saves
+  before the kernel deadline, resumes bit for bit from the prior segment's carry;
+  `s2_cell` writes it as the reader's `B-mem`. NOT packed into any unit — its size
+  is S17's. Synthetic seed 7 only (test_s2_mem 4/4).
+- **S22 (new)** — S2-B's runs also carry J34's dark-eye SCORE (`memfloor` record:
+  brain vs keep-heading shadow on the dark stretches, via an SB3 callback); B-mem's
+  runner has no such record. Proposed default: **B-mem goes without it**; the race
+  reads late meals a life only, and the battery's memory rows test memory. Reason:
+  the shadow is built on SB3's callback and normaliser, B-mem has neither; porting
+  it is build work, worth it only if a sitting wants B-mem's dark-eye score beside.
+- **S23 (new)** — S2-B observes through VecNormalize (clip 10); B-mem, as its
+  recipe (pomdp-baselines) and B-7c, observes raw. Proposed default: **each arm its
+  own recipe** (B-mem raw). Reason: B-mem reproduced its published band raw (B-7c);
+  a normaliser it never ran with is an untested setting inside a race arm. The
+  alternative (both normalised) is one flag but needs B-7c re-run first.
+
+**OPEN lines left for the sitting: S1–S23, plus gate 2 (J37).**
