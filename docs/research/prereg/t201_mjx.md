@@ -92,6 +92,17 @@ body` was always "a standard humanoid", never "his body".
    published seed has plateaued (inferred: well past 88M; not in the record — the paper's curves
    stop at ~88M), or the bar read on the task as published (88.47M) with this risk written. One
    seed, so no spread of ours exists; this is a pilot reading, not a number to freeze on.
+   **3-seed draws from the PUBLISHED seed lines, read 12-04 03:30 (JACK; nothing run).** Seven
+   PPO seed lines of Fig. 9 (vertices from `figures/dm_control_reward.pdf`, §30's parse, y-fit
+   residual 0), every 3-of-7 triple put through THIS row's rule (σ = max(sample std ddof 1 — as
+   `t2_01_locomotion_vs_random._stats` — , random std 0.58), random mean 9.63 = ours; script
+   `/data/jack-research/scratch_t201_draws/draws.py`): **@88.47M 35/35 triples PASS (worst z 6.0)**;
+   @78.64M 10/35; @68.81M 1/35. So the record itself clears the gate at its own step count and
+   not one eval earlier — OPEN 2 must not be set below 88.47M true steps. **Our s0 beside them:** it
+   tracks the paper's two slowest seeds (97.5 vs 90.8/129.1 @68.8M; 202.5 vs 186.6/274.3 @78.6M)
+   but ends below all seven (531.3 vs 625.8–851.1); **ours + any 2 published finals: 0/21 PASS.**
+   Reading: if our three seeds jump as late as s0, the row FAILS at 88.47M on timing; whether to buy
+   more steps (no published point past 88.47M exists) is the sitting's, with this risk written.
 4. **The twin's bar.** Old text: the untrained net must not clear 5 σ. Keep, and add W-1's
    finding as a beside print only (twin's final eval).
 5. **Gate on the old spec's dependencies** (`T2.00`, `T1.14`, `T0.09`): they certify the old
