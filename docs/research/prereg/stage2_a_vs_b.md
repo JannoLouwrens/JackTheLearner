@@ -445,3 +445,20 @@ Every setting that differs from pomdp-baselines' train loop (what B-7/B-7c repro
 | S16 | K1 for B-mem: actor, critic, target + their Adams re-init at S2-B's reset decisions; replay (stale LSTM states, burn-in refreshes) and temperature kept | **as written** — B's keep is K1 BY VERDICT (J18) | sbx's `param_resets` keeps replay and temperature; B-mem takes B's keep so the race tests memory, not reset policy |
 
 The per-cell price of B-mem (box timing, below) is the next line of this section.
+
+**B-mem's price, measured (J31 (2), 12-04 15:30; `/data/jack-logs/j31/memtime/{t.py,out.json}`).**
+`run_mem_cell` on this box, 1 thread, nice 19, lives capped at 400 so updates
+fire (non-race seeds 9001/9002): 1,300 decisions with no updates 15.7 s
+(0.012 s a decision); 1,300 decisions with 901 updates 361.7 s →
+**0.384 s a decision-with-update** → **≈ 107 box-core-h a 1M cell, ≈ 2,240 for
+21 seeds** (B's whole arm, measured on Kaggle: ≈ 4.4 kernel-h a cell, 92 for 21
+— B-mem is ≈ 24× B). The box→Kaggle-CPU speed ratio has never been measured,
+so the kernel-h figure is this box's, not Kaggle's. Either way B-mem as built
+does not fit free CPU at stage 2's size (Kaggle CPU at ~5 seats ≈ 2,240 h ≈ 19
+days wall before any floor).
+
+| # | open line | proposed default | reason |
+|---|---|---|---|
+| S17 | B-mem's size: the update (≈ 97 % of its cost) is a 64-step LSTM-128 chunk batch — (a) Kaggle T4 GPU; (b) update ratio < 1 (e.g. 1 every 4 decisions, ≈ 27 h a cell); (c) fewer seeds than 21; (d) shorter life than 1M | **measure before choosing: one ≤ 1 h timing kernel each on Kaggle T4 and Kaggle CPU (non-race seed, same `t.py`), then the sitting sizes it** | (a) keeps the reproduced recipe's ratio 1.0 and the race's n; (b)/(c)/(d) each move a term of the race (recipe, power, or the 1M life B was judged on) — a sitting's, not the lane's. No published number for this learner's GPU speed at our shape |
+
+**OPEN lines left for the sitting: S1–S17 (S10–S17 added 12-04), plus gate 2 (J37).**
