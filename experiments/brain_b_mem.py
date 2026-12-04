@@ -33,6 +33,13 @@ OURS BESIDE THEIRS (configs/pomdp/pendulum/v/rnn.yml + the model files):
   CPU threads                  default                           1 (box is shared; declared)
 Any other difference found later is a bug in the port, not a choice.
 
+S17 OPTION (e) (stage2_a_vs_b S17; PRIORS §5 'Memory cost'; ruling 169): two opt-in settings,
+absent = the recipe above, byte-equal. `c["core"] = "gru"` swaps nn.LSTM for nn.GRU (same
+orthogonal weights / zero biases; state carried as a 1-tuple so stored-state replay is shared);
+`c["ratio"]` = updates per env step (recipe 1.0; Ni et al. 2023, arXiv 2307.03864 App. C.4,
+trains memory tasks at 0.25). Neither has re-earned B-7c's band: any cell using them is
+UNREPRODUCED until a frozen re-earn row reads it.
+
 CHUNKED STORED-STATE REPLAY (ORDERS J34 (4); stage2_a_vs_b row 12; PRIORS §6 R2D2 2019).
 Option `c["chunk"] = (L, burn)`; absent / None = the whole-episode learner above, unchanged.
 His lives run 10^3-10^4 decisions, so whole-life sequences cannot be replayed; the record's
@@ -101,13 +108,19 @@ class Encoder(nn.Module):
         super().__init__()
         self.ea, self.er, self.eo = fe(ad, c["act_emb"]), fe(1, c["rew_emb"]), fe(od, c["obs_emb"])
         self.inp = c["act_emb"] + c["rew_emb"] + c["obs_emb"]
-        self.rnn = nn.LSTM(self.inp, c["rnn"])
+        self.core = c.get("core", "lstm")
+        if self.core not in ("lstm", "gru"):
+            raise ValueError(f"core {self.core!r}: lstm or gru")
+        self.rnn = (nn.LSTM if self.core == "lstm" else nn.GRU)(self.inp, c["rnn"])
         for n, p in self.rnn.named_parameters():
             nn.init.constant_(p, 0) if "bias" in n else nn.init.orthogonal_(p)
 
     def forward(self, pa, r, o, h=None):
         x = torch.cat([self.ea(pa), self.er(r), self.eo(o)], -1)
-        return self.rnn(x, h)
+        if self.core == "lstm":
+            return self.rnn(x, h)
+        y, hn = self.rnn(x, None if h is None else h[0])   # GRU state carried as a 1-tuple, so every
+        return y, (hn,)                                    # stored-state path handles both cores alike
 
 
 class Critic(nn.Module):
@@ -157,6 +170,7 @@ class BrainBMem:
         torch.manual_seed(seed); self.rng = np.random.default_rng(seed); self.c = c
         self.dev = torch.device(device)
         self.od, self.ad = int(od), int(ad)
+        self.nparts = 2 if c.get("core", "lstm") == "lstm" else 1     # (h, c) for LSTM, (h,) for GRU
         od, ad = self.od, self.ad
         self.actor, self.critic, self.critic_t = (m.to(self.dev) for m in
                                                   (Actor(od, ad, c), Critic(od, ad, c), Critic(od, ad, c)))
@@ -199,7 +213,8 @@ class BrainBMem:
         L, burn = self.c["chunk"]
         if not 0 <= burn < L:
             raise ValueError(f"burn-in {burn} must be in [0, {L})")
-        B = {k: [] for k in ("pa", "r", "o", "a", "d")}; ha, hc = ([], []), ([], [])
+        B = {k: [] for k in ("pa", "r", "o", "a", "d")}
+        ha, hc = tuple([] for _ in range(self.nparts)), tuple([] for _ in range(self.nparts))
         for i in idx:
             e = self.eps[i]; T = e["a"].shape[0]
             if T < L:
@@ -209,7 +224,7 @@ class BrainBMem:
                 B[k].append(e[k][s0:s0 + L + 1])
             for k in ("a", "d"):
                 B[k].append(e[k][s0:s0 + L])
-            for j in (0, 1):
+            for j in range(self.nparts):
                 ha[j].append(e["ha"][j][s0]); hc[j].append(e["hc"][j][s0])
         B = {k: torch.cat(v, 1).to(self.dev) for k, v in B.items()}
         st = lambda h: tuple(torch.stack(x, 0).unsqueeze(0).contiguous().to(self.dev) for x in h)   # (1, batch, rnn)
@@ -258,7 +273,7 @@ class BrainBMem:
         store = learn and bool(self.c.get("chunk"))
         if store:                       # hs_*[t] = state BEFORE consuming input t, t = 0..T
             z = lambda: torch.zeros(1, 1, self.c["rnn"])
-            hs_a, hs_c = [(z(), z())], [(z(), z())]
+            hs_a, hs_c = [tuple(z() for _ in range(self.nparts))], [tuple(z() for _ in range(self.nparts))]
         for t in range(self.c["ep_len"]):
             if store:
                 with torch.no_grad():
@@ -284,8 +299,8 @@ class BrainBMem:
             T = lambda L: torch.as_tensor(np.stack(L)).unsqueeze(1)
             ep = dict(pa=T(pa), r=T(rr), o=T(oo), a=T(aa), d=T(dd))
             if store:                   # (T+1, rnn) per part of the LSTM state
-                ep["ha"] = tuple(torch.cat([x[j].view(1, -1) for x in hs_a], 0) for j in (0, 1))
-                ep["hc"] = tuple(torch.cat([x[j].view(1, -1) for x in hs_c], 0) for j in (0, 1))
+                ep["ha"] = tuple(torch.cat([x[j].view(1, -1) for x in hs_a], 0) for j in range(self.nparts))
+                ep["hc"] = tuple(torch.cat([x[j].view(1, -1) for x in hs_c], 0) for j in range(self.nparts))
             self.eps.append(ep)
         return ret, len(aa)
 
@@ -310,7 +325,8 @@ class Life:
         self.store = learn and bool(brain.c.get("chunk"))
         if self.store:
             z = lambda: torch.zeros(1, 1, brain.c["rnn"], device=brain.dev)
-            self.hs_a, self.hs_c = [(z(), z())], [(z(), z())]
+            self.hs_a, self.hs_c = ([tuple(z() for _ in range(brain.nparts))],
+                                    [tuple(z() for _ in range(brain.nparts))])
 
     def _x(self):
         return [torch.as_tensor(v).view(1, 1, -1).to(self.b.dev) for v in (self.pa[-1], self.rr[-1], self.oo[-1])]
@@ -356,8 +372,8 @@ class Life:
             T = lambda X: torch.as_tensor(np.stack(X)).unsqueeze(1)
             ep = dict(pa=T(self.pa), r=T(self.rr), o=T(self.oo), a=T(self.aa), d=T(self.dd))
             if self.store:              # stored states go to host RAM with the rest of the replay
-                ep["ha"] = tuple(torch.cat([x[j].view(1, -1) for x in self.hs_a], 0).cpu() for j in (0, 1))
-                ep["hc"] = tuple(torch.cat([x[j].view(1, -1) for x in self.hs_c], 0).cpu() for j in (0, 1))
+                ep["ha"] = tuple(torch.cat([x[j].view(1, -1) for x in self.hs_a], 0).cpu() for j in range(b.nparts))
+                ep["hc"] = tuple(torch.cat([x[j].view(1, -1) for x in self.hs_c], 0).cpu() for j in range(b.nparts))
             b.eps.append(ep)
         elif self.learn:
             b.skipped_lives = getattr(b, "skipped_lives", 0) + 1
@@ -409,8 +425,10 @@ def run_seed(seed, out=None, c=CFG, log_interval=5, carry=None, stop_at=None, de
         steps, last, evals = 0, 0, []
         for _ in range(c["init_eps"]):
             steps += b.rollout(env, random=True)[1]
-        for _ in range(int(steps * 1.0)):
+        ratio = c.get("ratio", 1.0)
+        for _ in range(int(steps * ratio)):
             b.update()
+    ratio = c.get("ratio", 1.0)
     t0 = time.process_time()
     total = c["ep_len"] * (c["init_eps"] + c["iters"])
     while steps < total:
@@ -422,7 +440,7 @@ def run_seed(seed, out=None, c=CFG, log_interval=5, carry=None, stop_at=None, de
             _write(out, seed, c, False, evals)
             return evals
         n = b.rollout(env)[1]; steps += n
-        for _ in range(int(np.ceil(1.0 * n))):
+        for _ in range(int(np.ceil(ratio * n))):
             b.update()
         it = steps // c["ep_len"]
         if it != last and it % log_interval == 0:
@@ -459,8 +477,12 @@ if __name__ == "__main__":
     ap.add_argument("--carry", default=None); ap.add_argument("--stop-at", type=int, default=None)
     ap.add_argument("--deadline", type=float, default=None)
     ap.add_argument("--chunk", default=None, help="L,burn: stored-state windows with burn-in (J34 (4))")
+    ap.add_argument("--core", default=None, choices=["lstm", "gru"], help="S17 (e): recurrent core")
+    ap.add_argument("--ratio", type=float, default=None, help="S17 (e): updates per env step (recipe 1.0)")
     a = ap.parse_args()
     c = dict(CFG, chunk=tuple(int(x) for x in a.chunk.split(","))) if a.chunk else CFG
+    if a.core or a.ratio is not None:
+        c = dict(c, **({"core": a.core} if a.core else {}), **({"ratio": a.ratio} if a.ratio is not None else {}))
     torch.set_num_threads(a.threads)
     if a.cmd == "timing":
         timing(a.seed, a.updates)
