@@ -188,6 +188,8 @@ Long form: the 11-15 text whole at `/data/jack-research/sec4_as_of_2026-11-15.md
 
 ## 5. Building brain B (the replay learner) and the PPO reference correctly (2026-11-15; serves order J2, M3; plan part "His brain")
 
+*RE-CHECK IN PROGRESS 2026-12-04 16:10 (RESEARCHER, rule 4: oldest un-rechecked section): plasticity without a full wipe (the reset's price, FORGE F3), cheaper memory for B-mem (S17), small-budget replay learners of 2024–26. Notes: `/data/jack-research/s5_recheck_1204/`.*
+
 Long form: `$N/control_arm_engineering.md` (223 KB; timings measured here under load).
 
 **Already known**
