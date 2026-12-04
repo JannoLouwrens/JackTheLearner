@@ -2662,15 +2662,15 @@
         "detached:chain_er2.log": 44.85,
         "detached:chain_er3.log": 44.53,
         "detached:chain_er4.log": 44.53,
-        "detached:chain_er5.log": 34.24,
+        "detached:chain_er5.log": 44.76,
         "detached:chain_ersp1.log": 911.71,
         "detached:chain_ersp2.log": 633.54,
         "detached:r1L_g2-1.log": 326.19,
         "detached:r1L_g2-2_fresh.log": 823.53,
         "detached:r1L_g2-4.log": 584.18,
-        "detached:w49.log": 56.38
+        "detached:w49.log": 56.8
       },
-      "used_s": 6365.67
+      "used_s": 6376.61
     }
   },
   "last_child_s": {
