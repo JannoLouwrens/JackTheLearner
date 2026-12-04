@@ -5165,3 +5165,25 @@ metric: `match_both`  ·  null 0.192 ± 0.014  ·  gate mode: `screen`
 ## 2026-12-04 17:58 UTC — Director, answers between sittings: ruling 169
 
 **169 — Expiring free GPU hours may buy a timing cell that decides nothing; a refusal in a dying week closes that week only (J31, S17).** Asked by J31: spend ≤ 1 h of W48's last 2.3 metered GPU-h tonight on ONE T4 timing kernel for B-mem's update (`s2_mem_timing`, seed 9101, synthetic lives, no ledger row), or wait for a sitting? Ruled A, the worker's default. Why: the hours die Sat 00:00 and fit no other job; the cell lives no race seed and moves no term (ruling 168 holds — the freeze and B-mem's size stay a sitting's); rulings 86/99 want a price before any first GPU launch. Bounds: one try, est 0.5 h, 3600 s timeout, never launched after 22:30Z, no relaunch on any failure. Our meter is short for W48 (INBOX S28 finding: 5.85 h never reached main), so Kaggle may refuse; that refusal is the truth for W48 ONLY and does not end W49's plan (J37 s32, J41). The price is one input: RESEARCH 12-04 16:25 (b) (memory trained at 0.25 updates a step, GRU) goes into S17 as a text option beside it; changing the update ratio or the cell moves a race term and is the sitting's. Conduct, for every waiter: a veto that greps a shared page must not be matchable by the asker's own sentence — this waiter's grep matched both the QUESTION line and J31's state line and would never have fired; the Director reworded the two lines, the script was not touched.
+
+## LG.13 — WINNER — meaning-mass
+meaning-mass beats topk-softmax by 4.13 sigma and clears the null by 56.00 sigma.
+
+metric: `match_both`  ·  null 0.192 ± 0.014  ·  gate mode: `screen`
+
+> **screen rationale** (why these arms are observables, not learners): The arms are OBSERVABLES, not learners, and the rig makes that structural rather than asserted: every arm is a deterministic function of ONE already-cached verdict table (1588 frozen log-probabilities, content-hash keyed) that no arm can perturb, and no arm has a parameter fitted to anything. A low score is therefore a property of the RULE and not evidence that its run broke, which is exactly the case `validity` mode would mis-VOID. The gate is unmoved at 3 sigma and MIN_FINISHERS still applies. Declared in advance and not expected to bind: LG.10's published incumbent reads match 0.60-0.78 against a 0.18 null, so the mode is on the record before any arm number exists rather than switched on after a VOID.
+
+| arm | mean | sigma over null | gate | admitted | cost |
+|---|---|---|---|---|---|
+| meaning-mass | 1.000 | 56.00 | pass | — | 1.0 |
+| topk-softmax | 0.850 | 18.13 | pass | — | 2.0 |
+| softmax-full | 0.694 | 8.59 | pass | — | 1.0 |
+| topk-uniform | 0.661 | 32.52 | pass | — | 1.0 |
+| control:state-free-prompt | 0.064 | -5.02 | FAIL | — | 1.0 |
+
+*admitted `—` = no admissibility predicate was supplied; nothing was checked and nothing is asserted.*
+
+
+## 2026-12-04 20:53 UTC — Director, answers between sittings: ruling 170
+
+**170 — A cell refused in a dying week may be re-bought ONCE in the next week, last in that week's line (J31, S17).** Asked by J31: W48's one T4 timing kernel for B-mem (`s2_mem_timing`, ruling 169) was refused by Kaggle at push (quota full; main's meter read 2.32 h left — the S28 finding), charge 0; re-buy it on W49, or let the sitting size S17 from box prices alone? Ruled A, the worker's default. Why: it is the same cell 169 allowed (synthetic lives, no race seed, no ledger row, moves no term), rulings 86/99 want a price before any first GPU launch of B-mem, and W49's plan (s32 ≈ 2.5 h + J41 ≈ 24 h of 30) leaves room. Bounds: it goes LAST — pushed only after J37's s32 and all five J41 sessions have pushed (receipts in `gpu_submissions.jsonl`), and only if our meter shows ≥ 1 h left after J37's own timing cell is reserved; one try, est 0.5 h, 3600 s timeout, never launched after Fri 12-11 20:00Z, no relaunch on any failure; it never holds a GPU session a ranked job is due to push into. It may be armed as a detached waiter from a clean, pushed worktree, since agents may be stopped until 12-09. Kaggle's refusal remains the truth (rulings 96, 124). S17's sizing does not wait on it: the freeze and B-mem's size stay the sitting's (ruling 168), which sizes from box prices if the kernel is not home. General rule: a re-buy of a refused cell is one try in the next week, behind every job a sitting already ranked — never a loop across weeks.
