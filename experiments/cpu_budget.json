@@ -2658,19 +2658,19 @@
         "VO.01": 150.0,
         "W.1": 21.16,
         "W0.PL": 92.66,
-        "detached:chain_er1.log": 55.55,
-        "detached:chain_er2.log": 55.25,
-        "detached:chain_er3.log": 54.95,
-        "detached:chain_er4.log": 55.02,
-        "detached:chain_er5.log": 55.25,
+        "detached:chain_er1.log": 77.21,
+        "detached:chain_er2.log": 77.11,
+        "detached:chain_er3.log": 76.66,
+        "detached:chain_er4.log": 76.72,
+        "detached:chain_er5.log": 66.05,
         "detached:chain_ersp1.log": 911.71,
         "detached:chain_ersp2.log": 633.54,
         "detached:r1L_g2-1.log": 326.19,
         "detached:r1L_g2-2_fresh.log": 823.53,
         "detached:r1L_g2-4.log": 584.18,
-        "detached:w49.log": 58.07
+        "detached:w49.log": 58.92
       },
-      "used_s": 6430.32
+      "used_s": 6528.9
     }
   },
   "last_child_s": {
