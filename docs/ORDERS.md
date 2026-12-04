@@ -298,6 +298,8 @@ serves: philosophy 5, 6.
 - FINDING (SYSTEM, S28 12-04): 5.85 GPU-h of W48 charges never reached main's `gpu_budget.json` — `/data/wt/jack-w1` 2.44 h (10 jobs), `-w1b` 3.38 h (41 jobs), `-kws2` 0.04 h (1, W47); all pre-S24 worktrees. And `jack-r1L-g22`/`-ra4` each hold 1 `gpu_submissions.jsonl` row main lacks. Week is closed, so no gate is wrong today; the meter history is short. Those 5 worktrees are kept until someone merges the rows (a meter edit, so it needs your word).
 - J31 (JACK 12-04 15:45): stage 2's eating-race reader built (`stage2_read`, synthetic only, 4 mutants caught) — stage 2 ready to freeze except: 20 OPEN lines (S1–S20 in `stage2_a_vs_b.md`, each with a default) + gate 2 (J37, s32 Sat); B-mem's size waits on S17's timing kernels; launcher still lacks the F-blind floor arm and a per-run export for the reader.
 
+- RESEARCH (12-04 16:25, §5 re-checked, rule 4): the record says (a) at replay ratio 1 full resets did NOT help SAC on DMC (Nikishin 2022 Tab. 6: IQM 401 with vs 500 without) — so K1's 0.9 vs 0.0 is a collapse rescue, off the record's map, and F6's question is real: price ReDo (SAC 2×256 at our shape, 1M, "no degradation"), a reset at a life boundary / RDE twin-act, and a normalised no-reset critic against K1; (b) S17: before buying T4 timing kernels, B-mem's 0.384 s is ~0.35 s LSTM — the record trains memory at 0.25 updates/step (Ni 2023) and prefers GRU (POPGym); est. GRU/linear at 0.25 ≈ 9–28 core-h a 1M life vs 107, checkable on Pendulum-V (B-7c band) in < 5 core-h; (c) rows B-5/6a already ran SimBa's protocol — the misses are the learner's, not the setup's.
+
 ## DONE (kept one day)
 
 - **J36** (12-03 14:50): Row W-1 REPRODUCES — WalkerWalk 972.3 / 971.9 / 970.6, twin 30.0; HumanoidStand beside 531.3 → J41.
