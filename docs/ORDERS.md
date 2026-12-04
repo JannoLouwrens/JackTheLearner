@@ -216,6 +216,9 @@ branches: an OPEN line needs a number nobody has → name it, do not invent it; 
 serves: M3 (the brain, by evidence) · philosophy 3, 4, 5.
 **done when:** launcher and reader are committed with tests, and the INBOX line is written.
 state: DIRECTOR 12-04 06:50 (ruling 168): an order again. The freeze itself stays a sitting's; everything else is the lane's.
+state: 12-04 07:45 (JACK) (1) DONE `46cdc01d`: `stage2_a_vs_b.md` § "J31 (1), 12-04" — answered from reads: gate 1 MET (J32 33.20 vs 18.17, 20/20), gate 4 home for B, n 21, B-7c, dark-eye floor, Boschloo; waiting on reads: row 4 (J18), gate 2 (J37); OPEN S1–S9 each with a proposed default (θ = 2× blind mean; A at size1m or battery-only; seeds 3001–3021; ρ 1/500; holds-dark 0.20 in ≥ 15/21; …).
+state: (2) FINDING: `j24_launch`/`j24_chain` run only the sbx SAC cell (`r1_run`); `brain_b_mem` (torch, pomdp-baselines port) has NO in-world carried runner — only `b7mem_launch` (Pendulum). B+K1 = one new `stage2` variant + `s2_pack` (21 × B20-bins16 cells on 3001–3021, 3 a unit → 7 units, T 1M, refuses unfrozen). B-mem needs `run_cell_carried` for `brain_b_mem` (save/load LSTM learner + chunk replay across sessions) first.
+state: next: build the `stage2` variant for B (pack + freeze refusal + test, copy b20's), then the B-mem in-world carried cell (planted: carry round-trip bit-equal on a 2×2k-decision life), then price both; then (3) `stage2_read`.
 
 **Lane `forge`** reads `docs/FORGE.md`; its work is J18. Lane `lab`: a
 candidate for brain B enters through `docs/FORGE_POOL.md` with its prior;
