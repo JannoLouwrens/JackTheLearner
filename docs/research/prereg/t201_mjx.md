@@ -56,6 +56,21 @@ body` was always "a standard humanoid", never "his body".
    **No final return with a seed spread was extracted** — a research line must read it from the
    tutorial/Brax before the freeze. Brax's own paper (2106.13281): PPO did not solve its (old)
    humanoid in 500M — a caution, different physics.
+   **Research line, read 12-04 01:10 (JACK) — the record has NO seed spread for (A).**
+   (i) MJX tutorial (`mujoco/mjx/tutorial.ipynb`, main): its own `Humanoid` class, `ppo.train`
+   20M, 3,072 envs, `seed=0` only, `num_evals=5`; the notebook ships with outputs stripped — no
+   number at all. (ii) Brax `notebooks/training.ipynb`: `humanoid` preset = PPO 50M, 2,048 envs,
+   reward_scaling 0.1, unroll 10, `seed=1`; its saved output is the default `ant` run — no humanoid
+   number. (iii) Brax paper 2106.13281 App. "Hyperparameter Sweeps", Fig. `ppo_reward_sweep_long`
+   (read from `e-print` → `brax_ppo_long_reward.png`): the **top 20 configs of a sweep, not seeds**,
+   old physics; humanoid starts ~270 (untrained eval), ends mostly 300–500, best ~780; caption:
+   "All policies but humanoid are solvable" at 500M. A sweep's top-20 spread is not a seed spread
+   and is selected upward, so it cannot stand in for one. **Consequence under OPEN 3's own rule:
+   (A) cannot show 5σ < (published mean − random) from the record → NOT JUDGEABLE on (A) unless a
+   source with ≥ 3 seeds is found, or the sitting re-registers the gate on a task whose spread is
+   published (HumanoidStand: 795.5, std ~90 — passable on paper; ours 531.3 on 1 seed beside W-1).**
+   Even on the 2021 sweep, untrained ~270 vs typical finals 300–500 leaves mean − random far below
+   any 5σ the sweep's spread (~130) would set.
 3. **Can the 5 σ gate fire at all on the chosen task? (learnability, computed here.)** The bar
    is in raw return units, so the published seed spread decides it. On Playground HumanoidWalk
    PPO (§29: ~470, seeds 100–720) the 3-seed std is ~250 → 5 σ ≈ 1,250 > the task's 1,000 ceiling:
