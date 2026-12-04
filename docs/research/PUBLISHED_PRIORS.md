@@ -186,45 +186,47 @@ Long form: the 11-15 text whole at `/data/jack-research/sec4_as_of_2026-11-15.md
 
 **Not verified.** DR.Q's code and CPU cost; XQC, BRC and Fast* per-task numbers (figures only); #171's "repros"; HierKick's rate and A2CF's seeds (abstract only); STRIDE's 40k (our arithmetic); the growth paper (read via a summariser). Unsearched: PQN, SAPG, PQL.
 
-## 5. Building brain B (the replay learner) and the PPO reference correctly (2026-11-15; serves order J2, M3; plan part "His brain")
+## 5. Building brain B (the replay learner) correctly (re-checked 2026-12-04 vs 2022–26; written 11-15; serves J31/S17, FORGE F6 proposal, M3, M7)
 
-*RE-CHECK IN PROGRESS 2026-12-04 16:10 (RESEARCHER, rule 4: oldest un-rechecked section): plasticity without a full wipe (the reset's price, FORGE F3), cheaper memory for B-mem (S17), small-budget replay learners of 2024–26. Notes: `/data/jack-research/s5_recheck_1204/`.*
+Long form: `/data/jack-research/s5_recheck_1204/` (notes, papers; 11-15 body: `section5_as_of_1115.md`) (+ `$N/control_arm_engineering.md`). Its rows 1–7 stand (verdicts: `KNOWN_ANSWERS.md`).
 
-Long form: `$N/control_arm_engineering.md` (223 KB; timings measured here under load).
+**Already known (new since 11-15)**
+- **At replay ratio 1, full resets did NOT help SAC on DMC: IQM 401 [308,497] with resets vs 500 [389,609] without** (Nikishin 2022, [2205.07802](https://arxiv.org/abs/2205.07802) Tab. 6, ~15 tasks, 10 seeds, reset /2e5; read). Resets pay from ratio 9 (628 vs 459). §7: "brief collapses in performance induced by resetting"; its remedies (offline post-training, mixing pre/post actions) never tested.
+- So **K1's 0.86–0.97 vs 0.00 (J18) is not the record's high-ratio overfitting**: at ratio 1 the record predicts little gain. What K1 rescues here is a collapse (F3: baseline below its lr-0 twin, actions saturated) — not primacy bias.
+- **ReDo (Sokar 2023, [2302.12902](https://arxiv.org/abs/2302.12902))**, SAC 2×256 at our lr/batch/τ, 1M steps, ratio 1–8, recycle every 2e5, MuJoCo ×4, 10 seeds: "ReDo is the only method that does not suffer a performance degradation" vs full reset and WD 1e-5 (Fig. 14, figure only). Against: below resets at high ratio (Nauman [2403.00514](https://arxiv.org/abs/2403.00514) C.3).
+- **Normalised nets that never reset:** SimbaV2 ([2502.15280](https://arxiv.org/abs/2502.15280)) 0.848 normalised at ratio 1 (Simba 0.818, BRO 0.807 at ratio 8; SAC 0.554), adding resets "slightly degrades" it (Fig. 7, sub-agent's reading). BRO ([2405.16158](https://arxiv.org/abs/2405.16158)): its largest model without resets "nearly matches" with resets.
+- **Two agents reset in turn (RDE, [2310.20287](https://arxiv.org/abs/2310.20287))**: resets "ineffective" at low ratio; the fresh net acts only by Q-softmax; 2× compute.
+- **Long-horizon plasticity is shown only on-policy:** continual backprop / shrink-and-perturb / L2 hold PPO on slippery-Ant over 100M ([2306.13812](https://arxiv.org/abs/2306.13812) App. C, figure). Nothing tests replay SAC past ~4M.
+- **Memory cost (S17):** POPGym ([2303.01859](https://arxiv.org/abs/2303.01859) §6) "little reason to use LSTM — GRUs are more efficient and perform better"; FFM ([2310.04128](https://arxiv.org/abs/2310.04128)) drops into Ni's SAC code, POPGym best 0.399; Ni 2023 ([2307.03864](https://arxiv.org/abs/2307.03864) App. C.4) trains all memory tasks at **0.25 updates/step** and says time ∝ ratio. RESeL ([2405.15384](https://arxiv.org/abs/2405.15384)): encoder lr 1e-5, else NaN on two tasks.
+- **Box timing (one run, 96 steps × 32 × 128):** encoder pass LSTM 115.8 ms, GRU 65.2, diagonal linear recurrence 28–30, 4-stack MLP 11.5. ≈ 0.35 of B-mem's 0.384 s is the LSTM.
+- **Every 2024–26 off-policy learner uses a LEARNED temperature**; none supports our fixed 0.1 + gSDE (ours is §19's, in his world). CrossQ (in SBX, [1902.05605](https://arxiv.org/abs/1902.05605)) at a 256 critic still beats SAC, ≈ SAC's time.
+-Stream-AC (no replay) 0.73 of best batch, 50 tasks, 5M ([2410.14606](https://arxiv.org/abs/2410.14606)).
 
-**Already known**
-- **The RL Zoo benchmark table is ONE run per entry, often the best case.** Open RL Benchmark's public run store holds 10–22 seeds per configuration; use those: SAC Pendulum-v1 (row 1; 13 seeds); SAC on sparse MountainCarContinuous-v0 at 50,000 solved on 9 of 10 seeds; PPO Pendulum-v1 at 102,400, −184.5 ± 80.7; DQN CartPole-v1 392 ± 150 where the table says 500. **§1's "Pendulum ~−157 in 20k" came from that one-run table: use the rows below.**
-- Plain SAC (2×256, 2 updates per decision): strong on easy low-dimensional tasks, unreliable early on sparse ones (rows 5–6; swingup_sparse 93.8 ± 166.1 at 50K; 10 seeds, SimBa repository).
-- PPO is slow & seed-fragile: default SB3 PPO has median 127 over 28 DMC tasks at 500K decisions vs 613–927 for replay & model-based learners; on sparse swing-up three sources give 7, 76, 391. Published optimum: About four parallel environments.
-- **Gradient updates are not free on our CPUs** (upper bounds): one SAC update at batch 256 ≈ 50 ms of an ARM core in PyTorch SB3, ~20 ms in SBX (JAX) at 2×256, ~1.9 ms in SBX at 2×64. Big-critic methods (CrossQ, SimBa, BRO, MR.Q) need a GPU.
-- Direction-holding exploration solves the sparse classic task: Zoo recipe = gSDE, FIXED entropy coefficient 0.1, discount 0.9999, no random warm-up. Traps: the pink-noise package also changes the noise inside SAC's updates & consumes its sequence three times per step; SBX's `use_sde` is a held noise draw, not SB3's gSDE.
-- Memory in a replay learner has one well-documented design (Ni et al. 2022): separate GRU-128 encoders for actor & critic, 64-step windows (but row 7's cited Pendulum config is LSTM-128 on whole 200-step episodes — see the row 7 correction below); fails with a 5-step window (~−1,380) or a shared encoder (~−422). Costly: ~0.3 s per CPU update. Stacking 4 observations equals a GRU on position-only tasks, fails on recalling an early cue.
-- A Q-learner over 9 joint actions is a legitimate alternative for a 2-dimensional drive (DecQN matches D4PG on 1- & 2-dimensional tasks). No maintained library has prioritised replay or a recurrent off-policy learner.
-- Silent bugs to test: time limit vs death, next observation at episode ends, tanh correction, action scaling, target updates, normalisation statistics, evaluation mode, recurrent state.
+**Candidates (for F6 and S17; priors, not verdicts)**
+- **P1 ReDo every 50k, no wipe** (keep K1 as control). SAC at our shape, 1M; cost ≈ 0. Rescues our COLLAPSE? unknown (it targets dormancy).
+- **P2 K1 softened**: reset at a life boundary, or RDE twin-act, or offline post-training on replay before the fresh net acts. Expect: straddle-failure 20.5 % → near 6.3 %; RDE doubles cost.
+- **P3 normalised critic + actor LN + weight decay / projection (SimbaV2/XQC class) without resets.** 57 tasks, 1M, ratio 1–2; ~5M params (smallest 0.3M); CPU cost unmeasured.
+- **M1 (S17) B-mem with a GRU or diagonal linear recurrence at 0.25 updates/decision**: est. ≈ 0.03 s/decision → ≈ 9 core-h a 1M life, ≈ 190 for 21 (LSTM at 0.25: ≈ 28 / 590). Inferred, not measured end to end.
 
-**Take as-is** (code, never weights)
-- Fresh venv for the checks (not his world's): Python 3.12; `stable-baselines3`, `sb3-contrib`, `rl-zoo3` 2.9.2; `sbx-rl` 0.28.0; `gymnasium` 1.4.0; `mujoco` 3.17.0 with `dm-control` 1.0.50 (later need MuJoCo 4.0); `shimmy` 2.0.1; `pink-noise-rl` 2.0.1. No `box2d` wheel for Linux aarch64 (LunarLander only on Kaggle).
-- **Arm B:** SBX `SAC` (SB3's lacks LayerNorm), `policy_kwargs=dict(layer_norm=True)`, 2×256, learning rate 3e-4, batch 256, replay ≥ whole run, tau 0.005, gamma 0.99 to start, 5,000–10,000 warm-up decisions, 1–2 updates per decision, observations normalised, no resets. Death is `terminated=True`, every administrative stop `truncated=True`.
-- Exploration for B: the Zoo's sparse-task recipe (PyTorch SB3 holds its public record) or pink noise with a life-long sequence; never both; either must pass row 3 in the library actually used.
-- B with memory: first the last 4 observations stacked; then Ni et al.'s design, published sizes. PPO reference: SB3 defaults, `VecNormalize`, four simulator processes, gSDE sample period 4. A teacher showing food: keep demonstrations in replay for good, draw a fixed share of each batch from them (RLPD, DDPGfD).
+**Ours beside theirs**
 
-**Reproduce first** (references are distributions; "accept" = range for a 5-seed mean)
+| setting | published | ours | cost of the gap |
+|---|---|---|---|
+| replay ratio | resets studied at 1–256; pay ≥ 9 | ≈ 1 (`pilot_b.py:149`) | K1's win is off the record's map |
+| reset | every 2e5, full | every 50k (`forge/r1.py:21`), replay + α kept | 4× more wipes; 40 % of late failures |
+| temperature | learned, all 2024–26 | fixed 0.1 + gSDE (`pilot_b.py:331`) | unsupported off-world |
+| norm | LN/BRN/hypersphere, actor too | LN critic only (`forge/r1_run.py:161`) | actor bare |
+| memory | GRU/linear, 0.25 upd/step | LSTM-128, 1 upd/decision (`s2_mem.py:14`) | ≈ 4×–12× cost |
+| DMC rows 5/6 protocol | SimBa repo: repeat 2, γ .99, auto α, 2 upd | same (`brain_b_dmc.py:12–51,143,213`) | none: misses B-5/6a are the learner's |
 
-| # | task | run | steps | target |
-|---|---|---|---|---|
-| 1 | Pendulum-v1 | SAC, Zoo entry (lr 1e-3): unmodified library, then ours | 20,000 | mean of all 100 training episodes −298.4 ± 10.3; accept −314.7 to −282.1 |
-| 2 | Pendulum-v1 | PPO, Zoo entry | 102,400 | last-100-episode training return −187.6 ± 17.0; accept −213.2 to −162.0 |
-| 3 | MountainCarContinuous-v0 (sparse) | SAC, Zoo entry with gSDE, PyTorch SB3; any SBX or pink-noise variant too | 50,000 | deterministic evaluation > 90 on ≥ 3 of 5 seeds (public: 9 of 10 in 93.4–95.3) |
-| 4 | MountainCarContinuous-v0 | PPO, Zoo entry | 20,000 | training return 87.5 ± 4.2 |
-| 5 | DMC cartpole-swingup, action repeat 2 | plain SAC 2×256, 2 updates per decision | 50K decisions | 853.0 ± 9.2 |
-| 6 | DMC cartpole-swingup_sparse, reacher-easy, reacher-hard | same | 150K decisions | 776.5 ± 30.2, 968.0 ± 23.2, 955.8 ± 30.5; sparse near zero at 50K on most seeds |
-| 7 | velocity-only Pendulum | recurrent SAC, Ni et al.'s configuration | 51,000 | −168.6 ± 3.5; both controls must fail |
+**Known-answer check.** P1/P3: Hopper/Walker2d at 1M, SAC 2×256 ratio 1, ReDo curve (Sokar Fig. 14; figure only, no table); better, our B-6a band (776.5) with P1. M1: velocity-only Pendulum (our B-7c −175.3 in −190.9…−154.5) with GRU/linear at 0.25 — must stay in band; < 1 core-h a seed.
 
-**Row 7 CORRECTED (11-18 17:40, JACK Next-up 2, read at source before any rule):** the cited config (`pomdp-baselines@e7c19c32`, `configs/pomdp/pendulum/v/rnn.yml`, cloned to `/data/vendor_src/pomdp-baselines`) is **LSTM**, not GRU: `seq_model: lstm`, `separate: True`, `sampled_seq_len: -1` (the whole 200-step episode, not a 64-step window), batch 32 sequences, embeddings obs 32 / action 8 / reward 8, rnn 128, layers 128-128, lr 3e-4, **gamma 0.9**, tau 0.005, auto-entropy (alpha lr 3e-4), 1 update per env step, 5 random init episodes + 250 × 200 = 51,000 steps, 20 deterministic eval episodes. The paper's own source (arXiv e-print 2110.05038, `paper/appendix.tex` §results_arch, Fig. `separate_vs_shared`) gives Pendulum-V **only as a figure**: `sac-lstm-200-oar-separate` reaches ≈ −170 by ~13k steps and holds to 50k; the shared twin ends ≈ −350…−750 with a wide band. **Neither "−168.6 ± 3.5" nor the 5-step "≈ −1,380" appears in the paper text or this figure**, and the seed count is not stated there — both are unverified: the only other source, the authors' results `data.zip` (Google Drive id 1dfulN8acol-qaNR2h4PDpIaWBg9Ck4pY, linked from `docs/plot_curves.md`), returned HTTP 404 on 11-18. Until traced, row 7's rule must take its band from a figure reading of the separate curve at 50k, say so, and use the shared arm as the reported must-be-worse comparison, not a 5-step control with no published number.
+**What the record does NOT answer (worth our compute)**
+1. Does ReDo or a softened reset keep K1's 0.9 late rate without the straddle failures? F6 rung S, ≤ 8 arms × 5 seeds at 300k ≈ the round-1 rung-M price (≈ 145 core-h). Predict: P2 (life-boundary) ≥ K1 with straddle ≈ in-cycle; P1 below K1.
+2. Does B-mem stay in its band at 0.25 updates with a GRU/linear encoder? ≤ 5 core-h on Pendulum-V. Predict: GRU in band; linear unknown.
+3. Learned vs fixed temperature in his world under K1 — §19's 300k arm, never run with resets.
 
-**The last 10%** (5 seeds per arm, fixed budget, one outcome: meals per 1,000 decisions over the last 50,000; costs in the long form). First, ~2 kernel-hours: how often a random & a noise-driven policy reach food in a life; gap between meals for a hand-written ray-follower (sets the discount); whether four simulator processes give 4× the decisions; Kaggle update timings. Then: narrow network at high update ratio vs standard; which exploration finds food first (predicted: SAC's automatic entropy coefficient collapses below 0.01 before the first meal); whether the rover needs memory; continuous actor vs nine discrete actions; gap to PPO; whether one demonstration of eating helps; 3-step returns; discount 0.99 vs 0.995.
-
-**Not verified:** the pink-noise paper's tables & the replay-ratio-barrier paper (blocked); all our timings (one sample, load 5–13). Three note sections condensed from sub-drafts, 12 values spot-checked.
+**Not verified:** SimbaV2's reset sentence (my grep missed it); ReDo and continual-backprop magnitudes (figures only); D'Oro 2023, BBF shrink-and-perturb factors, R2D2 burn-in ablations, AMAGO, C-CHAIN, Plasticine, CrossQ+WN, FFM's Pendulum-V numbers (abstracts or not read); all box timings (one run each); M1's cost (scaled, not run); the source of §5's 853.0 / 776.5 / 968.0 (from SimBa `results/sac.csv` at 100K/300K frames per `brain_b_dmc.py:24`; paper Tab. 12 at 500K frames: 863.24 / 779.99 / 951.80).
 
 ## 6. Memory, sleep and learning for a lifetime (2026-11-15; serves M7; plan part "Memory and sleep")
 
