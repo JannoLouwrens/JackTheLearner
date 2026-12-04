@@ -50,7 +50,7 @@ ER_ONLY = ("H-bins16", "C-hind", "T-randlit", "T-noext", "F-blind")
 # J31 (2) DRAFT (prereg/stage2_a_vs_b.md, NOT frozen): stage 2's B arm = J32's
 # cell + the race world's eye_blackout, 1M; the MF carry path (memfloor.pkl)
 # scores the dark, keyed on the cfg's eye_blackout as MF-bins16 is.
-S2_ONLY = ("S2-B",)
+S2_ONLY = ("S2-B", "S2-F-blind")
 CARRIED_ARMS = J24_ONLY + J24K1_ONLY + B20_ONLY + MF_ONLY + ER_ONLY + S2_ONLY
 MF_FILE = "memfloor.pkl"
 ER_FILE = "racecount.json"
@@ -210,6 +210,45 @@ def er_cell(rec: dict) -> dict:
                eats_on_death=int(race["eats_on_death"]), late_meals=int(race["late_meals"]),
                late_from=int(race["late_from"]), windows=race["windows"],
                hindsight=rec.get("hindsight"))
+    return out
+
+
+S2_READER_ARM = {"S2-B": "B", "S2-F-blind": "F-blind"}   # chain arm -> stage2_read arm
+S2_LATE_FROM = 500_000
+S2_WINDOW = 50_000
+
+
+def s2_cell(rec: dict) -> dict:
+    """A carried stage-2 record -> stage2_read's cell contract `s2_<arm>_s<seed>.json`:
+    `late_meals_per_life` (meals a finished life over lives STARTING at decision
+    >= 500,000; nan if none — the reader then counts it NOT eating), `late_lives`,
+    `best_window_meals_per_life` (max over the 50k windows of meals a life, a life
+    in the window it ENDS in — J32's table), `complete` (all T decisions, uncut,
+    no error, rc 0, lives summing to T). Anything else is written complete False,
+    never invented."""
+    from experiments import pilot_b_report as R
+    T = int(rec.get("T") or 0)
+    lives = rec.get("lives") or []
+    complete = bool(T and lives and not rec.get("cut") and not rec.get("error")
+                    and rec.get("rc", 0) == 0 and int(rec.get("decisions", -1)) == T
+                    and sum(int(l["decisions"]) for l in lives) == T)
+    out = {"arm": S2_READER_ARM.get(rec.get("pilot_arm")), "chain_arm": rec.get("pilot_arm"),
+           "seed": rec.get("seed"), "T": T, "complete": complete}
+    if not complete:
+        return out
+    t, late, rows = 0, [], [[] for _ in range(max(T // S2_WINDOW, 1))]
+    for life in lives:
+        if life["cause"] != "unfinished" and t >= S2_LATE_FROM:
+            late.append(R._meals(life))
+        t += int(life["decisions"])
+        rows[min((t - 1) // S2_WINDOW, len(rows) - 1)].append(R._meals(life))
+    win = [sum(r) / len(r) for r in rows if r]
+    out.update(late_meals_per_life=(sum(late) / len(late)) if late else float("nan"),
+               late_lives=len(late), late_from=S2_LATE_FROM,
+               best_window_meals_per_life=max(win) if win else float("nan"),
+               windows=[round(sum(r) / len(r), 3) if r else None for r in rows])
+    if rec.get("memfloor") is not None:
+        out["memfloor"] = rec["memfloor"]
     return out
 
 

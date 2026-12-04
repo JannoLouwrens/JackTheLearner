@@ -40,7 +40,11 @@ Defaults to rule at the freeze (each changes a constant, not the data):
 If A misses gate 2 (J37), A's cells are absent: `main_arms` then has no A
 and the reader refuses — stage 2's shape without A is a sitting's line.
 
-Cell file `s2_<arm>_s<seed>.json`: keys `late_meals_per_life` (meals a
+A run with no finished life starting >= 500,000 (one life outlived the whole
+late half) has no late value: REFUSED, OPEN S21 (the draft), never invented.
+
+Cell file `s2_<arm>_s<seed>.json` (written by `j24_launch --variant stage2
+export`, `j24_chain.s2_cell`): keys `late_meals_per_life` (meals a
 life over lives STARTING at decision >= 500,000), `late_lives` (int),
 `best_window_meals_per_life` (beside), `complete` (bool).
 Built on synthetic cells only. Nothing here has read a real stage-2 run.
@@ -104,6 +108,11 @@ def _check(cells: dict, look: int) -> tuple[int, ...]:
         bad = [s for s in use if s in runs and not runs[s].get("complete")]
         if bad:
             raise Refused(f"{arm}: runs not whole {bad}")
+        nolate = [s for s in use if s in runs
+                  and not np.isfinite(float(runs[s].get("late_meals_per_life", float("nan"))))]
+        if nolate:   # OPEN S21: a life spanning the whole late half has no late value
+            raise Refused(f"{arm}: no finished life starts in the late half {nolate} "
+                          f"(OPEN S21 — a sitting rules how such a run reads; never invented)")
     return seeds
 
 

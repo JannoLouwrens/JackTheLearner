@@ -449,13 +449,21 @@ def test_stage2_variant_packs_b_on_21_fresh_seeds_at_1m_and_refuses_the_draft():
             "J34's measured rho/D, not a new one"
         assert c["param_resets"] == list(range(50_000, 1_000_000, 50_000))
         assert c["terminal_obs"] == "dying"
-        assert jl.SEEDS == tuple(range(1, 8)) and [len(jl.cells(u)) for u in jl.SEEDS] == [3] * 7
+        assert jl.SEEDS == tuple(range(1, 10))
+        assert [len(jl.cells(u)) for u in jl.SEEDS] == [3] * 8 + [2]
         flat = [cc for u in jl.SEEDS for cc in jl.cells(u)]
-        assert sorted(flat) == [("S2-B", s) for s in range(3001, 3022)]
+        assert flat == ([("S2-B", s) for s in range(3001, 3022)]
+                        + [("S2-F-blind", s) for s in range(3001, 3006)]), \
+            "21 B runs first, then the blind floor on 3001-3005 (S20 default)"
+        f = P.arm_cfg("S2-F-blind")
+        assert {k: v for k, v in f.items() if k != "eye_blackout"} == \
+            P.PILOT_B20_ARMS["B20-bins16-blind"], "the floor is J32's blind twin exactly"
+        assert f["eye_blackout"] == c["eye_blackout"], "the floor lives in S2-B's world"
+        assert f.get("blind") is True and not c.get("blind")
         lived = (set(P.B20_SEEDS) | set(P.MF_SEEDS) | set(P.ER_SEEDS) | set(P.ERSP_SEEDS)
                  | {3299})
         assert not {s for _, s in flat} & lived, "a pilot's seed in the race"
-        assert refused(lambda: jl.cells(8)) and refused(lambda: jl.cells(3001))
+        assert refused(lambda: jl.cells(10)) and refused(lambda: jl.cells(3001))
         assert jl.RUN_T == 1_000_000 and jl.TAG == "s2"
         b = with_prereg(FROZEN, lambda: jl.job_body(4, HEAD))
         ast.parse(b)
@@ -463,6 +471,75 @@ def test_stage2_variant_packs_b_on_21_fresh_seeds_at_1m_and_refuses_the_draft():
         assert jl.raw_file(7) == Path("/data/jack-logs/stage2/chains/s2_s7.json")
     finally:
         jl.set_variant("j24")
+    assert (jl.PREREG, jl.ARMS, jl.OUT, jl.SEGS, jl.TAG, jl.SEEDS, jl.PACK, jl.RUN_T) == j24
+
+
+def _s2_rec(arm, seed, meals_by_start, T=1_000_000):
+    """A synthetic carried record: lives (start decision, decisions, meals)."""
+    lives, t = [], 0
+    for start, n, m in meals_by_start:
+        assert start == t
+        lives.append({"decisions": n, "cause": "starved", "floor_meals": m, "apples": 0})
+        t += n
+    lives[-1]["cause"] = "unfinished"
+    return {"pilot_arm": arm, "seed": seed, "T": T, "decisions": t, "lives": lives}
+
+
+def test_stage2_export_writes_the_readers_contract_and_the_reader_reads_it():
+    """J31 (3)->(2) gap: `export` turns assembled stage-2 units into the files
+    `stage2_read.load` takes — late meals a life over lives STARTING >= 500k
+    (unfinished last life excluded), best 50k window (life in the window it
+    ENDS in), complete only for an uncut whole run. Planted: a life that starts
+    at 499,999 is NOT late; a cut run is complete False; mutant late_from 0 caught."""
+    import json as _j
+    from experiments import stage2_read as SR
+    # 4 lives: 0-400k (40 meals), 400k-499,999 (9), 499,999-600k (70), 600k-1M unfinished
+    rec = _s2_rec("S2-B", 3001, [(0, 400_000, 40), (400_000, 99_999, 9),
+                                 (499_999, 100_001, 70), (600_000, 400_000, 1)])
+    c = jc.s2_cell(rec)
+    assert c["complete"] and c["arm"] == "B"
+    assert c["late_lives"] == 0 and c["late_meals_per_life"] != c["late_meals_per_life"], \
+        "a life starting at 499,999 is not late; the unfinished life never counts"
+    rec2 = _s2_rec("S2-B", 3002, [(0, 500_000, 10), (500_000, 200_000, 30),
+                                  (700_000, 250_000, 50), (950_000, 50_000, 2)])
+    c2 = jc.s2_cell(rec2)
+    assert c2["late_lives"] == 2 and c2["late_meals_per_life"] == 40.0
+    assert c2["best_window_meals_per_life"] == 50.0      # 50 meals, life ends in window 18
+    cut = dict(rec2, cut=True)
+    assert jc.s2_cell(cut)["complete"] is False and "late_meals_per_life" not in jc.s2_cell(cut)
+    short = dict(rec2, decisions=999_000)
+    assert jc.s2_cell(short)["complete"] is False
+    # mutant: late counted from 0 would give (10+30+50)/3 = 30, not 40
+    old = jc.S2_LATE_FROM
+    try:
+        jc.S2_LATE_FROM = 0
+        assert jc.s2_cell(rec2)["late_meals_per_life"] != 40.0, "mutant late_from 0 not caught"
+    finally:
+        jc.S2_LATE_FROM = old
+    # export -> files the reader loads under its own arm names
+    j24 = (jl.PREREG, jl.ARMS, jl.OUT, jl.SEGS, jl.TAG, jl.SEEDS, jl.PACK, jl.RUN_T)
+    with tempfile.TemporaryDirectory() as td:
+        try:
+            jl.set_variant("stage2")
+            jl.OUT = Path(td)
+            u9 = {f"{a}_s{sd}": _s2_rec(a, sd, [(0, 500_000, 1), (500_000, 500_000, 3)])
+                  for a, sd in jl.cells(9)}
+            jl.raw_file(9).parent.mkdir(parents=True, exist_ok=True)
+            jl.raw_file(9).write_text(_j.dumps({"cells": u9, "pin": "x",
+                                                "kernel": {"job_id": "k"}}))
+            wrote = jl.export_s2()
+            assert sorted(wrote) == ["s2_F-blind_s3004.json", "s2_F-blind_s3005.json"]
+            assert jl.export_s2() == [], "a cell is written once"
+            got = SR.load(Path(td) / "cells")
+            assert set(got) == {"F-blind"} and set(got["F-blind"]) == {3004, 3005}
+            assert got["F-blind"][3004]["complete"] is True
+            bad = dict(u9); bad.pop(next(iter(bad)))
+            jl.raw_file(9).write_text(_j.dumps({"cells": bad, "pin": "x",
+                                                "kernel": {"job_id": "k"}}))
+            (Path(td) / "cells" / "s2_F-blind_s3004.json").unlink()
+            assert refused(lambda: jl.export_s2()), "a unit missing a cell refuses"
+        finally:
+            jl.set_variant("j24")
     assert (jl.PREREG, jl.ARMS, jl.OUT, jl.SEGS, jl.TAG, jl.SEEDS, jl.PACK, jl.RUN_T) == j24
 
 

@@ -91,6 +91,10 @@ def test_refusals():
         c = cells(); c["A"][3002]["complete"] = False; R.judge(c, 2)
     with pytest.raises(R.Refused, match="floor"):
         R.judge(cells(drop=("F-blind", 3001)), 2)
+    with pytest.raises(R.Refused, match="S21"):   # nan never reaches the test as a value
+        c = cells(a=30, b=20); c["B"][3003]["late_meals_per_life"] = float("nan"); R.judge(c, 2)
+    with pytest.raises(R.Refused, match="S21"):
+        c = cells(); c["F-blind"][3002]["late_meals_per_life"] = float("nan"); R.judge(c, 2)
 
 
 def test_read_refuses_draft_and_second_read():

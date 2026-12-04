@@ -72,7 +72,8 @@ VARIANTS = {
                "out": Path("/data/jack-logs/j38/spread/chains"), "tag": "ersp",
                "timing": Path("/data/jack-logs/j38/race/timing_kernel.json")},
     # J31 (2) DRAFT (prereg/stage2_a_vs_b.md, NOT frozen; ruling 168): stage 2's
-    # B arm S2-B on 3001-3021 (s2_pack, 7 units of 3), 1M. The rule's prereg has
+    # B arm S2-B on 3001-3021 + floor S2-F-blind on 3001-3005 (s2_pack, 9 units), 1M.
+    # `export` writes stage2_read's cell files s2_<B|F-blind>_s<seed>.json. The rule's prereg has
     # no `**STATUS: FROZEN` line until a sitting writes one, so every job refuses.
     "stage2": {"prereg": "docs/research/prereg/stage2_a_vs_b.md", "arms": jc.S2_ONLY,
                "out": Path("/data/jack-logs/stage2/chains"), "tag": "s2",
@@ -113,9 +114,12 @@ def ersp_pack() -> dict:
 
 
 def s2_pack() -> dict:
-    """{unit: [(arm, seed), ...]} — stage 2's B arm on 3001-3021, 3 a unit -> 7 units."""
-    from experiments.pilot_b2 import S2_SEEDS
-    flat = [("S2-B", s) for s in S2_SEEDS]
+    """{unit: [(arm, seed), ...]} — stage 2's B arm on 3001-3021 then its blind
+    floor S2-F-blind on 3001-3005 (OPEN S20's default), 3 a unit -> 9 units
+    (8 x 3 + 1 x 2). The floor rides AFTER every B run, as J32's twins did."""
+    from experiments.pilot_b2 import S2_FLOOR_SEEDS, S2_SEEDS
+    flat = ([("S2-B", s) for s in S2_SEEDS]
+            + [("S2-F-blind", s) for s in S2_FLOOR_SEEDS])
     return {i // 3 + 1: flat[i:i + 3] for i in range(0, len(flat), 3)}
 
 
@@ -498,6 +502,34 @@ def export_race(units=None) -> list:
     return wrote
 
 
+def export_s2(units=None) -> list:
+    """stage2 variant: every assembled unit raw file -> OUT/cells/s2_<B|F-blind>_s<seed>.json
+    (`jc.s2_cell`, stage2_read's contract; `python -m experiments.stage2_read OUT/cells LOOK`).
+    Writes a cell once; a unit not home is skipped (the reader refuses a missing
+    run — it is never invented)."""
+    if TAG != "s2":
+        raise rr.Refused("j24_launch: export_s2 is the stage2 variant's (--variant stage2)")
+    out, wrote = OUT / "cells", []
+    out.mkdir(parents=True, exist_ok=True)
+    for u in units or list(SEEDS):
+        if not raw_file(u).exists():
+            continue
+        raw = json.loads(raw_file(u).read_text())
+        want = {f"{a}_s{sd}" for a, sd in cells(u)}
+        if set(raw["cells"]) != want:
+            raise rr.Refused(f"j24_launch: unit {u} holds {sorted(raw['cells'])}, not {sorted(want)}")
+        for key, rec in raw["cells"].items():
+            arm, _, sd = key.rpartition("_s")
+            f = out / f"s2_{jc.S2_READER_ARM[arm]}_s{sd}.json"
+            if f.exists():
+                continue
+            cell = jc.s2_cell(rec)
+            cell.update(unit=int(u), pin=raw.get("pin"), job_id=raw["kernel"]["job_id"])
+            f.write_text(json.dumps(cell, indent=1) + "\n")
+            wrote.append(f.name)
+    return wrote
+
+
 def chain(seeds: list, pin: str, sleep=time.sleep, kernel_fn=None) -> dict:
     """Each seed's segments back to back (one Kaggle session held). A refused or
     failed seed is logged and the chain goes on; the launcher's guard (dirt,
@@ -581,7 +613,7 @@ def main(argv):
             except rr.Refused as e:
                 print(f"s{sd}: refused: {e}", flush=True)
     elif a.cmd == "export":
-        print("wrote", export_race(a.seeds), flush=True)
+        print("wrote", (export_s2 if TAG == "s2" else export_race)(a.seeds), flush=True)
     elif a.cmd == "timing":
         timing(a.pin, a.T or TIMING_T)
 

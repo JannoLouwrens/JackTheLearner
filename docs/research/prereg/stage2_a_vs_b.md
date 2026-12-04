@@ -481,3 +481,25 @@ reader needed that the rule does not yet state:
 | S20 | the floor arm and its seeds | **F-blind (B, eye blind) on 3001–3005** — 5 runs, J32's twin count | S1's bar needs a blind mean; the launcher (`--variant stage2`) does not yet pack an F-blind arm, nor a per-run file — both are build steps, not terms |
 
 **OPEN lines left for the sitting: S1–S20 (S10–S20 added 12-04), plus gate 2 (J37).**
+
+### J31 (2)+(3), 12-04 16:30 — S20's floor PACKED and the per-run file BUILT (DRAFT; ruling 168)
+
+- `j24_launch --variant stage2` now packs **`S2-F-blind`** = J32's blind twin
+  `B20-bins16-blind` byte for byte + S2-B's own dark eye, on **3001–3005**
+  (S20's default), AFTER the 21 B runs: 26 cells, 3 a kernel → **9 units**
+  (8 × 3 + 1 × 2). Price at J32's 13.2 kernel-h a 3-cell unit ≈ **114 kernel-h**
+  (was 92 for B alone). The floor world builds and darkens like S2-B's (box smoke,
+  3,000 steps: 184 dark steps each).
+- `j24_launch --variant stage2 export` → `OUT/cells/s2_<B|F-blind>_s<seed>.json`
+  (`j24_chain.s2_cell`): late meals a life over finished lives STARTING ≥ 500,000;
+  best 50k window (a life in the window it ENDS in, J32's table); `complete` only
+  for uncut, error-free runs whose lives sum to 1M. `stage2_read.load` reads them
+  (test round-trip). Planted: a life starting at 499,999 is not late; mutant
+  late-from-0 caught; a unit missing a cell refuses.
+- **S21 (new)** — a run with no finished life starting ≥ 500k has no late value.
+  Proposed default: **the reader REFUSES it by name** (never a NaN into the
+  test). Reason: on this cell it cannot happen — lives are capped at 9,000
+  decisions (J32: 25/25 runs, 134–174 lives each); the refusal is a guard, and
+  a sitting that lifts the cap must rule how such a run reads.
+
+**OPEN lines left for the sitting: S1–S21, plus gate 2 (J37). S20 is now built at its default.**

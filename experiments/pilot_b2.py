@@ -660,6 +660,13 @@ S2_T = 1_000_000
 S2_SEEDS = tuple(range(3001, 3022))
 PILOT_S2_ARMS = {"S2-B": dict(PILOT_B20_ARMS["B20-bins16"],
                               eye_blackout=[MF_BLACKOUT[0], list(MF_BLACKOUT[1])])}
+# J31 (OPEN S20's default): the blind floor the reader's bar θ = 2 x F-blind is
+# computed from — J32's blind twin (bins16 all zero) in the SAME stage-2 world
+# (same dark eye), on the first 5 race seeds (J32's twin count). Its own dict
+# entry; S2-B above byte-identical.
+S2_FLOOR_SEEDS = tuple(range(3001, 3006))
+PILOT_S2_ARMS["S2-F-blind"] = dict(PILOT_B20_ARMS["B20-bins16-blind"],
+                                   eye_blackout=[MF_BLACKOUT[0], list(MF_BLACKOUT[1])])
 
 def arm_cfg(arm: str) -> dict:
     for d in (PILOT_ARMS, E2C_ARMS, E2C_AUTO_ARMS, J17_ARMS, J17_HUNT_ARMS, J24_ARMS,
