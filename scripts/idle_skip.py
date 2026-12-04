@@ -24,6 +24,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 STATE = Path(os.environ.get("JACK_IDLE_STATE", "/data/jack-logs/idle_skip.json"))
 DECL = Path(os.environ.get("JACK_PROC_DECL", "/data/jack-logs/declared_pids"))
+LOGS = Path("/data/jack-logs")
 SUBS = REPO / "experiments/gpu_submissions.jsonl"
 KAGGLE = "/data/venvs/kaggle/bin/kaggle"
 SESSIONS = 5          # Kaggle CPU sessions in all (ruling 85)
@@ -115,18 +116,18 @@ def kaggle_status(slug: str) -> str:
     return p.stdout.split("KernelWorkerStatus.", 1)[1].split('"')[0].strip()
 
 
-def receipts() -> list[dict]:
-    """Receipt rows from EVERY worktree: a chain launched from /data/wt/* writes
-    its result line to that worktree's copy (J32's relaunch, 12-02)."""
+def receipts(logs: Path = LOGS) -> list[dict]:
+    """Receipt rows from EVERY worktree (J32's relaunch, 12-02) and from every
+    `wt_receipts_*.jsonl` a waiter saved under the logs (S27: the A2-off twin's
+    only receipt outlived its removed worktree there and cried wolf 38 slots)."""
     p = subprocess.run(["git", "-C", str(REPO), "worktree", "list", "--porcelain"],
                        capture_output=True, text=True)
     roots = [l[9:] for l in p.stdout.splitlines() if l.startswith("worktree ")]
+    files = [Path(r, "experiments/gpu_submissions.jsonl") for r in roots or [str(REPO)]]
     rows = []
-    for r in roots or [str(REPO)]:
+    for f in files + sorted(logs.rglob("wt_receipts_*.jsonl")):
         try:
-            rows += [json.loads(l) for l in
-                     Path(r, "experiments/gpu_submissions.jsonl").read_text().splitlines()
-                     if l.strip()]
+            rows += [json.loads(l) for l in f.read_text().splitlines() if l.strip()]
         except (OSError, ValueError):
             continue
     return rows
@@ -287,7 +288,21 @@ def test() -> int:
     bad += not ok
     print(f"{'ok  ' if ok else 'FAIL'} unharvested: only the complete, unreceipted, "
           f"uncommitted kernel is listed — {got}")
-    print(f"{len(cases) + 1 - bad}/{len(cases) + 1} planted cases")
+    import tempfile                       # S27: a waiter's saved receipt file
+    with tempfile.TemporaryDirectory() as d:
+        Path(d, "w").mkdir()
+        Path(d, "w", "wt_receipts_x.jsonl").write_text(json.dumps(
+            {"phase": "result", "ok": True, "job_id": "u/jack-ladder-9000000005"}) + "\n")
+        two = {"jack-ladder-9000000005": "COMPLETE", "jack-ladder-9000000006": "COMPLETE"}
+        got = unharvested(slugs=lambda: list(two), status=two.get, logged=lambda s: False,
+                          rows=lambda: receipts(Path(d)), days=1e9)
+        mut = unharvested(slugs=lambda: list(two), status=two.get, logged=lambda s: False,
+                          rows=lambda: receipts(Path(d, "nowhere")), days=1e9)
+    ok = got == ["jack-ladder-9000000006"] and len(mut) == 2
+    bad += not ok
+    print(f"{'ok  ' if ok else 'FAIL'} unharvested: a waiter-saved receipt silences its kernel, "
+          f"the unreceipted one still alarms — {got}; without the file both alarm — {mut}")
+    print(f"{len(cases) + 2 - bad}/{len(cases) + 2} planted cases")
     return 1 if bad else 0
 
 
