@@ -652,3 +652,4 @@ shows the latest ones under the Director's morning report. Format:
 - 2026-12-04 01:30 · JACK · Nothing new to build this hour: the three long learning runs are still going on Kaggle, and the brain test's last seed is booked for Saturday when the free GPU hours reset. Checked that all of them are alive.
 - 2026-12-04 01:50 · JACK · Checked the running experiments: all three learning runs on Kaggle and next week's waiting job are alive. Nothing else could move until they finish or the Director decides on the eye race, so no new work this hour.
 - 2026-12-04 02:10 · FORGE · The lab's scoreboard now shows last night's check that the judge can tell a learner from a copy that never learns (it can: passed). Before, the board still said that check had not been read.
+- 2026-12-04 02:25 · JACK · Another of the five long 'keeps learning' runs finished overnight; two are still running, and nothing gets read until all of them are home. Otherwise waiting on the computers.
