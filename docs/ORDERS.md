@@ -264,7 +264,7 @@ state: kept: last ckpt of A2v1Senc s10, s10_control, s11 → `/data/jack-logs/br
 state: removed only worktrees with no process cwd in them, every submission row already in main's jsonl, every budget charge already in main's meter.
 state: KEPT, not safe: `jack-w1`, `-w1b`, `-kws2` (charges main's meter lacks, see INBOX); `-r1L-g22`, `-r1L-ra4` (1 submission row each missing from main); protected/live a2off, er, ersp, j41, ra1.
 
-### S27 — The ladder's UNHARVESTED alarm must not cry wolf
+### S27 — The ladder's UNHARVESTED alarm must not cry wolf — DONE 12-04 `0496998d`
 part: (machine — standing objective 3; card line 4) · stage: — · step: —
 **Why (OVERSIGHT 12-04 F2).** Since 12-03 22:22 every slot is woken by
 "UNHARVESTED … jack-ladder-1796330946": the A2-off twin, home through a
@@ -276,6 +276,7 @@ harvest. Planted test: a waiter-harvested kernel is silent; a COMPLETE
 kernel with no receipt still alarms (mutant caught). No new file.
 serves: philosophy 4, 5.
 **done when:** the planted test passes and `ladder.log` stops naming 1796330946.
+state: DONE `0496998d`. The twin's only ok receipt was in a waiter's saved copy (`brain_a/a2off_wait/wt_receipts_df0fd941.jsonl`) after its worktree was removed; main's jsonl never had it. `receipts()` now also reads every `wt_receipts_*.jsonl` under `/data/jack-logs` (0.05 s). Live: UNHARVESTED 1 → 0. Planted: saved receipt silences, unreceipted COMPLETE alarms, mutant (no file) alarms both — 12/12.
 
 ### S26 — The CPU meter must reach main too
 part: (machine — card line 6) · stage: — · step: —
