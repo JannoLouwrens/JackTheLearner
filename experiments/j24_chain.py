@@ -213,7 +213,8 @@ def er_cell(rec: dict) -> dict:
     return out
 
 
-S2_READER_ARM = {"S2-B": "B", "S2-F-blind": "F-blind"}   # chain arm -> stage2_read arm
+S2_READER_ARM = {"S2-B": "B", "S2-F-blind": "F-blind",   # chain arm -> stage2_read arm
+                 "S2-Bmem": "B-mem"}                     # s2_mem.run_mem_cell_carried
 S2_LATE_FROM = 500_000
 S2_WINDOW = 50_000
 
@@ -277,6 +278,12 @@ def run_cell_carried(arm: str, seed: int, T: int, *, carry_dir, resume_from=None
     `carry_dir`) if there is one; when the next chunk would not fit before
     `deadline` (epoch s), saves to `carry_dir` and returns a `cut` record.
     `max_chunks` / `plant` exist for the tests only."""
+    if arm == "S2-Bmem":                         # J31 (2): B-mem, its own carried runner
+        if plant or max_chunks is not None:
+            raise rr.Refused("j24_chain: S2-Bmem takes no plant / max_chunks")
+        from experiments import s2_mem
+        return s2_mem.run_mem_cell_carried(seed, T, carry_dir=carry_dir,
+                                           resume_from=resume_from, deadline=deadline)
     if arm not in CARRIED_ARMS:
         raise rr.Refused(f"j24_chain: {arm} is not a J24 arm {CARRIED_ARMS}")
     from experiments import pilot_b as pb

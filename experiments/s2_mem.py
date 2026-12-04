@@ -107,20 +107,37 @@ def _load(carry, c, want):
     return env, b, life, st
 
 
+DEADLINE_EVERY = 1000      # decisions between deadline checks (a cut lands on a multiple)
+DEADLINE_MARGIN = 2.0      # cut when now + margin x the slowest block would pass the deadline
+
+
 def run_mem_cell(seed: int, T: int, *, carry=None, stop_at=None, warmup=5000,
-                 resets=(), c=None, make_env=None) -> dict:
+                 resets=(), c=None, make_env=None, resume_from=None,
+                 deadline: float | None = None, clock=None) -> dict:
     """One B-mem cell in S2-B's world for T decisions. With `carry`: resumes from it
-    if whole; with `stop_at` (a decision count) cuts there and saves. Returns a record."""
+    (or from `resume_from`, a prior segment's whole carry) if whole; with `stop_at`
+    (a decision count) or `deadline` (epoch s, checked every DEADLINE_EVERY
+    decisions) cuts there and saves to `carry`. Returns a record."""
+    import time as _time
+    clock = clock or _time.time
     c = c or mem_cfg()
     make_env = make_env or s2_world
     resets = sorted(int(x) for x in resets)
-    if carry and (Path(carry) / "carry.json").is_file():
+    src = next((d for d in (resume_from, carry)
+                if d and (Path(d) / "carry.json").is_file()), None)
+    if src is not None:
         want = dict(seed=int(seed), T=int(T), cfg=json.loads(json.dumps(c)), warmup=int(warmup),
                     param_resets=resets)
-        env, b, life, st = _load(carry, c, want)
+        env, b, life, st = _load(src, c, want)
     else:
         env, b, life, st = _fresh(seed, T, c, warmup, resets, make_env)
+    t_blk, slowest = clock(), 0.0
     while st["decisions"] < T:
+        if deadline is not None and st["decisions"] % DEADLINE_EVERY == 0:
+            now = clock()
+            slowest, t_blk = max(slowest, now - t_blk), now
+            if now + DEADLINE_MARGIN * slowest > deadline:
+                stop_at = st["decisions"]
         if stop_at is not None and st["decisions"] >= stop_at:
             if not carry:
                 raise ValueError("s2_mem: a cut run needs a carry")
@@ -142,5 +159,41 @@ def run_mem_cell(seed: int, T: int, *, carry=None, stop_at=None, warmup=5000,
             life = Life(b, o, random=st["decisions"] < warmup)
         if st["decisions"] >= warmup and b.eps:   # Life.end stores only lives >= L
             b.update(); st["updates"] += 1
-    return dict(st, cut=False, skipped_lives=getattr(b, "skipped_lives", 0),
-                lives=list(getattr(env, "lives", [])))
+    lives = list(getattr(env, "lives", []))
+    if getattr(env, "n", 0) > 0:              # the life still running at T (as j24_chain)
+        lives.append(env._life_row({"ate_total": dict(env.env.w.drives.ate_total)},
+                                   "unfinished"))
+    return dict(st, cut=False, skipped_lives=getattr(b, "skipped_lives", 0), lives=lives)
+
+
+# J31 (2): the B-mem arm as a chain cell. "S2-Bmem" is NOT in S2-B's pack: its
+# size waits on OPEN S17 (~107 core-h a 1M cell on the box). Same world, same
+# seeds, same K1 reset decisions as S2-B; the record is shaped as j24_chain's
+# carried records so `j24_chain.s2_cell` turns it into stage2_read's "B-mem".
+# Not carried over from S2-B: the memfloor dark-eye SCORE (j24_chain._mf_callback;
+# the dark eye itself is in the world) and VecNormalize — both OPEN lines.
+S2_MEM_ARM = "S2-Bmem"
+
+
+def s2_mem_resets() -> list:
+    from experiments.pilot_b2 import arm_cfg
+    return [int(x) for x in arm_cfg("S2-B").get("param_resets") or []]
+
+
+def run_mem_cell_carried(seed: int, T: int, *, carry_dir, resume_from=None,
+                         deadline: float | None = None, make_env=None, c=None,
+                         warmup=5000, resets=None, clock=None) -> dict:
+    """j24_chain's contract: a `cut` record with the carry name, or the whole
+    record with every life (the last one "unfinished") summing to T."""
+    import time as _time
+    t0, p0 = _time.time(), _time.process_time()
+    r = run_mem_cell(seed, T, carry=carry_dir, resume_from=resume_from, deadline=deadline,
+                     warmup=warmup, resets=s2_mem_resets() if resets is None else resets,
+                     c=c, make_env=make_env, clock=clock)
+    base = {"arm": "b-mem", "pilot_arm": S2_MEM_ARM, "seed": int(seed), "T": int(T),
+            "decisions": int(r["decisions"]), "updates": int(r["updates"]),
+            "resets_done": int(r["resets_done"]), "wall_s": round(_time.time() - t0, 1),
+            "cpu_s": round(_time.process_time() - p0, 1)}
+    if r["cut"]:
+        return dict(base, cut=True, resumable=True, carry=f"j24carry_{S2_MEM_ARM}_s{seed}")
+    return dict(base, cut=False, skipped_lives=int(r["skipped_lives"]), lives=r["lives"])

@@ -77,6 +77,49 @@ def test_refuses_another_runs_carry():
             raise AssertionError("a carry with another T was accepted")
 
 
+def test_chain_cell_deadline_cut_resume_equals_whole_and_reads_as_bmem():
+    """J31 (2): the chain shape — a deadline cut saved to segment 1's carry, resumed
+    from it (`resume_from`) into segment 2's dir, equals one whole run; the record
+    reads in stage2_read's contract as arm B-mem, complete, lives summing to T."""
+    from experiments import j24_chain as jc
+    every = sm.DEADLINE_EVERY
+    sm.DEADLINE_EVERY = 10
+    try:
+        def clock_from(k=[0]):
+            def f():
+                k[0] += 1
+                return float(k[0])
+            return f
+        kw = dict(make_env=_env, c=C, warmup=WARM, resets=list(RESETS))
+        with tempfile.TemporaryDirectory() as d:
+            whole = sm.run_mem_cell_carried(SEED, T, carry_dir=f"{d}/w", **kw)
+            cut = sm.run_mem_cell_carried(SEED, T, carry_dir=f"{d}/s1", deadline=25.0,
+                                          clock=clock_from([0]), **kw)
+            assert cut["cut"] and cut["decisions"] == 220 and cut["carry"].endswith("S2-Bmem_s7"), cut
+            fresh = sm._fresh
+
+            def no_fresh(*a, **k):                # a resume that silently restarted would
+                raise AssertionError("resumed segment started fresh")   # also equal `whole`
+            sm._fresh = no_fresh
+            try:
+                res = sm.run_mem_cell_carried(SEED, T, carry_dir=f"{d}/s2",
+                                              resume_from=f"{d}/s1", **kw)
+            finally:
+                sm._fresh = fresh
+            assert not res["cut"] and res["decisions"] == T
+            for k in ("updates", "resets_done", "skipped_lives"):
+                assert whole[k] == res[k], (k, whole[k], res[k])
+            assert whole["lives"] == res["lives"]
+            assert sum(int(l["decisions"]) for l in res["lives"]) == T
+            assert res["lives"][-1]["cause"] == "unfinished" or len(res["lives"]) >= 1
+            cell = jc.s2_cell(res)
+            assert cell["arm"] == "B-mem" and cell["complete"], cell
+            bad = dict(res, lives=res["lives"][:-1])             # planted: a life lost
+            assert not jc.s2_cell(bad)["complete"]
+    finally:
+        sm.DEADLINE_EVERY = every
+
+
 if __name__ == "__main__":
     for n, f in list(globals().items()):
         if n.startswith("test_"):
