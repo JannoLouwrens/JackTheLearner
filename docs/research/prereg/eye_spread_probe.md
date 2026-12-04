@@ -1,11 +1,13 @@
 # eye_spread_probe — the relocated world's own spread, before the eye race is frozen (J38 OPEN 5 / OPEN 2)
 
-**STATUS: DRAFT 2026-12-04 05:30 UTC (ORDERS J38, `eye_race.md` OPEN 5). NOT
-FROZEN — it freezes only by a sitting, or under ruling 127(c)/135 after its
-INBOX QUESTION has stood 3 hours unanswered. No seed has been lived under it.
-This is a PILOT: it decides no seat and no verdict. It prices two terms of
-`eye_race.md` that "nobody has": the spread (n) and whether the holder learns
-the relocated world at 500k at all.**
+**STATUS: FROZEN 2026-12-04 UTC (JACK) by ORDERS J38 / ruling 164 (Director answered
+05:53: freeze unchanged, launch now). No term below was changed at the freeze; nothing
+in this file moves after this commit — a change is a new pre-registration. Bounds
+(ruling 164): 2 Kaggle CPU seats, ≤ 14 kernel-h, one relaunch a unit, ONE read with
+all 6 cells home. No seed had been lived under it at the freeze. Was: DRAFT
+2026-12-04 05:30 UTC. This is a PILOT: it decides no seat and no verdict. It prices
+two terms of `eye_race.md` that "nobody has": the spread (n) and whether the holder
+learns the relocated world at 500k at all.**
 
 ## Why (what the race's draft cannot know without it)
 - `eye_race.md` sized n = 20 a main arm from J30/J32's spread (CV 0.31 at 3
