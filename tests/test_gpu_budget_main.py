@@ -1,5 +1,8 @@
-"""Planted test for S24: a GPU charge made from a worktree reaches main's meter."""
+"""Planted test for S24: a GPU charge made from a worktree reaches main's meter,
+and its receipt reaches main's receipt log."""
+import importlib.util
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -34,6 +37,14 @@ def test_worktree_charge_visible_from_main():
         seen = gpu.Budget(main / "experiments" / "gpu_budget.json")
         assert seen.data["charged_jobs"]["planted"]["hours"] == 1.0
         assert not (wt / "experiments" / "gpu_budget.json").exists()
+        # The module as a worktree would import it: both files resolve to main.
+        shutil.copy(gpu.__file__, wt / "experiments" / "gpu.py")
+        spec = importlib.util.spec_from_file_location(
+            "experiments._gpu_wt", wt / "experiments" / "gpu.py")
+        mod = sys.modules[spec.name] = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        assert mod.SUBMISSION_LOG == main.resolve() / "experiments" / "gpu_submissions.jsonl", mod.SUBMISSION_LOG
+        assert mod.BUDGET_FILE == main.resolve() / "experiments" / "gpu_budget.json"
     # Outside git it falls back to the given dir; the real module points at main.
     with tempfile.TemporaryDirectory(dir="/data/tmp") as d:
         assert gpu.main_checkout(Path(d)) == Path(d)

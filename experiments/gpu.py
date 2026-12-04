@@ -55,7 +55,7 @@ def main_checkout(here: Path) -> Path:
 BUDGET_FILE = main_checkout(Path(__file__).resolve().parent) / "gpu_budget.json"
 
 # Append-only receipt for every remote dispatch. See `_record_submission`.
-SUBMISSION_LOG = Path(__file__).parent / "gpu_submissions.jsonl"
+SUBMISSION_LOG = BUDGET_FILE.parent / "gpu_submissions.jsonl"  # main's too (S24)
 
 # Job ids of every remote dispatch THIS PROCESS has made since the last drain,
 # appended by `submit()` and drained by `protocol.run_spec` into the ledger
