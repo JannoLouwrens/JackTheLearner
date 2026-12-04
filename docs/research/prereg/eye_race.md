@@ -1,9 +1,31 @@
 # eye_race — the eye's seat: bins16 (holder) against the hindsight eye
 
-**STATUS: DRAFT 2026-12-03 09:25 UTC (ORDERS J38, ruling 159). NOT FROZEN — a
-sitting freezes it or sends it back (the order: "Do NOT freeze"). No seed has
-been lived under it. Every OPEN line below is a term a sitting must set or
-accept; none was invented to fill a gap.**
+**STATUS: FROZEN 2026-12-04 13:35 UTC (ORDERS J38, ruling 166 — every OPEN
+line ruled; the spread probe `eye_spread_probe.md` (FROZEN `95a440cb`) read
+ONCE → RUNNABLE_500K, which per the order sets OPEN 2 and OPEN 5). No race
+seed (3201–3220) has been lived. Terms below are final; nothing in the body
+of this file is moved by the freeze except the "Frozen terms" block.**
+
+## Frozen terms (ruling 166 + the probe's read, 12-04)
+- OPEN 1 → **additive** (C-hind = bins16 80 + 17).
+- OPEN 2 → **500,000 decisions** a cell (probe outcome RUNNABLE_500K).
+- OPEN 3 → primary = **late-half meal rate on the relocated world**; T5 beside.
+- OPEN 4 → `T-noext` **beside, deciding nothing**.
+- OPEN 5 → **n = 20 a main arm, the full 55-cell row** (2 × 20 + 3 × 5, 19
+  units, ≈ 110–121 kernel-h). The probe's holder CV on the relocated world is
+  0.108 (5 seeds 3291–3295, late rates 3.792 / 3.456 / 2.984 / 3.004 / 3.616,
+  mean 3.370, SD 0.364), 90 % chi-square interval 0.070–0.256; §8's n at
+  OPEN 6's 25 % gap = 3 at the point, **17 at the upper bound ≤ 20**, so
+  n 20 powers the 25 % gap even at the CV's upper bound; at CV 0.108 it sees
+  ≈ 9.6 %.
+- OPEN 6 → smallest gap **25 %**.
+- OPEN 7 → the reader as built: relocations vs `meal_steps_alive`; raw meals
+  and `eats_on_death` beside. (Probe: relocations == meal_steps_alive on all
+  6 cells; raw meals exceed by 0–2 per cell, the two-foods-one-decision case.)
+- Rule line 3's "< 2 × F" duplicates line 2 and stays as written (ruling 166).
+- Probe floor beside, deciding nothing: F-blind s3291 late rate 0.832
+  (0.25 × holder mean; rule line 2's ruler-broken bar is 0.5).
+- Read: `/data/jack-logs/j38/spread/chains/spread_read.json`.
 
 ## Question
 bins16 holds the eye's seat BY VERDICT (J30: brain B + K1 on `paint="kind"`,

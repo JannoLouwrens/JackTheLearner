@@ -242,8 +242,8 @@ def test_b20_variant_packs_25_cells_at_1m_and_refuses_a_draft():
 
 
 def test_race_variant_packs_55_cells_at_500k_refuses_the_draft_and_exports():
-    """J38: --variant race reads eye_race.md (a DRAFT today -> no job, as a plant
-    too), packs H/C on 3201-3220 + three twins on 3201-3205 three a kernel into 19
+    """J38: --variant race reads eye_race.md (FROZEN 12-04 by ruling 166 + the
+    spread probe's RUNNABLE_500K read; a DRAFT is still refused, as a plant), packs H/C on 3201-3220 + three twins on 3201-3205 three a kernel into 19
     units (a seed's holder and challenger in one unit), runs 500k, own folder;
     `export` writes the reader's er_<arm>_s<seed>.json from assembled units, once,
     complete only for whole records; back to j24 restores."""
@@ -255,8 +255,7 @@ def test_race_variant_packs_55_cells_at_500k_refuses_the_draft_and_exports():
         jl.set_variant("race")
         assert jl.PREREG == "docs/research/prereg/eye_race.md"
         assert set(jc.ER_ONLY) == set(PILOT_ER_ARMS) and set(jc.ER_ONLY) <= set(jc.CARRIED_ARMS)
-        assert not jl.frozen(jl.prereg_at(HEAD)), "eye_race.md is a DRAFT at HEAD"
-        assert refused(lambda: jl.job_body(1, HEAD)), "no race job on the real draft"
+        assert jl.frozen(jl.prereg_at(HEAD)), "eye_race.md is FROZEN at HEAD (ruling 166)"
         assert refused(lambda: with_prereg(DRAFT, lambda: jl.job_body(1, HEAD)))
         assert jl.SEEDS == tuple(range(1, 20))
         assert [len(jl.cells(u)) for u in jl.SEEDS] == [3] * 18 + [1]
