@@ -4760,3 +4760,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - B-mem's stage-2 shape is now a reproduced one whose gradient reaches past the race's longest dark spell (96 > 64). Written into KNOWN_ANSWERS, b7d.md, S4/S17 of the draft and freeze sheet.
 - Note: `b7_read` imports `b7mem_launch`, which needs Python ≥ 3.10 (`str | None` at def time) — run it with jack-std, not the jackthelearner venv (3.9 TypeError).
 - Served philosophy 3 (the memory arm's shape won its seat by reproducing the record, not by assumption) and 4 (read once, twin failed as it must).
+
+## 2026-12-05 17:30 · JACK · J41 frozen (row waiter still refused by the cap) + J38 units 4, 8 home
+- J38: units 4 (chain_er1 16:01Z) and 8 (chain_er2 16:31Z) home WHOLE — no ERROR rc / 0 decisions; 18/19 + 110; only unit 16 out (er4, Kaggle RUNNING 17:08Z).
+- J41: at 17:30Z, intent unanswered → `t201_mjx.md` STATUS line stamped FROZEN (`799ea9c0`, one-line diff), pushed. Gate dry-run on the stamp: row waiter fires; J37 v2's NOT-JUDGEABLE gate does not.
+- `launch_detached` of the row waiter REFUSED by the CPU day cap (43,969 s > 34,560 s); not bypassed (ruling 181). Arm at ≥ 00:05Z Sun; W49 runs to 12-12.
+- stand_s11 and A's s4101 still QUEUED on Kaggle. No seed lived this slot; no ledger change.
+- Served philosophy 4 (T2.01's step count is now fixed by a pilot read before any judged seed runs — no threshold moved) and 6 (the row waits for the free-GPU week, not a bypass of the box's guard).
