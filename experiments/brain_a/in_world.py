@@ -123,7 +123,7 @@ def _per_sense(env):
 
 
 def make(seed: int = 0, motor_frame: str = "body", render_mode=None, keys: str = "flat",
-         world: str = "pilot", **_ignored):
+         world: str = "pilot", life_log: str = None, **_ignored):
     """One pilot-world JackEnv (arm K). `render_mode` is accepted and ignored: sheeprl's gym config
     passes render_mode="rgb_array" and vectors-only needs no renderer. `keys="per_sense"` hands
     sheeprl a Dict of one Box per sense (vision, audio, touch, proprio, needs) instead of one flat
@@ -136,6 +136,8 @@ def make(seed: int = 0, motor_frame: str = "body", render_mode=None, keys: str =
         raise ValueError(f"world must be one of {WORLDS}, got {world!r}")
     if world == "s2":
         env = _s2_world(seed)
+        if life_log:                  # J37 pilot: one JSON line per life, the world's own meal count
+            env = LifeLog(env, life_log)
         return _per_sense(env) if keys == "per_sense" else env
     arm = PILOT_ARMS["K"]
     env = JackEnv(seed=seed, difficulty=DIFFICULTY, reward=arm["reward"],
@@ -157,6 +159,86 @@ def _s2_world(seed: int):
                        PILOT_RULE["motor_frame"], PILOT_RULE["native_substep"])(seed)
 
 
+def _life_log_cls():
+    import gymnasium as gym
+
+    class _LifeLog(gym.Wrapper):
+        """J37 pilot (`a_pilot_s2.md` "owed before launch"): appends one JSON line per life to
+        `<dir>/lives_<pid>.jsonl` (sheeprl's envs live in subprocesses; one file each, no lock) —
+        env-local `start` step and `decisions`, `meals` = the world's own `meals_this_life`, `cause`.
+        A life still running at close() is written with cause "unfinished". Observations, rewards
+        and actions pass through untouched."""
+
+        def __init__(self, env, path):
+            super().__init__(env)
+            _os.makedirs(path, exist_ok=True)
+            self._f = _os.path.join(path, f"lives_{_os.getpid()}_{id(self)}.jsonl")
+            self._t, self._start, self._seed, self._meals = 0, 0, None, 0
+
+        def _write(self, rec):
+            import multiprocessing as _mp
+            # sheeprl's training envs live in AsyncVectorEnv worker processes; the env in the MAIN
+            # process is its end-of-run test episode (box smoke 12-05: one 2,638-decision "life"
+            # written after the workers closed) — marked, so the reader never counts it.
+            train = _mp.current_process().name != "MainProcess"
+            with open(self._f, "a") as f:
+                f.write(_json.dumps(dict(rec, seed=self._seed, train=train)) + "\n")
+
+        def reset(self, *, seed=None, options=None):
+            if seed is not None:
+                self._seed = int(seed)
+            o, info = self.env.reset(seed=seed, options=options)
+            self._start, self._meals = self._t, 0
+            return o, info
+
+        def step(self, action):
+            o, r, te, tr, info = self.env.step(action)
+            self._t += 1
+            self._meals = int(info.get("meals_this_life", self._meals))
+            if te:
+                self._write({"start": self._start, "decisions": self._t - self._start,
+                             "meals": self._meals, "cause": info.get("death_cause") or "terminated"})
+                self._start, self._meals = self._t, 0
+            return o, r, te, tr, info
+
+        def close(self):
+            if self._t > self._start:
+                self._write({"start": self._start, "decisions": self._t - self._start,
+                             "meals": self._meals, "cause": "unfinished"})
+                self._start = self._t
+            return self.env.close()
+
+    return _LifeLog
+
+
+def LifeLog(env, path):
+    return _life_log_cls()(env, path)
+
+
+PILOT_LATE = (150_000, 300_000)   # a_pilot_s2.md read 1: lives starting >= 150k, ending <= 300k
+
+
+def read_lives(path: str, n_envs: int = NUM_ENVS, window=PILOT_LATE) -> dict:
+    """The pilot's read 1 from a `life_log` dir. A life's run-wide decision = n_envs x its env-local
+    step (sheeprl steps its envs in lockstep; policy_step = decisions summed over the envs), so the
+    late window is the same 150k-300k of TOTAL decisions that J32's single-env B was cut at.
+    Unfinished lives and the main process's test episode (`train` false) never count. Refuses an empty dir (a pilot that logged nothing is not 0 meals)."""
+    import glob
+    lives = []
+    for f in sorted(glob.glob(_os.path.join(path, "lives_*.jsonl"))):
+        lives += [_json.loads(x) for x in open(f) if x.strip()]
+    test = [l for l in lives if not l.get("train", True)]
+    lives = [l for l in lives if l.get("train", True)]
+    if not lives:
+        raise ValueError(f"no training lives logged under {path}")
+    lo, hi = window
+    late = [l for l in lives if l["cause"] != "unfinished"
+            and n_envs * l["start"] >= lo and n_envs * (l["start"] + l["decisions"]) <= hi]
+    return {"lives": len(lives), "late_lives": len(late),
+            "late_meals_a_life": (sum(l["meals"] for l in late) / len(late)) if late else None,
+            "meals_total": sum(l["meals"] for l in lives), "test_lives_excluded": len(test)}
+
+
 def _register():
     import gymnasium as gym
     if ENV_ID not in gym.registry:
@@ -169,7 +251,8 @@ _register()
 def overrides(total: int = SMOKE_DECISIONS, seed: int = 0, motor: str = "body",
               device: str = "cuda", compile_on: bool = True, keys: str = "flat",
               ckpt_every: int = 0, resume_from: str = None, buffer_size: int = None,
-              preset: str = "rows", world: str = "pilot") -> list:
+              preset: str = "rows", world: str = "pilot", lr0: bool = False,
+              life_log: str = None) -> list:
     """rows.BASE with the DMC-only keys swapped for his world. The runner is never edited.
     keys="per_sense": the encoder AND decoder mlp keys become the five senses (the decoder is
     named explicitly though the preset defaults it to the encoder, so the arm cannot silently
@@ -214,6 +297,15 @@ def overrides(total: int = SMOKE_DECISIONS, seed: int = 0, motor: str = "body",
         out.append(f"+env.wrapper.world={world}")
     if resume_from:
         out.append(f"checkpoint.resume_from={resume_from}")
+    if life_log:
+        if world != "s2":
+            raise ValueError("life_log is the J37 pilot's, world s2 only")
+        out.append(f"+env.wrapper.life_log={life_log}")
+    if lr0:
+        # a_pilot_s2.md twin: EVERY optimiser's lr = 0 — same decisions, same gradient cost, no change.
+        # dreamer_v3_5 has ONE optimizer for world model, actor and critic (`algo.optimizer`); the
+        # per-part keys of dreamer_v3 do not exist here (box smoke 12-05: hydra refused them).
+        out += ["algo.optimizer.lr=0"]
     return out
 
 
@@ -248,14 +340,15 @@ def run(out_dir: str, total: int = SMOKE_DECISIONS, seed: int = 0, motor: str = 
         device: str = "cuda", compile_on: bool = True, deadline_s: float = 3 * 3600,
         cmd_prefix: tuple = None, keys: str = "flat", ckpt_every: int = 0,
         resume_from: str = None, buffer_size: int = None, name: str = None,
-        preset: str = "rows", world: str = "pilot") -> dict:
+        preset: str = "rows", world: str = "pilot", lr0: bool = False,
+        life_log: str = None) -> dict:
     from experiments.brain_a.rows import EP_RE
     _os.makedirs(out_dir, exist_ok=True)
     name = name or f"inworld_s{seed}_{motor}" + ("" if keys == "flat" else "_" + keys)
     logdir = _os.path.join(out_dir, "logs_" + name)
     cmd = list(cmd_prefix or [_sys.executable, "-m", "sheeprl"]) + overrides(
         total, seed, motor, device, compile_on, keys, ckpt_every, resume_from,
-        buffer_size, preset, world) + [f"log_root={logdir}"]
+        buffer_size, preset, world, lr0, life_log) + [f"log_root={logdir}"]
     repo = _os.path.dirname(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
     env = dict(_os.environ, PYTHONPATH=repo + _os.pathsep + _os.environ.get("PYTHONPATH", ""),
                MUJOCO_GL="disable")
