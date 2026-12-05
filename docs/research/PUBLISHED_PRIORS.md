@@ -228,50 +228,46 @@ Long form: `/data/jack-research/s5_recheck_1204/` (notes, papers; 11-15 body: `s
 
 **Not verified:** SimbaV2's reset sentence (my grep missed it); ReDo and continual-backprop magnitudes (figures only); D'Oro 2023, BBF shrink-and-perturb factors, R2D2 burn-in ablations, AMAGO, C-CHAIN, Plasticine, CrossQ+WN, FFM's Pendulum-V numbers (abstracts or not read); all box timings (one run each); M1's cost (scaled, not run); the source of §5's 853.0 / 776.5 / 968.0 (from SimBa `results/sac.csv` at 100K/300K frames per `brain_b_dmc.py:24`; paper Tab. 12 at 500K frames: 863.24 / 779.99 / 951.80).
 
-## 6. Memory, sleep and learning for a lifetime (2026-11-15; serves M7; plan part "Memory and sleep")
+## 6. Memory, sleep and learning for a lifetime (re-checked 2026-12-05 vs 2024–26 work and our B-7c, N1-dyna, LAB sleep_burst; written 11-15; serves M7, stage 2's memory condition (J31, `stage2_a_vs_b.md` rows 12–14, S4, S17); plan part "Memory and sleep")
 
-> **Re-check in progress 2026-12-05 04:10Z** (RESEARCHER, rule 4: oldest section). Parts A (memory cores + replay), B (plasticity/forgetting in one stream), C (sleep, diary, across lives) running; notes `/data/jack-research/sec6r_{A,B,C}/notes.md`; the 11-15 text whole: `/data/jack-research/sec6_as_of_2026-11-15.md`. Until this line is gone, the text below is the 11-15 version.
-
-Long form: `$N/memory_sleep_continual.md` (115 KB). Nothing below was measured by us.
+Long form: this re-check whole `/data/jack-research/sec6r_long.md`; the 11-15 section `/data/jack-research/sec6_as_of_2026-11-15.md` (its findings stand unless struck here; its reproduce table and last-10% list carry over); `$N/memory_sleep_continual.md`; notes + PDFs `/data/jack-research/sec6r_{A,B,C}/`. Nothing measured by us unless "ours".
 
 **Already known**
-- **Working memory:** the GRU is the best-supported small core (POPGym aggregate 0.349, LSTM 0.255, memoryless 0.067). Linear-recurrent cores (FFM, S5, LRU) match it, training faster. Reward-trained memory falters at lengths around 250 steps, and nothing assigns credit across 250 steps. With food in view, memory gives no benefit.
-- **Memory trained from replay must see the whole dependency:** chunks shorter than it give zero success (R2I). Store the recurrent state, add a burn-in (R2D2: 40 of 80 steps), never cross a death, feed previous action and reward.
-- **Event store (the diary):** NEC's value table (learned embedding → best return, read by nearest neighbours) gives a large early gain that fades: 16.7% median Atari score at 1M frames vs DQN's −0.7%, overtaken at 40M. Recall of specific past events worked only when what is written is trained by prediction (MERLIN, HCAM), at ~10^9 steps. **Retrieval is always by learned similarity, never by word matching.** That is why our diary scores 0 on reworded questions (inf).
-- **Across episodes:** memory emerges when it is not wiped, the objective spans episodes, and worlds differ between groups of episodes (RL²: second-episode paths 25% shorter after 1,000 mazes). A 100-episode scene memory added +2.1%. In one fixed world, weights fed by retained replay carry "where the tree was" (Mirowski).
-- **Death:** rare, so it leaves replay and is repeated unless a few death examples are kept forever (Lipton).
-- **Sleep:** learning while not acting is the most reliable gain on record (Dyna maze: 25 episodes → 3 with 50 planning steps; MuZero Unplugged 126.6% from 20M frames, 99.5% re-analysed). Concentrated: 75,000 critic updates per 10,000 steps beat the same spread evenly, only with dropout, worse above 75,000 (SPEQ, one preprint). Data-free "sleep replay" 48% vs 80% for keeping 0.75% of data.
-- **Not forgetting:** a 50-50 mix of new and reservoir-kept old experience restores 31.4/8.0/18.1 vs 18.0/5.0/10.9 (CLEAR); insensitive from 50-50 to 75-25; works keeping 5M of 900M frames. Keep by reservoir or coverage, never by surprise or reward. Replay is not always enough: SAC replaying everything on Continual World 0.12 vs PackNet 0.80. One preprint: a 17M Dreamer's actor forgets while its model does not.
-- **Staying able to learn:** reset the fast network to a slow averaged copy (Hare and Tortoise: 0.826 → 0.891, free). Hard resets make replay ratio 8–16 usable (BBF). Shrink-and-perturb made one learner worse (0.139 vs 0.243).
-- **Measuring what was kept:** retention + relearning savings + jumpstart, vs naive and wrong-memory controls. A probe beats latency (watermaze: 36.0% in the right zone vs 12.5% chance; latency saving not significant).
+- Cores: GRU 0.349 / LSTM 0.255 / MLP 0.067 (POPGym, ICLR 2023, read). POPGym Arcade (2503.01450, ICML 2026): LRU best, ranking "unlikely to hold"; too much memory hurts → shrink it. LSTM falters at T-Maze 250; memory tasks trained at ratio 0.25 (Ni 2023 App. C.4, read).
+- **FIX: stored state + burn-in does not train long memory.** R2I (Samsami, ICLR 2024): 64-step training → zero past 64, 256 holds. Memoroids (2402.09900, NeurIPS 2024): segmenting costs return even at segment = memory length; burn-in "does not fix the underlying gradient truncation". **Ours: chunk 64/32 → loss on steps 32–63, gradient ≤ 31 steps: dark spells D 8/16 trainable, D 32/64 not.** B-7c's pass cannot show it (Pendulum-V needs a few steps).
+- RESeL (2405.15384): recurrent SAC, whole 1000-step trajectories, core lr 1e-5 vs 3e-4 (shared = unstable): 2504 vs Ni 2022's 1462 at 1.5M (Tab. 4); GRU 66 ms/update, linear in length.
+- Lifetime replay: CLEAR (read) 50-50 31.40/8.00/18.13 vs none 17.99/5.01/10.87; **100 % replay — our regime — 31.09/7.48/13.39: forgets least, learns the newest worst.** ERE recency for SAC: Ant 2775 → 4327 (1.5M).
+- Plasticity: every quantified continual-stream result is PPO (Dohare Nature 2024; C-CHAIN 2506.00592: Continual CartPole plain 61.8, reinit 299.9, L2-to-init 266.1). Only SAC reset study on a kept buffer: AltNet (2512.01034, AAMAS 2026, 1M, 10 seeds, ratio 1) AUC plain 430 · resets 467 · RDE 510 · AltNet 543, post-reset dips, a 400k FIFO worse.
+- Sleep: SPEQ now RLC 2025 (2501.08669): every 10k steps 75k critic-only updates, policy frozen; worse above 75k, degrades without dropout. Ours: N1-dyna REPRODUCES; LAB sleep_burst (no regulariser) DEAD by 1.2 — lived −337.3 vs −292.3, final skill unhurt. Dreamer: actor forgets, model keeps; self-imitation on dreams recovers 3/3, imagination RL 0/3 (2607.19749, n 3, unreplicated).
+- Across lives: ReLIC (2410.02751): in-context learning only after ~157M steps; an RL²-style LSTM carried across episodes "shows no in-context learning" (Fig. 2). All such work is multi-task. Diary: nothing 2024–26 displaces NEC (16.7 % at 1M frames, fades).
 
-**Take as-is** (code and designs, never weights)
-- GRU state carried all life; stored-state replay with burn-in; in A, store latents per chunk and carry state across chunks. Long-memory drop-ins for B: FFM, S5, LRU.
-- Diary: keys = the world model's latent state, values = what happened (return, need change); k nearest neighbours, inverse-distance kernel (NEC: ≤5×10^5 rows, 50 neighbours); kept at death.
-- Replay: recent FIFO plus lifetime reservoir, sampled half and half; a permanent small store of deaths and meals; if the world changes locally, evict by neighbourhood, not age.
-- Sleep: burst training of the world model from replay, re-encoding old sequences; a capped dose of imagination training (SPEQ's 75,000 per 10,000 as the upper mark); slow-copy reset during sleep.
+**Candidates**
+1. **B-mem, longer trained window:** chunk 128/32 (grad 96 > D 64), GRU, ratio 0.25, core lr ~1e-5. Proven Ni 2023 / RESeL ≤ 1.5M; unreproduced here. Est. ≈ 42 core-h a 1M life vs ≈ 107 today.
+2. **Whole-life linear core (LRU/S5/FFM):** thousands of steps via parallel scan; PPO/DQN only, GPU speeds; CPU single-thread unknown.
+3. **Keep-all + recent half in each batch** (CLEAR/ERE): a step-950k row is drawn ~13× by 1M vs ~767× for step 50k (256·ln(T/t)). Expect faster uptake of a new layout, same retention.
+4. **Sleep = SPEQ:** critic-only burst ≤ 7.5 updates per decision lived, with LN/dropout; A: dream self-imitation. Expect equal return, 40–99 % fewer awake updates.
 
-**Reproduce first**
+**Ours beside theirs**
 
-| what it checks | task | published |
-|---|---|---|
-| offline updates | Dyna maze, γ 0.95 | ~25 episodes to near-optimal at n = 0, ~5 at n = 5, 3 at n = 50 |
-| recurrent core | passive T-Maze, DDQN | LSTM solves short lengths, falters by 250 |
-| memory module | POPGym tasks | GRU beats MLP wherever memory is needed |
-| chunk length | bsuite memory_len | 64-step chunks fail past 64; 256 succeed |
-| replay buffer | Split MNIST, 200 samples | 80.43 ± 1.89; no replay 19.60; joint 95.57 |
-| state across episodes | RL² bandits, n = 100, k = 5 | 78.7 (Gittins 78.3, random 49.9) |
+| Setting | Published | Ours | Same / differs |
+|---|---|---|---|
+| Replay unit | whole episode (R2I, RESeL) | 64/32 stored state (`s2_mem.py:41`) | grad 31 < D 32, 64 |
+| Core lr | own 1e-5 (RESeL) | shared 3e-4 (`brain_b_mem.py:66`) | differs |
+| Ratio | 0.25 (Ni 2023) | 1.0 (`s2_mem.py:14`) | ×4 cost |
+| Store | 50-50 (CLEAR) | all kept, uniform (`pilot_b.py:367`) | CLEAR's 100 % row |
+| Resets | AltNet +9 %, dips | full, every 50k, replay kept (`pilot_b2.py:597`) | K1 BY VERDICT |
+| State at death | carry fails (ReLIC) | zeroed per life (`brain_b_mem.py:326`) | same |
 
-Rows 1, 5, 6: CPU minutes; rows 2–4: CPU-hours.
+**Known-answer check.** bsuite memory_len 30/60/100 with B-mem at 64/32 and 128/32 (R2I: 64-step training fails past 64), box ≈ 1–3 CPU-h each. Continual CartPole (plain 61.8, reinit 299.9; PPO, task check). AltNet Walker at ratio 1 (SAC 570, resets 617) ≈ 10 kernel-h a seed.
 
-**The last 10%** (at 100,000 decisions per kernel-hour)
-- How long a memory his foraging needs: zero the state every k steps at evaluation only (k = 1 … never), food in and out of ray range. ~6 kernel-hours. Predicted: flat with food in view, hundreds of steps when search is needed.
-- Which store carries a life's learning in a fixed world: fork 10 seeds after 1M decisions into all kept, replay wiped, weights reset with replay kept, all wiped. ~220 kernel-hours. Predicted: wiping replay changes little at first; forgetting of rarely visited places follows.
-- Does anything beyond weights and replay help him find the last life's food: food re-drawn every K lives; state carried or reset at death; diary kept, wiped or swapped; probe at the start of each life. ~240 kernel-hours. Predicted: no effect if food never moves; value diary helps earliest if it moves.
-- Concentrated vs spread sleep at equal updates; model-only vs model-and-actor sleep. 160 kernel-hours (B), ~18 T4-hours (A). Predicted: little difference for the model; model-only safest.
-- Also open: re-localising after rebirth (2 kernel-hours); a small Dreamer's actor forgetting (~24 T4-hours); sleep tied to his sleep NEED; diary keys drifting as the model learns (inf: re-encode during sleep).
+**What the record does NOT answer**
+- Does 64/32 hold D 32/64? Read the race's B-mem by D (free; the reader already splits by D). Predict: beats keep-heading at D 8–16, not 64.
+- 64/32 vs 128/32 at ratio 0.25 on the dark probe: ~2 × 40 core-h. Predict 128/32 holds D 64.
+- Recent half vs uniform under K1 in the relocated world: ~20 kernel-h. Predict faster re-learning, same late rate.
+- sleep_burst's dead arm + LN/dropout: ~1 CPU-h. Predict the gap closes.
+- Still unpublished at any scale: re-localising after rebirth, diary key drift, sleep tied to his sleep need.
 
-**Not verified:** SPEQ and the Dreamer-actor result are single preprints; episodic-LSTM and HCAM across-episode numbers are figure-only; nearly every memory result is from far larger agents.
+**Not verified:** RESeL's and SPEQ's venues; Arcade, Dohare, AltNet ablations (figures); Nijjer via the long form only; FEMA, AMAGO-2, Pleines (abstracts); C-CHAIN step count; all costs marked est./≈.
 
 ## 7. Ear, words and advice (2026-11-15; serves M5, M6; plan parts "Ear" and "Words and advice")
 
