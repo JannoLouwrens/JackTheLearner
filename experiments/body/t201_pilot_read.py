@@ -147,6 +147,9 @@ def main(argv) -> int:
     ap.add_argument("--out", type=Path, default=READ_DIR)
     ap.add_argument("--accept-missing", action="store_true",
                     help="record the read although a file is missing (a session declared lost, not still running)")
+    ap.add_argument("--stand-pending", action="store_true",
+                    help="record the read while ONLY HumanoidStand files are unharvested (Stand decides nothing); "
+                         "they are recorded as `pending`, not lost. Refused if any Walk file is missing.")
     ap.add_argument("--src", type=Path, default=W.OUT, help=argparse.SUPPRESS)   # tests only
     a = ap.parse_args(argv[1:])
     if a.dry is not None:
@@ -159,7 +162,16 @@ def main(argv) -> int:
         return 3
     r = read(a.src)
     missing = [n for n, why in r["lost"].items() if why == ["file missing"]]
-    if missing and not a.accept_missing:
+    walk_missing = [n for n in missing if "HumanoidWalk" in n]
+    if missing and a.stand_pending and not a.accept_missing:
+        if walk_missing:
+            print("REFUSED: --stand-pending, but Walk session(s) %s are not harvested — they decide the read. "
+                  "Not recorded." % walk_missing)
+            return 2
+        r["pending"] = sorted(missing)
+        for n in missing:
+            r["lost"].pop(n, None)
+    elif missing and not a.accept_missing:
         print("REFUSED: %s not harvested — still running? The read is once, so it waits for all five "
               "(--accept-missing once a session is declared lost). Not recorded.\n%s" % (missing, render(r)))
         return 2

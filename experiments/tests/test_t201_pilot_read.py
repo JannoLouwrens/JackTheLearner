@@ -111,3 +111,27 @@ def test_main_refuses_missing_files_then_reads_once(tmp_path):
     assert json.loads((out / "read.json").read_text())["outcome"] == "JUDGEABLE_AT_E"
     assert R.main(argv + ["--accept-missing"]) == 3                    # once
     assert R.main(["r", "--dry", str(src)]) == 0                       # dry never writes, never refuses
+
+
+def test_stand_pending_records_pending_not_lost_and_refuses_missing_walk(tmp_path):
+    src, out = tmp_path / "src", tmp_path / "out"
+    src.mkdir()
+    _plant(src, [lambda i: 300.0, lambda i: 330.0, lambda i: 360.0], stand=False)
+    argv = ["r", "--src", str(src), "--out", str(out)]
+    assert R.main(argv) == 2                                           # plain read still waits
+    assert R.main(argv + ["--stand-pending"]) == 0
+    rec = json.loads((out / "read.json").read_text())
+    assert rec["outcome"] == "JUDGEABLE_AT_E"
+    assert all("HumanoidStand" in n for n in rec["pending"]) and len(rec["pending"]) == 2
+    assert not any("HumanoidStand" in n for n in rec["lost"])
+    assert R.main(argv + ["--stand-pending"]) == 3                     # once
+    # control: a missing Walk file is never pendable
+    src2, out2 = tmp_path / "src2", tmp_path / "out2"
+    src2.mkdir()
+    _plant(src2, [lambda i: 300.0, lambda i: 330.0, lambda i: 360.0], stand=False)
+    victim = [f for f in src2.iterdir() if "HumanoidWalk" in f.name and "s12" in f.name]
+    assert victim
+    for f in victim:
+        f.unlink()
+    assert R.main(["r", "--src", str(src2), "--out", str(out2), "--stand-pending"]) == 2
+    assert not (out2 / "read.json").exists()

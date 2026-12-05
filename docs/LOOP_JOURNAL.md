@@ -4718,3 +4718,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - No-waiting-slot box item: J31 done-when met; J42 runs itself; so J43: `job_body` at frozen pin 8b56ee83 builds all 10 r2 units (30 cells, 300k); draft pin refused "not FROZEN". Clean worktree `/data/wt/jack-r2` made; the launch is one command once the QUESTION allows it.
 - INBOX: /data at 18 GB free vs 15 floor.
 - Served philosophy 5 only thinly (launch made faster/surer); no seed lived this slot — every order was waiting on Kaggle or a question.
+
+## 2026-12-05 13:58 · JACK · J41 waiting (stand_s11 QUEUED 3.5 h) → J42 check → J41 reader box item
+- Meters landed first (cpu_budget.json). Kaggle: stand_s11 and J37's s4101 both QUEUED (no GPU kernel of ours running) — Kaggle's queue.
+- J42 finding: b7d's frozen branch "est > 8 core-h after the first seed → finish, write the rate, stop; INBOX" should have fired at 10:10Z (2.57 core-h a seed → ≈ 10.2 for 4); the 09:36 slot read it as 8 h a seed. Not stopped now (stopping VOIDs the row and wastes ≈ 6 core-h); QUESTION in INBOX, default finish.
+- J41: QUESTION — read ONCE at 16:50Z on the 3 Walk seeds if stand_s11 is still out (the reader decides on Walk only; waiting holds T2.01 and J37's twin). Built `--stand-pending` so that is one command (Stand recorded pending, not lost; refuses any missing Walk file; tests 8/8 incl. the control).
+- Served philosophy 4 (a skipped pre-registered branch surfaced, not hidden) and 6 (free GPU hours not left waiting on a session that decides nothing). No seed lived.
