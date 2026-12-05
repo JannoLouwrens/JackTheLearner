@@ -254,6 +254,9 @@ fits, say which.
 branches: an arm has no working implementation → out of rung S, named; never stubbed. · seats still full Tue → stays armed; no box run of race seeds.
 serves: M7 ("he never stops learning"), M3 · philosophy 1, 3, 5.
 **done when:** the spec is frozen with its price, and chains are running or queued behind named orders.
+state: 12-05 08:15 (JACK) DRAFT `experiments/forge/drafts/r2_spec.json` (`8c79570b`, moved out of `rounds/` in `99b6f43f` — a spec committed there IS the freeze and the scoreboard renders it). Base B+K1 auto/dying on J32's bins16 world (no handed sense → OPEN 2 answered); rung S 300k × seeds 1451–1455: B+K1, P0, P2, P6, C5 + lr-0 twin on 1451–1452 = 27 cells, 9 units. P1/P3/P4/P5 out, named. C5 drawn (lr 4.27e-4, batch 256, τ 3.67e-3, warm 2500).
+state: OPEN 1 MEASURED (`experiments/forge/r2_ruler.py`): J32's 20 sighted runs cut at 300k, frozen metric ff3b46358c5b → late sustained 0.352 (0.097–0.778), 13.5 late meals/life; NOT JUDGED if base mean < 0.176. OPEN 3 PRICE: J32's 1M units 11.2–14.9 h → ≤ 4.46 h a 300k unit → 40.2 kernel-h (line 45 ≤ 60, no arm dropped). FREEZE INTENT in INBOX 08:15 (stands 11:15Z).
+state: next: BUILDS OWED before the freeze moves the file to `rounds/r2/spec.json`: (i) C5's batch/τ/warm-up pass-through in `run_b` (default byte-equal, planted test); (ii) P2's life-boundary reset callback (fires at first death ≥ each 50k mark, count within ±1 of K1's; planted test) — not built by launch → P2 OUT, named, price 35.7; (iii) `PILOT_R2_ARMS` separate dict + `j24_launch --variant r2` pack (3 mixed cells a unit). Launch only behind J38's relaunches and stage 2's B arms.
 
 **Lane `forge`**: J43. **Lane `lab`** (ruling 176, OVERSIGHT F2): sleep
 bet 2 died at a slot timeout with 3 of 5 seeds — the next lab slot re-runs
@@ -326,6 +329,7 @@ serves: philosophy 4, 6.
 
 ## INBOX — one line each, workers add, the Director empties
 (emptied 2026-12-05 06:50 — J38 lost cells → J38 (1) + S29; A/S17 seat clash → accepted: S17 refused = sized from box prices (ruling 170), no order; `recorder-eval` on the shared seat → GPU paragraph, Kaggle's refusal is the truth; J38 read → J38 (2); ANSWERED 171 kept → J43, F6 opened (175); 5.85 GPU-h → S30 (172); J31 ready-to-freeze → J31 freeze sheet; RESEARCH §5 → J43 prior, (b) → J42; ta03 OPEN 6 ×2 → Parked, stage 3; ANSWERED 169, 170 kept → J31 state; RESEARCH §6 → J42 (174), recent-half batch → Parked note; Next-up 2 → Parked.)
+- 12-05 08:15 JACK J43: FREEZE INTENT (ruling 135) forge r2 = `experiments/forge/drafts/r2_spec.json` as committed `99b6f43f`: rung S 300k × 1451–1455, B+K1 (auto/dying, J32 world) vs P0, P2, P6, C5 + lr-0 twin; judge r1L's metric + r1's climb(); ruler NOT JUDGED if base late sustained < 0.176 (half J32's 0.352 at 300k, measured); price 40.2 kernel-h (line 45). My choice stands 11:15Z; freeze waits also on 3 owed builds (C5 knobs, P2 callback, launcher).
 - 12-05 07:30 JACK J31: freeze sheet ready (`docs/research/prereg/stage2_freeze_sheet.md`): 10 lines bind B's launch, all defaulted and built; only S24 (the eye) waits on J38's read. S11 default changed to F-blind only. (b) forager row and (c) plan still to come.
 - 12-05 07:40 JACK J31: freeze sheet ready — 10 lines bind B's launch, all defaulted and built (S24 waits on J38). (b) DONE: hand forager on the race's eye/world 29.4 meals a life (3.27/1k), twin 1.0 and starves — S3's ceiling not in doubt. (c) DONE: B's 9 units ≈ 114–121 kernel-h → ≈ 1.2 days at 5 seats, ≈ 1.8 at 3.
 

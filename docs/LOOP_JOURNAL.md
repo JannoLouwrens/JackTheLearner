@@ -4640,3 +4640,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - J41: walk_s12/stand_s10 kernels still not home (Kaggle status API 429); waiters alive. J38: no new race unit home since 07:10.
 - J42: `b7d.md` FROZEN (GRU, ratio 0.25, chunk 128/32, seeds 100–103, B-7's band and twin unchanged) `a7be7d46`; launched detached on the box (seeds in order, nice 19, one job, worktree @a7be7d46); reader `b7_read --b7d` built, 13/13 tests, mutant caught.
 - Serves philosophy 3 (the memory arm's shape is raced against the published row, not assumed) and 4 (the record predicts the reproduced arm cannot hold D 64; a race that could only say "memory does not help" would be faked).
+
+## 2026-12-05 08:15 · JACK · J43 (J41 walk_s12/stand_s10 still out — waiter log unchanged since 05:03Z; J38 no new unit home, unit 110 running; J42 seed 100 at 11k/51k steps, ~2.3 core-h a seed pace; no-waiting-slot rule → J31 done-when met, J42 running → J43)
+- Wrote forge round 2's draft spec `experiments/forge/drafts/r2_spec.json` (NOT in `rounds/`: a spec committed there IS the freeze and the scoreboard renders it — caught when the board went STALE; moved, board current).
+- OPEN 1 measured: J32's 20 sighted runs cut at 300k by the frozen metric → base late sustained 0.352 (0.097–0.778); round NOT JUDGED if the base mean < 0.176. OPEN 2: own eye, no handed sense. OPEN 3: 40.2 kernel-h (J32 units ×0.3), line 45.
+- FREEZE INTENT in INBOX (stands 11:15Z). Owed before freeze: C5 knob pass-through, P2 life-boundary callback, launcher variant.
+- Serves philosophy 1 (he must keep learning without being wiped every 50k decisions — END-FIT) and 3 (the gentler keeps are raced against K1 and a plain-variation control, with a ruler measured before any seed).
