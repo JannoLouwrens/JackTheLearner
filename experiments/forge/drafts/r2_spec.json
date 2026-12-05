@@ -1,6 +1,6 @@
 {
  "round": "r2",
- "status": "DRAFT 2026-12-05 08:40 UTC (JACK lane forge, ORDERS J43, ruling 175). NOT FROZEN: the freeze is the commit that changes this line to FROZEN, after the INBOX FREEZE INTENT (ruling 135) stands 3 h unanswered. No seed of this round has run.",
+ "status": "DRAFT 2026-12-05 08:40 UTC (JACK lane forge, ORDERS J43, ruling 175). NOT FROZEN and kept OUT of experiments/forge/rounds/ (there, the commit of spec.json IS the freeze and forge_scoreboard renders it). The freeze = this file moved to rounds/r2/spec.json unchanged but this line, after the INBOX FREEZE INTENT (ruling 135) stands 3 h unanswered AND the owed builds exist. No seed of this round has run.",
  "question": "KEEP without the 50k wipe: on his own eye (bins16, kind paint), does a gentler keep line hold brain B's late-half eating as well as or better than B+K1 at 300k decisions \u2014 strictly above B+K1, its never-trains twin, and the plain-variation control C5?",
  "parent": {
   "round": "r1L",
@@ -14,6 +14,7 @@
   "venue": "Kaggle CPU kernels, mujoco 3.17.0 (ruling 76), 3 cells a kernel as J32; no learner run on the box"
  },
  "base": "B+K1",
+ "baseline": "B+K1",
  "base_settings": {
   "learner": "pilot_b.run_b (sbx SAC, J17 K-row128 settings, gamma make_b default, lr 3e-4, trace on)",
   "ent_coef": "auto (ruling 171)",
