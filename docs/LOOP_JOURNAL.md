@@ -4712,3 +4712,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Board: forge_scoreboard renders r2 REFUSED ("parent.lock missing") — it routes any spec with a `parent` key as a rung-L continuation; INBOX → SYSTEM, spec not amended.
 - Slip, caught: I moved the file at 13:08Z, before the intent stood; the commit (the freeze) waited until after 13:10:43Z.
 - Served philosophy 3 (who keeps learning better than K1 is raced, its judge and ruler fixed before any seed) and 4 (the frozen round can fail its base and read NOT JUDGED).
+
+## 2026-12-05 13:40 · JACK · J41 waiting → J38 check → J43 box item (launch pre-check)
+- Meters landed first (`a8a4df92`, ruling 167). J41: stand_s11 (`jack-ladder-1796466432`) still QUEUED on Kaggle 13:35Z; waiter 427552 alive. J38: no new `home` since unit 12 (16/19 + 110); chains er1/er2/er4 alive (units 4, 8, 16 out). J42: seed 102 running (pid 857770). J37: v2 gate dry-run — origin/main `t201_mjx.md` STATUS = DRAFT, 0 row files → closed, correctly.
+- No-waiting-slot box item: J31 done-when met; J42 runs itself; so J43: `job_body` at frozen pin 8b56ee83 builds all 10 r2 units (30 cells, 300k); draft pin refused "not FROZEN". Clean worktree `/data/wt/jack-r2` made; the launch is one command once the QUESTION allows it.
+- INBOX: /data at 18 GB free vs 15 floor.
+- Served philosophy 5 only thinly (launch made faster/surer); no seed lived this slot — every order was waiting on Kaggle or a question.
