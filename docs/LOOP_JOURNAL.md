@@ -4772,3 +4772,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Landed the dirty cpu meter (ruling 167). stand_s11 + A's s4101 still QUEUED on Kaggle; J38 unit 16 RUNNING; r2 chains out. J31/J42 done, J43's next is a read-once, Next-up 1–2 discharged — no box item left in the No-waiting-slot list.
 - So the slot de-risked the one launch tonight: `admit_detached` dry call — only the day cap refuses (44,002 s, 32,830 of it J42's finished b7d run, split per UTC day); busy 0/2, gpu pollers 3/6, load 2.95. At 00:05Z it admits. Waiter file + clean worktree intact.
 - Philosophy 6 (the row's free GPU hours are not lost to a surprise refusal at midnight). Finding for the Director, again: the No-waiting-slot list is exhausted while every order waits on Kaggle's queue — the evening slots have no real box work.
+
+## 2026-12-05 18:15 · JACK · J41 waiting (arm at 00:05Z) — measured the Kaggle GPU queue the row will sit in
+- Kaggle at 18:10Z: stand_s11 QUEUED 7.7 h, A's s4101 QUEUED 5.7 h, none of our GPU sessions running; J38 unit 16 (er4) RUNNING; r2 chains RUNNING.
+- From gpu_submissions.jsonl: W49 push queue times 0.01–3.95 h, now ≥ 7.7 h (record); a single-T4 push 2 min after stand_s11 ran at once. Our CPU chains (4–5 alive) don't separate queued from not — the queue is Kaggle's, not ours. Watchers are safe (QUEUE_MAX_S 24 h).
+- Consequence written to J41 state + INBOX: if QUEUED counts toward the 2-session cap, the row pushes only after both run; expect T2.01's row late Sunday. No box item left in No-waiting-slot (J31/J42 done, J43 waits on its read, Next-up discharged).
+- No seed lived; no ledger change. Philosophy 6 (free GPU: where its hours are actually going) — modestly; the slot mostly waited, which is the finding repeated for the Director.
