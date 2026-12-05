@@ -124,11 +124,27 @@ today is a named MISS ABOVE its band at 3 seeds (J14, 583.3 vs 438–518 @100K),
 reproduced base yet. Every line changes ONE thing; none is a full reset of A's world model
 (§31 (5): 2607.19749 says the world model is the part that does not forget).
 
+**Rebased 2026-12-05 (ORDERS Next-up 2, after J37):** A now HAS a reproduced base —
+**A2-off** (`prereg/a2_official.md` FROZEN `530e8aa3`; `experiments/brain_a/a2_off.off_base()`):
+sheeprl `dreamer_v3_5`, size `1M` (deter 512, hidden 64, 32 × 4 codes), vector input, 4 envs
+(authors 16), action repeat 1, `replay_ratio` 1.0 (= train ratio 1024 / (16 × 64)), batch
+16 × 64 — **REPRODUCES** 851.8 in 752.6–870.2 @200K, 3/3 seeds, lr-0 twin 34.3
+(KNOWN_ANSWERS A2-off row). Every A line's base is therefore **A2-off in his world** —
+`in_world(preset="a2off")`, the same preset J37's timing cell prices (`world="s2"`) —
+NOT `a2_size_s_enc` (a named MISS, kept only as history). What the rebase changes per line:
+A-M1's FIFO is `in_world.py`'s `buffer.size = total` (the life fits whole, so within one
+life nothing is evicted — A-M1 bites only on a buffer smaller than the life, i.e. the
+"long life" regime, or across rebirths if the buffer is capped; a round must name which);
+A-M2's window is A2-off's 16 × 64 (unchanged by the preset); A-M3/A-M4 change nothing in
+the preset; A-C0 = A2-off in his world as-is. Still TEXT ONLY: no brain-A round exists,
+`experiments.forge.pool` still parses only B's walls, and stage 2's A arm (J31/J37) has
+the first claim on A's GPU hours. A round opening any A line is a sitting's act.
+
 - A-M1 · source: published · change: replay = short FIFO + long reservoir, deaths and meals kept (in place of `in_world.py:173`'s run-length FIFO) · prior: §31 (5) — Kessler 2211.15944 (Continual-Dreamer, DreamerV2): FIFO has lost early-task data by 2–4M steps (Fig. 4), reservoir "robustly mitigates forgetting"; Minigrid 3 × 0.75M, 20 seeds, avg perf 0.72 ± 0.24, forgetting −0.11 ± 0.30 (Tab. 1); ARROW 2603.11395 (DreamerV3, 2 × 512 seqs × T 512): "substantially less forgetting", but a larger long share "degrades forward transfer" (AR25 → AR75) · ready: code · note: no gradient cost; Kessler's 50:50 recent/reservoir minibatch "causes inconsistent effects" — the split is a setting to list as differing
 - A-M2 · source: published · change: training window 64 → 256 with the GRU state carried across chunks (TBTT) (in place of `brain_a/rows.py:42`'s 16 × 64) · prior: §31 (1) — R2I 2403.04253 Fig. 22: trained on 64-step sequences, episodes > 64 steps score ZERO, 256 robust; Pasukonis 2210.13383 Tab. 3, Memory Maze at 100M: 28.2/20.4/11.6/4.1 → 33.2/31.4/21.4/5.6 with TBTT · ready: code · note: cost ≈ linear in length; known-answer check first (§31: BSuite memory_len 30 succeeds, 100 fails at window 64; CPU-minutes a length)
 - A-M3 · source: published · change: replay priority = visit count + world-model loss (Curious Replay), not a reward bonus · prior: §31 (6) — Curious Replay 2306.15934: DreamerV3 on Crafter 1M **19.4 ± 1.6 vs 14.5 ± 1.6** uniform, 10 seeds; it HURTS sparse cartpole swingup · ready: code · note: untested on a changing buffer or with needs; Crafter 1M is GPU-days a seed, so only an unbanded 200k read vs the uniform twin is affordable (§31 known-answer line)
 - A-M4 · source: published · change: actor-only slow-copy reset — the fast actor periodically reset to its own slow EMA copy; world model and critic untouched · prior: §31 (5) — Hare & Tortoise 2406.02596 (abstract: plasticity kept without losing knowledge; Atari-100k; code dojeon-ai/hare-tortoise); 2607.19749 (abstract): DreamerV3-family agents forget even with an unbounded buffer, world-model retention ~1.0, the actor collapses · ready: code · note: no number read in the primary text of either (abstracts only) — the weakest prior of the four
-- A-C0 · source: control · change: NONE — window 64, uniform FIFO replay, no reset, the same seeds as every line · prior: §31 forge lines ("control: window 64 uniform FIFO, same seeds") · ready: knob · note: each line must beat this, not each other
+- A-C0 · source: control · change: NONE — A2-off as reproduced (window 64, uniform replay, no reset), the same seeds as every line · prior: §31 forge lines ("control: window 64 uniform FIFO, same seeds") · ready: knob · note: each line must beat this, not each other
 
 ## What the forge would run first (a suggestion; the Director ranks)
 
