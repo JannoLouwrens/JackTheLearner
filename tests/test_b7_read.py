@@ -134,3 +134,55 @@ if __name__ == "__main__":
                 fails += 1
                 print("FAIL", name, repr(e))
     raise SystemExit(1 if fails else 0)
+
+
+# --- J42 row B-7d (ruling 174): the same judgement on GRU / 0.25 / [128, 32], seeds 100-103 ---
+B7D_TEXT = f"# Row B-7d\n\n**FROZEN 2026-12-05 07:38 {b7_read.B7D_MARK} ...\n"
+
+
+def _plant_b7d(tmp, mem_level, flat_level, cfg=None, lost=None, drop=None):
+    m, f = tmp / "b7d", tmp / "flat"
+    m.mkdir(parents=True); f.mkdir(parents=True)
+    for s in b7_read.B7D_SEEDS:
+        rec = {"arm": "B7mem", "seed": s, "complete": s != lost, "evals": _evals(mem_level),
+               "cfg": dict(cfg or b7_read.B7D_CFG, eval_eps=20)}
+        if s != drop:
+            (m / f"b7d_s{s}.json").write_text(json.dumps(rec))
+    for s in range(4):
+        (f / f"b7flat_s{s}.json").write_text(json.dumps(
+            {"arm": "B7flat", "seed": s, "complete": True, "evals": _evals(flat_level)}))
+    return m, f
+
+
+def _read_b7d(m, f, text=B7D_TEXT):
+    return b7_read.read_b7d(PIN, m, f, prereg_fn=lambda pin: text)
+
+
+def test_b7d_reproduces_miss_void(tmp_path):
+    assert _read_b7d(*_plant_b7d(tmp_path / "a", -175.0, -1490.0))["verdict"] == "REPRODUCES"
+    assert _read_b7d(*_plant_b7d(tmp_path / "b", -300.0, -1490.0))["verdict"] == "MISS"
+    assert _read_b7d(*_plant_b7d(tmp_path / "c", -175.0, -170.0))["verdict"] == "VOID"
+    r = _read_b7d(*_plant_b7d(tmp_path / "d", -175.0, -1490.0, lost=102))
+    assert r["verdict"] == "VOID" and "102" in r["why"]
+
+
+def test_b7d_refuses_wrong_shape_missing_seed_unfrozen(tmp_path):
+    for i, bad in enumerate(({"core": "lstm", "ratio": 0.25, "chunk": [128, 32]},
+                             {"core": "gru", "ratio": 1.0, "chunk": [128, 32]},
+                             {"core": "gru", "ratio": 0.25, "chunk": [64, 32]})):
+        try:
+            _read_b7d(*_plant_b7d(tmp_path / f"s{i}", -175.0, -1490.0, cfg=bad))
+            raise AssertionError(f"read a non-B-7d shape {bad}")
+        except b7_read.Refused:
+            pass
+    for name, kw, text in (("miss", {"drop": 103}, B7D_TEXT), ("draft", {}, "# Row B-7d DRAFT\n")):
+        try:
+            _read_b7d(*_plant_b7d(tmp_path / name, -175.0, -1490.0, **kw), text=text)
+            raise AssertionError(name)
+        except b7_read.Refused:
+            pass
+
+
+def test_b7d_prereg_frozen_at_launch_pin():
+    text = b7_read.b7d_prereg_at("a7be7d46")
+    assert text and b7_read.B7D_MARK in text

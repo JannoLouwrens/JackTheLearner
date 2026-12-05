@@ -1,6 +1,6 @@
 # Row B-7d — the memory arm at the shape the record recommends re-earns B-7's band
 
-**FROZEN 2026-12-05 07:45 UTC (JACK, ORDERS J42; ruling 174 — "this order is the freeze").**
+**FROZEN 2026-12-05 07:38 UTC (JACK, ORDERS J42; ruling 174 — "this order is the freeze").**
 Written and stamped in the same slot, before any seed of this shape has trained.
 
 ## Why
