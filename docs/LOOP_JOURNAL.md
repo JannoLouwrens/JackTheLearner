@@ -4685,3 +4685,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - J38: no new units since 09:50 (14/19), no new `ERROR rc`, 4 chains + unit 110 alive. J42 seed 101 alive. J37 timing kernel RUNNING.
 - J43: owed reader built — `experiments/forge/r2_read.py` (raw chain units → climb rows, ruler first); tests 5/5 (planted good base climbs, starved base NOT JUDGED, unknown/duplicate cell + moved hash refused).
 - Served: philosophy 4 (the round's ruler fires before any arm is read, so a broken base cannot crown a keeper) and 3 (the race stays judgeable).
+
+## 2026-12-05 12:10 · JACK · J37 (1)+(2) (J41: stand_s11 still out, 4/5 home, waiter 427552 alive; J38 unit 15 home whole → 15/19 + unit 110; meters landed `210ea796`)
+- A's timing cell home (`jack-ladder-1796466596`, rc 0, all clauses true): 20k decisions in 1,314.6 s = 15.21 dec/s (13.69 steady), peak GPU 1,071 MiB, charge 1,580.6 s.
+- Priced: 1M life 18.3–20.3 T4-h (needs a 2-session chain); A's stage-2 arm at n 21 = 383–426 T4-h = 12.8–14.2 weeks of the whole GPU quota. In `stage2_a_vs_b.md` § Cost + freeze-sheet S2 (supersedes the inferred 11 T4-h `size1m` row).
+- `a_pilot_s2.md` FROZEN (ruling 173): 4101, 4102 + lr-0 twin, N = 300k (415k–461k fit a session) ≈ 5.6–6.2 T4-h a life. Found owed: the run record has no meal count — the pilot kernel must log meals per life before launch.
+- W49 cannot hold all three lives after J41's row → QUESTION in INBOX, default: 4101 + twin first.
+- Served philosophy 3 (A vs B is priced from a measurement, not an inference) and 6 (free compute: the price says plainly what n 21 × 1M costs).

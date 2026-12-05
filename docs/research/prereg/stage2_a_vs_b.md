@@ -296,6 +296,26 @@ unreproduced A. PLAN's shortenings that survive without the Mac: shorter T
 for all arms, a lower A update ratio (OPEN 1), a free-running learner —
 never fewer runs (§8).
 
+**A's arm PRICED — MEASURED 12-05 (J37 (1); kernel `jack-ladder-1796466596`,
+pin `c6d0de5a`, `in_world(world="s2", preset="a2off")`, seed 0, Kaggle T4;
+`/data/jack-logs/brain_a/in_world/a_timing_s2_a2off.json`).** 20,000
+decisions in 1,314.6 s wall, rc 0, clauses steps/learns/no_nan all true
+(world-model loss 22.1 @2k → 4.10 @20k); meter charge 1,580.6 s (≈ 266 s
+session overhead); **peak GPU memory 1,071 MiB** (132 nvidia-smi polls).
+Rate 15.21 decisions/s over the whole cell; 13.69 if the 2k warm-up cost
+nothing (the conservative steady rate) → **65.7–73.0 s per 1k decisions.**
+The table above (11 T4-h at `size1m`, inference) is superseded for the
+A that REPRODUCED:
+
+| A2-off in his world (s2) | T4-h a run | runs | T4-h total | weeks of the 30 h quota |
+|---|---|---|---|---|
+| 1M life (a 2-session carried chain: > 12 h) | 18.3–20.3 | 21 | 383–426 | **12.8–14.2** |
+| 300k pilot life (J37 (2)), one session | 5.6–6.2 | 3 | 16.7–18.5 | 0.6 |
+
+Not measured, so not priced: two lives on one 2 × T4 session (1.07 GiB
+each fits; the Kaggle session's 4 CPUs would be shared by two worlds —
+an untested halving of the meter). No published A number at this size.
+
 ## OPEN — each with the one cheap row that answers it (J27 (4); nothing run)
 
 1. **Does ratio 64 hold A's score on proprio?** No ablation exists (§1
