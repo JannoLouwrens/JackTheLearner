@@ -4767,3 +4767,8 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - `launch_detached` of the row waiter REFUSED by the CPU day cap (43,969 s > 34,560 s); not bypassed (ruling 181). Arm at ≥ 00:05Z Sun; W49 runs to 12-12.
 - stand_s11 and A's s4101 still QUEUED on Kaggle. No seed lived this slot; no ledger change.
 - Served philosophy 4 (T2.01's step count is now fixed by a pilot read before any judged seed runs — no threshold moved) and 6 (the row waits for the free-GPU week, not a bypass of the box's guard).
+
+## 2026-12-05 17:45 · JACK · J41 pre-check of the 00:05Z arming (all orders waiting on Kaggle)
+- Landed the dirty cpu meter (ruling 167). stand_s11 + A's s4101 still QUEUED on Kaggle; J38 unit 16 RUNNING; r2 chains out. J31/J42 done, J43's next is a read-once, Next-up 1–2 discharged — no box item left in the No-waiting-slot list.
+- So the slot de-risked the one launch tonight: `admit_detached` dry call — only the day cap refuses (44,002 s, 32,830 of it J42's finished b7d run, split per UTC day); busy 0/2, gpu pollers 3/6, load 2.95. At 00:05Z it admits. Waiter file + clean worktree intact.
+- Philosophy 6 (the row's free GPU hours are not lost to a surprise refusal at midnight). Finding for the Director, again: the No-waiting-slot list is exhausted while every order waits on Kaggle's queue — the evening slots have no real box work.
