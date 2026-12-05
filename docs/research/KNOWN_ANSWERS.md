@@ -1228,6 +1228,12 @@ Frozen before any seed (rulings 33, 70, 106). N7-kws stays VOID; this is the one
 - Late meals a life (start ≥ 500k): sighted 33.20 ± 3.29 (25.89–39.10); blind twin mean 9.09 → bar 18.17; **20/20 above** (share 1.00, CI 0.83–1.00) → **HOLDS**. n a arm for 80 % power at worse-arm 0.7 / 0.6 / 0.5: 21 / 13 / 10 (from the point 1.00; larger from the CI floor).
 - Debts: the blind twin climbs to 1M (9.40 late, 13.0 last window); last-window dip probably censoring, unmeasured; per-geom paint untested (ruling 111). Windows: `WORLD_CARD.md` § J32.
 
+## Row J38 — the eye's seat race: bins16 (holder) vs the hindsight eye, 20 seeds, 500k: **NOT SHOWN — width** (12-05 19:25, Kaggle CPU chains er1–er5 + relaunch 110; read ONCE `eye_race_read`)
+- Not a record row (no published agent number at our size, §26/§28): his own known answer, `prereg/eye_race.md` FROZEN `63297429`, read once.
+- Late meals / 1k decisions (≥ 250k): H-bins16 **3.400** (20 seeds) · C-hind **3.354** (20) · T-randlit 3.614 · T-noext 3.730 (beside) · F-blind 0.535 (5 shared seeds each). Ruler and learnability pass (holder 5/5 above blind, 6.4×); **twin gate fails: C-hind > T-randlit on 1/5** → the table's contribution is not shown; primary not read.
+- Consequence: bins16 keeps the eye seat BY VERDICT (J30); stage 2's B launches on it (S24). The outcome-built table, as the lab built it, adds nothing usable at 500k in the relocated world — the random-lit and never-unlearning tables did as well or better.
+- Debts: one world, 500k (published foragers 1–3e6), count-store table only; 55/55 cells whole (2 via the one relaunch).
+
 ## Row W-1 — the body's known-answer row, Playground `WalkerWalk` Brax PPO (ruling 133, FROZEN 12-03 06:50 ruling 152): **REPRODUCES** (read ONCE 12-03 14:50 UTC, JACK)
 
 Rule `docs/research/prereg/w1_walkerwalk.md` (FROZEN before any seed). Kernel `experiments/body/w1_walker.py`, pinned triple jax 0.9.2 / brax 0.14.2 / playground 0.2.0 / mujoco(-mjx) 4.1.0, IMPL `Impl.JAX` printed on every seed, `CONFIG_DIFF []`, true steps 88,473,600 on every seed; `check` void `[]` on every file. Kaggle 2 × T4 each.

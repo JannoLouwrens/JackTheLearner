@@ -6,6 +6,8 @@ ONCE → RUNNABLE_500K, which per the order sets OPEN 2 and OPEN 5). No race
 seed (3201–3220) has been lived. Terms below are final; nothing in the body
 of this file is moved by the freeze except the "Frozen terms" block.**
 
+**READ ONCE 2026-12-05 19:25 UTC (JACK, J38): NOT SHOWN — width, not outcome (rule line 4).** C-hind beat T-randlit on 1 of 5 shared seeds (needs ≥ 4). Lines 1–3 passed: 55/55 cells whole (unit 10's two lost cells from relaunch 110), ruler F-blind 0.535 < 0.5 × 3.400, holder learned (5/5 above blind, 6.4×). Primary not reached. **bins16 keeps the seat BY VERDICT (J30); hindsight eye NOT SHOWN at 500k.** See § READ at the end.
+
 ## Frozen terms (ruling 166 + the probe's read, 12-04)
 - OPEN 1 → **additive** (C-hind = bins16 80 + 17).
 - OPEN 2 → **500,000 decisions** a cell (probe outcome RUNNABLE_500K).
@@ -231,3 +233,26 @@ every 50k (the forge's interval, not Nikishin's 2e5).
 ## Cannot say
 Anything about a camera eye, the per-geom paint (ruling 111), a recurrent
 brain, or brain A. "On this world, at this budget, as configured."
+
+## READ — 2026-12-05 19:25 UTC, ONCE (JACK, J38)
+Command: `j24_launch export --variant race` (jack-std; 55 cell files) then
+`python -m experiments.eye_race_read /data/jack-logs/j38/race/chains/cells`
+→ `/data/jack-logs/j38/race/read/read.json`; per-seed table `per_seed.txt` beside it.
+- Line 1 (VOID): not fired — 55/55 cells `complete`, relocations = meal steps by the
+  living body. Unit 10's H-bins16_s3210 + T-randlit_s3204 (0 decisions, .so build race)
+  are relaunch 110's, its one relaunch (`relaunch_of` 10 in the cell files).
+- Line 2 (ruler): F-blind mean late rate **0.535** < 0.5 × H-bins16 1.700 → passes.
+- Line 3 (learnability): H-bins16 above F-blind 5/5 shared seeds; 3.400 ≥ 2 × 0.535 → passes.
+- **Line 4 (twin gate): C-hind beat T-randlit on 1 of 5 shared seeds → NOT_SHOWN_WIDTH.**
+  Shared seeds 3201–3205, C-hind / T-randlit / T-noext / H-bins16:
+  3.16 / 3.43 / 3.92 / 3.54 · 3.14 / 3.86 / 3.90 / 3.32 · 3.88 / 3.42 / 3.90 / 3.60 ·
+  3.30 / 3.62 / 3.39 / 4.17 · 3.67 / 3.74 / 3.53 / 3.66.
+- Means (late meals / 1k decisions): H-bins16 **3.400** (20 seeds) · C-hind **3.354** (20) ·
+  T-randlit 3.614 (5) · T-noext 3.730 (5, beside) · F-blind 0.535 (5).
+- Line 5 (primary) is NOT read: the rule stops at line 4. No p-value was computed.
+**Meaning, as the rule words it:** a challenger win could not have been credited to the
+outcome table — a table that never reads what was eaten (`randlit`) and one that never
+unlearns (`noext`) both did at least as well as the real one on the shared seeds. At 500k
+in this world the hindsight table adds nothing the brain can use. **bins16 keeps the eye
+seat BY VERDICT (J30); stage 2's B launches on bins16 (freeze sheet S24).** Not a verdict
+on outcome-built senses in general: one world, 500k, the lab's count store.

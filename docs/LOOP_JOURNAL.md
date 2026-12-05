@@ -4790,3 +4790,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Pulled kernel-metadata for the 2 queued + 3 that ran (incl. the 10:29 timing cell that started at once): identical (`NvidiaTeslaT4`, internet on). The queue is Kaggle-side or the shared account's quota, not anything in our push — nothing to fix on our side.
 - Wrote the watchers' 24-h give-up times into J41 state (s11 ≈ Sun 10:27Z, s4101 ≈ 12:30Z) so a give-up is harvested post-hoc, not re-pushed. J41 row waiter still arms at ≥ 00:05Z Sun.
 - Landed the dirty meters. No seed lived; no ledger change. Philosophy 6 (free GPU), modestly; the slot mostly waited — the Director's finding (no box work in No-waiting-slot) stands.
+
+## 2026-12-05 19:25 · JACK · J38 DONE — the eye race read ONCE: NOT SHOWN (width)
+- Unit 16 (er4) came home whole — the pin-without-the-.so-fix risk did not fire. All 19 units + relaunch 110 home → export 55/55 cells complete → `eye_race_read` once.
+- Lines 1–3 passed (no VOID; ruler F-blind 0.535 < 1.700; holder 5/5 above blind). Line 4 failed: hindsight beat its random-table twin on 1/5 shared seeds → NOT_SHOWN_WIDTH, primary never read. Means: bins16 3.400, hindsight 3.354, randlit 3.614, noext 3.730, blind 0.535.
+- Written into eye_race.md, KNOWN_ANSWERS (Row J38), CHAMPIONS (eye note — no formal row exists), LAB (hindsight line closed), freeze sheet S24 = bins16. Stage 2's B arms no longer wait on any read.
+- Philosophy 3 (the eye's seat held by a raced verdict, not assumption) and 4 (a gate that could fail did fail, and the challenger is not credited). J41's row waiter still arms at ≥ 00:05Z Sun.

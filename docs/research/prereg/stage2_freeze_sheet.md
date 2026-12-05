@@ -18,7 +18,7 @@ pre-registration is frozen before the first run, so it goes with LAUNCH);
 ## Still open
 | # | line | default | reason | a wrong default costs | binds |
 |---|---|---|---|---|---|
-| S24 (new) | the eye B launches on | **bins16 (holds BY VERDICT, J30)**, unless J38's read seats hindsight first | draft: "freezes on the eye that holds the seat on the day of the freeze"; J38 12/19 units home 12-05 07:05Z | a race on the losing eye: B's 114 kernel-h re-bought | **LAUNCH** |
+| S24 (new) | the eye B launches on | **bins16 (holds BY VERDICT, J30)**, unless J38's read seats hindsight first | draft: "freezes on the eye that holds the seat on the day of the freeze"; **J38 READ 12-05 19:25Z: NOT SHOWN (width) → bins16 holds; S24 ANSWERED = bins16** | a race on the losing eye: B's 114 kernel-h re-bought | **LAUNCH** |
 | S4 | ρ, D of the dark eye | **1/500, D {8,16,32,64}** **B-7d (12-05 16:40) REPRODUCES at chunk 128 / burn-in 32: B-mem's gradient spans 96 steps > D 64, so D {8..64} stays measurable for the memory arm.** | the floor (J34) was measured at exactly these | a moved ρ/D unmeasures the floor → memory row VOID | **LAUNCH** |
 | S9 | race seeds | **3001–3021**, never lived | fresh seeds (§8); launcher refuses others | none to B's numbers; a reused seed taints the read | **LAUNCH** |
 | S20 | the floor arm | **F-blind on 3001–3005** (J32's twin count, PACKED) | S1's bar needs a blind mean before any main arm | too few → noisy bar; 5 matched J32 (blind 9.09) | **LAUNCH** |
@@ -47,8 +47,8 @@ pre-registration is frozen before the first run, so it goes with LAUNCH);
 any frozen rule: S1, S18, S19, S21). S5 and S3 are read-only rows that do not
 change a kernel. **Every one has a default and nothing it needs is unbuilt**:
 the launcher (`j24_launch --variant stage2`, 9 units, ≈ 114 kernel-h) and
-the reader (`stage2_read`) already implement these defaults. Only S24 waits
-on a read in flight (J38). So the sitting MAY freeze B's arms first, alone
+the reader (`stage2_read`) already implement these defaults. S24 no longer waits:
+J38 read 12-05 19:25Z NOT SHOWN (width) → B launches on bins16. So the sitting MAY freeze B's arms first, alone
 (ORDERS J31), writing the exact line `**STATUS: FROZEN` the launcher requires.
 A, B-mem and the battery (12 lines: S2, S6–S8, S12–S17, S22, S23) wait on J37's price, J42's B-7d and S17.
 

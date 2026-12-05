@@ -118,6 +118,8 @@ column current. Gates reading "none registered" are registered when their part o
 | Voice (vocalisation) | **VACANT — and as of 2026-08-30 the CLAIM IS CLOSED, not just the fixture.** `VO.01` (emitter) **PASS 2026-08-12** after four honest FAILs; **`VO.02` PASS 2026-08-30** — two independent learners sharing no parameters invented a signalling system from nothing (coord 0.9983 vs chance 0.250, CIC 1.9995 of a 2.0 ceiling) and all three mandatory nulls died in *different* ways. Still VACANT: what is demonstrated is that signalling emerges, not which emitter implementation should hold the chair | — | `VO.02` is spent; the next arena is the emitter bakeoff, **unwritten** | prerequisite for emergent language + GEN.02. Cell updated by the Review 2026-08-30 |
 | Language acquisition | LLM-as-parent (speaks to him; he learns by hearing) | **BY DECREE** (owner 2026-08-09) | LG family + LG.00 anti-puppet | pure from-scratch; critical-period |
 
+**Eye seat in his world (the food eye stage 2 launches on) — 12-05 19:25 UTC, J38:** `bins16` (16-ray kind bins) holds **BY VERDICT** (J30, EATS); the race against the hindsight eye (`prereg/eye_race.md`, 20 seeds × 500k) read ONCE **NOT SHOWN — width** (C-hind beat its random-table twin on 1/5 shared seeds; means holder 3.400 vs hindsight 3.354 late meals / 1k). Seat unchanged; the challenger's lab line is closed. Not yet a formal row in the table above or a SEAT DECLARATION — the sitting's to add.
+
 ### THE FIVE SENSE SEATS ADDED BY THE ANATOMY AUDIT, 2026-08-30
 
 The Review's Sunday anatomy audit compares this seat list against GOAL.md. Of

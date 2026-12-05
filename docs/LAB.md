@@ -53,7 +53,7 @@ Folded 2026-11-12 23:40 (was 20 KB): full text of every entry is in git
   11-21 **one parent's voice, pitch-warped** DEAD (+2.2 points, bar +5.0).
 
 - Folded 12-02 (long forms in git at `bf55a099`): 11-21 **hindsight eye**
-  (`hindsight_eye.py`) ALIVE, ENTERED (ruling 84): imprint the nearest ray's
+  (`hindsight_eye.py`) ALIVE, ENTERED (ruling 84) → **CLOSED 12-05: the race (J38, `eye_race.md` READ) says NOT SHOWN at 500k — beat its random-table twin on 1/5 seeds, mean 3.35 vs holder 3.40**: imprint the nearest ray's
   colour at each meal, count table .890 of looks on food, reflex 50 meals vs
   babble 2; 11-22 **lit from empty** (`live_eye.py`) ALIVE, ENTERED: 70 vs
   babble 12, yoked 27, unlearning NEEDED; 11-24 **fed once** (Curriculum)
