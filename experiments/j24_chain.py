@@ -51,7 +51,12 @@ ER_ONLY = ("H-bins16", "C-hind", "T-randlit", "T-noext", "F-blind")
 # cell + the race world's eye_blackout, 1M; the MF carry path (memfloor.pkl)
 # scores the dark, keyed on the cfg's eye_blackout as MF-bins16 is.
 S2_ONLY = ("S2-B", "S2-F-blind")
-CARRIED_ARMS = J24_ONLY + J24K1_ONLY + B20_ONLY + MF_ONLY + ER_ONLY + S2_ONLY
+# J43 forge r2 DRAFT (experiments/forge/drafts/r2_spec.json, NOT frozen): rung S's
+# arms (pilot_b2.PILOT_R2_ARMS). C5's batch/tau/warm-up ride make_b and SB3's
+# save/load; P2's life-reset callback re-derives its next mark from the carried
+# model's param_resets, which the carry stores and checks (life_resets_at).
+R2_ONLY = ("R2-BK1", "R2-BK1-lr0", "R2-P0", "R2-P2", "R2-P6", "R2-C5")
+CARRIED_ARMS = J24_ONLY + J24K1_ONLY + B20_ONLY + MF_ONLY + ER_ONLY + S2_ONLY + R2_ONLY
 MF_FILE = "memfloor.pkl"
 ER_FILE = "racecount.json"
 ER_WINDOW = 50_000                # beside-table window (prereg "Beside")
@@ -277,7 +282,8 @@ def _learner_kw(c: dict) -> dict:
     if "ent_coef" in c:
         kw["ent_coef"] = c["ent_coef"]
     for k in ("policy", "policy_kwargs", "use_sde", "optimizer", "critic",
-              "param_resets"):
+              "param_resets", "batch_size", "tau", "learning_starts",
+              "life_reset_every"):
         if k in c:
             kw[k] = c[k]
     return kw
@@ -306,6 +312,10 @@ def run_cell_carried(arm: str, seed: int, T: int, *, carry_dir, resume_from=None
     trace = kw.pop("trace", False)
     ent_coef = kw.pop("ent_coef", 0.1)
     param_resets = kw.pop("param_resets", None)
+    c5 = {k: kw.pop(k) for k in ("batch_size", "tau", "learning_starts") if k in kw}
+    life_every = kw.pop("life_reset_every", None)
+    if life_every is not None and param_resets is not None:
+        raise rr.Refused("j24_chain: life_reset_every and param_resets are two reset arms")
     if set(kw):                                  # J24 arms set none of these
         raise rr.Refused(f"j24_chain: learner options {sorted(kw)} are not carried")
     trace_every = pb.TRACE_EVERY if trace else pb.TRAIN_FREQ
@@ -326,7 +336,7 @@ def run_cell_carried(arm: str, seed: int, T: int, *, carry_dir, resume_from=None
     if src is None:
         venv.seed(seed)
         model = pb.make_b(venv, seed, T, lr, use_sde=True, gamma=c["gamma"],
-                          ent_coef=ent_coef, param_resets=param_resets)
+                          ent_coef=ent_coef, param_resets=param_resets, **c5)
         tr, meta = [], dict(want, wall_s=0.0, cpu_s=0.0, segments=[])
         mst = _mf_fresh(world, seed) if mf else None
         est = _er_fresh(T) if er else None
@@ -334,7 +344,10 @@ def run_cell_carried(arm: str, seed: int, T: int, *, carry_dir, resume_from=None
         model, tr, meta = rr._carry_load(src, venv, SAC, want, plant=plant)
         if int(model.num_timesteps) != meta["decisions"] or meta["decisions"] % chunk:
             raise rr.Refused(f"j24_chain: the carry at {src} does not sit on a chunk boundary")
-        if (list(getattr(model, "param_resets", None) or []) != list(param_resets or [])
+        # P2's schedule grows as lives end: the carry's own record is the reference.
+        want_resets = (meta.get("life_resets_at") if life_every is not None
+                       else list(param_resets or []))
+        if (list(getattr(model, "param_resets", None) or []) != want_resets
                 or int(getattr(model, "reset_idx", 0)) != meta.get("param_resets_done", 0)):
             raise rr.Refused(f"j24_chain: the carry at {src} lost its reset schedule")
         mst = None
@@ -370,7 +383,8 @@ def run_cell_carried(arm: str, seed: int, T: int, *, carry_dir, resume_from=None
         t0 = time.time()
         cbs = ([pb._trace_callback(tr, pb.TRACE_EVERY)] if trace else []) + (
             [_mf_callback(model, venv, mst)] if mf else []) + (
-            [_er_callback(model, est)] if er else [])
+            [_er_callback(model, est)] if er else []) + (
+            [pb.life_resets_callback(life_every)] if life_every is not None else [])
         model.learn(total_timesteps=int(chunk), progress_bar=False,
                     reset_num_timesteps=model.num_timesteps == 0,
                     **({"callback": cbs[0] if len(cbs) == 1 else cbs} if cbs else {}))
@@ -389,7 +403,10 @@ def run_cell_carried(arm: str, seed: int, T: int, *, carry_dir, resume_from=None
                        dict(want, decisions=int(model.num_timesteps), wall_s=wall, cpu_s=cpu,
                             segments=segs,
                             **({} if param_resets is None else
-                               {"param_resets_done": int(model.reset_idx)})),
+                               {"param_resets_done": int(model.reset_idx)}),
+                            **({} if life_every is None else
+                               {"life_resets_at": [int(x) for x in model.param_resets],
+                                "param_resets_done": int(model.reset_idx)})),
                        plant=plant)
         if mf:
             import pickle
@@ -420,6 +437,12 @@ def run_cell_carried(arm: str, seed: int, T: int, *, carry_dir, resume_from=None
            **({} if param_resets is None else
               {"param_resets": [int(x) for x in param_resets],
                "param_resets_done": int(getattr(model, "reset_idx", 0))}),
+           **{k: v for k, v in (("batch_size", model.batch_size), ("tau", model.tau),
+                                ("learning_starts", model.learning_starts)) if k in c5},
+           **({} if life_every is None else
+              {"life_reset_every": int(life_every),
+               "life_resets_at": [int(x) for x in model.param_resets],
+               "param_resets_done": int(getattr(model, "reset_idx", 0))}),
            "lives": lives}
     # ... + what run_pilot_cell adds for a J24 arm
     rec["pilot_arm"] = arm
@@ -430,6 +453,8 @@ def run_cell_carried(arm: str, seed: int, T: int, *, carry_dir, resume_from=None
         rec["shuffled"] = True if c["shuffled"] is True else c["shuffled"]
     rec["paint"] = c["paint"]
     rec["segments"] = segs
+    if arm in R2_ONLY:                   # as run_pilot_cell adds it
+        rec["terminal_obs"] = c.get("terminal_obs")
     if mf:
         rec["eye_blackout"] = c["eye_blackout"]
         rec["memfloor"] = _mf_record(mst, int(T))
