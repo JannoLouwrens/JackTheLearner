@@ -92,6 +92,20 @@ def test_make_wraps_only_when_asked():
     assert type(plain).__name__ == "JackEnv" and type(logged).__name__ == "_LifeLog"
 
 
+def test_pilot_kernel_keeps_the_preamble_and_refuses_off_prereg_seeds():
+    flat = W.kernel_body()
+    head = flat[: flat.index(W._KERNEL_TAIL)]
+    for seed, lr0 in ((4101, False), (4102, False), (4101, True)):
+        t = W.pilot_kernel_body(seed, lr0)
+        assert t.startswith(head)
+        assert f"_NAME, _SEED, _LR0 = {W.pilot_name(seed, lr0)!r}, {seed}, {lr0!r}" in t
+        assert 'preset="a2off", world="s2", lr0=_LR0, life_log=_LIVES' in t
+        compile(t, "job", "exec")
+    assert W.PILOT_N == 300_000 and W.PILOT_DEADLINE_S <= 8.5 * 3600
+    _refuses(lambda: W.pilot_name(3001))              # a race seed: never
+    _refuses(lambda: W.pilot_name(4102, lr0=True))    # the twin is 4101's only
+
+
 if __name__ == "__main__":       # no pytest in jack-std: python -m experiments.tests.test_a_pilot_lives
     import pathlib
     import tempfile

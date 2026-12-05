@@ -524,6 +524,54 @@ print("DONE", flush=True)
 '''
 
 
+# J37 PILOT (`docs/research/prereg/a_pilot_s2.md`, FROZEN): brain A as reproduced, world s2, seeds
+# 4101, 4102 + an lr-0 twin on 4101, N = 300k decisions, ONE Kaggle session a life. The runner is cut
+# at 8.2 h (a cut life still reads: unfinished lives never count, and the run json says `cut`).
+PILOT_SEEDS = (4101, 4102)
+PILOT_TWIN_SEED = 4101
+PILOT_N = 300_000
+PILOT_DEADLINE_S = int(8.2 * 3600)
+
+
+def pilot_name(seed: int, lr0: bool = False) -> str:
+    if seed not in PILOT_SEEDS:
+        raise ValueError(f"A's pilot runs seeds {PILOT_SEEDS} only; refused: {seed}")
+    if lr0 and seed != PILOT_TWIN_SEED:
+        raise ValueError(f"the pilot's lr-0 twin is seed {PILOT_TWIN_SEED} only")
+    return f"a_pilot_s2_s{seed}" + ("_lr0" if lr0 else "")
+
+
+_PILOT_TAIL = r'''
+from experiments.brain_a.in_world import run, read_lives, PILOT_N, PILOT_DEADLINE_S
+_NAME, _SEED, _LR0 = __NAME__, __SEED__, __LR0__
+_LIVES = os.path.join(WORK, "lives_" + _NAME)
+_r = run(WORK, total=PILOT_N, seed=_SEED, device="cuda", deadline_s=PILOT_DEADLINE_S, name=_NAME,
+         preset="a2off", world="s2", lr0=_LR0, life_log=_LIVES)
+_rec = json.load(open(os.path.join(WORK, _NAME + ".json")))
+_raw = []
+for _f in sorted(os.listdir(_LIVES)) if os.path.isdir(_LIVES) else []:
+    _raw += [json.loads(_x) for _x in open(os.path.join(_LIVES, _f)) if _x.strip()]
+_rec["lives"], _rec["lr0"], _rec["seed"] = _raw, _LR0, _SEED
+try:
+    _rec["read"] = read_lives(_LIVES)
+except Exception as _e:
+    _rec["read"] = {"error": repr(_e)[:300]}
+json.dump(_rec, open(os.path.join(WORK, _NAME + ".json"), "w"), default=str)
+print("PILOT " + json.dumps({"rc": _r["rc"], "cut": _r["cut"], "wall_s": _r["wall_s"],
+      "last_step": _r["last_step"], "read": _rec["read"]}, default=str), flush=True)
+print("DONE", flush=True)
+'''
+
+
+def pilot_kernel_body(seed: int, lr0: bool = False) -> str:
+    """kernel_body()'s preamble, byte-equal up to its tail, + the pilot tail for one life."""
+    name = pilot_name(seed, lr0)
+    flat = kernel_body("flat")
+    tail = (_PILOT_TAIL.replace("__NAME__", repr(name)).replace("__SEED__", str(int(seed)))
+            .replace("__LR0__", repr(bool(lr0))))
+    return flat[: flat.index(_KERNEL_TAIL)] + tail
+
+
 def timing_kernel_body() -> str:
     """kernel_body()'s preamble, byte-equal up to its tail, + the timing tail."""
     flat = kernel_body("flat")
@@ -560,6 +608,7 @@ PROBE_PY = "/data/venvs/jack-a-probe/bin/python"   # the box's sheeprl==0.8.5
 def main(argv) -> int:
     """smoke [N] [--per-sense]   box, CPU, compile off, N decisions (default 600): the plumbing only
     kernel [--per-sense]  Kaggle GPU: the 20k-decision smoke (J14 b), harvested to OUT/inworld.json
+    kernel --pilot SEED [--lr0]  Kaggle GPU: J37's pilot life (a_pilot_s2.md; 4101, 4102, twin 4101)
     kernel --timing       Kaggle GPU: J37's timing cell (A2-off preset, stage 2's world, seed 0,
                           <= 20k decisions / 35 min) -> OUT/a_timing_s2_a2off.json
                           (--per-sense: OUT/inworld_per_sense.json, Next-up 1 item (2))
@@ -594,6 +643,21 @@ def main(argv) -> int:
         print("RESUME_TEST", r["verdict"], _json.dumps({k: r.get(k) for k in ("check", "control")},
                                                        default=str)[:2000], flush=True)
         return 0 if r["verdict"] == "PASS" else 1
+    if cmd == "kernel" and "--pilot" in argv:
+        # J37 pilot: `kernel --pilot SEED [--lr0]`, one life a session -> OUT/a_pilot_s2_s<SEED>[_lr0].json
+        from experiments.gpu import build_job, result_json, submit
+        seed, lr0 = int(argv[argv.index("--pilot") + 1]), "--lr0" in argv
+        name = pilot_name(seed, lr0)              # refuses a seed outside the prereg before any push
+        fname = name + ".json"
+        sub = submit(build_job(pilot_kernel_body(seed, lr0)), prefer="kaggle", est_hours=6.5,
+                     timeout_s=10 * 3600, fetch=[fname])
+        print("SUBMIT", sub.backend, sub.ok, sub.job_id, sub.message, flush=True)
+        if not sub.ok:
+            return 1
+        dst = _os.path.join(OUT, fname)
+        open(dst, "w").write(_json.dumps(result_json(sub, fname)))
+        print("WROTE", dst, flush=True)
+        return 0
     if cmd == "kernel" and "--timing" in argv:
         from experiments.gpu import build_job, result_json, submit
         fname = TIMING_NAME + ".json"
