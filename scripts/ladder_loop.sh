@@ -31,25 +31,13 @@ set -uo pipefail
 
 REPO=/home/opc/jackthelearner
 LOGDIR=/data/jack-logs          # /data, not /var/log — root is the tight volume
-# The loop's OWN lock, guarding only against overlapping loop iterations.
-# NOT /tmp/jack-ladder.lock: experiments/run.py now takes that one itself
-# (non-blocking, skip-on-held), so a loop holding it for the whole session
-# would make every in-loop runner invocation silently skip — an hour of
-# Claude reasoning against a ladder it was locked out of.
+# The loop's OWN lock — never /tmp/jack-ladder.lock, which run.py takes per spec.
 LOCK=/tmp/jack-loop.lock
-# The loop's guards below check CPU load, not the ladder lock — a GPU spec
-# polling Kaggle holds only /tmp/jack-ladder-gpu.lock now, so the builder can
-# still do CPU work beside it (2026-08-09: the box sat at 4% for hours
-# because those two were the same lock).
 PAUSE="$REPO/.loop-paused"
 # Models come from ONE file (scripts/models.env): workers on WORKER_MODEL, managers
 # on MANAGER_MODEL. Owner ruling 2026-11-11. The env override stays for one-offs.
 . "$REPO/scripts/models.env"
-# LANE — which kind of work this slot does. `jack` builds the creature; `system`
-# works on the machine itself. The split is enforced by CRON (which slots get
-# which lane), not by an iteration's judgment, because judgment is what drifted:
-# October 2026 measured 5% of commits landing a result and ~78% tending the
-# machinery, with nobody having decided that. First arg, or JACK_LANE, or jack.
+# LANE — set by CRON, never by an iteration's judgment. First arg, or JACK_LANE, or jack.
 LANE="${1:-${JACK_LANE:-jack}}"
 case "$LANE" in jack|system|lab|outsider|research|forge) ;; *) LANE=jack;; esac
 case "$LANE" in
@@ -60,20 +48,7 @@ case "$LANE" in
   forge)  PROMPT_FILE="$REPO/scripts/forge_prompt.md";;
   *)      PROMPT_FILE="$REPO/scripts/ladder_prompt.md";;
 esac
-# LANE `lab` — the INVENTOR (owner, 2026-11-11: "make an agent try new things ...
-# a fable5.2 trying new stuff to beat system ... yes it will fail but go big").
-# It runs on the MANAGER model, because inventing a challenger that can beat a
-# seated design is the hardest thinking in the building, and it gets 2 slots a
-# day. Everything it makes enters a cook-off like any other arm; nothing it
-# makes is adopted because it is new.
-# LANE `outsider` (owner, 2026-11-15: "we need smart minds on this system I'm
-# serious") — a manager-model reader who sees the goal and the results but NOT
-# the project's own lessons and plans, and says what it is getting wrong.
-# LANE `research` (owner, 2026-11-15: "I can't believe you didn't do proper
-# research! How do we fix that! Deep research! In agents! Common sense!") — a
-# manager-model desk that reads the published record, in depth and from primary
-# sources, and writes the PRIOR that SYSTEM.md law 3a requires before any race:
-# what others already tested, which candidates that supports, what to expect.
+# lab / outsider / research / forge run on the MANAGER model (owner rulings, 11-11..11-20; see git log).
 if [ "$LANE" = "research" ]; then
   LANE_MODEL="$MANAGER_MODEL"; LANE_FALLBACK="$MANAGER_FALLBACK"; LEDGER_ORGAN=research
 elif [ "$LANE" = "outsider" ]; then
@@ -91,10 +66,7 @@ MAX_LOAD=6.0
 
 mkdir -p "$LOGDIR"
 LOG="$LOGDIR/ladder.log"
-# Iterations lost to credit/session limits, one line each, appended when a
-# run dies limited and cleared by the next SUCCESSFUL iteration — which
-# announces the count it inherited, so lost capacity is a number in the log
-# rather than a pattern someone has to notice (14th audit, B4).
+# Iterations lost to credit/session limits; the next successful one announces the count.
 LOST="$LOGDIR/lost_iterations.log"
 say() { echo "$(date -Iseconds) $*" >> "$LOG"; }
 . "$REPO/scripts/lib_credits.sh"
@@ -201,10 +173,7 @@ PY
 )
 # shellcheck disable=SC2086
   git add $HARVEST_PATHS 2>/dev/null || return 0
-  # The pathspec is load-bearing (28th audit B2): without it this commits the
-  # WHOLE index, so anything a killed iteration left pre-staged rides along
-  # under a message asserting one file — the add -A sweep through a new door,
-  # in the one path that runs unattended with no agent watching.
+  # The pathspec is load-bearing: without it a killed iteration's pre-staged files ride along.
   # shellcheck disable=SC2086
   if git commit -q -m "pace-skip bookkeeping: detached-run ledger row(s) [${ROWS:-unknown}] + GPU/CPU receipts committed while the builder was pace-gated (27th audit B3, 29th audit B4). Mechanical commit from ladder_loop.sh; the next unskipped iteration owes the harvest write-up. Only the harvest RUNNER_OUTPUTS staged." -- $HARVEST_PATHS 2>/dev/null; then
     say "bookkeeping: committed detached ledger row(s) [${ROWS:-unknown}] during pace skip"
@@ -216,11 +185,7 @@ PY
 
 # notice_exited_dispatches lives in scripts/lib_procwatch.sh beside its prune.
 
-# ...and spread what is left across the week, so the loop is still awake on the
-# Sunday that Kaggle's free quota expires. Builder ONLY: it is ~82% of all organ
-# runs (168/wk against the overseer's 28, review's 7, field watch's 1), so
-# pacing it captures nearly all the benefit while the oversight organs — the
-# machinery that catches drift — keep the plain 90% gate at full strength.
+# ...and spread what is left across the week. Builder only (~82% of organ runs).
 pace_gate say builder || { harvest_bookkeeping; notice_exited_dispatches; exit 0; }
 # S16 / ruling 97: a jack slot with nothing to do exits before a model starts.
 # scripts/idle_skip.py reads Kaggle, the detached jobs and ORDERS.md; anything

@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -158,6 +159,27 @@ def unharvested(slugs=our_slugs, status=kaggle_status, rows=receipts,
     return out
 
 
+CELL = re.compile(r"^(\S+): (\d+) (?:lives|decisions)(.*)$", re.M)
+
+
+def chain_lost(logs: Path = LOGS, hours: float = 24) -> list[str]:
+    """S29: `CHAIN-LOST <log> <cell>` for a cell a chain logged at 0 lives/decisions
+    or `ERROR rc` (chains carry on past it) with no good line for the same cell in
+    any chain log of its race since — J38 lost two cells unseen for ~8 h."""
+    out = []
+    for race in {f.parent.parent for f in logs.glob("**/chains/chain_*.log")}:
+        good, bad = set(), []
+        for f in sorted(race.glob("chains/chain_*.log")):
+            fresh = time.time() - f.stat().st_mtime < hours * 3600
+            for cell, n, rest in CELL.findall(f.read_text(errors="replace")):
+                if n == "0" or "ERROR rc" in rest:
+                    bad += [(f, cell)] if fresh else []
+                else:
+                    good.add(cell)
+        out += [f"CHAIN-LOST {f} {c}" for f, c in bad if c not in good]
+    return sorted(out)
+
+
 def orders_changed_after(ts: float) -> str | None:
     def git(*a):
         return subprocess.run(["git", "-C", str(REPO), *a], capture_output=True, text=True)
@@ -227,6 +249,8 @@ def check() -> int:
         print("unharvested: 0")
         skip, why = decide(state, detached_keys(), kaggle_in_flight, kaggle_status,
                            orders_changed_after)
+    for line in chain_lost():
+        print(line)
     print(why)
     if skip:
         state["skips"] = state.get("skips", 0) + 1
@@ -302,7 +326,23 @@ def test() -> int:
     bad += not ok
     print(f"{'ok  ' if ok else 'FAIL'} unharvested: a waiter-saved receipt silences its kernel, "
           f"the unreceipted one still alarms — {got}; without the file both alarm — {mut}")
-    print(f"{len(cases) + 2 - bad}/{len(cases) + 2} planted cases")
+    with tempfile.TemporaryDirectory() as d:   # S29: a lost cell alarms until relaunched
+        c = Path(d, "j", "race", "chains"); c.mkdir(parents=True)
+        c.joinpath("chain_a.log").write_text("A_s1: 80 lives\nB_s1: 0 lives ERROR rc=1: \n"
+                                             "C_s1: 0 decisions\nD_s1: 0 lives ERROR rc=1: \n")
+        c.joinpath("chain_b.log").write_text("D_s1: 77 lives\n")    # D's relaunch came home
+        Path(d, "j", "clean", "chains").mkdir(parents=True)
+        Path(d, "j", "clean", "chains", "chain_c.log").write_text("A_s1: 70 lives (cut)\n")
+        got = [l.rsplit(" ", 1)[1] for l in chain_lost(Path(d))]
+        global CELL
+        real, CELL = CELL, re.compile(r"(?!)")                       # mutant: grep removed
+        mut = chain_lost(Path(d))
+        CELL = real
+    ok = got == ["B_s1", "C_s1"] and mut == []
+    bad += not ok
+    print(f"{'ok  ' if ok else 'FAIL'} chain-lost: lost cells alarm, relaunched and clean "
+          f"are silent — {got}; mutant without the grep sees {mut}")
+    print(f"{len(cases) + 3 - bad}/{len(cases) + 3} planted cases")
     return 1 if bad else 0
 
 
