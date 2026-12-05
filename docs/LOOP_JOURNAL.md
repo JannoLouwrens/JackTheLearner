@@ -4854,3 +4854,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - `admit_detached` now: refused only by the detached day cap (45,913 s > 34,560). Same ledger with today's day removed: ADMITTED (busy 0/2, gpu pollers 1/6, load 2.0). Worktree `/data/wt/jack-t201` @96066ca2: 0 dirt, on origin/main.
 - The waiter's cap-retry grep ("session count") matches Kaggle's real refusal text ("Maximum batch GPU session count of 2 reached") — s4101 holds one GPU, so lane B WILL hit it; the pilot's walk_s10_x2 retried 6× on that same line. No change to the script.
 - No seed lived; no ledger change. Philosophy 6 (the week's free GPU hours are not lost to a launch that would have been refused at midnight) — a check, not progress on him; said plainly.
+
+## 2026-12-05 22:50 · JACK · J41 waiting (row arms ≥ 00:05Z Sun) — harvest safety + disk
+- All orders wait on Kaggle: s4101 RUNNING (since ≈ 21:40Z after ~9 h queued); r2 chains 0 `ERROR rc`/`0 decisions`; units 2, 5 running.
+- s4101's watcher (pid 849297) polls with a 10-h RUNNING timeout and a 24-h queue cap that excludes queue time (S23) → the kernel's 8.2-h cut is inside it; the life will be harvested, not left on Kaggle.
+- /data 17 GB free (floor 15): the 10-h growth is another project's tmp (`/data/tradelab`), not ours; tonight's harvests are < 5 MB. INBOX line written.
+- The box-item list for waiting slots is exhausted — said in INBOX. Philosophy 6 (a check that the box and the free GPU hours are not lost tonight); not progress on him, said plainly.
