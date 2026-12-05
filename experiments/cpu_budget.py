@@ -49,8 +49,9 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from .rtf import spec_child_timeout_seconds
+from .gpu import main_checkout
 
-BUDGET_FILE = Path(__file__).parent / "cpu_budget.json"
+BUDGET_FILE = main_checkout(Path(__file__).resolve().parent) / "cpu_budget.json"  # main's (S26)
 ENV_OVERRIDE = "JACK_CPU_BUDGET"   # tests point this at a temp file
 ENV_WRAPPED = "JACK_CPU_WRAPPED"   # set by _wrap: the tree's charge has an owner
 

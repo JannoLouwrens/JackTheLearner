@@ -45,6 +45,20 @@ def test_worktree_charge_visible_from_main():
         spec.loader.exec_module(mod)
         assert mod.SUBMISSION_LOG == main.resolve() / "experiments" / "gpu_submissions.jsonl", mod.SUBMISSION_LOG
         assert mod.BUDGET_FILE == main.resolve() / "experiments" / "gpu_budget.json"
+        # S26: the CPU meter, imported from the worktree, resolves to main too.
+        for f in ("cpu_budget.py", "rtf.py", "protocol.py"):
+            shutil.copy(Path(gpu.__file__).parent / f, wt / "experiments" / f)
+        sys.path.insert(0, str(wt))
+        saved = {k: sys.modules.pop(k) for k in list(sys.modules) if k == "experiments" or k.startswith("experiments.")}
+        try:
+            import experiments.cpu_budget as cb
+            assert Path(cb.__file__).resolve().parent == (wt / "experiments").resolve()
+            assert cb.BUDGET_FILE == main.resolve() / "experiments" / "cpu_budget.json", cb.BUDGET_FILE
+        finally:
+            sys.path.remove(str(wt))
+            for k in [k for k in sys.modules if k == "experiments" or k.startswith("experiments.")]:
+                del sys.modules[k]
+            sys.modules.update(saved)
     # Outside git it falls back to the given dir; the real module points at main.
     with tempfile.TemporaryDirectory(dir="/data/tmp") as d:
         assert gpu.main_checkout(Path(d)) == Path(d)

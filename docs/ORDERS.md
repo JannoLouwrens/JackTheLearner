@@ -280,7 +280,7 @@ serves: philosophy 4, 5.
 **done when:** the planted test passes and `ladder.log` stops naming 1796330946.
 state: DONE `0496998d`. The twin's only ok receipt was in a waiter's saved copy (`brain_a/a2off_wait/wt_receipts_df0fd941.jsonl`) after its worktree was removed; main's jsonl never had it. `receipts()` now also reads every `wt_receipts_*.jsonl` under `/data/jack-logs` (0.05 s). Live: UNHARVESTED 1 → 0. Planted: saved receipt silences, unreceipted COMPLETE alarms, mutant (no file) alarms both — 12/12.
 
-### S26 — The CPU meter must reach main too
+### S26 — The CPU meter must reach main too — DONE 12-05
 part: (machine — card line 6) · stage: — · step: —
 **Why.** `experiments/cpu_budget.py:53` `BUDGET_FILE` is still
 worktree-local (S24's third sibling): Kaggle-CPU chain hours run from
@@ -289,6 +289,7 @@ worktrees never reach main's meter.
 test (scratch worktree → visible from main; mutant caught).
 serves: philosophy 5, 6.
 **done when:** the planted test passes.
+state: DONE 12-05. `BUDGET_FILE` resolves via `gpu.main_checkout` (2 lines). Planted test imports `cpu_budget` from a scratch worktree → main's path; mutant (old line) caught. No worktree under `/data/wt` holds an uncommitted CPU charge, so nothing stranded to merge.
 
 **Next up:** (1) **S17**'s owed line: read `ladder-1795905056`'s log — did a Colab session really run 10.49 h, or is the charge the watcher's wall clock around a CLI that died at its prompt? If the latter, correct the row with a note (never delete it). (2) `T0.07`, `T0.13`, `T1.08`, `T1.11` stand FAIL: one line each in INBOX saying cause (slow box / dead clause / real) — no re-run that writes the ledger. (3) `verify` VENUE UNDECLARED 266 vs 256: list the ten in INBOX; whoever registers next declares a venue. (4) **S9** as written 11-20 (`git show 8fde84f5:docs/ORDERS.md`). (5) `gpu.py`: torch pin 2.6.0+cu126 in the Kaggle preamble.
 
