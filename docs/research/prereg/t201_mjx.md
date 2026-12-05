@@ -1,6 +1,6 @@
 # T2.01 re-registration on the MJX + Brax PPO path — DRAFT (text only, no run)
 
-**STATUS: DRAFT 2026-12-03 15:50 UTC (JACK, ORDERS Next-up 1, after Row W-1 read REPRODUCES).**
+**STATUS: FROZEN 2026-12-05 17:30 UTC (JACK, J41; ruling 135 — FREEZE INTENT posted 14:25Z stood 3 h unanswered; ruling 181). Frozen as committed in 96066ca2 with E = 127,795,200 true steps (K 4); this STATUS line is the only change. The DRAFT wording below is history.**
 Not frozen; a sitting freezes or returns it. Nothing is built or launched on it. `T2.01` stays
 parked behind this text (ORDERS "Parked or closed").
 
