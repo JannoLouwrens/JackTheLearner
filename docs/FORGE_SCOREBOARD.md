@@ -119,6 +119,13 @@ CHECK #2 K1 vs E-food-lr0: A_DIFFERS at look 1  p1 0.0015  (n_perm 2000, seed 0;
 
 Note: Harness check #2 (ORDERS J35, ruling 150), run ONCE by JACK as check2_read --r1m-freeze d78ac7e7; the first line is the caller's UTC stamp, not the reader's. K1 = r1L tranche 1 (seen); lr-0 twin = r1L s1421/1422 + r1M s1423-1430. Recorded at 0875f2d1 in HARNESS_CHECKS #2 and STAGE1_READY 5a (13 of 13). It tests the judge, not a candidate.
 
-### r2 — REFUSED
+### r2 — KEEP without the 50k wipe: on his own eye (bins16, kind paint), does a gentler keep line hold brain B's late-half eating as well as or better than B+K1 at 300k decisions — strictly above B+K1, its never-trains twin, and the plain-variation control C5?
 
-Not read: round spec: parent.lock (the parent round's judge-lock commit) is missing
+Baseline `B+K1` · outcome `sustained_rate` (requires eating) · cost 0.00 of 200 core-h, 0.00 of 50 kernel-h
+
+Rule frozen; no rung read yet.
+
+| source | in | reached M | reached L | paying (beats plain variation's yield)? |
+|---|---|---|---|---|
+| published | 3 | 0 | 0 | not read yet |
+| control | 1 | 0 | 0 | the yardstick |

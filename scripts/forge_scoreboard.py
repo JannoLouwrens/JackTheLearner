@@ -35,7 +35,8 @@ OUT = REPO / "docs" / "FORGE_SCOREBOARD.md"
 
 
 def render_continuation(round_dir: Path, *, require_committed: bool = True) -> list:
-    """A continuation round (ruling 123, `parent` in its spec): rung L only, no
+    """A continuation round (ruling 123): routed by rungs == {L}, not by the
+    `parent` key (r2 is a rung-S round carrying `parent` as lineage). No
     ladder, so `load_round`/`source_yield` (judge-locked, S-rung rules) cannot
     read it. Shown as its frozen rule; its rows are read by its own reader,
     never by the ladder's yield."""
@@ -186,7 +187,7 @@ def render_two_primaries(tag: str, lines: list) -> list:
 
 def render_round(round_dir: Path, *, require_committed: bool = True) -> list:
     sp = round_dir / "spec.json"
-    if sp.is_file() and "parent" in json.loads(sp.read_text()):
+    if sp.is_file() and set(json.loads(sp.read_text()).get("rungs", {})) == {"L"}:
         return render_continuation(round_dir, require_committed=require_committed)
     try:
         spec, rows = load_round(round_dir, require_committed=require_committed)

@@ -106,6 +106,13 @@ def test_committed_r1L_record_matches_the_reader_files():
     assert "NOT_DISTINGUISHED at look 2" in rows[2]["text"] and "A_DIFFERS_LATE" in rows[2]["text"]
 
 
+def test_rung_s_round_with_parent_is_not_routed_as_continuation():
+    # J43 12-05: r2 carries `parent` as lineage but is a rung-S round; r1L is rung L.
+    rounds = R1L.parent
+    assert "REFUSED" not in F.render_round(rounds / "r2")[0]
+    assert "Continuation of" in F.render_round(rounds / "r1L")[2]
+
+
 def test_scoreboard_is_current():
     assert F.OUT.read_text() == F.render()
 
