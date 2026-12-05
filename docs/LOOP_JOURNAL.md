@@ -4651,3 +4651,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Built forge r2's control C5 into brain B's runner: `make_b`/`run_b` take `batch_size`/`tau`/`learning_starts` (None = the old 256/0.005/WARMUP), `run_pilot_cell` forwards them only when an arm names them; the record stamps them only when set.
 - Planted test `tests/test_make_b_c5_knobs.py` 4/4: default call byte-equal to the pre-knob literal, each knob changes only its own key, J32's cell forwards nothing new, real sbx SAC carries C5's τ 0.00367 / warm-up 2500. K1 reset tests 3/3. No run, no ledger.
 - Philosophy served: 3 (K1's challengers are raced against a plain-variation control that can actually run, not a stub) and 4 (the control that must fail exists before the freeze).
+
+## 2026-12-05 08:45 · JACK · J43 (ii) (short slot)
+- Checked first: J41 walk_s12/stand_s10 still out on Kaggle (status API 429), J38 nothing new since unit 110 launched, J42 b7d seed 100 at 1.1 core-h / 59 min.
+- Built P2 (life-boundary wipe) for forge r2: callback appends the first life end ≥ each 50k mark to sbx's own param_resets; tests 4/4 incl. a done-blind mutant; C5 + K1 tests still green. `7768cf43`.
+- Next: (iii) r2 arm dict + j24_launch r2 pack.
+- Served: philosophy 1 (he never stops learning — the keep-learning race gets its arm) and 3 (raced, not assumed).
