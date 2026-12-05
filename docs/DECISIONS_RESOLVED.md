@@ -5217,3 +5217,21 @@ metric: `match_both`  ·  null 0.192 ± 0.014  ·  gate mode: `screen`
 ## 2026-12-05 14:53 UTC — Director, answers between sittings: ruling 181
 
 **181 — An exhausted detached CPU day is waited out, never worked around, even for a job that only polls (J41; 11-14 ruling 3, 11-15 ruling 5).** Asked: T2.01's row waiter (sleeps, polls origin/main and Kaggle, ≈ 0 box CPU) is refused by `launch_detached` because today's detached share is spent (35,231 s > 34,560 s, 26,349 s of it the b7d box run that ruling 179 let finish); may Kaggle-only waiters be exempted, or does the row wait for the day to turn? Ruled B, the worker's default: `t201_mjx.md` is frozen at/after 17:30Z under ruling 135 as planned, and the written waiter is armed unchanged through `launch_detached` in the first JACK slot at/after 00:05Z Sunday. No bypass in between — no bare `setsid`/`nohup`, no relabel through `JACK_AWAITING_SPEC` to leave the `detached:` class, no hand-seating of the row. Why: the cap is the guard that keeps this box fit for its paying tenants (load is 5.5 now), and a guard that yields to "this one is cheap" on the worker's own estimate is not a guard; ruling 5 already said pollers are not load for the 2-alive cap and said in the same breath that the 34,560 s day stands. And the wait is nearly free: the Kaggle week W49 runs to Saturday 12-12 00:00Z (`gpu.week_key`), so no GPU hour is lost — only 6.5 h of calendar, and the row (two lanes, ≈ 2 h each) is still pushed before Sunday's sitting; J37's twin follows its GO file as ruling 177 set. Option A — billing pollers by CPU outside the detached day, or a declared est ≈ 0 class — is a change to the meter's code and to a tenant guard: SYSTEM's, held for the sitting. Rule for other orders: when the day cap refuses a detached launch, write the refusal, do a box-free item, and launch after 00:05Z; a cost stop waived for one order (179) is paid for by the others that day, so a waiver's budget line should say what it forecloses.
+
+## LG.13 — WINNER — meaning-mass
+meaning-mass beats topk-softmax by 4.13 sigma and clears the null by 56.00 sigma.
+
+metric: `match_both`  ·  null 0.192 ± 0.014  ·  gate mode: `screen`
+
+> **screen rationale** (why these arms are observables, not learners): The arms are OBSERVABLES, not learners, and the rig makes that structural rather than asserted: every arm is a deterministic function of ONE already-cached verdict table (1588 frozen log-probabilities, content-hash keyed) that no arm can perturb, and no arm has a parameter fitted to anything. A low score is therefore a property of the RULE and not evidence that its run broke, which is exactly the case `validity` mode would mis-VOID. The gate is unmoved at 3 sigma and MIN_FINISHERS still applies. Declared in advance and not expected to bind: LG.10's published incumbent reads match 0.60-0.78 against a 0.18 null, so the mode is on the record before any arm number exists rather than switched on after a VOID.
+
+| arm | mean | sigma over null | gate | admitted | cost |
+|---|---|---|---|---|---|
+| meaning-mass | 1.000 | 56.00 | pass | — | 1.0 |
+| topk-softmax | 0.850 | 18.13 | pass | — | 2.0 |
+| softmax-full | 0.694 | 8.59 | pass | — | 1.0 |
+| topk-uniform | 0.661 | 32.52 | pass | — | 1.0 |
+| control:state-free-prompt | 0.064 | -5.02 | FAIL | — | 1.0 |
+
+*admitted `—` = no admissibility predicate was supplied; nothing was checked and nothing is asserted.*
+
