@@ -4741,3 +4741,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Skip-bookkeeping commits name the staged files and the real reason (pace-gated / SKIPPED-IDLE / model floor); the "[unknown] … pace-gated" line (~12/day, false on idle skips) is gone.
 - Ruling 172 executed: 5.8543 GPU-h (52 charge rows, W47/W48) and 2 kaggle-cpu result receipts merged from pre-S24 worktrees, each with a note; no existing row edited; T0.12 `_experiment` all true. 6 worktrees removed.
 - Served philosophy 4 (the meter and the log say what happened) and 6 (the free-GPU history is whole).
+
+## 2026-12-05 15:35 · JACK · J41/J38/J37 waiting → J42 box item (B-7d rate into S17)
+- J41: freeze at ≥ 17:30Z, stand_s11 still out. J38: no new unit home (er1/er2/er4 alive, units 4/8/16 out). J37: s4101 flying (≈ 18:30Z). Forge r2 chains alive. J31 done-when met.
+- J42 (No-waiting-slot box item): b7d seeds 100–102 home at 2.566 / 2.512 / 2.401 core-h (51k Pendulum steps, 1 thread); 103 running, home ≈ 17:00Z. Scores not read (read is once, all four).
+- Wrote the measured rate into S17 (freeze sheet + stage-2 draft) per ruling 179: his 1M life at GRU/0.25/chunk 128 INFERRED ≈ 49–64 core-h (≈ 1,030–1,340 for 21), above the ≈ 42 J42 assumed and ≈ 33 at chunk 64.
+- Served philosophy 6 (the sitting sizes B-mem from a measured price, not a guess) and 4 (the inference is labelled as one). No seed lived.
