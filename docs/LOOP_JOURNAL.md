@@ -4835,3 +4835,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - J37 (ruling 182, "next slot, before any harvest"): `a_pilot_read.branches()` now routes the numbered labels — VOID iff twin ≥ s4101; eats late iff ≥ 2×twin AND ≥ twin + 1.0; no complete late life = not readable (an unreadable twin or s4101 blocks the VOID gate). `6d2022fe`.
 - Planted tests 18/18 (each margin clause at its inclusive boundary, VOID at equality, not-readable for each life); mutants 6/6 caught, incl. the old proposed "> twin" rule (13/18).
 - No seed lived by me; no ledger change. Philosophy 4 (the pilot's labels fixed in code before a single meal count is seen; thresholds set by the Director, not after scores).
+
+## 2026-12-05 21:45 · JACK · J41 waiting (row arms ≥ 00:05Z Sun) — box item: J31's S17 timing harvested and priced
+- Kaggle 21:40Z: A's s4101 now RUNNING (was QUEUED ~9 h); r2 chains 0 `ERROR rc`/`0 decisions`; waiter 849287 alive. S17 waiter 427743 fired at 21:08Z (after the pilot waiter ended) and its kernel `jack-ladder-1796504938` came home COMPLETE 21:13Z.
+- S17 (J31's last open item): B-mem's update as built (LSTM-128, chunk 64,32) = 0.0186 s on T4, 0.0677 s Kaggle CPU 1-thread (box 0.33–0.38) → 9.22 T4-h / 22.5 kCPU-h a 1M life (kernel's own est, re-derived).
+- Scaled to B-7d's reproduced shape (GRU, 0.25, chunk 128,32) — INFERRED, not measured on Kaggle: ≈ 6.0–6.2 T4-h / 10.7–11.6 kCPU-h a life; 21 lives ≈ 126–130 T4-h or 225–243 kCPU kernel-h, ~5× cheaper than the box price. Written in the freeze sheet's and draft's S17 rows.
+- Note for the sitting: the S17 waiter's meter printed 18.66 h W49 at 21:08Z; main's gpu_budget.json shows 11.40 — which one is right decides whether the row + the A twin both fit W49 (ruling 177).
+- No seed lived by me; no ledger change. Philosophy 3 (B-mem's seat priced by measurement, so the race can be sized instead of argued) and 6 (free compute: Kaggle CPU is the cheap seat).
