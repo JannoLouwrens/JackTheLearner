@@ -92,3 +92,60 @@ which is why the battery and the sense must be in the rule before the runs.
 **Not verified:** every row inherits its source section's "Not verified" list;
 in particular the B eating band rests on a community Banana report and an
 inferred unit conversion (§1), and the A battery numbers mix model sizes (§9).
+
+## 6. Re-stated 2026-12-05 with this week's two facts (Next-up 2, JACK)
+
+Nothing new was run for this section: every number is copied from
+`docs/research/KNOWN_ANSWERS.md` (rows A2-off, J30, J32, r1L look 2 + Test A)
+or from §1–§5 above. `(inf)` = inference, as above.
+
+**Fact 1 — A reproduces at its authors' current preset, on our build, at
+replay ratio 1.0** (row A2-off, 12-05, read once): DMC cartpole_swingup
+@200K 853.3 / 844.7 / 857.3 → **851.8** (published 811.4 ± 29.4, band
+752.6–870.2); lr-0 twin 34.3. @120K, beside: 771.3 / 817.8 / 796.9 → mean
+795.3 (published 645.4 ± 56.1).
+- §3's swingup row used A = 478 ± 20 @100K (the older file). At the current
+  preset the published A is 645 @120K and ours 795 @120K. Revised: **B still
+  ahead at ~100K** (SAC 835 ± 8), gap ≈ 190 on the published numbers, ≈ 40
+  on ours (inf: 120K ≠ 100K, 3 seeds vs 5); tie by 200K (851.8 vs SAC's
+  published band). The "B leads on sample efficiency" line of §3 shrinks
+  from ~360 points to ~40–190.
+- §5 risk 2 ("small A fails its own known answers") is **discharged** for
+  the reproduced preset. It is NOT discharged for A in his world: A has
+  never lived there (J37's timing cell unbought; the 13.7 dec/s box smoke
+  is CPU, not a GPU price). A's stage-2 price is still unknown.
+
+**Fact 2 — B eats in his world only with K1, by verdict.**
+- B+K1, kind eye `bins16`, 500k (J30): sighted 27.41 meals vs blind 3.34 /
+  shuffled 2.36, 3/3. To 1M (J32): late meals a life (≥ 500k) **33.20 ±
+  3.29** (25.89–39.10), blind twin 9.09, **20/20** above the 18.17 bar.
+- Without K1 (r1L, E-food, 1M, 10 seeds): late-half keepers (rate ≥ 0.5)
+  **0/10** vs K1 **10/10**; late rate baseline 0.000 ×10 vs K1 0.86–0.97
+  (Boschloo p < 0.0001). Crossing times identical on 9 seeds — plain B
+  learns to eat, then stops.
+- §2's B row is no longer only `(inf)`: **B+K1 eats by 500k and holds to
+  1M** on 20/20 seeds. §2's caveat (movement drain → stillness) is answered
+  for B+K1 on the kind eye. The decision at which B first eats reliably is
+  still unmeasured (no row cuts below 300k except r2's ruler: 0.352
+  late-sustained at 300k, 0.097–0.778, 20 runs).
+- The record's B band (100k–200k) assumed a learner that keeps learning;
+  ours does so only with K1. **Stage 2's B arm is B+K1**, as the freeze
+  sheet defaults.
+
+**What follows for A (the record is silent; these are open, not predicted):**
+1. Whether A collapses late as plain B did. B's collapse is visible only in
+   the late half of a 1M life (start ≥ 500k). **J37's pilot (≤ 300k) cannot
+   see it**: a pilot where A eats at 300k says nothing about A at 800k.
+   Only stage 2's 1M lives read it.
+2. The bar A meets in the eating race is now a number, not a band: B+K1's
+   33.20 late meals a life (n 21 an arm at 80 % power for worse-arm share
+   0.7, J32).
+
+**§4 re-stated in numbers.** Eating: B+K1 = 33.2 ± 3.3 late meals a life,
+20/20 (measured); A = unmeasured in his world, predicted (inf) to eat
+within 10^5–10^6 decisions, no record on late collapse. Battery,
+unchanged: A ahead on memory_len 0.65 vs 0.04 and umbrella_length 0.78 vs
+0.39; B ahead on swingup at ~100K by ~40–190 (revised from ~360); deep_sea
+0.00 both. **The prediction still seats A, if at all, on the battery and
+the added sense — not on eating**, and adds one way for B to win eating
+outright: A stops eating late, as plain B does, with no K1 of its own.
