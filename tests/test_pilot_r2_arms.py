@@ -2,8 +2,8 @@
 
 Planted: (1) the base is J32's B20-bins16 cell with ONLY the reset schedule cut
 to 300k (K1's 50k..250k); (2) every arm differs from the base in exactly the
-keys the spec names, with the spec's values; (3) the 27 cells are the spec's
-(5 arms x 1451-1455 + the lr-0 twin on 1451-1452) and every 3-cell unit mixes
+keys the spec names, with the spec's values; (3) the 30 cells are the spec's
+(5 arms x 1451-1455 + the lr-0 twin on 1451-1455) and every 3-cell unit mixes
 arms; (4) run_pilot_cell forwards P2's life_reset_every and C5's knobs to
 run_b (a forwarding-blind mutant is caught); (5) older dicts untouched."""
 import json
@@ -52,10 +52,10 @@ def test_cells_are_the_spec_and_units_mix_arms():
     S = spec["rungs"]["S"]
     assert p.R2_T == S["decisions"] and list(p.R2_SEEDS) == S["seeds"]
     cells = p.r2_cells()
-    assert len(cells) == S["cells"] == 27 and len(set(cells)) == 27
+    assert len(cells) == S["cells"] == 30 and len(set(cells)) == 30
     assert {a for a, _ in cells} == {"R2-" + x.replace("B+K1", "BK1") for x in S["arms"]} | {"R2-BK1-lr0"}
     assert sorted(s for a, s in cells if a == "R2-BK1-lr0") == S["twin"]["B+K1-lr0"]
-    for j in range(0, 27, 3):
+    for j in range(0, 30, 3):
         assert len({a for a, _ in cells[j:j + 3]}) == 3, cells[j:j + 3]
 
 

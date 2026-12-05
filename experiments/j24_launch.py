@@ -85,9 +85,9 @@ VARIANTS = {
     "stage2mem": {"prereg": "docs/research/prereg/stage2_a_vs_b.md", "arms": ("S2-Bmem",),
                   "out": Path("/data/jack-logs/stage2mem/chains"), "tag": "s2m",
                   "timing": Path("/data/jack-logs/j31/memtime/timing_kernel.json")},
-    # J43 forge r2 DRAFT (experiments/forge/drafts/r2_spec.json): rung S's 27 cells
-    # (pilot_b2.r2_cells: 5 arms x 1451-1455 + the lr-0 twin on 1451-1452, seed-
-    # major, every unit mixed) 3 a kernel -> 9 UNITS, 300k. The "prereg" is the
+    # J43 forge r2 DRAFT (experiments/forge/drafts/r2_spec.json): rung S's 30 cells
+    # (pilot_b2.r2_cells: 5 arms x 1451-1455 + the lr-0 twin on 1451-1455, seed-
+    # major, every unit mixed) 3 a kernel -> 10 UNITS, 300k. The "prereg" is the
     # round's spec in rounds/r2/ — it does not exist there until the freeze moves
     # it (forge: the commit IS the freeze) and its status must begin "FROZEN",
     # so every job refuses before then.
@@ -98,7 +98,7 @@ VARIANTS = {
 
 
 def r2_pack() -> dict:
-    """{unit: [(arm, seed), ...]} — pilot_b2.r2_cells() three a unit -> 9 units."""
+    """{unit: [(arm, seed), ...]} — pilot_b2.r2_cells() three a unit -> 10 units."""
     from experiments.pilot_b2 import r2_cells
     flat = r2_cells()
     return {i // 3 + 1: flat[i:i + 3] for i in range(0, len(flat), 3)}

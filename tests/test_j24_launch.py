@@ -621,8 +621,8 @@ def test_race_relaunch_unit_110_reruns_unit_10s_lost_cells_once():
     assert jl.RELAUNCH == {} and refused(lambda: jl.cells(110))
 
 
-def test_r2_variant_packs_27_cells_at_300k_and_refuses_until_the_spec_is_frozen():
-    """J43 forge r2 (iii): 9 mixed units at 300k; the 'prereg' is the round's
+def test_r2_variant_packs_30_cells_at_300k_and_refuses_until_the_spec_is_frozen():
+    """J43 forge r2 (iii): 10 mixed units at 300k; the 'prereg' is the round's
     spec in rounds/r2/ (absent until the freeze moves it there); a spec whose
     status is DRAFT, a moved-but-unstamped one, or a malformed one refuses."""
     import json as _json
@@ -630,7 +630,7 @@ def test_r2_variant_packs_27_cells_at_300k_and_refuses_until_the_spec_is_frozen(
     try:
         jl.set_variant("r2")
         assert jl.PREREG == "experiments/forge/rounds/r2/spec.json"
-        assert jl.RUN_T == p2.R2_T == 300_000 and jl.SEEDS == tuple(range(1, 10))
+        assert jl.RUN_T == p2.R2_T == 300_000 and jl.SEEDS == tuple(range(1, 11))
         flat = [c for u in jl.SEEDS for c in jl.cells(u)]
         assert flat == p2.r2_cells() and all(len(jl.cells(u)) == 3 for u in jl.SEEDS)
         assert all(a in jc.R2_ONLY for a, _ in flat)
