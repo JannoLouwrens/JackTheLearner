@@ -2709,17 +2709,17 @@
         "T0.29": 173.03,
         "T0.31": 5.1,
         "T0.33": 2.62,
-        "detached:chain_er1.log": 144.18,
-        "detached:chain_er2.log": 143.93,
-        "detached:chain_er3.log": 144.32,
-        "detached:chain_er4.log": 143.58,
-        "detached:chain_er5.log": 144.53,
+        "detached:chain_er1.log": 154.75,
+        "detached:chain_er2.log": 154.92,
+        "detached:chain_er3.log": 155.21,
+        "detached:chain_er4.log": 154.46,
+        "detached:chain_er5.log": 155.0,
         "detached:s17_w49.log": 3.44,
-        "detached:s17_w49_v2.log": 2.66,
-        "detached:w49.log": 142.63,
-        "detached:w49_v2.log": 13.61
+        "detached:s17_w49_v2.log": 3.13,
+        "detached:w49.log": 373.92,
+        "detached:w49_v2.log": 15.89
       },
-      "used_s": 1425.78
+      "used_s": 1713.62
     }
   },
   "last_child_s": {

@@ -1446,6 +1446,12 @@
       "ok": false,
       "week": "2026-W48"
     },
+    "jannolouwrens/jack-ladder-1796429103": {
+      "backend": "kaggle",
+      "hours": 2.2871,
+      "ok": true,
+      "week": "2026-W49"
+    },
     "jannolouwrens/jack-ladder-1796433033": {
       "backend": "kaggle",
       "hours": 0.0,
@@ -1513,6 +1519,24 @@
       "week": "2026-W49"
     },
     "jannolouwrens/jack-ladder-1796436401": {
+      "backend": "kaggle",
+      "hours": 0.0,
+      "ok": false,
+      "week": "2026-W49"
+    },
+    "jannolouwrens/jack-ladder-1796436707": {
+      "backend": "kaggle",
+      "hours": 0.0,
+      "ok": false,
+      "week": "2026-W49"
+    },
+    "jannolouwrens/jack-ladder-1796437012": {
+      "backend": "kaggle",
+      "hours": 0.0,
+      "ok": false,
+      "week": "2026-W49"
+    },
+    "jannolouwrens/jack-ladder-1796437318": {
       "backend": "kaggle",
       "hours": 0.0,
       "ok": false,
@@ -2527,6 +2551,7 @@
       "kaggle_failed": 0.0
     },
     "2026-W49": {
+      "kaggle": 2.2871,
       "kaggle_failed": 0.0
     }
   }

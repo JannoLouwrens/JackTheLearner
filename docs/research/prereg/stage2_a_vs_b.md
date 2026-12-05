@@ -387,10 +387,11 @@ block. The freeze stays a sitting's (ruling 168).
   NOT_DISTINGUISHED (p2 0.5912), Test A A_DIFFERS_LATE — K1 keeps eating late
   on 10/10 seeds (0.86–0.97), plain B on 0/10 (0.00), Boschloo p < 0.0001.
   The race's `B` = K1 (FORGE.md 12-04; KNOWN_ANSWERS r1L look 2 row).
-- **Gate 2 — A reproduced.** J37 (A2-off, 811.4 band 752.6–870.2 @200K):
-  s30, s31 home whole, s32 seats Sat 12-05 00:05Z. In band → gate 2 met. Miss
-  → the draft's "A not cleared" clause governs, and stage 2 is B vs B-mem
-  only — written then as an OPEN line for the sitting, not decided here.
+- **Gate 2 — A reproduced: ANSWERED 12-05 02:25Z — MET.** J37 (A2-off,
+  `a2_official.md` FROZEN `530e8aa3`) scored ONCE: 3-seed mean @200K **851.8**
+  in 752.6–870.2 (s30 853.3 / s31 844.7 / s32 857.3), lr-0 twin 34.3 → 
+  **REPRODUCES** (KNOWN_ANSWERS A2-off row). A is cleared for stage 2 at the
+  current preset; A's arm is priced from its 45-min timing cell in his world (J37's next slot).
 
 **Still OPEN — each with the default this lane proposes and its reason:**
 
