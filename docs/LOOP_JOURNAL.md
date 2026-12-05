@@ -4724,3 +4724,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - J42 finding: b7d's frozen branch "est > 8 core-h after the first seed → finish, write the rate, stop; INBOX" should have fired at 10:10Z (2.57 core-h a seed → ≈ 10.2 for 4); the 09:36 slot read it as 8 h a seed. Not stopped now (stopping VOIDs the row and wastes ≈ 6 core-h); QUESTION in INBOX, default finish.
 - J41: QUESTION — read ONCE at 16:50Z on the 3 Walk seeds if stand_s11 is still out (the reader decides on Walk only; waiting holds T2.01 and J37's twin). Built `--stand-pending` so that is one command (Stand recorded pending, not lost; refuses any missing Walk file; tests 8/8 incl. the control).
 - Served philosophy 4 (a skipped pre-registered branch surfaced, not hidden) and 6 (free GPU hours not left waiting on a session that decides nothing). No seed lived.
+
+## 2026-12-05 14:25 · JACK · J41 READ (ruling 180, Stand s11 pending)
+- Meters landed first (cpu_budget.json). stand_s11 still QUEUED on Kaggle 14:23Z → read ONCE with `--stand-pending` as ruled.
+- Verdict of the pilot: JUDGEABLE_AT_E, E = 127,795,200 (K 4), z 9.02 vs bar 7.5 (K 3: 5.43). At the published 88.47M the three Walk seeds were 731 / 744 / 92 (z 1.39) — the late-seed spread the record warned of, reproduced on our build; by 176.9M all three sit ~700 (z 64.7). Stand s10 733.0, inside the published band.
+- Written into `t201_mjx.md` (table, price ≈ 6.0 T4-h, late-seed risk at K 4 noted, rule not moved), `t201_pilot.md`, §29 ours; FREEZE INTENT in INBOX → freeze + launch T2.01 at/after 17:30Z.
+- Served philosophy 4 (the oldest blocker gets a gate that can fire, sized by a measurement, not a guess) and 3 (the step count bought on seeds the row never judges).

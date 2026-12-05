@@ -29,6 +29,33 @@ Branches unchanged from the end of this file, plus: J41 reads NOT JUDGEABLE (no 
 this file is not frozen; "PPO-HumanoidWalk is NOT JUDGEABLE at free-compute size" is written here
 and the next sitting weighs §4's one-world learners.
 
+## E set by J41's read (12-05 14:25 UTC, JACK; `t201_pilot_read --stand-pending`, ruling 180)
+
+Pilot read **JUDGEABLE_AT_E**: smallest eval point with z ≥ 7.5 is **E = 127,795,200 true steps → K = 4**
+(`w1_walker --t201-epochs 4`). Raw: `/data/jack-logs/body/t201_pilot/read.json`. RANDOM pooled n 384
+mean 3.17, std 1.53 (Walk s10–12). Walk seeds 10 / 11 / 12 (×2), z per E:
+
+| E (M) | s10 | s11 | s12 | mean | seed sd | z |
+|---|---|---|---|---|---|---|
+| 88.47 | 731.4 | 743.7 | 92.3 | 522.5 | 372.6 | 1.39 |
+| 98.30 | 765.3 | 772.0 | 153.9 | 563.7 | 355.0 | 1.58 |
+| 108.13 | 749.7 | 768.4 | 279.1 | 599.1 | 277.3 | 2.15 |
+| 117.96 | 713.1 | 737.6 | 518.0 | 656.3 | 120.3 | 5.43 |
+| **127.80** | 790.3 | 714.5 | 633.0 | 712.6 | 78.7 | **9.02** |
+| 137.63 | 755.4 | 685.2 | 677.1 | 705.9 | 43.1 | 16.32 |
+| 176.95 | 719.9 | 705.3 | 698.5 | 707.9 | 10.9 | 64.65 |
+
+HumanoidStand beside (decides nothing): s10 733.0 at 88.47M (inside published 625.8–851.1); s11
+**pending** (Kaggle queue, ruling 180 — written beside when home, never reopens this read).
+**Risk written, not acted on (the rule is frozen, ruling 114):** at K 4 the late seed (s12, 92 at the
+published step count) is still climbing (633 → 677 one eval later); a row seed that jumps later still
+would push σ up. z at K 4 has 1.2× the 7.5 margin over 5σ; K 5 would have 2.2×. The pilot's rule says the
+smallest E, so K = 4. Price at K 4 (pilot rate 1.17 T4-h / 100M): 4 sessions × 127.8M ≈ **6.0 T4-h**;
+W49 metered 10.15 h used.
+
+**FREEZE INTENT (ruling 135):** this file, with E = 127,795,200 (K 4) and nothing else changed, is
+stamped FROZEN by the JACK lane at or after 2026-12-05 17:30 UTC unless an INBOX answer says otherwise.
+
 ## Why
 
 `T2.01` ("Locomotion beats a random policy") is a settled FAIL twice (11.16 GPU-h, 2 verdicts;

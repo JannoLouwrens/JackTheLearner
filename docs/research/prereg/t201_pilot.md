@@ -44,6 +44,11 @@ random mean/std = the pooled `RANDOM` lines of the three Walk sessions (384 epis
 - HumanoidStand 10, 11 are printed beside (final, per-eval curve, vs published 625.8–851.1 and
   our s0 531.3) and decide nothing.
 
+**READ 12-05 14:25 UTC (once; `--stand-pending`, ruling 180): JUDGEABLE_AT_E — E = 127,795,200 (K 4),
+z 9.02** (5.43 one eval earlier; 16.3 one later; 64.7 at 176.9M). Walk at 88.47M: 731 / 744 / 92 (z 1.39 —
+the published step count could not judge, as §29's spread said). Stand s10 733.0; s11 pending. Table and
+the freeze intent in `t201_mjx.md`; raw `/data/jack-logs/body/t201_pilot/read.json`.
+
 ## Differs from the published recipe
 
 Steps (×2, the point of the pilot), eval count (kept per-epoch), hardware (2 × T4, not A100),
