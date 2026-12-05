@@ -18,9 +18,11 @@ A file is REFUSED (counted as lost, never read) when its seed / lr0 / identity d
 name. A missing life is "lost" — the prereg: a session lost is not re-bought; read what is home.
 
 Branch labels: the frozen prereg names its branches in words ("the twin eats like the learner",
-"A eats late") with no number. This reader prints them ONLY as `branch(proposed)` under the default
-put to the Director (INBOX QUESTION 12-05 20:45): VOID if the twin's late meals a life >= seed
-4101's; "eats late" on a seed = its late meals a life > the twin's. The numbers print regardless.
+"A eats late") with no number; ruling 182 (12-05 20:56Z, before any life was home) numbered them:
+VOID iff the twin's late meals a life >= seed 4101's; a seed "eats late" iff its late meals a life
+>= 2 x the twin's AND >= the twin's + 1.0; between = "does not eat late" (a reading, not a verdict);
+a seed with no complete late life = "not readable", never "does not eat". The prereg is not edited.
+Labels print as `branch (ruling 182)`; the numbers print regardless.
 """
 from __future__ import annotations
 
@@ -74,29 +76,44 @@ def read_one(src: Path, seed: int, lr0: bool) -> dict:
             "rc": rec.get("rc")}
 
 
+RULING = "branch (ruling 182)"
+
+
+def seed_label(v, tw) -> str:
+    """Ruling 182: a seed "eats late" iff its late meals a life >= 2 x the twin's AND >= the twin's
+    + 1.0; a seed with no complete late life is "not readable", never "does not eat"."""
+    if v is None:
+        return "not readable"
+    return "eats late" if (v >= 2.0 * tw and v >= tw + 1.0) else "does not eat late"
+
+
 def branches(got: dict) -> list:
-    """Proposed labels only (see module doc); never a verdict."""
+    """Ruling 182's labels (set 20:56Z 12-05, before any pilot life was home). A reading, never a
+    verdict: the frozen prereg's pilot decides nothing."""
     def late(k):
         g = got[k]
         return g["read"]["late_meals_a_life"] if g["state"] == "home" else None
     tw, a1, a2 = late("twin_s4101"), late("s4101"), late("s4102")
-    out = []
     if tw is None:
-        out.append("twin not home: VOID gate cannot be read; seeds printed only")
-        return out
-    if a1 is not None and tw >= a1:
-        out.append("branch(proposed): VOID — the twin eats like the learner (twin >= s4101)")
-        return out
-    eats = {k: (v is not None and v > tw) for k, v in (("s4101", a1), ("s4102", a2))}
-    if a2 is None:
-        out.append("branch(proposed): one seed — S2 not answered (ruling 177)"
-                   + ("; s4101 eats late" if eats["s4101"] else "; s4101 does not eat late"))
-    elif all(eats.values()):
-        out.append("branch(proposed): A eats late on both seeds -> S2 answered 'A learns here'")
-    else:
-        out.append("branch(proposed): A does not eat late on both seeds -> written as the pilot's "
-                   "reading, NOT a verdict on A; curves to INBOX")
-    return out
+        why = "not home" if got["twin_s4101"]["state"] != "home" else "no complete late life"
+        return [f"{RULING}: not readable — twin {why}: the VOID gate cannot be read; numbers printed only"]
+    if a1 is None:
+        why = "not home" if got["s4101"]["state"] != "home" else "no complete late life"
+        return [f"{RULING}: not readable — s4101 {why}: the VOID gate cannot be read; numbers printed only"]
+    if tw >= a1:
+        return [f"{RULING}: VOID — the twin eats like the learner (twin {tw} >= s4101 {a1}); "
+                "world leaks reward -> INBOX first line"]
+    l1 = seed_label(a1, tw)
+    if got["s4102"]["state"] != "home":
+        return [f"{RULING}: one seed — S2 not answered (ruling 177); s4101 {l1}"]
+    l2 = seed_label(a2, tw)
+    each = f"s4101 {l1}, s4102 {l2}"
+    if l1 == l2 == "eats late":
+        return [f"{RULING}: A eats late on both seeds -> S2 answered 'A learns here' ({each})"]
+    if "does not eat late" in (l1, l2):
+        return [f"{RULING}: A does not eat late on both seeds -> written as the pilot's reading, "
+                f"NOT a verdict on A; curves to INBOX ({each})"]
+    return [f"{RULING}: not readable — S2 not answered ({each})"]
 
 
 def read(src: Path) -> dict:

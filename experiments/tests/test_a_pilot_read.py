@@ -93,3 +93,80 @@ def test_dry_writes_nothing(tmp_path, capsys):
     assert R.main(["x", "--dry", str(tmp_path), "--out", str(tmp_path / "o")]) == 0
     assert not (tmp_path / "o").exists()
     assert "13.5" in capsys.readouterr().out
+
+
+# ---- ruling 182: numbered branch labels, one planted case per label, set before any life is home ----
+
+def test_labels_carry_the_ruling(tmp_path):
+    _all(tmp_path, 12, 10, 1)
+    b = R.read(tmp_path)["branches"][0]
+    assert b.startswith("branch (ruling 182)") and "proposed" not in b
+
+
+def test_eats_late_needs_twice_the_twin():
+    # >= twin + 1.0 but < 2 x twin: does NOT eat late (the margin, not "above the twin")
+    assert R.seed_label(5.9, 3.0) == "does not eat late"
+    assert R.seed_label(6.0, 3.0) == "eats late"            # boundary: 2 x twin, inclusive
+
+
+def test_eats_late_needs_one_meal_over_the_twin():
+    # >= 2 x twin but < twin + 1.0 (a near-zero twin): does NOT eat late
+    assert R.seed_label(0.9, 0.0) == "does not eat late"
+    assert R.seed_label(1.0, 0.0) == "eats late"            # boundary: twin + 1.0, inclusive
+    assert R.seed_label(1.5, 0.6) == "does not eat late"    # 1.5 >= 1.2 but < 1.6
+
+
+def test_no_late_life_is_not_readable_never_does_not_eat():
+    assert R.seed_label(None, 1.0) == "not readable"
+
+
+def test_void_boundary_twin_equal_is_void(tmp_path):
+    _all(tmp_path, 4, 10, 4)
+    assert "VOID" in R.read(tmp_path)["branches"][0]
+    _all(tmp_path, 5, 10, 4)                                  # s4101 one above the twin: not VOID
+    b = R.read(tmp_path)["branches"][0]
+    assert "VOID" not in b and "s4101 does not eat late" in b   # 5 < 2 x 4
+
+
+def test_margin_routes_both_seeds_to_does_not(tmp_path):
+    # the old proposed rule ("> twin") would have said "both seeds" here; ruling 182 does not
+    _all(tmp_path, 3, 3, 2)
+    b = R.read(tmp_path)["branches"][0]
+    assert "A does not eat late on both seeds" in b and "NOT a verdict" in b
+
+
+def _no_late(d, name, seed, lr0):
+    # every life ends past 300k total decisions -> no complete late life
+    lives = [{"seed": seed, "start": 0, "decisions": 80_000, "train": True, "cause": "energy", "meals": 7}]
+    (d / name).write_text(json.dumps({"seed": seed, "lr0": lr0, "world": "s2", "preset": "a2off",
+                                      "total": W.PILOT_N, "cut": False, "last_step": 80_000, "rc": 0,
+                                      "lives": lives}))
+
+
+def test_seed_without_late_life_is_not_readable(tmp_path):
+    _all(tmp_path, 12, 10, 1)
+    _no_late(tmp_path, "a_pilot_s2_s4102.json", 4102, False)
+    b = R.read(tmp_path)["branches"][0]
+    assert "not readable" in b and "s4102 not readable" in b and "does not eat" not in b
+
+
+def test_s4101_without_late_life_blocks_the_void_gate(tmp_path):
+    _all(tmp_path, 12, 10, 1)
+    _no_late(tmp_path, "a_pilot_s2_s4101.json", 4101, False)
+    b = R.read(tmp_path)["branches"][0]
+    assert "not readable" in b and "s4101 no complete late life" in b and "VOID —" not in b
+
+
+def test_twin_without_late_life_blocks_the_void_gate(tmp_path):
+    _all(tmp_path, 12, 10, 1)
+    _no_late(tmp_path, "a_pilot_s2_s4101_lr0.json", 4101, True)
+    b = R.read(tmp_path)["branches"][0]
+    assert "not readable" in b and "twin no complete late life" in b
+
+
+def test_one_seed_label_uses_the_margin(tmp_path):
+    src = tmp_path
+    _plant(src, "a_pilot_s2_s4101.json", 4101, False, 3)
+    _plant(src, "a_pilot_s2_s4101_lr0.json", 4101, True, 2)
+    b = R.read(src)["branches"][0]
+    assert "one seed" in b and "s4101 does not eat late" in b

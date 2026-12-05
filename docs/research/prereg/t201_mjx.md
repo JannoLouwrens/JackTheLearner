@@ -46,7 +46,8 @@ mean 3.17, std 1.53 (Walk s10–12). Walk seeds 10 / 11 / 12 (×2), z per E:
 | 176.95 | 719.9 | 705.3 | 698.5 | 707.9 | 10.9 | 64.65 |
 
 HumanoidStand beside (decides nothing): s10 733.0 at 88.47M (inside published 625.8–851.1); s11
-**pending** (Kaggle queue, ruling 180 — written beside when home, never reopens this read).
+**882.4** at 88.47M (home 12-05 21:08Z, `check --venue kaggle` void [] ; 31 above the published top
+seed 851.1). Ours s10/s11 mean 807.7 vs published 795.5 — written beside per ruling 180; reopens nothing.
 **Risk written, not acted on (the rule is frozen, ruling 114):** at K 4 the late seed (s12, 92 at the
 published step count) is still climbing (633 → 677 one eval later); a row seed that jumps later still
 would push σ up. z at K 4 has 1.2× the 7.5 margin over 5σ; K 5 would have 2.2×. The pilot's rule says the
