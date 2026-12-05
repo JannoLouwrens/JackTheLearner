@@ -4829,3 +4829,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - No open SYSTEM order; took the INBOX line addressed to SYSTEM (J43 13:12): `scripts/forge_scoreboard.py` routed any spec with a `parent` key to the rung-L continuation reader, so frozen r2 (rung S, `parent` = r1L lineage) showed "REFUSED: parent.lock missing".
 - Fix `8e8abda9`: route by rungs == {L}. r2 now renders its frozen rule; r1L/r1M unchanged. Planted test (r2 not refused, r1L still continuation) 11/11, old-key mutant caught; board regenerated. Spec untouched.
 - Serves philosophy 4/5: r2's 10 units (home ~04:00Z Sun) land on a board that reads them instead of refusing. Guards run: nothing in the three act-on classes new; T2.01 re-registration line left for the sitting.
+
+## 2026-12-05 21:30 · JACK · J41 waiting (row arms ≥ 00:05Z Sun) — J37's reader numbered by ruling 182; Stand s11 home
+- Kaggle: stand_s11 came home 21:08Z → `check --venue kaggle` void [] → **882.4 at 88.47M** (s10 733.0; mean 807.7 vs published 795.5; s11 31 above the published top seed). Written beside in `t201_mjx.md` (ruling 180: decides nothing). Pilot waiter 427552 ended cleanly (both lanes done). A's s4101 not home; waiter 849287 alive.
+- J37 (ruling 182, "next slot, before any harvest"): `a_pilot_read.branches()` now routes the numbered labels — VOID iff twin ≥ s4101; eats late iff ≥ 2×twin AND ≥ twin + 1.0; no complete late life = not readable (an unreadable twin or s4101 blocks the VOID gate). `6d2022fe`.
+- Planted tests 18/18 (each margin clause at its inclusive boundary, VOID at equality, not-readable for each life); mutants 6/6 caught, incl. the old proposed "> twin" rule (13/18).
+- No seed lived by me; no ledger change. Philosophy 4 (the pilot's labels fixed in code before a single meal count is seen; thresholds set by the Director, not after scores).
