@@ -90,7 +90,7 @@ ruling 59); none has today.
 | `B@A-ratio` | B at A's update ratio — the matched-update control (§8 "World model vs model-free") | 5, reserve, only if A wins |
 | `random`, `statue` (noop), `A-lr0`, `B-lr0`, `B-mem-lr0` (never-trains twins) | floors — **must fail**: ≤ 1 success in total across them, else VOID | 3 each |
 | `B-shuffled` | shuffled-input learner — must fail (content, not width) | 5 |
-| `forager-f4` (hand forager, body eye + body motor; WORLD_CARD J12 (2′) 20/20, 7.53 meals/life at d 0.75 — on the row128 eye; no 16-ray body-frame forager row exists, `OPEN:` a ceiling on the race's own eye) | ceiling — **must pass**, else VOID | 3 |
+| `forager-f4` (hand forager, body eye + body motor; WORLD_CARD J12 (2′) 20/20, 7.53 meals/life at d 0.75 — on the row128 eye; on the row128 eye. bins16 row, J31 (b) 12-05 `j31_bins_ceiling` (pilot, box): the bins forager in S2-B's world, seeds 4201–4203 × 3 lives, 29.4 floor meals a life / 3.27 per 1k decisions, 9/9 lives to the cap; shuffled-bins twin 1.0 a life, 3/3 starve. ANSWERED — see freeze sheet S3) | ceiling — **must pass**, else VOID | 3 |
 
 **Death observation, every arm (ruling 138).** Every arm's world passes
 `terminal_obs="dying"`: the death step carries the dying body's needs and

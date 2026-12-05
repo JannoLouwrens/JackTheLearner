@@ -29,7 +29,7 @@ pre-registration is frozen before the first run, so it goes with LAUNCH);
 | S19 | the test | **permutation on per-run late meals/life (α 0.025 a look); Boschloo on eating counts beside** | J32's 20/20 pins Boschloo at its ceiling on B | Boschloo primary: A vs B unjudgeable if both eat 21/21 | **B-READ** |
 | S21 | a run with no late life | **reader REFUSES it by name** | cannot happen at the 9k life cap (J32 134–174 lives/run) | none unless the cap moves | **B-READ** |
 | S5 | "holds the dark" | **gap over keep-heading > 0.20 in ≥ 15/21 runs, D ≤ 32** | J34's judged gap; mirrors J32's ≥ 15/20 | D32 gap sd 0.43 → expected noisy, said now | B-READ (memory row; S2-B carries the score) |
-| S3 | ceiling on the race's eye | **sighted B itself (20/20 on this cell)**; forager-f4 struck | f4 lives on the row128 eye; J31 (b)'s box row prints a hand-forager ceiling on bins16 beside it | a ceiling that cannot fail lets a broken world pass | B-READ (no kernel) |
+| S3 | ceiling on the race's eye | **sighted B itself (20/20 on this cell)**; forager-f4 struck | f4 lives on the row128 eye. J31 (b) box row (`j31_bins_ceiling`, 12-05, pilot): hand forager on bins16 in S2-B's world, seeds 4201–4203 × 3 lives: **29.4 floor meals a life, 3.27 / 1k decisions**, 9/9 lives reach the 9k cap; must-fail shuffled-bins twin 1.0 a life (0.28 / 1k), 3/3 starve — food is findable from this eye in this world | a ceiling that cannot fail lets a broken world pass | B-READ (no kernel) |
 | S2 | A's n, T, size | **A2-off as reproduced, n 21, T 1M — priced from J37's timing cell (home after J41)**; else A plays the battery and memory rows only | A's 1M price on a T4 in his world is unmeasured (box 13.7 dec/s CPU is no GPU price) | wrong size: 7–33 quota-weeks spent on an unreproduced A | OTHER (A) |
 | S7 | B-mem core | **GRU, ratio 0.25, chunk 128/32 if J42's B-7d REPRODUCES; else LSTM-128 chunk 64/32** | ruling 174: chunk 64 trains ≤ 31 steps of memory, the race's D is 32/64 | the race reads "memory does not help" by construction | OTHER (B-mem) |
 | S17 | B-mem's size | **from J42 (≈ 33 box core-h a GRU@0.25 life) + S17's T4 kernel (waiter 427743)** | unpriced on Kaggle; 107 core-h a life as built (≈ 2,240 for 21) | 21 lives as built ≈ 19 days on 5 seats | OTHER (B-mem) |
@@ -54,3 +54,12 @@ A, B-mem and the battery (12 lines: S2, S6–S8, S12–S17, S22, S23) wait on J3
 
 Conflicts: S7 and S17 are one choice (core + ratio set the price), read together.
 No line was found with no defensible default.
+
+## (c) What B's launch costs (J31 (c), 12-05)
+`j24_launch --variant stage2`: 9 units (8 × 3 cells + 1 × 2: S2-B 3001–3021,
+then S2-F-blind 3001–3005), 1M decisions a cell. Launcher price ≈ 114 kernel-h.
+Cross-check from the eye race's measured units (same world, 500k, 3 cells):
+push→home 6.6–7.5 h (units 1, 2, 17, 18) → 1M ≈ 13–15 h a unit (two 12-h
+sessions, carried) → ≈ 121 kernel-h. Seats: **5 seats → 2 waves ≈ 28 h
+(≈ 1.2 days); 3 seats → 3 waves ≈ 42 h (≈ 1.8 days).** Kaggle CPU, free.
+
