@@ -56,6 +56,34 @@ def test_mutant_ignoring_dones_is_caught():
     assert got[0] == 50_000 and got[0] not in ends   # the check in test 1 fails it
 
 
+def _drive_chunked(cb, T, ends, chunk):
+    """As a chain learns: one learn() (so one _on_training_start) per chunk,
+    the model (and its param_resets) carried between them."""
+    model = types.SimpleNamespace(param_resets=None)
+    cb.model = model
+    for c0 in range(0, T, chunk):
+        cb._on_training_start()
+        for n in range(c0 + 1, min(c0 + chunk, T) + 1):
+            cb.num_timesteps = n
+            cb.locals = {"dones": np.array([n in ends])}
+            cb._on_step()
+    return model.param_resets
+
+
+def test_chunked_learn_equals_one_learn():
+    """12-05 (J43 iii): j24_chain calls learn() every 20k decisions; the old
+    callback restarted its mark at 50k each call and wiped in every chunk."""
+    ends = set(range(9000, 300_001, 9000))
+    one = _drive(pb.life_resets_callback(50_000), 300_000, ends)
+    for chunk in (20_000, 7_000, 50_000):
+        assert _drive_chunked(pb.life_resets_callback(50_000), 300_000, ends, chunk) == one, chunk
+    # a fresh callback over a carried model (new kernel) continues, not restarts
+    cb = pb.life_resets_callback(50_000)
+    cb.model = types.SimpleNamespace(param_resets=[54_000, 108_000])
+    cb._on_training_start()
+    assert cb._next == 150_000
+
+
 def test_run_b_refuses_both_reset_arms():
     import inspect
     src = inspect.getsource(pb.run_b)

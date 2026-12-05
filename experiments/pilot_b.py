@@ -497,9 +497,14 @@ def life_resets_callback(every: int):
 
     class _LifeResets(BaseCallback):
         def _on_training_start(self):
+            # Called on EVERY learn(): a chain learns in 20k chunks and carries
+            # the model across kernels, so the next mark is derived from the
+            # resets already on the model, never restarted at `every` (12-05:
+            # a restart fired a wipe in every chunk after 50k).
             if self.model.param_resets is None:
                 self.model.param_resets = []
-            self._next = int(every)
+            last = max((int(x) for x in self.model.param_resets), default=0)
+            self._next = (last // int(every) + 1) * int(every)
 
         def _on_step(self):
             n = self.num_timesteps
