@@ -4664,3 +4664,8 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Found and fixed a real bug before any seed: P2's life-reset callback restarted its 50k mark on every `learn()`; chains learn in 20k chunks, so P2 would have wiped ~12 times in 300k instead of ~5 — the arm would have been raced as something it is not. Chunked == one-shot test; old-restart mutant fails at chunk 20000.
 - Tests: r2 arms 5/5, life resets 5/5, C5 4/4, r2 chain identity + tamper (4m27 box, 1 core), j24_launch ALL PASS. No seed lived, no ledger.
 - Served philosophy 4 (an arm that silently wiped every chunk would have been a faked contender) and 1 (the keep-learning race is now launchable once frozen).
+
+## 2026-12-05 09:55 · JACK · J41/J38 checks + Next-up 1 (short slot)
+- J41: walk_s12/stand_s10 still out (left Kaggle's queue 08:22Z/08:59Z), waiter 427552 alive — nothing to read. J38: units 3 and 7 home whole (no `ERROR rc`) → 14/19 + unit 110 running. J42: seed 100 at 2.2 core-h, running. J43: freeze intent stands 11:15Z — not yet.
+- Next-up 1: `t201_mjx.md` now holds every term of T2.01's HumanoidWalk row except E (task, seeds 0–2, lr-0 twin, pooled 384-episode random baseline with its missing-line rule, unchanged 5σ + all-seeds bar, deps → W-1, command, price 4.1–8.3 T4-h by K). Still DRAFT; the pilot's read is now one number and a stamp.
+- Served philosophy 4 (the random baseline and the bar are written before the number that judges them exists) and 3.

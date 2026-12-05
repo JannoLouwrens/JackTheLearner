@@ -4,6 +4,31 @@
 Not frozen; a sitting freezes or returns it. Nothing is built or launched on it. `T2.01` stays
 parked behind this text (ORDERS "Parked or closed").
 
+## Filled for the freeze per ruling 165 — everything but E (12-05 09:55 UTC, JACK, ORDERS Next-up 1)
+
+Ruling 165 closed OPEN 1, 4 and 5 and moved OPEN 2/3 to J41's pilot (`t201_pilot.md`, FROZEN
+`ed8b76e3`). The row below is complete except **E**, the one number the pilot's read sets; the
+freeze is then "write E, stamp FROZEN" and nothing else. Where this section and the older text
+below disagree, this section is the registration.
+
+| Term | Value |
+|---|---|
+| Task (OPEN 1, ruled 165) | **Playground `HumanoidWalk`** (playground 0.2.0 base config, no per-env override), not Stand, not Gym Humanoid, not his body. A pass reads "a standard humanoid walks", never "his body". |
+| Trainer / backend | `brax.training.agents.ppo.train` on MJX, pinned triple `52d4a1a7` — the path Row W-1 REPRODUCES on; Kaggle 2 × T4, one session a seed. |
+| Seeds | **0, 1, 2** (never the pilot's 10–12). |
+| Control (OPEN 4) | **lr-0 twin on seed 0** (`--lr 0`), same steps; must NOT clear the bar, else VOID. Its final eval printed beside (W-1's finding). |
+| Steps (OPEN 2) | **E = 88,473,600 + K × 9,830,400 true steps, K ∈ 0..9 — K set by J41's read** (smallest pilot eval point with z ≥ 7.5); not chosen here. |
+| Random baseline | the guarded RANDOM rollout `w1_walker` already runs after training: 128 episodes of uniform actions in [-1, 1], same env and episode length. **Random mean / std = the three row seeds' RANDOM lines pooled (n 384, std ddof 1)**; the twin's RANDOM line is printed, not pooled. A seed whose RANDOM line is missing or `RANDOM_ERR` → pooled over the rest; all three missing → VOID (no baseline). |
+| Trained score a seed | the deterministic eval at E (the last eval point of the run). |
+| Bar (unchanged) | σ = max(std ddof 1 of the 3 seeds' scores, random std); **PASS iff mean − random mean ≥ 5 σ AND every seed > random mean**. The pilot's 7.5 is the pilot's margin for choosing E, not this row's bar. |
+| Dependencies (OPEN 5, ruled 165) | `T2.00`, `T1.14`, `T0.09` (old torch pipeline) **replaced by "Row W-1 REPRODUCES"** (`KNOWN_ANSWERS.md`). |
+| Command | `w1_walker --t201-epochs K --venue kaggle` (+ `--lr 0` for the twin); files `t201_HumanoidWalk_s{S}[_lr0]_e{K}.json`; refused while this file is not FROZEN; `w1_walker check` each before the read. |
+| Price (inferred from the pilot's metered rate) | a ×2 pilot session (176.9M) cost 2.06–2.08 T4-h → ≈ 1.17 T4-h per 100M true steps → **4 sessions ≈ 4.1 T4-h at K 0 … 8.3 T4-h at K 9.** |
+
+Branches unchanged from the end of this file, plus: J41 reads NOT JUDGEABLE (no E reaches 7.5) →
+this file is not frozen; "PPO-HumanoidWalk is NOT JUDGEABLE at free-compute size" is written here
+and the next sitting weighs §4's one-world learners.
+
 ## Why
 
 `T2.01` ("Locomotion beats a random policy") is a settled FAIL twice (11.16 GPU-h, 2 verdicts;
