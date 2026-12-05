@@ -2734,21 +2734,21 @@
         "W.1": 21.77,
         "W0.PL": 104.49,
         "detached:a_pilot_w49.log": 0.03,
-        "detached:a_pilot_w49_v2.log": 20.02,
-        "detached:chain_er1.log": 797.23,
+        "detached:a_pilot_w49_v2.log": 51.64,
+        "detached:chain_er1.log": 828.52,
         "detached:chain_er110.log": 657.64,
-        "detached:chain_er2.log": 809.9,
-        "detached:chain_er3.log": 800.65,
-        "detached:chain_er4.log": 800.17,
+        "detached:chain_er2.log": 843.13,
+        "detached:chain_er3.log": 908.09,
+        "detached:chain_er4.log": 834.59,
         "detached:chain_er5.log": 983.23,
-        "detached:run.log": 19148.78,
+        "detached:run.log": 20948.84,
         "detached:s17_w49.log": 3.44,
-        "detached:s17_w49_v2.log": 34.23,
+        "detached:s17_w49_v2.log": 35.71,
         "detached:w49.log": 373.92,
-        "detached:w49_v2.log": 3381.81,
+        "detached:w49_v2.log": 3414.73,
         "detached:waiter.log": 52.98
       },
-      "used_s": 31115.72
+      "used_s": 33188.18
     }
   },
   "last_child_s": {
