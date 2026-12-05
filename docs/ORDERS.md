@@ -308,6 +308,10 @@ clean log is silent; mutant (grep removed) caught. Run it live: it must
 name unit 10's two cells until unit 110 is home.
 serves: philosophy 4, 5.
 **done when:** the planted test passes and the live line is quoted in a state line.
+state: **DONE `12111b6a`** (12-05). `idle_skip.py check` prints, every jack slot:
+`CHAIN-LOST /data/jack-logs/j38/race/chains/chain_er3.log H-bins16_s3210` and `… T-randlit_s3204`
+— silent once unit 110 logs a good line for each. Planted 13/13, grep-removed mutant caught.
+Print-only (does not force a slot to run). Offset: −41 comment lines in ladder_loop.sh.
 
 ### S30 — Two small truths: the skip commit's message, and the 5.85 GPU-h the meter never saw
 part: (machine — card line 4) · stage: — · step: —

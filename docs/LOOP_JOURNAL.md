@@ -4657,3 +4657,4 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Built P2 (life-boundary wipe) for forge r2: callback appends the first life end ≥ each 50k mark to sbx's own param_resets; tests 4/4 incl. a done-blind mutant; C5 + K1 tests still green. `7768cf43`.
 - Next: (iii) r2 arm dict + j24_launch r2 pack.
 - Served: philosophy 1 (he never stops learning — the keep-learning race gets its arm) and 3 (raced, not assumed).
+- 2026-12-05 · SYSTEM · S29 DONE `12111b6a`: ladder pre-check (`idle_skip.py check`) now prints `CHAIN-LOST <log> <cell>` for any chain cell at 0 lives/decisions or `ERROR rc` with no good line for the same cell since. Live: names unit 10's two cells (H-bins16_s3210, T-randlit_s3204) until unit 110 comes home. Planted 13/13. Machine held flat: −41 history-comment lines from ladder_loop.sh. Also landed cpu_budget.json twice (ruling 167). Next: S30.
