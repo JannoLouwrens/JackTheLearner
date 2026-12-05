@@ -85,7 +85,23 @@ VARIANTS = {
     "stage2mem": {"prereg": "docs/research/prereg/stage2_a_vs_b.md", "arms": ("S2-Bmem",),
                   "out": Path("/data/jack-logs/stage2mem/chains"), "tag": "s2m",
                   "timing": Path("/data/jack-logs/j31/memtime/timing_kernel.json")},
+    # J43 forge r2 DRAFT (experiments/forge/drafts/r2_spec.json): rung S's 27 cells
+    # (pilot_b2.r2_cells: 5 arms x 1451-1455 + the lr-0 twin on 1451-1452, seed-
+    # major, every unit mixed) 3 a kernel -> 9 UNITS, 300k. The "prereg" is the
+    # round's spec in rounds/r2/ — it does not exist there until the freeze moves
+    # it (forge: the commit IS the freeze) and its status must begin "FROZEN",
+    # so every job refuses before then.
+    "r2": {"prereg": "experiments/forge/rounds/r2/spec.json", "arms": jc.R2_ONLY,
+           "out": Path("/data/jack-logs/forge/r2/chains"), "tag": "r2",
+           "timing": Path("/data/jack-logs/pilot_b20/timing_kernel.json")},
 }
+
+
+def r2_pack() -> dict:
+    """{unit: [(arm, seed), ...]} — pilot_b2.r2_cells() three a unit -> 9 units."""
+    from experiments.pilot_b2 import r2_cells
+    flat = r2_cells()
+    return {i // 3 + 1: flat[i:i + 3] for i in range(0, len(flat), 3)}
 
 
 def b20_pack() -> dict:
@@ -178,6 +194,10 @@ def set_variant(name: str) -> None:
         from experiments.pilot_b2 import S2_T
         PACK, RUN_T = s2m_pack(), S2_T
         SEEDS = tuple(sorted(PACK))
+    elif name == "r2":
+        from experiments.pilot_b2 import R2_T
+        PACK, RUN_T = r2_pack(), R2_T
+        SEEDS = tuple(sorted(PACK))
     elif name == "memfloor":
         from experiments.pilot_b2 import MF_SEEDS, MF_T
         PACK, RUN_T, SEEDS = None, MF_T, MF_SEEDS
@@ -209,6 +229,12 @@ def frozen(text: bytes | None) -> bool:
     """The prereg's STATUS line (first one) begins `**STATUS: FROZEN`."""
     if not text:
         return False
+    if text.lstrip().startswith(b"{"):   # a forge round spec (r2): its "status"
+        try:
+            spec = json.loads(text)
+        except ValueError:
+            return False
+        return isinstance(spec, dict) and str(spec.get("status", "")).startswith("FROZEN")
     for line in text.decode().splitlines():
         if line.startswith("**STATUS:"):
             return line.startswith("**STATUS: FROZEN")

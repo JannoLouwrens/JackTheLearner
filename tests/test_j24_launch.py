@@ -621,6 +621,38 @@ def test_race_relaunch_unit_110_reruns_unit_10s_lost_cells_once():
     assert jl.RELAUNCH == {} and refused(lambda: jl.cells(110))
 
 
+def test_r2_variant_packs_27_cells_at_300k_and_refuses_until_the_spec_is_frozen():
+    """J43 forge r2 (iii): 9 mixed units at 300k; the 'prereg' is the round's
+    spec in rounds/r2/ (absent until the freeze moves it there); a spec whose
+    status is DRAFT, a moved-but-unstamped one, or a malformed one refuses."""
+    import json as _json
+    from experiments import pilot_b2 as p2
+    try:
+        jl.set_variant("r2")
+        assert jl.PREREG == "experiments/forge/rounds/r2/spec.json"
+        assert jl.RUN_T == p2.R2_T == 300_000 and jl.SEEDS == tuple(range(1, 10))
+        flat = [c for u in jl.SEEDS for c in jl.cells(u)]
+        assert flat == p2.r2_cells() and all(len(jl.cells(u)) == 3 for u in jl.SEEDS)
+        assert all(a in jc.R2_ONLY for a, _ in flat)
+        assert jl.prereg_at(HEAD) is None or jl.frozen(jl.prereg_at(HEAD)), \
+            "r2's spec sits in rounds/ only frozen"
+        draft = open(REPO / "experiments/forge/drafts/r2_spec.json", "rb").read()
+        assert not jl.frozen(draft), "the draft spec must not pass the guard"
+        assert refused(lambda: with_prereg(draft, lambda: jl.job_body(1, HEAD)))
+        assert refused(lambda: with_prereg(None, lambda: jl.job_body(1, HEAD)))
+        assert not jl.frozen(b"{not json")
+        assert not jl.frozen(_json.dumps({"round": "r2"}).encode()), "no status = not frozen"
+        stamped = _json.loads(draft)
+        stamped["status"] = "FROZEN 2026-12-05 (planted)"
+        b = with_prereg(_json.dumps(stamped).encode(), lambda: jl.job_body(1, HEAD))
+        ast.parse(b)
+        assert repr(jl.cells(1)) in b and "'r2'" in b and "300000" in b
+        assert jl.frozen(FROZEN) and not jl.frozen(DRAFT), "markdown preregs unchanged"
+    finally:
+        jl.set_variant("j24")
+    assert jl.PREREG == "docs/research/prereg/eye_bins16.md" and jl.PACK is None
+
+
 if __name__ == "__main__":
     for k, v in list(globals().items()):
         if k.startswith("test_"):

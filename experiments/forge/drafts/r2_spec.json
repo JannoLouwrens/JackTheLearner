@@ -69,7 +69,7 @@
     ],
     "timing": "first life end >= each mark"
    },
-   "ready": "BUILT 12-05: pilot_b.life_resets_callback(50000) via run_b(life_reset_every=50000) appends the step of the first life end (env done: death or cap) >= each mark to sbx's own param_resets (same reset path as K1); tests/test_life_resets_p2.py 4/4 (only at life ends, one reset per spanned mark, 5 at 300k with 9k lives = K1's count, done-blind mutant caught). Arm dict BUILT 12-05: pilot_b2.PILOT_R2_ARMS['R2-P2'] (base minus param_resets, life_reset_every 50000), run_pilot_cell forwards it; tests/test_pilot_r2_arms.py 5/5 (forwarding-blind mutant caught). STILL OWED: the j24_launch r2 pack."
+   "ready": "BUILT 12-05: pilot_b.life_resets_callback(50000) via run_b(life_reset_every=50000) appends the step of the first life end (env done: death or cap) >= each mark to sbx's own param_resets (same reset path as K1); tests/test_life_resets_p2.py 4/4 (only at life ends, one reset per spanned mark, 5 at 300k with 9k lives = K1's count, done-blind mutant caught). Arm dict BUILT 12-05: pilot_b2.PILOT_R2_ARMS['R2-P2'] (base minus param_resets, life_reset_every 50000), run_pilot_cell forwards it; tests/test_pilot_r2_arms.py 5/5 (forwarding-blind mutant caught). Chain + launcher BUILT 12-05: j24_chain carries R2_ONLY (C5 knobs, P2 callback per chunk, life_resets_at checked on carry; tests/test_r2_chain.py identity + tamper) and j24_launch --variant r2 (9 units, refuses unless rounds/r2/spec.json status begins FROZEN)."
   },
   {
    "id": "P6",
