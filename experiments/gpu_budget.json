@@ -2159,6 +2159,370 @@
       "hours": 10.4908,
       "ok": false,
       "week": "2026-W48"
+    },
+    "jannolouwrens/jack-ladder-1796281719": {
+      "backend": "kaggle",
+      "hours": 0.4562,
+      "ok": true,
+      "week": "2026-W48",
+      "note": "merged 12-05 from /data/wt/jack-w1, pre-S24"
+    },
+    "jannolouwrens/jack-ladder-1796281740": {
+      "backend": "kaggle",
+      "hours": 0.5195,
+      "ok": true,
+      "week": "2026-W48",
+      "note": "merged 12-05 from /data/wt/jack-w1, pre-S24"
+    },
+    "jannolouwrens/jack-ladder-1796281785": {
+      "backend": "kaggle",
+      "hours": 0.0,
+      "ok": false,
+      "week": "2026-W48",
+      "note": "merged 12-05 from /data/wt/jack-w1, pre-S24"
+    },
+    "jannolouwrens/jack-ladder-1796281820": {
+      "backend": "kaggle",
+      "hours": 0.0,
+      "ok": false,
+      "week": "2026-W48",
+      "note": "merged 12-05 from /data/wt/jack-w1, pre-S24"
+    },
+    "jannolouwrens/jack-ladder-1796281855": {
+      "backend": "kaggle",
+      "hours": 0.0,
+      "ok": false,
+      "week": "2026-W48",
+      "note": "merged 12-05 from /data/wt/jack-w1, pre-S24"
+    },
+    "jannolouwrens/jack-ladder-1796281928": {
+      "backend": "kaggle",
+      "hours": 0.0,
+      "ok": false,
+      "week": "2026-W48",
+      "note": "merged 12-05 from /data/wt/jack-w1, pre-S24"
+    },
+    "jannolouwrens/jack-ladder-1796282535": {
+      "backend": "kaggle",
+      "hours": 0.0,
+      "ok": false,
+      "week": "2026-W48",
+      "note": "merged 12-05 from /data/wt/jack-w1, pre-S24"
+    },
+    "jannolouwrens/jack-ladder-1796283143": {
+      "backend": "kaggle",
+      "hours": 0.0,
+      "ok": false,
+      "week": "2026-W48",
+      "note": "merged 12-05 from /data/wt/jack-w1, pre-S24"
+    },
+    "jannolouwrens/jack-ladder-1796283751": {
+      "backend": "kaggle",
+      "hours": 0.4737,
+      "ok": true,
+      "week": "2026-W48",
+      "note": "merged 12-05 from /data/wt/jack-w1, pre-S24"
+    },
+    "ladder-1796281787": {
+      "backend": "colab",
+      "hours": 0.9944,
+      "ok": true,
+      "week": "2026-W48",
+      "note": "merged 12-05 from /data/wt/jack-w1, pre-S24"
+    },
+    "jannolouwrens/jack-ladder-1796285469": {
+      "backend": "kaggle",
+      "hours": 0.0,
+      "ok": false,
+      "week": "2026-W48",
+      "note": "merged 12-05 from /data/wt/jack-w1b, pre-S24"
+    },
+    "jannolouwrens/jack-ladder-1796285774": {
+      "backend": "kaggle",
+      "hours": 0.0,
+      "ok": false,
+      "week": "2026-W48",
+      "note": "merged 12-05 from /data/wt/jack-w1b, pre-S24"
+    },
+    "jannolouwrens/jack-ladder-1796286079": {
+      "backend": "kaggle",
+      "hours": 0.0,
+      "ok": false,
+      "week": "2026-W48",
+      "note": "merged 12-05 from /data/wt/jack-w1b, pre-S24"
+    },
+    "jannolouwrens/jack-ladder-1796286384": {
+      "backend": "kaggle",
+      "hours": 0.0,
+      "ok": false,
+      "week": "2026-W48",
+      "note": "merged 12-05 from /data/wt/jack-w1b, pre-S24"
+    },
+    "jannolouwrens/jack-ladder-1796286689": {
+      "backend": "kaggle",
+      "hours": 0.0,
+      "ok": false,
+      "week": "2026-W48",
+      "note": "merged 12-05 from /data/wt/jack-w1b, pre-S24"
+    },
+    "jannolouwrens/jack-ladder-1796286994": {
+      "backend": "kaggle",
+      "hours": 0.0,
+      "ok": false,
+      "week": "2026-W48",
+      "note": "merged 12-05 from /data/wt/jack-w1b, pre-S24"
+    },
+    "jannolouwrens/jack-ladder-1796287300": {
+      "backend": "kaggle",
+      "hours": 0.0,
+      "ok": false,
+      "week": "2026-W48",
+      "note": "merged 12-05 from /data/wt/jack-w1b, pre-S24"
+    },
+    "jannolouwrens/jack-ladder-1796287605": {
+      "backend": "kaggle",
+      "hours": 0.0,
+      "ok": false,
+      "week": "2026-W48",
+      "note": "merged 12-05 from /data/wt/jack-w1b, pre-S24"
+    },
+    "jannolouwrens/jack-ladder-1796287910": {
+      "backend": "kaggle",
+      "hours": 0.0,
+      "ok": false,
+      "week": "2026-W48",
+      "note": "merged 12-05 from /data/wt/jack-w1b, pre-S24"
+    },
+    "jannolouwrens/jack-ladder-1796288215": {
+      "backend": "kaggle",
+      "hours": 0.0,
+      "ok": false,
+      "week": "2026-W48",
+      "note": "merged 12-05 from /data/wt/jack-w1b, pre-S24"
+    },
+    "jannolouwrens/jack-ladder-1796288520": {
+      "backend": "kaggle",
+      "hours": 0.0,
+      "ok": false,
+      "week": "2026-W48",
+      "note": "merged 12-05 from /data/wt/jack-w1b, pre-S24"
+    },
+    "jannolouwrens/jack-ladder-1796288825": {
+      "backend": "kaggle",
+      "hours": 0.0,
+      "ok": false,
+      "week": "2026-W48",
+      "note": "merged 12-05 from /data/wt/jack-w1b, pre-S24"
+    },
+    "jannolouwrens/jack-ladder-1796289131": {
+      "backend": "kaggle",
+      "hours": 0.0,
+      "ok": false,
+      "week": "2026-W48",
+      "note": "merged 12-05 from /data/wt/jack-w1b, pre-S24"
+    },
+    "jannolouwrens/jack-ladder-1796289436": {
+      "backend": "kaggle",
+      "hours": 0.0,
+      "ok": false,
+      "week": "2026-W48",
+      "note": "merged 12-05 from /data/wt/jack-w1b, pre-S24"
+    },
+    "jannolouwrens/jack-ladder-1796289741": {
+      "backend": "kaggle",
+      "hours": 0.0,
+      "ok": false,
+      "week": "2026-W48",
+      "note": "merged 12-05 from /data/wt/jack-w1b, pre-S24"
+    },
+    "jannolouwrens/jack-ladder-1796290046": {
+      "backend": "kaggle",
+      "hours": 0.0,
+      "ok": false,
+      "week": "2026-W48",
+      "note": "merged 12-05 from /data/wt/jack-w1b, pre-S24"
+    },
+    "jannolouwrens/jack-ladder-1796290352": {
+      "backend": "kaggle",
+      "hours": 0.0,
+      "ok": false,
+      "week": "2026-W48",
+      "note": "merged 12-05 from /data/wt/jack-w1b, pre-S24"
+    },
+    "jannolouwrens/jack-ladder-1796290657": {
+      "backend": "kaggle",
+      "hours": 0.0,
+      "ok": false,
+      "week": "2026-W48",
+      "note": "merged 12-05 from /data/wt/jack-w1b, pre-S24"
+    },
+    "jannolouwrens/jack-ladder-1796290962": {
+      "backend": "kaggle",
+      "hours": 0.0,
+      "ok": false,
+      "week": "2026-W48",
+      "note": "merged 12-05 from /data/wt/jack-w1b, pre-S24"
+    },
+    "jannolouwrens/jack-ladder-1796291267": {
+      "backend": "kaggle",
+      "hours": 0.0,
+      "ok": false,
+      "week": "2026-W48",
+      "note": "merged 12-05 from /data/wt/jack-w1b, pre-S24"
+    },
+    "jannolouwrens/jack-ladder-1796291572": {
+      "backend": "kaggle",
+      "hours": 0.0,
+      "ok": false,
+      "week": "2026-W48",
+      "note": "merged 12-05 from /data/wt/jack-w1b, pre-S24"
+    },
+    "jannolouwrens/jack-ladder-1796291877": {
+      "backend": "kaggle",
+      "hours": 0.0,
+      "ok": false,
+      "week": "2026-W48",
+      "note": "merged 12-05 from /data/wt/jack-w1b, pre-S24"
+    },
+    "jannolouwrens/jack-ladder-1796292183": {
+      "backend": "kaggle",
+      "hours": 0.0,
+      "ok": false,
+      "week": "2026-W48",
+      "note": "merged 12-05 from /data/wt/jack-w1b, pre-S24"
+    },
+    "jannolouwrens/jack-ladder-1796292488": {
+      "backend": "kaggle",
+      "hours": 0.0,
+      "ok": false,
+      "week": "2026-W48",
+      "note": "merged 12-05 from /data/wt/jack-w1b, pre-S24"
+    },
+    "jannolouwrens/jack-ladder-1796292793": {
+      "backend": "kaggle",
+      "hours": 0.0,
+      "ok": false,
+      "week": "2026-W48",
+      "note": "merged 12-05 from /data/wt/jack-w1b, pre-S24"
+    },
+    "jannolouwrens/jack-ladder-1796293098": {
+      "backend": "kaggle",
+      "hours": 0.0,
+      "ok": false,
+      "week": "2026-W48",
+      "note": "merged 12-05 from /data/wt/jack-w1b, pre-S24"
+    },
+    "jannolouwrens/jack-ladder-1796293403": {
+      "backend": "kaggle",
+      "hours": 0.0,
+      "ok": false,
+      "week": "2026-W48",
+      "note": "merged 12-05 from /data/wt/jack-w1b, pre-S24"
+    },
+    "jannolouwrens/jack-ladder-1796293709": {
+      "backend": "kaggle",
+      "hours": 0.2173,
+      "ok": false,
+      "week": "2026-W48",
+      "note": "merged 12-05 from /data/wt/jack-w1b, pre-S24"
+    },
+    "jannolouwrens/jack-ladder-1796293869": {
+      "backend": "kaggle",
+      "hours": 0.0,
+      "ok": false,
+      "week": "2026-W48",
+      "note": "merged 12-05 from /data/wt/jack-w1b, pre-S24"
+    },
+    "jannolouwrens/jack-ladder-1796294308": {
+      "backend": "kaggle",
+      "hours": 0.0,
+      "ok": false,
+      "week": "2026-W48",
+      "note": "merged 12-05 from /data/wt/jack-w1b, pre-S24"
+    },
+    "jannolouwrens/jack-ladder-1796294617": {
+      "backend": "kaggle",
+      "hours": 0.0,
+      "ok": false,
+      "week": "2026-W48",
+      "note": "merged 12-05 from /data/wt/jack-w1b, pre-S24"
+    },
+    "jannolouwrens/jack-ladder-1796294924": {
+      "backend": "kaggle",
+      "hours": 0.0,
+      "ok": false,
+      "week": "2026-W48",
+      "note": "merged 12-05 from /data/wt/jack-w1b, pre-S24"
+    },
+    "jannolouwrens/jack-ladder-1796295360": {
+      "backend": "kaggle",
+      "hours": 0.0,
+      "ok": false,
+      "week": "2026-W48",
+      "note": "merged 12-05 from /data/wt/jack-w1b, pre-S24"
+    },
+    "jannolouwrens/jack-ladder-1796295667": {
+      "backend": "kaggle",
+      "hours": 0.0,
+      "ok": false,
+      "week": "2026-W48",
+      "note": "merged 12-05 from /data/wt/jack-w1b, pre-S24"
+    },
+    "jannolouwrens/jack-ladder-1796295976": {
+      "backend": "kaggle",
+      "hours": 0.0,
+      "ok": false,
+      "week": "2026-W48",
+      "note": "merged 12-05 from /data/wt/jack-w1b, pre-S24"
+    },
+    "jannolouwrens/jack-ladder-1796296409": {
+      "backend": "kaggle",
+      "hours": 0.0,
+      "ok": false,
+      "week": "2026-W48",
+      "note": "merged 12-05 from /data/wt/jack-w1b, pre-S24"
+    },
+    "jannolouwrens/jack-ladder-1796296717": {
+      "backend": "kaggle",
+      "hours": 3.016,
+      "ok": false,
+      "week": "2026-W48",
+      "note": "merged 12-05 from /data/wt/jack-w1b, pre-S24"
+    },
+    "ladder-1796293873": {
+      "backend": "colab",
+      "hours": 0.036,
+      "ok": false,
+      "week": "2026-W48",
+      "note": "merged 12-05 from /data/wt/jack-w1b, pre-S24"
+    },
+    "ladder-1796294927": {
+      "backend": "colab",
+      "hours": 0.0357,
+      "ok": false,
+      "week": "2026-W48",
+      "note": "merged 12-05 from /data/wt/jack-w1b, pre-S24"
+    },
+    "ladder-1796295978": {
+      "backend": "colab",
+      "hours": 0.0351,
+      "ok": false,
+      "week": "2026-W48",
+      "note": "merged 12-05 from /data/wt/jack-w1b, pre-S24"
+    },
+    "ladder-1796307918": {
+      "backend": "colab",
+      "hours": 0.0351,
+      "ok": false,
+      "week": "2026-W48",
+      "note": "merged 12-05 from /data/wt/jack-w1b, pre-S24"
+    },
+    "ladder-1795598682": {
+      "backend": "colab",
+      "hours": 0.0353,
+      "ok": false,
+      "week": "2026-W47",
+      "note": "merged 12-05 from /data/wt/jack-kws2, pre-S24"
     }
   },
   "full_weeks": {
@@ -2571,14 +2935,15 @@
     },
     "2026-W47": {
       "colab": 10.725,
-      "colab_failed": 0.1898,
+      "colab_failed": 0.2251,
       "kaggle": 28.2134,
       "kaggle_failed": 0.1687
     },
     "2026-W48": {
-      "colab_failed": 10.4908,
-      "kaggle": 27.6816,
-      "kaggle_failed": 0.0
+      "colab_failed": 10.6327,
+      "kaggle": 29.131,
+      "kaggle_failed": 3.2333,
+      "colab": 0.9944
     },
     "2026-W49": {
       "kaggle": 10.1463,

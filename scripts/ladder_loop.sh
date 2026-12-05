@@ -168,15 +168,20 @@ old = subprocess.run(["git", "show", "HEAD:experiments/ledger.json"],
 old = (json.loads(old) if old else {}).get("results", {})
 new = json.load(open("experiments/ledger.json")).get("results", {})
 changed = {k for k in new if new.get(k) != old.get(k)} | {k for k in old if k not in new}
-print(" ".join(sorted(changed)) or "unknown")
+print(" ".join(sorted(changed)))
 PY
 )
 # shellcheck disable=SC2086
   git add $HARVEST_PATHS 2>/dev/null || return 0
   # The pathspec is load-bearing: without it a killed iteration's pre-staged files ride along.
   # shellcheck disable=SC2086
-  if git commit -q -m "pace-skip bookkeeping: detached-run ledger row(s) [${ROWS:-unknown}] + GPU/CPU receipts committed while the builder was pace-gated (27th audit B3, 29th audit B4). Mechanical commit from ladder_loop.sh; the next unskipped iteration owes the harvest write-up. Only the harvest RUNNER_OUTPUTS staged." -- $HARVEST_PATHS 2>/dev/null; then
-    say "bookkeeping: committed detached ledger row(s) [${ROWS:-unknown}] during pace skip"
+  # S30: the message names what is staged and WHY the slot skipped — it said
+  # "ledger row(s) [unknown] ... pace-gated" on every idle skip (OVERSIGHT F3).
+  # shellcheck disable=SC2086
+  FILES=$(git diff --cached --name-only HEAD -- $HARVEST_PATHS 2>/dev/null | xargs -r -n1 basename | tr '\n' ' ')
+  # shellcheck disable=SC2086
+  if git commit -q -m "skip bookkeeping (${1:-unknown reason}): ${FILES% }${ROWS:+; ledger row(s) changed: ${ROWS}}. Mechanical commit from ladder_loop.sh, harvest paths only." -- $HARVEST_PATHS 2>/dev/null; then
+    say "bookkeeping: committed ${FILES% }${ROWS:+ (rows ${ROWS})} — ${1:-unknown reason}"
     git push -q 2>/dev/null && say "bookkeeping: pushed" || say "bookkeeping: push failed — next iteration retries"
   else
     say "bookkeeping: commit failed — left for the next iteration"
@@ -186,14 +191,14 @@ PY
 # notice_exited_dispatches lives in scripts/lib_procwatch.sh beside its prune.
 
 # ...and spread what is left across the week. Builder only (~82% of organ runs).
-pace_gate say builder || { harvest_bookkeeping; notice_exited_dispatches; exit 0; }
+pace_gate say builder || { harvest_bookkeeping "pace-gated"; notice_exited_dispatches; exit 0; }
 # S16 / ruling 97: a jack slot with nothing to do exits before a model starts.
 # scripts/idle_skip.py reads Kaggle, the detached jobs and ORDERS.md; anything
 # unreadable RUNS the slot, and never more than 3 skips in a row.
 if [ "$LANE" = jack ]; then
   IDLE_WHY=$(cd "$REPO" && /data/venvs/jackthelearner/bin/python scripts/idle_skip.py check 2>&1)
   if [ $? = 10 ]; then
-    say "SKIPPED-IDLE: ${IDLE_WHY}"; harvest_bookkeeping; notice_exited_dispatches; exit 0
+    say "SKIPPED-IDLE: ${IDLE_WHY}"; harvest_bookkeeping "SKIPPED-IDLE"; notice_exited_dispatches; exit 0
   fi
   say "idle pre-check: slot runs — ${IDLE_WHY}"
   ( cd "$REPO" && /data/venvs/jackthelearner/bin/python scripts/idle_skip.py mark start )
@@ -336,7 +341,7 @@ if [ -z "$CHAIN" ]; then
   # iteration inherits and announces.
   say "ABORT: no attemptable model at the ${MODEL_FLOOR}% weekly model floor, ${READING} reading, chain (${MODEL} ${FALLBACK_MODELS}) — refusing the slot without consuming it; no work attempted (D14 option (b))"
   echo "$(date -Iseconds) model-floor reading=${READING} chain=${MODEL} ${FALLBACK_MODELS}" >> "$LOST"
-  harvest_bookkeeping            # a refused slot still owes detached ledger rows
+  harvest_bookkeeping "refused at the model floor"   # a refused slot still owes detached ledger rows
   ITER_ENDED=1
   usage_ledger "$LEDGER_ORGAN" end none    # D15 (d): a refused slot still writes its pair;
                                    # "none" because NO model ran — recording the configured
