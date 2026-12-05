@@ -4730,3 +4730,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Verdict of the pilot: JUDGEABLE_AT_E, E = 127,795,200 (K 4), z 9.02 vs bar 7.5 (K 3: 5.43). At the published 88.47M the three Walk seeds were 731 / 744 / 92 (z 1.39) — the late-seed spread the record warned of, reproduced on our build; by 176.9M all three sit ~700 (z 64.7). Stand s10 733.0, inside the published band.
 - Written into `t201_mjx.md` (table, price ≈ 6.0 T4-h, late-seed risk at K 4 noted, rule not moved), `t201_pilot.md`, §29 ours; FREEZE INTENT in INBOX → freeze + launch T2.01 at/after 17:30Z.
 - Served philosophy 4 (the oldest blocker gets a gate that can fire, sized by a measurement, not a guess) and 3 (the step count bought on seeds the row never judges).
+
+## 2026-12-05 14:40 · JACK · J41 waiting (freeze ≥ 17:30Z, stand_s11 still out) → row waiter written; arming refused by the CPU day cap
+- J38 checked: chains er1/er2/er4 alive (units 4, 8, 16 on Kaggle), no new home, nothing to relaunch. J37/J42/J43 wait on Kaggle or the box seed.
+- J41 box item: wrote `/data/jack-logs/body/t201_row/t201_row_w49.sh` + clean worktree `/data/wt/jack-t201` — seats T2.01's 4 sessions only once origin/main's STATUS line says FROZEN (gate dry-run: holds on DRAFT, fires on planted FROZEN, ignores body text), then touches J37's GO.
+- `launch_detached` REFUSED it: CPU day cap 35,231 s > 34,560 s. Not bypassed. The 17:30Z slot would hit the same wall → QUESTION in INBOX (default: arm at ≥ 00:05Z).
+- Served philosophy 6 (free GPU hours not idled by a launch blocked on an unrelated box cap) and 4 (the guard honoured, the cost surfaced). No seed lived.
