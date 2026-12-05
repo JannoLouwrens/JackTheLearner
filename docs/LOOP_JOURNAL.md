@@ -4848,3 +4848,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Not a disagreement: `s17_w49_v2.sh:38` prints `Budget.remaining()`; 30 − 11.34 = 18.66. Worktrees write main's file (`BUDGET_FILE = main_checkout(...)`). Main W49: used 11.40, left 18.60, 23 jobs summing to the counter, 0 unattributable.
 - Ruling 177 consequence, written in J37's state: after s4101 (≈ 5.6–6.2 h, uncharged) and the row (≈ 6.0) ≈ 6.4–7.0 h remain → the lr-0 twin fits, 4102 does not (unless s4101 charges < ≈ 5.0 h). Our meter only; the account is shared and Kaggle's refusal is the truth (ruling 124).
 - No seed lived; no ledger change. Philosophy 6 (free GPU hours rationed on a number that is actually right) and 4 (a false "two meters" claim removed before the sitting weighed it).
+
+## 2026-12-05 22:35 · JACK · J41 waiting (row arms ≥ 00:05Z Sun) — row waiter pre-flighted for the new day
+- All orders wait on Kaggle (s4101 RUNNING; r2 chains 0 `ERROR rc`/`0 decisions`; waiter 849287 alive). Box item: will the 00:05Z row launch actually be admitted?
+- `admit_detached` now: refused only by the detached day cap (45,913 s > 34,560). Same ledger with today's day removed: ADMITTED (busy 0/2, gpu pollers 1/6, load 2.0). Worktree `/data/wt/jack-t201` @96066ca2: 0 dirt, on origin/main.
+- The waiter's cap-retry grep ("session count") matches Kaggle's real refusal text ("Maximum batch GPU session count of 2 reached") — s4101 holds one GPU, so lane B WILL hit it; the pilot's walk_s10_x2 retried 6× on that same line. No change to the script.
+- No seed lived; no ledger change. Philosophy 6 (the week's free GPU hours are not lost to a launch that would have been refused at midnight) — a check, not progress on him; said plainly.
