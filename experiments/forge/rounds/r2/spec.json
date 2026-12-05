@@ -1,0 +1,166 @@
+{
+ "round": "r2",
+ "status": "DRAFT 2026-12-05 08:40 UTC (JACK lane forge, ORDERS J43, ruling 175). NOT FROZEN: the freeze is the commit that changes this line to FROZEN, after the INBOX FREEZE INTENT (ruling 135) stands 3 h unanswered. No seed of this round has run.",
+ "question": "KEEP without the 50k wipe: on his own eye (bins16, kind paint), does a gentler keep line hold brain B's late-half eating as well as or better than B+K1 at 300k decisions \u2014 strictly above B+K1, its never-trains twin, and the plain-variation control C5?",
+ "parent": {
+  "round": "r1L",
+  "keep": "B+K1 BY VERDICT (J18, 12-04): K1 0.86-0.97 late sustained vs baseline 0.00 x10",
+  "base_source": "pilot_b2.PILOT_B20_ARMS['B20-bins16'] (J32's cell, frozen pilot_b20.md) at T 300k"
+ },
+ "world": {
+  "arm": "J32's B20-bins16 world exactly: bins16 eye, paint 'kind', eye_frame body, motor_frame body, native_substep, terminal_obs 'dying' (ruling 138/171); NOT the relocated race world, no eye_blackout, NO handed sense",
+  "handed_sense": null,
+  "open_line_2": "ANSWERED: the round runs on his own eye with no handed sense, so ruling 138's handed-food-at-death option is not needed and is not built; a later spec that hands any sense builds it first.",
+  "venue": "Kaggle CPU kernels, mujoco 3.17.0 (ruling 76), 3 cells a kernel as J32; no learner run on the box"
+ },
+ "base": "B+K1",
+ "base_settings": {
+  "learner": "pilot_b.run_b (sbx SAC, J17 K-row128 settings, gamma make_b default, lr 3e-4, trace on)",
+  "ent_coef": "auto (ruling 171)",
+  "terminal_obs": "dying (ruling 171)",
+  "param_resets": [
+   50000,
+   100000,
+   150000,
+   200000,
+   250000
+  ],
+  "reset_note": "K1: full actor+critic wipe every 50,000 decisions (50k..250k, 5 resets in 300k), replay and temperature kept"
+ },
+ "twins": [
+  "B+K1-lr0"
+ ],
+ "twin_settings": {
+  "B+K1-lr0": {
+   "lr": 0.0,
+   "seeds": [
+    1451,
+    1452
+   ],
+   "note": "the base never training, same world, same seeds (r1L's twin count, 2)"
+  }
+ },
+ "candidates": [
+  {
+   "id": "P0",
+   "source": "published",
+   "prior": "FORGE_POOL P0; PUBLISHED_PRIORS \u00a721 (b), \u00a75 \u2014 Nikishin 2022 (2205.07802) resets every 2e5",
+   "change": "full resets every 200,000 decisions instead of 50,000",
+   "settings": {
+    "param_resets": [
+     200000
+    ]
+   },
+   "ready": "knob (param_resets exists)"
+  },
+  {
+   "id": "P2",
+   "source": "published",
+   "prior": "FORGE_POOL P2; \u00a75 P2; F3 behaviour look (straddled late lives fail 20.5 % vs 6.3 % in-cycle)",
+   "change": "the same full wipe, fired at the first death at or after each 50,000-decision mark, never inside a life",
+   "settings": {
+    "reset_marks": [
+     50000,
+     100000,
+     150000,
+     200000,
+     250000
+    ],
+    "timing": "first life end >= each mark"
+   },
+   "ready": "CODE OWED: SBX param_resets is a fixed step list; needs a callback reading the world's death flag + a planted test (reset count within \u00b11 of K1's, never mid-life). ORDERS J43 branch: if not built and tested before launch, OUT of rung S, named; never stubbed."
+  },
+  {
+   "id": "P6",
+   "source": "published",
+   "prior": "FORGE_POOL P6 (as the fixed-\u03b1 twin under ruling 171); \u00a75 open item 3",
+   "change": "fixed ent_coef 0.1 in place of 'auto', resets as K1 (alpha only)",
+   "settings": {
+    "ent_coef": 0.1
+   },
+   "ready": "knob"
+  },
+  {
+   "id": "C5",
+   "source": "control",
+   "prior": "FORGE_POOL C5; FORGE.md 'The machine' 5; Gideoni 2026",
+   "change": "plain variation near B+K1, C1's box drawn by random.Random('forge-control-5') in r1.control_draw's order; resets as K1",
+   "settings": {
+    "lr": 0.000426691,
+    "batch_size": 256,
+    "tau": 0.00367271,
+    "learning_starts": 2500
+   },
+   "ready": "CODE OWED: run_b has no batch_size / tau / learning_starts knobs; a pass-through (default byte-equal, planted test) before launch"
+  }
+ ],
+ "out_of_rung_S": {
+  "P1": "ReDo \u2014 no SBX implementation and its dormancy threshold tau is not on file (FORGE_POOL P1); out, named (J43 branch: never stubbed)",
+  "P3": "needs a timing cell (rulings 86/99) and G; not in ruling 175's arm list",
+  "P4": "lambda/sigma not on file; not in ruling 175's arm list",
+  "P5": "not in ruling 175's arm list"
+ },
+ "rungs": {
+  "S": {
+   "decisions": 300000,
+   "seeds": [
+    1451,
+    1452,
+    1453,
+    1454,
+    1455
+   ],
+   "arms": [
+    "B+K1",
+    "P0",
+    "P2",
+    "P6",
+    "C5"
+   ],
+   "twin": {
+    "B+K1-lr0": [
+     1451,
+     1452
+    ]
+   },
+   "cells": 27,
+   "seed_note": "1451-1455 never lived in this repo (r1 1401-1415, r1L 1421-1440)"
+  }
+ },
+ "outcome": {
+  "metric": "sustained_rate",
+  "late_frac": 0.5,
+  "metric_sha256": "ff3b46358c5b4b738f55cc665fd866a0ece9df780a640623a1b98e238bccc953",
+  "definition": "r1L's judge metric unchanged: share of the run's LATE-half lives (ending after 150k of 300k) sustained by the harness mark (ruling 22: reached the life cap AND intake >= basal drain); experiments/forge/metric.py",
+  "tiebreak": "late meals per life over the same late lives",
+  "crash": "a crashed, NaN or cut run scores 0 and counts against its arm"
+ },
+ "ruler": {
+  "open_line_1": "ANSWERED (measured 12-05, J32's 20 sighted B20-bins16 runs truncated at 300k by the frozen metric): base late sustained rate mean 0.352 (0.097-0.778), late meals a life 13.51 (min 5.63); blind twins 0.00-0.088. RULE: if the round's B+K1 mean late sustained rate < 0.176 (half of J32's 0.352 at the same decision count), the round is NOT JUDGED (ruler) and no arm is read.",
+  "source": "experiments/forge/r2_ruler.py over /data/jack-logs/pilot_b20/chains/b20_s*.json, metric.sustained_rate(lives, 300000, 0.5)"
+ },
+ "judge": {
+  "rule": "r1's climb() at rung S: an arm climbs only strictly above B+K1's mean AND the lr-0 twin's mean AND (non-control) C5's mean on the frozen metric; equal never climbs. Rung S decides climbers only; any rung M/L and any keep change is a later sitting's, never this round's.",
+  "beside": [
+   "straddle vs in-cycle late-life failure split (behaviour_look.py), deciding nothing",
+   "late meals a life per run"
+  ]
+ },
+ "budget": {
+  "kernel_hours": 45,
+  "core_hours": 180,
+  "units": 9,
+  "derivation": "J32's measured 1M units (3 cells a kernel, same learner and world): 11.2-14.9 h push->home (b20_s1..s8.json kernel.duration_s) -> 300k <= 0.3 x 14.88 = 4.46 h a unit; 27 cells / 3 = 9 units x 4.46 = 40.2 kernel-h; line set at 45 (\u224810 % margin). Over the line the round stops; it does not borrow. Without P2 (not built): 22 cells, 8 units, 35.7 kernel-h. Under J43's 60 kernel-h: no arm is dropped.",
+  "seats": "Kaggle CPU, 9 units: 2 waves at 5 seats (~9 h), 3 waves at 3 seats (~14 h); launched BEHIND J38's relaunches and stage 2's B arms (J43)"
+ },
+ "machine": {
+  "box": "no learner run on the box",
+  "launch": "as chains (j24_launch-style pack, 3 cells a unit), cells packed so every unit holds mixed arms",
+  "builds_owed_before_launch": [
+   "r2 arm dicts (pilot_b2: SEPARATE dict, every older dict byte-identical)",
+   "P2 life-boundary reset callback + planted test",
+   "C5 batch/tau/warm-up pass-through in run_b + planted test",
+   "r2 launcher variant + reader using the frozen metric hash"
+  ]
+ }
+}
