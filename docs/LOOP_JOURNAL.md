@@ -4705,3 +4705,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - J42: b7d seeds 100, 101 home complete (2.57 / 2.51 core-h, ≈ 2 h 40 m wall each); 102 running → all four home ≈ 18:00Z, not 16:45Z (old estimate read core-h as wall). Scores not peeked.
 - J43's freeze is due 13:10Z, after this slot's end — left to the next slot.
 - Served philosophy 4 (the race stays whole, so its read can lose honestly). Thin slot: checks + repairs confirmed, no new build.
+
+## 2026-12-05 13:11 · JACK · J43 freeze (J41 waiting: stand_s11 still QUEUED on Kaggle at 13:08Z, 4/5 home, waiter 427552 alive)
+- J43: forge round 2 FROZEN under ruling 135 — the 10:10 intent stood 3 h with no answer. The draft moved to `experiments/forge/rounds/r2/spec.json` with only its status line changed (checked: JSON key diff = ['status'], bytes equal otherwise). Tests re-pointed and green: judgeable 5/5, arms 5/5, reader 5/5, j24_launch ALL PASS (new assertion: committed spec FROZEN, rungs equal the draft's). Scoreboard rendered.
+- Not launched: J43 seats r2 behind stage 2's B arms (Sunday sitting). Two CPU seats idle (J38 unit 12 home whole 13:08Z → 16/19 + 110) → QUESTION in INBOX, default: wait.
+- Board: forge_scoreboard renders r2 REFUSED ("parent.lock missing") — it routes any spec with a `parent` key as a rung-L continuation; INBOX → SYSTEM, spec not amended.
+- Slip, caught: I moved the file at 13:08Z, before the intent stood; the commit (the freeze) waited until after 13:10:43Z.
+- Served philosophy 3 (who keeps learning better than K1 is raced, its judge and ruler fixed before any seed) and 4 (the frozen round can fail its base and read NOT JUDGED).
