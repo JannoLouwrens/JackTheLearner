@@ -1,0 +1,56 @@
+# Stage 2 — the freeze sheet (J31 (a), 2026-12-05; DRAFT — the freeze is a sitting's, ruling 168)
+
+One page that sits beside `stage2_a_vs_b.md` (44 KB). Every OPEN line still
+open, with the lane's default, one-line reason, what a wrong default costs,
+and what it binds: **LAUNCH** = changes what B's chains run (S2-B = B+K1,
+S2-F-blind floor); **B-READ** = B's read rule (moves no kernel, but a
+pre-registration is frozen before the first run, so it goes with LAUNCH);
+**OTHER** = only A, B-mem or the battery. Nothing here was run.
+
+## Answered — the sitting copies these, no choice left
+- **Gate 1** MET (J32: B+K1 late 33.20 ± 3.29 meals/life, 20/20 above bar 18.17).
+- **Gate 2** MET 12-05 02:25Z (J37: A2-off 851.8 in 752.6–870.2, twin 34.3).
+- **Row 4** B's keep = **K1 BY VERDICT** (J18: 10/10 vs 0/10, p < 0.0001).
+- **Row 13** dark-eye floor STANDS (J34: 0/3 over 0.20 at any D).
+- **Row 14** n = 21 an arm (ruling 155). **Row 12** B-mem chunk 64/32 re-earned (B-7c −175.3).
+- **Gate 4** B's pilot = J32; A's pilot = J37 (2) (ruled 173), not yet flown.
+
+## Still open
+| # | line | default | reason | a wrong default costs | binds |
+|---|---|---|---|---|---|
+| S24 (new) | the eye B launches on | **bins16 (holds BY VERDICT, J30)**, unless J38's read seats hindsight first | draft: "freezes on the eye that holds the seat on the day of the freeze"; J38 12/19 units home 12-05 07:05Z | a race on the losing eye: B's 114 kernel-h re-bought | **LAUNCH** |
+| S4 | ρ, D of the dark eye | **1/500, D {8,16,32,64}** | the floor (J34) was measured at exactly these | a moved ρ/D unmeasures the floor → memory row VOID | **LAUNCH** |
+| S9 | race seeds | **3001–3021**, never lived | fresh seeds (§8); launcher refuses others | none to B's numbers; a reused seed taints the read | **LAUNCH** |
+| S20 | the floor arm | **F-blind on 3001–3005** (J32's twin count, PACKED) | S1's bar needs a blind mean before any main arm | too few → noisy bar; 5 matched J32 (blind 9.09) | **LAUNCH** |
+| S11 | which floors ride B's chains | **F-blind only (S20)** — CHANGED from the draft's 12-04 "both, packed after S2-B" | the launcher packs only S2-B + S2-F-blind and `stage2_read` reads no other floor (checked 12-05); the bar is F-blind's | taking the draft's "both": 8 cells ≈ 3 units ≈ 40 kernel-h + a launcher/reader build before launch | **LAUNCH** |
+| S10 | timing kernel before S2-B | **one < 1 kernel-h unit on the freeze day** (rulings 86/99) | dark-eye shadow never run 3 cells a kernel | skipped: a unit may cut mid-life → chains re-carry, not lost | **LAUNCH** |
+| S1 | θ_late | **late meals/life (lives starting ≥ 500k) vs 2 × F-blind mean** | the only form any read has fired on (J32 20/20) | SUSTAINED never read at 1M here: an unread mark could VOID | **B-READ** |
+| S18 | look sizes, n 21 | **look 1 = 3001–3010, look 2 = all 21** | the rule says n/2 and n; lower half is conservative | a later look 1 costs one interim stop | **B-READ** |
+| S19 | the test | **permutation on per-run late meals/life (α 0.025 a look); Boschloo on eating counts beside** | J32's 20/20 pins Boschloo at its ceiling on B | Boschloo primary: A vs B unjudgeable if both eat 21/21 | **B-READ** |
+| S21 | a run with no late life | **reader REFUSES it by name** | cannot happen at the 9k life cap (J32 134–174 lives/run) | none unless the cap moves | **B-READ** |
+| S5 | "holds the dark" | **gap over keep-heading > 0.20 in ≥ 15/21 runs, D ≤ 32** | J34's judged gap; mirrors J32's ≥ 15/20 | D32 gap sd 0.43 → expected noisy, said now | B-READ (memory row; S2-B carries the score) |
+| S3 | ceiling on the race's eye | **sighted B itself (20/20 on this cell)**; forager-f4 struck | f4 lives on the row128 eye; J31 (b)'s box row prints a hand-forager ceiling on bins16 beside it | a ceiling that cannot fail lets a broken world pass | B-READ (no kernel) |
+| S2 | A's n, T, size | **A2-off as reproduced, n 21, T 1M — priced from J37's timing cell (home after J41)**; else A plays the battery and memory rows only | A's 1M price on a T4 in his world is unmeasured (box 13.7 dec/s CPU is no GPU price) | wrong size: 7–33 quota-weeks spent on an unreproduced A | OTHER (A) |
+| S7 | B-mem core | **GRU, ratio 0.25, chunk 128/32 if J42's B-7d REPRODUCES; else LSTM-128 chunk 64/32** | ruling 174: chunk 64 trains ≤ 31 steps of memory, the race's D is 32/64 | the race reads "memory does not help" by construction | OTHER (B-mem) |
+| S17 | B-mem's size | **from J42 (≈ 33 box core-h a GRU@0.25 life) + S17's T4 kernel (waiter 427743)** | unpriced on Kaggle; 107 core-h a life as built (≈ 2,240 for 21) | 21 lives as built ≈ 19 days on 5 seats | OTHER (B-mem) |
+| S12/S23 | B-mem's normaliser | **each arm its own recipe (B-mem raw)** | B-7c reproduced raw | a normaliser it never ran with inside a race arm | OTHER (B-mem) |
+| S13 | B-mem update cadence | **1 update a decision** (or ×0.25 per S7) | a life is 10³–10⁴ decisions, not a 200-step episode | a block after each life starves early learning | OTHER (B-mem) |
+| S14 | B-mem warmup | **5,000 random decisions** | B's `learning_starts` class | negligible at 1M | OTHER (B-mem) |
+| S15 | lives < the window | **skip + count, printed beside the read** | windows never pad (B-7c) | hidden loss of short early lives | OTHER (B-mem) |
+| S16 | K1 for B-mem | **as B's K1** (nets + Adams; replay, temperature kept) | B's keep BY VERDICT; the race tests memory, not resets | a reset-policy difference read as a memory effect | OTHER (B-mem) |
+| S22 | B-mem's dark-eye score | **none; B-mem reads late meals/life only** | the shadow rides SB3 callbacks B-mem lacks | B-mem's memory claim rests on the battery alone | OTHER (B-mem) |
+| S6 | seeds per battery task | **memory_len/size 5; umbrella_distract and delayed rows 10** | §8 arithmetic on published gaps (unrun) | too few: a real gap reads NOT SHOWN | OTHER (battery) |
+| S8 | the added sense | **out of stage 2's verdict**; tie-break = cost | no published number, no built design | a tie decided by cost, not capability | OTHER (battery) |
+
+## What binds B's launch
+**10 lines** (6 LAUNCH: S24, S4, S9, S20, S11, S10; 4 B-READ that go with
+any frozen rule: S1, S18, S19, S21). S5 and S3 are read-only rows that do not
+change a kernel. **Every one has a default and nothing it needs is unbuilt**:
+the launcher (`j24_launch --variant stage2`, 9 units, ≈ 114 kernel-h) and
+the reader (`stage2_read`) already implement these defaults. Only S24 waits
+on a read in flight (J38). So the sitting MAY freeze B's arms first, alone
+(ORDERS J31), writing the exact line `**STATUS: FROZEN` the launcher requires.
+A, B-mem and the battery (12 lines: S2, S6–S8, S12–S17, S22, S23) wait on J37's price, J42's B-7d and S17.
+
+Conflicts: S7 and S17 are one choice (core + ratio set the price), read together.
+No line was found with no defensible default.
