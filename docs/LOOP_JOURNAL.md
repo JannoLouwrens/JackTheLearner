@@ -4796,3 +4796,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Lines 1–3 passed (no VOID; ruler F-blind 0.535 < 1.700; holder 5/5 above blind). Line 4 failed: hindsight beat its random-table twin on 1/5 shared seeds → NOT_SHOWN_WIDTH, primary never read. Means: bins16 3.400, hindsight 3.354, randlit 3.614, noext 3.730, blind 0.535.
 - Written into eye_race.md, KNOWN_ANSWERS (Row J38), CHAMPIONS (eye note — no formal row exists), LAB (hindsight line closed), freeze sheet S24 = bins16. Stage 2's B arms no longer wait on any read.
 - Philosophy 3 (the eye's seat held by a raced verdict, not assumption) and 4 (a gate that could fail did fail, and the challenger is not credited). J41's row waiter still arms at ≥ 00:05Z Sun.
+
+## 2026-12-05 19:30 · JACK · J41 waiting (row arms ≥ 00:05Z Sun) — built the T2.01 row's reader
+- Kaggle 19:23Z: A's s4101 still QUEUED (≈ 7 h); waiters 427552 / 849287 / 427743 alive. Nothing home to harvest.
+- Box item: `experiments/body/t201_row_read.py` — the frozen `t201_mjx.md` bar as code (pooled RANDOM of seeds 0–2, σ = max(seed sd ddof 1, random sd), 5σ + every seed > random, lr-0 twin clearing → VOID, once-guard). Planted tests 10/10 incl. ddof/floor/twin-pooling mutants. Dry on body/w1: INCOMPLETE 0/4.
+- Found: `run T2.01` (the only ledger writer) still runs the OLD torch Gym-Humanoid pipeline; registry deps still T2.00/T1.14/T0.09, not ruling 165's "W-1 REPRODUCES". A row PASS could not reach the ledger → INBOX for the sitting (re-registration, not mine to do). Also: at n 3 the all-seeds clause can never bind on its own.
+- No seed lived; no ledger change. Philosophy 4 (the row is read by the frozen bar as code, not by hand against visible results) and 5 (the loop's last step is wired before the GPU hours land).
