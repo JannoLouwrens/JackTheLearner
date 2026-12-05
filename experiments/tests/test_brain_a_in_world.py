@@ -241,3 +241,53 @@ def test_resume_check_passes_a_true_resume_and_each_failure_is_caught():
     # no buffer in either checkpoint
     assert not resume_check(None, saved, 20)["pass"]
     assert not resume_check(saved, None, 20)["pass"]
+
+
+# --- J37's in-band branch: A's timing cell at A2-off's preset in stage 2's world ----------------
+
+def test_timing_options_default_is_byte_equal_and_on_swaps_only_ratio_and_world():
+    from experiments.brain_a import in_world as w
+    d = w.overrides(600)
+    assert w.overrides(600, preset="rows", world="pilot") == d          # defaults = the old list
+    t = w.overrides(600, preset="a2off", world="s2")
+    assert [x for x in t if x not in d] == ["algo.replay_ratio=1.0", "+env.wrapper.world=s2"]
+    assert [x for x in d if x not in t] == ["algo.replay_ratio=0.5"]
+    assert sum(x.startswith("algo.replay_ratio=") for x in t) == 1     # Hydra refuses a key twice
+    for bad in (dict(preset="a2"), dict(world="race")):
+        try:
+            w.overrides(600, **bad)
+        except ValueError:
+            continue
+        raise AssertionError(f"unknown {bad} reached the runner")
+
+
+def test_s2_world_is_stage2s_B_world_and_differs_from_the_pilot_world():
+    import numpy as np
+    from experiments.brain_a import in_world as w
+    from experiments.s2_mem import s2_world
+    a = w.make(5, world="s2")
+    b = s2_world(5).env                                                 # unwrap B's life logger
+    oa, _ = a.reset(seed=5)
+    ob, _ = b.reset(seed=5)
+    assert np.array_equal(oa, ob)                                       # B's race world, same seed
+    assert (a.eye, a.paint, a.terminal_obs) == ("bins16", "kind", "dying")
+    assert a.eye_blackout is not None                                   # J34's dark eye rides along
+    p = w.make(5)                                                       # control: the default world
+    op, _ = p.reset(seed=5)
+    assert op.shape != oa.shape or not np.array_equal(op, oa)
+    try:
+        w.make(5, world="s3")
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("an unknown world was built")
+
+
+def test_timing_kernel_keeps_the_tested_preamble_and_names_its_fetch():
+    from experiments.brain_a import in_world as w
+    flat, t = w.kernel_body(), w.timing_kernel_body()
+    head = flat[: flat.index(w._KERNEL_TAIL)]
+    assert t.startswith(head) and t != flat
+    assert 'preset="a2off"' in t and 'world="s2"' in t and "name=TIMING_NAME" in t
+    assert w.TIMING_DECISIONS <= 20_000 and w.TIMING_DEADLINE_S <= 35 * 60   # <= 45 T4-min with install
+    compile(t, "job", "exec")

@@ -90,6 +90,8 @@ NUM_ENVS = 4
 
 
 KEYS = ("flat", "per_sense")
+WORLDS = ("pilot", "s2")          # "s2" = stage 2's race world (J37 timing cell); default unchanged
+PRESETS = ("rows", "a2off")       # "a2off" = A2-off's preset (replay_ratio 1.0, ruling 154); default rows
 
 
 def per_sense_keys() -> list:
@@ -121,7 +123,7 @@ def _per_sense(env):
 
 
 def make(seed: int = 0, motor_frame: str = "body", render_mode=None, keys: str = "flat",
-         **_ignored):
+         world: str = "pilot", **_ignored):
     """One pilot-world JackEnv (arm K). `render_mode` is accepted and ignored: sheeprl's gym config
     passes render_mode="rgb_array" and vectors-only needs no renderer. `keys="per_sense"` hands
     sheeprl a Dict of one Box per sense (vision, audio, touch, proprio, needs) instead of one flat
@@ -130,6 +132,11 @@ def make(seed: int = 0, motor_frame: str = "body", render_mode=None, keys: str =
     from experiments.pilot_b2 import DIFFICULTY, PILOT_ARMS
     if keys not in KEYS:
         raise ValueError(f"keys must be one of {KEYS}, got {keys!r}")
+    if world not in WORLDS:
+        raise ValueError(f"world must be one of {WORLDS}, got {world!r}")
+    if world == "s2":
+        env = _s2_world(seed)
+        return _per_sense(env) if keys == "per_sense" else env
     arm = PILOT_ARMS["K"]
     env = JackEnv(seed=seed, difficulty=DIFFICULTY, reward=arm["reward"],
                   random_needs=NEEDS_S_TRP, random_layout=True, lazy_contact_audio=True,
@@ -137,6 +144,17 @@ def make(seed: int = 0, motor_frame: str = "body", render_mode=None, keys: str =
                   food_floor_only=True, eye_frame="body", motor_frame=motor_frame,
                   native_substep=True)
     return _per_sense(env) if keys == "per_sense" else env
+
+
+def _s2_world(seed: int):
+    """J37's in-band branch (old J33 (1)): stage 2's race world exactly as B's chains build it —
+    `pilot_world("S2-B", PILOT_RULE frames)` (bins16 eye, kind paint, terminal_obs dying, J34's dark
+    eye, arm-K reward and drain, body frames, native substep). Not wrapped in B's life logger, so a
+    life is NOT capped at B's LIFE_CAP: sheeprl ends an episode at death only (a timing cell reads no
+    behaviour, so the cap moves no number it reports). `motor_frame` is PILOT_RULE's, not the arg."""
+    from experiments.pilot_b2 import PILOT_RULE, pilot_world
+    return pilot_world("S2-B", PILOT_RULE["food_floor_only"], PILOT_RULE["eye_frame"],
+                       PILOT_RULE["motor_frame"], PILOT_RULE["native_substep"])(seed)
 
 
 def _register():
@@ -150,7 +168,8 @@ _register()
 
 def overrides(total: int = SMOKE_DECISIONS, seed: int = 0, motor: str = "body",
               device: str = "cuda", compile_on: bool = True, keys: str = "flat",
-              ckpt_every: int = 0, resume_from: str = None, buffer_size: int = None) -> list:
+              ckpt_every: int = 0, resume_from: str = None, buffer_size: int = None,
+              preset: str = "rows", world: str = "pilot") -> list:
     """rows.BASE with the DMC-only keys swapped for his world. The runner is never edited.
     keys="per_sense": the encoder AND decoder mlp keys become the five senses (the decoder is
     named explicitly though the preset defaults it to the encoder, so the arm cannot silently
@@ -161,7 +180,17 @@ def overrides(total: int = SMOKE_DECISIONS, seed: int = 0, motor: str = "body",
     drop = ("env.wrapper.", "env.action_repeat=", "algo.compile.enabled=")
     if keys == "per_sense":
         drop = drop + ("algo.mlp_keys.",)
-    out = [o for o in BASE if not o.startswith(drop)]
+    if preset not in PRESETS:
+        raise ValueError(f"preset must be one of {PRESETS}, got {preset!r}")
+    if world not in WORLDS:
+        raise ValueError(f"world must be one of {WORLDS}, got {world!r}")
+    if preset == "a2off":
+        # A2-off's off_base() = BASE with repeat 1 + replay_ratio 1.0; repeat is set to 1 below anyway
+        from experiments.brain_a.a2_off import off_base
+        base = off_base()
+    else:
+        base = BASE
+    out = [o for o in base if not o.startswith(drop)]
     if keys == "per_sense":
         lst = "[" + ",".join(per_sense_keys()) + "]"
         out += [f"algo.mlp_keys.encoder={lst}", f"algo.mlp_keys.decoder={lst}",
@@ -181,6 +210,8 @@ def overrides(total: int = SMOKE_DECISIONS, seed: int = 0, motor: str = "body",
                 "checkpoint.every=1000000000": f"checkpoint.every={int(ckpt_every)}",
                 "checkpoint.save_last=False": "checkpoint.save_last=True"}
         out = [swap.get(o, o) for o in out] + ["checkpoint.memmap_buffer=copy"]
+    if world != "pilot":
+        out.append(f"+env.wrapper.world={world}")
     if resume_from:
         out.append(f"checkpoint.resume_from={resume_from}")
     return out
@@ -216,14 +247,15 @@ def judge(rec: dict, total: int) -> dict:
 def run(out_dir: str, total: int = SMOKE_DECISIONS, seed: int = 0, motor: str = "body",
         device: str = "cuda", compile_on: bool = True, deadline_s: float = 3 * 3600,
         cmd_prefix: tuple = None, keys: str = "flat", ckpt_every: int = 0,
-        resume_from: str = None, buffer_size: int = None, name: str = None) -> dict:
+        resume_from: str = None, buffer_size: int = None, name: str = None,
+        preset: str = "rows", world: str = "pilot") -> dict:
     from experiments.brain_a.rows import EP_RE
     _os.makedirs(out_dir, exist_ok=True)
     name = name or f"inworld_s{seed}_{motor}" + ("" if keys == "flat" else "_" + keys)
     logdir = _os.path.join(out_dir, "logs_" + name)
     cmd = list(cmd_prefix or [_sys.executable, "-m", "sheeprl"]) + overrides(
         total, seed, motor, device, compile_on, keys, ckpt_every, resume_from,
-        buffer_size) + [f"log_root={logdir}"]
+        buffer_size, preset, world) + [f"log_root={logdir}"]
     repo = _os.path.dirname(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
     env = dict(_os.environ, PYTHONPATH=repo + _os.pathsep + _os.environ.get("PYTHONPATH", ""),
                MUJOCO_GL="disable")
@@ -256,9 +288,16 @@ def run(out_dir: str, total: int = SMOKE_DECISIONS, seed: int = 0, motor: str = 
     if rec["rc"] != 0:
         rec["log_tail"] = text[-3000:]
     rec["verdict"] = judge(rec, total)
+    if preset != "rows" or world != "pilot":
+        # timing cell: a deadline cut still prices — decisions REACHED / wall (judge's total / wall
+        # would overstate a cut run). sheeprl's policy_step = decisions summed over the 4 envs.
+        rec["preset"], rec["world"] = preset, world
+        rec["reached_decisions_per_s"] = (rec["last_step"] / rec["wall_s"]
+                                          if rec.get("last_step") and rec.get("wall_s") else None)
     rec["logdir"] = logdir
     _json.dump(rec, open(_os.path.join(out_dir, name + ".json" if (keys != "flat" or ckpt_every
-                                                                    or resume_from)
+                                                                    or resume_from or preset != "rows"
+                                                                    or world != "pilot")
                                        else "brain_a_inworld.json"), "w"), default=str)
     print("INWORLD", _json.dumps(rec["verdict"]), flush=True)
     return rec
@@ -359,6 +398,45 @@ print("DONE", flush=True)
 '''
 
 
+# J37's in-band branch (old J33 (1), ruling 145's cell): A at A2-off's preset in stage 2's world,
+# TIMING ONLY — seconds per 1k decisions, peak GPU memory, last losses finite. Seed 0 (not a race
+# seed: stage 2 lives 3001-3021). 20k decisions or a 35-min runner deadline, whichever first; the
+# cell reads no behaviour. Est. <= 45 T4-min with install.
+TIMING_DECISIONS = 20_000
+TIMING_DEADLINE_S = 35 * 60
+TIMING_NAME = "a_timing_s2_a2off"
+_TIMING_TAIL = r'''
+import subprocess as _smi, threading as _th
+_PEAK = {"mib": 0, "polls": 0}
+def _poll():   # the runner is a child process: peak GPU memory is read from nvidia-smi every 10 s
+    while not _PEAK.get("stop"):
+        try:
+            o = _smi.run(["nvidia-smi", "--query-gpu=memory.used", "--format=csv,noheader,nounits"],
+                         capture_output=True, text=True, timeout=20).stdout.split()
+            _PEAK["mib"] = max([_PEAK["mib"]] + [int(x) for x in o if x.strip().isdigit()])
+            _PEAK["polls"] += 1
+        except Exception as _e:
+            _PEAK["err"] = repr(_e)[:200]
+        time.sleep(10)
+_th.Thread(target=_poll, daemon=True).start()
+from experiments.brain_a.in_world import run, TIMING_DECISIONS, TIMING_DEADLINE_S, TIMING_NAME
+_r = run(WORK, total=TIMING_DECISIONS, seed=0, device="cuda", deadline_s=TIMING_DEADLINE_S,
+         name=TIMING_NAME, preset="a2off", world="s2")
+_PEAK["stop"] = True
+_last = {k: (v[-1] if v else None) for k, v in (_r.get("losses") or {}).items()}
+print("TIMING " + json.dumps({"rc": _r["rc"], "cut": _r["cut"], "wall_s": _r["wall_s"],
+      "last_step": _r["last_step"], "reached_decisions_per_s": _r.get("reached_decisions_per_s"),
+      "verdict": _r["verdict"], "peak_gpu_mib": _PEAK, "last_losses": _last}, default=str), flush=True)
+print("DONE", flush=True)
+'''
+
+
+def timing_kernel_body() -> str:
+    """kernel_body()'s preamble, byte-equal up to its tail, + the timing tail."""
+    flat = kernel_body("flat")
+    return flat[: flat.index(_KERNEL_TAIL)] + _TIMING_TAIL
+
+
 def kernel_out_name(keys: str = "flat") -> str:
     """The json `run` writes on the GPU for `keys` (the flat name predates the per-sense path)."""
     if keys not in KEYS:
@@ -389,6 +467,8 @@ PROBE_PY = "/data/venvs/jack-a-probe/bin/python"   # the box's sheeprl==0.8.5
 def main(argv) -> int:
     """smoke [N] [--per-sense]   box, CPU, compile off, N decisions (default 600): the plumbing only
     kernel [--per-sense]  Kaggle GPU: the 20k-decision smoke (J14 b), harvested to OUT/inworld.json
+    kernel --timing       Kaggle GPU: J37's timing cell (A2-off preset, stage 2's world, seed 0,
+                          <= 20k decisions / 35 min) -> OUT/a_timing_s2_a2off.json
                           (--per-sense: OUT/inworld_per_sense.json, Next-up 1 item (2))
     resume-test           box, CPU: J14 (d) — save with the replay, resume, buffer equal + a fresh
                           control that must fail -> OUT/resume_test.json"""
@@ -421,6 +501,18 @@ def main(argv) -> int:
         print("RESUME_TEST", r["verdict"], _json.dumps({k: r.get(k) for k in ("check", "control")},
                                                        default=str)[:2000], flush=True)
         return 0 if r["verdict"] == "PASS" else 1
+    if cmd == "kernel" and "--timing" in argv:
+        from experiments.gpu import build_job, result_json, submit
+        fname = TIMING_NAME + ".json"
+        sub = submit(build_job(timing_kernel_body()), prefer="kaggle", est_hours=0.75,
+                     timeout_s=3600, fetch=[fname])
+        print("SUBMIT", sub.backend, sub.ok, sub.job_id, sub.message, flush=True)
+        if not sub.ok:
+            return 1
+        dst = _os.path.join(OUT, TIMING_NAME + ".json")
+        open(dst, "w").write(_json.dumps(result_json(sub, fname)))
+        print("WROTE", dst, flush=True)
+        return 0
     if cmd == "kernel":
         from experiments.gpu import build_job, result_json, submit
         keys = "per_sense" if "--per-sense" in argv else "flat"
