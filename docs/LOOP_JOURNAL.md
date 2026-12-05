@@ -4784,3 +4784,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Finding: unit 16 runs at pin 63297429, which does NOT contain the native .so build-race fix 258b9523 (the race that lost 2 of unit 10's cells). Units 4, 8 at that pin came home whole, so it is a risk, not a loss. Wrote the exact one-relaunch path (ER_RELAUNCH 116 at a fixed pin) into J38 state so the harvesting slot does not have to rediscover it. r2's pin holds the fix.
 - Landed the dirty cpu meter. No seed lived; no ledger change. J41's row waiter still arms at ≥ 00:05Z Sun.
 - Philosophy 4 (a lost cell gets its one honest relaunch fast instead of voiding the eye race) — modestly. The slot otherwise waited: the No-waiting-slot list is still exhausted.
+
+## 2026-12-05 18:40 · JACK · J41/J38/J43 waiting — ruled our kernel shape out of the 8-h GPU queue
+- Kaggle 18:38Z: stand_s11 QUEUED 8.2 h, A's s4101 6.1 h; running 3 CPU (er4 = J38 unit 16; r2 chains), 0 GPU. r2 unit 4 home whole (no ERROR rc; 61–81 lives a cell).
+- Pulled kernel-metadata for the 2 queued + 3 that ran (incl. the 10:29 timing cell that started at once): identical (`NvidiaTeslaT4`, internet on). The queue is Kaggle-side or the shared account's quota, not anything in our push — nothing to fix on our side.
+- Wrote the watchers' 24-h give-up times into J41 state (s11 ≈ Sun 10:27Z, s4101 ≈ 12:30Z) so a give-up is harvested post-hoc, not re-pushed. J41 row waiter still arms at ≥ 00:05Z Sun.
+- Landed the dirty meters. No seed lived; no ledger change. Philosophy 6 (free GPU), modestly; the slot mostly waited — the Director's finding (no box work in No-waiting-slot) stands.
