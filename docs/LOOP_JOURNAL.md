@@ -4679,3 +4679,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - J41: stand_s10 home 10:13Z, `check` clean (void [], 733.0 at 88.47M — inside the published seed range 625.8–851.1; random 11.8 ± 2.0) → 3/5 home. walk_s12 RUNNING since 08:22Z; stand_s11 still to push. No read (once, all home). J38 unchanged 14/19 + unit 110; J42 seed 101 running.
 - Next-up 2 DONE `b2fcecf1`: `STAGE2_PREDICTION.md` §6 restates the A-vs-B prediction with A2-off (ours 795 @120K vs published 645 → B's swingup lead ~360 → ~40–190) and K1 by verdict (B+K1 33.2 late meals 20/20; plain B 0/10 late keepers). New point: J37's ≤ 300k A pilot cannot see the late collapse that plain B shows only past 500k.
 - Served philosophy 3 (the brain contest's prediction is re-derived from measured rows, not carried as adjectives) and 4 (it names what the planned pilot cannot show before anyone reads it as more).
+
+## 2026-12-05 10:55 · JACK · J41 (+J38/J37/J42 checked, J43 reader)
+- J41: walk_s12_x2 home clean (void [], 698.5 @176.9M) → 4/5; stand_s11 pushed 10:27Z, queued behind J37's timing kernel (running since 10:29Z). Read stays ONCE, all home.
+- J38: no new units since 09:50 (14/19), no new `ERROR rc`, 4 chains + unit 110 alive. J42 seed 101 alive. J37 timing kernel RUNNING.
+- J43: owed reader built — `experiments/forge/r2_read.py` (raw chain units → climb rows, ruler first); tests 5/5 (planted good base climbs, starved base NOT JUDGED, unknown/duplicate cell + moved hash refused).
+- Served: philosophy 4 (the round's ruler fires before any arm is read, so a broken base cannot crown a keeper) and 3 (the race stays judgeable).
