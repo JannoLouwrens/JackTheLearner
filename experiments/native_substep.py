@@ -357,6 +357,7 @@ def build(force: bool = False):
 
     ABI mode (gcc + `ffi.dlopen`): the box has no Python headers
     (`pyconfig.h` missing), so cffi's API mode cannot compile here."""
+    import fcntl
     import subprocess
     from cffi import FFI
     os.makedirs(BUILD_DIR, exist_ok=True)
@@ -366,14 +367,31 @@ def build(force: bool = False):
     tag = mujoco.__version__.replace(".", "_")
     so = os.path.join(BUILD_DIR, f"libjack_native_mj{tag}.so")
     c = os.path.join(BUILD_DIR, f"jack_native_mj{tag}.c")
-    if force or not os.path.exists(so) or open(c).read() != SRC:
-        with open(c, "w") as f:
-            f.write(SRC)
-        subprocess.run(["gcc", "-O2", "-ffp-contract=off", "-shared", "-fPIC", "-o", so, c,
-                        "-I", os.path.join(_MJ_DIR, "include"), "-lm"], check=True)
     ffi = FFI()
     ffi.cdef(CDEF)
-    return ffi, ffi.dlopen(so)
+    # 12-05: parallel cells in ONE Kaggle kernel (j24_launch.run_parallel) each
+    # found no .so and ran gcc into the same path; a cell that looked while
+    # another's gcc was still writing saw it "exist" and dlopen failed ("file
+    # too short") -> eye race unit 10 lost H-bins16_s3210 and T-randlit_s3204 at
+    # 0 lives. Now: one builder at a time (flock), the .c and .so land by
+    # atomic rename, and a cached .so that will not load is rebuilt.
+    with open(os.path.join(BUILD_DIR, f".build_mj{tag}.lock"), "w") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        stale = (force or not os.path.exists(so) or not os.path.exists(c)
+                 or open(c).read() != SRC)
+        if not stale:
+            try:
+                return ffi, ffi.dlopen(so)
+            except OSError:
+                stale = True
+        tmp = f".tmp{os.getpid()}"
+        with open(c + tmp, "w") as f:
+            f.write(SRC)
+        os.replace(c + tmp, c)       # compiled from its real name: same .so bytes as before
+        subprocess.run(["gcc", "-O2", "-ffp-contract=off", "-shared", "-fPIC", "-o", so + tmp,
+                        c, "-I", os.path.join(_MJ_DIR, "include"), "-lm"], check=True)
+        os.replace(so + tmp, so)
+        return ffi, ffi.dlopen(so)
 
 
 class NativeContacts:

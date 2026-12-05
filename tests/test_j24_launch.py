@@ -566,6 +566,61 @@ def test_stage2mem_variant_packs_bmem_on_bs_seeds_at_1m_and_refuses_the_draft():
     assert (jl.PREREG, jl.ARMS, jl.OUT, jl.SEGS, jl.TAG, jl.SEEDS, jl.PACK, jl.RUN_T) == j24
 
 
+def test_race_relaunch_unit_110_reruns_unit_10s_lost_cells_once():
+    """12-05: unit 10 came home with H-bins16_s3210 and T-randlit_s3204 at 0
+    decisions (native .so build race). Rule line 1 allows ONE relaunch from the
+    last whole carry (none -> from scratch): unit 110. Never in SEEDS; refused
+    until unit 10 is home and only for lost 0-decision cells; export holds a
+    lost cell back until its relaunch is home, then writes the relaunch record
+    (complete only if whole), and never a cell twice."""
+    import json
+    from experiments import eye_race_read as ER
+    try:
+        jl.set_variant("race")
+        assert 110 not in jl.SEEDS and jl.cells(110) == [("H-bins16", 3210), ("T-randlit", 3204)]
+        assert set(jl.cells(110)) <= set(jl.cells(10))
+        b = with_prereg(FROZEN, lambda: jl.job_body(110, HEAD))
+        ast.parse(b)
+        assert repr(jl.cells(110)) in b and "C-hind" not in b
+        real = (jl.OUT, jl.SEGS)
+        with tempfile.TemporaryDirectory() as t:
+            _dirs(t)
+            assert refused(lambda: jl.relaunch_ok(110)), "unit 10 not home"
+            race = {"meals": 30, "late_meals": 20, "meal_steps": 29, "meal_steps_alive": 28,
+                    "relocated": 28, "eats_on_death": 1, "late_from": 250000, "windows": {"5": 20}}
+            whole = {"T": 500000, "decisions": 500000, "rc": 0, "race": race,
+                     "hindsight": None, "lives": [{}]}
+            lost = {"T": 500000, "rc": 1, "error": "rc=1: OSError file too short", "lives": []}
+            raw = {"pin": HEAD, "kernel": {"job_id": "u/k10"}, "cells": {
+                "H-bins16_s3210": dict(lost, pilot_arm="H-bins16", seed=3210),
+                "C-hind_s3210": dict(whole, pilot_arm="C-hind", seed=3210),
+                "T-randlit_s3204": dict(lost, pilot_arm="T-randlit", seed=3204)}}
+            jl.raw_file(10).write_text(json.dumps(raw))
+            jl.relaunch_ok(110)
+            ok_c = json.loads(json.dumps(raw))
+            ok_c["cells"]["T-randlit_s3204"] = dict(whole, pilot_arm="T-randlit", seed=3204)
+            jl.raw_file(10).write_text(json.dumps(ok_c))
+            assert refused(lambda: jl.relaunch_ok(110)), "a whole cell is never relaunched"
+            jl.raw_file(10).write_text(json.dumps(raw))
+            assert jl.export_race([10]) == ["er_C-hind_s3210.json"], "lost cells wait"
+            rl = {"pin": "f" * 40, "kernel": {"job_id": "u/k110"}, "cells": {
+                "H-bins16_s3210": dict(whole, pilot_arm="H-bins16", seed=3210),
+                "T-randlit_s3204": dict(whole, pilot_arm="T-randlit", seed=3204, cut=True)}}
+            jl.raw_file(110).write_text(json.dumps(rl))
+            assert sorted(jl.export_race([10])) == ["er_H-bins16_s3210.json",
+                                                    "er_T-randlit_s3204.json"]
+            assert jl.export_race([10]) == [], "a cell is written once"
+            got = ER.load(Path(t) / "cells")
+            h = got["H-bins16"][3210]
+            assert h["complete"] is True and h["unit"] == 110 and h["relaunch_of"] == 10
+            assert "file too short" in h["first_error"]
+            assert got["T-randlit"][3204]["complete"] is False, "a failed relaunch stays lost"
+        jl.OUT, jl.SEGS = real
+    finally:
+        jl.set_variant("j24")
+    assert jl.RELAUNCH == {} and refused(lambda: jl.cells(110))
+
+
 if __name__ == "__main__":
     for k, v in list(globals().items()):
         if k.startswith("test_"):

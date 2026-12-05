@@ -139,17 +139,25 @@ def s2m_pack() -> dict:
 
 
 PACK = None          # {unit: cells} for a packed variant; None = one seed's ARMS a kernel
+# The eye race's rule line 1: a cell not home whole "after one relaunch from its
+# last whole carry" VOIDs the race. 12-05: unit 10 lost H-bins16_s3210 and
+# T-randlit_s3204 at 0 decisions (parallel cells raced to build the native .so;
+# fixed in native_substep.build) -> no carry, so ONE relaunch from scratch as
+# unit 110, on a pin holding the fix. {relaunch unit: (base unit, cells)}.
+ER_RELAUNCH = {110: (10, (("H-bins16", 3210), ("T-randlit", 3204)))}
+RELAUNCH = {}        # the variant's ER_RELAUNCH; never in SEEDS (no default chain runs one)
 RUN_T = None         # the variant's decisions a cell; None = pilot_b2.J24_T
 
 
 def set_variant(name: str) -> None:
-    global PREREG, ARMS, OUT, SEGS, TAG, TIMING_FILE, SEEDS, PACK, RUN_T
+    global PREREG, ARMS, OUT, SEGS, TAG, TIMING_FILE, SEEDS, PACK, RUN_T, RELAUNCH
     if name not in VARIANTS:
         raise rr.Refused(f"j24_launch: no variant {name!r} (have {sorted(VARIANTS)})")
     v = VARIANTS[name]
     PREREG, ARMS, OUT, TAG, TIMING_FILE = (v["prereg"], v["arms"], v["out"], v["tag"],
                                            v["timing"])
     SEGS = OUT / "segments"
+    RELAUNCH = dict(ER_RELAUNCH) if name == "race" else {}
     if name == "b20":
         from experiments.pilot_b2 import B20_T
         PACK, RUN_T = b20_pack(), B20_T
@@ -178,6 +186,8 @@ def set_variant(name: str) -> None:
 
 
 def cells(seed: int) -> list:
+    if int(seed) in RELAUNCH:
+        return [tuple(c) for c in RELAUNCH[int(seed)][1]]
     if int(seed) not in SEEDS:
         raise rr.Refused(f"j24_launch: seed {seed} is not one of the prereg's {SEEDS}")
     if PACK is not None:
@@ -342,6 +352,8 @@ def kernel(seed: int, pin: str, segment: int = 0) -> dict:
              if seg_file(seed, i).exists()]
     if len(prior) != segment:
         raise rr.Refused(f"j24_launch: segment {segment} of s{seed} needs 0..{segment - 1} home")
+    if int(seed) in RELAUNCH and not segment:
+        relaunch_ok(seed)
     sources = None
     if segment:
         if prior[-1].get("pin") != pin:
@@ -464,6 +476,20 @@ def _from_artifacts(artifacts: dict, cl: list) -> dict | None:
     return {"cells": res, "assembled": True} if found else None
 
 
+def relaunch_ok(unit: int) -> None:
+    """A relaunch unit runs only cells its base unit brought home NOT whole and
+    carrying nothing (so 'from its last whole carry' = from scratch)."""
+    base, cl = RELAUNCH[int(unit)]
+    if not raw_file(base).exists():
+        raise rr.Refused(f"j24_launch: relaunch {unit} needs unit {base} home first")
+    got = json.loads(raw_file(base).read_text())["cells"]
+    for a, sd in cl:
+        rec = got.get(f"{a}_s{sd}")
+        if rec is None or jc.er_cell(rec)["complete"] or rec.get("resumable") or rec.get("lives"):
+            raise rr.Refused(f"j24_launch: {a}_s{sd} of unit {base} is not a lost "
+                             "0-decision cell — nothing to relaunch from scratch")
+
+
 def resume_point(seed: int) -> int:
     """First segment of `seed` not home (0 = nothing home). Segments are
     contiguous by construction (kernel refuses a gap)."""
@@ -502,6 +528,7 @@ def export_race(units=None) -> list:
         raise rr.Refused("j24_launch: export is the race/spread variants' (--variant race|spread)")
     out, wrote = OUT / "cells", []
     out.mkdir(parents=True, exist_ok=True)
+    redo = {b: (r, {f"{a}_s{sd}" for a, sd in cl}) for r, (b, cl) in RELAUNCH.items()}
     for u in units or list(SEEDS):
         if not raw_file(u).exists():
             continue
@@ -516,6 +543,14 @@ def export_race(units=None) -> list:
                 continue
             cell = jc.er_cell(rec)
             cell.update(unit=int(u), pin=raw.get("pin"), job_id=raw["kernel"]["job_id"])
+            r, keys = redo.get(int(u), (None, ()))
+            if key in keys and not cell["complete"]:
+                if not raw_file(r).exists():
+                    continue     # its one relaunch is not home: written then, never twice
+                rr_ = json.loads(raw_file(r).read_text())
+                cell = jc.er_cell(rr_["cells"][key])
+                cell.update(unit=int(r), pin=rr_.get("pin"), job_id=rr_["kernel"]["job_id"],
+                            relaunch_of=int(u), first_error=str(rec.get("error", ""))[:300])
             f.write_text(json.dumps(cell, indent=1) + "\n")
             wrote.append(f.name)
     return wrote
