@@ -4692,3 +4692,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - `a_pilot_s2.md` FROZEN (ruling 173): 4101, 4102 + lr-0 twin, N = 300k (415k–461k fit a session) ≈ 5.6–6.2 T4-h a life. Found owed: the run record has no meal count — the pilot kernel must log meals per life before launch.
 - W49 cannot hold all three lives after J41's row → QUESTION in INBOX, default: 4101 + twin first.
 - Served philosophy 3 (A vs B is priced from a measurement, not an inference) and 6 (free compute: the price says plainly what n 21 × 1M costs).
+
+## 2026-12-05 12:35 · JACK · J37 (J41 waiting: stand_s11 out, 4/5 home, waiter 427552 alive)
+- Built A's pilot apparatus (`a1836b69`, `f51125fe`): per-life meal log from the world's own counter, lr-0 twin, late-window reader, `kernel --pilot`. Box smoke caught two things before any GPU hour: v3_5 has one optimizer (per-part lr keys refused), and sheeprl's end-of-run test episode would have entered the read as a life (now marked and excluded). Tests 6/6 (env-step-as-total mutant caught).
+- Mis-seat (mine): waiter v1's gate grepped prose, matched "NOT JUDGEABLE" in the DRAFT's branch text, pushed seed 4101 before J41's row. Killed v1; v2 reattached the kernel (harvest + meter) and gates the rest on a STATUS line / GO file / row results. Disclosed in INBOX.
+- Lesson: a gate that greps a doc must anchor on a status line, never on body text that describes the branch.
+- Served philosophy 4 (the pilot's read cannot count a test episode or a twin that never learned as a life) and 3 (A gets lives in his world, not an inferred price). The early seat served nothing — it was an error.
