@@ -2729,20 +2729,20 @@
         "VO.01": 153.3,
         "W.1": 21.77,
         "W0.PL": 104.49,
-        "detached:chain_er1.log": 665.32,
-        "detached:chain_er110.log": 206.89,
-        "detached:chain_er2.log": 674.86,
-        "detached:chain_er3.log": 663.84,
-        "detached:chain_er4.log": 667.29,
+        "detached:chain_er1.log": 756.16,
+        "detached:chain_er110.log": 298.3,
+        "detached:chain_er2.log": 766.38,
+        "detached:chain_er3.log": 757.85,
+        "detached:chain_er4.log": 759.64,
         "detached:chain_er5.log": 983.23,
-        "detached:run.log": 11948.3,
+        "detached:run.log": 16148.65,
         "detached:s17_w49.log": 3.44,
-        "detached:s17_w49_v2.log": 27.98,
+        "detached:s17_w49_v2.log": 31.72,
         "detached:w49.log": 373.92,
-        "detached:w49_v2.log": 3249.26,
-        "detached:waiter.log": 39.35
+        "detached:w49_v2.log": 3330.67,
+        "detached:waiter.log": 52.98
       },
-      "used_s": 22237.69
+      "used_s": 26996.95
     }
   },
   "last_child_s": {
