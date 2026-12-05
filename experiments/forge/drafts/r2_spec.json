@@ -69,7 +69,7 @@
     ],
     "timing": "first life end >= each mark"
    },
-   "ready": "CODE OWED: SBX param_resets is a fixed step list; needs a callback reading the world's death flag + a planted test (reset count within \u00b11 of K1's, never mid-life). ORDERS J43 branch: if not built and tested before launch, OUT of rung S, named; never stubbed."
+   "ready": "BUILT 12-05: pilot_b.life_resets_callback(50000) via run_b(life_reset_every=50000) appends the step of the first life end (env done: death or cap) >= each mark to sbx's own param_resets (same reset path as K1); tests/test_life_resets_p2.py 4/4 (only at life ends, one reset per spanned mark, 5 at 300k with 9k lives = K1's count, done-blind mutant caught). STILL OWED: the r2 arm dict / j24_launch pack forwarding life_reset_every."
   },
   {
    "id": "P6",

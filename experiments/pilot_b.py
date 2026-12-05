@@ -485,13 +485,40 @@ def _trace_callback(out: list, every: int = TRACE_EVERY):
     return _Trace()
 
 
+def life_resets_callback(every: int):
+    """P2 (12-05, J43 forge r2): the life-boundary wipe. At the first life end
+    (an env `done`: death or cap) at or after each `every`-decision mark, the
+    current decision count is appended to sbx's own `param_resets` list, so
+    the reset itself runs through the same sbx path as K1 (full net rebuild,
+    replay + temperature kept) on the next train call. A life spanning several
+    marks fires ONE reset (counts stay within +-1 of K1's T // every).
+    Reads `dones` only; touches no RNG, buffer or param itself."""
+    from stable_baselines3.common.callbacks import BaseCallback
+
+    class _LifeResets(BaseCallback):
+        def _on_training_start(self):
+            if self.model.param_resets is None:
+                self.model.param_resets = []
+            self._next = int(every)
+
+        def _on_step(self):
+            n = self.num_timesteps
+            if n >= self._next and bool(np.any(self.locals["dones"])):
+                self.model.param_resets.append(int(n))
+                while self._next <= n:
+                    self._next += int(every)
+            return True
+    return _LifeResets()
+
+
 def run_b(seed: int, T: int, lr: float = 3e-4, arm: str = "b",
           world=None, gamma: float | None = None, partial_path=None,
           trace: bool = False, ent_coef=0.1, policy: str = "MlpPolicy",
           policy_kwargs: dict | None = None, use_sde: bool | None = None,
           optimizer: str | None = None, critic: str | None = None,
           param_resets: list | None = None, batch_size: int | None = None,
-          tau: float | None = None, learning_starts: int | None = None) -> dict:
+          tau: float | None = None, learning_starts: int | None = None,
+          life_reset_every: int | None = None) -> dict:
     """One learning run of T decisions; returns the per-life log + timing.
     arm "bwhite"/"bpink" = the item-6 exploration arms (block above).
 
@@ -508,7 +535,10 @@ def run_b(seed: int, T: int, lr: float = 3e-4, arm: str = "b",
     critic_loss, ent_coef -- so a learner that ends below its lr-0 twin
     (J11 partial 12/40: every arm) can be read for WHY, not only that.
     `ent_coef` (11-20, ruling 57): 0.1 = unchanged, no key added; any other
-    value is recorded as rec["ent_coef_setting"]."""
+    value is recorded as rec["ent_coef_setting"].
+    `life_reset_every` (12-05, J43 P2): None = unchanged, no key added; N =
+    `life_resets_callback(N)` (refused beside `param_resets`); recorded as
+    rec["life_reset_every"] and rec["life_resets_at"]."""
     _single_thread()
     from stable_baselines3.common.vec_env import DummyVecEnv, VecNormalize
     holder = {}
@@ -533,8 +563,12 @@ def run_b(seed: int, T: int, lr: float = 3e-4, arm: str = "b",
     tr = []
     if trace:
         holder["w"].trace_ref = tr
+    if life_reset_every is not None and param_resets is not None:
+        raise ValueError("life_reset_every and param_resets are two reset arms; pick one")
+    cbs = ([_trace_callback(tr, TRACE_EVERY)] if trace else []) + \
+        ([life_resets_callback(life_reset_every)] if life_reset_every is not None else [])
     model.learn(total_timesteps=int(T), progress_bar=False,
-                **({"callback": _trace_callback(tr, TRACE_EVERY)} if trace else {}))
+                **({"callback": cbs[0] if len(cbs) == 1 else cbs} if cbs else {}))
     wall, cpu = time.time() - t_wall, time.process_time() - t_cpu
     w = holder["w"]
     lives = list(w.lives)
@@ -562,6 +596,10 @@ def run_b(seed: int, T: int, lr: float = 3e-4, arm: str = "b",
                                  ("learning_starts", model.learning_starts))
                if {"batch_size": batch_size, "tau": tau,
                    "learning_starts": learning_starts}[k] is not None},
+            **({} if life_reset_every is None else
+               {"life_reset_every": int(life_reset_every),
+                "life_resets_at": [int(x) for x in model.param_resets],
+                "param_resets_done": int(getattr(model, "reset_idx", 0))}),
             "lives": lives}
 
 
