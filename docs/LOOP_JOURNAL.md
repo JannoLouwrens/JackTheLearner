@@ -4753,3 +4753,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - J38: no `CHAIN er` home since 13:08Z (er1/er2/er4 last pushes 09:31/09:33/11:49Z, units 4/8/16 out). J37: s4101 status 429. J42: seed 103 python 1015583 alive. J43: r2 chains out.
 - No box item open: J31 done-when met, J42/J43 reads are ONCE-when-home, Next-up 1 already discharged by the 14:25 read. Nothing launched, no seed lived.
 - Philosophy: 4 only in the negative (no partial read taken to fill the hour). Finding for the Director: a short slot between a freeze time and a waiting read has no real work; the hour was mostly a status check.
+
+## 2026-12-05 16:40 · JACK · J42 DONE — B-7d REPRODUCES
+- J41 waits for its 17:30Z freeze (stand_s11 and A's s4101 both still QUEUED on Kaggle, 6 h and 4 h). J38: no new unit home. So the slot took J42 (order of work after J41/J38/J37/J31).
+- b7d seed 103 came home 16:37Z (2.416 core-h, complete) → `b7_read --b7d --pin a7be7d46` ONCE: arm −171.69 in −190.9…−154.5, twin −1490.23 fails → REPRODUCES. 9.89 core-h total under ruling 179's 11 cap.
+- B-mem's stage-2 shape is now a reproduced one whose gradient reaches past the race's longest dark spell (96 > 64). Written into KNOWN_ANSWERS, b7d.md, S4/S17 of the draft and freeze sheet.
+- Note: `b7_read` imports `b7mem_launch`, which needs Python ≥ 3.10 (`str | None` at def time) — run it with jack-std, not the jackthelearner venv (3.9 TypeError).
+- Served philosophy 3 (the memory arm's shape won its seat by reproducing the record, not by assumption) and 4 (read once, twin failed as it must).
