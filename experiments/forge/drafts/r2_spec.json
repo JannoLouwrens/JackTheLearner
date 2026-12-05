@@ -69,7 +69,7 @@
     ],
     "timing": "first life end >= each mark"
    },
-   "ready": "BUILT 12-05: pilot_b.life_resets_callback(50000) via run_b(life_reset_every=50000) appends the step of the first life end (env done: death or cap) >= each mark to sbx's own param_resets (same reset path as K1); tests/test_life_resets_p2.py 4/4 (only at life ends, one reset per spanned mark, 5 at 300k with 9k lives = K1's count, done-blind mutant caught). STILL OWED: the r2 arm dict / j24_launch pack forwarding life_reset_every."
+   "ready": "BUILT 12-05: pilot_b.life_resets_callback(50000) via run_b(life_reset_every=50000) appends the step of the first life end (env done: death or cap) >= each mark to sbx's own param_resets (same reset path as K1); tests/test_life_resets_p2.py 4/4 (only at life ends, one reset per spanned mark, 5 at 300k with 9k lives = K1's count, done-blind mutant caught). Arm dict BUILT 12-05: pilot_b2.PILOT_R2_ARMS['R2-P2'] (base minus param_resets, life_reset_every 50000), run_pilot_cell forwards it; tests/test_pilot_r2_arms.py 5/5 (forwarding-blind mutant caught). STILL OWED: the j24_launch r2 pack."
   },
   {
    "id": "P6",
@@ -158,7 +158,7 @@
   "box": "no learner run on the box",
   "launch": "as chains (j24_launch-style pack, 3 cells a unit), cells packed so every unit holds mixed arms",
   "builds_owed_before_launch": [
-   "r2 arm dicts (pilot_b2: SEPARATE dict, every older dict byte-identical)",
+   "r2 arm dicts -- BUILT 12-05: pilot_b2.PILOT_R2_ARMS R2-BK1/-lr0/P0/P2/P6/C5 + r2_cells() (27 cells, 9 mixed units, twins on their own seeds' units); older dicts byte-identical",
    "P2 life-boundary reset callback + planted test",
    "C5 batch/tau/warm-up pass-through in run_b + planted test",
    "r2 launcher variant + reader using the frozen metric hash"

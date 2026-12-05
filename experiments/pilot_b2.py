@@ -668,10 +668,44 @@ S2_FLOOR_SEEDS = tuple(range(3001, 3006))
 PILOT_S2_ARMS["S2-F-blind"] = dict(PILOT_B20_ARMS["B20-bins16-blind"],
                                    eye_blackout=[MF_BLACKOUT[0], list(MF_BLACKOUT[1])])
 
+# ---- J43 forge r2 DRAFT (experiments/forge/drafts/r2_spec.json, NOT frozen) --
+# Rung S: J32's sighted cell (B20-bins16: bins16 eye, kind paint, ent_coef auto,
+# terminal_obs "dying"; ruling 171) cut to 300k, with K1's resets 50k..250k as
+# the base, and ONLY each arm's named change. SEPARATE dict; every dict above
+# byte-identical. Nothing launches these until the spec is moved to rounds/.
+R2_T = 300_000
+R2_RESETS = tuple(range(50_000, R2_T, 50_000))          # 50k..250k = 5 (K1)
+R2_SEEDS = tuple(range(1451, 1456))
+R2_TWIN_SEEDS = (1451, 1452)
+_R2_BASE = dict(PILOT_B20_ARMS["B20-bins16"], param_resets=list(R2_RESETS))
+_R2_P2 = {k: v for k, v in _R2_BASE.items() if k != "param_resets"}
+PILOT_R2_ARMS = {
+    "R2-BK1": dict(_R2_BASE),                                   # base = B+K1
+    "R2-BK1-lr0": dict(_R2_BASE, lr=0.0),                       # never-trains twin
+    "R2-P0": dict(_R2_BASE, param_resets=[200_000]),            # wipe every 200k
+    "R2-P2": dict(_R2_P2, life_reset_every=50_000),             # wipe at a life end
+    "R2-P6": dict(_R2_BASE, ent_coef=0.1),                      # fixed temperature
+    "R2-C5": dict(_R2_BASE, lr=0.000426691, batch_size=256,     # plain variation
+                  tau=0.00367271, learning_starts=2500),
+}
+R2_ARMS = ("R2-BK1", "R2-P0", "R2-P2", "R2-P6", "R2-C5")
+
+
+def r2_cells() -> list:
+    """Rung S's 27 cells, seed-major; each twin sits right after its own seed's
+    five arms, so every 3-cell unit mixes arms and no unit holds both twins."""
+    cells = []
+    for s in R2_SEEDS:
+        cells += [(a, s) for a in R2_ARMS]
+        if s in R2_TWIN_SEEDS:
+            cells.append(("R2-BK1-lr0", s))
+    return cells
+
+
 def arm_cfg(arm: str) -> dict:
     for d in (PILOT_ARMS, E2C_ARMS, E2C_AUTO_ARMS, J17_ARMS, J17_HUNT_ARMS, J24_ARMS,
               J24K1_ARMS, PILOT_B20_ARMS, PILOT_MF_ARMS, PILOT_ER_ARMS,
-              PILOT_S2_ARMS):
+              PILOT_S2_ARMS, PILOT_R2_ARMS):
         if arm in d:
             return d[arm]
     raise KeyError(arm)
@@ -729,7 +763,8 @@ def run_pilot_cell(arm: str, seed: int, food_floor_only: bool,
             kw["ent_coef"] = c["ent_coef"]
         for k in ("policy", "policy_kwargs", "use_sde", "optimizer", "critic",
                   "param_resets",   # J17_HUNT_ARMS / J24K1_ARMS only
-                  "batch_size", "tau", "learning_starts"):  # forge r2 C5 only
+                  "batch_size", "tau", "learning_starts",  # forge r2 C5 only
+                  "life_reset_every"):                     # forge r2 P2 only
             if k in c:
                 kw[k] = c[k]
         rec = run_b(seed, T, world=world, gamma=c["gamma"],
