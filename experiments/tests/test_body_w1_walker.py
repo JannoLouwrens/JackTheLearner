@@ -252,3 +252,71 @@ def test_pilot_bodies_measure_the_random_baseline_and_keep_its_line():
     assert '"RANDOM", "RANDOM_ERR")' in b
     for args in _W1_BODY_SHA:              # row bodies never carry it
         assert "RANDOM" not in W.job_body(*args)
+
+
+# --- T2.01 row (J41 read branch, built 12-05 ahead of the read): --t201-epochs K ----------------
+
+def test_t201_row_ends_at_E_for_every_K_and_K9_is_the_pilots_reference():
+    for k in W.ROW_EPOCHS:
+        ref = W.reference("HumanoidWalk", 1, k)
+        assert W.expected_true_steps(ref) == 88_473_600 + k * 9_830_400, k
+        assert ref["num_evals"] == 10 + k
+        diff = {x for x in ref if ref[x] != W._BASE[x]}
+        assert diff == (set() if k == 0 else {"num_timesteps", "num_evals"}), k
+    assert W.reference("HumanoidWalk", 1, 9) == W.reference("HumanoidWalk", 2)
+    assert W.reference("HumanoidWalk", 1, 0) == W.reference("HumanoidWalk", 1) == W._BASE
+    for bad in (10, -1):
+        try:
+            W.reference("HumanoidWalk", 1, bad)
+            raise AssertionError(bad)
+        except ValueError:
+            pass
+
+
+def test_t201_row_refusals():
+    for seed in W.ROW_SEEDS:
+        assert W.refusal("HumanoidWalk", seed, 1, 3) is None
+        assert W.refusal("HumanoidWalk", seed, 1) is not None        # without the row flag: unchanged
+        assert W.refusal("HumanoidStand", seed, 1, 3) and W.refusal("WalkerWalk", seed, 1, 0)
+        assert W.refusal("HumanoidWalk", seed, 2, 3)
+        assert W.refusal("HumanoidWalk", seed, 1, 10)
+    for seed in (3, 4) + W.PILOT_SEEDS:
+        assert W.refusal("HumanoidWalk", seed, 1, 3)
+
+
+def test_t201_row_body_compiles_and_carries_its_terms():
+    b = W.job_body("HumanoidWalk", 1, None, epochs=4)
+    p = _probe(b)
+    compile(b, "job", "exec"); compile(p, "probe", "exec")
+    ref = W.reference("HumanoidWalk", 1, 4)
+    assert "p.num_timesteps = %d\np.num_evals = 14\n" % ref["num_timesteps"] in p
+    assert '"prereg": "t201_mjx.md"' in b and '"row": "T2.01"' in b
+    assert repr("t201_HumanoidWalk_s1_e4.json") in b
+    assert p.index('print("FINAL ') < p.index('print("RANDOM ')
+    assert '"RANDOM", "RANDOM_ERR")' in b
+    assert "__" not in b.replace("__name__", "")
+    b0 = W.job_body("HumanoidWalk", 0, 0.0, epochs=0)
+    assert "p.num_timesteps" not in _probe(b0) and repr("t201_HumanoidWalk_s0_lr0_e0.json") in b0
+    # the twin's record checks clean with lr 0 declared, VOID without
+    cfg = dict(ref, learning_rate=0.0)
+    lines = ["IMPL Impl.JAX", "CONFIG " + json.dumps(cfg, sort_keys=True)]
+    assert W.check_lines(lines, "HumanoidWalk", 0.0, 1, 4) == []
+    assert W.check_lines(lines, "HumanoidWalk", None, 1, 4) != []
+    assert W.check_lines(lines, "HumanoidWalk", 0.0, 1, 5) != []           # planted: wrong E
+
+
+def test_t201_row_refuses_while_t201_mjx_is_not_frozen():
+    import tempfile
+    from pathlib import Path
+    draft = Path(tempfile.mkdtemp()) / "t201_mjx.md"
+    draft.write_text("**STATUS: DRAFT**\n")
+    saved, W.T201_PREREG = W.T201_PREREG, draft
+    try:
+        assert W.main(["w1", "kernel", "--env", "HumanoidWalk", "--seed", "0", "--t201-epochs", "2"]) == 3
+        draft.unlink()
+        assert W.main(["w1", "kernel", "--env", "HumanoidWalk", "--seed", "0", "--t201-epochs", "2"]) == 3
+    finally:
+        W.T201_PREREG = saved
+    # the real file is a DRAFT today
+    assert W.main(["w1", "kernel", "--env", "HumanoidWalk", "--seed", "2", "--t201-epochs", "0"]) == 3
+    assert W.main(["w1", "kernel", "--env", "HumanoidWalk", "--seed", "4", "--t201-epochs", "0"]) == 5

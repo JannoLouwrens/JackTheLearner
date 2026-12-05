@@ -35,6 +35,14 @@ has no per-env override for it; episode_length 1000 from humanoid.default_config
 wheel 12-04). Pilot seeds are governed by `t201_pilot.md`, which must be FROZEN; seeds 0-4 never
 take a multiplier, and HumanoidWalk never runs on them until `t201_mjx.md` freezes. With
 `--steps-mult 1` on seeds 0-4 the job body is byte-for-byte the W-1 body (planted test).
+
+T2.01's row (J41's read branch "some E has z >= 7.5", `docs/research/prereg/t201_mjx.md`):
+`--t201-epochs K` runs HumanoidWalk on the row seeds (0, 1, 2; `--lr 0` twin) for 88,473,600 +
+K * 9,830,400 true steps, so the row ENDS at the pilot's chosen E (FINAL = the reading at E).
+K = 0 is 0.2.0's own step count; K > 0 sets num_evals 10 + K and num_timesteps 60M * (9 + K) // 9
+(eval epoch stays 9,830,400; K = 9 equals the pilot's x2 reference). The random baseline the rule
+needs runs after training, as on the pilot. REFUSED while t201_mjx.md is not FROZEN. Built
+12-05 ahead of the read so the read's slot launches on one stamp; nothing runs on it today.
 """
 import argparse
 import json
@@ -54,6 +62,9 @@ ENVS = ("WalkerWalk", "HumanoidStand", "HumanoidWalk")
 PILOT_PREREG = REPO / "docs/research/prereg/t201_pilot.md"
 PILOT_SEEDS = (10, 11, 12)     # J41: seeds T2.01's row never judges (its row seeds are 0, 1, 2)
 MULTS = (1, 2)
+T201_PREREG = REPO / "docs/research/prereg/t201_mjx.md"
+ROW_SEEDS = (0, 1, 2)          # T2.01's judged seeds (registry; t201_mjx.md "Seeds: 3 (0, 1, 2)")
+ROW_EPOCHS = tuple(range(10))  # E = 88.47M + K * 9.83M, K <= 9 = the pilot's last eval (176.9M)
 PILOT_EST_HOURS = {1: 1.5, 2: 3.0}   # HumanoidStand s0 x1: probe 3,901 s + install 84 s (12-03)
 
 # playground 0.2.0 wheel, mujoco_playground/config/dm_control_suite_params.py `brax_ppo_config`:
@@ -66,7 +77,7 @@ _BASE = dict(num_timesteps=60_000_000, num_evals=10, reward_scaling=10.0, episod
 REFERENCE = {"WalkerWalk": dict(_BASE), "HumanoidStand": dict(_BASE), "HumanoidWalk": dict(_BASE)}
 
 
-def reference(env: str, mult: int = 1) -> dict:
+def reference(env: str, mult: int = 1, epochs=None) -> dict:
     """0.2.0's config, with the pilot's two declared differences when mult > 1: the nominal steps
     scale by mult and the eval count keeps the same 9 eval epochs per 60M nominal (9*mult + 1)."""
     if mult not in MULTS:
@@ -75,11 +86,22 @@ def reference(env: str, mult: int = 1) -> dict:
     if mult != 1:
         ref["num_timesteps"] = _BASE["num_timesteps"] * mult
         ref["num_evals"] = (_BASE["num_evals"] - 1) * mult + 1
+    if epochs:       # T2.01 row: K eval epochs past 88.47M (K = 0 is the file's own config)
+        if mult != 1 or epochs not in ROW_EPOCHS:
+            raise ValueError("t201 epochs %r (mult %r)" % (epochs, mult))
+        ref["num_timesteps"] = _BASE["num_timesteps"] * (_BASE["num_evals"] - 1 + epochs) // (_BASE["num_evals"] - 1)
+        ref["num_evals"] = _BASE["num_evals"] + epochs
     return ref
 
 
-def refusal(env: str, seed: int, mult: int):
-    """Why this (env, seed, mult) may not be submitted, or None. Pure, so it is tested directly."""
+def refusal(env: str, seed: int, mult: int, epochs=None):
+    """Why this (env, seed, mult) may not be submitted, or None. Pure, so it is tested directly.
+    `epochs` not None = the T2.01 row (its freeze is checked in `main`, like the pilot's)."""
+    if epochs is not None:
+        if env != "HumanoidWalk" or seed not in ROW_SEEDS or mult != 1 or epochs not in ROW_EPOCHS:
+            return "t201 row is HumanoidWalk, seeds %r, x1, epochs in %r (got %s s%d x%r K%r)" % (
+                ROW_SEEDS, ROW_EPOCHS, env, seed, mult, epochs)
+        return None
     if mult not in MULTS:
         return "steps-mult %r not in %r" % (mult, MULTS)
     if mult != 1 and seed not in PILOT_SEEDS:
@@ -98,19 +120,21 @@ def expected_true_steps(cfg) -> int:
     return evals_after_init * per_epoch * per_step * resets
 
 
-def fetch_name(env: str, seed: int, lr, mult: int = 1) -> str:
+def fetch_name(env: str, seed: int, lr, mult: int = 1, epochs=None) -> str:
+    if epochs is not None:
+        return "t201_%s_s%d%s_e%d.json" % (env, seed, "_lr0" if lr == 0 else "", epochs)
     return "w1_%s_s%d%s%s.json" % (env, seed, "_lr0" if lr == 0 else "", "_x%d" % mult if mult != 1 else "")
 
 
-def local_name(env: str, seed: int, lr, venue: str = "any", mult: int = 1) -> str:
+def local_name(env: str, seed: int, lr, venue: str = "any", mult: int = 1, epochs=None) -> str:
     """Where the harvested record lands on this box. `--venue kaggle` (ruling 162) gets its own
     file, because the off-venue Colab s2 (launched 07:09 by the old code) writes the plain name —
     the judged Kaggle seed must never be overwritten by, or mistaken for, the beside run."""
-    f = fetch_name(env, seed, lr, mult)
+    f = fetch_name(env, seed, lr, mult, epochs)
     return f[:-len(".json")] + ".kaggle.json" if venue == "kaggle" else f
 
 
-def check_lines(lines, env: str, lr=None, mult: int = 1) -> list:
+def check_lines(lines, env: str, lr=None, mult: int = 1, epochs=None) -> list:
     """Offline + in-kernel apparatus check on the printed lines. Returns VOID reasons ([] = valid).
     The rule's two VOID clauses only: IMPL other than jax; a CONFIG key differing from 0.2.0's file
     (the lr-0 twin's learning_rate is the one declared difference). A missing print is VOID too —
@@ -126,7 +150,7 @@ def check_lines(lines, env: str, lr=None, mult: int = 1) -> list:
         void.append("no CONFIG line")
     else:
         cfg = json.loads(cfgl[-1])
-        ref = reference(env, mult)
+        ref = reference(env, mult, epochs)
         if lr is not None:
             ref["learning_rate"] = lr
         for k in sorted(set(ref) | set(cfg)):
@@ -225,12 +249,14 @@ except Exception as _e:
 """
 
 
-def job_body(env: str = "WalkerWalk", seed: int = 0, lr=None, mult: int = 1) -> str:
+def job_body(env: str = "WalkerWalk", seed: int = 0, lr=None, mult: int = 1, epochs=None) -> str:
     if env not in ENVS:
         raise ValueError(env)
-    why = refusal(env, seed, mult)
+    why = refusal(env, seed, mult, epochs)
     if why:
         raise ValueError(why)
+    if epochs is not None:
+        return _row_body(env, seed, lr, epochs)
     ref = reference(env, mult)
     # mult 1 substitutes exactly the W-1 text (byte-equal body, planted test); mult 2 sets the two
     # declared keys on 0.2.0's own ConfigDict, then the in-kernel CONFIG_DIFF reads against `ref`.
@@ -243,6 +269,21 @@ def job_body(env: str = "WalkerWalk", seed: int = 0, lr=None, mult: int = 1) -> 
             .replace("__RANDOM__", _RANDOM.replace("__N__", str(RANDOM_N)) if seed in PILOT_SEEDS else "")
             .replace("__TAGS__", _TAGS if seed not in PILOT_SEEDS else _TAGS[:-1] + ', "RANDOM", "RANDOM_ERR")')
             .replace("__REF__", repr(ref)).replace("__PINS__", repr(PINS)))
+
+
+def _row_body(env: str, seed: int, lr, epochs: int) -> str:
+    """T2.01's row body: the W-1 kernel at E's step count, with the random baseline the rule reads."""
+    ref = reference(env, 1, epochs)
+    keys = "" if not epochs else "\np.num_timesteps = %d\np.num_evals = %d" % (ref["num_timesteps"], ref["num_evals"])
+    hours = 3 * (9 + epochs) // 9 + 1
+    return (_JOB.replace("__FETCH__", repr(fetch_name(env, seed, lr, 1, epochs))).replace("__ENV__", repr(env))
+            .replace("__SEED__", str(int(seed))).replace("__LR__", repr(lr))
+            .replace("__PREREG__", json.dumps(T201_PREREG.name)).replace("__MULT__", keys)
+            .replace("__PROBE_TMO__", "%d * 3600" % hours)
+            .replace("__RANDOM__", _RANDOM.replace("__N__", str(RANDOM_N)))
+            .replace("__TAGS__", _TAGS[:-1] + ', "RANDOM", "RANDOM_ERR")')
+            .replace("__REF__", repr(ref)).replace("__PINS__", repr(PINS))
+            .replace('"row": "W-1"', '"row": "T2.01"'))
 
 
 def prereg_frozen(text: str) -> bool:
@@ -258,22 +299,28 @@ def main(argv) -> int:
     ap.add_argument("--env", default="WalkerWalk", choices=ENVS)
     ap.add_argument("--steps-mult", type=int, default=1, choices=MULTS,
                     help="J41 pilot only: x2 steps on pilot seeds %r (t201_pilot.md)" % (PILOT_SEEDS,))
+    ap.add_argument("--t201-epochs", type=int, default=None, choices=ROW_EPOCHS,
+                    help="T2.01 row: HumanoidWalk seeds %r for 88.47M + K x 9.83M steps; t201_mjx.md must be FROZEN" % (ROW_SEEDS,))
     ap.add_argument("--venue", default="any", choices=("any", "kaggle"),
                     help="kaggle: never fail over to Colab (ruling 162: W-1's frozen venue is Kaggle)")
     a = ap.parse_args(argv[1:])
-    mult = a.steps_mult
-    fetch = fetch_name(a.env, a.seed, a.lr, mult)
-    local = local_name(a.env, a.seed, a.lr, a.venue, mult)
+    mult, ep = a.steps_mult, a.t201_epochs
+    fetch = fetch_name(a.env, a.seed, a.lr, mult, ep)
+    local = local_name(a.env, a.seed, a.lr, a.venue, mult, ep)
     if a.cmd == "check":     # re-check a harvested file offline
         d = json.loads((OUT / local).read_text())
-        void = check_lines(d.get("lines", []), a.env, a.lr, mult)
+        void = check_lines(d.get("lines", []), a.env, a.lr, mult, ep)
         print(json.dumps({"file": local, "final": d.get("final"), "void": void}, indent=1))
         return 0
-    why = refusal(a.env, a.seed, mult)
+    why = refusal(a.env, a.seed, mult, ep)
     if why:
         print("REFUSED: %s. Nothing submitted." % why)
         return 5
-    if a.seed in PILOT_SEEDS:
+    if ep is not None:
+        if not (T201_PREREG.exists() and prereg_frozen(T201_PREREG.read_text())):
+            print("REFUSED: %s is not FROZEN (T2.01 row). Nothing submitted." % T201_PREREG.name)
+            return 3
+    elif a.seed in PILOT_SEEDS:
         if not (PILOT_PREREG.exists() and prereg_frozen(PILOT_PREREG.read_text())):
             print("REFUSED: %s is not FROZEN (J41 pilot seeds). Nothing submitted." % PILOT_PREREG.name)
             return 3
@@ -287,8 +334,11 @@ def main(argv) -> int:
         # deadline of NOW makes that skip certain, so a Kaggle refusal stays a refusal.
         os.environ["JACK_ITER_DEADLINE"] = str(time.time())
     est = PILOT_EST_HOURS[mult] if a.seed in PILOT_SEEDS else EST_HOURS
-    sub = submit(build_job(job_body(a.env, a.seed, a.lr, mult)), prefer="kaggle", est_hours=est,
-                 timeout_s=int(4 * 3600 * mult), fetch=[fetch], fetch_only=True)
+    tmo = int(4 * 3600 * mult)
+    if ep is not None:       # pilot measured 2.08 T4-h for 18 epochs; scale 3.0 h per 18 epochs, an upper bound
+        est, tmo = round(PILOT_EST_HOURS[2] * (9 + ep) / 18, 2), int(4 * 3600 * (9 + ep) / 9) + 3600
+    sub = submit(build_job(job_body(a.env, a.seed, a.lr, mult, ep)), prefer="kaggle", est_hours=est,
+                 timeout_s=tmo, fetch=[fetch], fetch_only=True)
     print("SUBMIT", sub.backend, sub.ok, sub.job_id, sub.message, flush=True)
     if not sub.ok:
         return 1
