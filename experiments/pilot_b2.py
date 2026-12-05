@@ -676,7 +676,7 @@ PILOT_S2_ARMS["S2-F-blind"] = dict(PILOT_B20_ARMS["B20-bins16-blind"],
 R2_T = 300_000
 R2_RESETS = tuple(range(50_000, R2_T, 50_000))          # 50k..250k = 5 (K1)
 R2_SEEDS = tuple(range(1451, 1456))
-R2_TWIN_SEEDS = R2_SEEDS   # 12-05 10:40: was (1451, 1452) — forge.climb() needs the twin on
+R2_TWIN_SEEDS = R2_SEEDS   # 12-05 10:10: was (1451, 1452) — forge.climb() needs the twin on
                            # every rung seed or no arm can climb (tests/test_r2_spec_judgeable.py)
 _R2_BASE = dict(PILOT_B20_ARMS["B20-bins16"], param_resets=list(R2_RESETS))
 _R2_P2 = {k: v for k, v in _R2_BASE.items() if k != "param_resets"}

@@ -1,6 +1,6 @@
 {
  "round": "r2",
- "status": "DRAFT 2026-12-05 10:40 UTC (JACK lane forge, ORDERS J43, ruling 175; AMENDED 10:40 after the 08:15 FREEZE INTENT \u2014 the lr-0 twin now runs on all five rung seeds, see twin_settings.amended; intent re-posted, its 3 h restart). NOT FROZEN and kept OUT of experiments/forge/rounds/ (there, the commit of spec.json IS the freeze and forge_scoreboard renders it). The freeze = this file moved to rounds/r2/spec.json unchanged but this line, after the INBOX FREEZE INTENT (ruling 135) stands 3 h unanswered AND the owed builds exist. No seed of this round has run.",
+ "status": "DRAFT 2026-12-05 10:10 UTC (JACK lane forge, ORDERS J43, ruling 175; AMENDED 10:10 after the 08:15 FREEZE INTENT \u2014 the lr-0 twin now runs on all five rung seeds, see twin_settings.amended; intent re-posted, its 3 h restart). NOT FROZEN and kept OUT of experiments/forge/rounds/ (there, the commit of spec.json IS the freeze and forge_scoreboard renders it). The freeze = this file moved to rounds/r2/spec.json unchanged but this line, after the INBOX FREEZE INTENT (ruling 135) stands 3 h unanswered AND the owed builds exist. No seed of this round has run.",
  "question": "KEEP without the 50k wipe: on his own eye (bins16, kind paint), does a gentler keep line hold brain B's late-half eating as well as or better than B+K1 at 300k decisions \u2014 strictly above B+K1, its never-trains twin, and the plain-variation control C5?",
  "parent": {
   "round": "r1L",
@@ -42,7 +42,7 @@
     1455
    ],
    "note": "the base never training, same world, every rung-S seed (r1's rung-S/M twin count = the rung's seeds)",
-   "amended": "12-05 10:40: was seeds 1451-1452 (r1L's count). forge.climb() reads an arm's twin as complete only on EVERY rung seed (r1 ran E-food-lr0 on all 3 S and all 5 M seeds), so with 2 twin seeds every candidate reads 'INCOMPLETE: never-trains twin ... missing runs' and the round could never name a climber \u2014 a judge clause that cannot fire. The judge is locked and is not edited; the twin gets the rung's seeds. +3 cells (30), +1 unit (10), +4.46 kernel-h. Found by tests/test_r2_spec_judgeable.py."
+   "amended": "12-05 10:10: was seeds 1451-1452 (r1L's count). forge.climb() reads an arm's twin as complete only on EVERY rung seed (r1 ran E-food-lr0 on all 3 S and all 5 M seeds), so with 2 twin seeds every candidate reads 'INCOMPLETE: never-trains twin ... missing runs' and the round could never name a climber \u2014 a judge clause that cannot fire. The judge is locked and is not edited; the twin gets the rung's seeds. +3 cells (30), +1 unit (10), +4.46 kernel-h. Found by tests/test_r2_spec_judgeable.py."
   }
  },
  "candidates": [
@@ -163,14 +163,14 @@
   "kernel_hours": 50,
   "core_hours": 200,
   "units": 10,
-  "derivation": "J32's measured 1M units (3 cells a kernel, same learner and world): 11.2-14.9 h push->home (b20_s1..s8.json kernel.duration_s) -> 300k <= 0.3 x 14.88 = 4.46 h a unit; 30 cells / 3 = 10 units x 4.46 = 44.6 kernel-h (12-05 10:40; was 27 cells / 9 units / 40.2 before the twin got all five seeds); line set at 50 (~12 % margin; core 200 = 4 cores x 50). Over the line the round stops; it does not borrow. Under J43's 60 kernel-h: no arm is dropped.",
+  "derivation": "J32's measured 1M units (3 cells a kernel, same learner and world): 11.2-14.9 h push->home (b20_s1..s8.json kernel.duration_s) -> 300k <= 0.3 x 14.88 = 4.46 h a unit; 30 cells / 3 = 10 units x 4.46 = 44.6 kernel-h (12-05 10:10; was 27 cells / 9 units / 40.2 before the twin got all five seeds); line set at 50 (~12 % margin; core 200 = 4 cores x 50). Over the line the round stops; it does not borrow. Under J43's 60 kernel-h: no arm is dropped.",
   "seats": "Kaggle CPU, 10 units: 2 waves at 5 seats (~9 h), 4 waves at 3 seats (~18 h); launched BEHIND J38's relaunches and stage 2's B arms (J43)"
  },
  "machine": {
   "box": "no learner run on the box",
   "launch": "as chains (j24_launch-style pack, 3 cells a unit), cells packed so every unit holds mixed arms",
   "builds_owed_before_launch": [
-   "r2 arm dicts -- BUILT 12-05: pilot_b2.PILOT_R2_ARMS R2-BK1/-lr0/P0/P2/P6/C5 + r2_cells() (30 cells, 10 mixed units, each twin on its own seed's unit; amended 10:40 from 27/9); older dicts byte-identical",
+   "r2 arm dicts -- BUILT 12-05: pilot_b2.PILOT_R2_ARMS R2-BK1/-lr0/P0/P2/P6/C5 + r2_cells() (30 cells, 10 mixed units, each twin on its own seed's unit; amended 10:10 from 27/9); older dicts byte-identical",
    "P2 life-boundary reset callback + planted test",
    "C5 batch/tau/warm-up pass-through in run_b + planted test",
    "r2 launcher variant + reader using the frozen metric hash"

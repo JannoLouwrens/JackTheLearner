@@ -1,5 +1,5 @@
 """J43 forge r2: the draft spec must be READABLE by the ladder's own judge before
-it is frozen. (12-05 10:40) The 08:15 draft seated the lr-0 twin on 2 of rung
+it is frozen. (12-05 10:10) The 08:15 draft seated the lr-0 twin on 2 of rung
 S's 5 seeds; `forge.climb()` reads a twin as complete only on every rung seed,
 so every arm would have read INCOMPLETE and no climber could ever be named —
 and the draft failed `validate_spec` outright (no candidate `twin`, no
