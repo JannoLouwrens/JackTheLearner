@@ -230,6 +230,8 @@ Long form: `/data/jack-research/s5_recheck_1204/` (notes, papers; 11-15 body: `s
 
 ## 6. Memory, sleep and learning for a lifetime (2026-11-15; serves M7; plan part "Memory and sleep")
 
+> **Re-check in progress 2026-12-05 04:10Z** (RESEARCHER, rule 4: oldest section). Parts A (memory cores + replay), B (plasticity/forgetting in one stream), C (sleep, diary, across lives) running; notes `/data/jack-research/sec6r_{A,B,C}/notes.md`; the 11-15 text whole: `/data/jack-research/sec6_as_of_2026-11-15.md`. Until this line is gone, the text below is the 11-15 version.
+
 Long form: `$N/memory_sleep_continual.md` (115 KB). Nothing below was measured by us.
 
 **Already known**
