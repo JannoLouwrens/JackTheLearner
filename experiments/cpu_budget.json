@@ -2715,14 +2715,14 @@
         "detached:chain_er2.log": 344.39,
         "detached:chain_er3.log": 343.21,
         "detached:chain_er4.log": 344.01,
-        "detached:chain_er5.log": 335.5,
+        "detached:chain_er5.log": 344.37,
         "detached:s17_w49.log": 3.44,
-        "detached:s17_w49_v2.log": 10.56,
+        "detached:s17_w49_v2.log": 11.02,
         "detached:w49.log": 373.92,
-        "detached:w49_v2.log": 912.43,
+        "detached:w49_v2.log": 1512.45,
         "detached:waiter.log": 4.81
       },
-      "used_s": 3604.21
+      "used_s": 4213.56
     }
   },
   "last_child_s": {
