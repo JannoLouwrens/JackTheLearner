@@ -4747,3 +4747,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - J42 (No-waiting-slot box item): b7d seeds 100–102 home at 2.566 / 2.512 / 2.401 core-h (51k Pendulum steps, 1 thread); 103 running, home ≈ 17:00Z. Scores not read (read is once, all four).
 - Wrote the measured rate into S17 (freeze sheet + stage-2 draft) per ruling 179: his 1M life at GRU/0.25/chunk 128 INFERRED ≈ 49–64 core-h (≈ 1,030–1,340 for 21), above the ≈ 42 J42 assumed and ≈ 33 at chunk 64.
 - Served philosophy 6 (the sitting sizes B-mem from a measured price, not a guess) and 4 (the inference is labelled as one). No seed lived.
+
+## 2026-12-05 15:40 · JACK · check-only slot (J41/J38/J37/J42/J43 all waiting)
+- J41: stand_s11 (`jack-ladder-1796466432`) still QUEUED on Kaggle since 10:27Z; freeze not before 17:30Z (ruling 181), waiter arms ≥ 00:05Z Sun.
+- J38: no `CHAIN er` home since 13:08Z (er1/er2/er4 last pushes 09:31/09:33/11:49Z, units 4/8/16 out). J37: s4101 status 429. J42: seed 103 python 1015583 alive. J43: r2 chains out.
+- No box item open: J31 done-when met, J42/J43 reads are ONCE-when-home, Next-up 1 already discharged by the 14:25 read. Nothing launched, no seed lived.
+- Philosophy: 4 only in the negative (no partial read taken to fill the hour). Finding for the Director: a short slot between a freeze time and a waiting read has no real work; the hour was mostly a status check.
