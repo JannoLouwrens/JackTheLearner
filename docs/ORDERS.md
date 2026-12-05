@@ -293,7 +293,7 @@ dependencies per ruling 165), so the pilot's read is one number and a stamp.
 
 ## SYSTEM — work on the machine (max 3 open)
 
-*Order of work: **S29** → **S30** → Next-up. A fix a RUNNING Jack kernel
+*Order of work: Next-up (S29, S30 DONE). A fix a RUNNING Jack kernel
 needs goes first (ruling 54).*
 
 ### S29 — A chain that loses a cell must say so the hour it happens
@@ -331,6 +331,8 @@ passes. Then remove `jack-w1`, `-w1b`, `-kws2`, `-r1L-g22`, `-r1L-ra4`,
 `-r1L-ra1` (no live watcher: `pgrep -af` each path first).
 serves: philosophy 4, 6.
 **done when:** the next idle-skip commit reads true, and the meter shows the merged rows.
+state: **DONE `e5e82949`** (12-05). (1) skip commits now read e.g. `skip bookkeeping (SKIPPED-IDLE): cpu_budget.json.`; rows clause only when a row changed (sandbox-tested; first live one still to be seen).
+(2) 52 rows / 5.8543 h merged (W48 kaggle +1.45, kaggle_failed +3.23, colab +0.99, colab_failed +0.14; W47 +0.04), 2 result receipts; T0.12 all properties true. 6 worktrees removed.
 
 **Next up:** (1) **S17**'s owed line: read `ladder-1795905056`'s log — did a Colab session really run 10.49 h, or is the charge the watcher's wall clock around a CLI that died at its prompt? If the latter, correct the row with a note (never delete it). (2) `T0.07`, `T0.13`, `T1.08`, `T1.11` stand FAIL: one line each in INBOX saying cause (slow box / dead clause / real) — no re-run that writes the ledger. (3) `verify` VENUE UNDECLARED 266 vs 256: list the ten in INBOX; whoever registers next declares a venue. (4) `gpu.py`: torch pin 2.6.0+cu126 in the Kaggle preamble.
 

@@ -4736,3 +4736,8 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - J41 box item: wrote `/data/jack-logs/body/t201_row/t201_row_w49.sh` + clean worktree `/data/wt/jack-t201` — seats T2.01's 4 sessions only once origin/main's STATUS line says FROZEN (gate dry-run: holds on DRAFT, fires on planted FROZEN, ignores body text), then touches J37's GO.
 - `launch_detached` REFUSED it: CPU day cap 35,231 s > 34,560 s. Not bypassed. The 17:30Z slot would hit the same wall → QUESTION in INBOX (default: arm at ≥ 00:05Z).
 - Served philosophy 6 (free GPU hours not idled by a launch blocked on an unrelated box cap) and 4 (the guard honoured, the cost surfaced). No seed lived.
+
+## 2026-12-05 15:09 · SYSTEM · S30 DONE `e5e82949`
+- Skip-bookkeeping commits name the staged files and the real reason (pace-gated / SKIPPED-IDLE / model floor); the "[unknown] … pace-gated" line (~12/day, false on idle skips) is gone.
+- Ruling 172 executed: 5.8543 GPU-h (52 charge rows, W47/W48) and 2 kaggle-cpu result receipts merged from pre-S24 worktrees, each with a note; no existing row edited; T0.12 `_experiment` all true. 6 worktrees removed.
+- Served philosophy 4 (the meter and the log say what happened) and 6 (the free-GPU history is whole).
