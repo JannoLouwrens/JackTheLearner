@@ -271,6 +271,8 @@ Long form: this re-check whole `/data/jack-research/sec6r_long.md`; the 11-15 se
 
 ## 7. Ear, words and advice (2026-11-15; serves M5, M6; plan parts "Ear" and "Words and advice")
 
+**RE-CHECK IN PROGRESS (2026-12-05 16:10Z, researcher slot, rule 4: oldest section):** against 2023–26 work and our rows (ear REPRODUCES 96.946, J14; `ear_predict` MSE rule DEAD +1.8/+2.3, `837b4c6f`; one voice DEAD, `cafeed2b`). Notes land in `/data/jack-research/sec7r_{A,B,C}/`. The section below stands until replaced.
+
 Long form: `$N/ear_words_advice.md` (99 KB). Nothing below was measured by us.
 
 **Corrections to the first review (§1):** (1) "No published agent grounds words from raw speech from scratch" is too strong: a ViZDoom agent follows spoken "go to the X" through an FFT ear (Hegde 2021), and robots go to the object named by one of 4 real Speech Commands words (Chang 2019). Unpublished: with a world model, no word-label loss, online in one life, with advice. (2) Dynalang is not ~10M: 281M on HomeGrid, 148M on Messenger; HomeGrid cost 3.75 A100-days. (3) SoundSpaces' 0.601 → 0.709 is SPL (path-weighted success), not success rate.
