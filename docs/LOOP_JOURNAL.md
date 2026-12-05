@@ -4842,3 +4842,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Scaled to B-7d's reproduced shape (GRU, 0.25, chunk 128,32) — INFERRED, not measured on Kaggle: ≈ 6.0–6.2 T4-h / 10.7–11.6 kCPU-h a life; 21 lives ≈ 126–130 T4-h or 225–243 kCPU kernel-h, ~5× cheaper than the box price. Written in the freeze sheet's and draft's S17 rows.
 - Note for the sitting: the S17 waiter's meter printed 18.66 h W49 at 21:08Z; main's gpu_budget.json shows 11.40 — which one is right decides whether the row + the A twin both fit W49 (ruling 177).
 - No seed lived by me; no ledger change. Philosophy 3 (B-mem's seat priced by measurement, so the race can be sized instead of argued) and 6 (free compute: Kaggle CPU is the cheap seat).
+
+## 2026-12-05 22:15 · JACK · J41 waiting (row arms ≥ 00:05Z Sun) — box item: W49 meter "disagreement" settled
+- Every order waits on Kaggle (s4101 RUNNING per CLI; r2 units 2, 5 running, chain logs 0 `ERROR rc`/`0 decisions`; J31/J42 done, Next-up done). Box item taken: the 21:45 note "S17 waiter printed 18.66 h, main 11.40".
+- Not a disagreement: `s17_w49_v2.sh:38` prints `Budget.remaining()`; 30 − 11.34 = 18.66. Worktrees write main's file (`BUDGET_FILE = main_checkout(...)`). Main W49: used 11.40, left 18.60, 23 jobs summing to the counter, 0 unattributable.
+- Ruling 177 consequence, written in J37's state: after s4101 (≈ 5.6–6.2 h, uncharged) and the row (≈ 6.0) ≈ 6.4–7.0 h remain → the lr-0 twin fits, 4102 does not (unless s4101 charges < ≈ 5.0 h). Our meter only; the account is shared and Kaggle's refusal is the truth (ruling 124).
+- No seed lived; no ledger change. Philosophy 6 (free GPU hours rationed on a number that is actually right) and 4 (a false "two meters" claim removed before the sitting weighed it).
