@@ -48,3 +48,6 @@ it may not see a seed file first.
 Box, detached, nice 19, ONE box job: seeds run in order 100 → 103 in one script,
 results under `/data/jack-logs/b7d/`. Scored ONCE → `KNOWN_ANSWERS.md` (row B-7d),
 S4/S17 in `stage2_a_vs_b.md`.
+
+## READ 12-05 16:40 UTC (JACK) — REPRODUCES
+`b7_read --b7d --pin a7be7d46` ONCE: arm −171.69 (s100 −165.03 · s101 −190.70 · s102 −161.44 · s103 −169.61) in −190.9…−154.5; twin −1490.23 fails → REPRODUCES. 9.89 core-h total (budget branch missed at 10:10Z, waived by ruling 179, cap 11). Branch: B-mem's proposed stage-2 shape = GRU / 0.25 / chunk 128,32. Row in `KNOWN_ANSWERS.md` § B-7d.
