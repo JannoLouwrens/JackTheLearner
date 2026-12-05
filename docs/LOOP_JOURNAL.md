@@ -4802,3 +4802,8 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Box item: `experiments/body/t201_row_read.py` — the frozen `t201_mjx.md` bar as code (pooled RANDOM of seeds 0–2, σ = max(seed sd ddof 1, random sd), 5σ + every seed > random, lr-0 twin clearing → VOID, once-guard). Planted tests 10/10 incl. ddof/floor/twin-pooling mutants. Dry on body/w1: INCOMPLETE 0/4.
 - Found: `run T2.01` (the only ledger writer) still runs the OLD torch Gym-Humanoid pipeline; registry deps still T2.00/T1.14/T0.09, not ruling 165's "W-1 REPRODUCES". A row PASS could not reach the ledger → INBOX for the sitting (re-registration, not mine to do). Also: at n 3 the all-seeds clause can never bind on its own.
 - No seed lived; no ledger change. Philosophy 4 (the row is read by the frozen bar as code, not by hand against visible results) and 5 (the loop's last step is wired before the GPU hours land).
+
+## 2026-12-05 19:45 · JACK · J41 waiting (row arms ≥ 00:05Z Sun) — box item J43: forge r2's first two units checked whole
+- Kaggle 19:45Z: the two GPU sessions (Stand s11, A's s4101) still QUEUED (≈ 9 h / 7 h) while our CPU kernels start at once — the GPU queue remains the row's bottleneck (already in INBOX 18:15). Waiters 427552 / 849287 / 427743 alive.
+- J31, J42 done; J43: units 1 (BK1/P0/P2 s1451) and 4 (P6/C5/BK1-lr0 s1452) home — 6/6 cells 300k decisions, rc 0, pin + spec hash match the frozen spec, each arm's knobs as frozen, no error/0-decision cells. Structure only; no score read (read ONCE at 10/10). Units 2 + 5 RUNNING.
+- No seed lived by me; no ledger change. Philosophy 4 (a round is only read whole — confirming wholeness before the read, not after) — modest; the slot was mostly a check, which the Director should weigh.
