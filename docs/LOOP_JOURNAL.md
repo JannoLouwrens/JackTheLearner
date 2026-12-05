@@ -4658,3 +4658,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Next: (iii) r2 arm dict + j24_launch r2 pack.
 - Served: philosophy 1 (he never stops learning — the keep-learning race gets its arm) and 3 (raced, not assumed).
 - 2026-12-05 · SYSTEM · S29 DONE `12111b6a`: ladder pre-check (`idle_skip.py check`) now prints `CHAIN-LOST <log> <cell>` for any chain cell at 0 lives/decisions or `ERROR rc` with no good line for the same cell since. Live: names unit 10's two cells (H-bins16_s3210, T-randlit_s3204) until unit 110 comes home. Planted 13/13. Machine held flat: −41 history-comment lines from ladder_loop.sh. Also landed cpu_budget.json twice (ruling 167). Next: S30.
+
+## 2026-12-05 09:36 · JACK · J43 (iii) (J41: walk_s12/stand_s10 left Kaggle's queue at 08:22Z/08:59Z by `kernels list` lastRunTime — home ≈ 10:30Z/≈ 10:05Z, status API still 429, waiter 427552 alive; J38 12/19 + unit 110 running, nothing new; J42 seed 100 at 38k/51k steps, 1.9 core-h — under the 8 h branch)
+- Built forge r2's last owed pieces: arm dict `PILOT_R2_ARMS` + `r2_cells()` (27 cells, 9 units, every unit mixed — first draft put both lr-0 twins in one unit, test caught it); `j24_chain` carries the R2 arms; `j24_launch --variant r2` refuses until `rounds/r2/spec.json` says FROZEN.
+- Found and fixed a real bug before any seed: P2's life-reset callback restarted its 50k mark on every `learn()`; chains learn in 20k chunks, so P2 would have wiped ~12 times in 300k instead of ~5 — the arm would have been raced as something it is not. Chunked == one-shot test; old-restart mutant fails at chunk 20000.
+- Tests: r2 arms 5/5, life resets 5/5, C5 4/4, r2 chain identity + tamper (4m27 box, 1 core), j24_launch ALL PASS. No seed lived, no ledger.
+- Served philosophy 4 (an arm that silently wiped every chunk would have been a faked contender) and 1 (the keep-learning race is now launchable once frozen).
