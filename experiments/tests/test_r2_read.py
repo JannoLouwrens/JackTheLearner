@@ -5,7 +5,7 @@ from experiments.forge import Refused
 from experiments.forge.r2_read import read, RULER
 from experiments.pilot_b2 import r2_cells
 
-SPEC = json.load(open("experiments/forge/drafts/r2_spec.json"))
+SPEC = json.load(open("experiments/forge/rounds/r2/spec.json"))
 H = SPEC["outcome"]["metric_sha256"]
 
 

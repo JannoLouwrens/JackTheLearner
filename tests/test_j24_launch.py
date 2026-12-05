@@ -636,7 +636,13 @@ def test_r2_variant_packs_30_cells_at_300k_and_refuses_until_the_spec_is_frozen(
         assert all(a in jc.R2_ONLY for a, _ in flat)
         assert jl.prereg_at(HEAD) is None or jl.frozen(jl.prereg_at(HEAD)), \
             "r2's spec sits in rounds/ only frozen"
-        draft = open(REPO / "experiments/forge/drafts/r2_spec.json", "rb").read()
+        # the draft as it stood before the freeze (5f0a91a7, the 10:10 intent)
+        draft = subprocess.run(["git", "-C", str(REPO), "show",
+                                "5f0a91a7:experiments/forge/drafts/r2_spec.json"],
+                               capture_output=True, check=True).stdout
+        frozen_now = open(REPO / "experiments/forge/rounds/r2/spec.json", "rb").read()
+        assert jl.frozen(frozen_now), "the committed r2 spec is FROZEN"
+        assert _json.loads(frozen_now)["rungs"] == _json.loads(draft)["rungs"]
         assert not jl.frozen(draft), "the draft spec must not pass the guard"
         assert refused(lambda: with_prereg(draft, lambda: jl.job_body(1, HEAD)))
         assert refused(lambda: with_prereg(None, lambda: jl.job_body(1, HEAD)))

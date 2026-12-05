@@ -32,7 +32,7 @@ def test_base_is_j32_cell_cut_to_300k():
 
 
 def test_each_arm_changes_only_its_named_keys():
-    spec = json.load(open(os.path.join(ROOT, "experiments/forge/drafts/r2_spec.json")))
+    spec = json.load(open(os.path.join(ROOT, "experiments/forge/rounds/r2/spec.json")))
     cand = {c["id"]: c["settings"] for c in spec["candidates"]}
     a = p.PILOT_R2_ARMS
     assert _diff(a["R2-BK1-lr0"], BASE) == {"lr"} and a["R2-BK1-lr0"]["lr"] == 0.0
@@ -48,7 +48,7 @@ def test_each_arm_changes_only_its_named_keys():
 
 
 def test_cells_are_the_spec_and_units_mix_arms():
-    spec = json.load(open(os.path.join(ROOT, "experiments/forge/drafts/r2_spec.json")))
+    spec = json.load(open(os.path.join(ROOT, "experiments/forge/rounds/r2/spec.json")))
     S = spec["rungs"]["S"]
     assert p.R2_T == S["decisions"] and list(p.R2_SEEDS) == S["seeds"]
     cells = p.r2_cells()

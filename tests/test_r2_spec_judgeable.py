@@ -22,7 +22,7 @@ from experiments import forge, pilot_b2  # noqa: E402
 from experiments.forge.metric import metric_hash  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DRAFT = os.path.join(ROOT, "experiments/forge/drafts/r2_spec.json")
+DRAFT = os.path.join(ROOT, "experiments/forge/rounds/r2/spec.json")   # FROZEN 12-05 13:10 (moved from drafts/r2_spec.json)
 OLD = "99b6f43f"   # the draft as the 08:15 FREEZE INTENT named it
 
 

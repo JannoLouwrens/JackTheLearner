@@ -1,6 +1,6 @@
 {
  "round": "r2",
- "status": "DRAFT 2026-12-05 10:10 UTC (JACK lane forge, ORDERS J43, ruling 175; AMENDED 10:10 after the 08:15 FREEZE INTENT \u2014 the lr-0 twin now runs on all five rung seeds, see twin_settings.amended; intent re-posted, its 3 h restart). NOT FROZEN and kept OUT of experiments/forge/rounds/ (there, the commit of spec.json IS the freeze and forge_scoreboard renders it). The freeze = this file moved to rounds/r2/spec.json unchanged but this line, after the INBOX FREEZE INTENT (ruling 135) stands 3 h unanswered AND the owed builds exist. No seed of this round has run.",
+ "status": "FROZEN 2026-12-05 13:10 UTC (ruling 135: the 10:10 FREEZE INTENT stood 3 h unanswered; ORDERS J43, ruling 175). This file is experiments/forge/drafts/r2_spec.json as committed 5f0a91a7, moved here unchanged but this line. No seed of this round had run at the freeze.",
  "question": "KEEP without the 50k wipe: on his own eye (bins16, kind paint), does a gentler keep line hold brain B's late-half eating as well as or better than B+K1 at 300k decisions \u2014 strictly above B+K1, its never-trains twin, and the plain-variation control C5?",
  "parent": {
   "round": "r1L",
