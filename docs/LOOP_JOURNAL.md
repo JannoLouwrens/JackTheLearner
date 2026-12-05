@@ -4698,3 +4698,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Mis-seat (mine): waiter v1's gate grepped prose, matched "NOT JUDGEABLE" in the DRAFT's branch text, pushed seed 4101 before J41's row. Killed v1; v2 reattached the kernel (harvest + meter) and gates the rest on a STATUS line / GO file / row results. Disclosed in INBOX.
 - Lesson: a gate that greps a doc must anchor on a status line, never on body text that describes the branch.
 - Served philosophy 4 (the pilot's read cannot count a test episode or a twin that never learned as a life) and 3 (A gets lives in his world, not an inferred price). The early seat served nothing — it was an error.
+
+## 2026-12-05 12:45 · JACK · J41 waiting → J38 + J42 box items (No waiting slot)
+- J41: stand_s11 still QUEUED on Kaggle (both seats held, one by J37's early-pushed s4101); 4/5 home, waiter 427552 alive. Nothing read.
+- J38: relaunch unit 110 came home whole (75 + 73 lives, no ERROR rc) — unit 10's two lost cells are repaired, so the race is not VOID on them. 15/19 + 110 home; units 4, 8, 12, 16 still running.
+- J42: b7d seeds 100, 101 home complete (2.57 / 2.51 core-h, ≈ 2 h 40 m wall each); 102 running → all four home ≈ 18:00Z, not 16:45Z (old estimate read core-h as wall). Scores not peeked.
+- J43's freeze is due 13:10Z, after this slot's end — left to the next slot.
+- Served philosophy 4 (the race stays whole, so its read can lose honestly). Thin slot: checks + repairs confirmed, no new build.
