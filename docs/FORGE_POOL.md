@@ -1,10 +1,12 @@
 # FORGE POOL — candidates for brain B at the entry rung (order F2)
 
-Seeded 2026-11-21 02:40 UTC by lane `forge`. **Not ranked yet: the Director ranks it** and
-freezes round 1 from it (at most 8 non-control candidates a round). Checked by
-`python -m experiments.forge.pool` (format, a `prior:` on every line, ≤ 20, a control).
+Seeded 2026-11-21 02:40 UTC by lane `forge`; round 1 ran from it (ruling 69). Round 2's lines
+(base `B+K1`) entered 2026-12-05, **not ranked: the Director ranks** and freezes a round from
+it (at most 8 non-control candidates a round). Checked by `python -m experiments.forge.pool`
+(format, a `prior:` on every line, ≤ 20, a known `base:`, a control on every base in use).
+Lines that already raced sit in "Raced in round 1", out of the count.
 
-**The baseline every line changes ONE thing in** (`pilot_b.make_b`): SBX SAC 0.28, 2×256,
+**The baseline every `base: B` line changes ONE thing in** (`pilot_b.make_b`): SBX SAC 0.28, 2×256,
 LayerNorm on the critic only, lr 3e-4, batch 256, γ 0.995, 1 update a decision (32 every 32),
 5,000 warm-up decisions, FIXED entropy coefficient 0.1, reward `dr100-eat` (+100 a meal),
 observations normalised, replay = the whole run.
@@ -24,12 +26,7 @@ rung S at 150k for a keep round.
 
 ## Candidates
 
-- **K1** · source: published · wall: keep · change: full network resets every 200,000 decisions, replay kept (`param_resets=[200000, …]`; SBX rebuilds actor and critics, keeps the temperature and the buffer — read in `off_policy_algorithm.py`) · prior: §21 recipe (b), §19 — Nikishin 2022 (2205.07802) DMC IQM 501 → 656 with resets every 2e5; Nauman 2024 "the most robust intervention" · ready: knob · note: the last reset must leave ≥ 100k before the reading (first capped life came at 18–47k); at 300k that is one reset at 200k
-- **K2** · source: published · wall: keep · change: TQC in place of SAC (`sbx.TQC`, 2 top quantiles dropped per net, everything else the baseline) · prior: §21 recipe (c) — Kuznetsov 2020 (2005.04269) truncation "seems to reduce the seed variance on Humanoid"; §16 Zoo TQC Humanoid 7,239 vs SAC 6,232 · ready: knob · note: SBX 0.28 ships TQC (was "not verified" in §21)
-- **K3** · source: published · wall: keep · change: learned temperature, target −8 (`ent_coef="auto"`) · prior: §19 — SAC v2 (1812.05905), every Zoo entry but two, ML-Agents FoodCollector · ready: knob · note: ALREADY RUN as E-food-auto: sustained 3/5 (fixed 4/5), late meals > 0.82 on 4/5 (fixed 2/5), lost in 5/5 — no difference shown at 5 seeds; in the pool so a round can carry it as the second baseline, not as a new bet
 - **K4** · source: published · wall: keep · change: entropy taken OUT of the critic's target, kept in the actor's loss (SACLite) · prior: §19 — Yu 2022 (2201.12434): the entropy term in the target is a pay-for-being-alive; SACLite cures it where a smaller α "will not eradicate" it · ready: code · note: needs a subclass of SBX's update and §19's known-answer check first (Yu's 5-node chain: fixed α 0.2 fails, SACLite reaches the end; seconds on the box)
-- **K5** · source: published · wall: keep · change: 1 update per 10 decisions instead of 1 per decision (`gradient_steps` 3 every 32) · prior: §19 table — the one published SAC forager (ML-Agents FoodCollector) updates 0.1 a step, ours 1: "10× the fitting on less data"; §21 Nauman: the damage grows with the replay ratio · ready: knob · note: also ~10× cheaper per run, so it can run on `reach` at the same price
-- **K6** · source: published · wall: keep · change: reward as the learner sees it ÷ 100 (a meal = +1) WITH the learned temperature of K3 · prior: §19 table (published foragers pay ±1 a food; ours +100) and SAC v1 Fig 3b (reward size is SAC's decisive setting); discovery evidence §1 (Auto MC-Reward locks ±1 sparse, ±0.1 dense) · ready: code · note: a learner-side wrapper, the world's reward option is not touched; with a FIXED 0.1 this would only make the entropy term 100× larger, hence the pairing
 - **K7** · source: published · wall: keep · change: SimBa network (`SimbaSACPolicy`: residual blocks + LayerNorm in actor and critic) · prior: §21 recipe (d) — SimBa (2410.09754) into SAC matches the best on DMC, MyoSuite, HumanoidBench · ready: knob · note: §5 says big-critic methods need a GPU — time one update on a Kaggle CPU before it enters a round
 - **K8** · source: published · wall: keep · change: fixed entropy coefficient 0.005 instead of 0.1 · prior: §19 cure (c) — the only other fixed entry in the Zoo (BipedalWalkerHardcore 0.005); charter's round-1 grid (temperature) · ready: knob · note: WEAK — E2c contradicted §19's cause 1 (fixed 0.1 did not hold the policy wide: H fell to −10…−18 in 8/8); kept as the grid's temperature cell only
 - **K9** · source: published · wall: keep · change: K1's full resets every 200,000 decisions with the critic's LayerNorm OFF (`policy_kwargs=dict(layer_norm=False)`), run beside K1 as written · prior: scout N2 11-26, ruling 129 — arXiv 2610.42100 (EWRL 2026; read by the scout, not by the lab): SAC, 3 DMC tasks, 1M steps, 5 seeds, replay ratios 1/4/8: "Resetting alone outperforms resets combined with LN at all three observation noise levels"; AGAINST it §21 recipe (BRO, SimBa keep LN in, on far more tasks) · ready: knob · note: for ROUND 2 only (round 1-L's terms are frozen); figures only, no score reached us, "best replay ratio per method" is a per-arm pick; their noise is added Gaussian, his is eye content; entered by the lab 11-26
@@ -39,15 +36,56 @@ rung S at 150k for a keep round.
 - **R3** · source: published · wall: reach · change: the last 4 observations stacked · prior: §5 — stacking 4 observations equals a GRU on position-only tasks (Ni 2022); "whether the rover needs memory" is §5's listed last-10% race · ready: code · note: an observation wrapper, world untouched
 - **R4** · source: recombine · wall: reach · change: the winner of a keep round, run on arm K · prior: FORGE.md "The machine" 4 (each round starts from the last round's winner); E2c's reading "J11's miss is the eye" · ready: knob · note: EMPTY until a keep round has a survivor — it is here so the seat is not forgotten
 - **R5** · source: published · wall: reach · change: pink (1/f, temporally correlated) action noise, drawn as one sequence per episode, in place of SAC's white Gaussian sample (fixed α 0.1 kept) · prior: §27 (3) C — Eberhard 2023 (T.H.1), SB3 SAC, 20 seeds, 1e6 steps, cartpole-swingup_sparse: white **377**, OU 608, **pink 730**; MountainCarContinuous 0 / 90 / 94 — B-6a's own task, aimed at Fault 6a-s3 (frozen explorer, below) · ready: code · note: needs an SBX port (the package targets SB3) and §27's known-answer check first (SB3 SAC + pink, MountainCarContinuous 0 → 94, box-minutes); §27's prediction on B-6a 5 × 150k: zero seeds 1 → 0 of 5, silent on win-then-lose; differs from the LAB 11-12 DEAD pink/OU arm (a home-made run on his world, 4/3/6 of 40), which priced no published recipe — entered at the next round, added 11-25 by ORDERS Next-up 2
-- **C1** · source: control · wall: keep · change: plain variation, draw 1 — lr log-uniform in [1.5e-4, 6e-4], batch in {128, 256, 512}, tau log-uniform in [0.0025, 0.01], warm-up in {2,500, 5,000, 10,000}; drawn by `random.Random("forge-control-1")`, the drawn values written in the round's spec before its first seed · prior: FORGE.md "The machine" 5; discovery evidence (Gideoni 2026: plain sampling at the same budget matched or beat the search on 4 of 9 and 6 of 9 problems) · ready: knob
-- **C2** · source: control · wall: keep · change: plain variation, draw 2 — the same box, `random.Random("forge-control-2")` · prior: as C1 · ready: knob
 - **C3** · source: control · wall: reach · change: plain variation, draw 3 — the same box on arm K, `random.Random("forge-control-3")` · prior: as C1 · ready: knob
+
+## Round 2 lines — base `B+K1`: cheaper plasticity (entered 2026-12-05 by lane `forge`, F6 proposal default; NOT ranked, NOT frozen)
+
+**The base** (`base: B+K1`): round 1's winner as r1L ran it — brain B above + full resets of
+actor and critics every 50,000 decisions, replay and temperature kept (`r1.py` RESET_EVERY,
+`r1_run.py` param_resets). **The wall it shows** (F3 behaviour look, `f6a7dc65fd51`): K1 eats
+73–83 meals a late life, but a late life that straddles one of its own resets fails 41/200 =
+20.5 %, a life inside one cycle 61/964 = 6.3 %, placebo grids 1.5–3.0 % — ≈ 40 % of its late
+failures are its own wipes; and END-FIT: a Jack held by people cannot be wiped every 50k
+decisions. **The record's warning** (§5, re-checked 12-04): at replay ratio 1 full resets did
+NOT help SAC on DMC (Nikishin Tab. 6: IQM 401 with vs 500 without), so K1's 0.9 vs 0.0 is a
+collapse rescue off the record's map — every line below is a bet on keeping the rescue while
+dropping the wipe. Each line changes ONE thing in `B+K1`; judged on the LATE half by the
+frozen `metric.py`, beside the straddle/in-cycle split (decides nothing). Rung S must be
+≥ 150k (round 1's lesson: the loss begins after 81k) and, under rulings 64 and 138, the
+round's rule must say whether the base keeps fixed α 0.1 or takes `auto` and
+`terminal_obs="dying"` — a base change for the Director, not for a candidate line (P6 below
+measures the α half of it).
+
+- **P0** · source: published · wall: keep · base: B+K1 · change: full resets every 200,000 decisions instead of 50,000 (Nikishin's own period; the pool's original K1 line) · prior: §21 recipe (b), §5 — Nikishin 2022 (2205.07802) resets every 2e5, buffer kept; §5: at ratio 1 the record predicts little gain from resets at all · ready: knob · note: ¼ the wipes, so ≈ ¼ the straddled lives — the cheapest test of "fewer wipes keep the rescue"; at a 300k rung there is ONE reset (200k), so rung S must be ≥ 300k or the line reads as the baseline
+- **P1** · source: published · wall: keep · change: ReDo — recycle dormant units (re-initialise their incoming weights, zero their outgoing) every 50,000 decisions IN PLACE OF the full wipe · base: B+K1 · prior: §5 P1, §21 — Sokar 2023 (2302.12902): SAC 2×256 at our lr/batch/τ, 1M, ratio 1–8, recycle every 2e5, MuJoCo ×4, 10 seeds, "the only method that does not suffer a performance degradation" vs full reset (Fig. 14, figure only); AGAINST: Nauman 2024 (2403.00514) C.3 ReDo below resets at high ratio · ready: code · note: SBX has no ReDo — a JAX hook on the param tree + a known-answer check first (§5: our B-6a band 776.5 with P1, or Hopper 1M vs Sokar Fig. 14); dormancy threshold τ NOT on file — read from 2302.12902 before any freeze; §5 predicts P1 BELOW K1 (it targets dormancy, our failure is a collapse)
+- **P2** · source: published · wall: keep · base: B+K1 · change: the same full wipe, timed at a life boundary — fired at the first death at or after each 50,000-decision mark, never inside a life · prior: §5 P2 ("K1 softened: reset at a life boundary"; predicts straddle 20.5 % → near 6.3 %); F3 behaviour look (FORGE.md F3 state, 12-04) — the measured straddle cost; no paper tests a boundary-timed reset · ready: code · note: SBX's `param_resets` is a fixed step list — needs a callback reading the world's death flag; reset count within ±1 of K1's, so it isolates the TIMING; the weakest-sourced line (our measurement + the desk's inference), the most direct test of the found failure
+- **P3** · source: published · wall: keep · base: B+K1 · change: after each 50k wipe the fresh actor and critics take G gradient steps on the kept replay BEFORE they act again (offline post-training), G frozen in the round's rule · prior: §5 P2 — Nikishin 2022 (2205.07802) §7 names "offline post-training" as a remedy for "brief collapses in performance induced by resetting", never tested by them · ready: code · note: an untested remedy named by the record — a prior of direction only, no magnitude; G costs wall-clock, not decisions; must be priced with a timing cell (rulings 86/99) before it enters a round
+- **P4** · source: published · wall: keep · base: B+K1 · change: shrink-and-perturb every 50,000 decisions IN PLACE OF the full wipe: θ ← λ·θ + σ·θ_fresh (λ, σ frozen in the round's rule) · prior: §5, §31 (5) — 2306.13812 App. C: shrink-and-perturb / L2 hold PPO on slippery-Ant over 100M (figure); Ash & Adams 2020 (1910.08475), the method's source; AGAINST: §6 "Shrink-and-perturb made one learner worse (0.139 vs 0.243)" · ready: code · note: λ and σ are NOT on file (§5 "Not verified: BBF shrink-and-perturb factors") — a RESEARCH item before any freeze; evidence is on-policy only, nothing tests it on replay SAC
+- **P5** · source: published · wall: keep · base: B+K1 · change: plasticity injection at 50,000 decisions and NO later wipes: a fresh zero-output head is added beside the frozen old one and only it trains (output unchanged at the moment of injection) · prior: §31 (4) — Nikishin 2023 (2305.15555): zero-output branch injected at 50M of 200M frames, +20 % on Atari; the one intervention on record that restores plasticity with NO drop in performance at the instant it fires · ready: code · note: a one-time intervention, so the late half (500k–1M at L) sees no later fix — the honest test of "does one injection outlast the collapse"; parameter count grows ×≈1.5 (actor and critics); DQN-on-Atari evidence, never SAC
+- **P6** · source: published · wall: keep · base: B+K1 · change: learned temperature (`ent_coef="auto"`) in place of fixed 0.1, resets as in K1 · prior: §5 open item 3 ("learned vs fixed temperature in his world under K1 — §19's 300k arm, never run with resets"); §5 "every 2024–26 off-policy learner uses a LEARNED temperature"; SAC v2 (1812.05905); ruling 64 · ready: knob · note: SBX's resets keep α, so the wiped nets inherit a tuned α — differs from K3's no-reset reading in r1 (0.19 at S); if the Director moves the BASE to `auto` (ruling 64), P6 becomes the fixed-0.1 twin instead
+- **C5** · source: control · wall: keep · base: B+K1 · change: plain variation near `B+K1` — C1's box (lr log-uniform [1.5e-4, 6e-4], batch {128, 256, 512}, tau log-uniform [0.0025, 0.01], warm-up {2,500, 5,000, 10,000}) drawn by `random.Random("forge-control-5")` in `r1.control_draw`'s order, resets as in K1; the drawn values written in the round's spec before its first seed · prior: FORGE.md "The machine" 5; discovery evidence (Gideoni 2026: plain sampling matched or beat the search on 4 of 9 and 6 of 9) · ready: knob · note: every P-line must beat this mean, not only the base
+
+**Not entered, and why:** RDE, two agents reset in turn (2310.20287) — its authors find resets
+"ineffective" at low ratio and it doubles compute; a normalised no-reset net (SimbaV2/BRO
+class, §5 P3) — already K7 on base `B`, so it waits there (CPU cost unmeasured); ReDo + full
+reset together — two changes at once.
 
 ## Sources, counted
 
-published 13 · recombine 1 (empty until a survivor exists) · inventor 0 · machine 0 (stage 2) ·
-control 4. `inventor` is 0 on purpose: `LAB.md`'s one ALIVE arm (run-and-tumble steer, 14/40
+published 15 (8 on base B, 7 on base B+K1) · recombine 1 (empty until a survivor exists) ·
+inventor 0 · machine 0 (stage 2) · control 3 (C3, C4 on B; C5 on B+K1). Raced in round 1 and out
+of the count: 7 (K1, K2, K3, K5, K6, C1, C2). `inventor` is 0 on purpose: `LAB.md`'s one ALIVE arm (run-and-tumble steer, 14/40
 with the want given) is a hand controller, not a setting of brain B.
+
+## Raced in round 1 (out of the count; text kept as entered — `r1.py` cites C1/C2's box)
+
+- (raced) **K1** · source: published · wall: keep · change: full network resets every 200,000 decisions, replay kept (`param_resets=[200000, …]`; SBX rebuilds actor and critics, keeps the temperature and the buffer — read in `off_policy_algorithm.py`) · prior: §21 recipe (b), §19 — Nikishin 2022 (2205.07802) DMC IQM 501 → 656 with resets every 2e5; Nauman 2024 "the most robust intervention" · ready: knob · note: the last reset must leave ≥ 100k before the reading (first capped life came at 18–47k); at 300k that is one reset at 200k  ⟶ **r1 S+M+L: CLIMBED to L, B's keep by verdict (Test A 10/10 vs 0/10) — now the base `B+K1`; ran at 50k, not the 200k written here**
+- (raced) **K2** · source: published · wall: keep · change: TQC in place of SAC (`sbx.TQC`, 2 top quantiles dropped per net, everything else the baseline) · prior: §21 recipe (c) — Kuznetsov 2020 (2005.04269) truncation "seems to reduce the seed variance on Humanoid"; §16 Zoo TQC Humanoid 7,239 vs SAC 6,232 · ready: knob · note: SBX 0.28 ships TQC (was "not verified" in §21)  ⟶ **r1 S+M+L: reached M (0.82, 0.02 behind K1), ran beside at L (0.827, one seed 0.00)**
+- (raced) **K3** · source: published · wall: keep · change: learned temperature, target −8 (`ent_coef="auto"`) · prior: §19 — SAC v2 (1812.05905), every Zoo entry but two, ML-Agents FoodCollector · ready: knob · note: ALREADY RUN as E-food-auto: sustained 3/5 (fixed 4/5), late meals > 0.82 on 4/5 (fixed 2/5), lost in 5/5 — no difference shown at 5 seeds; in the pool so a round can carry it as the second baseline, not as a new bet  ⟶ **r1 S: 0.19, first below the top-third cut**
+- (raced) **K5** · source: published · wall: keep · change: 1 update per 10 decisions instead of 1 per decision (`gradient_steps` 3 every 32) · prior: §19 table — the one published SAC forager (ML-Agents FoodCollector) updates 0.1 a step, ours 1: "10× the fitting on less data"; §21 Nauman: the damage grows with the replay ratio · ready: knob · note: also ~10× cheaper per run, so it can run on `reach` at the same price  ⟶ **r1 S: 0.12, out**
+- (raced) **K6** · source: published · wall: keep · change: reward as the learner sees it ÷ 100 (a meal = +1) WITH the learned temperature of K3 · prior: §19 table (published foragers pay ±1 a food; ours +100) and SAC v1 Fig 3b (reward size is SAC's decisive setting); discovery evidence §1 (Auto MC-Reward locks ±1 sparse, ±0.1 dense) · ready: code · note: a learner-side wrapper, the world's reward option is not touched; with a FIXED 0.1 this would only make the entropy term 100× larger, hence the pairing  ⟶ **r1 S: 0.00, out**
+- (raced) **C1** · source: control · wall: keep · change: plain variation, draw 1 — lr log-uniform in [1.5e-4, 6e-4], batch in {128, 256, 512}, tau log-uniform in [0.0025, 0.01], warm-up in {2,500, 5,000, 10,000}; drawn by `random.Random("forge-control-1")`, the drawn values written in the round's spec before its first seed · prior: FORGE.md "The machine" 5; discovery evidence (Gideoni 2026: plain sampling at the same budget matched or beat the search on 4 of 9 and 6 of 9 problems) · ready: knob  ⟶ **r1 S: 0.06 (control); its box is the one C5 redraws**
+- (raced) **C2** · source: control · wall: keep · change: plain variation, draw 2 — the same box, `random.Random("forge-control-2")` · prior: as C1 · ready: knob  ⟶ **r1 S+M: 0.14 / 0.18 (control yardstick)**
 
 ## Not in the pool, and why (so nobody re-invents them)
 
@@ -78,7 +116,7 @@ cartpole-swingup_sparse, 150k, 5 seeds → 541.1 vs band 726.9–826.1; both fau
 ## Brain A lines (§31; entered 2026-12-02 by ORDERS Next-up 2 — text only, no round opened)
 
 Held OUTSIDE the candidate list on purpose: `experiments.forge.pool` is brain B's checker
-(walls `reach|keep` against the SBX SAC baseline above, at most 20 lines, 18 used), and
+(walls `reach|keep` against the SBX SAC baseline above, at most 20 lines; 18 used on 12-02, 19 on 12-05), and
 these lines change brain A (sheeprl DreamerV3, the `a2_size_s_enc` build), not B. They are
 written so the checker does not parse them; a brain-A round needs its own base and wall
 names first. **Base for every line:** brain A as `prereg/a2_size_s_enc.md` built it — which
@@ -94,7 +132,14 @@ reproduced base yet. Every line changes ONE thing; none is a full reset of A's w
 
 ## What the forge would run first (a suggestion; the Director ranks)
 
-A **keep** round on E-food, because that is where the baseline already eats and the measured
+**Round 2 (12-05):** a keep round on base `B+K1`, E-food, the late half judged: P0 (200k
+period), P2 (life-boundary wipe), P6 (learned α) are knob-or-callback and could freeze first;
+P1, P3, P4, P5 each need code plus a known-answer or timing check, and P1/P4 a number read
+from their paper. C5 is the control, the `B+K1` never-trains twin the floor. Rung S ≥ 300k
+(P0 needs one reset inside it), 5 seeds — §5 prices ≤ 8 arms × 5 seeds at 300k ≈ 145 core-h,
+round 1's rung-M price.
+
+*Round 1 suggestion (11-21, done):* a **keep** round on E-food, because that is where the baseline already eats and the measured
 failure is: K1 resets, K2 TQC, K5 fewer updates, K6 reward size + learned temperature, with
 K3 as second baseline and C1, C2 as the control source. K4 and K7 need a known-answer check
 and a timing first. The `reach` wall (R1–R3) waits for a keep survivor (R4), since a learner

@@ -2,7 +2,12 @@
 
 `docs/FORGE_POOL.md` holds one line per candidate:
 
-    - **ID** · source: <tag> · wall: reach|keep · change: … · prior: … · ready: knob|code [· note: …]
+    - **ID** · source: <tag> · wall: reach|keep · change: … · prior: … · ready: knob|code [· base: B|B+K1] [· note: …]
+
+`base:` names what the line changes ONE thing in: `B` (the default, plain
+brain B of `pilot_b.make_b`) or `B+K1` (round 1's winner, B's keep by verdict:
+B + full resets every 50,000 decisions, replay and temperature kept). Any other
+base is refused: a candidate must say what it is measured against.
 
 `check()` refuses a pool that breaks the charter: a candidate with no `prior:`
 (law 3a) or a prior that cites nothing, an unknown source tag, a repeated id,
@@ -23,6 +28,7 @@ REPO = Path(__file__).resolve().parents[2]
 POOL = REPO / "docs" / "FORGE_POOL.md"
 MAX_CANDIDATES = 20
 WALLS = ("reach", "keep")
+BASES = ("B", "B+K1")
 READY = ("knob", "code")
 REQUIRED = ("source", "wall", "change", "prior", "ready")
 _LINE = re.compile(r"^- \*\*(?P<id>[A-Za-z0-9_.-]+)\*\* · (?P<rest>.+)$")
@@ -78,6 +84,8 @@ def check(text: str) -> list:
             raise PoolError(f"{i}: source {c['source']!r} is not one of {SOURCES}")
         if c["wall"] not in WALLS:
             raise PoolError(f"{i}: wall {c['wall']!r} is not one of {WALLS}")
+        if c.setdefault("base", "B") not in BASES:
+            raise PoolError(f"{i}: base {c['base']!r} is not one of {BASES}")
         if c["ready"] not in READY:
             raise PoolError(f"{i}: ready {c['ready']!r} is not one of {READY}")
         if not _CITES.search(c["prior"]):
@@ -85,6 +93,10 @@ def check(text: str) -> list:
                             "FORGE.md, LAB.md or the discovery evidence)")
     if not any(c["source"] == "control" for c in cands):
         raise PoolError("no control-source candidate (plain variation near the baseline)")
+    for b in sorted({c["base"] for c in cands}):
+        if not any(c["source"] == "control" and c["base"] == b for c in cands):
+            raise PoolError(f"base {b!r} has no control-source line: plain variation must be "
+                            "drawn near the base the candidates change")
     return cands
 
 

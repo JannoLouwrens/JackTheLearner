@@ -2713,13 +2713,13 @@
         "detached:chain_er2.log": 143.93,
         "detached:chain_er3.log": 144.32,
         "detached:chain_er4.log": 143.58,
-        "detached:chain_er5.log": 133.66,
+        "detached:chain_er5.log": 144.53,
         "detached:s17_w49.log": 3.44,
-        "detached:s17_w49_v2.log": 2.2,
-        "detached:w49.log": 131.56,
-        "detached:w49_v2.log": 11.38
+        "detached:s17_w49_v2.log": 2.66,
+        "detached:w49.log": 142.63,
+        "detached:w49_v2.log": 13.61
       },
-      "used_s": 1401.15
+      "used_s": 1425.78
     }
   },
   "last_child_s": {

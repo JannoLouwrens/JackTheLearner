@@ -94,6 +94,30 @@ def test_ordinary_bold_bullets_are_not_candidates():
     assert len(P.check(text)) == 2
 
 
+def test_base_defaults_to_B_and_K1_base_is_accepted():
+    k1c = line("C5", source="control", change="plain variation", prior="FORGE.md machine 5",
+               extra=" · base: B+K1")
+    cands = P.check(pool(line(), CONTROL, line("P1", extra=" · base: B+K1"), k1c))
+    assert [c["base"] for c in cands] == ["B", "B", "B+K1", "B+K1"]
+
+
+def test_unknown_base_is_refused():
+    refused(pool(line(extra=" · base: B+K9"), CONTROL), r"base .B\+K9. is not one of")
+
+
+def test_a_base_without_its_own_control_is_refused():
+    # plain variation near B is not plain variation near B+K1
+    refused(pool(line(), CONTROL, line("P1", extra=" · base: B+K1")), "no control-source line")
+
+
+def test_real_pool_round2_lines_carry_base_and_control():
+    cands = P.check(P.POOL.read_text())
+    k1 = [c for c in cands if c["base"] == "B+K1"]
+    assert k1, "round 2 lines (base B+K1) are missing"
+    assert sum(c["source"] == "control" for c in k1) >= 1
+    assert sum(c["source"] != "control" for c in k1) <= 8, "a round holds at most 8 new candidates"
+
+
 def test_missing_file_is_refused():
     with tempfile.TemporaryDirectory() as d:
         assert P.main([str(Path(d) / "nope.md")]) == 2
