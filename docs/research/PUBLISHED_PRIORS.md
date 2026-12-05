@@ -269,52 +269,48 @@ Long form: this re-check whole `/data/jack-research/sec6r_long.md`; the 11-15 se
 
 **Not verified:** RESeL's and SPEQ's venues; Arcade, Dohare, AltNet ablations (figures); Nijjer via the long form only; FEMA, AMAGO-2, Pleines (abstracts); C-CHAIN step count; all costs marked est./≈.
 
-## 7. Ear, words and advice (2026-11-15; serves M5, M6; plan parts "Ear" and "Words and advice")
+## 7. Ear, words and advice (re-checked 2026-12-05 against 2023–26 work and our rows: ear REPRODUCES 96.946 (J14), `ear_predict` MSE DEAD (`837b4c6f`), one voice DEAD (`cafeed2b`); written 11-15; serves M5, M6; plan parts "Ear" and "Words and advice")
 
-**RE-CHECK IN PROGRESS (2026-12-05 16:10Z, researcher slot, rule 4: oldest section):** against 2023–26 work and our rows (ear REPRODUCES 96.946, J14; `ear_predict` MSE rule DEAD +1.8/+2.3, `837b4c6f`; one voice DEAD, `cafeed2b`). Notes land in `/data/jack-research/sec7r_{A,B,C}/`. The section below stands until replaced.
+Long form: `/data/jack-research/sec7r_2026-12-05_longform.md` (34 KB; parts A ear, B words, C advice); the 11-15 section verbatim: `/data/jack-research/sec7_as_of_2026-11-15.md`.
 
-Long form: `$N/ear_words_advice.md` (99 KB). Nothing below was measured by us.
+**Question.** What does 2023–26 work add on (a) an ear taught by predicting sound, (b) words as a sense in a small brain, (c) false advice and whom to trust?
 
-**Corrections to the first review (§1):** (1) "No published agent grounds words from raw speech from scratch" is too strong: a ViZDoom agent follows spoken "go to the X" through an FFT ear (Hegde 2021), and robots go to the object named by one of 4 real Speech Commands words (Chang 2019). Unpublished: with a world model, no word-label loss, online in one life, with advice. (2) Dynalang is not ~10M: 281M on HomeGrid, 148M on Messenger; HomeGrid cost 3.75 A100-days. (3) SoundSpaces' 0.601 → 0.709 is SPL (path-weighted success), not success rate.
+**Already known** (11-15 findings stand: log-mel; 94–97% on 12 words at 9–100k weights; Chang 0.87–0.945 with a sound loss, 0.135–0.185 without; reward alone teaches no words; narrator ≈80% at 1% of frames; good-teacher agents follow a bad one)
+- **Prediction alone is a weak ear at our size.** BabySLM (2306.01506 Tab. 3): CPC-based STELA on 1,024 h of child-centred home audio is lexically at chance (49.5 vs 49.2); 128 h Providence 56.8; on phoneme transcripts instead 75.4. Audiobooks: ~63% lexical only after 3,200 h (unverified).
+- **The +8–11 points of SSL for keyword nets need far more than we have**: Bovbjerg 2210.01703 Tab. 2 — Data2Vec (masked), ≥600k weights, ~485 labels a word, 18.8–100 h unlabelled: 85.7 → 93.9–94.3. At 330k weights / 960 h / all labels the gain is +0.3–0.7, contrastive the weakest (94.9 vs labels 94.6; APC 95.3), frozen encoder 61.5% (2303.04255 Tab. 1); SSL "not practical" for small few-shot KWS (2309.00647). 2025–26 gains come from distilling a big pretrained teacher (2506.17686, 2601.16316) — forbidden inside him.
+- **His 200 ms clock is the wrong horizon**: predicting 50 / 80 / 100 / 200 ms ahead gives relative false accepts 0.910 / **0.818** / 0.852 / 0.973 (2303.04255 Tab. 2). Contrastive beat APC on phone discrimination with a few hours (2007.04205, abstract); phones, not words.
+- **Words as a predicted sense at ≤ 10M: no published row.** Dynalang Fig. 10: from-scratch one-hot tokens do worse than T5 embeddings; pretraining the world model on a little in-domain text closes much of the gap. Words-as-sense beats a language-conditioned policy (Fig. 4). LED-WM (2511.22904, DreamerV3 + frozen T5, 1–20M steps): Messenger S1 100 / S2 51.6 / S3 35.0.
+- **Small vocabulary first**: Hill 2017 (1710.09867): a 2→5→10→40-word curriculum and a reward-prediction auxiliary speed learning; learning comes as a slow start then a "vocabulary spurt". No 2023–26 embodied paper reports hearings per word.
+- **False advice is still untested as such in deep RL.** Closest: LLM hints in the observation, PPO on BabyAI, ~27% wrong: PickupLoc 17.2 → 29.5 (perfect 42.1), 9× faster to 50% (2510.08779) — never tested whether wrong hints are ignored. Tabular teacher at 0.6 accuracy/availability: 52.3 vs 85.0; at 0.2 = no teacher 18.1 (2512.17180). LLM-ranked shaping at 0.54–0.69 accuracy fails to converge; 10 repeated queries rescue 60% (2410.17389). Misleading language offline ≈ no language (2410.24218 Fig. 8).
+- **A false "you did it" costs more than silence**: VLM rewards on Minigrid 12.4 vs PPO 24.9 vs exploration bonus 55.5; false positives hurt more than misses (2409.15922 Tab. 1, Fig. 4).
+- **Outside LLM goals into a world model work**: DLLM (2406.07381, DreamerV3 + GPT-4 goals) Crafter 26.4 at 1M vs DreamerV3 14.5.
+- **Whom to trust:** TL-AC (AAMAS 2023) learns from reward which of 3 teachers to follow (one good, two random), curves only, no swap. Children (Pasquini 2007): 3-year-olds drop an informant after 1 error in 4; 4-year-olds track error rates, picking the better one .80–.88.
 
-**Already known**
-- **Ear:** every from-scratch hearing agent feeds a spectrum (FFT, log-mel, MFCC), not the raw waveform (~5× slower and erratic), through a small encoder into the same recurrent core. Non-speech sound is learned in 3×10^7–10^8 steps.
-- **Few words:** 9k–100k weights reach 94–97% on 12 words for unseen speakers with ~3,000 recordings per word from ~2,600 speakers; 95% at 1,000 per word, 90% at 125, falling fast below ~50. Synthetic speech alone: 56.7% (92 voices) to 92.6% (voice-cloned, recogniser-filtered).
-- **Words tied to action:** 4 words, 1,000 recordings each, 1.5–5×10^6 steps, 0.87–0.945 on unheard recordings; **without a loss on the sound channel, 0.135–0.185** (Chang). Reward alone teaches words nothing after millions of episodes (Hermann).
-- **Self-supervised ear:** predicting future audio on 100 h of clean speech halves phone errors (ABX 10.95/20.94 → 6.24/8.17); on realistic child-centred audio, lexically at chance after 1,024 h.
-- **Narrator:** after-the-fact descriptions turn failure into ~80% success, work at 1% of experience, keep 80% of the benefit at 50% noise; a noisy pretrained labeller (54.7% precision) lifted naming 7% → 64%.
-- **Advice (the open question):** (a) **language that merely predicts outcomes is used only when a world model must predict it.** HomeGrid hints raised Dynalang from ≈3.3 to ≈4.8–6.0 at 50M steps (figure reading, 2 seeds). Model-free R2D2 used only reward-correlated language and got worse with more. (b) **An agent raised on good teachers cannot doubt a bad one:** the largest social-learning agent "happily follows an incorrect demonstration". (c) **Learned trust exists only in tabular form, with the reliability given to the agent:** Advise weights each label by a stated accuracy C; an estimate near 0.5 is worth nothing. (d) **No deep-RL study tests hints that are sometimes false.** (e) Pretrained models fit best as narrator, labeller and judge; a language-model reward was exploited ("hallucinogens to dream of the goal state", Motif).
-- **Voice:** syllabic babble in ~7,200 one-second trials; recogniser-guided syllables at 55% word accuracy vs 81% for natural speech.
+**Candidates**
+1. **Ear: a labelled/narrated loss on sound, with prediction only as a helper at 40–120 ms inside the tick.** Expect from CPC at 200 ms (our registered second bet): +0–2 points, not +5.
+2. **Words as a predicted sense in brain A, few words first** (Dynalang's design, Hill's curriculum). Proven only at 148–281M with 10–50M steps. Expect at 1–10M: slow, below pretrained embeddings he may not have.
+3. **Advice as an ignorable observation + a learned chooser over sources** (2510.08779 + TL-AC). Expect: true hints speed him (×2–9); at ~0.6 accuracy hints stop helping; wrong advice becomes ignored, not inverted.
 
-**Take as-is** (never weights inside him)
-- Log-mel or MFCC front end (40 bins, 25–30 ms window, 10 ms hop); 2–3 conv or FC-256 layers; concatenated into the one recurrent state.
-- A loss on the sound channel: in a world model, predict next-step audio features. Words as one unit per step, predicted like any sense; reward only from needs (Dynalang's "advised, not commanded" design).
-- ±100 ms time shift, noise at probability 0.8, many voices; filter synthetic clips through a recogniser.
-- Parent as narrator via TTS, asynchronous and cached (ONI); a few percent of events is enough to start. Stages: eye → ear by prediction → frequent isolated words → multi-word → speaking.
-- Do not take: T5/BERT/SentenceBERT, wav2vec/HuBERT features, goal-suggestion-with-reward, teacher-policy distillation (command channels).
+**Ours beside theirs**
 
-**Reproduce first**
+| setting | published | ours | cost |
+|---|---|---|---|
+| unlabelled audio | 18.8–1,024 h | ~5.5 h (`ear_predict.py:22`) | below every positive row |
+| ear size | 330k–600k for SSL gains | ≤ 100k, GRU 64 (`ear_predict.py:188`) | "too small to generalise" per 2303.04255 |
+| prediction step | 80 ms best, 200 ms ≈ none | 200 ms tick (`ear_predict.py:39`) | the null we got |
+| labels a word | 485 (Bovbjerg) | 25 | 20× fewer |
+| words in the brain | token per step, 148–281M | none built; `cores.MODALITIES` language slot stale (CHAMPIONS END-FIT) | — |
+| trust | learned chooser / tabular Beta | windowed Laplace, seat VACANT (`SO.10`) | ours is ahead of the record |
 
-| stage | task | published |
-|---|---|---|
-| ear | Speech Commands, 12 classes, speaker-disjoint; DS-CNN 24K / BC-ResNet-1 9.2K | 94.4% / BC-ResNet-1 **v2 96.9 ± 0.30** (v1 96.6 ± 0.21) — corrected 11-18: "96.6–96.9" was v1 then v2, not a band (arXiv:2106.04140 e-print `main.tex` l.52, Table l.170) |
-| data budget | 35 words at all / 1,000 / 125 recordings per word | 97.4 / 94.8 / 90.3% |
-| words in an agent | Chang's 4 words → 4 objects, 5×10^6 steps | 0.945 with label loss, 0.870 without (arm); 0.920 vs 0.135 (navigation) |
-| narrator | ACTRCE hindsight descriptions | ≈80% vs no learning; 1% of frames enough |
-| trust | Advise, 5×5 Pac-Man, three teacher settings | at or above baselines; assumed C = 0.55 ≈ no feedback |
+**Known-answer check.** Ear: Speech Commands 12-class BC-ResNet-1 v2 96.9 ± 0.30 — DONE (96.946, J14). Words: Chang 2019 4-word row (0.945 / 0.135), 1.5–5M steps, ~1 CPU-day a seed (unverified). Advice: 2510.08779's GoToObj, PPO 50% at 1.08M frames vs 120K with hints, ~1–2 CPU-h (estimate).
 
-Keyword rows: one CPU session each. Chang's rows: 1.5–5×10^6 steps.
+**What the record does NOT answer** (worth our compute)
+- CPC/APC on his ear at 80 ms vs 200 ms, N 25, same 5.5 h: ~1 CPU-h a seed. Predicted: 80 ms beats 200 ms by 1–3 points; neither clears +5. If the second bet dies, register no third without more audio.
+- Words as a sense in a 1–10M world model, 2→40 words: T4-days, no published number.
+- Hints true / absent / 30% false / 60% false, hungry vs sated, as an ignorable observation: CPU-hours. Predicted: 30% false still helps, 60% ≈ none; sated ignores food hints.
+- Two voices, 90% vs 50% right, then swap (SO.10 rig in a learner): the open result; children predict a switch after ~1 error in 4.
 
-**The last 10%** (costs inf)
-- Can prediction replace the word label in his ear? Reward only / + label loss / + next-step audio prediction, ≥5 paired seeds, 5×10^6 steps. Predicted: ≈ no-sound / ≥0.85 / between, above 0.6.
-- One voice or many (1, 4, 16, ~100 TTS voices). CPU hours. Predicted: ~100 voices × ~100 clips gives 55–60% on real speech.
-- Hearings in a stream: no replay / recent only / two-tier. Predicted: no replay near chance; ≥100 hearings per word for ~90%.
-- Words as a sense in a 1–10M world model (15 tokens, then spoken). T4 days. No published number.
-- True, absent and false hints, hungry and sated. Predicted: help a world model only; true-only training does worse than none under false hints; a sated agent ignores food hints (untested anywhere).
-- Whom to trust: two voices (90–100% right vs 50% or adversarial), then swap. The open result.
-- A voice that serves his needs and tells the truth. Stage 3 has no precedent.
-
-**Not verified:** HomeGrid hint scores are figure readings from 2 seeds; ages and hours for infant hearing are broad ranges; no live TTS parent heard through a from-scratch ear has been published.
+**Not verified:** STELA 50–3,200 h numbers and Lavechin 2024 (via a 2026 review); Dynalang figures (no tables); Motif's exploit (not in abstract); TL-AC numbers (curves); Pasquini row-to-pairing mapping inferred from table order; Chang 2019's CPU cost; every "predicted" is inference.
 
 ## 8. The correct test method (2026-11-15; serves stage 2 and every step-4 experiment)
 
