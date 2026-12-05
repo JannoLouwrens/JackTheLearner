@@ -92,7 +92,7 @@
     "tau": 0.00367271,
     "learning_starts": 2500
    },
-   "ready": "CODE OWED: run_b has no batch_size / tau / learning_starts knobs; a pass-through (default byte-equal, planted test) before launch"
+   "ready": "BUILT 12-05 (J43): pilot_b.make_b/run_b batch_size / tau / learning_starts knobs (None = 256 / 0.005 / WARMUP, unchanged) + pilot_b2.run_pilot_cell forwards them; tests/test_make_b_c5_knobs.py 4/4 (default byte-equal to the old literal, each knob changes only itself, real sbx carries C5)"
   }
  ],
  "out_of_rung_S": {

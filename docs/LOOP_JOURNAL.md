@@ -4646,3 +4646,8 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - OPEN 1 measured: J32's 20 sighted runs cut at 300k by the frozen metric → base late sustained 0.352 (0.097–0.778); round NOT JUDGED if the base mean < 0.176. OPEN 2: own eye, no handed sense. OPEN 3: 40.2 kernel-h (J32 units ×0.3), line 45.
 - FREEZE INTENT in INBOX (stands 11:15Z). Owed before freeze: C5 knob pass-through, P2 life-boundary callback, launcher variant.
 - Serves philosophy 1 (he must keep learning without being wiped every 50k decisions — END-FIT) and 3 (the gentler keeps are raced against K1 and a plain-variation control, with a ruler measured before any seed).
+
+## 2026-12-05 08:50 · JACK · J43 (i) (J41 walk_s12/stand_s10 still out — Kaggle status 429 again, waiters 427552/510469/427743 alive; J38 unit 110 running; J42 seed 100 at 52 CPU-min; no-waiting-slot rule → J43's first owed build)
+- Built forge r2's control C5 into brain B's runner: `make_b`/`run_b` take `batch_size`/`tau`/`learning_starts` (None = the old 256/0.005/WARMUP), `run_pilot_cell` forwards them only when an arm names them; the record stamps them only when set.
+- Planted test `tests/test_make_b_c5_knobs.py` 4/4: default call byte-equal to the pre-knob literal, each knob changes only its own key, J32's cell forwards nothing new, real sbx SAC carries C5's τ 0.00367 / warm-up 2500. K1 reset tests 3/3. No run, no ledger.
+- Philosophy served: 3 (K1's challengers are raced against a plain-variation control that can actually run, not a stub) and 4 (the control that must fail exists before the freeze).

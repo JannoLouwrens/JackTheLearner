@@ -728,7 +728,8 @@ def run_pilot_cell(arm: str, seed: int, food_floor_only: bool,
         if "ent_coef" in c:
             kw["ent_coef"] = c["ent_coef"]
         for k in ("policy", "policy_kwargs", "use_sde", "optimizer", "critic",
-                  "param_resets"):  # J17_HUNT_ARMS / J24K1_ARMS only
+                  "param_resets",   # J17_HUNT_ARMS / J24K1_ARMS only
+                  "batch_size", "tau", "learning_starts"):  # forge r2 C5 only
             if k in c:
                 kw[k] = c[k]
         rec = run_b(seed, T, world=world, gamma=c["gamma"],
