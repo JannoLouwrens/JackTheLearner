@@ -5118,3 +5118,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - J45 re-time `jack-cpu-1796578700` home 18:17Z: GRU / 0.25 / 128,32, rc 0 ×3, 3,750 updates a cell (= ratio 0.25 after the 5k warm-up). 8.67 / 8.76 / 8.84 dec/s → 32.0 (floor) – 42.7 kernel-h a unit, 10.7–14.2 a life, 224–299 for 21 (LSTM-64 ratio 1 was 284–379). S17 + sheet (f) rewritten (`7753deaa`). Scores in the cells not read.
 - Finding (inferred from the two kernels): ¼ the updates bought only 21 %; ≈ 0.09 s a decision outside the update on Kaggle CPU, ~7× the box's world+act. Where it goes is unmeasured — the next lever on B-mem's price.
 - Served: 4 (the price a stamp would carry is now of the shape that was ruled), 6 (free Kaggle CPU; B-mem's 21 lives fit ~1.5 weeks of seats).
+
+## 2026-12-06 18:55 · JACK · no waiting slot → where B-mem's time goes (measured on the box)
+- J31: three B chains on round 2 (`jack-cpu-1796566786/-567100/-567246` RUNNING 18:40Z), no CHAIN/LOST/ERROR. J37: twin `jack-ladder-1796536805` QUEUED (18:40Z, 12.7 h). Meters landed (`162b578c`). Next-up 1–4 all closed/done, so the box item = the 18:35 slot's open lever.
+- Box, 1 torch thread, nice 19, seed 3001, ruling-188 shape: world + act **14.6 ms a decision** (cProfile, 3k decisions: MuJoCo `mj_step` 40 substeps = 76 %, act 8 %); **one update 0.528 s** (600 updates timed, flat 0.527–0.529). Scripts + output `/data/jack-logs/j31/memtime/prof/`.
+- Check: 20k × 14.6 ms + 3,750 × 0.528 s = 2,272 s predicted vs Kaggle's measured 2,262–2,307 s a cell — within 1 %. So **the update is ≈ 87 % of B-mem's wall**; the 18:35 inference "≈ 0.09 s a decision outside the update" was WRONG (it assumed a GRU-128 update costs what an LSTM-64 one did; it costs ≈ 3×).
+- So the lever on B-mem's 224–299 kernel-h is the update (32 × 160-step windows), not the world. Not changed: the shape is ruled (188).
+- Served: 5 (the race's most expensive arm's cost is now located by measurement, not by inference), 6.
