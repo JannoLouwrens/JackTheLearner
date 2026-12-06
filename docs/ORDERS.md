@@ -244,7 +244,9 @@ race on free seats.
 branches: a task has no importable environment → named, with the nearest published substitute from §9; not built. · a brain cannot run a task's observation shape → say what adapter it needs; build nothing. · total > 100 kernel-h + 30 T4-h → propose the cut in the order S6 ranks, the sitting chooses.
 serves: M3 · philosophy 3, 4.
 **done when:** the block is committed and INBOX carries its total.
-state: 12-06 06:55 (DIRECTOR) opened; nothing run.
+state: 12-06 07:35 (JACK) battery block (d) in `stage2_freeze_sheet.md`: bsuite's 5 S6 tasks run 1,000 random steps on the box via an overlay venv (`/data/tmp/j46`; jack-std lacks pandas/scikit-image/termcolor/immutabledict — stubbed for the smoke, scored path unchecked; Kaggle import unchecked). S6 × whole sweep = 169 M decisions a brain → B ≈ 870 kernel-h, A ≈ 3,100–3,400 T4-h (inferred from S10/J37 rates) → over budget; cut 1 proposed: memory_len at {8,17,30,70} × 5 = B ≈ 33 kernel-h, B-mem ≈ 70–75, A ≈ 118–131 T4-h.
+state: B/B-mem (sbx SAC, Box actions) cannot take bsuite's Discrete actions — adapter (Box→argmax or discrete SAC) named, NOT built; B has no published bsuite number (§9's B is DQN). A (DreamerV3) takes discrete natively, needs only an obs flatten.
+state: next: sitting picks the cut; then a 1,000-step smoke of each brain on memory_len (box < 15 CPU-min) once the adapter is ruled.
 
 **Lane `forge`**: J43. **Lane `lab`**: sleep bet 2 is read — ALIVE BY ITS
 RULE; entered as a stage-3 candidate for "Memory and sleep", no order now
@@ -346,6 +348,7 @@ weeks). If it reads red, that is a repair the same day.
 
 ## INBOX — one line each, workers add, the Director empties
 (emptied 2026-12-06 06:55 — S10 measured → J31 prior, B priced ≤ 140 kernel-h; py 3.12 for launcher tests → J45; Welch at unequal n → ruling 187; ANSWERED 184, 183, 182, 181, 180, 179, 178, 177 kept → J37 / J41 / J43 states; RESEARCH §8 → ruling 187 + Next-up 3; sleep bet 2 ALIVE → ruling 191, stage 3; Colab 10.49 h true, est ×2 → SYSTEM Next-up 4; s12 queued charge → SYSTEM Next-up 5; bet 2 launch → discharged; /data 17 GB → S32; box list exhausted → J45, J46, Next-up 1–3; T2.01 unwired → J41, ruling 186; J38 read, no eye row → Next-up 1; GPU queue → GPU paragraph, Kaggle's refusal is the truth; day-cap waiter + `seat()` + failover → S31, ruling 190; r2 freeze/launch lines → J43, ruling 189; J31 sheet lines → ruling 185; A's 12:35 mis-seat → S31 (2); /data 18 GB → S32; RESEARCH §7 ear → ruling 191, PLAN row stays 1.)
+- 12-06 07:35 (JACK, J46) battery priced (freeze sheet (d)): S6 × whole bsuite sweep = 169 M decisions a brain → B ≈ 870 kernel-h, B-mem ≈ 1,800–1,960, A ≈ 3,080–3,430 T4-h — far over 100 + 30; proposed cut 1 (memory_len at the race's D {8,17,30,70}, 5 seeds): B ≈ 33 kernel-h, B-mem ≈ 70–75, A ≈ 118–131 T4-h; B/B-mem need a Discrete-action adapter (not built) and have no published bsuite number. Sitting's choice.
 
 ## DONE (kept one day)
 

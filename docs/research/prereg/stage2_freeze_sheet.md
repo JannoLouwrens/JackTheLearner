@@ -65,3 +65,31 @@ sessions, carried) → ≈ 121 kernel-h. Seats: **5 seats → 2 waves ≈ 28 h
 (≈ 1.2 days); 3 seats → 3 waves ≈ 42 h (≈ 1.8 days).** Kaggle CPU, free.
 **S10 re-price (12-06 06:30Z, measured):** 15.6 kernel-h a 3-cell S2-B unit → 8 × 15.6 + the 2-cell F-blind unit (≤ 15.6) ≈ **≤ 140 kernel-h** (was 114 / 121); **5 seats → 2 waves ≈ 31 h; 3 seats → 3 waves ≈ 47 h**, + queue time. Still free, still fits the 12-h session with one carry a unit; the 22–25 % rise is the shadow + world, not a new risk.
 
+
+## (d) The battery: what exists, what it costs (J46, 12-06 07:30Z; box < 2 CPU-min, no brain trained, no score kept)
+
+Tasks = S6's rows: bsuite 0.3.6 `memory_len`, `memory_size` (memory), `umbrella_distract`, and the delayed rows `umbrella_length`, `discounting_chain` (§9 rows 4–6).
+
+| task | box import | 1,000 random steps (box) | obs / actions | published (§9, bsuite paper) A / B(DQN) / PPO | decisions, whole sweep, 1 seed (counted from `bsuite.sweep`) | S6 seeds |
+|---|---|---|---|---|---|---|
+| memory_len (23 lengths 1–100, 10k ep.) | yes* | 0.004 s | (1,3) f32 / Discrete(2) | 0.65 / 0.04 / 0.17 | 6.86 M | 5 |
+| memory_size (17 sizes, 10k ep.) | yes* | 0.009 s | (1,19) at 17 bits / Discrete(2) | 0.59 / 0.00 / 0.47 | 0.51 M | 5 |
+| umbrella_distract (23 counts) | yes* | 0.008 s | (1,23) at 20 / Discrete(2) | 0.74 / 0.30 / 1.00 | 4.60 M | 10 |
+| umbrella_length (23 lengths) | yes* | 0.008 s | (1,3) / Discrete(2) | 0.78 / 0.39 / 0.87 | 6.63 M | 10 |
+| discounting_chain (20 configs, 1k ep.) | yes* | 0.004 s | (1,2) / Discrete(5) | 0.40 / 0.25 / 0.24 | 2.00 M | 10 |
+
+\* **Not under jack-std as it stands.** `pip install bsuite` (no deps) into an overlay venv (`/data/tmp/j46`, jack-std untouched — one world, ruling 76); `import bsuite` then needs `immutabledict`, `frozendict`, `termcolor` (installed in the overlay) and `pandas`, `scikit-image` (absent from jack-std; STUBBED for this smoke — the environments do not use them, bsuite's logging/analysis path does). The scored path (csv logging → bsuite analysis) is NOT checked. Kaggle image: NOT checked (no free seat; pandas/scikit-image ship in it).
+
+**Can each brain run them? (branch: say the adapter, build nothing.)**
+- **B and B-mem (SAC, `sbx`, Box actions — `brain_b.py`, `b7mem_launch.py`) cannot take Discrete(2)/(5).** Adapter needed: either a Box(n)→argmax action wrapper or a discrete-action SAC (Christodoulou 2019). Either way **B has no published bsuite number** — §9's B column is DQN. So B's battery rows can only be read relative to A and to a must-fail memoryless twin, not as a reproduction. Not built; not smoked.
+- **A (DreamerV3 a2off, `brain_a/a2_off.py`)**: DreamerV3 takes discrete actions natively; its wrapper builds `Dict(state=Box)`, so bsuite's (1,k) obs needs a flatten to `state` only. Not smoked this slot.
+
+**Price (INFERRED from measured in-world rates; the battery's own rates are unmeasured — the worlds are ~0.01 ms a step, so the learner's update dominates).** S6 seeds × sweep: memory 5 × 7.37 M = 36.9 M; umbrella_distract 10 × 4.60 M = 46.0 M; delayed 10 × 8.63 M = 86.3 M → **169 M decisions a brain.**
+- B at S10's measured 18 dec/s a cell, 3 cells a kernel (≈ 54 dec/s a kernel): **≈ 870 kernel-h** (memory alone ≈ 190).
+- A at J37's measured 65.7–73.0 s per 1k decisions on a T4: **≈ 3,080–3,430 T4-h** (memory alone ≈ 670–750).
+- B-mem at S17's inferred 10.7–11.6 Kaggle-CPU-h a 1M life: ≈ 1,800–1,960 kernel-h.
+- **Total ≫ 100 kernel-h + 30 T4-h → cut proposed (branch), S6 order, the sitting chooses:**
+  1. **Memory only, at the race's D:** `memory_len` at lengths {8, 17, 30, 70} (nearest D 8/16/32/64; sweep's own settings, 10k episodes unchanged) = 1.29 M a seed × 5 = 6.45 M → **B ≈ 33 kernel-h, B-mem ≈ 70–75 kernel-h, A ≈ 118–131 T4-h (≈ 4 quota-weeks).** `memory_size` adds 2.6 M (B +13, A +47–53).
+  2. Else A plays the battery at its shortest published points only (§9: "run its checks at the shortest published points or read them relative to B"), and `umbrella_*`/`discounting_chain` are dropped from stage 2 (a tie then breaks on cost, S8).
+- **What fits behind the race on free seats:** after B's three chains (home ≈ Tue) and r2, cut 1's B + B-mem rows (≈ 105 kernel-h) fit in ≈ 1 day on 5 CPU seats; A's cut-1 rows do not fit any one week (30 T4-h) and compete with A's stage-2 arm (S2: 383–426 T4-h).
+- Before any of it: the adapter for B (above) and a 1,000-step smoke of each brain on `memory_len` (box, < 15 CPU-min) — the next battery slot.

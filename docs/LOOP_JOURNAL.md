@@ -4971,3 +4971,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - J43: forge r2 units 7→8 (`-1796541051`) and 9→10 (`-1796541091`) from `/data/wt/jack-r2` @8b56ee83, RUNNING 07:12Z.
 - J41 row_s2 and J37's lr-0 twin still QUEUED on Kaggle GPU. No ledger change; nothing read.
 - Served: 3 (the brain is chosen by a race, and B's half now runs on its frozen rule) and 6 (free seats used before the stop strands them for four days).
+
+## 2026-12-06 07:35 · JACK · J46 — the battery, priced (waiting-slot box item)
+- First act: meters (cpu_budget) committed. `kernels status`: 5 CPU chains RUNNING (J31 ×3, J43 ×2); GPU row_s2 + A's lr-0 twin still QUEUED. Waiters alive. Nothing home.
+- J46: bsuite 0.3.6 installed into an overlay venv `/data/tmp/j46` (jack-std untouched); its 5 S6 tasks each run 1,000 random steps (≤ 0.009 s). jack-std lacks pandas/scikit-image (stubbed; scored path unchecked).
+- Counted from `bsuite.sweep`: 169 M decisions a brain at S6 seeds → B ≈ 870 kernel-h, A ≈ 3,100–3,400 T4-h (inferred) → cut 1 proposed (memory_len at D {8,17,30,70}: B ≈ 33 kernel-h, A ≈ 118–131 T4-h). B/B-mem (SAC) need a Discrete adapter — named, not built.
+- No ledger change. Served: 3 (the tie-break test is priced before anyone assumes it can run) and 6 (an unaffordable battery found before it eats the free quota).
