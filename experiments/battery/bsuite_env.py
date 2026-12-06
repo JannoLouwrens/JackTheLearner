@@ -57,13 +57,13 @@ class ArgmaxAction(gym.ActionWrapper):
         super().__init__(env)
         if not isinstance(env.action_space, gym.spaces.Discrete):
             raise TypeError("ArgmaxAction wraps a Discrete action space only")
-        self.n = int(env.action_space.n)
-        self.action_space = gym.spaces.Box(-1.0, 1.0, (self.n,), np.float32)
+        self.n_actions = int(env.action_space.n)  # not `n`: s2_mem reads env.n as a life counter
+        self.action_space = gym.spaces.Box(-1.0, 1.0, (self.n_actions,), np.float32)
 
     def action(self, a):
         a = np.asarray(a, np.float64).reshape(-1)
-        if a.shape != (self.n,):
-            raise ValueError(f"ArgmaxAction: action shape {a.shape} != ({self.n},)")
+        if a.shape != (self.n_actions,):
+            raise ValueError(f"ArgmaxAction: action shape {a.shape} != ({self.n_actions},)")
         return int(np.argmax(a))
 
 

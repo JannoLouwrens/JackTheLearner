@@ -95,6 +95,24 @@ Tasks = S6's rows: bsuite 0.3.6 `memory_len`, `memory_size` (memory), `umbrella_
 - **What fits behind the race on free seats:** after B's three chains (home ≈ Tue) and r2, cut 1's B + B-mem rows (≈ 105 kernel-h) fit in ≈ 1 day on 5 CPU seats; A's cut-1 rows do not fit any one week (30 T4-h) and compete with A's stage-2 arm (S2: 383–426 T4-h).
 - Before any of it: the adapter for B (above) and a 1,000-step smoke of each brain on `memory_len` (box, < 15 CPU-min) — the next battery slot.
 
+**12-06 15:32Z (J46, ruling 196) — adapter built, B and B-mem smoked.** Adapter = `experiments/battery/bsuite_env.py` (`BsuiteGym` + world-side `ArgmaxAction`: Discrete(n) → Box(-1,1,(n,)), acts argmax; B's learner untouched); test `tests/test_battery_argmax.py` 3/3 (uniform Box draws within 0.02 of 1/n for n 2, 5; bsuite's memory_len scorer through it reads **random 0.0000 / oracle 1.0000**). Smokes (box, jack-std + overlay bsuite, scratch driver `/data/tmp/j46/scripts/b_smoke_memlen.py`, seed 961, **smoke-only settings: warmup/learning_starts 500, one K1 reset at 700**; no score kept; ≈ 5 CPU-min together):
+- **B (S2-B's learner via `pilot_b.make_b`, VecNormalize clip 10) on memory_len/15 (memory 30):** 1,024 decisions, 544 updates, K1 reset done, actor params finite, act Box(2). Runs.
+- **B-mem (`s2_mem.run_mem_cell`, chunk (64, 32)) on memory_len/15:** 1,000 decisions, **0 updates — all 32 lives skipped** (`Life.end` stores only lives ≥ the 64-step window; these episodes are 31 long).
+- **B-mem on memory_len/19 (memory 70, episodes 71):** 1,000 decisions, **501 updates**, 0 skipped, K1 reset done. Runs.
+- **FINDING: at the frozen-default chunk 64, B-mem cannot learn from any memory_len episode shorter than 64 — every length ≤ 60 in the sweep, i.e. three of cut 1's four D (8, 17, 30).** Its battery row there is void by construction, not a measurement. Options (the sitting's, a B-mem line — S7 / ruling 188; not changed here): a battery-only window ≤ the episode (published R2I/Memoroids treat the window as a design choice), or read B-mem only at lengths ≥ 64, or say B-mem's memory claim in stage 2 rests on his world only (S22).
+
+**Cut 1's price per D a brain** (memory_len 10k episodes × (L+1) decisions × 5 seeds; same INFERRED rates as above):
+
+| D (len) | decisions ×5 | B kernel-h | B-mem kernel-h | A T4-h |
+|---|---|---|---|---|
+| 8 | 0.45 M | 2.3 | 4.8–5.2 (void at chunk 64) | 8.2–9.1 |
+| 17 | 0.90 M | 4.6 | 9.6–10.4 (void at chunk 64) | 16.4–18.3 |
+| 30 | 1.55 M | 8.0 | 16.6–18.0 (void at chunk 64) | 28.3–31.5 |
+| 70 | 3.55 M | 18.3 | 38.0–41.2 | 64.8–72.1 |
+| **all 4** | 6.45 M | 33 | 69–75 | 118–131 |
+
+**Cheapest sub-cut inside 100 kernel-h + 30 T4-h:** A binds. **{8, 17}** = A 24.6–27.4 T4-h, B 6.9 kernel-h, B-mem 14.4–15.6 kernel-h — fits, but B-mem learns nothing at either length (chunk 64). The cheapest sub-cut where all three brains learn is **{70} alone** = A 64.8–72.1 T4-h (≈ 2.2–2.4 quota-weeks; over the 30), B 18.3, B-mem 38.0–41.2 kernel-h. No sub-cut fits AND lets B-mem learn at chunk 64. The cut stays the sitting's (ruling 196). Kaggle import check: not done (no free seat; J45's timing kernel took the one r2 freed).
+
 ## (e) A's arm — one page for the sitting to stamp (J37 (2), 12-06 07:55Z; text only, nothing run, NOT frozen — gate 4 waits on the pilot's read)
 
 **Shape (ruling 187, unchanged):** A2-off as reproduced (`in_world(world="s2", preset="a2off")`, `motor_frame="body"`), n 21, T 1M decisions a life, seeds **3001–3021 in look order** — look 1 = 3001–3010, look 2 = 3011–3021 (S18, same as B). Equal n → the frozen permutation test (S19) stands; any later cut of A's n switches to Welch t (S2-test).

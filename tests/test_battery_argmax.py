@@ -81,9 +81,9 @@ def _score_through_wrapper(root, arm):
             done = False
             while not done:
                 if arm == "oracle":
-                    a = one_hot(int(core._context[core._query]), env.n)
+                    a = one_hot(int(core._context[core._query]), env.n_actions)
                 else:
-                    a = rng.uniform(-1, 1, env.n).astype(np.float32)
+                    a = rng.uniform(-1, 1, env.n_actions).astype(np.float32)
                 _, _, done, _, _ = env.step(a)
     df, _ = csv_load.load_bsuite(f"{root}/{arm}")
     return float(ml.score(df))
