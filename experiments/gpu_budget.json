@@ -1948,7 +1948,73 @@
       "ok": true,
       "week": "2026-W49"
     },
+    "jannolouwrens/jack-ladder-1796530927": {
+      "backend": "kaggle",
+      "hours": 1.6108,
+      "ok": true,
+      "week": "2026-W49"
+    },
     "jannolouwrens/jack-ladder-1796531091": {
+      "backend": "kaggle",
+      "hours": 0.0,
+      "ok": false,
+      "week": "2026-W49"
+    },
+    "jannolouwrens/jack-ladder-1796533752": {
+      "backend": "kaggle",
+      "hours": 0.0,
+      "ok": false,
+      "week": "2026-W49"
+    },
+    "jannolouwrens/jack-ladder-1796534057": {
+      "backend": "kaggle",
+      "hours": 0.0,
+      "ok": false,
+      "week": "2026-W49"
+    },
+    "jannolouwrens/jack-ladder-1796534363": {
+      "backend": "kaggle",
+      "hours": 0.0,
+      "ok": false,
+      "week": "2026-W49"
+    },
+    "jannolouwrens/jack-ladder-1796534668": {
+      "backend": "kaggle",
+      "hours": 0.0,
+      "ok": false,
+      "week": "2026-W49"
+    },
+    "jannolouwrens/jack-ladder-1796534973": {
+      "backend": "kaggle",
+      "hours": 0.0,
+      "ok": false,
+      "week": "2026-W49"
+    },
+    "jannolouwrens/jack-ladder-1796535278": {
+      "backend": "kaggle",
+      "hours": 0.0,
+      "ok": false,
+      "week": "2026-W49"
+    },
+    "jannolouwrens/jack-ladder-1796535583": {
+      "backend": "kaggle",
+      "hours": 0.0,
+      "ok": false,
+      "week": "2026-W49"
+    },
+    "jannolouwrens/jack-ladder-1796535889": {
+      "backend": "kaggle",
+      "hours": 0.0,
+      "ok": false,
+      "week": "2026-W49"
+    },
+    "jannolouwrens/jack-ladder-1796536195": {
+      "backend": "kaggle",
+      "hours": 0.0,
+      "ok": false,
+      "week": "2026-W49"
+    },
+    "jannolouwrens/jack-ladder-1796536500": {
       "backend": "kaggle",
       "hours": 0.0,
       "ok": false,
@@ -3006,7 +3072,7 @@
       "kaggle_failed": 3.2333
     },
     "2026-W49": {
-      "kaggle": 18.1937,
+      "kaggle": 19.8045,
       "kaggle_failed": 0.0
     }
   }

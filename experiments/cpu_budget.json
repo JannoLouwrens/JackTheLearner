@@ -2800,13 +2800,14 @@
         "W.1": 21.17,
         "W0.PL": 91.78,
         "detached:a_pilot_w49_v2.log": 42.15,
-        "detached:a_pilot_w49_v3.log": 17.4,
+        "detached:a_pilot_w49_v3.log": 18.63,
+        "detached:a_pilot_w49_v4.log": 13.35,
         "detached:chain_r2_1-3.log": 340.05,
         "detached:chain_r2_4-6.log": 288.73,
         "detached:sleep_burst_bet2_whole.log": 2550.53,
-        "detached:waiter.log": 1746.01
+        "detached:waiter.log": 1903.2
       },
-      "used_s": 5864.33
+      "used_s": 6036.1
     }
   },
   "last_child_s": {
