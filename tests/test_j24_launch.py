@@ -427,6 +427,40 @@ def test_j32_segments_carry_by_cell_key_and_assemble():
     assert (jl.PREREG, jl.ARMS, jl.OUT, jl.SEGS, jl.TAG, jl.SEEDS, jl.PACK, jl.RUN_T) == j24
 
 
+def test_stage2_timing_times_a_units_shape_into_its_own_file():
+    """S10 (freeze sheet): the freeze-day timing kernel must time what a stage-2
+    unit runs — 3 S2-B cells (dark-eye shadow on) in one kernel — on no race
+    seed, into a file no other variant reads. Before 12-06 it timed S2-B +
+    F-blind (2 cells) into J32's pilot_b20 path, shared with b20 and r2."""
+    from experiments import j24_launch as jl
+    try:
+        jl.set_variant("stage2")
+        cl = jl.timing_cells()
+        assert cl == [("S2-B", 951), ("S2-B", 952), ("S2-B", 953)], cl
+        assert len(cl) == len(jl.PACK[min(jl.PACK)]) and {a for a, _ in jl.PACK[min(jl.PACK)]} == {"S2-B"}
+        assert not any(sd in {x for u in jl.PACK.values() for _, x in u} for _, sd in cl)
+        assert jl.TIMING_FILE == Path("/data/jack-logs/stage2/timing_kernel.json")
+        others = {str(v["timing"]) for k, v in jl.VARIANTS.items() if k != "stage2"}
+        assert str(jl.TIMING_FILE) not in others
+        b = jl.timing_body("a" * 40)
+        compile(b, "timing", "exec")
+        assert "[('S2-B', 951), ('S2-B', 952), ('S2-B', 953)]" in b and "F-blind" not in b
+        # mutant: a timing cell on a race seed is refused
+        jl.TIMING_CELLS = (("S2-B", 3001),)
+        try:
+            jl.timing_cells()
+        except jl.rr.Refused:
+            pass
+        else:
+            raise AssertionError("timing cell on race seed 3001 was taken")
+        # other variants unchanged: every arm on 951
+        jl.set_variant("r2")
+        assert jl.timing_cells() == [(a, 951) for a in jl.ARMS]
+        assert jl.TIMING_FILE == Path("/data/jack-logs/pilot_b20/timing_kernel.json")
+    finally:
+        jl.set_variant("j24")
+
+
 def test_stage2_variant_packs_b_on_21_fresh_seeds_at_1m_and_refuses_the_draft():
     """J31 (2): --variant stage2 = B's keep (K1) on J32's cell + the race world's
     dark-eye condition, seeds 3001-3021 (7 units of 3), 1M, own folder. The rule

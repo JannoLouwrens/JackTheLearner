@@ -75,9 +75,15 @@ VARIANTS = {
     # B arm S2-B on 3001-3021 + floor S2-F-blind on 3001-3005 (s2_pack, 9 units), 1M.
     # `export` writes stage2_read's cell files s2_<B|F-blind>_s<seed>.json. The rule's prereg has
     # no `**STATUS: FROZEN` line until a sitting writes one, so every job refuses.
+    # S10 (freeze sheet: "one < 1 kernel-h timing unit on the freeze day"): the
+    # timing kernel times a UNIT's shape — 3 S2-B cells a kernel, dark-eye shadow
+    # on (never run 3 a kernel) — on timing seeds 951-953 (no race seed), into
+    # its OWN file. Before 12-06 it timed ARMS x 951 (S2-B + F-blind, 2 cells)
+    # into J32's pilot_b20 path, shared with b20 and r2.
     "stage2": {"prereg": "docs/research/prereg/stage2_a_vs_b.md", "arms": jc.S2_ONLY,
                "out": Path("/data/jack-logs/stage2/chains"), "tag": "s2",
-               "timing": Path("/data/jack-logs/pilot_b20/timing_kernel.json")},
+               "timing": Path("/data/jack-logs/stage2/timing_kernel.json"),
+               "timing_cells": (("S2-B", 951), ("S2-B", 952), ("S2-B", 953))},
     # J31 (2) DRAFT (same prereg; ruling 168): stage 2's memory arm S2-Bmem on S2-B's
     # own seeds 3001-3021 at S2-B's 1M (s2m_pack, 3 a unit -> 7 units), own folder.
     # Its SIZE is OPEN S17 (GPU / ratio / n / life): this variant is the draft's
@@ -166,13 +172,14 @@ RUN_T = None         # the variant's decisions a cell; None = pilot_b2.J24_T
 
 
 def set_variant(name: str) -> None:
-    global PREREG, ARMS, OUT, SEGS, TAG, TIMING_FILE, SEEDS, PACK, RUN_T, RELAUNCH
+    global PREREG, ARMS, OUT, SEGS, TAG, TIMING_FILE, SEEDS, PACK, RUN_T, RELAUNCH, TIMING_CELLS
     if name not in VARIANTS:
         raise rr.Refused(f"j24_launch: no variant {name!r} (have {sorted(VARIANTS)})")
     v = VARIANTS[name]
     PREREG, ARMS, OUT, TAG, TIMING_FILE = (v["prereg"], v["arms"], v["out"], v["tag"],
                                            v["timing"])
     SEGS = OUT / "segments"
+    TIMING_CELLS = v.get("timing_cells")       # None = every arm on TIMING_SEED
     RELAUNCH = dict(ER_RELAUNCH) if name == "race" else {}
     if name == "b20":
         from experiments.pilot_b2 import B20_T
@@ -425,6 +432,19 @@ TIMING_SEED = 951
 TIMING_T = 20000   # ONE whole carry chunk (jc.CHUNK). 5k failed on Kaggle 11-26 14:39:
                    # chunk_rule refuses T < a chunk, and 5k = WARMUP would time no training.
 TIMING_FILE = Path("/data/jack-logs/j24/timing_kernel.json")
+TIMING_CELLS = None   # the variant's; None = [(arm, TIMING_SEED) for arm in ARMS]
+
+
+def timing_cells() -> list:
+    cl = ([tuple(c) for c in TIMING_CELLS] if TIMING_CELLS is not None
+          else [(a, TIMING_SEED) for a in ARMS])
+    learner = ({int(sd) for unit in PACK.values() for _, sd in unit} if PACK is not None
+               else {int(sd) for sd in SEEDS})          # a packed variant's SEEDS are unit ids
+    learner |= {int(sd) for _, cl_ in RELAUNCH.values() for _, sd in cl_}
+    bad = [c for c in cl if int(c[1]) in learner]
+    if bad:
+        raise rr.Refused(f"j24_launch: timing cells {bad} use a learner seed of the prereg")
+    return cl
 
 
 def timing_body(pin: str, T: int = TIMING_T) -> str:
@@ -453,7 +473,7 @@ def timing_body(pin: str, T: int = TIMING_T) -> str:
         "          open(os.path.join(os.environ['JACK_OUT'], __SUMMARY__), 'w'))\n"
         "print('DONE', flush=True)\n")
     body = body.replace("import hashlib, json, os", "import json, os")
-    return (body.replace("__CELLS__", repr([(a, TIMING_SEED) for a in ARMS]))
+    return (body.replace("__CELLS__", repr(timing_cells()))
             .replace("__T__", repr(int(T)))
             .replace("__PINS__", repr(list(KERNEL_PINS)))
             .replace("__SUMMARY__", repr(SUMMARY))
@@ -472,7 +492,7 @@ def timing(pin: str, T: int = TIMING_T) -> dict:
     r = result_json(sub, SUMMARY)
     rates = {k: c.get("decisions_per_s") for k, c in r["cells"].items()}
     out = {"what": f"J24 (4) kernel half: 3 cells in parallel on one Kaggle CPU kernel, "
-                   f"seed {TIMING_SEED}, {T} decisions each",
+                   f"cells {timing_cells()}, {T} decisions each",
            "pin": pin, "kernel": {"job_id": sub.job_id, "duration_s": sub.duration_s},
            "setup_s": r.get("setup_s"), "run_wall_s": r.get("run_wall_s"),
            "nproc": r.get("nproc"), "decisions_per_s": rates,
