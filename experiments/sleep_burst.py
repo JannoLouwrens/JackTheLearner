@@ -34,6 +34,17 @@ Bet 1 (12-03, seeds 0-4, judge sleep1000): DEAD by its rule, lived -337.3 vs
 even -292.3 (bar -336.1); final -171.8 vs -161.2 (bar 50).
 Bet 2 (12-04, declared before the run): judge sleep200 on FRESH seeds 5-9,
 same two bars, same VOID rule (arms even,sleep200,ctrl; --judge sleep200).
+Bet 3 (12-06, declared in docs/LAB.md before the run) — NIGHTS THAT GROW WITH
+AGE: `grow` sleeps after every life for decisions 0-4k (200), every 5 lives
+for 4k-8k (1000), every 20 lives for 8k-20k (4000) — 60 % of his life awake
+in 4,000-decision stretches with no learning compute. `shrink` is its twin:
+the same nights in reverse order (4000 first). Fresh seeds 10-14; arms
+even,grow,shrink,sleep1000do,ctrl; --judge grow. Same two bars, same VOID.
+Age claim SHOWN only if shrink FAILS the lived bar while grow passes.
+Bet 4 (same run, the record's own predicted fix, PRIORS §6 "sleep_burst's
+dead arm + LN/dropout"): `sleep1000do` = bet 1's dead arm + critic dropout
+0.01 (DroQ's rate; SPEQ: bursts degrade without dropout); same two bars
+against even (`summarise(..., "sleep1000do")`).
 
 Run:  nice -n 19 /data/venvs/jack-std/bin/python -m experiments.sleep_burst
           --out /data/jack-logs/lab/sleep_burst --workers 3
@@ -53,7 +64,14 @@ if str(REPO) not in sys.path:
     sys.path.insert(0, str(REPO))
 
 STEPS = 20_000
-ARMS = ("even", "sleep200", "sleep1000", "sleep4000", "ctrl")
+ARMS = ("even", "sleep200", "sleep1000", "sleep4000", "grow", "shrink",
+        "sleep1000do", "ctrl")
+# Staged nights (bet 3): (decisions in the stage, night length). Each stage is
+# a whole number of nights and of 200-decision lives.
+SCHEDULES = {
+    "grow": ((4_000, 200), (4_000, 1_000), (12_000, 4_000)),
+    "shrink": ((12_000, 4_000), (4_000, 1_000), (4_000, 200)),
+}
 SEEDS = (0, 1, 2, 3, 4)
 EVAL_LIVES = 10
 
@@ -68,6 +86,12 @@ def build(arm: str, seed: int, steps: int = STEPS):
     kw = dict(learning_rate=1e-3, seed=seed, policy_kwargs=dict(layer_norm=True))
     if arm == "even":
         pass
+    elif arm in SCHEDULES:
+        d = SCHEDULES[arm][0][1]
+        kw.update(train_freq=(d, "step"), gradient_steps=d)
+    elif arm == "sleep1000do":
+        kw.update(train_freq=(1000, "step"), gradient_steps=1000,
+                  policy_kwargs=dict(layer_norm=True, dropout_rate=0.01))
     elif arm.startswith("sleep"):
         d = int(arm[len("sleep"):])
         kw.update(train_freq=(d, "step"), gradient_steps=d)
@@ -78,10 +102,28 @@ def build(arm: str, seed: int, steps: int = STEPS):
     return SAC("MlpPolicy", env, **kw)
 
 
+def learn_staged(model, schedule, steps: int = STEPS) -> None:
+    """Learn through `schedule`'s stages, changing only the night length
+    (train_freq = gradient_steps = D) between them. Stages are scaled to
+    `steps` (smoke runs); each stage stays a whole number of nights."""
+    from stable_baselines3.common.type_aliases import TrainFreq, TrainFrequencyUnit
+    total = sum(n for n, _ in schedule)
+    first = True
+    for n, d in schedule:
+        n = max(d, (n * steps // total) // d * d)
+        model.train_freq = TrainFreq(d, TrainFrequencyUnit.STEP)
+        model.gradient_steps = d
+        model.learn(total_timesteps=n, reset_num_timesteps=first)
+        first = False
+
+
 def run_cell(arm: str, seed: int, steps: int = STEPS) -> dict:
     t0 = time.time()
     model = build(arm, seed, steps)
-    model.learn(total_timesteps=steps)
+    if arm in SCHEDULES:
+        learn_staged(model, SCHEDULES[arm], steps)
+    else:
+        model.learn(total_timesteps=steps)
     rets = [float(r) for r in model.get_env().envs[0].get_episode_rewards()]
     import gymnasium as gym
     ev = gym.make("Pendulum-v1")
@@ -129,13 +171,26 @@ def summarise(rows: list, judge: str = "sleep1000") -> dict:
                     "final": round(st.mean(fn), 1),
                     "final_sd": round(st.pstdev(fn), 1),
                     "updates": [r["updates"] for r in rs]}
-    if "even" in out and judge in out and "ctrl" in out:
-        e, s, c = out["even"], out[judge], out["ctrl"]
-        out["judged_arm"] = judge
-        void = c["lived"] > -1000
-        dead = (e["final"] - s["final"] > 50) or \
-               (s["lived"] < e["lived"] - 0.15 * abs(e["lived"]))
-        out["verdict"] = "VOID" if void else ("DEAD" if dead else "ALIVE")
+    judges = judge.split(",")
+    verdicts = {}
+    for j in judges:
+        if "even" in out and j in out and "ctrl" in out:
+            e, s, c = out["even"], out[j], out["ctrl"]
+            void = c["lived"] > -1000
+            dead = (e["final"] - s["final"] > 50) or \
+                   (s["lived"] < e["lived"] - 0.15 * abs(e["lived"]))
+            verdicts[j] = "VOID" if void else ("DEAD" if dead else "ALIVE")
+    if len(judges) == 1 and judges[0] in verdicts:
+        out["judged_arm"] = judges[0]
+        out["verdict"] = verdicts[judges[0]]
+    elif verdicts:
+        out["verdicts"] = verdicts
+    # Bet 3's twin rule: the age claim is SHOWN only if grow is ALIVE and
+    # shrink (same nights, reverse order) FAILS the lived bar.
+    if verdicts.get("grow") == "ALIVE" and "shrink" in out:
+        e, sh = out["even"], out["shrink"]
+        fails = sh["lived"] < e["lived"] - 0.15 * abs(e["lived"])
+        out["age_claim"] = "SHOWN" if fails else "NOT SHOWN"
     return out
 
 

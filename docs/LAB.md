@@ -83,36 +83,34 @@ Folded 2026-11-12 23:40 (was 20 KB): full text of every entry is in git
 - 11-26 · forge pool: scout N2 entered as **K9** (resets with the critic's
   layer norm off) + its control **C4**, round 2 only (ruling 129); pool ok 18.
 
-- 12-03 · **Learn only in sleep** (Memory and sleep / Consolidation; PLAN
-  right column "concentrated sleep vs the same learning spread evenly";
-  `sleep_burst.py`). Bet: brain B loses nothing if ALL its updates wait for
-  a night (D decisions awake, then D updates idle) — then the awake Jack
-  needs only inference on a person's machine (END-FIT 2). Kill, declared
-  before the run: on B's reproduced row 1 (Pendulum, 20k, seeds 0–4)
-  sleep1000's final skill worse than even's by > 50, or its lived return
-  worse by > 15 %; VOID if never-learns ctrl lives above −1000. Prior: SPEQ
-  (1 preprint) bursts win only with dropout; deployment-efficient RL
-  (Matsushima 2021) — plain SAC with few policy updates does badly; no
-  day-length equal-update number published. Budget: ~1 CPU-h, reachable.
-  **DEAD BY ITS RULE by 1.2 points** (5 seeds, `sleep_burst.py`, logs
-  `/data/jack-logs/lab/sleep_burst`): sleep1000 lived −337.3 vs even −292.3
-  (bar −336.1); final −171.8 vs −161.2 (bar 50, held). Ctrl −1230 (failed as
-  required). Beside, unjudged: sleep200 lived −298.9 / final −141.6;
-  sleep4000 lived −471.1 / final −140.6. What he KNOWS after the nights is
-  unhurt at every night length; the cost is waking on a stale policy, mostly
-  early (first 20 lives −949 vs −782; last 50 −189 vs −179). Philosophy 3, 4.
-- 12-04 · **One night per life** (Consolidation; same file, `--judge
-  sleep200`). Bet: a night after EVERY life (200 decisions, 200 updates) costs
-  nothing awake. Seen only on bet 1's seeds, so judged on FRESH seeds 5–9,
-  arms even / sleep200 / ctrl. Kill, declared before the run: sleep200 final
-  worse than even's by > 50, or lived worse by > 15 %; VOID if ctrl lives
-  above −1000. Prior: as above; Pendulum only, not his world.
-  **ALIVE BY ITS RULE** (12-06, read ONCE on the whole five; seeds 5–9,
-  `sleep_burst.py` @d2a1a660 from clean worktree, logs
-  `/data/jack-logs/lab/sleep_burst_bet2_whole/`, 15/15 cells 20k steps):
-  sleep200 lived −300.9 ± 14.2 vs even −292.6 ± 15.2 (bar −336.5, held by
-  35.6); final −164.8 ± 33.5 vs −157.1 ± 15.1 (gap 7.7, bar 50, held). Ctrl
-  −1229.8 (failed as required — not VOID). Updates 20,000 vs 19,900. The
-  earlier 3-seed partial (`sleep_burst_bet2/`) is not evidence and was not
-  read. Pendulum only: a night after every life costs B nothing awake HERE;
-  his world is untested. Philosophy 4, 7 (END-FIT 2: inference-only waking).
+- 12-03/04 · **Sleep bets 1–2** (Consolidation; `sleep_burst.py`, long forms
+  in git at `03be8bd6`; Pendulum, B's row 1, 20k, equal updates). Bet 1 night
+  every 5 lives **DEAD by 1.2** (seeds 0–4: lived −337.3 vs even −292.3, bar
+  −336.1; final −171.8 vs −161.2 held) — the cost is waking on a stale policy,
+  EARLY (first 20 lives −949 vs −782; last 50 −189 vs −179); sleep4000 lived
+  −471 / final −140.6, unjudged. Bet 2 night every life **ALIVE** on fresh
+  seeds 5–9 (`sleep_burst_bet2_whole/`: lived −300.9 vs −292.6, final −164.8
+  vs −157.1; ctrl −1229.8) → stage-3 candidate (ruling 191). `sleep_burst_b2/`
+  and `sleep_burst_bet2/` are partial folders, NOT evidence, never read.
+  Philosophy 4, 7.
+
+- 12-06 · **Nights that grow with age** (Consolidation; PRIORS §6 "still
+  unpublished: sleep tied to his sleep need"; `sleep_burst.py --judge
+  grow,sleep1000do`). **Bet 3:** a night after every life while young
+  (decisions 0–4k), every 5 lives (4k–8k), then every 20 (8k–20k) costs B
+  nothing awake — bet 1 put the whole cost in early life, and infants sleep
+  in many short bouts, adults in one long one. If it holds, 60 % of his
+  life runs awake in 4,000-decision stretches with no learning compute
+  (END-FIT 2: inference by day on a person's machine, learning at night).
+  **Kill, declared before the run** (fresh seeds 10–14; arms even, grow,
+  shrink, sleep1000do, ctrl; 20k decisions): grow's final worse than even's
+  by > 50, or its lived worse by > 15 %; VOID if ctrl lives above −1000.
+  **Twin:** `shrink` = the same nights in reverse order (long first); the
+  AGE claim is SHOWN only if grow passes and shrink FAILS the lived bar —
+  else grow passing says only "a mix of nights is cheap". **Bet 4 (same
+  run, the record's predicted fix):** sleep1000do = bet 1's dead arm +
+  critic dropout 0.01, same two bars vs even. Prior: SPEQ (RLC 2025,
+  2501.08669) — critic bursts beat spread updates only with dropout;
+  Matsushima 2021 — SAC with few deployments does badly; nobody publishes a
+  night length that changes with age. Budget: 20 cells × ~10 CPU-min ≈
+  3.3 CPU-h, box, detached — reachable. Pendulum only: his world untested.
