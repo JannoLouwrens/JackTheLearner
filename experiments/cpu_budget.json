@@ -2801,13 +2801,14 @@
         "W0.PL": 91.78,
         "detached:a_pilot_w49_v2.log": 42.15,
         "detached:a_pilot_w49_v3.log": 18.63,
-        "detached:a_pilot_w49_v4.log": 24.42,
+        "detached:a_pilot_w49_v4.log": 47.01,
         "detached:chain_r2_1-3.log": 340.05,
         "detached:chain_r2_4-6.log": 288.73,
         "detached:sleep_burst_bet2_whole.log": 2550.53,
-        "detached:waiter.log": 2503.22
+        "detached:timing.log": 54.93,
+        "detached:waiter.log": 2525.51
       },
-      "used_s": 6647.19
+      "used_s": 6747.0
     }
   },
   "last_child_s": {

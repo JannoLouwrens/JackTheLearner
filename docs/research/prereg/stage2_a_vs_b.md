@@ -447,6 +447,7 @@ block. The freeze stays a sitting's (ruling 168).
   6.5 h estimate), but it has never run 3 a kernel — **OPEN S10: one timing
   kernel (rulings 86/99) before the first S2-B unit**, default: run it the day
   of the freeze, < 1 kernel-h.
+  **S10 MEASURED 12-06 06:30Z** (`jack-cpu-1796537418`, 3 × S2-B shadow on, 951–953): 17.82–19.20 decisions/s a cell → 15.6 kernel-h a 1M unit → B ≈ ≤ 140 kernel-h (freeze sheet §(c)).
 - **Not yet packed:** the floors (`B-lr0` ×3, `B-shuffled` ×5) and `B-mem`
   (needs the in-world carried runner, J31 (2) finding). OPEN S11: which floors
   ride stage 2's B chains (default: both, packed after S2-B's 7 units).
