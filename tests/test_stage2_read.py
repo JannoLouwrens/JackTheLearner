@@ -115,6 +115,47 @@ def test_read_refuses_draft_and_second_read():
     assert R.prereg_frozen() is False           # the real draft stays unjudged
 
 
+def test_b_half():
+    """B's half alone (J31 Read): same bar and checks as the full read, no
+    A needed, no test run, its own reads file — the A-vs-B look stays unread."""
+    c = cells(b=20, floor=5.0, spread=0); del c["A"]
+    r = R.judge_b_half(c, 1)
+    assert r["verdict"] == "B_HALF" and r["eats"] == "10/10" and r["theta_late"] == 10.0
+    assert r["seat"] is None and r["test"] is None and "p" not in r
+    c2 = cells(a=20, b=20, floor=5.0, spread=0)      # same cells -> same bar as judge
+    assert R.judge(c2, 1)["theta_late"] == R.judge_b_half(c2, 1)["theta_late"]
+    c = cells(b=8, floor=5.0, spread=0); del c["A"]
+    for s in S:
+        c["B"][s]["best_window_meals_per_life"] = 12.0
+    r = R.judge_b_half(c, 2)
+    assert r["eats"] == "0/21" and len(r["reached_and_lost"]) == 21
+    c = cells(floor_hi=2); del c["A"]
+    assert R.judge_b_half(c, 1)["verdict"] == "VOID"
+    with pytest.raises(R.Refused, match="missing"):
+        R.judge_b_half(cells(drop=("B", 3005)), 1)
+    R.judge_b_half(cells(drop=("B", 3021)), 1)       # look 1 does not need 3021
+    with pytest.raises(R.Refused, match="floor"):
+        R.judge_b_half(cells(drop=("F-blind", 3001)), 1)
+    with pytest.raises(R.Refused, match="S21"):
+        c = cells(); c["B"][3003]["late_meals_per_life"] = float("nan"); R.judge_b_half(c, 1)
+    c = cells(); c["A"][3002]["complete"] = False       # A's cells are not its business
+    R.judge_b_half(c, 1)
+    tmp = Path(tempfile.mkdtemp()); raw = tmp / "raw"; raw.mkdir()
+    for arm, runs in cells(b=20).items():
+        if arm != "A":
+            for s, d in runs.items():
+                (raw / f"s2_{arm}_s{s}.json").write_text(json.dumps(d))
+    frozen = tmp / "f.md"; frozen.write_text("**STATUS: FROZEN 2026-12-06**\n")
+    bh = tmp / "reads_b_half.jsonl"
+    assert R.read_b_half(raw, 1, prereg=frozen, reads=bh)["verdict"] == "B_HALF"
+    with pytest.raises(R.Refused, match="already read"):
+        R.read_b_half(raw, 1, prereg=frozen, reads=bh)
+    assert not (tmp / "reads.jsonl").exists()
+    with pytest.raises(R.Refused, match="absent"):   # the full read still refuses without A
+        R.read(raw, 1, prereg=frozen, reads=tmp / "reads.jsonl")
+    assert R.read_b_half.__defaults__[-1] is None and R.READS.name == "reads.jsonl"
+
+
 def test_mutants_caught():
     monkeypatch = _MP()
     # m1: bar at 1x the floor -> runs between 1x and 2x would count as eating

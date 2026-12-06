@@ -66,6 +66,10 @@ Cell file `s2_<arm>_s<seed>.json` (written by `j24_launch --variant stage2
 export`, `j24_chain.s2_cell`): keys `late_meals_per_life` (meals a
 life over lives STARTING at decision >= 500,000), `late_lives` (int),
 `best_window_meals_per_life` (beside), `complete` (bool).
+B's half alone (J31 Read, before A's arm exists): `python -m
+experiments.stage2_read --b-half RAW_DIR LOOK` — the same checks and bar,
+B's eats k/n and per-run values, no test, no brain named; written once a
+look to `reads_b_half.jsonl`, never to READS (the A-vs-B look stays unread).
 Built on synthetic cells only. Nothing here has read a real stage-2 run.
 """
 from __future__ import annotations
@@ -103,7 +107,7 @@ def prereg_frozen(path: Path = PREREG) -> bool:
     return False
 
 
-def _check(cells: dict, look: int) -> tuple[int, ...]:
+def _check(cells: dict, look: int, main: tuple = MAIN) -> tuple[int, ...]:
     if look not in LOOK_SEEDS:
         raise Refused(f"look {look} is not 1 or 2")
     for arm, runs in cells.items():
@@ -116,14 +120,14 @@ def _check(cells: dict, look: int) -> tuple[int, ...]:
     a_seeds = A_LOOK_SEEDS[look]
     if PRIMARY_TEST not in ("perm", "welch_perm", "welch"):
         raise Refused(f"unknown PRIMARY_TEST {PRIMARY_TEST}")
-    if len(a_seeds) != len(seeds) and PRIMARY_TEST != "welch":
+    if "A" in main and len(a_seeds) != len(seeds) and PRIMARY_TEST != "welch":
         raise Refused(f"A has n {len(a_seeds)} vs B's {len(seeds)} at look {look}: "
                       f"{PRIMARY_TEST} is not valid at unequal n (type I 0.10-0.15 at "
                       f"nominal 0.025, 5 v 21 sd 3:1; --typeI) — freeze PRIMARY_TEST='welch'")
-    for arm in MAIN:
+    for arm in main:
         if arm not in cells:
             raise Refused(f"main arm {arm} absent (A not cleared? a sitting's line)")
-    for arm in MAIN + tuple(a for a in BESIDE if a in cells):
+    for arm in main + tuple(a for a in BESIDE if a in cells):
         need = a_seeds if arm == "A" else seeds
         miss = [s for s in need if s not in cells[arm]]
         if miss:
@@ -176,6 +180,56 @@ def _boschloo_p(ka: int, na: int, kb: int, nb: int) -> float:
     return float(boschloo_exact([[ka, kb], [na - ka, nb - kb]]).pvalue)
 
 
+def _bar(cells: dict) -> tuple[float, int]:
+    """θ_late from the floor only (S1), and how many floor runs clear it.
+    One function for the full read and B's half, so the bar cannot drift."""
+    floor_vals = [float(cells[a][s]["late_meals_per_life"]) for a in FLOOR for s in FLOOR_SEEDS]
+    theta = BAR_MULT * float(np.mean([float(cells["F-blind"][s]["late_meals_per_life"])
+                                      for s in FLOOR_SEEDS]))
+    return theta, int(sum(v > theta for v in floor_vals))
+
+
+def judge_b_half(cells: dict, look: int) -> dict:
+    """B's half (J31 Read; prereg "What B's half can and cannot say alone"):
+    the floor's bar, the VOID line, B's per-run late meals, eats k/n and
+    reached-and-lost — the SAME checks and bar as `judge`. No A-vs-B test
+    runs, no alpha is spent, no brain is named; A's and B-mem's cells are
+    ignored (their arms are not frozen). Pure."""
+    seeds = _check({a: r for a, r in cells.items() if a in ("B",) + FLOOR}, look, main=("B",))
+    theta, floor_eats = _bar(cells)
+    vals = {s: float(cells["B"][s]["late_meals_per_life"]) for s in seeds}
+    out = {"half": "B", "look": look, "n": len(seeds), "theta_late": theta,
+           "floor_eats": floor_eats, "seat": None, "test": None}
+    if floor_eats > 1:
+        return {**out, "verdict": "VOID", "line": 1,
+                "why": f"floor runs eating {floor_eats} > 1 at θ {theta:.3f}"}
+    eats = [s for s in seeds if vals[s] > theta]
+    lost = [s for s in seeds if s not in eats
+            and float(cells["B"][s].get("best_window_meals_per_life", 0)) > theta]
+    return {**out, "verdict": "B_HALF", "line": None, "per_run": vals,
+            "eats": f"{len(eats)}/{len(seeds)}", "eating_runs": eats,
+            "mean": float(np.mean(list(vals.values()))), "reached_and_lost": lost,
+            "why": f"B: {len(eats)}/{len(seeds)} runs over θ_late {theta:.3f} "
+                   f"(2 x F-blind's mean); names no brain"}
+
+
+def read_b_half(raw_dir: Path, look: int, prereg: Path = PREREG, reads: Path = None) -> dict:
+    """B's half ONCE a look, into its own file — never `READS`, so the A-vs-B
+    look stays unread."""
+    reads = reads or READS.with_name("reads_b_half.jsonl")
+    if not prereg_frozen(prereg):
+        raise Refused("prereg stage2_a_vs_b.md is not FROZEN: nothing is judged")
+    if reads.exists():
+        for line in reads.read_text().splitlines():
+            if line.strip() and json.loads(line).get("look") == look:
+                raise Refused(f"B's half at look {look} was already read: {reads}")
+    res = judge_b_half(load(raw_dir), look)
+    reads.parent.mkdir(parents=True, exist_ok=True)
+    with reads.open("a") as fh:
+        fh.write(json.dumps(res) + "\n")
+    return res
+
+
 def judge(cells: dict, look: int) -> dict:
     """The reading order above. Pure: no files, no freeze check."""
     seeds = _check(cells, look)
@@ -183,12 +237,10 @@ def judge(cells: dict, look: int) -> dict:
     ss_of = lambda arm: a_seeds if arm == "A" else seeds
     val = lambda arm, ss: [float(cells[arm][s]["late_meals_per_life"]) for s in ss]
     # 2 (computed first, from the floor only): the bar
-    floor_vals = {a: val(a, FLOOR_SEEDS) for a in FLOOR}
-    theta = BAR_MULT * float(np.mean(floor_vals["F-blind"]))
+    theta, floor_eats = _bar(cells)
     out: dict = {"look": look, "n": len(seeds), "n_A": len(a_seeds), "test": PRIMARY_TEST,
                  "theta_late": theta, "seat": None}
     # 1. VOID: a floor arm eating more than once
-    floor_eats = sum(v > theta for vs in floor_vals.values() for v in vs)
     out["floor_eats"] = floor_eats
     if floor_eats > 1:
         return {**out, "verdict": "VOID", "line": 1,
@@ -265,7 +317,10 @@ if __name__ == "__main__":
                 + f"  (alpha {ALPHA}, {sims} sims x 999 perms)", flush=True)
         sys.exit(0)
     try:
-        print(json.dumps(read(Path(sys.argv[1]), int(sys.argv[2])), indent=1))
+        if sys.argv[1:2] == ["--b-half"]:
+            print(json.dumps(read_b_half(Path(sys.argv[2]), int(sys.argv[3])), indent=1))
+        else:
+            print(json.dumps(read(Path(sys.argv[1]), int(sys.argv[2])), indent=1))
     except (Refused, IndexError, ValueError) as e:
-        print(f"REFUSED: {e}  (usage: stage2_read RAW_DIR LOOK)")
+        print(f"REFUSED: {e}  (usage: stage2_read [--b-half] RAW_DIR LOOK)")
         sys.exit(2)
