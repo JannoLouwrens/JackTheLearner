@@ -2783,12 +2783,12 @@
     },
     "2026-12-06": {
       "by_spec": {
-        "detached:a_pilot_w49_v2.log": 33.13,
+        "detached:a_pilot_w49_v2.log": 42.15,
         "detached:chain_r2_1-3.log": 21.8,
         "detached:chain_r2_4-6.log": 21.95,
         "detached:waiter.log": 13.41
       },
-      "used_s": 90.29
+      "used_s": 99.31
     }
   },
   "last_child_s": {
