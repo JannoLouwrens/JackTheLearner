@@ -5112,3 +5112,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - J31: three B chains on round 2 (pushed 14:19–14:27Z), no CHAIN/LOST/ERROR line since. J37: twin `jack-ladder-1796536805` still QUEUED (Kaggle 18:08Z). J45 re-time `jack-cpu-1796578700` RUNNING (Kaggle 18:08Z, ~30 min in). Nothing home to read.
 - Box item: `s2_mem.run_mem_cell_carried` never wrote `decisions_per_s`, so J45's harvest printed null and the price was hand-computed. Now = decisions this segment ÷ its wall (`segment_start` from `run_mem_cell`; a resumed segment is not credited with the cumulative count). Two tests, both fail on the old code (KeyError); test_s2_mem 7/7, s2_mem_timing 4/4, j24_launch ALL PASS (jack-std). The running kernel is pinned before this — its harvest will still say null; compute decisions ÷ wall_s as before.
 - Served: 4 (the race's B-mem price comes from the instrument, not a by-hand division nobody re-checks), 5.
+
+## 2026-12-06 18:35 · JACK · J45 re-time harvested — B-mem's seated shape is priced
+- J31: three B chains on round 2, no CHAIN/LOST/ERROR line. J37: twin log unchanged since 06:00Z (QUEUED). Nothing else home.
+- J45 re-time `jack-cpu-1796578700` home 18:17Z: GRU / 0.25 / 128,32, rc 0 ×3, 3,750 updates a cell (= ratio 0.25 after the 5k warm-up). 8.67 / 8.76 / 8.84 dec/s → 32.0 (floor) – 42.7 kernel-h a unit, 10.7–14.2 a life, 224–299 for 21 (LSTM-64 ratio 1 was 284–379). S17 + sheet (f) rewritten (`7753deaa`). Scores in the cells not read.
+- Finding (inferred from the two kernels): ¼ the updates bought only 21 %; ≈ 0.09 s a decision outside the update on Kaggle CPU, ~7× the box's world+act. Where it goes is unmeasured — the next lever on B-mem's price.
+- Served: 4 (the price a stamp would carry is now of the shape that was ruled), 6 (free Kaggle CPU; B-mem's 21 lives fit ~1.5 weeks of seats).
