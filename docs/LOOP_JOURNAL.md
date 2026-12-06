@@ -5019,3 +5019,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - J46: A (sheeprl dreamer_v3_5, A2-off preset, runner unedited, only env.id swapped to a scratch bsuite→gymnasium adapter) on memory_len/15 (memory 30). N 1,048: rc 0, ≈ 28 gradient steps, every loss finite, actor entropy 0.6931 = ln 2 (discrete head). A 2,048 run acted 1,000 decisions then I cut it by PID at 621 s inside its gradient phase (box 0.47 grad-steps/s at 2 threads).
 - Box spend ≈ 17 CPU-min against the order's 15 — said in the sheet. No score kept; no ledger change.
 - Served: 3 (the battery that breaks a tie must be runnable by both brains before the race needs it) and 4 (no capability claimed from a smoke).
+
+## 2026-12-06 10:45 · JACK · waiting slot → Next-up 1 (eye seat row, blocked)
+- Logs 10:38Z: J31 ×3 and J43 7–8/9–10 chains no CHAIN/LOST/ERROR lines (still on round 1); J41 row_s2 and J37's twin not home (waiter/pilot logs unchanged since 05:59/06:00Z). Nothing read.
+- J46's next step waits on the sitting (cut + B's Discrete adapter). Next-up 2, 3 done earlier today; 4 (LF.03) priced at 08:45 and over the box cap.
+- Next-up 1 tried: Eye (stage 1) row + `SEAT: … HELD: BY VERDICT | ARENA: NONE` → `champions --check` rc 1, RATCHET BROKEN 3 > 2 (VERDICT-UNDECLARED, the World seat's case). Reverted; re-measures the 08:30 slot's note (wasted half the slot rediscovering it). Turned it into a QUESTION line so the minute-52 poll answers it.
+- No ledger change. Served: 4 (a seat claimed only on a verdict the tools can verify). The slot itself mostly guarded rather than built — a finding: the JACK lane has nothing box-sized left while Kaggle runs.
