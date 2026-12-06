@@ -4879,3 +4879,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Disclosed: the stdout tail I checked for completeness also carries the kernel's own PILOT summary line; not used — the reader still reads once, all home.
 - Measured price undercuts ruling 177's 6.2 gate → QUESTION in INBOX (default: keep 6.2; v3 reads the real meter after row + twin).
 - J43: both r2 chain logs 0 `ERROR rc`/`0 decisions`. No ledger change. Philosophy 6 (free GPU hours priced by measurement, not guess) and 4 (read-once kept).
+
+## 2026-12-06 01:08 · JACK · J41 waiting (row_s0 + row_s1 on Kaggle) → J37: 4102's gate re-armed at 4.5 h (ruling 183)
+- J41: row waiter 1423966 alive; lane B inside row_s1's session (pushed 00:31Z); no `non-capacity refusal`.
+- J37: v3's log had no `gate open` → per ruling 183, v3 sh 1438403 killed by number and re-launched via `launch_detached` with `A_PILOT_NEED_H=4.5` (wrapper 1481968 → sh 1481979, same script, log, worktree @f51125fe). Selftest before launch: meter 14.98, ok, gate closed; log confirms "meter >= 4.5 h".
+- J43: both r2 chain logs 0 `ERROR rc`/`0 decisions` (s1, s2, s4, s5 home; 3, 6 running).
+- No seed lived; no ledger change. Philosophy 6 (a second seed of A's first lives seated on free GPU hours the measured price says fit, instead of refused on a stale guess).
