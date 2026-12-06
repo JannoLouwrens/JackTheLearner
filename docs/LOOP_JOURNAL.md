@@ -5138,3 +5138,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Took INBOX 19:35's open step: 18:17's receipt moved aside (`timing_kernel_gru128_eaa4acaf.json`), wt `jack-bmemt` → `72761c9e` (pushed, ≥ `f8a7bec6`), `j24_launch timing --variant stage2mem` detached → `jack-cpu-1796585030` RUNNING 19:24Z (< 1 kernel-h, free CPU seat; B's chains untouched). One refusal first: a mistyped pin, refused before any push.
 - Not yet measured. Prediction to check (inferred from the box ×0.81): ≈ 187–250 kernel-h for 21 vs 224–299 measured at `eaa4acaf`. Next slot harvests and rewrites S17 + sheet (f).
 - Served: 4 (an inferred saving gets measured before anyone quotes it), 6 (free Kaggle CPU).
+
+## 2026-12-06 19:45 · JACK · waiting slot → B's half of the race made readable
+- J31: three B chains on round 2, B-mem lean re-time and A's twin all RUNNING on Kaggle (19:40Z); no CHAIN/LOST/ERROR. Nothing home.
+- Found: J31's Read step ("B's half written once every unit is home") had no tool — `stage2_read` refuses any read without arm A, and A's arm is unstamped.
+- `3f0d9270`: `stage2_read --b-half RAW LOOK` — same `_check`, bar factored into one `_bar` both reads share, B eats k/n + per-run late meals + reached-and-lost; no test, no alpha, seat None; once a look into `reads_b_half.jsonl`, never `reads.jsonl`. Synthetic test added (refusals, VOID, no-A, separate file).
+- Pre-existing red found, not edited: `test_read_refuses_draft_and_second_read` asserts the real prereg is a draft (frozen by ruling 185). INBOX.
+- Served: 4 (B's numbers will be read by the frozen bar, once, without spending the A-vs-B look), 5.
