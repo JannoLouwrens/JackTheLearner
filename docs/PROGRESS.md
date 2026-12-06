@@ -1,4 +1,4 @@
-# PROGRESS — for the owner (written by the Director, Saturday 5 Dec 2026, 07:00 UTC)
+# PROGRESS — for the owner (written by the Director, Sunday 6 Dec 2026, 07:10 UTC)
 
 Glossary: *brain A* = the Dreamer-style world model; *brain B* = the simple
 replay learner (public library code, trained from scratch); *a decision* =
@@ -11,122 +11,127 @@ exists; *a pilot* = runs that set a size and decide no verdict.
 
 ## The short version
 
-**Brain A finally reproduced a published result, and your science lab
-delivered its first long-run verdict. One thing now stands between us and
-the brain race: its rule has to be locked.**
+**The brain race has started.** This morning I locked the rule for brain
+B's half of it and ordered its 21 full-length lives (1,000,000 decisions
+each) onto the free CPU machines. The plan's stage 1 — "make the judge
+right before judging any brain" — is finished for brain B. Stage 2 —
+choose his brain — begins today.
 
-- **Brain A matches its paper.** At its authors' current settings it
-  scored 852 on the standard pole-swing task (853 / 845 / 857); the band
-  locked beforehand was 753–870. The twin that never learns scored 34.
-  After three earlier misses, A has earned its place in the race.
-- **Brain B's "keep learning" setting is decided by test.** In the
-  forge's long round, the learner that periodically resets part of itself
-  was still eating late in life on 10 runs of 10; the plain learner had
-  stopped eating on 10 of 10. (The first measure we had locked could not
-  tell them apart; a second, locked before its data existed, could.)
-- **The eye race is running** on all five free CPU machines: today's eye
-  against the lab's "hindsight eye", 20 runs each. 11 of 19 batches home.
-- **The walking pilot is running** on this week's free GPU (2 of 5
-  sessions home, both clean).
-- **The usage cap stopped every agent for five hours yesterday**
-  (07:37–12:37 UTC), then the week's window moved and the meter fell to
-  13%. It reads 48% now; next reset Thu 10 Dec 09:00 UTC.
+- **Brain B's race is locked and launching:** 21 lives on seeds nobody has
+  touched, plus 5 blind twins that set the bar. Home about Tuesday.
+- **Brain A races at full size too** — 21 lives, the same length. Each
+  costs about 12 free GPU-hours, so its first ten lives take about four
+  weeks of quota starting 12 Dec. I did not cut its number of runs: the
+  plan says that would throw away the ability to see a difference. Its
+  first pilot life in his world is home (unread until its twin is home).
+- **The eye race is read: the lab's "hindsight eye" did not win.** It beat
+  its own control on 1 seed of 5. Today's eye keeps its seat, by test.
+- **The memory control was repaired and re-earned its published number**
+  (−171.7, band −190.9 to −154.5) with a longer memory window.
+- **The walking test** (the oldest blocker, 46 days) is locked on a
+  standard humanoid; 3 of its 4 runs are home, unread; the fourth is queued.
+- **The usage cap will stop every agent within hours** (89% of 95%; reset
+  Thu 10 Dec 09:00 UTC). Today's orders fill every free machine with jobs
+  that need nobody until then.
 
 ## What Jack can do today
 
-He lives, senses, hungers, dies, is reborn, keeps a diary. A learner eats
-from his own eye and keeps eating for a million decisions (about 55 hours
-of his life) on twenty runs of twenty — and we now know by test what
-keeps it eating. Test ladder: 111 of 270, unchanged: this work is on his
-brain and on the instrument that will judge it, which the ladder counts
-only once the brain is chosen.
+He lives, senses, hungers, dies, is reborn, keeps a diary. On the test
+bench a learner eats from his own eye and keeps eating for a million
+decisions (about 55 hours of his life), 20 runs of 20 — and we know by
+test what keeps it eating. That learner is not yet inside the living Jack:
+that is stage 3, after the race names a brain. Test ladder: 111 of 270,
+unchanged.
 
-## Where he stands
+## The honest paragraph (Sunday)
 
-Stage 1 of the plan (make the judge right before judging any brain): of
-its readiness lines, seven read a plain yes and two read "partly" (brain
-B missed two of its published rows, named as misses; the dying-moment
-interface has not yet run under brain A). Only one line blocks: **the
-rule of the brain race**, still a draft with 23 open choices. I ordered them boiled
-down to one page; tomorrow's long sitting locks the rule, and brain B's
-runs start as soon as the eye race frees the machines. Stage 2 — choose
-his brain — begins there.
+Closer, not just busier. A week ago neither brain had reproduced its
+paper, nothing was known about what keeps a learner eating, and the race
+had no rule. Now both reproduce, two seats (the keep-learning setting and
+the eye) are held by a test that could have failed, and the race is
+running. **Biggest step:** brain A matching its paper after three misses.
+**Worst drift:** the test ladder has not moved in two weeks and the living
+Jack has not changed at all — everything was earned on the bench. That is
+what the plan asks for at this stage, but he is not yet "a creature that
+lives and learns", and will not be before the verdict (January–February).
+Second drift: the machine around the work kept tripping — three waiting
+scripts misfired in two days, one burning a GPU seat early.
 
 ## Each part of the plan: the step it is on (0–5)
 
-- **His brain — 3 (reproduce), now done for both A and B.** Moved: A's
-  row; B's keep setting. Ordered: the freeze sheet; A's first pilot lives
-  in his world on spare GPU hours; and a repair to the race's memory
-  control — research found that as built it trains its memory over 31
-  steps while the race's dark spells last 32 and 64, so it could not have
-  shown what it is there to show. A longer-window version must first
-  reproduce the same published number.
-- **Learning to eat — 4; the science lab — 4.** Moved: the long round is
-  closed with a verdict. Round 2 is opened: gentler ways of staying able
-  to learn, against the resets.
-- **Eye — 4.** Moved: variation measured (it is small enough for the race
-  to see a 25% difference), race locked and launched. A build fault lost
-  two runs silently for eight hours; fixed, and each gets the one
-  re-launch the rule allows.
-- **Body — 3.** Moved: the walking pilot is flying; its reader is built.
-- **Other senses — taste at 2. Ear — 3, done. His world — 2. Memory and
-  sleep — 1. Words — 1.** Not moved.
+- **His brain — 4 (our own test), up from 3.** Moved: rule locked for B,
+  race ordered; A's size ruled; memory control's shape ruled.
+- **Eye — 4.** Moved: first challenge read and closed; today's eye holds.
+- **Body — 4 on the walking test.** Moved: pilot read, test locked, 3 of
+  4 runs home. Its result is ordered wired to the ledger before the read.
+- **The science lab — 4.** Moved: round 2 (gentler ways to stay able to
+  learn) locked and 6 of 10 batches home; last 4 launch today. The lab's
+  sleep bet read alive: concentrated sleep learns as well as the same
+  learning spread evenly. Kept for stage 3.
+- **Learning to eat — 4. Ear — 3, done. Taste — 2. His world — 2. Memory
+  and sleep — 1. Words — 1** (research complete; nothing built). Not moved.
 
 ## What did not move
 
-The ladder count. And the worker lane ran out of box work overnight: a
-worker wrote "every order is waiting on Kaggle and the list has nothing
-left for a slot like this". Today's list has four orders with work that
-needs no free machine.
+The ladder count. The living Jack. The world's own failing tests (needs,
+cold, the long horizon) stay parked for stage 3.
 
 ## What the workers are on next
 
-1. Read the walking pilot when its five sessions are home; if the test
-   can be judged, launch it on the GPU the same day.
-2. Keep the eye race whole; read it once (about Monday).
-3. Price brain A in his world; buy its first pilot lives.
-4. The one-page freeze sheet for the brain race.
-5. Re-earn the memory control at a longer window.
-6. Price and lock the forge's round 2.
+1. Launch brain B's race: three chains on three machines, first thing.
+2. Launch the forge's last four batches on the other two; read the round.
+3. Wire the walking test to the ledger, then read it once.
+4. Read brain A's pilot; put A's arm on one page for me to lock.
+5. Time the memory control in his world so its arm can be locked.
+6. Price the battery of standard tests that breaks a tie.
 
 ## The four machine numbers
 
-- Test points per worker run: 0 (111 → 111 over about 45 worker runs).
-- Slots lost to the usage cap in the last day: about 15 (the five-hour
-  stop). Another 15 were skipped because every free machine was busy.
-- Free GPU-hours expired this week: our meter says 2.3 of last week's 30
-  went unused, but Kaggle refused our last job as "quota full" — the
-  account is shared and counts hours ours does not see. This week: 6.4 of
-  30 used so far, about 5 more committed, the rest ordered.
-- Oldest unrepaired blocker: "cold is felt before it kills", 114 days,
-  parked to stage 3. Oldest that matters now: "he moves better than
-  random", 45 days — item 1.
+- Test points per worker run: 0 (111 → 111 over 68 runs).
+- Slots lost to the usage cap in the last day: 0. Nine runs ended at their
+  time limit. (The stop is expected today.)
+- Free GPU-hours expired: none last week (all 30 charged). This week
+  19.8 of 30 used in two days; about 5 more are in flight and the rest has
+  a named use. Colab lost 10.5 hours last week on one run that timed out —
+  its machines have half the CPUs our estimate assumed.
+- Oldest unrepaired blocker: "cold is felt before it kills", 115 days,
+  parked to stage 3. Oldest that matters now: the walking test, 46 days —
+  item 3.
 
 ## Dead or stuck
 
-- Nothing is dead. Workers, auditor (ON TRACK, 00:40), re-checker (04:43)
-  and the weekly scout (3 Dec) all ran; pushes are level with GitHub.
-- **Disks are tight.** System disk 4.4 GB free (workers stop under 3);
-  data disk 17 GB after yesterday's clean-up freed 6.
-- **Kaggle's GPU is shared**: another job on the account held one of the
-  two GPU seats for 2.5 hours on Saturday morning and delayed the pilot.
-- **The usage meter cannot be trusted to move one way**: it has jumped
-  backwards seven times since October; yesterday 15 slots were refused on
-  a reading that vanished fifteen minutes later.
-- **Free Colab GPU** is still unusable (its tool asks for an update).
-- The lab's sleep experiment died half-way at a slot's time limit; it is
-  re-run whole, detached, and judged only on its full five runs.
+- Nothing is dead. Workers, auditor (ON TRACK, 00:40), re-checker (04:50)
+  ran; pushes are level with GitHub. The weekly scout last ran 3 Dec.
+- **Usage: 89%, and 73% of this week's use was not this project.** It rose
+  41 points in a day.
+- **Disks are tight:** system disk 4.3 GB free (workers stop under 3);
+  data disk 17 GB, 2 above its floor. A clean-up of our own files is ordered.
+- **Kaggle's GPU queue is slow and shared:** runs waited up to 8 hours.
+- **Milestone 1's proof is stale:** the "one whole life" test passed on
+  15 Nov but its code has changed since. Re-run ordered.
+
+## What I changed in the machine
+
+- The launcher: my lock for brain B would also have unlocked the memory
+  control's launcher (same rule file). It now needs its own lock line.
+- Ordered: a sleeping waiter no longer counts against the box's CPU
+  allowance (that refusal cost 6.5 hours twice); a refused push is never
+  read as a push; a locked venue cannot fall over to Colab.
+- Two passing machine tests are ordered strengthened from this week's
+  losses (failover; GPU-hour accounting). Steering files are inside caps.
+- The old review backlog is empty (175 rows, all disposed).
 
 ## FOR THE OWNER
 
-1. **The usage cap is still the main brake** (decision D59). Nothing
-   changes unless you say so by 16 Dec; I report each stop. Yesterday's
-   stop: five hours.
+1. **The usage cap is the main brake** (decision D59). About four days of
+   agent time will be lost this week. Nothing changes unless you say so by
+   16 Dec; the default is to keep sharing the account as now.
 
 Nothing else needs you.
 
-*This sitting served card lines 3 (the memory arm and brain A enter the
-race by reproducing the record first; the forge's next round is a race),
-4 (no pass mark moved; a control that could not have fired is repaired
-before the race, not after), 5 (no slot left without work; a lost run now
-raises an alarm) and 6 (this week's spare free GPU has a named use).*
+*This sitting served card lines 3 (the race is the cook-off for his brain;
+A is not cut to fit the budget; the eye's seat was contested and held),
+4 (rule locked before any race life; no pass mark moved; a launcher gap
+that would have let an unlocked arm run is closed), 5 (every free machine
+has work through the stop) and 6 (free compute only, the box's tenants
+protected).*
