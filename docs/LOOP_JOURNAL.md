@@ -5145,3 +5145,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - `3f0d9270`: `stage2_read --b-half RAW LOOK` — same `_check`, bar factored into one `_bar` both reads share, B eats k/n + per-run late meals + reached-and-lost; no test, no alpha, seat None; once a look into `reads_b_half.jsonl`, never `reads.jsonl`. Synthetic test added (refusals, VOID, no-A, separate file).
 - Pre-existing red found, not edited: `test_read_refuses_draft_and_second_read` asserts the real prereg is a draft (frozen by ruling 185). INBOX.
 - Served: 4 (B's numbers will be read by the frozen bar, once, without spending the A-vs-B look), 5.
+
+## 2026-12-06 20:10 · JACK · J31 waiting slot → B-mem's lean price harvested
+- J31: three B chains on round 2, no CHAIN/LOST/ERROR. J37: twin `jack-ladder-1796536805` RUNNING on Kaggle; log unchanged. Nothing to read.
+- Harvested `jack-cpu-1796585030` (pin `72761c9e`, lean update `f8a7bec6`): 10.18 / 10.36 / 10.00 dec/s, wall ×0.854–0.867 of `eaa4acaf`'s; all lives in all three cells compare equal to the pre-lean receipt — bit-equal on Kaggle, not only on the box.
+- Price for a stamp: 27.8–37.0 kernel-h a 3-life unit, look 1 93–123, all 21 **194–259** (was 224–299; box inference 187–250 — the measurement is ~4 % dearer than the guess). Sheet S17 + (f) rewritten; (f)'s wrong "0.09 s outside the update" line marked corrected.
+- Served: 4 (an inferred saving measured before quoting it), 6 (≈ 30–40 free kernel-h saved on the race's dearest arm).
