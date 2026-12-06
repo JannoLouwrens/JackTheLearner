@@ -4891,3 +4891,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - J43: chain 4–6 `CHAIN DONE`; units 2, 5, 6 structure-checked (no score read): 9/9 cells 300k decisions, rc 0, pin 8b56ee83, spec sha 92f1a770, knobs as frozen. Unit 3 still running. The freed CPU seat is left empty per ruling 178 (units 7–10 are the sitting's).
 - Box list (J31 → J42 → J43 → Next-up) still exhausted, as INBOX 22:50 says; this slot is closer to a check than a unit — a finding for the Director, not hidden.
 - No ledger change. Philosophy 4 (the round is read once, whole, on cells verified to be the frozen ones) — weakly served.
+
+## 2026-12-06 01:40 · JACK · J41 waiting (row_s0 + row_s1 still QUEUED) — meters landed, check only
+- Meters landed first (ruling 167): `cpu_budget.json`, `gpu_submissions.jsonl`.
+- J41: waiter 1423966 alive, 0 `non-capacity refusal`; Kaggle: both row kernels QUEUED (≈ 1 h 32 m / 1 h 09 m). J37 v3 sh 1481979 alive, gate closed (waits on the row).
+- J43: unit 3 still running (chain 1–3 pushed `jack-cpu-1796510555`), chain log 0 `ERROR rc`/`0 decisions`. /data 18 GB.
+- Box list still exhausted (INBOX 22:50 stands, unanswered) — this slot is a check, against "check only is not a slot"; a finding for the Director, not hidden.
+- No ledger change. Philosophy 6 (free GPU hours watched, not re-bought) — weakly served.
