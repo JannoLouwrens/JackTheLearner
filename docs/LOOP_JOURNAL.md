@@ -4959,3 +4959,8 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - J41: row waiter 1423966 alive, no `non-capacity refusal`; row_s2 `-1796530145` still QUEUED (since 04:09Z). J37: v4 sh 1715231 alive; twin `jack-ladder-1796536805` QUEUED.
 - J31/S10: timing kernel `jack-cpu-1796537418` home 06:30Z, rc 0 ×3: 3 × S2-B (shadow on) at 17.82 / 18.04 / 19.20 dec/s a cell → 15.6 kernel-h a 1M unit → B's launch ≤ 140 kernel-h (sheet had 114 / race-inferred 121); 5 seats ≈ 31 h, 3 seats ≈ 47 h. The 20k window includes the 5k no-update warmup, so this is a lower bound on the price. Written into the sheet's S10 row + §(c), the draft, INBOX.
 - No ledger change. Philosophy 5 (the sitting freezes stage 2 today on a measured price, not an inherited one) and 6 (free compute sized honestly before it is committed).
+
+## 2026-12-06 06:40 · JACK · J41/J37 check only — both GPU sessions still QUEUED on Kaggle
+- J41: row waiter 1423966 alive, 0 `non-capacity refusal`; `kaggle kernels status` row_s2 `-1796530145` QUEUED (since 04:09Z, 2.5 h). J37: v4 sh 1715231 alive; twin `jack-ladder-1796536805` QUEUED (since 06:08Z). Nothing home, nothing to read.
+- Box list J31 → J43 → Next-up still exhausted (J31's S10 priced last slot; J43 units 7–10 wait for today's sitting). No box item taken; no invented work.
+- No ledger change. Philosophy: 4 only weakly (the reads stay ONCE, on whole data) — a check-only slot serves no line directly; finding for the Director: waiting slots still have no box item.
