@@ -4988,3 +4988,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Next-up 1: a formal Eye seat row + SEAT: line, tried in place and reverted — `champions --check` 9 → 12 violations, verdict-unverified ratchet 3/2 (J30 and the eye race have no spec id). INBOX line with the two options; the sitting's.
 - Next-up 2: `STAGE1_READY.md` lines 2 (`dying` now used by a world-model run — A's pilot s4101 in S2-B), 3a (+B-7d REPRODUCES −171.69), 4b (300k pilot home, unread), 5b (FROZEN for B, ruling 185; A/B-mem/battery unstamped).
 - No ledger change. Served: 4 weakly (a seat is not declared on a verdict the ledger cannot show) and 3 (the ready-list says plainly what stage 2 still lacks). Mostly bookkeeping while every seat is busy.
+
+## 2026-12-06 08:45 · JACK · waiting slot → Next-up 3 (STAGE2_PREDICTION §7) + Next-up 4 (LF.03 priced, not run)
+- Meters committed. `kernels status`: J31 ×3 + J43 ×2 CPU chains RUNNING; J41 row_s2 and J37's lr-0 twin still QUEUED on GPU. No CHAIN/LOST lines; nothing home, nothing read.
+- Next-up 3: §7 written before any race life is read — NOT_DISTINGUISHED = "no gap found", no equivalence margin registered so no tie is claimed; built test (2-sided perm, α 0.025 a look) power 21v21 d 0.8 ≈ 0.61, d 1.0 ≈ 0.82, look 1 d 1.0 ≈ 0.44; gaps of 2.6–3.3 (A sd = B's) to 4–5 (A sd 2×) late meals a life can hide; then decision-table line 3, still tied → B; re-read under Welch if A's n is cut; reached-and-lost written beside.
+- Next-up 4: LF.03 is CPU_LONG, ≈ 97 CPU-min last time → INBOX with its price, not run.
+- No ledger change. Served: 4 (what a null verdict may and may not claim is fixed before the data can tempt anyone).
