@@ -5000,3 +5000,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - J45: `--variant stage2mem timing` timed ONE cell on 951; ruling 188 asks 3 cells on 961–963 (a unit's shape). Fixed in `bc57196a` with a test (race-seed mutant refused, B arm absent, race jobs still refuse unstamped); `test_j24_launch` ALL PASS under jack-std. Not launched — every seat full; launch command in J45's state line for the first r2 `CHAIN DONE`.
 - Found beside it: an S17 per-update microbench already in `j31/memtime` (box ≈ 107, kernel CPU ≈ 22.5, T4 ≈ 9.2 kernel-h a 1M cell) — a hint B-mem may cross the > 30 kernel-h branch; the timing kernel decides, not this.
 - No ledger change. Served: 3 (the memory control is priced by measurement in his world, not inferred) and 6 (the kernel is ready so a freed seat is not left empty).
+
+## 2026-12-06 · SYSTEM · S31 built (08da3b61)
+- (1) A declared waiter (JACK_WATCHER + explicit JACK_DETACHED_EST_S ≤ 60) is admitted past the detached cap and day ceiling, still billed; `wrap` kills it past 300 CPU-s AND 0.10 cores. Rate clause added because the live T2.01 waiter burned 972 CPU-s in 9.1 h — a bare 300 would kill it; QUESTION in INBOX, default the rate clause.
+- (2) `waiter_seat` in lib_procwatch.sh: the one shared seat, `successfully pushed` only. (3) `JACK_NO_FAILOVER=1` → submit() tries one backend; T0.11 gains the clause + pre-fix control.
+- T0.34 exp/ctl/check direct CHECK True, 4 mutants red; test_lib_procwatch ALL GREEN, v3-grep mutant red; T0.11 probe ['kaggle'] vs pre-fix ['kaggle','colab']. T0.11/T0.34 rows stale by the edit, not re-run. +201/−7 lines, nothing removed.
+- Served: 6 (a free Kaggle seat no longer waits hours behind a CPU cap a sleeping waiter does not use) and 4 (a frozen venue cannot be silently swapped).
