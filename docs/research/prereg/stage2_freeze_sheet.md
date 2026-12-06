@@ -93,3 +93,28 @@ Tasks = S6's rows: bsuite 0.3.6 `memory_len`, `memory_size` (memory), `umbrella_
   2. Else A plays the battery at its shortest published points only (§9: "run its checks at the shortest published points or read them relative to B"), and `umbrella_*`/`discounting_chain` are dropped from stage 2 (a tie then breaks on cost, S8).
 - **What fits behind the race on free seats:** after B's three chains (home ≈ Tue) and r2, cut 1's B + B-mem rows (≈ 105 kernel-h) fit in ≈ 1 day on 5 CPU seats; A's cut-1 rows do not fit any one week (30 T4-h) and compete with A's stage-2 arm (S2: 383–426 T4-h).
 - Before any of it: the adapter for B (above) and a 1,000-step smoke of each brain on `memory_len` (box, < 15 CPU-min) — the next battery slot.
+
+## (e) A's arm — one page for the sitting to stamp (J37 (2), 12-06 07:55Z; text only, nothing run, NOT frozen — gate 4 waits on the pilot's read)
+
+**Shape (ruling 187, unchanged):** A2-off as reproduced (`in_world(world="s2", preset="a2off")`, `motor_frame="body"`), n 21, T 1M decisions a life, seeds **3001–3021 in look order** — look 1 = 3001–3010, look 2 = 3011–3021 (S18, same as B). Equal n → the frozen permutation test (S19) stands; any later cut of A's n switches to Welch t (S2-test).
+
+**Rate — two measurements, they disagree, both quoted:**
+| source | decisions | wall | rate | → a 1M life |
+|---|---|---|---|---|
+| pilot s4101 (`a_pilot_s2_s4101.json`, 300k, rc 0) | 300,000 | 12,741.6 s | **23.54 dec/s** | 11.80 h compute; charged 3.62 T4-h for 300k → **≈ 12.1 T4-h** |
+| timing cell (`a_timing_s2_a2off.json`, 20k) | 20,000 | 1,314.6 s | 13.69–15.21 dec/s | **18.3–20.3 T4-h** |
+The 300k life is the longer measurement and is used as the price's low end; the 20k cell (warm-up and compile weigh 15× more in it) stays the high end. The gap is unexplained, said. Only the pilot's wall clock is used here; no score of it was looked at (its read stays ONCE, after the twin).
+
+**Chain shape:** two sessions a life, **500k decisions each**, carried by `in_world`'s `ckpt_every` / `resume_from` (resume is box-tested only, `resume-test`; never across two Kaggle sessions — the first life is that test). 500k = 5.9 h at the pilot rate, 10.1 h at the cell's slow rate: under the 12-h session cap either way. A one-session life (11.8 h + setup) is too close to the cap to plan on.
+
+**Price (T4-h; quota 30 a week, shared with J41/J45 and any re-buy):**
+| | lives | T4-h (pilot rate – cell rate) | quota-weeks if A had every hour |
+|---|---|---|---|
+| look 1 (3001–3010) | 10 | 121–203 | 4.0–6.8 (from W50: ends W53–W56) |
+| look 2 adds (3011–3021) | 11 | 133–223 | 4.4–7.4 |
+| all 21 | 21 | **254–426** | **8.5–14.2** |
+Look 1 may end the race early by S19's rule; nothing beyond look 1 is spent before it is read.
+
+**Two lives on one 2×T4 session: UNTIMED.** Memory fits (peak 1,071 MiB a life, 16 GB a T4); what is unmeasured is the session's 4 CPUs shared by two worlds + two learners. If Kaggle meters a 2×T4 session as one session-hour and the per-life rate held, the whole arm halves (≈ 127–213 T4-h). The answer is one timing kernel < 1 T4-h (2 lives × 20k on one 2×T4 session, rates compared to the cell above) — not bought; the sitting's call, it is cheap and could save 4–7 quota-weeks.
+
+**Launcher:** none exists for A's race. `j24_launch --variant stage2` carries S2-B + S2-F-blind only; `stage2mem` B-mem only; there is no `stage2_launch --plan`. A's lives would need a variant (seeds 3001–3021, 500k carry, GPU venue, the GO/settled() guard J37's pilot uses). Not built (order: build nothing new).

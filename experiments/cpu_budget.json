@@ -2809,19 +2809,19 @@
         "W0.PL": 91.78,
         "detached:a_pilot_w49_v2.log": 42.15,
         "detached:a_pilot_w49_v3.log": 18.63,
-        "detached:a_pilot_w49_v4.log": 114.0,
+        "detached:a_pilot_w49_v4.log": 125.07,
         "detached:chain_r2_1-3.log": 340.05,
         "detached:chain_r2_4-6.log": 288.73,
         "detached:chain_r2_7-8.log": 23.32,
         "detached:chain_r2_9-10.log": 22.91,
-        "detached:chain_s2_1-3-5.log": 23.18,
+        "detached:chain_s2_1-3-5.log": 34.06,
         "detached:chain_s2_2-4-6.log": 22.89,
         "detached:chain_s2_8-9-7.log": 23.21,
         "detached:sleep_burst_bet2_whole.log": 2550.53,
         "detached:timing.log": 54.93,
-        "detached:waiter.log": 2592.98
+        "detached:waiter.log": 2603.67
       },
-      "used_s": 7706.72
+      "used_s": 7739.36
     }
   },
   "last_child_s": {

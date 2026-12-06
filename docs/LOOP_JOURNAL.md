@@ -4977,3 +4977,8 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - J46: bsuite 0.3.6 installed into an overlay venv `/data/tmp/j46` (jack-std untouched); its 5 S6 tasks each run 1,000 random steps (≤ 0.009 s). jack-std lacks pandas/scikit-image (stubbed; scored path unchecked).
 - Counted from `bsuite.sweep`: 169 M decisions a brain at S6 seeds → B ≈ 870 kernel-h, A ≈ 3,100–3,400 T4-h (inferred) → cut 1 proposed (memory_len at D {8,17,30,70}: B ≈ 33 kernel-h, A ≈ 118–131 T4-h). B/B-mem (SAC) need a Discrete adapter — named, not built.
 - No ledger change. Served: 3 (the tie-break test is priced before anyone assumes it can run) and 6 (an unaffordable battery found before it eats the free quota).
+
+## 2026-12-06 07:55 · JACK · J37 (2) — A's arm on one page for stamping (waiting-slot text item)
+- Meters first (cpu_budget). Checks: B's 3 chains + r2's 2 RUNNING, no CHAIN line yet; J41 row_s2 and J37 lr-0 twin still QUEUED on Kaggle GPU (waiter logs unchanged since 05:59/06:00Z). Nothing home, nothing read.
+- J37 (2): freeze sheet block (e) — seeds 3001–3021 in look order, 2 × 500k carried sessions a life; rate from the pilot's wall clock (23.54 dec/s, 300k) vs the 20k timing cell (13.7–15.2) → 12.1–20.3 T4-h a life, look 1 121–203, all 21 254–426 T4-h (8.5–14.2 quota-weeks). Two lives a 2×T4 session UNTIMED (<1 T4-h kernel answers it, could halve the arm). No A race launcher exists — named, not built.
+- No ledger change. Served: 3 (A's arm in the race is sized from measurements, the pilot's own clock cuts its price ~40 %) and 6 (free GPU quota planned before it is spent).
