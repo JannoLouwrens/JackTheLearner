@@ -146,6 +146,12 @@ the first claim on A's GPU hours. A round opening any A line is a sitting's act.
 - A-M4 · source: published · change: actor-only slow-copy reset — the fast actor periodically reset to its own slow EMA copy; world model and critic untouched · prior: §31 (5) — Hare & Tortoise 2406.02596 (abstract: plasticity kept without losing knowledge; Atari-100k; code dojeon-ai/hare-tortoise); 2607.19749 (abstract): DreamerV3-family agents forget even with an unbounded buffer, world-model retention ~1.0, the actor collapses · ready: code · note: no number read in the primary text of either (abstracts only) — the weakest prior of the four
 - A-C0 · source: control · change: NONE — A2-off as reproduced (window 64, uniform replay, no reset), the same seeds as every line · prior: §31 forge lines ("control: window 64 uniform FIFO, same seeds") · ready: knob · note: each line must beat this, not each other
 
+## Round 3 rung-M candidates (entered 12-06 by J43's branch, from round 2's read)
+
+- **P2** — the K1 wipe fired at the first death at or after each 50k mark, never inside a life. r2 rung S mean 0.335 vs B+K1 0.239 (5 seeds, 300k; read1.txt). Candidate for rung M: 1M, 10 seeds.
+- **P6** — K1's resets with ent_coef fixed at 0.1 instead of `auto` (α only). r2 rung S mean 0.330 vs 0.239. Candidate for rung M: 1M, 10 seeds.
+- Not entered: P0 (0.079, below base), C5 (0.255, the control, not top third). K1 holds the seat until a rung-M round says otherwise; no round opened by this entry.
+
 ## What the forge would run first (a suggestion; the Director ranks)
 
 **Round 2 (12-05):** a keep round on base `B+K1`, E-food, the late half judged: P0 (200k

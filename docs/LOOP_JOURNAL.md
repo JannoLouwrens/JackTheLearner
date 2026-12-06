@@ -5069,3 +5069,11 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - J46 (ruling 196): world-side argmax adapter in `experiments/battery/bsuite_env.py`, test 3/3 (scorer random 0.0 / oracle 1.0 through it). B smoke: 544 updates, ok. B-mem smoke: **0 updates at memory 30** (episodes 31 < its 64-step window, all 32 lives skipped), 501 at memory 70. My adapter's `.n` first collided with the life logger's `env.n` — renamed `n_actions`.
 - Cut 1 priced per D a brain; the only fitting sub-cut {8,17} gives B-mem nothing to learn. INBOX for the sitting.
 - Served: 3 (the tie-break battery can now run both brains, and a hidden void in B-mem's row was found before any seed was bought), 4 (a row that could not have failed is named, not run), 6 (the free seat was filled the hour it freed).
+
+## 2026-12-06 15:50 · JACK · J43 DONE — forge round 2 read: P2 and P6 climb over K1
+- r2 chain 9→10 `CHAIN DONE`: all 10 units home. Structure check as units 1–6: 30 cells × 300,000 decisions, rc 0, pin `8b56ee83` and spec sha on every unit, knobs identical per arm across seeds 1451–1455.
+- The forge's armed waiter read ONCE 15:35:50Z (`reads/read1.txt`). Ruler 0.239 ≥ 0.176 → judged. P2 (wipe at a death, never mid-life) 0.335 and P6 (fixed α 0.1) 0.330 CLIMB; C5 0.255 (cut), B+K1 0.239, P0 0.079, lr-0 twin 0.020. Per-seed swing ±0.2 — a filter, not a verdict.
+- Branch: P2, P6 entered as round 3 rung-M candidates (1M × 10) in FORGE_POOL.md; K1 keeps the seat; stage 2's B unchanged. Board append left to forge (scoreboard cannot yet take r2 JSON).
+- Mistake, disclosed: I ran `r2_read` by hand at 15:43 before reading the INBOX line forbidding it. Same files, pure function, identical output — kept as DUPLICATE, not a second look. Read INBOX before acting on an order another lane shares.
+- Other chains unchanged: J31 round 2 out (no LOST/ERROR), J45 timing kernel out, J37 twin queued, walk video out.
+- Served: 3 (a gentler keep raced against K1 and the result goes forward to a larger rung instead of an argument), 4 (ruler first, twin at 0.02, the read taken once).
