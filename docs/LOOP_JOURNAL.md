@@ -5151,3 +5151,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Harvested `jack-cpu-1796585030` (pin `72761c9e`, lean update `f8a7bec6`): 10.18 / 10.36 / 10.00 dec/s, wall ×0.854–0.867 of `eaa4acaf`'s; all lives in all three cells compare equal to the pre-lean receipt — bit-equal on Kaggle, not only on the box.
 - Price for a stamp: 27.8–37.0 kernel-h a 3-life unit, look 1 93–123, all 21 **194–259** (was 224–299; box inference 187–250 — the measurement is ~4 % dearer than the guess). Sheet S17 + (f) rewritten; (f)'s wrong "0.09 s outside the update" line marked corrected.
 - Served: 4 (an inferred saving measured before quoting it), 6 (≈ 30–40 free kernel-h saved on the race's dearest arm).
+
+## 2026-12-06 20:35 · JACK · J31 waiting slot → B's segment cap measured tight
+- Kaggle 20:23Z: B round 2 ×3 and A's twin `jack-ladder-1796536805` RUNNING; chain logs no CHAIN/LOST/ERROR. Nothing home to read.
+- Read round 1's segment files (apparatus only, no meal/late field looked at): seg 0 wall 7.0–7.2 h, 340k–460k decisions a cell = 13.49–17.73 dec/s, below S10's 17.8–19.2 (20k cells, early lives).
+- So every unit needs all 3 segments `r1_run.MAX_SEGMENTS` allows (S10/J31 planned 2); s3003 reaches 1M by one 20k chunk (3 × 340k); a cell cut at seg 2 assembles not-whole, and the J38 relaunch hits the same cap. Chains ≈ 67 h + queue, not 47 (look 1 ≈ Tue 04:00Z).
+- Changed nothing running. INBOX QUESTION (cap 4 for stage2, controllers restarted after seg 1 / leave 3); seg 1 home ≈ 21:40Z is the next slot's check.
+- Served: 4 (a VOID foreseen and measured before it happens, not filed after), 6 (a relaunched 1M unit is ≈ 22 free kernel-h).
