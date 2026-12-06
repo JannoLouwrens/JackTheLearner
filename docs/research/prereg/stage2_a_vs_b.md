@@ -1,6 +1,17 @@
-# Pre-registration DRAFT — stage 2: brain A against brain B in his world (ORDERS Next-up 4)
+# Pre-registration — stage 2 (B's arms FROZEN 12-06, ruling 185; A, B-mem, battery DRAFT): brain A against brain B in his world (ORDERS Next-up 4)
 
-**Status: DRAFT, text only, binds nothing.** Written 2026-11-20 by a JACK slot
+**STATUS: FROZEN — B's ARMS ONLY — Director sitting 2026-12-06 06:55 UTC, ruling 185.** No stage-2 seed of any arm had run when this line was written.
+
+**What is frozen (and what a launch from this pin may run):** arm **S2-B** (brain B + K1, `ent_coef="auto"`, `terminal_obs="dying"`, world `s2`, eye `bins16` on the kind paint) on seeds **3001–3021**, 1,000,000 decisions a life-run, and the floor **S2-F-blind** on seeds **3001–3005** — nothing else. The ten lines of `stage2_freeze_sheet.md` that bind B are frozen at its defaults, as built in `j24_launch --variant stage2` and `experiments/stage2_read.py` at this commit:
+- S24 eye = bins16 (BY VERDICT: J30; J38 read NOT SHOWN for the challenger). S4 dark eye ρ = 1/500, D ∈ {8, 16, 32, 64}. S9 seeds 3001–3021, never lived. S20 + S11 floor = F-blind on 3001–3005, the only floor on B's chains. S10 timing measured 12-06 (15.6 kernel-h a unit).
+- S1 θ_late: late meals a life (lives starting ≥ 500k) against 2 × the F-blind mean. S18 looks: look 1 = seeds 3001–3010, look 2 = all 21. S19 test: permutation on per-run late meals a life, α 0.025 a look; Boschloo on eating counts printed beside, deciding nothing. S21 a run with no late life is refused by name. Gates 1 and 2, row 4 (K1), row 13 (the dark-eye floor), row 14 (n 21) as the sheet's "Answered".
+- Lost cells: one relaunch a unit; a seed not whole after it is VOID by name and the read states its n. A read happens ONCE per look.
+
+**What is RULED but NOT frozen (no seed of these may run from this pin):** brain A's arm — as reproduced (A2-off), n 21, T 1M, B's looks, equal n so the test above stands; if a later sitting cuts A's n the primary test is Welch t (ruling 187) — stamped by a sitting after A's pilot is read (gate 4, J37). B-mem — B-7d's shape (GRU, ratio 0.25, chunk 128 / burn-in 32) and the sheet's defaults S12–S17, S22 (ruling 188) — stamped after one timing kernel in his world (J45). The battery (S6, S8) — after it is priced (J46). Until those stamps, every `OPEN:` and DRAFT heading below that concerns A, B-mem or the battery stays a draft; every line below that concerns B is superseded by this block wherever they differ.
+
+**What B's half can and cannot say alone:** whether B clears its own bar (S1) in the race world, and B's per-run numbers for the A-against-B test. It names no brain. NOT_DISTINGUISHED is a possible verdict of the pair and the record predicts B ≥ A on visible food at 1M (§8); the battery and memory rows break a tie (ruling 137).
+
+**History (the draft this freeze stamps): DRAFT, text only, bound nothing until 12-06.** Written 2026-11-20 by a JACK slot
 (Kaggle 5/5, no order could launch). Revised 2026-11-28 13:15 (J31 (2)+(5): the race world's memory condition — a dark-eye probe with a keep-heading floor memoryless B must not beat; every OPEN listed with its one row). Revised 2026-11-28 (J31 (1)+(3): ruling 137's verdict clause written into the decision table — no seat on the visible-food race alone, the battery's memory and delayed-reward rows and B-mem read beside it; ruling 138's death observation written into the arms). Revised 2026-11-26 (J27: B = forge keep setting, B-mem arm, free-cloud cost table, OPEN rows; the Mac struck). Revised 2026-11-21 12:45 (ORDERS Next-up 1):
 ruling 65 written in (mark, gate, futility and decision table read the LATE
 half; "reached then lost" beside), ruling 68 written in (B's gate lists row 5
