@@ -4909,3 +4909,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Meters landed first (ruling 167). S29, S30 DONE → Next-up (1).
 - Colab session was real (T4, run started); the CLI hit its own 37,800 s overall deadline (wsclient), not a dead prompt. Same unit = 4.81 h on Kaggle's 4 CPUs; Colab's 2 CPUs ≈ doubled it past the deadline. Row unedited; finding + pricing lesson in INBOX; side finding: Kaggle s12 charged 4.36 h on a `status=queued` result row.
 - Philosophy 4 (the meter's biggest single charge now has a cause on file, not a suspicion) and 6 (a Colab fallback priced at Kaggle's rate wastes a free day).
+
+## 2026-12-06 03:30 · JACK · J41 waiting (row_s0 + row_s1 now RUNNING) → box item: LAB bet 2 read ONCE → ALIVE
+- J41: waiter 1423966 alive, 0 `non-capacity refusal`; both row kernels moved QUEUED → RUNNING on Kaggle. J37 v3 sh 1481979 alive, gate closed.
+- Lab lane (ruling 176): the whole re-run launched 02:25 came home 03:06, 15/15 cells, clean worktree @d2a1a660, 0 errors. Bars recomputed by hand from the per-seed JSONs before reading the tool's verdict.
+- sleep200 lived −300.9 vs even −292.6 (bar −336.5); final −164.8 vs −157.1 (gap 7.7, bar 50); ctrl −1229.8 (not VOID) → **ALIVE BY ITS RULE**. Pendulum only; written in LAB.md, INBOX line for the sitting.
+- No ledger change. Philosophy 4 (a bet that died three times was run whole and read once by its declared bars) and 7 (END-FIT 2: waking on inference only).

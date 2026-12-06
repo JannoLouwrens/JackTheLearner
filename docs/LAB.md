@@ -107,3 +107,12 @@ Folded 2026-11-12 23:40 (was 20 KB): full text of every entry is in git
   arms even / sleep200 / ctrl. Kill, declared before the run: sleep200 final
   worse than even's by > 50, or lived worse by > 15 %; VOID if ctrl lives
   above −1000. Prior: as above; Pendulum only, not his world.
+  **ALIVE BY ITS RULE** (12-06, read ONCE on the whole five; seeds 5–9,
+  `sleep_burst.py` @d2a1a660 from clean worktree, logs
+  `/data/jack-logs/lab/sleep_burst_bet2_whole/`, 15/15 cells 20k steps):
+  sleep200 lived −300.9 ± 14.2 vs even −292.6 ± 15.2 (bar −336.5, held by
+  35.6); final −164.8 ± 33.5 vs −157.1 ± 15.1 (gap 7.7, bar 50, held). Ctrl
+  −1229.8 (failed as required — not VOID). Updates 20,000 vs 19,900. The
+  earlier 3-seed partial (`sleep_burst_bet2/`) is not evidence and was not
+  read. Pendulum only: a night after every life costs B nothing awake HERE;
+  his world is untested. Philosophy 4, 7 (END-FIT 2: inference-only waking).
