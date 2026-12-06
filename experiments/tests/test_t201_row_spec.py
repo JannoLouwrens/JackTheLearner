@@ -55,3 +55,51 @@ def test_check_refuses_disagreeing_with_reader():
     m = {"sigma_advantage": 9.0, "all_seeds_beat_random": True, "outcome_by_reader": "FAIL"}
     with pytest.raises(RuntimeError):
         S._check(m, {"twin_clears": False})
+
+
+# --- ruling 186 wiring: `run T2.01` resolves to the frozen-row module, and a planted below-bar row
+# WRITES FAIL through run_spec (temp ledger, deps stubbed satisfied — the real ledger is never touched).
+
+def test_run_resolves_to_frozen_row_and_not_torch():
+    from experiments.protocol import module_path_for
+    from experiments.registry import BY_ID
+    p = module_path_for("T2.01", strict=True)
+    assert p.name == "t2_01_frozen_row.py"
+    assert BY_ID["T2.01"].depends_on == ["T1.14", "T0.10"]
+    import experiments.tests.t2_01_frozen_row as W
+    assert W._check is S._check and W._experiment is S._experiment
+    assert set(W.IMPL_DEPS) == {"experiments/body/t201_row_spec.py", "experiments/body/t201_row_read.py"}
+
+
+def _run_into_temp_ledger(tmp_path, monkeypatch, scores, **kw):
+    from experiments.protocol import Ledger
+    import experiments.tests.t2_01_frozen_row as W
+    row = tmp_path / "row"
+    row.mkdir()
+    _plant(row, scores, **kw)
+    monkeypatch.setattr(R, "READ_DIR", row)
+    led = Ledger(tmp_path / "ledger.json")
+    monkeypatch.setattr(led, "unsatisfied", lambda spec: [])
+    return W.run(ledger=led)
+
+
+def test_below_bar_row_writes_fail(tmp_path, monkeypatch):
+    res = _run_into_temp_ledger(tmp_path, monkeypatch, [92.0, 715.0, 790.0])
+    assert res.status is Status.FAIL and res.metrics["sigma_advantage"] < 5
+
+
+def test_above_bar_row_writes_pass(tmp_path, monkeypatch):
+    res = _run_into_temp_ledger(tmp_path, monkeypatch, [700.0, 750.0, 800.0])
+    assert res.status is Status.PASS
+
+
+def test_refuses_without_w1_reproduces(tmp_path, monkeypatch):
+    ka = tmp_path / "KA.md"
+    ka.write_text("## Row W-1 — the body's known-answer row: **FAILS TO REPRODUCE**\n")
+    monkeypatch.setattr(S, "KNOWN_ANSWERS", ka)
+    _plant(tmp_path, [700.0, 750.0, 800.0])
+    monkeypatch.setattr(R, "READ_DIR", tmp_path)
+    S._CACHE.clear()
+    with pytest.raises(S.W1NotReproduced):
+        S._experiment(0)
+    assert S._w1_reproduces() is False and S._w1_reproduces(S.KNOWN_ANSWERS) is False

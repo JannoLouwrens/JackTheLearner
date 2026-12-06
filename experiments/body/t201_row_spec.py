@@ -1,5 +1,6 @@
 """T2.01's spec implementation for the FROZEN row (`docs/research/prereg/t201_mjx.md`, `799ea9c0`) —
-a drop-in for `experiments/tests/t2_01_locomotion_vs_random.py`, NOT wired (12-05 20:50, J41 box item).
+WIRED 2026-12-06 (ruling 186) as `experiments/tests/t2_01_frozen_row.py`; it replaced the old torch
+`t2_01_locomotion_vs_random.py`, now `t201_torch_superseded.py` and unreachable from `run`.
 
 Why it exists: `experiments.run T2.01` is the only ledger writer and still trains the OLD torch
 Gym-Humanoid pipeline (~6 GPU-h, INBOX 12-05 19:30). Ruling 165 replaced that task with the w1_walker
@@ -24,11 +25,29 @@ class RowNotHome(RuntimeError):
     """A row session is not home (or not `check`ed whole). No verdict is recorded from a partial row."""
 
 
+class W1NotReproduced(RuntimeError):
+    """Ruling 186: the row stands on Row W-1 REPRODUCES (it replaced T2.00/T0.09 as the dependency).
+    Without that heading in KNOWN_ANSWERS.md the spec refuses — no verdict."""
+
+
+KNOWN_ANSWERS = Path(__file__).resolve().parents[2] / "docs" / "research" / "KNOWN_ANSWERS.md"
+
+
+def _w1_reproduces(path: Path | None = None) -> bool:
+    try:
+        text = (path or KNOWN_ANSWERS).read_text()
+    except OSError:
+        return False
+    return any(l.startswith("## Row W-1 ") and "**REPRODUCES**" in l for l in text.splitlines())
+
+
 _CACHE: dict = {}
 
 
 def _read(d: Path | None = None) -> dict:
     if not _CACHE:
+        if not _w1_reproduces():
+            raise W1NotReproduced("no '## Row W-1 ... **REPRODUCES**' heading in %s" % KNOWN_ANSWERS)
         r = R.read(d or R.READ_DIR)
         if r["outcome"] == "INCOMPLETE":
             raise RowNotHome(r["why"])

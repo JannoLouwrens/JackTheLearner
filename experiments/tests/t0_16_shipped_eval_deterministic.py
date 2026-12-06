@@ -71,7 +71,7 @@ MAX_SHIPPED_DRIFT = 0.0     # bit-identity, not "small"
 MIN_CONTROL_DRIFT = 1e-3    # the pre-fix path must be visibly non-deterministic
 
 # The kernels whose evaluation path produces a number the ladder records.
-LOCOMOTION_KERNELS = ["t2_01_locomotion_vs_random", "t2_02_mlp_showdown"]
+LOCOMOTION_KERNELS = ["t201_torch_superseded", "t2_02_mlp_showdown"]
 
 # Verbatim from T2.01 v4 (commit 10e3aef), the body that ran on every recorded
 # locomotion result. Kept here as the known-positive fixture: if this stops
@@ -270,7 +270,7 @@ def _experiment(seed: int) -> dict:
         raw_forward += int(_calls_attr(src, "model"))
 
     # The runtime probe runs the source T2.01 actually ships.
-    shipped = src_ok.get("t2_01_locomotion_vs_random", PREFIX_EVAL_BODY)
+    shipped = src_ok.get("t201_torch_superseded", PREFIX_EVAL_BODY)
     tp, m = _harness(seed, shipped)
 
     # Separate, ungated finding, measured against the CLASS method (the probe

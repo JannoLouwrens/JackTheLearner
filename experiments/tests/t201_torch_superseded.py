@@ -1,4 +1,9 @@
-"""T2.01 — the trained policy must beat random actions by more than luck.
+"""SUPERSEDED (ruling 186, 2026-12-06) — the OLD torch Gym-Humanoid T2.01 pipeline, kept, renamed, and
+UNREACHABLE from `experiments.run` (its name no longer matches `t2_01_*`). T2.01 is now implemented by
+`t2_01_frozen_row.py`, which reads the FROZEN Playground HumanoidWalk row (`prereg/t201_mjx.md`).
+Kept because T0.16 scans this module's shipped JOB string, and as the record of what v1-v4 ran.
+
+T2.01 (old) — the trained policy must beat random actions by more than luck.
 
 This is the first spec in the ladder whose passing run produces a Jack worth
 keeping: a policy that moves the humanoid better than noise does. Everything
