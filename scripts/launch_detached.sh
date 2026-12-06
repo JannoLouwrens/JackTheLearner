@@ -23,8 +23,7 @@ export JACK_REPO="$REPO"
 [ $# -ge 2 ] || { echo "usage: launch_detached.sh LOGFILE CMD [ARGS...]" >&2; exit 2; }
 LOG=$1; shift
 cd "$REPO" || { echo "REFUSED: cannot cd $REPO" >&2; exit 2; }
-: > "$LOG" || { echo "REFUSED: cannot write $LOG" >&2; exit 2; }
-echo "LAUNCH $(date -u +%FT%TZ) cwd=$REPO cmd: $*" >> "$LOG"
+touch "$LOG" 2>/dev/null || { echo "REFUSED: cannot write $LOG" >&2; exit 2; }
 # ADMIT, THEN METER (T0.34): the day's CPU ledger refuses a new launch from an
 # exhausted/overloaded day or full seats (fails closed); once admitted the
 # wrapper bills wall per heartbeat, marking overruns, never killing. The
@@ -42,6 +41,12 @@ admit_msg=$("$PYBIN" -m experiments.cpu_budget admit "$LABEL" "${JACK_DETACHED_E
     echo "REFUSED by the CPU day budget (T0.34): $admit_msg" >&2
     exit 3
 }
+# The log is truncated only AFTER admission (a refused relaunch must not wipe
+# the last run's log), and the admission line is its 2nd line — the durable
+# receipt S31 asks for (it was stdout-only, so no launch could be audited).
+echo "LAUNCH $(date -u +%FT%TZ) cwd=$REPO cmd: $*" > "$LOG"
+echo "ADMIT $admit_msg (label $LABEL)" >> "$LOG"
+hdr=$(wc -c < "$LOG")
 # env -u: the session's iteration deadline must not bind a setsid child.
 # JACK_DETACHED_LANE marks every spend launched here as detached (visibility
 # only; the run.py lane guard cannot see past `cpu_budget wrap`).
@@ -63,7 +68,7 @@ if [ -z "$alive" ]; then
     tail -20 "$LOG" >&2
     exit 1
 fi
-if [ "$bytes" -le 80 ]; then
+if [ "$bytes" -le "$hdr" ]; then
     # only the header (or nothing): the payload has not written a byte.
     # Alive-but-silent is not proof of death, but it is not proof of life
     # either — warn, do not fail; the caller owns the follow-up check.

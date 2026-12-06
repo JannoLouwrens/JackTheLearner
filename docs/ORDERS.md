@@ -323,11 +323,11 @@ PASS) gains the clause "a job declaring no-failover never runs on a second
 backend", with its own must-fail control (the pre-fix `gpu.py` path).
 serves: standing objective 3 · philosophy 5, 6.
 **done when:** the three tests pass and the next waiter launch quotes its admission line.
-state: 12-06 (SYSTEM) 08da3b61 — all three built, tests green, 4 + 1 mutants red. Waiter use:
-`JACK_WATCHER=gpu JACK_DETACHED_EST_S=0 JACK_NO_FAILOVER=1 launch_detached.sh …`; script
-sources `scripts/lib_procwatch.sh`, defines `kcall`, calls `waiter_seat NAME DIR ARGS`.
-Kill = > 300 CPU-s AND > 0.10 cores average — RULED 193 (09:55): the rate clause stands, no further edit. T0.11 + T0.34 stale
-(edited, not re-run). Open: "done when" waits for the next waiter launch's admission line.
+state: 12-06 (SYSTEM) 08da3b61 — all three built, tests green, 4 + 1 mutants red; kill rate clause RULED 193. Waiter use:
+`JACK_WATCHER=gpu JACK_DETACHED_EST_S=0 JACK_NO_FAILOVER=1 launch_detached.sh …`. T0.11 + T0.34 stale (edited, not re-run).
+state: 21:10 (SYSTEM) "done when" was uncheckable: the admission line went to stdout only (r2_waiter, j45 waiter since 09:20: neither log holds it).
+Now line 2 of every launch log is `ADMIT <msg>`, and a REFUSED launch no longer wipes the previous log (it truncated before admit);
+test_launch_detached_repo (c)(d) pass, both FAIL on the old script. next: first waiter log whose line 2 reads `admitted as … waiter` → DONE.
 
 ### S32 — Disk: `/data` is 2 GB above its floor and stage 2 is about to land 9 units of raw lives
 part: (machine — card line 6) · stage: — · step: —

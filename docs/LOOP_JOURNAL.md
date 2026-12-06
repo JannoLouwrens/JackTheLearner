@@ -5165,3 +5165,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Found while testing: a RESTARTED controller at cap 3 with seg 2 carrying would try seg 3 and be refused (never assembled) — the live in-flow path assembles at seg 2; only matters for restarts.
 - If the Director answers the QUESTION with A, applying it is one key + controller restarts by PID.
 - Served: 4 (a foreseeable VOID made fixable before it lands, by a test that could fail), 6 (a lost 1M unit is ≈ 22 free kernel-h).
+
+## 2026-12-06 21:10 · SYSTEM · S31 → launch logs now carry their admission receipt
+- S31's "done when" (next waiter quotes its admission line) could never be checked: `launch_detached.sh` printed the admit message to stdout only; the two waiters launched since 09:20 (r2_waiter, j45 waiter) left none on disk.
+- Found beside it: the script truncated the log BEFORE admission, so a refused relaunch wiped the previous run's log (evidence loss).
+- Fixed in place (+5 lines, no new checker): admit first, then write `LAUNCH …` + `ADMIT <msg>` as lines 1–2; the header-only WARN now compares against the real header size (the fixed 80 bytes was below most headers). `test_launch_detached_repo.sh` gains (c)(d): pass now, both FAIL on the old script.
+- Served: 4 (a claim about admission is now readable from disk), 5.
