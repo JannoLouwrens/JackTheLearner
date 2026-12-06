@@ -4945,3 +4945,8 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - J31 box item (`03757778`): RESEARCH §8 offered "Welch or permutation-of-Welch" for an A with fewer runs than B. Measured (`stage2_read --typeI 2000`, true null, α 0.025): 5 v 21 sd 3:1 perm 0.152, perm-of-Welch 0.099, Welch 0.029; 10 v 21 0.086 / 0.057 / 0.025; equal n all ≈ 0.025–0.032. Reader now reads unequal n only under Welch; default unchanged; tests 7/7; freeze sheet row S2-test; INBOX line.
 - Pre-existing: `tests/test_j24_launch.py` dies at import on py3.9 (INBOX).
 - No ledger change. Philosophy 4 (a test that could falsely crown a brain 4–6× too often is not a test that could have failed honestly) and 3 (A vs B raced with a valid ruler).
+
+## 2026-12-06 05:40 · JACK · J41/J37 waiting on Kaggle; box list exhausted — a false alarm retracted
+- J41: row waiter 1423966 alive, no `non-capacity refusal`; Kaggle row_s2 `-1796530145` QUEUED since 04:09Z, lr0_s0 `-1796530927` RUNNING. J37: v4 sh 1715231 alive, twin try 6 refused by the 2-GPU cap (a wait, ruling 184).
+- Box item: re-checked the prior slot's "pre-existing" `test_j24_launch.py` crash. It is the wrong venv, not a bug: the `float | None` annotation has been in `j24_chain.py` since `ac55fe79` and chain tests run under jack-std (py 3.12) — ALL PASS there today, incl. the stage2 / stage2mem / r2 launch variants the sitting may fire. INBOX corrected so nobody "fixes" it mid-flight.
+- No ledger change. Philosophy 4 (a reported failure checked before it is believed — the stage-2 launcher is sound for today's freeze); line 5 only weakly — the J31 → J43 box list is still exhausted (INBOX 22:50).
