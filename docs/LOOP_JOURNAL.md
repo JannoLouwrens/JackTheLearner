@@ -5190,3 +5190,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - `a_pilot_read --accept-lost s4102` ONCE: s4101 8.0 late meals a life, twin 1.26 → ruling 182 "one seed — S2 not answered; s4101 eats late"; not VOID. B+K1 at 300k: 13.5 beside.
 - Written into `a_pilot_s2.md` READ + INBOX first line; gate 4 (A's stamp) is the sitting's.
 - Served: 3 (A has now lived in his world before the race chooses), 4 (a twin that could have eaten like the learner did not).
+
+## 2026-12-06 22:50 · JACK · J31 waiting slot → reader gap for a VOID seed found
+- Meters landed first. Kaggle 22:40Z: all three B chains' seg 2 RUNNING; no CHAIN/LOST/ERROR. Every other JACK order DONE; Next-up 1 closed (194), 2–3 done, 4 priced.
+- Box item (J31): `stage2_read._check` refuses any `complete: false` run, and the order's branch ("a cell not whole after its relaunch → VOID by name, the read says n") has no path in the reader. B s3003 / F-blind s3003 may land not whole ≈ 05:00Z → look 1 would refuse, not read.
+- Not built (27-min slot); exact spec in J31's next line + INBOX. Must be built and tested before any cell is read.
+- Served: 4 (a VOID seed named and counted, not silently blocking or silently dropped).
