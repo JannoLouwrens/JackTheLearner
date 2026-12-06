@@ -1,35 +1,102 @@
-# OUTSIDER — 2026-12-02 (cold read, 40 min; the off-limits pages were not read)
+# OUTSIDER — 2026-12-06 (cold read, 40 minutes)
 
 ## 1. The one thing most likely wrong
 
-**The living brain's harness can't remember a meal long enough to learn from it, so the races run on it ruled out learners for a reason that may lie in the harness.** CHAMPIONS END-FIT names `wm-latent` on the survival stack as today's living brain. In `experiments/survival.py`:
+**The stage-2 race picks his brain on a task that is already solved, through an
+eye that already did the perceiving. So it cannot tell the two brains apart on
+anything the finished Jack needs.**
 
-- `:63` `GAMMA = 0.95` gives a horizon of 1/(1−γ) = 20 decisions, which is 4 s. FORAGER_RACE step 3: random ate 22–27 floor meals in 60 lives of about 290 s each, so a meal comes about once every **3,500 decisions**. At that spacing a meal is discounted by 0.95^3500 ≈ 0. The movement drain, by contrast, is charged on every decision (`drives.py:382`, drain up to 3× basal).
-- `:68` `REPLAY_CAP = 256`. The comment says it was "kept so the timed shape holds", so it is a timing-test artifact, not a learning choice. With `LC_BATCH = 16` (`cores.py:515`) and `train_ratio = 0.25` (`:146`), a meal's transition is drawn about **4 times** in expectation. Then it is gone, and ~875 updates follow on meal-free data before the next meal.
-- `:130` advantages are normalised over each 64-decision segment. In a segment with no meal, critic noise of size ~1e-5 is stretched to unit variance. AWR then weights it exp(z), about 11 for the best of 64 draws (`cores.py:560`). A real meal's z ≈ 7.9 is clipped at `AWR_WMAX = 20`. **So a meal counts at most about twice as much as the luckiest noise action.** DreamerV3 normalises returns by max(1, P95−P5) to stop exactly this.
-
-All three point toward lying still, and that is what was measured: every learner ate *half* what random ate (13–17 against 22–27 meals). The forager race's NONE CLEARS and the LC.09 arms it ruled out (wm-dyn, wm-efe, dreamer-xs) were decided on this harness. On a harness that drops the reward, those are **verdicts on the harness, not on the arms.** The SAC pilot that eats (pilot_b: γ 0.995, a 1M buffer, +100 per meal) fits this reading. The fault is the stack, not the idea of a home-made brain.
+- The race eye is `bins16` on `paint="kind"` (`jack_env.py:286-293`,
+  `fast_sim.py:258-266`). It is 5 hand-labelled channels (food, water, obstacle,
+  wall, panel) × 16 bearing bins, each holding "how close is the nearest thing of
+  this kind". That is a handed object detector, not vision. The record shows the
+  labels carry the skill: the shuffled-bins twin starves at 1.0 meals a life,
+  while the plain rule forager on the same eye gets 29.4 (prereg l.104).
+- The task is at its ceiling. B with resets eats **3.40** late meals per 1,000
+  decisions (PROGRESS, eye race). The hand-written forager on that same eye eats
+  **3.27** (prereg l.104). 20 of 20 runs clear the bar at 1.8× (33.20 against
+  18.17; prereg l.392). A can at best tie. The prereg says so itself (l.12): "the
+  record predicts B ≥ A on visible food at 1M".
+- It is priced as the largest spend in the project. A's arm costs **383–426
+  T4-hours, 12.8–14.2 weeks of the whole free GPU quota** (prereg l.321-323). It
+  competes with the walking body (M4) for the same GPU. The tie-break is the
+  battery, and INBOX 12-06 07:35 prices it at 3,080–3,430 T4-hours for A, so it
+  cannot be afforded either. The likely result is NOT_DISTINGUISHED with no way
+  to break the tie, a quarter of a year from now.
+- The record says where world models earn their seat: raw high-dimensional input
+  (Atari pixels), memory, and long credit. On low-dimensional, pre-digested state
+  inputs, MR.Q (Fujimoto et al., ICLR 2025, arXiv 2501.16142) and BRO/SimBa match
+  or beat DreamerV3 with far less compute. The race world removes exactly the
+  conditions in which A could win. It also removes three things END-FIT needs:
+  learned perception, a sense added later, and words grounded in what he sees.
 
 ## 2. Is the first job the right job?
 
-Partly. Reading sealed results honestly is right. The wrong part is choosing the brain (A against B, a verdict "Jan–Feb 2027") at **28 decisions/s** in a 40-substep RK4 world, with 2–3 seeds a cell. The record's homeostatic forager (Yoshida et al. 2024, Neural Networks 177:106379; PRIORS §13) took **150M steps** at γ 0.99. Jack's budgets are 40k to 1M. A strong group would spend this week on throughput: a JAX twin of the foraging task (same rays, needs, food constants and respawns) on the free T4, then race brains on 10–100M decisions × 10 seeds there, and use MuJoCo only to confirm winners. The seat decided on one seed (POLICY_LOSS_RACE: tanh-awr beats awr on s152 alone) is a symptom of a starved sample budget.
+Partly. Stage 1 (reproduce, then judge) is what a strong group does. But a strong
+group would not spend a quarter-year of GPU confirming a prediction its own
+prereg already writes down. They would let B's 21 CPU lives finish: they are
+cheap and set a floor. They would hold A's 1M arm. With the GPU saved they would
+answer two questions first:
 
-## 3. Three experiments
+1. Does anything eat when the eye is not handed the answer? Use `row128` with
+   `paint="geom"`, or the kind channels kept away from the policy.
+2. Does the dark-eye memory condition separate the brains at all?
 
-**E1. Harness repair, same arm** (≈ 0.5M decisions, ≈ 5 CPU-h, one Kaggle session with 6 cells in parallel). `wm-latent`, 60 lives, seeds 153/154/155, two arms. *As-is* against *patched*: γ 0.995, a ring of 50k, advantages normalised over the batch with a max(1, ·) floor. Nothing else changes. Control: the random floor. **Predict:** patched eats at least as much as random on ≥ 2 of 3 seeds; as-is repeats 13–17. If patched beats random: re-open FORAGER_RACE's verdicts with the patched harness. If patched is still below random: I am wrong, and the deficit is in the representation (the J3 lead), not the harness.
+A brain choice made on a pre-segmented 80-float input has to be made again the
+day his eye becomes real.
 
-**E2. A JAX twin for brain screening** (about a day to build; then 1 T4-hour ≈ 1e8–1e9 decisions with PureJaxRL PPO over 1,024 copies). Cross-check it first: random's meal rate in the twin must match MuJoCo's 1 per ~3,500 decisions within 20%, or the twin is void. **Predict:** PPO-GRU at γ ≥ 0.99 forages within 10–50M decisions, and at γ 0.95 it never does. This changes stage 2. A and B, and every LC.09 arm, get pre-screened at 10 seeds for the cost of one MuJoCo cell.
+## 3. Three experiments I would run next
 
-**E3. Switch on the speed options already built** (≈ 30k decisions, under 2 minutes on the box). `implicitfast` + `lazy_contact_audio` + `native_substep` against today's defaults (`jack_env.py:420-525`, all off by default), random policy, same seed. **Predict:** 3–10× the decisions/s. PRIORS §4 itself predicts 500–2,000/s. If the gain is ≥ 3× and the identity tests hold, make it the default for every new cell. Each later run then costs less than a third as much.
+**E1 — Find the real ceiling (about 3 CPU-hours).** Write a privileged planner
+that knows the true food positions and walks the shortest path, using the same
+body and motor. Run 3 seeds × 100k decisions. *Prediction:* ≤ 4.5 meals per 1k.
+B's 3.40 would then be within about 25% of the ceiling.
+*If so:* the race's primary measure is saturated. Write that down and drop A's
+1M arm, or rescope it.
+*If the ceiling is ≥ 2× B:* the task has headroom and the race can stand as
+priced.
 
-## 4. What the field knows that this code ignores
+**E2 — B without handed labels (3 seeds × 1M = 3M decisions, about 30 CPU-hours,
+3 kernels in parallel).** Run S2-B with `eye="row128"` and `paint="geom"`, which
+gives raw distance plus texture per ray. Keep the F-blind floor. *Prediction:* B
+falls toward blind (≤ 2× the 9.09 floor) on at least 2 of 3 seeds.
+*If it falls:* perception is the open problem. A's 300k pilot on the same eye
+(5.6–6.2 T4-h a life, already priced) becomes the race that can show a
+difference.
+*If B still eats:* the kind labels were not needed, so the race result
+generalises further than I think, and finding 1 is weaker.
 
-- **Return/advantage scale:** DreamerV3's percentile return normalisation with a max(1, ·) floor (Hafner 2023); PopArt (van Hasselt 2016). Do not normalise per segment.
-- **Rare-event replay:** prioritised experience replay (Schaul 2016). Large buffers are the default for SAC/DQN; 256 is not a replay buffer.
-- **Horizon matched to the task:** Yoshida 2024 used γ 0.99 and 150M steps; average-reward RL (Wan, Naik & Sutton 2021) suits one endless life better than γ < 1.
-- **Throughput as method:** PureJaxRL (Lu 2022), Craftax (Matthews 2024), XLand-MiniGrid (Nikulin 2024). These are tools for screening; none of them goes inside him.
-- **Keep learning:** continual backprop / L2 (Dohare 2024, Nature) is in PRIORS §20. Race it in the twin at 100M, where loss of plasticity actually shows.
+**E3 — Teacher-only labels (3 seeds × 1M, about 30 CPU-hours).** Asymmetric
+actor-critic: the critic gets the `bins16` kind channels and the actor gets only
+`row128`/geom. *Prediction:* it eats between E2 and S2-B. This keeps rule 2: the
+labels stand around him as a teacher and are never inside him.
+*If it works:* the handed eye can leave his body without losing the meals, and
+the world becomes the teacher the philosophy asks for.
+
+## 4. What the field already knows that this code ignores
+
+- **Asymmetric actor-critic / privileged teacher** (Pinto et al. 2017, arXiv
+  1710.06542; "Learning by Cheating", Chen et al. 2019). Privileged state trains
+  the critic or a teacher, and the deployed policy sees only raw senses. This is
+  rule 2 in algorithm form. Today the privileged labels sit inside his eye
+  instead.
+- **Self-supervised auxiliary losses for learned perception in model-free RL**:
+  SPR (Schwarzer et al. 2021), CURL (Laskin et al. 2020), and MR.Q's
+  model-based representation with a model-free head (2501.16142). This is a
+  third arm between A and B, priced like B. On the record it is the strongest
+  general continuous-control method.
+- **Craftax / Crafter** (Matthews et al. 2024; Hafner 2021) are the field's
+  standard needs-and-survival worlds with long chains: food, water, sleep,
+  crafting. Published A and B numbers exist there, on a CPU-runnable JAX
+  simulator. A brain choice read across those achievements would cover the
+  "chains with a late payoff" END-FIT row, which the eating race does not touch.
+- The living stack still discounts at `survival.py:63` GAMMA 0.95 (about 20
+  decisions). The tree → fire chain needs hundreds. This is noted for stage 3,
+  so the old LF.04 numbers are not carried forward as evidence about him.
 
 ## 5. What they are doing right
 
-Readers are sealed before results exist, every claim has a control that must fail, and the reasons for failures are written down (LF_04_FAIL §2 says plainly what a pass needs). The research pages are unusually honest about what was "not verified". That is why the arithmetic above can be checked against their own numbers.
+Controls that must fail (blind twin, shuffled bins, never-trains twin), rules
+frozen before the data, and reproducing published numbers before trusting a
+learner. This is rarer and more valuable than any architecture choice, and it
+is why the numbers above can be trusted enough to argue from.
