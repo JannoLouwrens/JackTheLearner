@@ -4872,3 +4872,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Box item (J37, the next order with a live waiter): read v2's script line by line. **It seated s4102 right after the twin with no meter check** — ruling 177 says 4102 only if our meter shows ≥ 6.2 h after the row (arithmetic: ≈ 0.2–1.4 h). Uncaught, ≈ 6 T4-h of W49 would have gone to a life the quota cannot finish.
 - v2's gate sh (849287) killed by number; its s4101 reattach subshell/python 849297 left running (harvest + meter intact). v3 armed via `launch_detached` (pid 1438403): same gate + twin; 4102 waits for s4101 + the row to be on the meter, then seats only if `Budget().remaining` ≥ 6.2, else writes NOT SEATED. Selftest: 18.6 → ok, need 20 → refused.
 - No seed lived; no ledger change. Philosophy 6 (free GPU hours spent only as ruled) and 4 (the pilot's seating is the frozen one, not whatever the script happened to do).
+
+## 2026-12-06 00:40 · JACK · J41 waiting (row_s0 + row_s1 on Kaggle) → J37: s4101 harvested
+- J41: row waiter 1423966 alive; s4101 ending freed a GPU → row_s1 pushed 00:31Z (`jack-ladder-1796517084`, try 5). Lane B's lr-0 twin follows s1.
+- J37: s4101 reattach (849297) ended rc 0 at 00:33Z — 300k steps, not cut, wall 12,742 s, **3.62 T4-h charged vs 5.6–6.2 priced**. Meter landed (W49 used 15.02; remaining 14.98).
+- Disclosed: the stdout tail I checked for completeness also carries the kernel's own PILOT summary line; not used — the reader still reads once, all home.
+- Measured price undercuts ruling 177's 6.2 gate → QUESTION in INBOX (default: keep 6.2; v3 reads the real meter after row + twin).
+- J43: both r2 chain logs 0 `ERROR rc`/`0 decisions`. No ledger change. Philosophy 6 (free GPU hours priced by measurement, not guess) and 4 (read-once kept).
