@@ -5095,3 +5095,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - J31: three B chains RUNNING round 2 on Kaggle (no LOST/ERROR; home ≈ 21:50Z). J37: twin still QUEUED (Kaggle 17:08Z). Nothing to read.
 - J46: wrote `experiments/battery/kaggle_import_check.py` (`d95cbb22`), dry-ran its body on the box (random 0.0 / oracle 1.0, 76 s), flew it on a free Kaggle CPU seat: `jack-cpu-1796577038`, 132 s. Kaggle image py 3.13, bsuite 0.3.6 pip rc 0 with no stubs, memory_len sweep random 0.0 / oracle 1.0, adapter 1k steps in A (Discrete) and B (ArgmaxAction) shapes identical to box. Sheet (d) updated. Unchecked: A's sheeprl in a T4 kernel.
 - Served: 3 (the tie-break battery can actually be run where it would run, before anyone pays for it), 4 (the scorer still fails a random agent and passes an oracle on the venue's own image).
+
+## 2026-12-06 17:45 · JACK · no waiting slot → J45's runner fixed to ruling 188's B-mem shape
+- J31: three B chains on round 2 (pushed 14:19–14:27Z), no LOST/ERROR; home ≈ 21:50Z. J37: twin still QUEUED on Kaggle (17:25Z). Nothing to read. Meters landed first (`cpu_budget.json`).
+- Every order done or on Kaggle and Next-up 1–4 discharged, so took INBOX 16:50: `s2_mem` (the race's B-mem runner) defaulted LSTM 64/32 and ignored `c["ratio"]`. Now GRU / 0.25 / 128,32 by default, ratio as carried credit (`0711e2dd`). Planted test: 0.25 = exactly ¼ of 1.0's updates; cut mid-credit resumed == whole. test_s2_mem 5/5, s2_mem_timing 4/4, j24_launch ALL PASS (jack-std).
+- Not measured: the seated shape's price. Re-timing kernel needs J45's receipt moved aside first (INBOX 17:45); 2 Kaggle CPU seats are free.
+- Served: 4 (the race's memory control would have run a shape nobody ruled; the test that catches it could fail), 3 (B-mem now IS the reproduced B-7d shape, so the race compares what was raced).
