@@ -5208,3 +5208,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Planted: whole / absent / unrelaunched / off-look / A-arm voids refused; B s3003 void → n 9; floor void → bar from 4. Mutants (skipped check, MIN_FLOOR 3) caught. 8/9 (the red one is pre-existing, INBOX 19:45).
 - Found: stage 2 has NO relaunch path (`RELAUNCH` empty for s2, `export_s2` never writes `relaunch_of`) → a not-whole s3003 is refused until one is built; next step in J31 state.
 - Served: 4 (a seed can be dropped only by name, after its one relaunch — never cherry-picked).
+
+## 2026-12-06 23:55 · JACK · J31 waiting slot → export half of the stage-2 relaunch
+- Chains untouched: seg 1 home ×3, seg 2 in flight (due ≈ 05:00Z); no CHAIN/LOST/ERROR in the logs.
+- Built (`ffba70a5`): `S2_RELAUNCH` table (empty) → `export_s2` holds a named not-whole cell until its relaunch is home, writes it once with `relaunch_of` — the field `stage2_read --void` requires. Planted test PASS (wait / write once / not-whole relaunch stays not whole / no entry → no relaunch_of); race relaunch + 5 stage2 tests still PASS.
+- Not built: the kernel half. A from-scratch relaunch of a cap-cut cell is cut again (needs 3 segments); from-carry is effectively cap 4. QUESTION in INBOX.
+- Served: 4 (a seed may be dropped only after its one relaunch, by name; and a relaunch that cannot succeed is flagged before it burns ~22 kernel-hours), 6.
