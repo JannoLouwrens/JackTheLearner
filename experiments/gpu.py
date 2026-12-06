@@ -1537,6 +1537,11 @@ def last_submission(log: Optional[Path] = None) -> Optional[dict]:
     return recs[-1] if recs else None
 
 
+def no_failover() -> bool:
+    """`JACK_NO_FAILOVER=1`: submit() tries `prefer` only (T0.11's clause)."""
+    return os.environ.get("JACK_NO_FAILOVER", "").strip() == "1"
+
+
 def submit(script: Path, prefer: str = "colab", est_hours: float = 0.1,
            gpu: str = "T4", timeout_s: int = 900,
            fetch: Optional[list[str]] = None,
@@ -1573,6 +1578,11 @@ def submit(script: Path, prefer: str = "colab", est_hours: float = 0.1,
         # free one, and returning a DIFFERENT run's numbers if it succeeded.
         # Colab burned 0.99 h on exactly this shape of waste on 2026-08-11.
         order = ["kaggle"]
+    if no_failover():
+        # S31 (3), ruling 190: a seat frozen to one venue (a_pilot_s2.md's
+        # "Kaggle T4") was nearly filled by Colab; the waiter says so and we
+        # never try a second backend.
+        order = order[:1]
 
     head = _head_sha()
     for backend in order:

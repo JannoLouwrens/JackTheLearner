@@ -161,11 +161,13 @@ LADDER: list[Spec] = [
          depends_on=["T0.03"]),
 
     Spec("T0.11", 0, "Backend failover",
-         hypothesis="If Colab refuses a GPU, the job runs on Kaggle unmodified.",
-         falsified_by="A job that needs editing to switch backend.",
+         hypothesis="If Colab refuses a GPU, the job runs on Kaggle unmodified; "
+                    "a job declaring no-failover never runs on a second backend.",
+         falsified_by="A job that needs editing to switch backend; a "
+                      "JACK_NO_FAILOVER=1 job that reaches Colab.",
          null_baseline="n/a", metric="failover_ok", budget=Budget.GPU_SHORT,
          depends_on=["T0.09", "T0.10"],
-         control="BOTH backends made impossible: submit() must report failure. A failover mechanism that reports success when there is nowhere to fail over to is reporting on itself, not on the backends.",
+         control="BOTH backends made impossible: submit() must report failure. A failover mechanism that reports success when there is nowhere to fail over to is reporting on itself, not on the backends. And the pre-fix path (no_failover forced False) must reach Colab for a no-failover job, or the probe is blind (S31, ruling 190).",
          notes="One job spec, two executors. The 30 free Kaggle hrs/week are the "
                "scarce resource; Colab absorbs the short jobs. "
                "STRENGTHENED 2026-08-05: the original passed by checking a job RUNS "

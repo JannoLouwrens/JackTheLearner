@@ -393,6 +393,24 @@ sleep 0.3
 chk "a leak that has EXITED is no longer reported" \
     "$(BEF=$(printf '%s\n' "$BEFORE" | grep -vxF "$KEY"); proc_leaks "$BEF" say; printf '%s' "$LOGLINE" | grep -c "PROCESS $VENV_PID:")" 0
 
+# waiter_seat (S31 (2)): a REFUSED push's line carries `rc=0` — it must seat
+# nothing and retry; a pushed-then-failed try is lost, not re-bought.
+WD=$(mktemp -d); WAITER_NAP=0
+kcall() { t=$(( $(cat "$WD/n" 2>/dev/null || echo 0) + 1 )); echo $t > "$WD/n"
+  case "$PLANT.$t" in
+    refused.1) echo "kaggle push u/k: rc=0 Kernel push error: Maximum batch GPU session count of 2 reached."; return 1;;
+    refused.2) echo "kaggle push u/k: rc=0 Kernel version 1 successfully pushed."; return 0;;
+    failed.*)  echo "kaggle push u/k: rc=0 Kernel version 1 successfully pushed."; return 1;;
+    *)         echo "kaggle push u/k: rc=1 401 Unauthorized"; return 1;;
+  esac; }
+seat_plant() { PLANT=$1; rm -f "$WD/n"; waiter_seat x "$WD" >/dev/null; echo "$?/$(cat "$WD/n")"; }
+chk "waiter_seat: a refused push (rc=0 line) seats nothing, retries" "$(seat_plant refused)" "0/2"
+chk "waiter_seat: pushed then failed is lost, not re-bought" "$(seat_plant failed)" "1/1"
+chk "waiter_seat: a non-capacity refusal stops the lane" "$(seat_plant other)" "9/1"
+chk "waiter_seat: past WAITER_STOP launches nothing" \
+    "$(WAITER_STOP=1 waiter_seat x "$WD" >/dev/null; echo $?)" 2
+rm -rf "$WD"
+
 echo
 if [ "$FAIL" -eq 0 ]; then echo "ALL GREEN"; else echo "$FAIL FAILURE(S)"; fi
 exit $((FAIL > 0))

@@ -480,12 +480,36 @@ def detached_jobs() -> tuple:
     return len(wraps) - sum(pollers.values()), pollers, young
 
 
+# Ruling 190 (S31 (1)): a declared poll-and-sleep waiter (JACK_WATCHER set AND
+# JACK_DETACHED_EST_S explicitly ≤ WAITER_EST_MAX_S) is admitted past the day
+# caps — 12-05 a ≈ 0-CPU Kaggle waiter sat 6.5 h behind 43,969 > 34,560 s. Its
+# real CPU is still billed; `wrap` kills it by number once it has burned more
+# than WAITER_KILL_CPU_S AND averaged over IDLE_CORES_BILL cores (i.e. it is
+# not polling). The rate clause: real waiters burn 70–110 CPU-s/h (12-06), so
+# a bare 300 CPU-s would kill a 4-h waiter (INBOX question to the Director).
+WAITER_EST_MAX_S = 60.0
+WAITER_KILL_CPU_S = float(os.environ.get("JACK_WAITER_KILL_CPU_S", 300.0))  # tests shorten
+
+
+def is_waiter(watcher, est) -> bool:
+    """`est` is the RAW declaration (None = undeclared, never a waiter)."""
+    try:
+        return watcher in POLLER_KINDS and float(est) <= WAITER_EST_MAX_S
+    except (TypeError, ValueError):
+        return False
+
+
+def waiter_overspent(cpu_s: float, age_s: float) -> bool:
+    return cpu_s > max(WAITER_KILL_CPU_S, IDLE_CORES_BILL * age_s)
+
+
 def admit_detached(label: str, *, path: Path | None = None,
                    loadavg: float | None = None, est_s: float = 0.0,
                    alive: int | None = None,
                    pollers: dict | None = None,
                    watcher: str | None = None,
-                   seat: bool = True) -> CpuDecision:
+                   seat: bool = True,
+                   waiter_est: str | None = None) -> CpuDecision:
     """Admit or refuse a detached launch BEFORE setsid. The gate asks whether
     TODAY has headroom, the detached share (`DETACHED_DAY_CAP_S`, plus the
     caller's optional estimate) and the concurrency cap have room, and the
@@ -510,6 +534,14 @@ def admit_detached(label: str, *, path: Path | None = None,
                            f"detached cap: {pollers.get(watcher, 0)} "
                            f"{watcher} pollers waiting (max "
                            f"{DETACHED_MAX_POLLERS} per kind, ruling 5)")
+    if waiter_est is None:
+        waiter_est = os.environ.get("JACK_DETACHED_EST_S")
+    if is_waiter(watcher, waiter_est):
+        return CpuDecision(True, 0.0, CpuBudget(path).remaining_s(), load,
+                           f"admitted as {watcher} waiter past the day cap "
+                           f"(declared est {waiter_est}s ≤ {WAITER_EST_MAX_S:.0f}s, "
+                           f"ruling 190; killed past {WAITER_KILL_CPU_S:.0f} "
+                           f"CPU-s; label {label})")
     det = detached_used_s(path)
     if label.startswith("detached:") and det + est_s > DETACHED_DAY_CAP_S:
         return CpuDecision(False, est_s, 0.0, load,
@@ -561,6 +593,22 @@ def _cpu_delta_s(prev: dict, cur: dict) -> float:
     return sum(max(0, v - prev.get(p, 0)) for p, v in cur.items()) / tick
 
 
+def _descendants(root: int) -> list:
+    """root and every live process below it (by /proc ppid), root first."""
+    kids = {}
+    for d in os.listdir("/proc"):
+        try:
+            raw = open(f"/proc/{d}/stat").read()
+            kids.setdefault(int(raw[raw.rindex(")") + 2:].split()[1]), []).append(int(d))
+        except (OSError, ValueError, IndexError):
+            continue
+    out, todo = [], [root]
+    while todo:
+        out.append(todo.pop())
+        todo.extend(kids.get(out[-1], []))
+    return out
+
+
 def _wrap(label: str, argv: list) -> int:
     """Run argv as a child, bill its wall clock every heartbeat, propagate
     its exit code. SIGTERM is forwarded so a polite kill of the wrapper
@@ -584,9 +632,13 @@ def _wrap(label: str, argv: list) -> int:
         return 127
     signal.signal(signal.SIGTERM, lambda s, f: proc.terminate())
     last, ticks = time.time(), _session_ticks()
+    waiter = owner and is_waiter(os.environ.get(ENV_WATCHER),
+                                 os.environ.get("JACK_DETACHED_EST_S"))
+    born, spent = last, 0.0
+    beat = min(_heartbeat_s(), 60.0) if waiter else _heartbeat_s()
     while True:
         try:
-            proc.wait(timeout=_heartbeat_s())
+            proc.wait(timeout=beat)
             done = True
         except subprocess.TimeoutExpired:
             done = False
@@ -594,6 +646,7 @@ def _wrap(label: str, argv: list) -> int:
         if owner and now > last:
             cur = _session_ticks()
             cpu = _cpu_delta_s(ticks, cur)
+            spent += cpu
             if cpu < IDLE_CORES_BILL * (now - last):
                 bill_interval(label, now - cpu, now)
             else:
@@ -601,6 +654,17 @@ def _wrap(label: str, argv: list) -> int:
             last, ticks = now, cur
         if done:
             return int(proc.returncode)
+        if waiter and waiter_overspent(spent, now - born):
+            for pid in _descendants(proc.pid):
+                try:
+                    os.kill(pid, signal.SIGKILL)
+                except OSError:
+                    pass
+            proc.wait()
+            print(f"WAITER KILLED (ruling 190): {label} measured {spent:.0f} "
+                  f"CPU-s in {now - born:.0f}s wall (> {WAITER_KILL_CPU_S:.0f} "
+                  f"and > {IDLE_CORES_BILL} cores) — not a waiter", flush=True)
+            return 137
 
 
 def _main(argv: list) -> int:

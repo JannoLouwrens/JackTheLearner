@@ -385,3 +385,26 @@ proc_memory_report() {
   fi
   return 0
 }
+
+# waiter_seat NAME LOGDIR [ARGS...] — the waiters' shared seat (S31 (2), ruling
+# 190). Calls the caller's `kcall ARGS` until it is home or lost; returns 0 done,
+# 1 pushed-then-failed (never re-bought), 9 non-capacity refusal, 2 past
+# $WAITER_STOP (epoch). Only `successfully pushed` seats a try: 12-06 v3's
+# `push .*rc=0` matched a REFUSED push's line and wrote a twin off unrun.
+# Retries only on a capacity refusal, every $WAITER_NAP s (default 300).
+waiter_seat() {
+    _wn=$1 _wd=$2; shift 2; _wt=0
+    while :; do
+        [ -n "${WAITER_STOP:-}" ] && [ "$(date +%s)" -gt "$WAITER_STOP" ] \
+            && { echo "$(date -u +%FT%TZ) $_wn past stop — unlaunched"; return 2; }
+        _wt=$((_wt + 1)); echo "$(date -u +%FT%TZ) $_wn try $_wt"
+        kcall "$@" > "$_wd/$_wn.try.log" 2>&1; _wr=$?
+        cat "$_wd/$_wn.try.log" >> "$_wd/$_wn.log"
+        [ $_wr -eq 0 ] && { echo "$(date -u +%FT%TZ) $_wn DONE rc=0"; return 0; }
+        grep -q "successfully pushed" "$_wd/$_wn.try.log" \
+            && { echo "$(date -u +%FT%TZ) $_wn pushed but failed rc=$_wr (not re-bought)"; return 1; }
+        grep -q "session count\|session busy" "$_wd/$_wn.try.log" \
+            || { echo "$(date -u +%FT%TZ) $_wn non-capacity refusal rc=$_wr — lane stops"; return 9; }
+        sleep "${WAITER_NAP:-300}"
+    done
+}

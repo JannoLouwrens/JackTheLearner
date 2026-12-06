@@ -102,6 +102,7 @@ from ..cpu_budget import (CPU_DAY_CEILING_S, DETACHED_DAY_CAP_S,
                           ENV_WRAPPED, HEARTBEAT_S, LOAD_CEILING, CpuBudget,
                           _loadavg, admit_detached, bill_interval,
                           is_poller, poller_kind)
+from .. import cpu_budget as cb
 from ..protocol import Ledger, Status, run_spec
 from ..registry import BY_ID
 
@@ -224,6 +225,19 @@ def _experiment(seed: int) -> dict:
                            loadavg=LOAD_CEILING + 1.0, alive=0)
         load_refused = (not d.admitted) and "load" in d.reason
 
+        # ruling 190 (S31 (1)): a declared waiter (est ≤ 60 s) is admitted
+        # past both day caps; a computing job, an undeclared watcher and a
+        # 61-s "waiter" are not
+        def adm(f, watcher, est):
+            return admit_detached("detached:p", path=f, loadavg=0.0, alive=0,
+                                  watcher=watcher, pollers={},
+                                  est_s=float(est or 0), waiter_est=est
+                                  ).admitted
+        waiter_ok = (adm(capped, "gpu", "0") and adm(drained, "cpu", "60")
+                     and not adm(capped, "gpu", "61")
+                     and not adm(drained, "", "0")
+                     and not adm(drained, "cpu", ""))
+
         # ── environment the subprocess properties share ───────────────────
         def env_for(budget_file: Path) -> dict:
             env = dict(os.environ)
@@ -235,7 +249,29 @@ def _experiment(seed: int) -> dict:
             # inner wrapper that defers to the outer owner would bill nothing
             # and break every heartbeat property for the wrong reason.
             env.pop(ENV_WRAPPED, None)
+            for k in ("JACK_WATCHER", "JACK_DETACHED_EST_S"):
+                env.pop(k, None)
             return env
+
+        # ruling 190: a waiter that burns CPU is killed by number and says
+        # so; the same busy payload as a computing job runs to its end
+        def burn(watcher: str):
+            env = env_for(td / "burn.json")
+            env["JACK_WAITER_KILL_CPU_S"] = "0.5"
+            if watcher:
+                env["JACK_WATCHER"], env["JACK_DETACHED_EST_S"] = watcher, "0"
+            return subprocess.run(["setsid", *_wrap_cmd("t0_34_burn", *_busy(3))], cwd=REPO,
+                                  env=env, capture_output=True, text=True,
+                                  timeout=60)
+        hot, box_job = burn("gpu"), burn("")
+        # the T2.01 waiter's real burn (972 CPU-s in 9.1 h) stays; a core
+        # held for 400 s goes; under 300 CPU-s nothing goes (12-06 numbers)
+        rate_ok = (not cb.waiter_overspent(972.0, 32760.0)
+                   and cb.waiter_overspent(400.0, 400.0)
+                   and not cb.waiter_overspent(250.0, 250.0))
+        waiter_killed = rate_ok and (hot.returncode == 137
+                         and "WAITER KILLED" in hot.stdout
+                         and box_job.returncode == 0)
 
         # ── 5. exit codes propagate ───────────────────────────────────────
         rc = subprocess.run(_wrap_cmd("t0_34_rc", "/bin/sh", "-c", "exit 7"),
@@ -383,6 +419,8 @@ def _experiment(seed: int) -> dict:
         "default_hb_ok": default_hb_ok,
         "idle_billed_s": round(idle_billed, 3),
         "idle_cheap": idle_cheap,
+        "waiter_ok": waiter_ok,
+        "waiter_killed": waiter_killed,
     }
 
 
@@ -458,6 +496,8 @@ def _check(m: dict, c: dict):
             and m["disjoint_ok"] is True
             and m["default_hb_ok"] is True
             and m["idle_cheap"] is True
+            and m["waiter_ok"] is True
+            and m["waiter_killed"] is True
             and c["alive"] is True
             and c["lump_misbills"] is True
             and c["dj_alive"] is True

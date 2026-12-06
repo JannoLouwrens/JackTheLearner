@@ -20,10 +20,16 @@ and requires the fallback to produce the same artifact under the same key.
 Control: with BOTH backends made impossible, submit() must report failure rather
 than inventing success — the standard failure mode of a wrapper around someone
 else's API.
+
+Clause (S31 (3), ruling 190): a job declaring JACK_NO_FAILOVER=1 never runs on
+a second backend — a seat frozen to "Kaggle T4" must not be filled by Colab.
+Its own must-fail control is the pre-fix path (`gpu.no_failover` forced False):
+the same probe must see Colab tried, or it could not have seen the clause break.
 """
 from __future__ import annotations
 
 import json
+import os
 import tempfile
 import textwrap
 from pathlib import Path
@@ -68,6 +74,33 @@ def _submit(prefer: str, colab_gpu: str) -> dict:
     }
 
 
+def no_failover_probe(pre_fix: bool = False) -> list:
+    """Backends submit() reached for a no-failover job whose Kaggle push is
+    refused. Mocked end to end: no GPU, no real budget, journal or stdout."""
+    tried, saved = [], (gpu.run_on_kaggle, gpu.run_on_colab, gpu.no_failover,
+                        gpu.STDOUT_DIR, os.environ.get("JACK_NO_FAILOVER"))
+    gpu.run_on_kaggle = lambda *a, **k: (tried.append("kaggle") or gpu.JobResult(
+        "kaggle", False, message="push failed: session count of 2 reached"))
+    gpu.run_on_colab = lambda *a, **k: (tried.append("colab") or gpu.JobResult(
+        "colab", False, message="mock colab"))
+    if pre_fix:
+        gpu.no_failover = lambda: False
+    os.environ["JACK_NO_FAILOVER"] = "1"
+    try:
+        with tempfile.TemporaryDirectory() as td:
+            gpu.STDOUT_DIR = Path(td) / "out"
+            script = Path(td) / "job.py"
+            script.write_text(JOB)
+            gpu.submit(script, prefer="kaggle", budget=gpu.Budget(Path(td) / "b.json"),
+                       journal=Path(td) / "j.jsonl")
+    finally:
+        gpu.run_on_kaggle, gpu.run_on_colab, gpu.no_failover, gpu.STDOUT_DIR, env = saved
+        os.environ.pop("JACK_NO_FAILOVER", None)
+        if env is not None:
+            os.environ["JACK_NO_FAILOVER"] = env
+    return tried
+
+
 def _experiment(seed: int) -> dict:
     # Force Colab to refuse by asking for an accelerator that cannot exist.
     # The job text is IDENTICAL to what a Colab run would receive.
@@ -81,6 +114,7 @@ def _experiment(seed: int) -> dict:
         "torch": r["torch"],
         "matmul_finite": r["finite"],
         "message": r["message"],
+        "no_failover_tried": no_failover_probe(),
     }
 
 
@@ -92,12 +126,15 @@ def _control(seed: int) -> dict:
         r = _submit(prefer="colab", colab_gpu="NOT_A_REAL_GPU")
     finally:
         gpu.run_on_kaggle = real_kaggle
-    return {"ok": r["ok"], "message": r["message"]}
+    return {"ok": r["ok"], "message": r["message"],
+            "pre_fix_no_failover_tried": no_failover_probe(pre_fix=True)}
 
 
 def _check(m: dict, c: dict) -> bool:
     return (m["ok"] and m["fell_back"] and m["artifact_returned"]
-            and m["matmul_finite"] and not c["ok"])
+            and m["matmul_finite"] and not c["ok"]
+            and m["no_failover_tried"] == ["kaggle"]
+            and "colab" in c["pre_fix_no_failover_tried"])
 
 
 def run(ledger: Ledger | None = None):
