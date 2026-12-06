@@ -5177,3 +5177,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Seg 1 decisions 340k–400k a cell (cum 680k–860k); seg 1 < seg 0 in 7/9 cells by 20–60k (carry restore costs wall).
 - B s3003: 340k + 340k, needs 320k in seg 2 (the cap's last) — whole only if its seg-2 drop ≤ 20k; F-blind s3003 needs 280k. QUESTION trigger (< 330k) did not fire; the decline is the new evidence, appended to the QUESTION. Changed nothing running.
 - Served: 4 (a VOID measured coming, by numbers that could have cleared it), 6.
+
+## 2026-12-06 22:30 · JACK · J31 waiting slot → cap-4 re-attach path measured
+- Meters landed first (`215eb973`). Kaggle 22:10Z: all three B chains' seg 2 RUNNING, A's twin RUNNING; no CHAIN/LOST/ERROR. Two CPU seats free; nothing stamped to seat (B-mem, A unstamped) — a finding, not filled.
+- Box item (J31): the QUESTION's "untested path" measured. A controller on main HEAD would push seg 2 as sha 4d4f50ad ≠ receipt 12cee28b → reattach refused. From `/data/wt/jack-s2` @c0d2e6bd with `rr.MAX_SEGMENTS = 4`, seg 2 hashes = receipts on s1/s2/s8 and seg 3 bodies build → `JACK_REUSE_KERNEL` re-attach works with no second push.
+- So option A is runnable without new code, but only before seg 2 lands (≈ 05:00Z); after that a cut unit is assembled and cannot carry on. Not applied — the Director's.
+- Served: 4 (a foreseeable VOID made fixable by a measurement that could have failed), 6 (no free kernel-hour pushed twice).
