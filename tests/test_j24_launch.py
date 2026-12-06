@@ -703,6 +703,30 @@ def test_r2_variant_packs_30_cells_at_300k_and_refuses_until_the_spec_is_frozen(
     assert jl.PREREG == "docs/research/prereg/eye_bins16.md" and jl.PACK is None
 
 
+def test_stage2mem_timing_times_a_bmem_units_shape_on_961_963_without_the_stamp():
+    """J45 (ruling 188): one < 1 kernel-h kernel, 3 S2-Bmem cells on timing seeds
+    961-963, 20k decisions each, into B-mem's own timing file. `timing` is not a
+    race job, so it builds on the UNSTAMPED page while every race job refuses."""
+    from experiments import j24_launch as jl
+    try:
+        jl.set_variant("stage2mem")
+        cl = jl.timing_cells()
+        assert cl == [("S2-Bmem", 961), ("S2-Bmem", 962), ("S2-Bmem", 963)], cl
+        assert len(cl) == len(jl.PACK[min(jl.PACK)]) and {a for a, _ in jl.PACK[min(jl.PACK)]} == {"S2-Bmem"}
+        assert jl.TIMING_FILE == Path("/data/jack-logs/j31/memtime/timing_kernel.json")
+        others = {str(v["timing"]) for k, v in jl.VARIANTS.items() if k != "stage2mem"}
+        assert str(jl.TIMING_FILE) not in others
+        b = jl.timing_body("a" * 40)            # real (unstamped) prereg: builds
+        compile(b, "timing", "exec")
+        assert "[('S2-Bmem', 961), ('S2-Bmem', 962), ('S2-Bmem', 963)]" in b
+        assert "'S2-B'," not in b, "times B-mem, never B"
+        assert refused(lambda: jl.job_body(1, HEAD)), "race jobs still refuse unstamped"
+        # mutant: a B-mem timing cell on a race seed is refused
+        jl.TIMING_CELLS = (("S2-Bmem", 3001),)
+        assert refused(lambda: jl.timing_cells()), "timing cell on race seed 3001 was taken"
+    finally:
+        jl.set_variant("j24")
+
 if __name__ == "__main__":
     for k, v in list(globals().items()):
         if k.startswith("test_"):

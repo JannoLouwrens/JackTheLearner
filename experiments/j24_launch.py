@@ -92,6 +92,10 @@ VARIANTS = {
     "stage2mem": {"prereg": "docs/research/prereg/stage2_a_vs_b.md", "arms": ("S2-Bmem",),
                   "out": Path("/data/jack-logs/stage2mem/chains"), "tag": "s2m",
                   "timing": Path("/data/jack-logs/j31/memtime/timing_kernel.json"),
+                  # J45 / ruling 188: the timing kernel times a B-mem UNIT's shape —
+                  # 3 S2-Bmem cells in one kernel — on timing seeds 961-963 (no race
+                  # seed). `timing` is not a race job: it needs no STATUS-BMEM stamp.
+                  "timing_cells": (("S2-Bmem", 961), ("S2-Bmem", 962), ("S2-Bmem", 963)),
                   # ruling 185/188 (12-06): the shared prereg's `**STATUS: FROZEN` line
                   # stamps B's arms ONLY; B-mem needs its own stamp line.
                   "stamp": "**STATUS-BMEM:"},
