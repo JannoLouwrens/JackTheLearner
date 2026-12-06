@@ -153,7 +153,77 @@ def test_b_half():
     assert not (tmp / "reads.jsonl").exists()
     with pytest.raises(R.Refused, match="absent"):   # the full read still refuses without A
         R.read(raw, 1, prereg=frozen, reads=tmp / "reads.jsonl")
-    assert R.read_b_half.__defaults__[-1] is None and R.READS.name == "reads.jsonl"
+    import inspect
+    assert inspect.signature(R.read_b_half).parameters["reads"].default is None
+    assert R.READS.name == "reads.jsonl"
+
+
+def _not_whole(c, arm, seed, relaunched=True):
+    c[arm][seed] = {"arm": arm, "seed": seed, "complete": False}
+    if relaunched:
+        c[arm][seed]["relaunch_of"] = 1
+    return c
+
+
+def test_void_by_name():
+    """J31 branch: a cell not whole after its ONE relaunch is VOID by name and
+    the read says n. Only an existing, not-whole, relaunched cell voids."""
+    c = _not_whole(cells(b=20, floor=5.0, spread=0), "B", 3003); del c["A"]
+    with pytest.raises(R.Refused, match="whole"):        # unvoided: still refused
+        R.judge_b_half(c, 1)
+    r = R.judge_b_half(c, 1, void=[("B", 3003)])
+    assert r["n"] == 9 and r["eats"] == "9/9" and r["void"] == ["B:3003"]
+    assert 3003 not in r["per_run"] and r["n_floor"] == 5
+    with pytest.raises(R.Refused, match="whole run is never voided"):
+        c2 = cells(); del c2["A"]; R.judge_b_half(c2, 1, void=[("B", 3003)])
+    with pytest.raises(R.Refused, match="absent"):
+        R.judge_b_half(cells(drop=("B", 3003)), 1, void=[("B", 3003)])
+    with pytest.raises(R.Refused, match="relaunch"):     # no relaunch yet -> no void
+        c3 = _not_whole(cells(), "B", 3003, relaunched=False)
+        R.judge_b_half(c3, 1, void=[("B", 3003)])
+    with pytest.raises(R.Refused, match="not in look"):  # 3015 is not in look 1
+        R.judge_b_half(_not_whole(cells(), "B", 3015), 1, void=[("B", 3015)])
+    with pytest.raises(R.Refused, match="not read here"):
+        R.judge_b_half(_not_whole(cells(), "A", 3003), 1, void=[("A", 3003)])
+    # a floor seed voided: the bar comes from the 4 left
+    c = _not_whole(cells(b=20, floor=5.0, spread=0), "F-blind", 3003)
+    c["F-blind"][3001]["late_meals_per_life"] = 9.0      # floor left 9,5,5,5 -> θ 12
+    r = R.judge_b_half(c, 1, void=[("F-blind", 3003)])
+    assert r["n_floor"] == 4 and r["theta_late"] == 12.0 and r["n"] == 10
+    c = _not_whole(_not_whole(cells(), "F-blind", 3003), "F-blind", 3004)
+    with pytest.raises(R.Refused, match="floor seeds left"):
+        R.judge_b_half(c, 1, void=[("F-blind", 3003), ("F-blind", 3004)])
+    with pytest.raises(R.Refused, match="sitting"):      # the A-vs-B read takes no void
+        R.judge(_not_whole(cells(), "B", 3003), 1, void=[("B", 3003)])
+    # through the files: the read records n and the void
+    tmp = Path(tempfile.mkdtemp()); raw = tmp / "raw"; raw.mkdir()
+    for arm, runs in _not_whole(cells(b=20), "B", 3004).items():
+        if arm != "A":
+            for s, d in runs.items():
+                (raw / f"s2_{arm}_s{s}.json").write_text(json.dumps(d))
+    frozen = tmp / "f.md"; frozen.write_text("**STATUS: FROZEN 2026-12-06**\n")
+    bh = tmp / "reads_b_half.jsonl"
+    with pytest.raises(R.Refused, match="whole"):
+        R.read_b_half(raw, 1, prereg=frozen, reads=bh)
+    assert not bh.exists()                               # a refusal spends no look
+    r = R.read_b_half(raw, 1, prereg=frozen, reads=bh, void=[("B", 3004)])
+    assert json.loads(bh.read_text())["n"] == 9 == r["n"]
+
+
+def test_void_mutants():
+    mp = _MP()
+    # m5: the void check skipped -> a whole run could be voided (cherry-picking a seed)
+    mp.setattr(R, "_check_void", lambda cells, look, void, main: {(a, int(s)) for a, s in void})
+    c = cells(); del c["A"]
+    assert R.judge_b_half(c, 1, void=[("B", 3003)])["n"] == 9   # the mutant lets it through
+    mp.undo()
+    with pytest.raises(R.Refused):
+        R.judge_b_half(c, 1, void=[("B", 3003)])
+    # m6: MIN_FLOOR lowered -> a bar from 3 floor seeds would be read
+    c = _not_whole(_not_whole(cells(), "F-blind", 3003), "F-blind", 3004); del c["A"]
+    mp.setattr(R, "MIN_FLOOR", 3)
+    assert R.judge_b_half(c, 1, void=[("F-blind", 3003), ("F-blind", 3004)])["n_floor"] == 3
+    mp.undo()
 
 
 def test_mutants_caught():
