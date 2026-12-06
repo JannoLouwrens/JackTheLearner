@@ -4860,3 +4860,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - s4101's watcher (pid 849297) polls with a 10-h RUNNING timeout and a 24-h queue cap that excludes queue time (S23) → the kernel's 8.2-h cut is inside it; the life will be harvested, not left on Kaggle.
 - /data 17 GB free (floor 15): the 10-h growth is another project's tmp (`/data/tradelab`), not ours; tonight's harvests are < 5 MB. INBOX line written.
 - The box-item list for waiting slots is exhausted — said in INBOX. Philosophy 6 (a check that the box and the free GPU hours are not lost tonight); not progress on him, said plainly.
+
+## 2026-12-06 00:08 · JACK · J41 — T2.01's frozen walking row launched on W49
+- First slot past 00:05Z Sun (ruling 181): `launch_detached` ADMITTED the row waiter (pid 1423966; day cap reset). Gate read origin/main's STATUS line FROZEN at 00:07:58Z; worktree `/data/wt/jack-t201` @2a3f728d, 0 dirt.
+- **row_s0 PUSHED 00:08Z** (`jack-ladder-1796515681`, HumanoidWalk s0, E 127.8M). Lane B (s1, lr-0 twin s0) refused at 00:10:58Z by Kaggle's 2-GPU cap (A's s4101 + s0) — expected; retries every 5 min. GO for A's twin is the waiter's to touch when all four have pushed.
+- J43: r2 units 2 + 5 home, both chain logs 0 `ERROR rc`/`0 decisions`; 3, 6 running.
+- No ledger change (the row cannot reach it until `run T2.01` is re-wired — sitting's). Philosophy 4 (the oldest blocker's row runs on terms frozen before any seed of it lived) and 6 (W49's free GPU hours spent, not expired).
