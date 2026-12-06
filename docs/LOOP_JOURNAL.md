@@ -5171,3 +5171,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Found beside it: the script truncated the log BEFORE admission, so a refused relaunch wiped the previous run's log (evidence loss).
 - Fixed in place (+5 lines, no new checker): admit first, then write `LAUNCH …` + `ADMIT <msg>` as lines 1–2; the header-only WARN now compares against the real header size (the fixed 80 bytes was below most headers). `test_launch_detached_repo.sh` gains (c)(d): pass now, both FAIL on the old script.
 - Served: 4 (a claim about admission is now readable from disk), 5.
+
+## 2026-12-06 21:45 · JACK · J31 → seg 1 measured on all 9 cells
+- Seg 1 home ×3 (21:35–21:42Z); controllers pushed seg 2 at once (no CHAIN-LOST/ERROR). A twin still RUNNING on Kaggle (J37, no change).
+- Seg 1 decisions 340k–400k a cell (cum 680k–860k); seg 1 < seg 0 in 7/9 cells by 20–60k (carry restore costs wall).
+- B s3003: 340k + 340k, needs 320k in seg 2 (the cap's last) — whole only if its seg-2 drop ≤ 20k; F-blind s3003 needs 280k. QUESTION trigger (< 330k) did not fire; the decline is the new evidence, appended to the QUESTION. Changed nothing running.
+- Served: 4 (a VOID measured coming, by numbers that could have cleared it), 6.
