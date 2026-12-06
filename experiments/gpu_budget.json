@@ -2655,6 +2655,12 @@
       "note": "merged 12-05 from /data/wt/jack-w1b, pre-S24",
       "ok": false,
       "week": "2026-W48"
+    },
+    "ladder-1796563813": {
+      "backend": "colab",
+      "hours": 2.7176,
+      "ok": true,
+      "week": "2026-W49"
     }
   },
   "full_weeks": {
@@ -2804,6 +2810,15 @@
       "job_id": "jannolouwrens/jack-ladder-1796243409",
       "kind": "per_job",
       "week": "2026-W48"
+    },
+    {
+      "at": "2026-12-06T16:13:16",
+      "backend": "colab",
+      "billed_hours": 2.7176,
+      "est_hours": 2.0,
+      "job_id": "ladder-1796563813",
+      "kind": "per_job",
+      "week": "2026-W49"
     }
   ],
   "projections": [
@@ -3078,6 +3093,7 @@
       "kaggle_failed": 3.2333
     },
     "2026-W49": {
+      "colab": 2.7176,
       "kaggle": 21.3862,
       "kaggle_failed": 0.0
     }
