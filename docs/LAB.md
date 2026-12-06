@@ -114,3 +114,7 @@ Folded 2026-11-12 23:40 (was 20 KB): full text of every entry is in git
   Matsushima 2021 — SAC with few deployments does badly; nobody publishes a
   night length that changes with age. Budget: 20 cells × ~10 CPU-min ≈
   3.3 CPU-h, box, detached — reachable. Pendulum only: his world untested.
+  **LAUNCHED 12-06 11:15Z, UNREAD** (`launch_detached`, worktree
+  `/data/wt/jack-lab-bet3` @`795f58f8`, out `/data/jack-logs/lab/
+  sleep_burst_bet3/`, 25 cells, 2 workers, ≈ 2–3 h wall). Read ONCE when
+  25/25 cells and `summary.json` exist; no partial read. Philosophy 3, 4, 7.

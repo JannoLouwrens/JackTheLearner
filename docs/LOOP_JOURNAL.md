@@ -5025,3 +5025,8 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - J46's next step waits on the sitting (cut + B's Discrete adapter). Next-up 2, 3 done earlier today; 4 (LF.03) priced at 08:45 and over the box cap.
 - Next-up 1 tried: Eye (stage 1) row + `SEAT: … HELD: BY VERDICT | ARENA: NONE` → `champions --check` rc 1, RATCHET BROKEN 3 > 2 (VERDICT-UNDECLARED, the World seat's case). Reverted; re-measures the 08:30 slot's note (wasted half the slot rediscovering it). Turned it into a QUESTION line so the minute-52 poll answers it.
 - No ledger change. Served: 4 (a seat claimed only on a verdict the tools can verify). The slot itself mostly guarded rather than built — a finding: the JACK lane has nothing box-sized left while Kaggle runs.
+
+## 2026-12-06 11:15 · LAB · sleep bets 3–4 (nights that grow with age; the record's dropout fix)
+- Bet 3: brain B (Pendulum, 20k, equal updates) sleeps after every life while young, every 5 lives, then every 20 — vs `shrink` (same nights reversed, must fail lived) and `even`; bet 4: bet 1's dead arm + critic dropout 0.01 (SPEQ's predicted fix). Bars declared in LAB.md before the run (`795f58f8`).
+- Smoke 5.4k ok (night lengths switch on schedule, updates = decisions). Launched detached 11:15Z, seeds 10–14, 25 cells → `/data/jack-logs/lab/sleep_burst_bet3/`; unread.
+- Usage read `week:all models` 10 % (Fable 0 %), reset Dec 11 04:00 — not the 89 % ORDERS quotes; acted on 10 %. Meters landed by name. Served: 3 (biology's polyphasic infant as the oracle), 4, 7 (END-FIT 2).
