@@ -352,6 +352,8 @@ Long form: `/data/jack-research/sec8r_{A,B,C}/final.md` (12-06, sims in `sec8r_A
 
 ## 9. A battery of standard tests for brains (2026-11-15; serves stage 2)
 
+**Re-check 2026-12-06 IN PROGRESS** (rule 4, oldest section; serves J46 / freeze sheet (d), ruling 196): published per-level memory_len / credit numbers for A, B, B-mem; training window vs short episodes; cheaper batteries. Notes land under `/data/jack-research/sec9r_{A,B,C}/`.
+
 Long form: `$N/capability_battery.md` (144 KB). Install checks and a few timings were run on this server under load (marked M).
 
 **Already known**
