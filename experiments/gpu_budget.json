@@ -1948,6 +1948,12 @@
       "ok": true,
       "week": "2026-W49"
     },
+    "jannolouwrens/jack-ladder-1796530145": {
+      "backend": "kaggle",
+      "hours": 1.5817,
+      "ok": true,
+      "week": "2026-W49"
+    },
     "jannolouwrens/jack-ladder-1796530927": {
       "backend": "kaggle",
       "hours": 1.6108,
@@ -3072,7 +3078,7 @@
       "kaggle_failed": 3.2333
     },
     "2026-W49": {
-      "kaggle": 19.8045,
+      "kaggle": 21.3862,
       "kaggle_failed": 0.0
     }
   }
