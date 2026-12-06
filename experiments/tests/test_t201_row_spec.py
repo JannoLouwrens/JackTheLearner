@@ -10,7 +10,7 @@ from experiments.tests.test_t201_row_read import _plant, _write
 
 
 def _verdict(d, monkeypatch):
-    monkeypatch.setattr(R, "READ_DIR", d)
+    monkeypatch.setattr(R, "SRC_DIR", d)
     S._CACHE.clear()
     m, c = S._experiment(0), S._control(0)
     assert S._experiment(1) == m                      # one read for all declared seeds
@@ -45,7 +45,7 @@ def test_apparatus_void_without_scores(tmp_path, monkeypatch):
 def test_not_home_raises_no_verdict(tmp_path, monkeypatch):
     for s, x in zip((0, 1), [700.0, 750.0]):
         _write(tmp_path, s, None, x)
-    monkeypatch.setattr(R, "READ_DIR", tmp_path)
+    monkeypatch.setattr(R, "SRC_DIR", tmp_path)
     S._CACHE.clear()
     with pytest.raises(S.RowNotHome):
         S._experiment(0)
@@ -77,7 +77,7 @@ def _run_into_temp_ledger(tmp_path, monkeypatch, scores, **kw):
     row = tmp_path / "row"
     row.mkdir()
     _plant(row, scores, **kw)
-    monkeypatch.setattr(R, "READ_DIR", row)
+    monkeypatch.setattr(R, "SRC_DIR", row)
     led = Ledger(tmp_path / "ledger.json")
     monkeypatch.setattr(led, "unsatisfied", lambda spec: [])
     return W.run(ledger=led)
@@ -98,7 +98,7 @@ def test_refuses_without_w1_reproduces(tmp_path, monkeypatch):
     ka.write_text("## Row W-1 — the body's known-answer row: **FAILS TO REPRODUCE**\n")
     monkeypatch.setattr(S, "KNOWN_ANSWERS", ka)
     _plant(tmp_path, [700.0, 750.0, 800.0])
-    monkeypatch.setattr(R, "READ_DIR", tmp_path)
+    monkeypatch.setattr(R, "SRC_DIR", tmp_path)
     S._CACHE.clear()
     with pytest.raises(S.W1NotReproduced):
         S._experiment(0)

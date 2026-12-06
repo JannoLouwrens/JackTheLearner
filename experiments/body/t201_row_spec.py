@@ -8,7 +8,7 @@ Playground HumanoidWalk row; its arithmetic is `experiments/body/t201_row_read.r
 This module routes THAT read through `run_spec`, so the sitting's re-registration is one pointer
 (the registry's impl + depends_on), not new code written after the row's scores are visible.
 
-It submits nothing and trains nothing: it reads the four harvested files in `t201_row_read.READ_DIR`.
+It submits nothing and trains nothing: it reads the four harvested files in `t201_row_read.SRC_DIR` (= w1_walker.OUT; READ_DIR is the read record's folder — the 12-06 13:4x run read the wrong one, ERROR).
   INCOMPLETE (a session not home)  -> raises RowNotHome: the run lands as ERROR, no verdict.
   VOID (twin clears, no baseline, apparatus clause) -> Status.VOID with metrics["void_reason"].
   PASS / FAIL -> the registered bar, unchanged: z >= 5 AND every seed > random AND the twin does not clear.
@@ -48,7 +48,7 @@ def _read(d: Path | None = None) -> dict:
     if not _CACHE:
         if not _w1_reproduces():
             raise W1NotReproduced("no '## Row W-1 ... **REPRODUCES**' heading in %s" % KNOWN_ANSWERS)
-        r = R.read(d or R.READ_DIR)
+        r = R.read(d or R.SRC_DIR)
         if r["outcome"] == "INCOMPLETE":
             raise RowNotHome(r["why"])
         _CACHE.update(r)

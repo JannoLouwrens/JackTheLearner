@@ -35,6 +35,7 @@ from experiments.body import w1_walker as W
 from experiments.body.t201_pilot_read import _tagged, pool_random, sd1
 
 READ_DIR = Path("/data/jack-logs/body/t201_row")
+SRC_DIR = W.OUT             # where the row kernels land (harvest dir); READ_DIR is where the read record goes
 K = 4
 E = 127_795_200
 SIGMA_BAR = 5.0             # registry T2.01, unchanged
