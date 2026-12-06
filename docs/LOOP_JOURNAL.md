@@ -5030,3 +5030,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Bet 3: brain B (Pendulum, 20k, equal updates) sleeps after every life while young, every 5 lives, then every 20 — vs `shrink` (same nights reversed, must fail lived) and `even`; bet 4: bet 1's dead arm + critic dropout 0.01 (SPEQ's predicted fix). Bars declared in LAB.md before the run (`795f58f8`).
 - Smoke 5.4k ok (night lengths switch on schedule, updates = decisions). Launched detached 11:15Z, seeds 10–14, 25 cells → `/data/jack-logs/lab/sleep_burst_bet3/`; unread.
 - Usage read `week:all models` 10 % (Fable 0 %), reset Dec 11 04:00 — not the 89 % ORDERS quotes; acted on 10 %. Meters landed by name. Served: 3 (biology's polyphasic infant as the oracle), 4, 7 (END-FIT 2).
+
+## 2026-12-06 13:33 · JACK · J41 (owner's walking video, ruling 195 — Colab try 1 launched)
+- Chains: J31 ×3 / J43 7–8, 9–10 no LOST/ERROR; row_s2 and A's twin not home. Nothing read.
+- Ruling 195's display run was unstarted. Built `experiments/body/walk_video.py` (`158097db`): T2.01's row kernel text, byte-for-byte via `_row_body` (asserted swaps only), K=4 → E 127,795,200, seed 20; after training saves params FIRST, then renders 5 s random moves + 15 s trained walker (dt 0.025) to mp4.
+- Box smoke (overlay venv `/data/tmp/walkvid/venv`, playground 0.2.0 pins, nice 19): box has no EGL → Xvfb+GLX via `render.ensure_gl`; camera "track" does not exist (back/side/egocentric) — fixed to "side" before any GPU spend; 21 frames OK, frame checked by eye.
+- Launched detached (clean worktree, JACK_NO_FAILOVER=1): Colab T4 assigned 13:31Z, session `ladder-1796563813`, est 2.0 h. Outside the ledger; no score is evidence.
+- Served: 7 (the owner can see the body he will one day walk in) and 4 (display run kept apart from every test). Also cost ~5 min to a pip race of my own making (a first install I wrongly believed dead).
