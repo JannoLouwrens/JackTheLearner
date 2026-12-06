@@ -12,8 +12,8 @@ def _one(device_kw):
     b = BrainBMem(7, mem_cfg(), od=5, ad=2, **device_kw)
     g = np.random.default_rng(0)
     life = Life(b, g.normal(size=5).astype(np.float32), random=True)
-    for t in range(70):
-        a = life.act(); life.observe(a, 1.0, g.normal(size=5).astype(np.float32), t == 69)
+    for t in range(140):            # >= chunk L 128 (ruling 188), so the life is stored
+        a = life.act(); life.observe(a, 1.0, g.normal(size=5).astype(np.float32), t == 139)
     life.end(); b.update()
     return [p.detach().clone() for p in b.critic.parameters()], b.eps[0]["ha"][0]
 
@@ -39,8 +39,8 @@ def test_kernel_body_times_both_devices():
 
 
 def test_local_measure_has_the_box_shape():
-    r = T.measure("cpu", updates=2, warm=1, lives=2, life_len=70, acts=5)
-    assert r["od"] == 122 and r["ad"] == 8 and r["chunk"] == [64, 32] and r["per_update_s"] > 0
+    r = T.measure("cpu", updates=2, warm=1, lives=2, life_len=140, acts=5)
+    assert r["od"] == 122 and r["ad"] == 8 and r["chunk"] == [128, 32] and r["per_update_s"] > 0
 
 
 if __name__ == "__main__":

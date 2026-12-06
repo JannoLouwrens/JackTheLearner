@@ -138,6 +138,24 @@ def test_chain_cell_deadline_cut_resume_equals_whole_and_reads_as_bmem():
         sm.DEADLINE_EVERY = every
 
 
+def test_default_shape_is_ruling_188_and_ratio_counts():
+    """Ruling 188: B-mem = B-7d's shape (GRU, 0.25 updates a decision, chunk 128/32).
+    Planted: until 12-06 the default was LSTM 64/32 and the loop ignored `ratio` —
+    ratio 0.25 must give a quarter of ratio 1.0's updates on the same lives, and
+    the credit must carry through a cut so resumed == whole."""
+    d0 = sm.mem_cfg()
+    assert d0["core"] == "gru" and d0["ratio"] == 0.25 and tuple(d0["chunk"]) == (128, 32), d0
+    with tempfile.TemporaryDirectory() as d:
+        one = _run(carry=f"{d}/a", stop_at=T - 1, c=sm.mem_cfg(chunk=(16, 4), batch=2, ratio=1.0))
+        qtr = _run(carry=f"{d}/q", stop_at=T - 1)
+        assert C["ratio"] == 0.25 and qtr["updates"] > 0, qtr
+        assert qtr["updates"] == one["updates"] // 4, (qtr["updates"], one["updates"])
+        _run(carry=f"{d}/c", stop_at=CUT + 1)          # a cut with credit mid-way
+        res = _run(carry=f"{d}/c", stop_at=T - 1)
+        assert res["updates"] == qtr["updates"], (res["updates"], qtr["updates"])
+        assert _same(_final(f"{d}/q")["actor"], _final(f"{d}/c")["actor"])
+
+
 if __name__ == "__main__":
     for n, f in list(globals().items()):
         if n.startswith("test_"):

@@ -1,4 +1,4 @@
-"""J31 (2): stage 2's memory arm (B-mem, chunk 64,32) living in S2-B's world, carried.
+"""J31 (2): stage 2's memory arm (B-mem, ruling 188: GRU, ratio 0.25, chunk 128,32) living in S2-B's world, carried.
 
 DRAFT machinery (prereg/stage2_a_vs_b.md is NOT frozen; ruling 168). Nothing here
 launches a race seed. `run_mem_cell` drives the SAME world S2-B lives in
@@ -38,11 +38,18 @@ import torch
 
 from experiments.brain_b_mem import CFG, BrainBMem, Actor, Critic, Life
 
-S2_MEM_CHUNK = (64, 32)
+# Ruling 188 (S7): B-mem's seat is B-7d's shape — GRU, 0.25 updates a decision,
+# chunk 128 / burn-in 32 (`prereg/b7d.md`, REPRODUCES −171.69). Until 12-06 17:30 this
+# file defaulted to LSTM, chunk 64/32, one update a decision (B-7c's shape) and the
+# loop ignored `c["ratio"]` — J45's timing kernel and J46's smokes ran THAT shape.
+S2_MEM_CHUNK = (128, 32)
+S2_MEM_CORE = "gru"
+S2_MEM_RATIO = 0.25
 _NET_MODS = ("actor", "critic", "critic_t", "oa", "oc")
 
 
 def mem_cfg(chunk=S2_MEM_CHUNK, **over) -> dict:
+    over = dict(dict(core=S2_MEM_CORE, ratio=S2_MEM_RATIO), **over)
     return dict(CFG, chunk=tuple(int(x) for x in chunk), **over)
 
 
@@ -158,7 +165,11 @@ def run_mem_cell(seed: int, T: int, *, carry=None, stop_at=None, warmup=5000,
             o, _ = env.reset()
             life = Life(b, o, random=st["decisions"] < warmup)
         if st["decisions"] >= warmup and b.eps:   # Life.end stores only lives >= L
-            b.update(); st["updates"] += 1
+            # c["ratio"] updates a decision (B-7d: 0.25), as a carried credit so a cut
+            # resumes bit for bit; ratio 1.0 = one update a decision, as before.
+            st["credit"] = st.get("credit", 0.0) + float(c.get("ratio", 1.0))
+            while st["credit"] >= 1.0:
+                b.update(); st["updates"] += 1; st["credit"] -= 1.0
     lives = list(getattr(env, "lives", []))
     if getattr(env, "n", 0) > 0:              # the life still running at T (as j24_chain)
         lives.append(env._life_row({"ate_total": dict(env.env.w.drives.ate_total)},
