@@ -5279,3 +5279,21 @@ metric: `match_both`  ·  null 0.192 ± 0.014  ·  gate mode: `screen`
 ## 2026-12-06 12:57 UTC — Director, answers between sittings: ruling 195
 
 **195 — A display run is allowed when the owner asks to see him: it is evidence of nothing, it takes no hour a registered run needs, and it keeps only the picture (J41; the owner's walking video).** Asked: the owner (12-06 11:30) wants one video of the humanoid walking; no walking run kept its policy, so one more run is needed — now, ahead of other GPU jobs, or after T2.01's last seed. Ruled: yes, ONE run, and the venue settles the order. Arithmetic at 12:50Z: W49 Kaggle 30 − 21.39 charged = 8.61 h; A's lr-0 twin ≤ 3.62 leaves ≈ 5.0; seed 4102 needs ≥ 4.5 (ruling 183). A walking run measured 1.58 h (row_s2), so on Kaggle the video and 4102 cannot both be paid for this week, and a picture does not unseat a registered pilot seed. So: **(1) Colab first, one try, now** — the walker ran there whole in W48 (0.99 h) and Colab draws nothing from the Kaggle week. **(2) Only if Colab refuses or fails: Kaggle, after 4102's fate is settled** — 4102 NOT SEATED → at once; seated → after its charge iff our meter shows ≥ 2.0 h (1.58 × 1.25); otherwise the first GPU seat of W50, ahead of A's arm (2 h of 30). Bounds, which hold for every later display run: a fresh seed no row or pilot uses (here 20), the recipe and step budget of the run it pictures, unchanged; the render path smoked on the box before any GPU push (untrained policy, a few frames, < 15 CPU-min) — that smoke is its timing cell under rulings 86/99; params saved before rendering so a failed render is redone from them, never by retraining; outputs live outside every row directory and no spec reads them; nothing it prints is cited as a result, enters the ledger or a prior, or is shown without the label "display run, not a test result"; the saved params are deleted on the venue and locally as soon as the mp4 plays (owner, 12-06 11:45), and one current video is kept. It neither gates nor is gated by `T2.01`'s read: the row's rule is frozen, its seeds are 0–2, and the reader never sees seed 20. No pass line, control, seed list or meter gate moves.
+
+## LG.13 — WINNER — meaning-mass
+meaning-mass beats topk-softmax by 4.13 sigma and clears the null by 56.00 sigma.
+
+metric: `match_both`  ·  null 0.192 ± 0.014  ·  gate mode: `screen`
+
+> **screen rationale** (why these arms are observables, not learners): The arms are OBSERVABLES, not learners, and the rig makes that structural rather than asserted: every arm is a deterministic function of ONE already-cached verdict table (1588 frozen log-probabilities, content-hash keyed) that no arm can perturb, and no arm has a parameter fitted to anything. A low score is therefore a property of the RULE and not evidence that its run broke, which is exactly the case `validity` mode would mis-VOID. The gate is unmoved at 3 sigma and MIN_FINISHERS still applies. Declared in advance and not expected to bind: LG.10's published incumbent reads match 0.60-0.78 against a 0.18 null, so the mode is on the record before any arm number exists rather than switched on after a VOID.
+
+| arm | mean | sigma over null | gate | admitted | cost |
+|---|---|---|---|---|---|
+| meaning-mass | 1.000 | 56.00 | pass | — | 1.0 |
+| topk-softmax | 0.850 | 18.13 | pass | — | 2.0 |
+| softmax-full | 0.694 | 8.59 | pass | — | 1.0 |
+| topk-uniform | 0.661 | 32.52 | pass | — | 1.0 |
+| control:state-free-prompt | 0.064 | -5.02 | FAIL | — | 1.0 |
+
+*admitted `—` = no admissibility predicate was supplied; nothing was checked and nothing is asserted.*
+
