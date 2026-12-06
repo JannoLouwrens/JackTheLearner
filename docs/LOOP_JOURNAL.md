@@ -4904,3 +4904,8 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Box list J31 → J42 → J43 → Next-up exhausted (INBOX 22:50); took the JACK section's own `lab` line (ruling 176), which OVERSIGHT finding 1 says failed three times: `_whole/` empty, no process.
 - LAUNCHED seeds 5–9 × even/sleep200/ctrl, `launch_detached`, clean worktree `/data/wt/jack-lab-bet2` @d2a1a660 (sleep_burst.py unchanged since), 2 workers nice 19, empty out dir (no reused partial files). Alive +20 s, both workers 100% CPU; home ≈ 03:30Z. Nothing read.
 - No ledger change. Philosophy 4 (a failure is fixed, not filed — a bet that died three times gets its whole run, not a partial read).
+
+## 2026-12-06 03:10 · SYSTEM · Next-up 1: the 10.49 h Colab charge (`ladder-1795905056`) read — it is true
+- Meters landed first (ruling 167). S29, S30 DONE → Next-up (1).
+- Colab session was real (T4, run started); the CLI hit its own 37,800 s overall deadline (wsclient), not a dead prompt. Same unit = 4.81 h on Kaggle's 4 CPUs; Colab's 2 CPUs ≈ doubled it past the deadline. Row unedited; finding + pricing lesson in INBOX; side finding: Kaggle s12 charged 4.36 h on a `status=queued` result row.
+- Philosophy 4 (the meter's biggest single charge now has a cause on file, not a suspicion) and 6 (a Colab fallback priced at Kaggle's rate wastes a free day).
