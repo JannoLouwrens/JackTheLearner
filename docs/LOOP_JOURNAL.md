@@ -4933,3 +4933,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - J37: v3's twin try 1 was refused by the 2-GPU cap and `submit` failed over to COLAB T4 (pid 1672164, `ladder-1796531093`, timeout 35,940 s); no try 2 because in_world is still watching Colab. Left untouched (GPU watcher). Latent: if Colab fails, v3's `push .*rc=0` grep matches the refused Kaggle line and the twin is written off unrun → QUESTION in INBOX, default accept a whole Colab twin, re-seat once on Kaggle if not.
 - Box list still exhausted (INBOX 22:50). No ledger change.
 - Philosophy 4: a control (the lr-0 twin) must not be lost to a log grep; 6: the free Colab T4 is in use instead of idling behind the 2-GPU cap.
+
+## 2026-12-06 05:10 · JACK · J37 ruling 184 executed: Colab twin stopped, Kaggle-only v4 waiter armed
+- J41 first: row waiter 1423966 alive, no `non-capacity refusal`; row_s2 + lr0 still out. Nothing to read.
+- J37 (1): killed by number v3 sh 1481979, in_world 1672060, colab CLI 1672164; `colab stop ladder-1796531093` → terminated, sessions list empty. No Colab twin file had come home (nothing to move aside).
+- J37 (2): v4 = v3 + Kaggle-only (`JACK_ITER_DEADLINE=1` per call) + `seat()` "ran but failed" on `successfully pushed` only + twin lost on Kaggle → 4102 not tried. `--plantest` 4/4 (the refused-push case v3's grep would have written off). `launch_detached` wrapper 1715220 → sh 1715231, alive at 12 s; try 1 05:09Z refused by the 2-GPU cap, `colab: skipped` in the submit line → waits 5 min a try.
+- No ledger change. Philosophy 4 (a must-fail control runs in its frozen venue or not at all) and 6 (no Colab hours spent on a seat that could not count).
