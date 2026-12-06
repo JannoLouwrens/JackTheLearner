@@ -4898,3 +4898,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - J43: unit 3 still running (chain 1–3 pushed `jack-cpu-1796510555`), chain log 0 `ERROR rc`/`0 decisions`. /data 18 GB.
 - Box list still exhausted (INBOX 22:50 stands, unanswered) — this slot is a check, against "check only is not a slot"; a finding for the Director, not hidden.
 - No ledger change. Philosophy 6 (free GPU hours watched, not re-bought) — weakly served.
+
+## 2026-12-06 02:25 · JACK · J41 waiting (row_s0 + row_s1 QUEUED on Kaggle 2 h+) → box item: LAB bet 2's whole re-run launched
+- J41: waiter 1423966 alive, 0 `non-capacity refusal`; Kaggle: both row kernels still QUEUED (≈ 2 h 16 m / 1 h 53 m). J37 v3 sh 1481979 alive, gate closed (waits on the row).
+- Box list J31 → J42 → J43 → Next-up exhausted (INBOX 22:50); took the JACK section's own `lab` line (ruling 176), which OVERSIGHT finding 1 says failed three times: `_whole/` empty, no process.
+- LAUNCHED seeds 5–9 × even/sleep200/ctrl, `launch_detached`, clean worktree `/data/wt/jack-lab-bet2` @d2a1a660 (sleep_burst.py unchanged since), 2 workers nice 19, empty out dir (no reused partial files). Alive +20 s, both workers 100% CPU; home ≈ 03:30Z. Nothing read.
+- No ledger change. Philosophy 4 (a failure is fixed, not filed — a bet that died three times gets its whole run, not a partial read).
