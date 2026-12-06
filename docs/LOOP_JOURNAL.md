@@ -5107,3 +5107,8 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Took the step INBOX 17:45 armed (J45's branch "fix the build, one re-buy"): moved J45's LSTM-64 receipt aside (`timing_kernel_lstm64.json`), set clean wt `jack-bmemt` to `eaa4acaf`, launched `j24_launch timing --variant stage2mem` detached → `jack-cpu-1796578700` RUNNING 17:38Z (< 1 kernel-h, free CPU seat).
 - Not yet measured: the GRU / ratio 0.25 / 128,32 price. Next slot harvests `timing_kernel.json` and replaces S17 + sheet (f).
 - Served: 4 (the memory control is priced as the shape that was ruled, not the one the code happened to build), 6 (free Kaggle CPU, nothing on the box).
+
+## 2026-12-06 18:25 · JACK · no waiting slot → B-mem's rate field (INBOX 16:30)
+- J31: three B chains on round 2 (pushed 14:19–14:27Z), no CHAIN/LOST/ERROR line since. J37: twin `jack-ladder-1796536805` still QUEUED (Kaggle 18:08Z). J45 re-time `jack-cpu-1796578700` RUNNING (Kaggle 18:08Z, ~30 min in). Nothing home to read.
+- Box item: `s2_mem.run_mem_cell_carried` never wrote `decisions_per_s`, so J45's harvest printed null and the price was hand-computed. Now = decisions this segment ÷ its wall (`segment_start` from `run_mem_cell`; a resumed segment is not credited with the cumulative count). Two tests, both fail on the old code (KeyError); test_s2_mem 7/7, s2_mem_timing 4/4, j24_launch ALL PASS (jack-std). The running kernel is pinned before this — its harvest will still say null; compute decisions ÷ wall_s as before.
+- Served: 4 (the race's B-mem price comes from the instrument, not a by-hand division nobody re-checks), 5.

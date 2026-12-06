@@ -139,6 +139,7 @@ def run_mem_cell(seed: int, T: int, *, carry=None, stop_at=None, warmup=5000,
     else:
         env, b, life, st = _fresh(seed, T, c, warmup, resets, make_env)
     t_blk, slowest = clock(), 0.0
+    d0 = int(st["decisions"])     # this segment's first decision (a resume starts past 0)
     while st["decisions"] < T:
         if deadline is not None and st["decisions"] % DEADLINE_EVERY == 0:
             now = clock()
@@ -149,7 +150,7 @@ def run_mem_cell(seed: int, T: int, *, carry=None, stop_at=None, warmup=5000,
             if not carry:
                 raise ValueError("s2_mem: a cut run needs a carry")
             _save(carry, env, b, life, st)
-            return dict(st, cut=True)
+            return dict(st, cut=True, segment_start=d0)
         n = st["decisions"]
         if st["resets_done"] < len(resets) and n == resets[st["resets_done"]]:
             k1_reset(b); st["resets_done"] += 1
@@ -174,7 +175,8 @@ def run_mem_cell(seed: int, T: int, *, carry=None, stop_at=None, warmup=5000,
     if getattr(env, "n", 0) > 0:              # the life still running at T (as j24_chain)
         lives.append(env._life_row({"ate_total": dict(env.env.w.drives.ate_total)},
                                    "unfinished"))
-    return dict(st, cut=False, skipped_lives=getattr(b, "skipped_lives", 0), lives=lives)
+    return dict(st, cut=False, skipped_lives=getattr(b, "skipped_lives", 0), lives=lives,
+                segment_start=d0)
 
 
 # J31 (2): the B-mem arm as a chain cell. "S2-Bmem" is NOT in S2-B's pack: its
@@ -201,10 +203,15 @@ def run_mem_cell_carried(seed: int, T: int, *, carry_dir, resume_from=None,
     r = run_mem_cell(seed, T, carry=carry_dir, resume_from=resume_from, deadline=deadline,
                      warmup=warmup, resets=s2_mem_resets() if resets is None else resets,
                      c=c, make_env=make_env, clock=clock)
+    wall = _time.time() - t0
     base = {"arm": "b-mem", "pilot_arm": S2_MEM_ARM, "seed": int(seed), "T": int(T),
             "decisions": int(r["decisions"]), "updates": int(r["updates"]),
-            "resets_done": int(r["resets_done"]), "wall_s": round(_time.time() - t0, 1),
+            "resets_done": int(r["resets_done"]), "wall_s": round(wall, 1),
             "cpu_s": round(_time.process_time() - p0, 1)}
+    # decisions THIS segment made ÷ this segment's wall (the field j24_launch's timing
+    # harvest reads; `decisions` is cumulative across a resume, `wall_s` is not).
+    seg = int(r["decisions"]) - int(r.get("segment_start", 0))
+    base["decisions_per_s"] = round(seg / wall, 2) if wall > 0 and seg > 0 else None
     if r["cut"]:
         return dict(base, cut=True, resumable=True, carry=f"j24carry_{S2_MEM_ARM}_s{seed}")
     return dict(base, cut=False, skipped_lives=int(r["skipped_lives"]), lives=r["lives"])

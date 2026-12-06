@@ -156,6 +156,36 @@ def test_default_shape_is_ruling_188_and_ratio_counts():
         assert _same(_final(f"{d}/q")["actor"], _final(f"{d}/c")["actor"])
 
 
+def test_carried_record_carries_a_segment_rate():
+    """INBOX 12-06 16:30: j24_launch's timing harvest read `decisions_per_s` and got
+    null for every B-mem cell. The rate is THIS segment's decisions ÷ its wall — a
+    resume (decisions cumulative from 220) must not be credited with all T."""
+    import time as _t
+    real_run, real_time = sm.run_mem_cell, _t.time
+    ticks = iter([100.0, 110.0, 200.0, 210.0])
+    try:
+        _t.time = lambda: next(ticks)
+        sm.run_mem_cell = lambda *a, **k: dict(decisions=1000, updates=0, resets_done=0,
+                                               cut=False, skipped_lives=0, lives=[],
+                                               segment_start=0)
+        whole = sm.run_mem_cell_carried(SEED, 1000, carry_dir="unused", resets=[])
+        sm.run_mem_cell = lambda *a, **k: dict(decisions=1000, updates=0, resets_done=0,
+                                               cut=False, skipped_lives=0, lives=[],
+                                               segment_start=220)
+        res = sm.run_mem_cell_carried(SEED, 1000, carry_dir="unused", resets=[])
+    finally:
+        sm.run_mem_cell, _t.time = real_run, real_time
+    assert whole["decisions_per_s"] == 100.0, whole
+    assert res["decisions_per_s"] == 78.0, res      # (1000 - 220) / 10, not 1000 / 10
+
+
+def test_real_cell_reports_its_rate_and_segment_start():
+    with tempfile.TemporaryDirectory() as d:
+        r = sm.run_mem_cell_carried(SEED, T, carry_dir=f"{d}/w", make_env=_env, c=C,
+                                    warmup=WARM, resets=list(RESETS))
+    assert r["decisions_per_s"] and r["decisions_per_s"] > 0, r
+
+
 if __name__ == "__main__":
     for n, f in list(globals().items()):
         if n.startswith("test_"):
