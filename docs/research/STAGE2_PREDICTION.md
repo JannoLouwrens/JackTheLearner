@@ -149,3 +149,34 @@ unchanged: A ahead on memory_len 0.65 vs 0.04 and umbrella_length 0.78 vs
 0.00 both. **The prediction still seats A, if at all, on the battery and
 the added sense — not on eating**, and adds one way for B to win eating
 outright: A stops eating late, as plain B does, with no K1 of its own.
+
+## 7. What NOT_DISTINGUISHED will mean — written 2026-12-06, before any race life is read (Next-up 3, JACK)
+
+Nothing new was run but box arithmetic (noncentral t, < 1 CPU-s); sources are
+`experiments/stage2_read.py` (`_perm_p`: two-sided permutation, α 0.025 a
+look), the prereg's decision table (ruling 137), PUBLISHED_PRIORS §8 (RESEARCH
+12-06 04:15) and B+K1's measured spread (J32: 33.20 ± 3.29 late meals a life).
+**NOT_DISTINGUISHED is "the test did not find a gap", never "A and B eat
+alike"**: no equivalence margin was registered, so a tie is claimed by
+nothing. At 21 v 21 the built test finds a gap of d 0.8 with power ≈ 0.61 and
+d 1.0 with ≈ 0.82; at look 1 (10 v 10) d 1.0 only ≈ 0.44 — so a look-1
+NOT_DISTINGUISHED is the expected look-1 result and means "go on to look 2",
+nothing more. In meals: if A's spread equals B's (sd 3.3), gaps under ≈ 2.6–3.3
+late meals a life (8–10 % of B's 33.2) can hide in it; if A's sd is ≥ 2× B's,
+as §8 predicts from our A1/A2 rows, pooled sd ≈ 5.2 and gaps up to ≈ 4–5 meals
+(13–16 %) can hide. It is also only read after both arms clear the floor rules
+(S1: late meals against 2 × F-blind; FUTILE / NEITHER_EATS come first), so it
+says both arms ATE in the late half — the eats counts and Boschloo beside are
+what show that, not p. The record predicts exactly this outcome or B_AHEAD
+(§4, §6, §8 item 2), so it is not a surprise and must not be retold as one.
+What follows is the decision table's third line, not a seat: the battery's
+memory and delayed-reward rows and the dark-eye probe decide, with B-mem read
+beside B on each so a memory win is not credited to the world model; the
+added sense is out of the verdict (S8); still tied → cost and simplicity, i.e.
+**B**. Two ways it can be wrong: (a) if a sitting ever cuts A's n below B's,
+the built permutation test is invalid with a noisier A (§8: ≈ 0.17–0.20 false
+wins at 5 v 21, sd 3:1) and NOT_DISTINGUISHED must be re-read under Welch
+(ruling 187), never under the built test; (b) a NOT_DISTINGUISHED where A's
+late-half arm contains reached-and-lost runs (`reached_and_lost`) means A
+collapses late as plain B did (§6 open item 1) — written beside the verdict,
+because a tie on means can hide one arm that stops eating.
