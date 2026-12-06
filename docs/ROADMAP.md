@@ -19,8 +19,9 @@ stage 2 chooses. `UnifiedBrain.py` re-enters only as a challenger.
 
 **M1 — One whole life.** World, needs, senses, diary, death and retry, end to end.
 needs: nothing. · stage: done before the plan.
-done when: `LF.03` PASS. · status (11-15): **MET** (re-bought 11-15 on the
-seated loss). He lives, dies, resumes; he does not improve (`LF.04` FAIL).
+done when: `LF.03` PASS. · status (12-06): **MET, but the PASS is STALE** (its
+test file changed since the run of 11-15; re-run ordered). He lives, dies,
+resumes; he does not improve (`LF.04` FAIL).
 
 **M2 — A world and a curriculum that can teach.** Passivity dies, outcomes
 differ, thinking ahead pays; the order he meets it in is decided by test.
@@ -29,9 +30,9 @@ stage 2); tree → wood → fire → shelter being USED — hands (M4).
 stage: mechanics repairs now; curriculum and W2 in stage 3, after research.
 done when: `W1.00`–`W1.04`, `W.1`–`W.8`, `NE.01` PASS; `DP.05`'s question
 passes in W1; the curriculum test has a winner; W2 exists as specs and PASSES.
-status (11-16): `W.1`, `W1.02` pass; `W.2`, `NE.01`, `W1.00`, `W1.04`,
-`CR.01` FAIL. Measured (J1, J2): floor food sustains him only at 70% of a
-perfect harvest; difficulty dial built; entry rung d0 = 0.75 (ruling 22).
+status (12-06): unchanged since 11-16 — `W.1`, `W1.02` pass; `W.2`, `NE.01`,
+`W1.00`, `W1.04`, `CR.01` FAIL, parked to stage 3. Entry rung d0 = 0.75; kind
+paint and taste exist as options.
 
 **M3 — His brain, by evidence.** First the instrument (stage 1): his world
 behind the standard interface; brain A (Dreamer-style world model) and B
@@ -42,14 +43,12 @@ against B, 1,000,000 decisions, rule written first. Then every other seat in
 needs: M1; research review 2. · stage: 1 now, then 2.
 done when: stage 2's rule names a brain; `D1.1`, `LC.07`, `UB.10`/`BO.01`,
 `DP.01`–`DP.03` and a size test are held by evidence; END-FIT's gates pass.
-status (11-22): stage 1; NEITHER brain cleared. B: rows 1b, 2b, 3, 3b, 6b
-stand; the library recipe MISSES rows 5, 6a, 6c here (cause twin J19; B's
-stage-2 gate held, ruling 81). A: A1, A3 in band, A2 miss; size-S arm
-mis-sized (matched arm W48, J14). **In his world:
-handed the direction B eats, then loses it (E2c); on his own eye, 16 or
-128 rays, nothing eats — B's critic runs away on eye content (J17 hunt).**
-Hand forager 20/20 at d0: re-read on mujoco 3.17.0 (J20).
-Keep round running (J18). Stage-2 verdict Jan–Feb 2027 at best.
+status (12-06): **stage 1 done for B; stage 2 STARTED.** Both brains reproduce
+a published number (B rows 1b, 3, 6b, 6c-2, B-7c, B-7d; A1, A3, A2-off 851.8).
+In his world B + resets eats at 1M on 20/20 from his own eye. The race's
+rule is FROZEN for B (ruling 185), 21 lives launching; A stamped after its
+pilot; B-mem and the battery being priced.
+B's keep K1 and eye bins16 BY VERDICT. Verdict Jan–Feb 2027.
 Fusion UNDECIDED; control VACANT.
 
 **M4 — One body that moves.** He moves well in the same body he survives in;
@@ -57,8 +56,9 @@ hands that hold, carry and strike.
 needs: the chosen brain (M3); the body review (no published learner does a
 human-like body with hands that also survives). · stage: 3, last and hardest.
 done when: `T2.01` PASS under the seated controller; `LT.08`; a grip test.
-status (11-22): `T2.01` FAIL since Aug 12. Walking layer: published row
-FAIL 1/3; resume fault named and fixed; five-seed re-run ordered (J10).
+status (12-06): `T2.01` FAIL since Aug 12 — re-registered on HumanoidWalk,
+FROZEN, 3 of 4 runs home unread, wiring ordered (J41). The GPU walking path
+reproduces its published row (W-1 972 / 972 / 971). His own body: stage 3.
 
 **M5 — Every sense, in the one brain, each load-bearing.** Eye, learned ear,
 touch, balance, smell, taste, pain, temperature, hunger, thirst, voice — each
@@ -66,9 +66,9 @@ passing hide-it, fake-sense and combination tests; nothing ready-made inside.
 needs: the chosen brain (M3); the eye first (the record: words need sight).
 stage: 3. · done when: `coverage` shows a passing CLAIM per sense in the
 seated brain and the unison gates pass.
-status (11-15): of 22 passing claims, 1 runs in the living stack (`PS.03`);
-the rest are bench proofs, to earn again in him. No learned ear (11-22:
-ear row VOID; needs-hidden row FAIL twice, closed to stage 3).
+status (12-06): of 22 passing claims, 1 runs in the living stack (`PS.03`).
+Eye bins16 BY VERDICT; published ear architecture reproduces (96.9), his
+own learned ear waits for stage 3.
 
 **M6 — Words.** The parent voice teaches him; he ties words to his own life,
 says true things about himself, can be advised and is nobody's puppet.
@@ -85,7 +85,8 @@ death does not erase (`XL.01`, `NE.08`), hand-over (`LF.06`), the ladder and
 the apple unprompted (`LT.03`+). Its first gate, `LF.04` (living improves
 him), is stage 3's first job on the chosen brain.
 needs: a brain that eats (M3); `PS.02` for `XL.01`. · stage: 3, then 4.
-done when: those PASS. · status (11-15): `LF.04` FAIL; `LF.06` built, waits.
+done when: those PASS. · status (12-06): `LF.04` FAIL; `LF.06` built, waits.
+Bench: resets keep B eating late (10/10 vs 0/10); sleep bet 2 ALIVE.
 
 **M8 — A living Jack.** Hours-long lives, everything at once; remembered
 across sessions and deaths; watched, talked to, left things.

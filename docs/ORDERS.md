@@ -164,9 +164,9 @@ prior: published — Playground HumanoidWalk Brax PPO ≈ 470 at 88.47M steps, s
 carried into the registry; no bar moves.** (1) `T2.01`'s implementation
 becomes `experiments/body/t201_row_spec.py` (`0646dfea`): it READS the
 harvested row and trains nothing. (2) `depends_on` becomes
-`["T1.14", "T0.10", "T0.12"]`: `T2.00` (the torch pipeline's loss ratio) and
+`["T1.14", "T0.10"]`: `T2.00` (the torch pipeline's loss ratio) and
 `T0.09` (Colab) guarded a pipeline this row never touches; Kaggle's
-round-trip and the GPU meter are what it stands on; W-1 REPRODUCES is
+round-trip is what it stands on; W-1 REPRODUCES is
 asserted inside the row spec, which refuses without it. (3) The wiring
 commit quotes, side by side, the frozen bar from `t201_mjx.md` and the bar
 the spec applies (5σ, all seeds, lr-0 twin → VOID, E 127,795,200) and a
@@ -274,6 +274,11 @@ a relocated world. The hindsight eye: NOT SHOWN at 500k (J38), closed.
 3. `docs/research/STAGE2_PREDICTION.md`: one paragraph — what
    NOT_DISTINGUISHED will mean (RESEARCH 12-06 04:15), written before any
    race life is read.
+4. `LF.03` (one whole life — milestone M1 rests on it) is PASS but STALE:
+   its test file changed after the 11-15 run. Print its declared budget
+   and venue; box CPU < 15 min → `python -m experiments.run LF.03` ONCE
+   (this WRITES the ledger — once, no "quick check" first). A FAIL is INBOX
+   first line: M1 reopens and outranks everything. Longer → INBOX its price.
 
 ---
 
@@ -299,6 +304,9 @@ a second backend.
 **Do.** Smallest change in the existing files (no new organ); planted
 tests: a waiter is admitted over the cap, a computing job is not; a
 refused-push line seats nothing; no-failover refuses Colab. Mutants caught.
+Then, same commit as (3) and never before it: `T0.11` (Backend failover,
+PASS) gains the clause "a job declaring no-failover never runs on a second
+backend", with its own must-fail control (the pre-fix `gpu.py` path).
 serves: standing objective 3 · philosophy 5, 6.
 **done when:** the three tests pass and the next waiter launch quotes its admission line.
 state: 12-06 06:55 (DIRECTOR) opened.
@@ -328,6 +336,10 @@ torch pin 2.6.0+cu126 in the Kaggle preamble; a Colab fallback's
 `est_hours` is doubled (2 CPUs, 12-06 03:10). (5) Kaggle s12
 (`jack-ladder-1795867241`): 4.36 h charged on a row whose message is
 `status=queued` — check the kernel's real state, one INBOX line.
+(6) AFTER `T2.01` is read: `T0.12` (GPU-hour accounting, PASS) gains a
+property "a charge made from a job worktree (`JACK_REPO`) debits main's
+meter", control = the pre-S24 path must FAIL it (5.85 h went unseen for two
+weeks). If it reads red, that is a repair the same day.
 
 ---
 
