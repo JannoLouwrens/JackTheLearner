@@ -5196,3 +5196,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Box item (J31): `stage2_read._check` refuses any `complete: false` run, and the order's branch ("a cell not whole after its relaunch → VOID by name, the read says n") has no path in the reader. B s3003 / F-blind s3003 may land not whole ≈ 05:00Z → look 1 would refuse, not read.
 - Not built (27-min slot); exact spec in J31's next line + INBOX. Must be built and tested before any cell is read.
 - Served: 4 (a VOID seed named and counted, not silently blocking or silently dropped).
+
+## 2026-12-06 23:15 · LAB · sleep bets 3–4 read once
+- 25/25 cells + summary home; read once by the bars frozen in `795f58f8`. Bet 3 `grow` ALIVE (lived −304.2 vs even −311.5, bar −358.2; final −160.2 vs −175.6); twin `shrink` −505.4 fails 5/5 → age claim SHOWN; ctrl −1234 not VOID.
+- Bet 4 `sleep1000do` DEAD (lived −376.2 < −358.2; final −155.9 best) — dropout does not cure the early stale-policy cost.
+- LAB.md entry rewritten; INBOX line proposes grow as a stage-3 candidate beside bet 2. No new launch this slot.
+- Served: 3, 4, 7 (END-FIT 2: long awake stretches without learning compute).

@@ -94,7 +94,7 @@ Folded 2026-11-12 23:40 (was 20 KB): full text of every entry is in git
   and `sleep_burst_bet2/` are partial folders, NOT evidence, never read.
   Philosophy 4, 7.
 
-- 12-06 · **Nights that grow with age** (Consolidation; PRIORS §6 "still
+- 12-06 · **Nights that grow with age** · **ALIVE** (Consolidation; PRIORS §6 "still
   unpublished: sleep tied to his sleep need"; `sleep_burst.py --judge
   grow,sleep1000do`). **Bet 3:** a night after every life while young
   (decisions 0–4k), every 5 lives (4k–8k), then every 20 (8k–20k) costs B
@@ -114,7 +114,15 @@ Folded 2026-11-12 23:40 (was 20 KB): full text of every entry is in git
   Matsushima 2021 — SAC with few deployments does badly; nobody publishes a
   night length that changes with age. Budget: 20 cells × ~10 CPU-min ≈
   3.3 CPU-h, box, detached — reachable. Pendulum only: his world untested.
-  **LAUNCHED 12-06 11:15Z, UNREAD** (`launch_detached`, worktree
-  `/data/wt/jack-lab-bet3` @`795f58f8`, out `/data/jack-logs/lab/
-  sleep_burst_bet3/`, 25 cells, 2 workers, ≈ 2–3 h wall). Read ONCE when
-  25/25 cells and `summary.json` exist; no partial read. Philosophy 3, 4, 7.
+  **READ ONCE 12-06 23:10Z** (25/25 + `summary.json`, `/data/jack-logs/lab/
+  sleep_burst_bet3/`). **Bet 3 ALIVE, age claim SHOWN:** grow lived −304.2
+  ± 25.9 vs even −311.5 (bar −358.2), final −160.2 vs −175.6 (bar −225.6);
+  shrink lived **−505.4**, below the bar on 5 of 5 seeds (final −167.6 —
+  it catches up, the cost is all early); ctrl −1234.4, not VOID. Plainly:
+  long nights are free once he can act, and costly while he cannot — it is
+  "do not go 4k decisions unlearning while incompetent", not proof of an
+  infant clock. **Bet 4 DEAD:** sleep1000do lived −376.2 (bar −358.2;
+  final −155.9, best of all) — dropout does not fix bet 1's early cost,
+  which confirms the cost is a stale policy, not an overfit critic (SPEQ's
+  fix answers a different failure). → stage-3 candidate beside bet 2
+  (INBOX). Pendulum only. Philosophy 3, 4, 7.
