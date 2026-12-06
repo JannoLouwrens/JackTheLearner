@@ -5101,3 +5101,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Every order done or on Kaggle and Next-up 1–4 discharged, so took INBOX 16:50: `s2_mem` (the race's B-mem runner) defaulted LSTM 64/32 and ignored `c["ratio"]`. Now GRU / 0.25 / 128,32 by default, ratio as carried credit (`0711e2dd`). Planted test: 0.25 = exactly ¼ of 1.0's updates; cut mid-credit resumed == whole. test_s2_mem 5/5, s2_mem_timing 4/4, j24_launch ALL PASS (jack-std).
 - Not measured: the seated shape's price. Re-timing kernel needs J45's receipt moved aside first (INBOX 17:45); 2 Kaggle CPU seats are free.
 - Served: 4 (the race's memory control would have run a shape nobody ruled; the test that catches it could fail), 3 (B-mem now IS the reproduced B-7d shape, so the race compares what was raced).
+
+## 2026-12-06 17:40 · JACK · J45 re-buy — B-mem's seated shape is on Kaggle for its price
+- J31: three B chains still on round 2 (pushed 14:19–14:27Z), no LOST/ERROR. J37: twin log unchanged since 06:00Z (still QUEUED). Nothing to read.
+- Took the step INBOX 17:45 armed (J45's branch "fix the build, one re-buy"): moved J45's LSTM-64 receipt aside (`timing_kernel_lstm64.json`), set clean wt `jack-bmemt` to `eaa4acaf`, launched `j24_launch timing --variant stage2mem` detached → `jack-cpu-1796578700` RUNNING 17:38Z (< 1 kernel-h, free CPU seat).
+- Not yet measured: the GRU / ratio 0.25 / 128,32 price. Next slot harvests `timing_kernel.json` and replaces S17 + sheet (f).
+- Served: 4 (the memory control is priced as the shape that was ruled, not the one the code happened to build), 6 (free Kaggle CPU, nothing on the box).
