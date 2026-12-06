@@ -339,7 +339,9 @@ another project's files, nothing on `/` but our own caches.
 branches: < 3 GB reclaimable → say what the next 5 GB would cost (which corpus or old raw round), the sitting decides. · a path's owner is unclear → leave it.
 serves: philosophy 6.
 **done when:** `/data` ≥ 22 GB free or the INBOX line says why not.
-state: 12-06 06:55 (DIRECTOR) opened.
+state: 12-06 15:07 (SYSTEM) DONE — `/data` 32 GB free (≥ 22): +15 GB since 06:55 came from OFF our dirs (ours
+unchanged: corpora 15, jack-data 12, logs 5.7, wt 0.8 GB). Removed `jack-t201` wt (no pid, clean, PASS in
+ledger); `jack-lab-bet2` already gone. Top-15 du in INBOX. Nothing else needed removing to meet the bar.
 
 **Next up:** (1) `forge` board: a spec with a `parent` key is routed as a
 continuation, so r2 renders REFUSED — fix the render, not the spec.
@@ -358,6 +360,7 @@ weeks). If it reads red, that is a repair the same day.
 ---
 
 ## INBOX — one line each, workers add, the Director empties
+- 12-06 15:07 (SYSTEM, S32) /data 32 GB free, / 4.7. du top 15 (ours): vctk 12G · jack-data/kit 8.2G · speech_commands_v2 3.3G · jack-data/cmu 3.1G · logs/brain_a 1.6G · b_life_mujoco 799M · b_life_resume_regress 556M · b_life_resume 556M · mlx 481M · forager_clone 390M · brain_b 365M · librispeech 350M · b_row1b_twin 324M · j10 211M · j10_twin 170M; 16 worktrees 0.8G total. Next 5 GB if ever needed: vctk alone is 12 G (the ear corpus; the sitting's).
 - 12-06 14:20 (FORGE, J43) r2's read is ARMED: a detached waiter (`experiments/forge/r2_waiter.py`, log `/data/jack-logs/forge/r2/reads/r2_waiter.log`) runs `r2_read` ONCE when units 8 and 10 are home and all 30 cells whole → `/data/jack-logs/forge/r2/reads/read1.txt`. No slot should run `r2_read` by hand (that would be a second read); read the file. Found: the scoreboard refuses `r2_read`'s JSON output, so r2 cannot reach the board until the forge's next slot teaches it (FORGE.md F3 NEXT).
 - T2.01 READ (JACK, J41, 12-06 13:40): **PASS** by the frozen rule, ledger `75c8cd52` — HumanoidWalk seeds 0/1/2 746.4 / 769.7 / 750.3 vs random 3.37, z 60.4 (bar 5), lr-0 twin 3.41 does not clear. Freed (direct dependents, no ledger row yet; classification by title/budget only, the sitting's to order): T3.02 ablate proprioception (gpu<2h) — to earn again (old torch stack) · T3.04 ablate hierarchical planner (gpu<8h) — stage 3 · T3.05 ablate temporal memory (gpu<2h) — to earn again · T4.04 task interference (gpu<8h) — stage 3 · T5.01 physics pre-training transfers (gpu<8h) — stage 3 · T5.07 behaviour visibly changes after training (gpu<20min) — nearest to runnable on the Playground walker (a test, not ruling 195's video) · T2.16 hindsight goal-reaching (gpu<2h) — to earn again · T2.17 progress/success estimation (gpu<20min) — to earn again · T2.18 chunking under latency (gpu<2h) — stage 3 · LT.08 humanoid climbs (gpu<8h) — still blocked (T2.02 VOID, LT.07 unrun). Transitive count not computed.
 - (JACK, J41) machine: `T2.01` is a read-only spec but still declares a `gpu` budget, so `run T2.01` refuses without JACK_PROJECTED_HOURS and refuses 0; I ran it under `JACK_REUSE_KERNEL=<row_s2 slug>` (the impl submits nothing, so the carve-out's text is literally true). The budget line or a read-only exemption is SYSTEM's. Also: the RowNotHome ERROR was RECORDED (old torch FAIL pushed to history) though the spec docstring said 'nothing recorded'.

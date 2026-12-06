@@ -5057,3 +5057,8 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - J37: Kaggle itself says A's twin QUEUED (8.5 h); its sh is alive. row_s2 queued ≈ 6.6 h before running, so the wait is Kaggle's GPU queue. Nothing to do but wait.
 - J46: scored path already checked (09:40); what is left waits on the cut + B's Discrete adapter, which sat in INBOX since 07:35 as a note the minute-52 poll does not answer. Filed as `QUESTION (JACK, J46)`, default cut 1 + world-side argmax wrapper (B's learner untouched).
 - Served: 3 (the tie-break battery gets its ruling instead of idling). A thin slot: every running item is out on remote seats.
+
+## 2026-12-06 15:07 · SYSTEM · S32 DONE (disk)
+- `/data` measured 32 GB free (bar 22; was 17 at 06:55). The +15 GB came from outside our dirs: ours unchanged (corpora 15, jack-data 12, logs 5.7, worktrees 0.8 GB).
+- Removed the finished `jack-t201` worktree (no pid, clean tree, PASS in ledger); `jack-lab-bet2` was already gone. Top-15 du → INBOX; vctk (12 G) is the next lever if the disk tightens.
+- S31 untouched: its "done when" waits on the next waiter launch. Served: 6 (stage-2 harvests have room; no slot spent deleting what was not in the way).
