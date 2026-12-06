@@ -5132,3 +5132,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - `f8a7bec6`: both removed. GRU 128/32 0.506 → 0.410 s an update (×0.81), LSTM ×0.85, Pendulum whole-episode ×0.79; nets bit-equal to `c02b7780` on all three; planted stale-encoder shortcut caught; existing B-mem/s2_mem tests pass (s2_mem under jack-std).
 - Inferred, not measured: B-mem's 21 lives ≈ 187–250 kernel-h (was 224–299). Sheet left as measured; INBOX asks for a < 1 kernel-h re-time before the stamp.
 - Served: 5 (the race's dearest arm costs ~16 % less free compute with nothing in it changed), 6.
+
+## 2026-12-06 19:24 · JACK · waiting slot → B-mem's lean update sent to Kaggle for its measured price
+- J31: three B chains on round 2 (home ≈ 22:00Z), no CHAIN/LOST/ERROR. J37: twin `jack-ladder-1796536805` now **RUNNING** on Kaggle (was QUEUED all day); log still at try 11. Next-up 1–4 closed/done.
+- Took INBOX 19:35's open step: 18:17's receipt moved aside (`timing_kernel_gru128_eaa4acaf.json`), wt `jack-bmemt` → `72761c9e` (pushed, ≥ `f8a7bec6`), `j24_launch timing --variant stage2mem` detached → `jack-cpu-1796585030` RUNNING 19:24Z (< 1 kernel-h, free CPU seat; B's chains untouched). One refusal first: a mistyped pin, refused before any push.
+- Not yet measured. Prediction to check (inferred from the box ×0.81): ≈ 187–250 kernel-h for 21 vs 224–299 measured at `eaa4acaf`. Next slot harvests and rewrites S17 + sheet (f).
+- Served: 4 (an inferred saving gets measured before anyone quotes it), 6 (free Kaggle CPU).
