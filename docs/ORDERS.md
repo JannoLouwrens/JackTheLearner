@@ -125,7 +125,7 @@ life is refused by name (S21); S10 is measured. Nothing else is frozen.
 **Do — first JACK slot, before anything else.** (1) `git pull`; confirm the
 launcher accepts the pin (`j24_launch` prints no "not FROZEN"). If the
 STATUS line is not on main yet, the sitting is still writing: do J43 first
-and come back. (2) Clean worktree `/data/wt/jack-s2` at the pushed pin,
+and come back. (2) Clean worktree `/data/wt/jack-s2` at a pushed pin AT OR AFTER `2612de61` (the sitting's launcher guard: B's stamp cannot launch B-mem),
 `JACK_WATCHER=cpu`. Launch the 9 units as **THREE chains of 3 units**
 (≈ 47 h each, home Tuesday; 5 seats would be faster but r2 holds two and
 nobody will be here to refill). Head the chains with the units carrying
@@ -217,6 +217,8 @@ prior: published — recurrent SAC on velocity-only Pendulum −190.9…−154.5
 takes the sheet's default (S12/S23 raw, S13 at ×0.25, S14, S15, S16 K1 as
 B's, S22 late meals only). It is stamped once ONE timing kernel has run the
 shape in his world (rulings 86, 99) — an inferred price freezes nothing.
+Its stamp is its own line, `**STATUS-BMEM: FROZEN`, a sitting's to write;
+`--variant stage2mem` refuses every race job until then (`timing` is not a race job).
 **Do.** When a CPU seat is free behind J31 and J43 (tonight, after r2's
 chains end): one < 1 kernel-h kernel, `--variant stage2mem`, 3 cells on
 timing seeds 961–963, 20k decisions each → decisions/s a cell → kernel-h a
