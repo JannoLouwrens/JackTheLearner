@@ -4885,3 +4885,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - J37: v3's log had no `gate open` → per ruling 183, v3 sh 1438403 killed by number and re-launched via `launch_detached` with `A_PILOT_NEED_H=4.5` (wrapper 1481968 → sh 1481979, same script, log, worktree @f51125fe). Selftest before launch: meter 14.98, ok, gate closed; log confirms "meter >= 4.5 h".
 - J43: both r2 chain logs 0 `ERROR rc`/`0 decisions` (s1, s2, s4, s5 home; 3, 6 running).
 - No seed lived; no ledger change. Philosophy 6 (a second seed of A's first lives seated on free GPU hours the measured price says fit, instead of refused on a stale guess).
+
+## 2026-12-06 01:25 · JACK · J41 waiting (row_s0 + row_s1 QUEUED on Kaggle) → J43: units 2, 5, 6 checked whole
+- J41: waiter 1423966 alive; Kaggle reports both row kernels QUEUED (1 h 17 m, 54 m) — queue, not the cap. J37 v3 (sh 1481979) alive, gate closed (waits on the row).
+- J43: chain 4–6 `CHAIN DONE`; units 2, 5, 6 structure-checked (no score read): 9/9 cells 300k decisions, rc 0, pin 8b56ee83, spec sha 92f1a770, knobs as frozen. Unit 3 still running. The freed CPU seat is left empty per ruling 178 (units 7–10 are the sitting's).
+- Box list (J31 → J42 → J43 → Next-up) still exhausted, as INBOX 22:50 says; this slot is closer to a check than a unit — a finding for the Director, not hidden.
+- No ledger change. Philosophy 4 (the round is read once, whole, on cells verified to be the frozen ones) — weakly served.
