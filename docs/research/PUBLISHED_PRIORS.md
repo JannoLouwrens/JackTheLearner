@@ -314,6 +314,8 @@ Long form: `/data/jack-research/sec7r_2026-12-05_longform.md` (34 KB; parts A ea
 
 ## 8. The correct test method (2026-11-15; serves stage 2 and every step-4 experiment)
 
+> RE-CHECK IN PROGRESS 2026-12-06 04:15Z (rule 4, oldest section): 2024–26 work vs stage 2's frozen-to-be test (`stage2_read.py`, permutation on late meals/life, looks 10/21 at 0.025). Notes land in `/data/jack-research/sec8r_{A,B,C}/`.
+
 Long form: `$N/test_method.md` (163 KB). Power figures are the notes' own exact enumeration or simulation (inf).
 
 **Already known**
