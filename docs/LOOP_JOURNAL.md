@@ -4964,3 +4964,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - J41: row waiter 1423966 alive, 0 `non-capacity refusal`; `kaggle kernels status` row_s2 `-1796530145` QUEUED (since 04:09Z, 2.5 h). J37: v4 sh 1715231 alive; twin `jack-ladder-1796536805` QUEUED (since 06:08Z). Nothing home, nothing to read.
 - Box list J31 → J43 → Next-up still exhausted (J31's S10 priced last slot; J43 units 7–10 wait for today's sitting). No box item taken; no invented work.
 - No ledger change. Philosophy: 4 only weakly (the reads stay ONCE, on whole data) — a check-only slot serves no line directly; finding for the Director: waiting slots still have no box item.
+
+## 2026-12-06 07:15 · JACK · J31 + J43 — all five Kaggle CPU seats filled before the usage stop
+- Meter commit first (cpu_budget, ruling 167). B arms FROZEN on main (ruling 185); pin c0d2e6bd ≥ 2612de61; launcher read FROZEN.
+- J31: three stage-2 B chains from `/data/wt/jack-s2`: units 1→3→5 (`jack-cpu-1796540936`), 2→4→6 (`-1796540971`), 8→9→7 (`-1796541006`) — heads ordered so look 1 (3001–3010 + F-blind) is whole after two rounds. All RUNNING 07:12Z.
+- J43: forge r2 units 7→8 (`-1796541051`) and 9→10 (`-1796541091`) from `/data/wt/jack-r2` @8b56ee83, RUNNING 07:12Z.
+- J41 row_s2 and J37's lr-0 twin still QUEUED on Kaggle GPU. No ledger change; nothing read.
+- Served: 3 (the brain is chosen by a race, and B's half now runs on its frozen rule) and 6 (free seats used before the stop strands them for four days).

@@ -2809,14 +2809,14 @@
         "W0.PL": 91.78,
         "detached:a_pilot_w49_v2.log": 42.15,
         "detached:a_pilot_w49_v3.log": 18.63,
-        "detached:a_pilot_w49_v4.log": 81.36,
+        "detached:a_pilot_w49_v4.log": 92.43,
         "detached:chain_r2_1-3.log": 340.05,
         "detached:chain_r2_4-6.log": 288.73,
         "detached:sleep_burst_bet2_whole.log": 2550.53,
         "detached:timing.log": 54.93,
         "detached:waiter.log": 2570.99
       },
-      "used_s": 7536.58
+      "used_s": 7547.65
     }
   },
   "last_child_s": {
