@@ -5183,3 +5183,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Box item (J31): the QUESTION's "untested path" measured. A controller on main HEAD would push seg 2 as sha 4d4f50ad ≠ receipt 12cee28b → reattach refused. From `/data/wt/jack-s2` @c0d2e6bd with `rr.MAX_SEGMENTS = 4`, seg 2 hashes = receipts on s1/s2/s8 and seg 3 bodies build → `JACK_REUSE_KERNEL` re-attach works with no second push.
 - So option A is runnable without new code, but only before seg 2 lands (≈ 05:00Z); after that a cut unit is assembled and cannot carry on. Not applied — the Director's.
 - Served: 4 (a foreseeable VOID made fixable by a measurement that could have failed), 6 (no free kernel-hour pushed twice).
+
+## 2026-12-06 22:35 · JACK · J37 → A's pilot read once
+- J31 check first: no CHAIN/LOST/ERROR in the three chain logs (seg 2 in flight).
+- A's twin home 22:19Z (rc 0, 3.49 T4-h charged after ≈ 16 h queued); v4 lane then tried s4102: `gpu.submit` refused (needs 6.5 h vs meter 5.13; ruling 183 said 4.5) → NOT SEATED, lane stopped.
+- `a_pilot_read --accept-lost s4102` ONCE: s4101 8.0 late meals a life, twin 1.26 → ruling 182 "one seed — S2 not answered; s4101 eats late"; not VOID. B+K1 at 300k: 13.5 beside.
+- Written into `a_pilot_s2.md` READ + INBOX first line; gate 4 (A's stamp) is the sitting's.
+- Served: 3 (A has now lived in his world before the race chooses), 4 (a twin that could have eaten like the learner did not).

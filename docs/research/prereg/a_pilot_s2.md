@@ -48,3 +48,22 @@ meals per life from the world; a reader with a planted test reads them.
 
 Late collapse: plain B's collapse appears only past 500k (STAGE2_PREDICTION §6), so a
 300k life cannot say whether A keeps eating. Nor can two seeds say "A eats reliably".
+
+## READ — 2026-12-06 22:30Z (JACK, J37; `a_pilot_read` once → `/data/jack-logs/brain_a/a_pilot/read/read.json`)
+
+| life | late meals a life | late lives | steps |
+|---|---|---|---|
+| s4101 (A2-off) | **8.0** | 16 of 59 | 300,000, whole |
+| twin s4101 lr 0 | 1.26 | 34 of 77 | 300,000, whole |
+| s4102 | LOST — NOT SEATED | — | — |
+| beside: B+K1 @300k (J32) | 13.5 | 20 runs | — |
+
+- **Branch (ruling 182): one seed — S2 not answered (ruling 177); s4101 eats late**
+  (8.0 ≥ 2 × 1.26 and ≥ 1.26 + 1.0). Not VOID: the twin does not eat like the learner.
+- s4102 NOT SEATED: twin home 22:19Z, meter 5.13 h ≥ ruling 183's 4.5 h, but
+  `gpu.submit` refused the push (needs 6.5 h, its own estimate) — a non-capacity
+  refusal, lane stopped; W49 ends after Fri 12-11 12:00Z, so it cannot be seated in time.
+  Read with `--accept-lost s4102` (a session lost is not re-bought).
+- Charges: s4101 3.62 T4-h, twin 3.49 T4-h (12,552 s; ≈ 16.3 h of it queued, not charged).
+- A at 300k eats 8.0 late meals a life, below B+K1's 13.5 at the same cut — one seed,
+  a reading, not a verdict. Gate 4 (stamp A's arm) is the sitting's call.
