@@ -4,7 +4,7 @@
 Every line here is backed by an experiment that could have failed;
 `experiments/ledger.json` holds the evidence.
 
-## 111 / 270 demonstrated
+## 112 / 270 demonstrated
 
 `[x]` proved · `[!]` failed, needs a fix · `[-]` blocked by a dependency · `[ ]` not run
 
@@ -49,8 +49,8 @@ Every line here is backed by an experiment that could have failed;
       - _asserts:_ Same contract via the Kaggle kernels API.
       - _dies if:_ Kernel fails to run headless or artifacts are unreachable.
 - [x] **T0.11** Backend failover
-      - _asserts:_ If Colab refuses a GPU, the job runs on Kaggle unmodified.
-      - _dies if:_ A job that needs editing to switch backend.
+      - _asserts:_ If Colab refuses a GPU, the job runs on Kaggle unmodified; a job declaring no-failover never runs on a second backend.
+      - _dies if:_ A job that needs editing to switch backend; a JACK_NO_FAILOVER=1 job that reaches Colab.
 - [x] **T0.12** GPU-hour accounting
       - _asserts:_ Every GPU run debits a weekly budget file; the ladder refuses to launch past quota.
       - _dies if:_ A run proceeds with the budget exhausted.
@@ -114,7 +114,7 @@ Every line here is backed by an experiment that could have failed;
 
 ### Tier 2 — COMPONENT vs NULL — does it beat the baseline?
 
-- [!] **T2.01** Locomotion beats a random policy  — all_seeds_beat_random=1.0; all_seeds_beat_random_std=0.0
+- [x] **T2.01** Locomotion beats a random policy
       - _asserts:_ Trained policy return exceeds random-action return by >5 sigma.
       - _dies if:_ Return within seed noise of random.
 - [~] **T2.02** Locomotion beats the honest MLP baseline  — backend=kaggle; gpu=Tesla P100-PCIE-16GB
@@ -1189,7 +1189,7 @@ Every line here is backed by an experiment that could have failed;
 
 ### Tier 0 — HARNESS — can we measure anything?
 
-- [!] **T0.32** The real-time factor is measured, recorded, and gates long runs  — achieved_s=1.196; ceiling_admitted=False
+- [!] **T0.32** The real-time factor is measured, recorded, and gates long runs  — achieved_s=1.212; ceiling_admitted=False
       - _asserts:_ For any declared control path, the harness measures sim-seconds per real second before a long run starts, and REFUSES a run whose projected duration exceeds the spec's timeout or the box's tenant-safety budget.
       - _dies if:_ A long run launching with a projected duration past its own timeout, OR a projection that differs from the achieved duration by >25%.
       - _then delete:_ Nothing directly; it prevents burning a Sunday quota on a run that could never have finished.

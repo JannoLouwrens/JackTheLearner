@@ -134639,31 +134639,24 @@
       "status": "PASS"
     },
     "T2.01": {
-      "amended": [
-        {
-          "at": "2026-08-19T07:36:26",
-          "by": "overseer-17th-audit-B2",
-          "changes": [
-            {
-              "field": "hardware",
-              "from": "aarch64/Linux/torch2.8.0+cpu/cpu",
-              "to": "remote/Tesla P100-PCIE-16GB (dispatched from aarch64/Linux/torch2.8.0+cpu/cpu)"
-            }
-          ],
-          "commit": "f47c372+dirty",
-          "reason": "provenance amendment: hardware stamped the dispatcher while metrics[gpu] names the machine that ran the work; reconciled via --fix-hardware, status/metrics/seeds untouched"
-        }
-      ],
+      "amended": [],
       "attempt": null,
-      "commit": "08444b2",
+      "commit": "75c8cd52",
+      "compute_s": null,
       "control_metrics": {
-        "untrained_mean": 158.0,
-        "untrained_mean_std": 0.0,
-        "untrained_sigma_advantage": 1.26,
+        "twin_clears": 0.0,
+        "twin_clears_std": 0.0,
+        "twin_score": 3.41,
+        "twin_score_std": 0.0,
+        "twin_scored": 1.0,
+        "twin_scored_std": 0.0,
+        "untrained_sigma_advantage": 0.021,
         "untrained_sigma_advantage_std": 0.0
       },
-      "duration_s": 20097.42,
-      "hardware": "remote/Tesla P100-PCIE-16GB (dispatched from aarch64/Linux/torch2.8.0+cpu/cpu)",
+      "dirty_files": null,
+      "duration_s": 1.21,
+      "gpu_job_id": null,
+      "hardware": "aarch64/Linux/torch2.8.0+cpu/cpu",
       "history": [
         {
           "amended": [
@@ -134696,138 +134689,492 @@
           "message": "pre-registered threshold not met",
           "ran_at": "2026-08-10T01:17:15",
           "status": "FAIL"
+        },
+        {
+          "amended": [
+            {
+              "at": "2026-08-19T07:36:26",
+              "by": "overseer-17th-audit-B2",
+              "changes": [
+                {
+                  "field": "hardware",
+                  "from": "aarch64/Linux/torch2.8.0+cpu/cpu",
+                  "to": "remote/Tesla P100-PCIE-16GB (dispatched from aarch64/Linux/torch2.8.0+cpu/cpu)"
+                }
+              ],
+              "commit": "f47c372+dirty",
+              "reason": "provenance amendment: hardware stamped the dispatcher while metrics[gpu] names the machine that ran the work; reconciled via --fix-hardware, status/metrics/seeds untouched"
+            }
+          ],
+          "attempt": null,
+          "commit": "08444b2",
+          "control_metrics": {
+            "untrained_mean": 158.0,
+            "untrained_mean_std": 0.0,
+            "untrained_sigma_advantage": 1.26,
+            "untrained_sigma_advantage_std": 0.0
+          },
+          "duration_s": 20097.42,
+          "hardware": "remote/Tesla P100-PCIE-16GB (dispatched from aarch64/Linux/torch2.8.0+cpu/cpu)",
+          "impl_sha": "9cc96fc7bb04222b",
+          "message": "pre-registered threshold not met",
+          "metrics": {
+            "all_seeds_beat_random": 1.0,
+            "all_seeds_beat_random_std": 0.0,
+            "backend": "kaggle",
+            "curve_seed0": [
+              {
+                "action_absmax": 1.3406221866607666,
+                "action_std": 0.3007219135761261,
+                "entropy": 3.681,
+                "iter": 1,
+                "mean_reward": 4.6932878494262695,
+                "pg_loss": 0.1346,
+                "steps": 4096,
+                "value_mean": 0.003336072200909257,
+                "vf_loss": 0.8102
+              },
+              {
+                "action_absmax": 1.2619264125823975,
+                "action_std": 0.30095431208610535,
+                "entropy": 3.701,
+                "iter": 2,
+                "mean_reward": 4.722209930419922,
+                "pg_loss": 0.0064,
+                "steps": 8192,
+                "value_mean": 2.759443759918213,
+                "vf_loss": 0.3755
+              },
+              {
+                "action_absmax": 1.2947593927383423,
+                "action_std": 0.3011690676212311,
+                "entropy": 3.7156,
+                "iter": 3,
+                "mean_reward": 4.745426654815674,
+                "pg_loss": -0.0207,
+                "steps": 12288,
+                "value_mean": 3.187009811401367,
+                "vf_loss": 0.2847
+              },
+              {
+                "action_absmax": 1.3388463258743286,
+                "action_std": 0.3011547029018402,
+                "entropy": 3.7203,
+                "iter": 4,
+                "mean_reward": 4.872282028198242,
+                "pg_loss": -0.0203,
+                "steps": 16384,
+                "value_mean": 3.175347328186035,
+                "vf_loss": 0.2885
+              },
+              {
+                "action_absmax": 1.4993553161621094,
+                "action_std": 0.3006007969379425,
+                "entropy": 3.698,
+                "iter": 6,
+                "mean_reward": 4.926004409790039,
+                "pg_loss": -0.0156,
+                "steps": 24576,
+                "value_mean": 3.4438161849975586,
+                "vf_loss": 0.3303
+              },
+              {
+                "action_absmax": 1.5163161754608154,
+                "action_std": 0.3005311191082001,
+                "entropy": 3.6767,
+                "iter": 11,
+                "mean_reward": 5.0092363357543945,
+                "pg_loss": -0.0143,
+                "steps": 45056,
+                "value_mean": 3.424124240875244,
+                "vf_loss": 0.3116
+              },
+              {
+                "action_absmax": 1.5419416427612305,
+                "action_std": 0.3013670742511749,
+                "entropy": 3.7294,
+                "iter": 16,
+                "mean_reward": 4.917965888977051,
+                "pg_loss": -0.0015,
+                "steps": 65536,
+                "value_mean": 3.343587636947632,
+                "vf_loss": 0.263
+              },
+              {
+                "action_absmax": 1.4480708837509155,
+                "action_std": 0.30249759554862976,
+                "entropy": 3.7724,
+                "iter": 21,
+                "mean_reward": 5.018294334411621,
+                "pg_loss": -0.0043,
+                "steps": 86016,
+                "value_mean": 3.322739601135254,
+                "vf_loss": 0.2915
+              }
+            ],
+            "env_steps_per_seed": [
+              700416,
+              700416,
+              704512
+            ],
+            "gpu": "Tesla P100-PCIE-16GB",
+            "random_mean": 113.3,
+            "random_mean_std": 0.0,
+            "random_std": 33.52,
+            "random_std_std": 0.0,
+            "sigma_advantage": 2.67,
+            "sigma_advantage_std": 0.0,
+            "sigma_used": 108.83,
+            "sigma_used_std": 0.0,
+            "trained_mean": 403.9,
+            "trained_mean_std": 5.68434e-14,
+            "trained_means": [
+              280.1,
+              447.1,
+              484.5
+            ],
+            "trained_std": 108.83,
+            "trained_std_std": 0.0,
+            "wall_minutes": 331.5,
+            "wall_minutes_std": 0.0
+          },
+          "ran_at": "2026-08-12T12:59:15",
+          "seeds": [
+            0,
+            1,
+            2
+          ],
+          "status": "FAIL"
+        },
+        {
+          "amended": [],
+          "attempt": null,
+          "commit": "c72dd94f",
+          "compute_s": null,
+          "control_metrics": {},
+          "dirty_files": null,
+          "duration_s": 5.8,
+          "gpu_job_id": null,
+          "hardware": "aarch64/Linux/torch2.8.0+cpu/cpu",
+          "impl_sha": "abc737e25f7db4d3",
+          "message": "RowNotHome: not home: ['t201_HumanoidWalk_s0_e4.kaggle.json', 't201_HumanoidWalk_s0_lr0_e4.kaggle.json', 't201_HumanoidWalk_s1_e4.kaggle.json', 't201_HumanoidWalk_s2_e4.kaggle.json']",
+          "metrics": {},
+          "peak_rss_inherited": false,
+          "peak_rss_mb": 268.0,
+          "preserved_impl": null,
+          "ran_at": "2026-12-06T13:39:18",
+          "seeds": [
+            0,
+            1,
+            2
+          ],
+          "spec_sha": "e5ea0dca3400026b",
+          "status": "ERROR",
+          "supersedes_fail": {
+            "commit": "08444b2",
+            "dirty": false,
+            "impl_changed": true,
+            "impl_sha": "9cc96fc7bb04222b",
+            "metrics": {
+              "all_seeds_beat_random": 1.0,
+              "all_seeds_beat_random_std": 0.0,
+              "backend": "kaggle",
+              "curve_seed0": [
+                {
+                  "action_absmax": 1.3406221866607666,
+                  "action_std": 0.3007219135761261,
+                  "entropy": 3.681,
+                  "iter": 1,
+                  "mean_reward": 4.6932878494262695,
+                  "pg_loss": 0.1346,
+                  "steps": 4096,
+                  "value_mean": 0.003336072200909257,
+                  "vf_loss": 0.8102
+                },
+                {
+                  "action_absmax": 1.2619264125823975,
+                  "action_std": 0.30095431208610535,
+                  "entropy": 3.701,
+                  "iter": 2,
+                  "mean_reward": 4.722209930419922,
+                  "pg_loss": 0.0064,
+                  "steps": 8192,
+                  "value_mean": 2.759443759918213,
+                  "vf_loss": 0.3755
+                },
+                {
+                  "action_absmax": 1.2947593927383423,
+                  "action_std": 0.3011690676212311,
+                  "entropy": 3.7156,
+                  "iter": 3,
+                  "mean_reward": 4.745426654815674,
+                  "pg_loss": -0.0207,
+                  "steps": 12288,
+                  "value_mean": 3.187009811401367,
+                  "vf_loss": 0.2847
+                },
+                {
+                  "action_absmax": 1.3388463258743286,
+                  "action_std": 0.3011547029018402,
+                  "entropy": 3.7203,
+                  "iter": 4,
+                  "mean_reward": 4.872282028198242,
+                  "pg_loss": -0.0203,
+                  "steps": 16384,
+                  "value_mean": 3.175347328186035,
+                  "vf_loss": 0.2885
+                },
+                {
+                  "action_absmax": 1.4993553161621094,
+                  "action_std": 0.3006007969379425,
+                  "entropy": 3.698,
+                  "iter": 6,
+                  "mean_reward": 4.926004409790039,
+                  "pg_loss": -0.0156,
+                  "steps": 24576,
+                  "value_mean": 3.4438161849975586,
+                  "vf_loss": 0.3303
+                },
+                {
+                  "action_absmax": 1.5163161754608154,
+                  "action_std": 0.3005311191082001,
+                  "entropy": 3.6767,
+                  "iter": 11,
+                  "mean_reward": 5.0092363357543945,
+                  "pg_loss": -0.0143,
+                  "steps": 45056,
+                  "value_mean": 3.424124240875244,
+                  "vf_loss": 0.3116
+                },
+                {
+                  "action_absmax": 1.5419416427612305,
+                  "action_std": 0.3013670742511749,
+                  "entropy": 3.7294,
+                  "iter": 16,
+                  "mean_reward": 4.917965888977051,
+                  "pg_loss": -0.0015,
+                  "steps": 65536,
+                  "value_mean": 3.343587636947632,
+                  "vf_loss": 0.263
+                },
+                {
+                  "action_absmax": 1.4480708837509155,
+                  "action_std": 0.30249759554862976,
+                  "entropy": 3.7724,
+                  "iter": 21,
+                  "mean_reward": 5.018294334411621,
+                  "pg_loss": -0.0043,
+                  "steps": 86016,
+                  "value_mean": 3.322739601135254,
+                  "vf_loss": 0.2915
+                }
+              ],
+              "env_steps_per_seed": [
+                700416,
+                700416,
+                704512
+              ],
+              "gpu": "Tesla P100-PCIE-16GB",
+              "random_mean": 113.3,
+              "random_mean_std": 0.0,
+              "random_std": 33.52,
+              "random_std_std": 0.0,
+              "sigma_advantage": 2.67,
+              "sigma_advantage_std": 0.0,
+              "sigma_used": 108.83,
+              "sigma_used_std": 0.0,
+              "trained_mean": 403.9,
+              "trained_mean_std": 5.68434e-14,
+              "trained_means": [
+                280.1,
+                447.1,
+                484.5
+              ],
+              "trained_std": 108.83,
+              "trained_std_std": 0.0,
+              "wall_minutes": 331.5,
+              "wall_minutes_std": 0.0
+            },
+            "ran_at": "2026-08-12T12:59:15",
+            "spec_changed": null,
+            "spec_sha": null,
+            "status": "FAIL"
+          }
         }
       ],
-      "impl_sha": "9cc96fc7bb04222b",
-      "message": "pre-registered threshold not met",
+      "impl_sha": "d5beb0982fccda9a",
+      "message": "",
       "metrics": {
+        "K": 4.0,
+        "K_std": 0.0,
         "all_seeds_beat_random": 1.0,
         "all_seeds_beat_random_std": 0.0,
-        "backend": "kaggle",
-        "curve_seed0": [
-          {
-            "action_absmax": 1.3406221866607666,
-            "action_std": 0.3007219135761261,
-            "entropy": 3.681,
-            "iter": 1,
-            "mean_reward": 4.6932878494262695,
-            "pg_loss": 0.1346,
-            "steps": 4096,
-            "value_mean": 0.003336072200909257,
-            "vf_loss": 0.8102
-          },
-          {
-            "action_absmax": 1.2619264125823975,
-            "action_std": 0.30095431208610535,
-            "entropy": 3.701,
-            "iter": 2,
-            "mean_reward": 4.722209930419922,
-            "pg_loss": 0.0064,
-            "steps": 8192,
-            "value_mean": 2.759443759918213,
-            "vf_loss": 0.3755
-          },
-          {
-            "action_absmax": 1.2947593927383423,
-            "action_std": 0.3011690676212311,
-            "entropy": 3.7156,
-            "iter": 3,
-            "mean_reward": 4.745426654815674,
-            "pg_loss": -0.0207,
-            "steps": 12288,
-            "value_mean": 3.187009811401367,
-            "vf_loss": 0.2847
-          },
-          {
-            "action_absmax": 1.3388463258743286,
-            "action_std": 0.3011547029018402,
-            "entropy": 3.7203,
-            "iter": 4,
-            "mean_reward": 4.872282028198242,
-            "pg_loss": -0.0203,
-            "steps": 16384,
-            "value_mean": 3.175347328186035,
-            "vf_loss": 0.2885
-          },
-          {
-            "action_absmax": 1.4993553161621094,
-            "action_std": 0.3006007969379425,
-            "entropy": 3.698,
-            "iter": 6,
-            "mean_reward": 4.926004409790039,
-            "pg_loss": -0.0156,
-            "steps": 24576,
-            "value_mean": 3.4438161849975586,
-            "vf_loss": 0.3303
-          },
-          {
-            "action_absmax": 1.5163161754608154,
-            "action_std": 0.3005311191082001,
-            "entropy": 3.6767,
-            "iter": 11,
-            "mean_reward": 5.0092363357543945,
-            "pg_loss": -0.0143,
-            "steps": 45056,
-            "value_mean": 3.424124240875244,
-            "vf_loss": 0.3116
-          },
-          {
-            "action_absmax": 1.5419416427612305,
-            "action_std": 0.3013670742511749,
-            "entropy": 3.7294,
-            "iter": 16,
-            "mean_reward": 4.917965888977051,
-            "pg_loss": -0.0015,
-            "steps": 65536,
-            "value_mean": 3.343587636947632,
-            "vf_loss": 0.263
-          },
-          {
-            "action_absmax": 1.4480708837509155,
-            "action_std": 0.30249759554862976,
-            "entropy": 3.7724,
-            "iter": 21,
-            "mean_reward": 5.018294334411621,
-            "pg_loss": -0.0043,
-            "steps": 86016,
-            "value_mean": 3.322739601135254,
-            "vf_loss": 0.2915
-          }
-        ],
-        "env_steps_per_seed": [
-          700416,
-          700416,
-          704512
-        ],
-        "gpu": "Tesla P100-PCIE-16GB",
-        "random_mean": 113.3,
-        "random_mean_std": 0.0,
-        "random_std": 33.52,
+        "outcome_by_reader": "PASS",
+        "prereg": "t201_mjx.md",
+        "random_mean": 3.37,
+        "random_mean_std": 4.44089e-16,
+        "random_n": 384.0,
+        "random_n_std": 0.0,
+        "random_std": 1.804,
         "random_std_std": 0.0,
-        "sigma_advantage": 2.67,
-        "sigma_advantage_std": 0.0,
-        "sigma_used": 108.83,
+        "sigma_advantage": 60.419,
+        "sigma_advantage_std": 7.10543e-15,
+        "sigma_used": 12.448,
         "sigma_used_std": 0.0,
-        "trained_mean": 403.9,
-        "trained_mean_std": 5.68434e-14,
+        "trained_mean": 755.5,
+        "trained_mean_std": 0.0,
         "trained_means": [
-          280.1,
-          447.1,
-          484.5
+          746.4,
+          769.7,
+          750.3
         ],
-        "trained_std": 108.83,
-        "trained_std_std": 0.0,
-        "wall_minutes": 331.5,
-        "wall_minutes_std": 0.0
+        "trained_std": 12.45,
+        "trained_std_std": 1.77636e-15,
+        "true_steps": 127795200.0,
+        "true_steps_std": 0.0
       },
-      "ran_at": "2026-08-12T12:59:15",
+      "peak_rss_inherited": false,
+      "peak_rss_mb": 268.5,
+      "preserved_impl": null,
+      "ran_at": "2026-12-06T13:40:22",
       "seeds": [
         0,
         1,
         2
       ],
       "spec_id": "T2.01",
-      "status": "FAIL"
+      "spec_sha": "e5ea0dca3400026b",
+      "status": "PASS",
+      "supersedes_fail": {
+        "commit": "08444b2",
+        "dirty": false,
+        "impl_changed": true,
+        "impl_sha": "9cc96fc7bb04222b",
+        "metrics": {
+          "all_seeds_beat_random": 1.0,
+          "all_seeds_beat_random_std": 0.0,
+          "backend": "kaggle",
+          "curve_seed0": [
+            {
+              "action_absmax": 1.3406221866607666,
+              "action_std": 0.3007219135761261,
+              "entropy": 3.681,
+              "iter": 1,
+              "mean_reward": 4.6932878494262695,
+              "pg_loss": 0.1346,
+              "steps": 4096,
+              "value_mean": 0.003336072200909257,
+              "vf_loss": 0.8102
+            },
+            {
+              "action_absmax": 1.2619264125823975,
+              "action_std": 0.30095431208610535,
+              "entropy": 3.701,
+              "iter": 2,
+              "mean_reward": 4.722209930419922,
+              "pg_loss": 0.0064,
+              "steps": 8192,
+              "value_mean": 2.759443759918213,
+              "vf_loss": 0.3755
+            },
+            {
+              "action_absmax": 1.2947593927383423,
+              "action_std": 0.3011690676212311,
+              "entropy": 3.7156,
+              "iter": 3,
+              "mean_reward": 4.745426654815674,
+              "pg_loss": -0.0207,
+              "steps": 12288,
+              "value_mean": 3.187009811401367,
+              "vf_loss": 0.2847
+            },
+            {
+              "action_absmax": 1.3388463258743286,
+              "action_std": 0.3011547029018402,
+              "entropy": 3.7203,
+              "iter": 4,
+              "mean_reward": 4.872282028198242,
+              "pg_loss": -0.0203,
+              "steps": 16384,
+              "value_mean": 3.175347328186035,
+              "vf_loss": 0.2885
+            },
+            {
+              "action_absmax": 1.4993553161621094,
+              "action_std": 0.3006007969379425,
+              "entropy": 3.698,
+              "iter": 6,
+              "mean_reward": 4.926004409790039,
+              "pg_loss": -0.0156,
+              "steps": 24576,
+              "value_mean": 3.4438161849975586,
+              "vf_loss": 0.3303
+            },
+            {
+              "action_absmax": 1.5163161754608154,
+              "action_std": 0.3005311191082001,
+              "entropy": 3.6767,
+              "iter": 11,
+              "mean_reward": 5.0092363357543945,
+              "pg_loss": -0.0143,
+              "steps": 45056,
+              "value_mean": 3.424124240875244,
+              "vf_loss": 0.3116
+            },
+            {
+              "action_absmax": 1.5419416427612305,
+              "action_std": 0.3013670742511749,
+              "entropy": 3.7294,
+              "iter": 16,
+              "mean_reward": 4.917965888977051,
+              "pg_loss": -0.0015,
+              "steps": 65536,
+              "value_mean": 3.343587636947632,
+              "vf_loss": 0.263
+            },
+            {
+              "action_absmax": 1.4480708837509155,
+              "action_std": 0.30249759554862976,
+              "entropy": 3.7724,
+              "iter": 21,
+              "mean_reward": 5.018294334411621,
+              "pg_loss": -0.0043,
+              "steps": 86016,
+              "value_mean": 3.322739601135254,
+              "vf_loss": 0.2915
+            }
+          ],
+          "env_steps_per_seed": [
+            700416,
+            700416,
+            704512
+          ],
+          "gpu": "Tesla P100-PCIE-16GB",
+          "random_mean": 113.3,
+          "random_mean_std": 0.0,
+          "random_std": 33.52,
+          "random_std_std": 0.0,
+          "sigma_advantage": 2.67,
+          "sigma_advantage_std": 0.0,
+          "sigma_used": 108.83,
+          "sigma_used_std": 0.0,
+          "trained_mean": 403.9,
+          "trained_mean_std": 5.68434e-14,
+          "trained_means": [
+            280.1,
+            447.1,
+            484.5
+          ],
+          "trained_std": 108.83,
+          "trained_std_std": 0.0,
+          "wall_minutes": 331.5,
+          "wall_minutes_std": 0.0
+        },
+        "ran_at": "2026-08-12T12:59:15",
+        "spec_changed": null,
+        "spec_sha": null,
+        "status": "FAIL"
+      }
     },
     "T2.02": {
       "amended": [

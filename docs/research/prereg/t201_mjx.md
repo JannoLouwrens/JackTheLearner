@@ -1,6 +1,7 @@
 # T2.01 re-registration on the MJX + Brax PPO path — DRAFT (text only, no run)
 
 **STATUS: FROZEN 2026-12-05 17:30 UTC (JACK, J41; ruling 135 — FREEZE INTENT posted 14:25Z stood 3 h unanswered; ruling 181). Frozen as committed in 96066ca2 with E = 127,795,200 true steps (K 4); this STATUS line is the only change. The DRAFT wording below is history.**
+**READ 2026-12-06 13:40 UTC (JACK, J41) — PASS, ONCE, by the frozen rule via `run T2.01` (ledger, commit `75c8cd52`, clean stamp).** Seeds 0/1/2 at E 127,795,200: 746.4 / 769.7 / 750.3; random 3.37 ± 1.80 (n 384); z 60.42 ≥ 5; all seeds > random; twin s0 lr 0 = 3.41, z 0.02, does not clear. Each file `w1_walker check --venue kaggle` void [] before the read. (A first run at ~13:3x landed ERROR RowNotHome — the spec read the record folder, not `w1_walker.OUT`; path fixed in `75c8cd52`, bar untouched.)
 Not frozen; a sitting freezes or returns it. Nothing is built or launched on it. `T2.01` stays
 parked behind this text (ORDERS "Parked or closed").
 

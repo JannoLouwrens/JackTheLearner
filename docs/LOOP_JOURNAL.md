@@ -5037,3 +5037,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Box smoke (overlay venv `/data/tmp/walkvid/venv`, playground 0.2.0 pins, nice 19): box has no EGL → Xvfb+GLX via `render.ensure_gl`; camera "track" does not exist (back/side/egocentric) — fixed to "side" before any GPU spend; 21 frames OK, frame checked by eye.
 - Launched detached (clean worktree, JACK_NO_FAILOVER=1): Colab T4 assigned 13:31Z, session `ladder-1796563813`, est 2.0 h. Outside the ledger; no score is evidence.
 - Served: 7 (the owner can see the body he will one day walk in) and 4 (display run kept apart from every test). Also cost ~5 min to a pip race of my own making (a first install I wrongly believed dead).
+
+## 2026-12-06 13:40 · JACK · J41 (T2.01 — the oldest blocker, read once: PASS)
+- Chains: J31 ×3 flying, no LOST/ERROR; J43 units 7, 9 home, 8, 10 pushed. Walk video on Colab (13:31Z), nothing home yet.
+- row_s2 came home 12:18Z → all 4 row files `w1_walker check --venue kaggle` void [] → `run T2.01`. Refused twice by the GPU pre-flight (read-only spec, gpu budget; 0 h refused) → ran under JACK_REUSE_KERNEL (impl submits nothing); INBOX'd for SYSTEM.
+- First real run: ERROR RowNotHome, RECORDED — the wired spec read the read-record folder, not where kernels land. One-line path fix + tests 20/20 (shim), committed `75c8cd52` before the re-run; no score seen before the fix.
+- Re-run: **PASS** — 746.4 / 769.7 / 750.3 vs random 3.37, z 60.4 (bar 5), lr-0 twin 3.41 (z 0.02) fails as it must. Frees 10 direct specs (listed in INBOX). Prereg READ line + §29 ours written.
+- Served: 4 (a capability claimed by a test with seeds and a control that failed) and 1 (his body class can learn to walk from scratch on free compute). 2 GPU-guard refusals cost ~3 min.
