@@ -12,6 +12,7 @@ once the mp4 plays; one mp4 kept.
 
     python -m experiments.body.walk_video kernel --venue colab   # one Colab try (launch detached)
     python -m experiments.body.walk_video smoke                  # box: untrained, ~20 frames
+    python -m experiments.body.walk_video render [n_un n_tr]     # box: re-render from saved params
 """
 from __future__ import annotations
 
@@ -112,6 +113,51 @@ def smoke(n: int = 20) -> int:
     return 0
 
 
+def render(frames_un: int | None = None, frames_tr: int | None = None) -> int:
+    """Box re-render from the kernel's saved params (ruling 195: never retrain). CPU, Xvfb+GLX.
+    Same rollout as the kernel's _VIDEO: PRNGKey(20), ~5 s random then ~15 s trained, side camera,
+    deterministic policy. Writes /data/jack-video/walk/walk_s20.mp4."""
+    import functools
+    import pickle
+    from experiments.render import ensure_gl
+    ensure_gl()
+    import jax
+    import mediapy as mp
+    from mujoco_playground import registry
+    from mujoco_playground.config import dm_control_suite_params
+    from brax.training.acme import running_statistics
+    from brax.training.agents.ppo import networks as ppo_networks
+    env = registry.load("HumanoidWalk", config_overrides={"impl": "jax"})
+    cfg = dm_control_suite_params.brax_ppo_config("HumanoidWalk")
+    nf = dict(cfg.network_factory) if "network_factory" in cfg else {}
+    params = pickle.load(open(OUT / PARAMS, "rb"))
+    nets = ppo_networks.make_ppo_networks(env.observation_size, env.action_size,
+                                          preprocess_observations_fn=running_statistics.normalize, **nf)
+    inf = jax.jit(ppo_networks.make_inference_fn(nets)(params[:2], deterministic=True))
+    jr, js = jax.jit(env.reset), jax.jit(env.step)
+
+    def roll(pol, n, key):
+        st = jr(key); tr = [st]
+        for _ in range(n):
+            key, k = jax.random.split(key)
+            st = js(st, pol(st.obs, k)); tr.append(st)
+        return tr
+    key = jax.random.PRNGKey(20)
+    un = roll(lambda o, k: jax.random.uniform(k, (env.action_size,), minval=-1.0, maxval=1.0),
+              frames_un or int(5 / env.dt), key)
+    tr = roll(lambda o, k: inf(o, k)[0], frames_tr or int(15 / env.dt), key)
+    ret = float(sum(float(s.reward) for s in tr[1:]))
+    print("RENDER_ROLLOUT " + json.dumps({"dt": float(env.dt), "frames": len(un) + len(tr), "trained_return": ret}), flush=True)
+    fr = env.render(un + tr, height=480, width=640, camera="side")
+    if not shutil.which("ffmpeg"):
+        import imageio_ffmpeg
+        mp.set_ffmpeg(imageio_ffmpeg.get_ffmpeg_exe())
+    out = Path(os.environ.get("JACK_OUT", str(OUT))) / MP4
+    mp.write_video(str(out), fr, fps=int(round(1 / env.dt)))
+    print("RENDER_SAVED %s (%d bytes, %d frames)" % (out, out.stat().st_size, len(fr)), flush=True)
+    return 0
+
+
 def kernel(venue: str) -> int:
     from experiments.gpu import build_job, submit
     os.environ["JACK_NO_FAILOVER"] = "1"     # ruling 195: Colab ONE try; Kaggle only after 4102 settles
@@ -132,6 +178,8 @@ if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else ""
     if cmd == "smoke":
         sys.exit(smoke())
+    if cmd == "render":
+        sys.exit(render(*(int(a) for a in sys.argv[2:4])))
     if cmd == "kernel":
         sys.exit(kernel(sys.argv[3] if len(sys.argv) > 3 and sys.argv[2] == "--venue" else "colab"))
     print(__doc__); sys.exit(2)
