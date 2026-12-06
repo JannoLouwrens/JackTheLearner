@@ -133,6 +133,10 @@ class Critic(nn.Module):
 
     def forward(self, pa, r, o, a, h=None):
         h, _ = self.enc(pa, r, o, h)
+        return self.heads(h, o, a)
+
+    def heads(self, h, o, a):
+        """Q-heads on an already-encoded sequence (the update's actor step reuses this)."""
         z = torch.cat([h, self.sc(torch.cat([o, a], -1))], -1)
         return self.q1(z), self.q2(z)
 
@@ -148,14 +152,19 @@ class Actor(nn.Module):
 
     def forward(self, pa, r, o, h=None, deterministic=False):
         z, h = self.enc(pa, r, o, h)
+        a, lp = self.head(z, o, deterministic)
+        return a, lp, h
+
+    def head(self, z, o, deterministic=False):
+        """Policy head on an already-encoded sequence: (action, log-prob)."""
         x = self.body(torch.cat([z, self.sc(o)], -1))
         mu, ls = self.mu(x), self.ls(x).clamp(LOG_STD_MIN, LOG_STD_MAX)
         if deterministic:
-            return torch.tanh(mu), None, h
+            return torch.tanh(mu), None
         d = torch.distributions.Normal(mu, ls.exp())
         u = d.rsample(); a = torch.tanh(u)
         lp = (d.log_prob(u) - torch.log(1 - a.pow(2) + 1e-6)).sum(-1, keepdim=True)
-        return a, lp, h
+        return a, lp
 
 
 class BrainBMem:
@@ -245,16 +254,23 @@ class BrainBMem:
             hc0 = self._burn(self.critic.enc, pa, r, o, hc0, burn)
             pa, r, o, a, d = pa[burn:], r[burn:], o[burn:], a[burn:], d[burn:]
         alpha = self.log_alpha.exp().detach()
+        # The actor's encoder runs ONCE: its weights do not move until oa.step(), so the target's
+        # pass and the actor loss's pass were the same numbers computed twice (bit-equal, planted).
+        za, _ = self.actor.enc(pa, r, o, ha0)
         with torch.no_grad():
-            na, nlp, _ = self.actor(pa, r, o, h=ha0)                     # actions at every o[t]
+            na, nlp = self.actor.head(za.detach(), o)                    # actions at every o[t]
             q1t, q2t = self.critic_t(pa, r, o, na, h=hct0)
             v = torch.min(q1t, q2t) - alpha * nlp
             y = r[1:] + (1 - d) * self.c["gamma"] * v[1:]
         q1, q2 = self.critic(pa, r, o, torch.cat([a, a[-1:]], 0), h=hc0)  # pad last; dropped below
         lc = F.mse_loss(q1[:-1], y) + F.mse_loss(q2[:-1], y)
         self.oc.zero_grad(); lc.backward(); self.oc.step()
-        na, nlp, _ = self.actor(pa, r, o, h=ha0)
-        q1p, q2p = self.critic(pa, r, o, na, h=hc0)
+        na, nlp = self.actor.head(za, o)
+        # The critic's encoder sees replayed (pa, r, o), never `na`, so no actor gradient flows
+        # through it; its backward here only filled critic grads that oc.zero_grad() discards.
+        with torch.no_grad():
+            hcr, _ = self.critic.enc(pa, r, o, hc0)
+        q1p, q2p = self.critic.heads(hcr, o, na)
         la = (alpha * nlp - torch.min(q1p, q2p))[:-1].mean()
         self.oa.zero_grad(); la.backward(); self.oa.step()
         lal = -(self.log_alpha * (nlp[:-1].detach() + self.target_ent)).mean()
