@@ -312,47 +312,43 @@ Long form: `/data/jack-research/sec7r_2026-12-05_longform.md` (34 KB; parts A ea
 
 **Not verified:** STELA 50–3,200 h numbers and Lavechin 2024 (via a 2026 review); Dynalang figures (no tables); Motif's exploit (not in abstract); TL-AC numbers (curves); Pasquini row-to-pairing mapping inferred from table order; Chang 2019's CPU cost; every "predicted" is inference.
 
-## 8. The correct test method (2026-11-15; serves stage 2 and every step-4 experiment)
+## 8. The correct test method (re-checked 2026-12-06 against 2019–26 work and stage 2's built reader; written 11-15; serves stage 2 (`stage2_read.py`, freeze sheet S2/S18/S19, today's sitting), every step-4 experiment)
 
-> RE-CHECK IN PROGRESS 2026-12-06 04:15Z (rule 4, oldest section): 2024–26 work vs stage 2's frozen-to-be test (`stage2_read.py`, permutation on late meals/life, looks 10/21 at 0.025). Notes land in `/data/jack-research/sec8r_{A,B,C}/`.
-
-Long form: `$N/test_method.md` (163 KB). Power figures are the notes' own exact enumeration or simulation (inf).
+Long form: `/data/jack-research/sec8r_{A,B,C}/final.md` (12-06, sims in `sec8r_A/scripts/`); 11-15's `$N/test_method.md` (163 KB) and the 11-15 section verbatim, `/data/jack-research/sec8_as_of_2026-11-15.md`, still hold the staged design, the 13 self-checks and the power tables, all kept. **(inf)** = our arithmetic.
 
 **Already known**
-- **Few runs give little.** On one task, bootstrap intervals need 20–30 runs for their stated coverage. Welch's t runs at ~2× its level on skewed scores. Permutation tests are exact at any n but cannot reject below 4–5 runs per arm.
-- **Power for learn-or-not outcomes** (exact test, two-sided 0.05): 10 runs per arm for 0.8 vs 0.2; 15 for a 50-point gap; 25–30 for 40 points. A 30-point gap has 49% power at 20 per arm. A time-to-threshold (log-rank) test is never worse and far better when both arms usually succeed.
-- **Peeking** after every 5 runs without correction gave 12% false positives. Two looks at 0.025–0.0294 hold 5% and save a quarter to a third of the runs when the effect is large.
-- **Selection:** the best of 8 identical settings on 3 seeds looked 38 points better than it was; settings picked on tuning seeds did 4–5× worse on fresh ones. Fresh confirmation seeds remove the bias.
-- **Pairing** on shared world seeds helps learn-or-not tests only if between-arm correlation exceeds ~0.25.
-- **Lesions mislead:** 90% of pixels removed cost 13 points with retraining, 76 without. Retrain without the part.
-- **World model vs model-free:** no single fair budget. Fix decisions as the axis, state update ratio, size and repeat, show compute, and add a matched-update control.
-- **AdaStop warning.** PyPI 0.1.3 rejected 9.7–11.8% of same-against-same comparisons at a stated 5%. The repository fix of 2026-10-17 holds 4.2–5.3%. No fixed release exists; both builds say 0.1.3. On 0/1 scores the bug hides (2.8–6.0%).
+- **Two looks at 0.025 each are valid and conservative** (sim, looks 10/21, normal): type I 0.043 (Pocock 0.0294×2: 0.0496; O'Brien-Fleming 0.005/0.048: 0.050). Power at 21 an arm, d 0.8/1.0/1.5: ours 0.63/0.83/0.99, OBF 0.71/0.88/0.997; ours stops at look 1 twice as often (0.43 vs 0.21 at d 1) (inf).
+- **Equal n, power at α 0.025** (inf): 10 an arm d 0.5/0.8/1/1.5 → 0.12/0.29/0.44/0.81; 21 an arm → 0.25/0.61/0.82/0.99.
+- **NEW RISK — permutation of a mean difference is not valid when n AND spread differ.** A at 5 or 10 runs, B at 21, A's sd 3× B's: type I **0.20 / 0.11** at nominal 0.025 (agent sim, 999 perms); re-run here 0.17 / 0.13; equal 21 v 21: 0.02–0.03; Welch 0.018–0.03 throughout. B's pilot sd is 3.29 (J32), so a noisier A is the case that inflates it (inf; theory Chung & Romano 2013, not re-read).
+- **Colas 2022** ([1904.06979](https://arxiv.org/abs/1904.06979) v2, read): bootstrap test's false positives "very large unless N > 40"; permutation not below 10 runs; recommends Welch at α < 0.05; skewed + unequal sd ≈ 0.07 at 0.05. Our look 1 (10) sits at their edge.
+- **Patterson 2024** (JMLR 25, [2304.01315](https://arxiv.org/abs/2304.01315), read): ≥ 15 runs a setting; ~20 for a valid bootstrap CI, 30 for the mean; best 5 of 30 seeds reproduced the SAC paper's curves; AUC "loses sharp drops", last-10 % time-average for the plateau; time-to-threshold gameable unless ≥ 3 consecutive points.
+- **Collapse is real and hidden by early windows**: Dohare 2024 (Nature, read) stationary Ant PPO rises 3M steps, fails every episode by 20M, 30 runs. Chan 2020 ([1912.05663](https://arxiv.org/abs/1912.05663)): drawdown (drop from best-so-far) as a tested risk metric = our "reached then lost".
+- **AdaStop** still 0.1.3 on PyPI (2025-08-08). CORRECTION: the fix is commit `1d24003d` (2026-10-17, two-sided null uses |diff|); `f272065a` is only HEAD (11-06) that contains it. We do not use AdaStop.
+- **The expected answer** (sec8r_B): on vector inputs ≈ 1M steps the record shows NO DreamerV3 margin over SAC-class learners. SimBa App. K: DMC easy/medium 500k SAC 679 vs DreamerV3 682 (IQM 800 vs 749); DMC-hard 1M IQM SAC 69 vs 9.6. MR.Q Tab. 5 (DMC-proprio 500k, 10 seeds): DreamerV3 530 vs TD-MPC2 783, MR.Q 835. Craftax-Classic 1M (2502.01591): DreamerV3 53.2 %, PPO+RNN 55.5 % — memory, not the model, closed the gap.
 
-**Take as-is**
-- SciPy `boschloo_exact`, `permutation_test`, `logrank`, `ecdf` with censoring, `binomtest(...).proportion_ci("exact")`; statsmodels Holm.
-- AdaStop only from `git+https://github.com/TimotheeMathieu/adastop@f272065a88e36ba571ce41161232d2d9ec4be3ac`, α = 0.05 set explicitly (default 0.01), N = 5, K = 4–6, run once for all comparisons.
-- rliable for plots only at this n. Patterson's 20-error checklist; Eimer's 17-item tuning checklist.
-- Outcomes: time to threshold with censoring; success proportion; expected running time = decisions spent ÷ successes; normalised score (score − random)/(oracle − random).
+**Candidates** for the primary test
+1. **Permutation on mean late meals/life (built)** — exact at equal n; at 21 v 21 holds 0.02–0.03. Weak only if A's n is cut below B's.
+2. **Welch t, or permutation of the Welch statistic** — holds 0.018–0.03 at any n/sd mix; Colas' pick. Costs ≈ nothing at equal n.
+3. **Boschloo on eat counts** — stays beside: B ate 20/20, so a binary outcome cannot separate two arms that both eat (rliable: continuous score judged, the count descriptive).
 
-**The staged design (two brains + PPO, ~100 kernel-sessions)**
+**Ours beside theirs**
+| setting | published | ours | same? |
+|---|---|---|---|
+| runs an arm | ≥ 15 (Patterson); 20–30 for CIs | 21 (ruling 155), look 1 at 10 | same; look 1 at Colas' floor |
+| outcome | AUC default; last-window for plateau; drawdown beside | late-half meals/life judged, time-to-W + best-window drop beside (`stage2_read.py:136–175`) | same as Patterson F.2 + Chan |
+| test | Welch (Colas) / bootstrap CI on the difference (Patterson) | permutation, 100k resamples (`stage2_read.py:68–128`) | same at equal n; **invalid if A's n < B's with A noisier** |
+| looks | Pocock / OBF | 0.025 + 0.025 (`harness/__init__.py:58–59`) | valid; −5–8 pts power vs OBF at d ≈ 1 |
+| equal seeds | equal n, shared seeds | reader refuses A missing any of 3001–3021 (`stage2_read.py:96–101`) | same — cutting A's n needs a reader change |
+| arm cost | DreamerV3 ≈ 2.7× slower per step (MR.Q Fig. 1, 18 vs 49 FPS) | A ≈ 3.62 T4-h a 300k life (J37 s4101) → ≈ 12 T4-h a 1M life, ×21 ≈ 250 T4-h ≈ 8.4 quota-weeks (inf); B ≈ 4.5 kernel-h | A is the price |
 
-| stage | sessions | content |
-|---|---|---|
-| 0 | ~6 | harness self-checks; each arm reproduces its published number; throughput fixes T |
-| 1 | ≤24 | pilot + equal tuning on reserved seeds: default + 3 alternatives × 3 seeds at T/2; freeze configs, threshold, correlation |
-| 2 | ≤57 | fresh seeds: A 20, B 20, PPO 10; random, statue, untrained twin, scripted forager (3 each), shuffled-input (5) |
-| reserve | ~13 | re-runs; B at A's update ratio (5 runs) if A wins |
+**Known-answer check** (box, < 1 CPU-min each): (12) 4/15 vs 0/15 → Fisher 0.100, Boschloo 0.043; same-vs-same permutation at 21 v 21 → ≈ 0.025; 5 v 21 with sd 3:1 → ≈ 0.17–0.20 for the built test and ≈ 0.03 for Welch — a reader must show the second number before it is trusted at unequal n.
 
-- **Primary outcome:** decisions until W consecutive lives average ≥ θ meals (θ = 5; scripted forager 24–27, random 0–0.2); unfinished runs censored at T.
-- **Primary test:** A vs B, permutation log-rank, looks at 10 and 20 runs per arm, each at 0.025. Sensitivity: Boschloo on runs that crossed by T. Futility: at look 1, ≤1 run past threshold in both arms → "not learnable at this budget". PPO comparisons with Holm.
-- **Gates:** floor arms ≤1 success in total; scripted forager must pass; else void. No seed replaced; NaN and crashes are outcomes.
-- **Detects:** 4× faster 0.93–1.00; 3× 0.74–0.94; 2× 0.34–0.63. Write in advance that "not distinguished" means "choose on cost and simplicity". A's cost (T4-bound) may force a lower T for all arms; never fewer runs.
+**What the record does NOT answer** (ours to buy)
+1. **A's spread in his world** — decides whether unequal n is safe. Comes free from J37's pilot (s4101 + twin; 4102 if seated). Prediction: A's sd ≥ 2× B's 3.29 (DreamerV3's seed spread at our A1/A2 rows: 583 vs 838).
+2. **The effect size.** The record predicts B ≥ A on visible food; then 21 v 21 has ≈ 0.6–0.8 power only if |d| ≥ 0.8. Prediction: NOT_DISTINGUISHED or B_AHEAD; A's edge, if any, shows in the memory row (dark eye), not the eating primary.
+3. **Power of late-window vs AUC vs time-to-threshold**: no paper measures it; our pilots' per-run data could (0 compute, box arithmetic).
 
-**Reproduce first** (harness self-checks #1–#13): (1) same-against-same through the real pipeline, ≥1,000 repetitions, at ≤ the stated rate; (2) a handicapped copy (learning rate 0) detected with the planned power; (3) calibration arms at floor and ceiling; (4) same seed twice → identical logs, harness writes the seed list; (5) run k sees the same world in every arm; (6) resume across a kernel boundary = uninterrupted run; (7) every decision counted, incl. warm-up and prefill; (8) reward-forever world gives 1/(1 − γ), true death no bootstrap, last observation true; (9) probes on or off leave training logs identical; (10) outcome code right on synthetic logs and edge cases; (11) analysis script frozen and hashed in the pre-registration; (12) tools on a known case: 4/15 vs 0/15 gives Fisher 0.100, Boschloo 0.043; (13) runs analysed = runs launched.
-
-**The last 10%** (conservative choices, no literature answer): one run = one observation, never lives; primary outcome from normal living, frozen probes only as diagnostics; death ends the return, the 3,000-decision cap is a truncation; analyse unpaired unless pilot correlation > ~0.3; retention across rebirth = first window after vs last window before death, descriptive only; word every result "on this world, at this budget, as configured".
-
-**Not verified:** no RL paper uses exactly this censored two-look combination; real learning-time distributions are unknown until the pilot; AdaStop's fixed build had one borderline 0.064 that needs re-checking.
+**Not verified**: Jordan 2024's "hundreds to thousands of seeds" (snippet); Henderson 2018 t ≈ −9.1 (memory); Chung–Romano theory; Pan 2025 survey metrics; Lyle/Kumar seed counts (abstracts); BRO, TD-MPC2, DreamerV3-Nature numbers taken from MR.Q/SimBa tables; the 2.7× compute ratio (one task). No 2025–26 RL paper on group-sequential permutation tests found (two searches — a gap, not a negative).
 
 ## 9. A battery of standard tests for brains (2026-11-15; serves stage 2)
 
