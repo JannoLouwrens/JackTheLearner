@@ -138,6 +138,38 @@ def test_mutants_caught():
     assert R.judge(cells(a=30, b=20), 2)["seat"] is None
 
 
+def test_unequal_n_only_under_welch():
+    """A's n cut below B's (S2): refused unless the frozen test is Welch."""
+    mp = _MP()
+    a5 = {1: S[:5], 2: S[:5]}
+    mp.setattr(R, "A_LOOK_SEEDS", a5)
+    for t in ("perm", "welch_perm"):
+        mp.setattr(R, "PRIMARY_TEST", t)
+        with pytest.raises(R.Refused, match="unequal n"):
+            R.judge(cells(a=30, b=20), 2)
+    mp.setattr(R, "PRIMARY_TEST", "welch")
+    r = R.judge(cells(a=30, b=20), 2)
+    assert r["verdict"] == "A_AHEAD" and r["n_A"] == 5 and r["eats"]["A"] == "5/5"
+    assert R.judge(cells(a=20, b=20), 2)["verdict"] == "NOT_DISTINGUISHED"
+    c = cells(a=30, b=20)
+    for s in S[5:]:
+        del c["A"][s]                            # A only needs its own 5 seeds
+    assert R.judge(c, 2)["verdict"] == "A_AHEAD"
+    with pytest.raises(R.Refused, match="missing"):
+        del c["A"][S[0]]; R.judge(c, 2)
+    mp.undo()
+    with pytest.raises(R.Refused, match="missing"):   # default still needs all 21 of A
+        R.judge(c, 2)
+
+
+def test_type_i_known_answer():
+    """§8's known answer: at 5 v 21 sd 3:1 the built permutation over-rejects,
+    Welch holds. A reader is trusted at unequal n only after this shows."""
+    assert R.type_i(5, 21, 3.0, "welch", sims=2000) <= 0.04
+    assert R.type_i(5, 21, 3.0, "perm", sims=300) >= 0.08
+    assert R.type_i(21, 21, 1.0, "welch", sims=2000) <= 0.04
+
+
 if __name__ == "__main__":
     for k, v in list(globals().items()):
         if k.startswith("test_"):

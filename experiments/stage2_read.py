@@ -37,6 +37,25 @@ Defaults to rule at the freeze (each changes a constant, not the data):
   TEST        permutation on the per-run value (the draft's OPEN also names
               "Boschloo on runs that eat" — printed beside).
   FLOOR_SEEDS F-blind on 3001-3005 (5 runs, J32's twin count).
+  A_LOOK_SEEDS A's seeds a look; default = LOOK_SEEDS (n 21 a arm, S2). A
+              sitting that cuts A's n (S2: 21 A lives ~ 13 quota-weeks) sets
+              this AND must set PRIMARY_TEST = "welch". The reader REFUSES
+              unequal n under any other test.
+  PRIMARY_TEST "perm" (draft) | "welch" (Welch t, scipy ttest_ind
+              equal_var=False) | "welch_perm" (permutation of the Welch t;
+              equal n only). Known-answer check, `python -m
+              experiments.stage2_read --typeI 2000` (12-06, normal values,
+              true null, alpha 0.025, 2000 sims x 999 perms):
+                n 21 v 21 sd 1:1  perm 0.025  welch_perm 0.025  welch 0.024
+                n 21 v 21 sd 3:1  perm 0.031  welch_perm 0.031  welch 0.032
+                n 10 v 21 sd 3:1  perm 0.086  welch_perm 0.057  welch 0.025
+                n  5 v 21 sd 3:1  perm 0.152  welch_perm 0.099  welch 0.029
+              PUBLISHED_PRIORS §8 offered "Welch t, or permutation of the
+              Welch statistic" as equals; measured, only the first holds at
+              unequal n (studentized permutation is valid only
+              asymptotically, Chung & Romano 2013). Normal values only:
+              skewed meal counts are not checked here (Colas 2022: ~0.07 at
+              0.05 for skewed + unequal sd).
 If A misses gate 2 (J37), A's cells are absent: `main_arms` then has no A
 and the reader refuses — stage 2's shape without A is a sitting's line.
 
@@ -69,6 +88,8 @@ ALPHA = 0.025
 N_RESAMPLES = 100_000
 PERM_SEED = 3001
 BAR_MULT = 2.0
+A_LOOK_SEEDS = LOOK_SEEDS          # S2 default: A runs B's seeds (n 21)
+PRIMARY_TEST = "perm"              # "perm" | "welch_perm" (RESEARCH §8)
 
 
 class Refused(Exception):
@@ -92,11 +113,19 @@ def _check(cells: dict, look: int) -> tuple[int, ...]:
         if off:
             raise Refused(f"{arm}: seeds outside 3001-3021: {off}")
     seeds = LOOK_SEEDS[look]
+    a_seeds = A_LOOK_SEEDS[look]
+    if PRIMARY_TEST not in ("perm", "welch_perm", "welch"):
+        raise Refused(f"unknown PRIMARY_TEST {PRIMARY_TEST}")
+    if len(a_seeds) != len(seeds) and PRIMARY_TEST != "welch":
+        raise Refused(f"A has n {len(a_seeds)} vs B's {len(seeds)} at look {look}: "
+                      f"{PRIMARY_TEST} is not valid at unequal n (type I 0.10-0.15 at "
+                      f"nominal 0.025, 5 v 21 sd 3:1; --typeI) — freeze PRIMARY_TEST='welch'")
     for arm in MAIN:
         if arm not in cells:
             raise Refused(f"main arm {arm} absent (A not cleared? a sitting's line)")
     for arm in MAIN + tuple(a for a in BESIDE if a in cells):
-        miss = [s for s in seeds if s not in cells[arm]]
+        need = a_seeds if arm == "A" else seeds
+        miss = [s for s in need if s not in cells[arm]]
         if miss:
             raise Refused(f"{arm}: missing runs {miss} for look {look}")
     for arm in FLOOR:
@@ -104,7 +133,7 @@ def _check(cells: dict, look: int) -> tuple[int, ...]:
         if miss:
             raise Refused(f"floor {arm}: missing runs {miss}")
     for arm, runs in cells.items():
-        use = FLOOR_SEEDS if arm in FLOOR else seeds
+        use = FLOOR_SEEDS if arm in FLOOR else a_seeds if arm == "A" else seeds
         bad = [s for s in use if s in runs and not runs[s].get("complete")]
         if bad:
             raise Refused(f"{arm}: runs not whole {bad}")
@@ -116,14 +145,28 @@ def _check(cells: dict, look: int) -> tuple[int, ...]:
     return seeds
 
 
-def _perm_p(a, b) -> float:
-    from scipy.stats import permutation_test
+def _diff(x, y, axis=-1):
+    return np.mean(x, axis=axis) - np.mean(y, axis=axis)
 
+
+def _welch_t(x, y, axis=-1):
+    se = np.sqrt(np.var(x, axis=axis, ddof=1) / x.shape[axis]
+                 + np.var(y, axis=axis, ddof=1) / y.shape[axis])
+    return _diff(x, y, axis) / np.maximum(se, 1e-12)
+
+
+def _perm_p(a, b, test: str | None = None, n_resamples: int | None = None,
+            seed: int = PERM_SEED) -> float:
+    from scipy.stats import permutation_test, ttest_ind
+
+    if (test or PRIMARY_TEST) == "welch":
+        return float(ttest_ind(np.asarray(a, float), np.asarray(b, float),
+                               equal_var=False).pvalue)
+    stat = _welch_t if (test or PRIMARY_TEST) == "welch_perm" else _diff
     res = permutation_test(
-        (np.asarray(a, float), np.asarray(b, float)),
-        lambda x, y: np.mean(x) - np.mean(y),
+        (np.asarray(a, float), np.asarray(b, float)), stat, vectorized=True,
         permutation_type="independent", alternative="two-sided",
-        n_resamples=N_RESAMPLES, random_state=PERM_SEED)
+        n_resamples=n_resamples or N_RESAMPLES, random_state=seed)
     return float(res.pvalue)
 
 
@@ -136,11 +179,14 @@ def _boschloo_p(ka: int, na: int, kb: int, nb: int) -> float:
 def judge(cells: dict, look: int) -> dict:
     """The reading order above. Pure: no files, no freeze check."""
     seeds = _check(cells, look)
+    a_seeds = A_LOOK_SEEDS[look]
+    ss_of = lambda arm: a_seeds if arm == "A" else seeds
     val = lambda arm, ss: [float(cells[arm][s]["late_meals_per_life"]) for s in ss]
     # 2 (computed first, from the floor only): the bar
     floor_vals = {a: val(a, FLOOR_SEEDS) for a in FLOOR}
     theta = BAR_MULT * float(np.mean(floor_vals["F-blind"]))
-    out: dict = {"look": look, "n": len(seeds), "theta_late": theta, "seat": None}
+    out: dict = {"look": look, "n": len(seeds), "n_A": len(a_seeds), "test": PRIMARY_TEST,
+                 "theta_late": theta, "seat": None}
     # 1. VOID: a floor arm eating more than once
     floor_eats = sum(v > theta for vs in floor_vals.values() for v in vs)
     out["floor_eats"] = floor_eats
@@ -148,16 +194,16 @@ def judge(cells: dict, look: int) -> dict:
         return {**out, "verdict": "VOID", "line": 1,
                 "why": f"floor runs eating {floor_eats} > 1 at θ {theta:.3f}"}
     arms = MAIN + tuple(a for a in BESIDE if a in cells)
-    v = {a: val(a, seeds) for a in arms}
+    v = {a: val(a, ss_of(a)) for a in arms}
     eats = {a: sum(x > theta for x in v[a]) for a in arms}
-    lost = {a: [s for s in seeds
+    lost = {a: [s for s in ss_of(a)
                 if float(cells[a][s].get("best_window_meals_per_life", 0)) > theta
                 and float(cells[a][s]["late_meals_per_life"]) <= theta] for a in arms}
-    out.update(eats={a: f"{eats[a]}/{len(seeds)}" for a in arms},
+    out.update(eats={a: f"{eats[a]}/{len(ss_of(a))}" for a in arms},
                means={a: float(np.mean(v[a])) for a in arms},
                reached_and_lost={a: lost[a] for a in arms if lost[a]})
-    n = len(seeds)
-    out["beside"] = {"boschloo_eats_A_vs_B": _boschloo_p(eats["A"], n, eats["B"], n)}
+    out["beside"] = {"boschloo_eats_A_vs_B": _boschloo_p(eats["A"], len(a_seeds),
+                                                          eats["B"], len(seeds))}
     if "B-mem" in v:
         out["beside"]["perm_Bmem_vs_B"] = _perm_p(v["B-mem"], v["B"])
     # 3. futility at look 1
@@ -197,7 +243,27 @@ def read(raw_dir: Path, look: int, prereg: Path = PREREG, reads: Path = READS) -
     return res
 
 
+def type_i(n_a: int, n_b: int, sd_ratio: float, test: str, sims: int = 2000,
+           n_resamples: int = 999, seed: int = 0) -> float:
+    """Known-answer check (§8): rejection rate at ALPHA under a true null
+    (equal means), A's sd = sd_ratio x B's, normal values. Synthetic only."""
+    rng = np.random.default_rng(seed)
+    rej = 0
+    for i in range(sims):
+        a = rng.normal(0.0, sd_ratio, n_a)
+        b = rng.normal(0.0, 1.0, n_b)
+        rej += _perm_p(a, b, test=test, n_resamples=n_resamples, seed=i) < ALPHA
+    return rej / sims
+
+
 if __name__ == "__main__":
+    if sys.argv[1:2] == ["--typeI"]:
+        sims = int(sys.argv[2]) if len(sys.argv) > 2 else 2000
+        for na, nb, r in ((21, 21, 1.0), (21, 21, 3.0), (10, 21, 3.0), (5, 21, 3.0)):
+            print(f"n {na} v {nb} sd {r:g}:1  " + "  ".join(
+                f"{t} {type_i(na, nb, r, t, sims):.3f}" for t in ("perm", "welch_perm", "welch"))
+                + f"  (alpha {ALPHA}, {sims} sims x 999 perms)", flush=True)
+        sys.exit(0)
     try:
         print(json.dumps(read(Path(sys.argv[1]), int(sys.argv[2])), indent=1))
     except (Refused, IndexError, ValueError) as e:
