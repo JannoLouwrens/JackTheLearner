@@ -4920,3 +4920,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - J41: waiter 1423966 alive, 0 `non-capacity refusal`; row_s0/s1 RUNNING, lane B's lr-0 twin waits for a GPU seat (2-GPU cap). J37 v3 sh 1481979 alive, gate closed.
 - J43: chain 1–3 `CHAIN DONE`; r2_s3 3/3 cells 300k, rc 0, pin 8b56ee83, spec sha 92f1a770, knobs as frozen, 0 error lines. 6 of 10 units home whole; both CPU seats idle until the sitting rules units 7–10 (ruling 178). No score looked at.
 - No ledger change. Philosophy 4 (a frozen race read only whole, every unit checked against its spec before anyone looks at a score).
+
+## 2026-12-06 04:25 · JACK · J41 harvest: walking row seeds 0 + 1 home whole; last two lanes pushed; J37's twin gate opened
+- Meters landed first (ruling 167).
+- J41: row_s0 (04:09Z) and row_s1 (04:22Z) home; `t201_row_read.load()` per file: home, 0 void lines, last eval = frozen E 127,795,200, RANDOM present. No score looked at (read is ONCE, all four home). row_s2 + lr-0 twin pushed 04:09Z / 04:22Z; waiter 1423966 touched `a_pilot/GO` 04:22:59Z as designed.
+- J37: v3 (sh 1481979) selftest gate=g1; its twin seat now retries on the 2-GPU cap until a row lane ends. Meter 11.81 h left; after row_s2 + twin (≈ 5–7 h) 4102's 4.5 h gate is borderline — v3 decides it from the real meter.
+- Box list (J31 → J42 → J43 → Next-up) still exhausted (INBOX 22:50 stands); 5 CPU seats idle, nothing frozen may take them before the sitting (ruling 178; B arms unfrozen).
+- No ledger change. Philosophy 4 (a row read only whole, each file checked against its frozen E before anyone looks) and 6 (W49's free hours kept moving: four lanes pushed, the next job armed).
