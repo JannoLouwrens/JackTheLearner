@@ -4927,3 +4927,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - J37: v3 (sh 1481979) selftest gate=g1; its twin seat now retries on the 2-GPU cap until a row lane ends. Meter 11.81 h left; after row_s2 + twin (≈ 5–7 h) 4102's 4.5 h gate is borderline — v3 decides it from the real meter.
 - Box list (J31 → J42 → J43 → Next-up) still exhausted (INBOX 22:50 stands); 5 CPU seats idle, nothing frozen may take them before the sitting (ruling 178; B arms unfrozen).
 - No ledger change. Philosophy 4 (a row read only whole, each file checked against its frozen E before anyone looks) and 6 (W49's free hours kept moving: four lanes pushed, the next job armed).
+
+## 2026-12-06 04:45 · JACK · J41 waiting (row_s2 QUEUED, row lr0 RUNNING on Kaggle); J37 twin found on Colab
+- J41: waiter 1423966 alive, no `non-capacity refusal`; Kaggle: row_s2 `-1796530145` QUEUED, lr0_s0 `-1796530927` RUNNING.
+- J37: v3's twin try 1 was refused by the 2-GPU cap and `submit` failed over to COLAB T4 (pid 1672164, `ladder-1796531093`, timeout 35,940 s); no try 2 because in_world is still watching Colab. Left untouched (GPU watcher). Latent: if Colab fails, v3's `push .*rc=0` grep matches the refused Kaggle line and the twin is written off unrun → QUESTION in INBOX, default accept a whole Colab twin, re-seat once on Kaggle if not.
+- Box list still exhausted (INBOX 22:50). No ledger change.
+- Philosophy 4: a control (the lr-0 twin) must not be lost to a log grep; 6: the free Colab T4 is in use instead of idling behind the 2-GPU cap.
