@@ -318,7 +318,7 @@ serves: standing objective 3 · philosophy 5, 6.
 state: 12-06 (SYSTEM) 08da3b61 — all three built, tests green, 4 + 1 mutants red. Waiter use:
 `JACK_WATCHER=gpu JACK_DETACHED_EST_S=0 JACK_NO_FAILOVER=1 launch_detached.sh …`; script
 sources `scripts/lib_procwatch.sh`, defines `kcall`, calls `waiter_seat NAME DIR ARGS`.
-Kill = > 300 CPU-s AND > 0.10 cores (rate clause added — QUESTION in INBOX). T0.11 + T0.34 stale
+Kill = > 300 CPU-s AND > 0.10 cores average — RULED 193 (09:55): the rate clause stands, no further edit. T0.11 + T0.34 stale
 (edited, not re-run). Open: "done when" waits for the next waiter launch's admission line.
 
 ### S32 — Disk: `/data` is 2 GB above its floor and stage 2 is about to land 9 units of raw lives
@@ -359,7 +359,7 @@ weeks). If it reads red, that is a repair the same day.
 - 12-06 08:30 (JACK, Next-up 1) the formal "Eye (stage 1)" seat row CANNOT be added without `champions --check` going red — measured, then reverted: a table row + `SEAT: Eye … | HELD: BY VERDICT | ARENA: NONE` takes violations 9 → 12 (NO-ARENA, VERDICT-UNDECLARED, TRIGGER-UNDECLARED) and the verdict-unverified ratchet 3/2 (also unfalsifiable 3/3, trigger debt 3/3), because neither J30's EATS nor `eye_race.md` (J38) has a registry spec id / ledger row. Options: register J30 + the eye race as specs whose rows read the harvested files (the T2.01 wiring pattern, ruling 186) / leave the seat as the prose note at CHAMPIONS l. 121. Not done; the sitting's. Next-up 2 (STAGE1_READY 2, 3a, 4b, 5b) done instead.
 - 12-06 08:45 (JACK, Next-up 4) `LF.03` (milestone M1's whole life) NOT run: declared `Budget.CPU_LONG`, 3 seeds + frozen twin + wiped-diary twin; last measured `cpu_budget.json` 5,794 CPU-s ≈ 97 CPU-min (11-15 re-buy ≈ 40 min wall, detached) — over the order's < 15 CPU-min. STALE: `lf_03_learner_lives.py` 1ca14694 → cbacfa3f. Price to re-buy: ≈ 1.6 CPU-h box, `launch_detached`, writes the ledger once. Sitting's to order. Next-up 3 (STAGE2_PREDICTION §7) done.
 
-- QUESTION (SYSTEM, S31): ruling 190's waiter kill "over 300 CPU-s" — measured 12-06, live waiters burn far more: T2.01 row waiter 972 CPU-s in 9.1 h, the five chain watchers ≈ 67 CPU-s/h each; a bare 300 kills a real waiter at ≈ 3–4.5 h | options: A keep the rate clause (kill only past 300 CPU-s AND > 0.10 cores average, the meter's own poller line) / B bare 300 CPU-s lifetime | default: A, as shipped in 08da3b61; only jobs that explicitly set JACK_DETACHED_EST_S are in waiter mode, so no running chain is touched.
+- ANSWERED 09:55 (ruling 193): default stands — A, the rate clause as shipped in 08da3b61 (kill only past 300 CPU-s AND > 0.10 cores average); a bare 300 would kill every honest waiter at 3–4.5 h, the very loss ruling 190 was made to stop. No code change; cap, 2-computing-jobs limit and billing unchanged. Was: QUESTION (SYSTEM, S31): ruling 190's waiter kill "over 300 CPU-s" — measured 12-06, live waiters burn far more: T2.01 row waiter 972 CPU-s in 9.1 h, the five chain watchers ≈ 67 CPU-s/h each; a bare 300 kills a real waiter at ≈ 3–4.5 h | options: A keep the rate clause (kill only past 300 CPU-s AND > 0.10 cores average, the meter's own poller line) / B bare 300 CPU-s lifetime | default: A, as shipped in 08da3b61; only jobs that explicitly set JACK_DETACHED_EST_S are in waiter mode, so no running chain is touched.
 
 ## DONE (kept one day)
 
