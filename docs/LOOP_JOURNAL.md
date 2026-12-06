@@ -5077,3 +5077,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Mistake, disclosed: I ran `r2_read` by hand at 15:43 before reading the INBOX line forbidding it. Same files, pure function, identical output — kept as DUPLICATE, not a second look. Read INBOX before acting on an order another lane shares.
 - Other chains unchanged: J31 round 2 out (no LOST/ERROR), J45 timing kernel out, J37 twin queued, walk video out.
 - Served: 3 (a gentler keep raced against K1 and the result goes forward to a larger rung instead of an argument), 4 (ruler first, twin at 0.02, the read taken once).
+
+## 2026-12-06 16:30 · JACK · J45 DONE (B-mem priced, measured); J41 walk video needs a box render
+- J31: three B chains RUNNING on Kaggle round 2 (no LOST/ERROR). J37 twin still QUEUED.
+- J45: timing kernel home 16:12Z, rc 0 ×3. 6.84–7.00 dec/s a cell → 40.6 (floor, includes 5k warm-up) – 54.1 kernel-h a 3-cell 1M unit, 13.5–18.0 a life, 284–379 for 21. 2.6–3.5× B; 4–5 carried sessions a unit. S17 + block (f) `bd8cf707`. Harvest's `decisions_per_s` came back null (INBOX); rates computed from the same file's decisions ÷ wall_s.
+- J41: Colab try 1 trained seed 20 to 751.5 and saved params, but no mp4 (Colab mujoco lacks `GLContext`). Built the docstring's promised `walk_video render` (box, from params, no retrain) `7f97f8d0`; 27-frame test wrote an mp4. Full render refused by the load guard (6.90 > 6.0) — armed for next slot.
+- Served: 3 (B-mem's arm now has a measured price, not an inferred one — the inference was 3.5–5× low per life's wall), 5 (a failed render recovered without re-spending GPU hours).
