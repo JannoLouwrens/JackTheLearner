@@ -472,8 +472,12 @@ def test_stage2_variant_packs_b_on_21_fresh_seeds_at_1m_and_refuses_the_draft():
     try:
         jl.set_variant("stage2")
         assert jl.PREREG == "docs/research/prereg/stage2_a_vs_b.md"
-        assert not jl.frozen(jl.prereg_at(HEAD)), "stage 2 is a DRAFT until a sitting"
-        assert refused(lambda: jl.job_body(1, HEAD)), "no stage-2 job on the real draft"
+        # 12-06, ruling 185: a sitting FROZE B's arms — the real page now carries
+        # the stamp, and the page before that sitting (3ea6d5eb) still refuses.
+        assert jl.frozen(jl.prereg_at(HEAD)), "B's arms are FROZEN since ruling 185"
+        _pre = "3ea6d5eb8a93b29129edc8fdba79fbdfd1bd9231"
+        assert not jl.frozen(jl.prereg_at(_pre)), "the page before the sitting was a draft"
+        assert refused(lambda: jl.job_body(1, _pre)), "no stage-2 job on the pre-freeze pin"
         assert refused(lambda: with_prereg(DRAFT, lambda: jl.job_body(1, HEAD)))
         assert set(jc.S2_ONLY) == set(P.PILOT_S2_ARMS) <= set(jc.CARRIED_ARMS)
         c, b20 = P.arm_cfg("S2-B"), P.PILOT_B20_ARMS["B20-bins16"]
@@ -592,7 +596,13 @@ def test_stage2mem_variant_packs_bmem_on_bs_seeds_at_1m_and_refuses_the_draft():
         assert jl.OUT != Path("/data/jack-logs/stage2/chains"), "own folder, never B's"
         assert jc.S2_READER_ARM["S2-Bmem"] == "B-mem"
         assert refused(lambda: jl.cells(8))
-        b = with_prereg(FROZEN, lambda: jl.job_body(2, HEAD))
+        # ruling 185/188: B's stamp (`**STATUS: FROZEN`) never unlocks B-mem
+        assert refused(lambda: with_prereg(FROZEN, lambda: jl.job_body(2, HEAD))), \
+            "B's freeze line must not launch B-mem"
+        bm = b"# s2\n\n**STATUS: FROZEN (B only)**\n**STATUS-BMEM: FROZEN (planted)**\n"
+        assert refused(lambda: with_prereg(
+            bm.replace(b"STATUS-BMEM: FROZEN", b"STATUS-BMEM: DRAFT"), lambda: jl.job_body(2, HEAD)))
+        b = with_prereg(bm, lambda: jl.job_body(2, HEAD))
         ast.parse(b)
         assert repr(jl.cells(2)) in b and "'s2m'" in b and "1000000" in b
     finally:

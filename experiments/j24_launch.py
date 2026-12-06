@@ -31,6 +31,7 @@ from experiments.forge import r1_run as rr
 
 REPO = Path(__file__).resolve().parent.parent
 PREREG = "docs/research/prereg/eye_bins16.md"
+STAMP = "**STATUS:"   # the line a variant's prereg must begin `<STAMP> FROZEN` with
 SEEDS = (941, 942, 943)
 SUMMARY = "j24_summary.json"
 OUT = Path("/data/jack-logs/j24/chains")
@@ -90,7 +91,10 @@ VARIANTS = {
     # terms as written, and every job refuses until a sitting stamps the rule.
     "stage2mem": {"prereg": "docs/research/prereg/stage2_a_vs_b.md", "arms": ("S2-Bmem",),
                   "out": Path("/data/jack-logs/stage2mem/chains"), "tag": "s2m",
-                  "timing": Path("/data/jack-logs/j31/memtime/timing_kernel.json")},
+                  "timing": Path("/data/jack-logs/j31/memtime/timing_kernel.json"),
+                  # ruling 185/188 (12-06): the shared prereg's `**STATUS: FROZEN` line
+                  # stamps B's arms ONLY; B-mem needs its own stamp line.
+                  "stamp": "**STATUS-BMEM:"},
     # J43 forge r2 DRAFT (experiments/forge/drafts/r2_spec.json): rung S's 30 cells
     # (pilot_b2.r2_cells: 5 arms x 1451-1455 + the lr-0 twin on 1451-1455, seed-
     # major, every unit mixed) 3 a kernel -> 10 UNITS, 300k. The "prereg" is the
@@ -172,13 +176,14 @@ RUN_T = None         # the variant's decisions a cell; None = pilot_b2.J24_T
 
 
 def set_variant(name: str) -> None:
-    global PREREG, ARMS, OUT, SEGS, TAG, TIMING_FILE, SEEDS, PACK, RUN_T, RELAUNCH, TIMING_CELLS
+    global PREREG, ARMS, OUT, SEGS, TAG, TIMING_FILE, SEEDS, PACK, RUN_T, RELAUNCH, TIMING_CELLS, STAMP
     if name not in VARIANTS:
         raise rr.Refused(f"j24_launch: no variant {name!r} (have {sorted(VARIANTS)})")
     v = VARIANTS[name]
     PREREG, ARMS, OUT, TAG, TIMING_FILE = (v["prereg"], v["arms"], v["out"], v["tag"],
                                            v["timing"])
     SEGS = OUT / "segments"
+    STAMP = v.get("stamp", "**STATUS:")
     TIMING_CELLS = v.get("timing_cells")       # None = every arm on TIMING_SEED
     RELAUNCH = dict(ER_RELAUNCH) if name == "race" else {}
     if name == "b20":
@@ -243,8 +248,8 @@ def frozen(text: bytes | None) -> bool:
             return False
         return isinstance(spec, dict) and str(spec.get("status", "")).startswith("FROZEN")
     for line in text.decode().splitlines():
-        if line.startswith("**STATUS:"):
-            return line.startswith("**STATUS: FROZEN")
+        if line.startswith(STAMP):
+            return line.startswith(STAMP + " FROZEN")
     return False
 
 
