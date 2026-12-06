@@ -350,54 +350,44 @@ Long form: `/data/jack-research/sec8r_{A,B,C}/final.md` (12-06, sims in `sec8r_A
 
 **Not verified**: Jordan 2024's "hundreds to thousands of seeds" (snippet); Henderson 2018 t ≈ −9.1 (memory); Chung–Romano theory; Pan 2025 survey metrics; Lyle/Kumar seed counts (abstracts); BRO, TD-MPC2, DreamerV3-Nature numbers taken from MR.Q/SimBa tables; the 2.7× compute ratio (one task). No 2025–26 RL paper on group-sequential permutation tests found (two searches — a gap, not a negative).
 
-## 9. A battery of standard tests for brains (2026-11-15; serves stage 2)
+## 9. A battery of standard tests for brains (re-checked 2026-12-06 against 2019–26 work and J46's built adapter + smokes; written 11-15; serves J46 / freeze sheet (d) + S6–S8, ruling 196, M3)
 
-**Re-check 2026-12-06 IN PROGRESS** (rule 4, oldest section; serves J46 / freeze sheet (d), ruling 196): published per-level memory_len / credit numbers for A, B, B-mem; training window vs short episodes; cheaper batteries. Notes land under `/data/jack-research/sec9r_{A,B,C}/`.
-
-Long form: `$N/capability_battery.md` (144 KB). Install checks and a few timings were run on this server under load (marked M).
+Long form: `/data/jack-research/sec9r_{A,B,C}/notes.md`, `sec9r_main.md`; the 11-15 section verbatim (12-row table, reproduce-first list) in `sec9_as_of_2026-11-15.md`; `$N/capability_battery.md`.
 
 **Already known**
-- bsuite and the DeepMind Control proprioceptive tasks are the only places where all three families have numbers on the same task. A = Dreamer, B = DQN (discrete) or SAC (continuous).
-- **A's references come from 10M–200M models at GPU budgets** (bsuite: 200M). Run its checks at the shortest published points or read them relative to B.
-- bsuite is not "<30 CPU-min each": under 30 min per configuration for model-free learners in the paper, 20–290 min in a later measurement; the 468-configuration sweep is not cheap. Two baseline tables disagree by 10–35 points on some categories.
-- Sparse tasks have seed SDs of 300–390 on a 0–1,000 scale: fewer than 5 seeds per arm cannot tell correct from broken. Dense tasks: 2–3 suffice.
-- Version traps move scores more than family gaps: frames vs decisions (action repeat 2), v2 vs v4 environments, MuJoCo 3 vs 4, training vs final metrics.
+- **bsuite scores memory_len CUMULATIVELY** (`memory_len/analysis.py`, read): a level passes iff accuracy over ALL episodes so far > 62.5 %; 23 levels (1–10, 12, 14, 17, 20, 25, 30–100 by 10), 10k episodes each; a short run is scored at its own last episode, so "learned by episode E" passes iff E < 0.75·N. Fewer episodes = a stricter test, not a cheaper one.
+- **DreamerV3 (v1 paper, Tab. bsuite, read in source):** memory_len **0.478**, memory_size 0.706, umbrella_distract 0.957, umbrella_length 0.783, discounting_chain 0.290 (XL, ratio 1024). **§9's old A column (0.65 / 0.59 / 0.74 / 0.40) and the sheet's copy of it do not match this table** — use these.
+- **R2I (Samsonov, ICLR 2024, 2403.04253; figure vector data, sub-agent):** a model per length, 1M env steps, 10 seeds — DreamerV3 success ≈ 1.0 to memory 18, 0.07 at 21, ≈ 0 from 31; discounting_chain delays 1/3/10/30/100: 1.0/0.99/1.0/0.0/0.0. R2I holds to 91. DreamerV3 reaches median reward 0.9 at 59k (L 3) – 80k (L 9) – 250k steps (L 18). Text says "up to 30", its own figure says 21.
+- **bsuite's own recurrent baseline** (A2C-LSTM 64, unroll 32, Osband 2020 Fig.): passes N ≤ 25, fails ≥ 30 — solved N ≤ 20 in ≈ 200 episodes (inferred from regret 0.02). Feed-forward DQN / BootDQN pass N = 1 only (memory_len ≈ 0.04).
+- **Training window:** every off-policy recurrent reference **pads short episodes with masks** (Ni 2022 appendix + `seq_replay_buffer_vanilla.py`; RESeL 2024; Memoroids 2024), and memory tasks train on the **whole episode** (Ni 2023 T-Maze: context = L+1; Ni 2022 Pendulum-V: `sampled_seq_len -1`). R2I's ablation: a 64-step training sequence fails beyond 64. Skipping short lives is ours alone.
+- Ni 2023 (2307.03864): LSTM-DDQN passive T-Maze fine to < 250, budget 1M steps at L 50, 2M at L 100; recurrent SAC-discrete was WORSE than DDQN in their pilots (no numbers).
+- **No paper runs DreamerV3 and a SAC/DQN learner on the same memory/credit/new-sense task at ≤ 1M steps** (part C). A battery head-to-head is our own result, not a reproduction.
+- Continuous SAC on discrete actions: CALE (2410.23810) — SAC "dramatically under-performs" DQN/DER on Atari; no argmax-wrapper SAC published on bsuite.
+- **Added sense:** no benchmark, no protocol, no number for any family (S8 stands).
 
-**Take as-is: the battery, cheapest first** (A / B / PPO references)
+**Candidates (memory row, by cost)**
+1. **memory_len at 2 short lengths, 10k episodes, bsuite rule unchanged.** Signal: A and a whole-episode B-mem should pass, memoryless B must fail — a 2-way split plus a built-in must-fail. Proven: bsuite + R2I. At ours: L 8 + 17 = 7 kernel-h B, 25–27 T4-h A (sheet (d) rates) — fits 100 + 30. Weakness: separates memory from no memory, NOT A from B-mem.
+2. **memory_len at 25–31** — the published DreamerV3 edge (fails ≥ 21–31; A2C-LSTM fails at 30). Where A vs B-mem could split; at ours A ≈ 17–30 T4-h a length; borderline reads (R2I proxy: DV3 cumulative 0.56–0.62 at L 26–31) need ≥ 10 seeds.
+3. **Passive T-Maze (Ni 2023)** — the cleanest off-policy memory task, published to L 1500 for LSTM; no DreamerV3 number; 1M steps at L 50.
+4. Out of budget: Memory Maze (17M steps 9×9), POPGym (PPO only, 10M), Craftax 1M (DV3 XL ≈ 2 GPU-days).
 
-| # | task (faculty) | package | budget | A | B | PPO |
-|---|---|---|---|---|---|---|
-| 1 | catch / cartpole (basics, harness) | bsuite 0.3.6 | 10k / 1k episodes | 0.96 / 0.93 | DQN 0.92 / 0.85 | 0.91 / 0.84 |
-| 2 | noise / scale variants | same | 5 levels × 4 seeds | 0.62 / 0.82 | 0.51 / 0.73 | 0.54 / 0.60 |
-| 3 | deep_sea / mountain_car | same | 21 sizes; 1k ep. | 0.00 / 0.92 | 0.00 / 0.93 | 0.00 / 0.10 |
-| 4 | umbrella_length / discounting_chain | same | 23 delays; 20×1k | 0.78 / 0.40 | 0.39 / 0.25 | 0.87 / 0.24 |
-| 5 | memory_len / memory_size | same | 23 / 17 levels | 0.65 / 0.59 | 0.04 / 0.00 | 0.17 / 0.47 |
-| 6 | umbrella_distract | same | 23 counts | 0.74 | 0.30 | 1.00 |
-| 7 | cartpole swingup / walker walk | dm_control 1.0.52 | 100k–500k, repeat 2 | 478 ± 20 at 100K (official file; battery notes say 528 ± 36: recompute) | SAC 835 ± 8 / 708 ± 167 at 100k | 266 ± 27 / 77 ± 33 at 500K |
-| 8 | swingup_sparse / cup catch / pendulum | same | 500k, ≥5 seeds | 504 ± 393 / 966 ± 9 / 785 ± 150 | SAC 531 ± 376 / 978 ± 0 / 408 ± 301 | 2 ± 2 / 503 ± 299 / 0 |
-| 9 | position-only CartPole, Repeat tasks | popgym 1.0.7 | 15M | curves | curves | GRU 1.000; MLP 0.27–0.72 |
-| 10 | passive / active T-Maze | Memory-RL code | 0.2–2M per length | — | LSTM fails at 250 | — |
-| 11 | continual CartPole | C-CHAIN protocol | 10 × 0.16M | — | — | kept 61.8; reset 299.9 |
-| 12 | Craftax-Classic | craftax 1.7.0, T4 | 1M | 47.2 ± 3.9 | — | PPO-GRU 55.5 ± 1.3 |
+**Ours beside theirs**
+| setting | published | ours | cost |
+|---|---|---|---|
+| B-mem window | whole episode, zero-pad + mask, zero start (Ni 2022/23) | chunk (64,32) `s2_mem.py:41`; S7/ruling 188 seat B-7d's **128/32**; lives < window SKIPPED (`brain_b_mem.py` Life.end) | at 128 EVERY memory_len level (≤ 101 steps) is void; at 64 every L ≤ 60 |
+| B-mem algorithm | DDQN (T-Maze), SAC-discrete weaker | recurrent SAC via argmax Box (`battery/bsuite_env.py`) | no published row; read only vs must-fail twin |
+| B | DQN 0.04 memory_len | SAC 2×256 + argmax | must fail L > 1 — a control, not a reproduction |
+| A size | XL, ratio 1024 (v1), 1M steps a length (R2I) | sheeprl A2-off small preset; 10k episodes = (L+1)·10k steps | below published size; untested |
+| episodes | 10k, cumulative | 10k (cut 1) | same; do NOT shorten (stricter) |
 
-Cost: rows 1–6 run on a CPU in minutes to hours per configuration for B and PPO; A in bsuite has no CPU figure. Row 7: simulation 1–3 min per 500K steps per core (M); B ~1 hour per 100k decisions on one core (M); A 0.3 A100-days per 500K frames. Row 12: PPO 15–26 min on 8 H100; DreamerV3 2,100 min; T4 unpublished.
+**Known-answer check.** bsuite's scorer: random 0.0 / oracle 1.0 — DONE (J46). Brain-level: none exists for SAC or recurrent SAC on bsuite; the nearest is B-mem's own B-7d row (velocity-only Pendulum, −171.69 REPRODUCES). A's only check is DV3 v1 per-config (0.478 over 23 levels; ≈ pass L ≤ 18) at XL — not reproducible on 30 T4-h.
 
-**Reproduce first: cheapest checks that catch a broken build**
-1. bsuite catch through the real logging path: PPO 0.91, DQN-style 0.92, Dreamer 0.96; a random agent must give 0.00 (catch), 0.04 (cartpole), 0.10 (mountain_car) (reproduced here, M).
-2. PPO CartPole-v1 → 500 within 100k steps (M: 128 s); SAC Pendulum-v1 at 20k vs the seed distribution in §5, not the one-run table.
-3. DMC cartpole swingup, repeat 2: B 835 ± 8 at 100k; A at the official 100K/250K points (§2 table).
-4. Signatures: memoryless fails memory_len above 1; recurrent passes up to its window and fails beyond (recurrent A2C 0.70 at a 30-step window); deep_sea 0.00 for all; PPO 0.10 on mountain_car while DQN and Dreamer reach 0.92–0.93.
+**What the record does NOT answer (worth our compute)**
+- E1 (box, < 1 kernel-h): does B-mem with a **whole-episode, padded** window pass memory_len L 8 at 10k episodes? Prediction: yes (accuracy > 0.9 by 2k episodes, as A2C-LSTM). Needs a battery-only window (the sitting's).
+- E2 (≈ 25 T4-h): does sheeprl's small DreamerV3 pass L 8/17? Prediction: L 8 pass (cumulative ≈ 0.75), L 17 borderline; 5 seeds may read NOT SHOWN.
+- E3: A vs B-mem at L 30 — the only length the record says could split them; ≥ 10 seeds; price before ordering.
 
-Order: rows 1–6 and 11 (no GPU) catch most B and PPO bugs; row 7 is A's first real check, before any in-world Dreamer run; rows 9, 10, 12 measure capability, only after rows 1–8 pass.
-
-**The last 10%** (no small standard test or no reference number)
-- Using a newly added sense: nothing for any family. Design (inf): train to plateau without it; switch on; compare with had-it-from-birth, a same-shape noise channel, and never-had; report the dip and steps to catch up; switch off again.
-- Continual learning for A and B at small scale (two Dreamer MiniGrid studies disagree; no SAC/DQN result on continual Gym control).
-- A below 10M: `size1m` has no score anywhere.
-- Long-delay credit and long memory in continuous control; needs-based survival with continuous actions at small cost; noise and reward-scale robustness for continuous actions.
-- In-world battery (inf): one faculty per task, one difficulty number, held-out evaluation seeds, random + own-senses scripted + public-family anchors, scores normalised to [0, 1]; for needs, EVAAA's two probes (choose the resource matching the larger deficit; reverse after an imposed need change).
-
-**Not verified:** no learner timed on a Kaggle x86 core or a T4; bsuite per-level targets are inferred from per-experiment means; the battery and Dreamer notes give different Dreamer cartpole numbers at 100K (528 ± 36 vs 478 ± 20) and attribute the official curves to different model sizes; recompute from the per-seed file before use.
+**Not verified:** R2I curve values (vector extraction by a sub-agent; "memory steps" vs `memory_length` offset unknown); A2C-LSTM episodes-to-solve (inferred from regret); R2D2 / Memoroids per-task numbers (plots only); DV3's bsuite model size beyond "XL" in v1; the source of the old 0.65 / 0.59 / 0.74 / 0.40 A column; POPGym Arcade, MIKASA budgets.
 
 ## 10. The Mac mini M6: expected speeds, the software path, and the first day (2026-11-15; serves the decisive test in PLAN, order J5, and the move to the Mac)
 
