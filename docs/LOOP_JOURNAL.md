@@ -5125,3 +5125,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Check: 20k × 14.6 ms + 3,750 × 0.528 s = 2,272 s predicted vs Kaggle's measured 2,262–2,307 s a cell — within 1 %. So **the update is ≈ 87 % of B-mem's wall**; the 18:35 inference "≈ 0.09 s a decision outside the update" was WRONG (it assumed a GRU-128 update costs what an LSTM-64 one did; it costs ≈ 3×).
 - So the lever on B-mem's 224–299 kernel-h is the update (32 × 160-step windows), not the world. Not changed: the shape is ruled (188).
 - Served: 5 (the race's most expensive arm's cost is now located by measurement, not by inference), 6.
+
+## 2026-12-06 19:35 · JACK · waiting slot → B-mem's update made lean (bit-equal)
+- J31: three B chains on round 2, no CHAIN/LOST/ERROR. J37: twin log unchanged since 06:00Z (QUEUED). Nothing home to read; Next-up 1–4 closed/done, so the box item followed the 18:55 finding (update ≈ 87 % of B-mem's wall).
+- Profile (box, 1 thread): the update is matmul-bound GRU steps; 8 sequence passes an update. Two were waste: the critic encoder's backward in the actor step (it never sees the new action; its grads are zeroed) and a second actor-encoder forward on unchanged weights.
+- `f8a7bec6`: both removed. GRU 128/32 0.506 → 0.410 s an update (×0.81), LSTM ×0.85, Pendulum whole-episode ×0.79; nets bit-equal to `c02b7780` on all three; planted stale-encoder shortcut caught; existing B-mem/s2_mem tests pass (s2_mem under jack-std).
+- Inferred, not measured: B-mem's 21 lives ≈ 187–250 kernel-h (was 224–299). Sheet left as measured; INBOX asks for a < 1 kernel-h re-time before the stamp.
+- Served: 5 (the race's dearest arm costs ~16 % less free compute with nothing in it changed), 6.
