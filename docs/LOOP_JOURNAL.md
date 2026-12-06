@@ -4866,3 +4866,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - **row_s0 PUSHED 00:08Z** (`jack-ladder-1796515681`, HumanoidWalk s0, E 127.8M). Lane B (s1, lr-0 twin s0) refused at 00:10:58Z by Kaggle's 2-GPU cap (A's s4101 + s0) — expected; retries every 5 min. GO for A's twin is the waiter's to touch when all four have pushed.
 - J43: r2 units 2 + 5 home, both chain logs 0 `ERROR rc`/`0 decisions`; 3, 6 running.
 - No ledger change (the row cannot reach it until `run T2.01` is re-wired — sitting's). Philosophy 4 (the oldest blocker's row runs on terms frozen before any seed of it lived) and 6 (W49's free GPU hours spent, not expired).
+
+## 2026-12-06 00:25 · JACK · J41 waiting (row_s0 RUNNING, lane B on the 2-GPU cap) → box item: J37's waiter
+- J41: row waiter 1423966 alive; lane B refused 3× by the 2-GPU cap (s4101 + row_s0 hold both) — expected, retrying. Meters landed `6beff64a` (ruling 167).
+- Box item (J37, the next order with a live waiter): read v2's script line by line. **It seated s4102 right after the twin with no meter check** — ruling 177 says 4102 only if our meter shows ≥ 6.2 h after the row (arithmetic: ≈ 0.2–1.4 h). Uncaught, ≈ 6 T4-h of W49 would have gone to a life the quota cannot finish.
+- v2's gate sh (849287) killed by number; its s4101 reattach subshell/python 849297 left running (harvest + meter intact). v3 armed via `launch_detached` (pid 1438403): same gate + twin; 4102 waits for s4101 + the row to be on the meter, then seats only if `Budget().remaining` ≥ 6.2, else writes NOT SEATED. Selftest: 18.6 → ok, need 20 → refused.
+- No seed lived; no ledger change. Philosophy 6 (free GPU hours spent only as ruled) and 4 (the pilot's seating is the frozen one, not whatever the script happened to do).
