@@ -5006,3 +5006,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - (2) `waiter_seat` in lib_procwatch.sh: the one shared seat, `successfully pushed` only. (3) `JACK_NO_FAILOVER=1` → submit() tries one backend; T0.11 gains the clause + pre-fix control.
 - T0.34 exp/ctl/check direct CHECK True, 4 mutants red; test_lib_procwatch ALL GREEN, v3-grep mutant red; T0.11 probe ['kaggle'] vs pre-fix ['kaggle','colab']. T0.11/T0.34 rows stale by the edit, not re-run. +201/−7 lines, nothing removed.
 - Served: 6 (a free Kaggle seat no longer waits hours behind a CPU cap a sleeping waiter does not use) and 4 (a frozen venue cannot be silently swapped).
+
+## 2026-12-06 09:30 · JACK · J41 (T2.01 wired to the frozen row, ruling 186)
+- Kaggle 09:26Z: J31 ×3 + J43 ×2 CPU chains RUNNING; J41 row_s2 and J37's lr-0 twin still QUEUED. No CHAIN/LOST lines; nothing home, nothing read.
+- J41's "wire first, before row_s2 is home" was still undone. `a40359f6`: `run T2.01` → `tests/t2_01_frozen_row.py` (reads the harvested row via `body/t201_row_spec.py`, trains nothing); deps T2.00/T1.14/T0.09 → T1.14/T0.10; W-1 REPRODUCES asserted in the spec; old torch file renamed `t201_torch_superseded.py`, unreachable; T0.16 follows the rename.
+- Bars quoted side by side in the commit, none moved. Planted rows through run_spec into a temp ledger: [92, 715, 790] WRITES FAIL, [700, 750, 800] PASS, no W-1 heading → refuses. 20/20 tests (no pytest on any venv — a throwaway shim in /data/tmp ran them).
+- `verify` and `coverage` byte-identical at HEAD vs. the change (both rc 2 before: T0.34 KeyError). A temp-ledger FAIL from a dirty tree writes a `refs/jack/failimpl` ref — deleted mine; T2.01 and T0.16 now stale by the edit, not re-run.
+- No ledger change. Served: 4 (the row can now only be judged by its frozen bar, and a miss is written as a FAIL, not left unread).
