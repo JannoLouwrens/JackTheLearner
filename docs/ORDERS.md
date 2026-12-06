@@ -249,7 +249,8 @@ serves: M3 · philosophy 3, 4.
 **done when:** the block is committed and INBOX carries its total.
 state: 12-06 07:35 (JACK) battery block (d) in `stage2_freeze_sheet.md`: bsuite's 5 S6 tasks run 1,000 random steps on the box via an overlay venv (`/data/tmp/j46`; jack-std lacks pandas/scikit-image/termcolor/immutabledict — stubbed for the smoke, scored path unchecked; Kaggle import unchecked). S6 × whole sweep = 169 M decisions a brain → B ≈ 870 kernel-h, A ≈ 3,100–3,400 T4-h (inferred from S10/J37 rates) → over budget; cut 1 proposed: memory_len at {8,17,30,70} × 5 = B ≈ 33 kernel-h, B-mem ≈ 70–75, A ≈ 118–131 T4-h.
 state: B/B-mem (sbx SAC, Box actions) cannot take bsuite's Discrete actions — adapter (Box→argmax or discrete SAC) named, NOT built; B has no published bsuite number (§9's B is DQN). A (DreamerV3) takes discrete natively, needs only an obs flatten.
-state: next: sitting picks the cut; then a 1,000-step smoke of each brain on memory_len (box < 15 CPU-min) once the adapter is ruled.
+state: 12-06 10:30 (JACK) **A SMOKED on memory_len/15** (box, sheeprl A2-off, runner unedited, scratch adapter `/data/tmp/j46/scripts/j46_memlen_env.py`): N 1,048 rc 0, ≈ 28 grad steps, all losses finite, actor entropy ln 2 (discrete head). 2,048 run cut by me at 621 s (CPU 0.47 grad-steps/s — not A's venue). ≈ 17 CPU-min (over 15). 09:40 slot: scorer random 0.0 / oracle 1.0 (committed `inherited`).
+state: next: sitting picks the cut and B's Discrete adapter; then B and B-mem 1,000-step smokes through the same adapter file. Kaggle import still unchecked (no seat).
 
 **Lane `forge`**: J43. **Lane `lab`**: sleep bet 2 is read — ALIVE BY ITS
 RULE; entered as a stage-3 candidate for "Memory and sleep", no order now

@@ -5013,3 +5013,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Bars quoted side by side in the commit, none moved. Planted rows through run_spec into a temp ledger: [92, 715, 790] WRITES FAIL, [700, 750, 800] PASS, no W-1 heading → refuses. 20/20 tests (no pytest on any venv — a throwaway shim in /data/tmp ran them).
 - `verify` and `coverage` byte-identical at HEAD vs. the change (both rc 2 before: T0.34 KeyError). A temp-ledger FAIL from a dirty tree writes a `refs/jack/failimpl` ref — deleted mine; T2.01 and T0.16 now stale by the edit, not re-run.
 - No ledger change. Served: 4 (the row can now only be judged by its frozen bar, and a miss is written as a FAIL, not left unread).
+
+## 2026-12-06 10:30 · JACK · waiting slot → J46 (brain A smoked on the battery's memory task)
+- Meters + the 09:40Z slot's uncommitted J46 note (bsuite scorer: random 0.0, oracle 1.0) committed first, by name. Kaggle 10:08Z: J31 ×3 + J43 ×2 CPU chains RUNNING; T2.01 row_s2 and J37's lr-0 twin still QUEUED. No CHAIN/LOST lines; nothing home, nothing read. Next-up 1–4 done by earlier slots.
+- J46: A (sheeprl dreamer_v3_5, A2-off preset, runner unedited, only env.id swapped to a scratch bsuite→gymnasium adapter) on memory_len/15 (memory 30). N 1,048: rc 0, ≈ 28 gradient steps, every loss finite, actor entropy 0.6931 = ln 2 (discrete head). A 2,048 run acted 1,000 decisions then I cut it by PID at 621 s inside its gradient phase (box 0.47 grad-steps/s at 2 threads).
+- Box spend ≈ 17 CPU-min against the order's 15 — said in the sheet. No score kept; no ledger change.
+- Served: 3 (the battery that breaks a tie must be runnable by both brains before the race needs it) and 4 (no capability claimed from a smoke).
