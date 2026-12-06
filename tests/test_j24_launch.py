@@ -781,3 +781,62 @@ if __name__ == "__main__":
             v()
             print("ok", k)
     print("ALL PASS")
+
+
+def test_stage2_export_holds_a_lost_cell_for_its_one_relaunch_and_writes_relaunch_of():
+    """J31: stage2_read --void needs `relaunch_of` on a not-whole cell. export_s2
+    holds a not-whole cell named in S2_RELAUNCH until its relaunch is home, then
+    writes the relaunch record (complete only if whole) with relaunch_of, once.
+    No entry -> the not-whole cell is written as it is (the reader refuses it)."""
+    import json
+    T = 1_000_000
+    def whole(a, sd):
+        return _s2_rec(a, sd, [(0, 600_000, 60), (600_000, 400_000, 1)])
+
+    def cut(a, sd):
+        return dict(_s2_rec(a, sd, [(0, 600_000, 60), (600_000, 380_000, 1)]),
+                    decisions=980_000, cut=True)
+    saved = dict(jl.S2_RELAUNCH)
+    try:
+        jl.S2_RELAUNCH.clear()
+        jl.S2_RELAUNCH[101] = (1, (("S2-B", 3003),))
+        jl.set_variant("stage2")
+        assert 101 not in jl.SEEDS and jl.cells(101) == [("S2-B", 3003)]
+        real = (jl.OUT, jl.SEGS)
+        with tempfile.TemporaryDirectory() as t:
+            _dirs(t)
+            raw = {"pin": HEAD, "kernel": {"job_id": "u/k1"}, "cells": {
+                "S2-B_s3001": whole("S2-B", 3001),
+                "S2-B_s3002": whole("S2-B", 3002),
+                "S2-B_s3003": cut("S2-B", 3003)}}
+            jl.raw_file(1).write_text(json.dumps(raw))
+            assert sorted(jl.export_s2([1])) == ["s2_B_s3001.json", "s2_B_s3002.json"], \
+                "the lost cell waits for its relaunch"
+            rl = {"pin": "f" * 40, "kernel": {"job_id": "u/k101"}, "cells": {
+                "S2-B_s3003": whole("S2-B", 3003)}}
+            jl.raw_file(101).write_text(json.dumps(rl))
+            assert jl.export_s2([1]) == ["s2_B_s3003.json"]
+            assert jl.export_s2([1]) == [], "a cell is written once"
+            c = json.loads((Path(t) / "cells" / "s2_B_s3003.json").read_text())
+            assert c["complete"] is True and c["unit"] == 101 and c["relaunch_of"] == 1
+            # a relaunch that is itself not whole stays not whole, relaunch_of carried
+            (Path(t) / "cells" / "s2_B_s3003.json").unlink()
+            rl["cells"]["S2-B_s3003"] = cut("S2-B", 3003)
+            jl.raw_file(101).write_text(json.dumps(rl))
+            jl.export_s2([1])
+            c = json.loads((Path(t) / "cells" / "s2_B_s3003.json").read_text())
+            assert c["complete"] is False and c["relaunch_of"] == 1
+            # no table entry: written as it is, no relaunch_of (the reader refuses it)
+            jl.S2_RELAUNCH.clear()
+            jl.set_variant("stage2")
+            _dirs(t)
+            (Path(t) / "cells" / "s2_B_s3003.json").unlink()
+            jl.export_s2([1])
+            c = json.loads((Path(t) / "cells" / "s2_B_s3003.json").read_text())
+            assert c["complete"] is False and "relaunch_of" not in c
+        jl.OUT, jl.SEGS = real
+    finally:
+        jl.S2_RELAUNCH.clear()
+        jl.S2_RELAUNCH.update(saved)
+        jl.set_variant("j24")
+    assert jl.RELAUNCH == {}

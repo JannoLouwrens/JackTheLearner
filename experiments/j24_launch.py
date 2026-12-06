@@ -175,7 +175,10 @@ PACK = None          # {unit: cells} for a packed variant; None = one seed's ARM
 # fixed in native_substep.build) -> no carry, so ONE relaunch from scratch as
 # unit 110, on a pin holding the fix. {relaunch unit: (base unit, cells)}.
 ER_RELAUNCH = {110: (10, (("H-bins16", 3210), ("T-randlit", 3204)))}
-RELAUNCH = {}        # the variant's ER_RELAUNCH; never in SEEDS (no default chain runs one)
+# Stage 2 (J31): prereg "one relaunch a unit; a seed not whole after it is VOID
+# by name". Empty until a cell lands not whole; its entry names the cells.
+S2_RELAUNCH = {}
+RELAUNCH = {}        # the variant's ER_RELAUNCH / S2_RELAUNCH; never in SEEDS (no default chain runs one)
 RUN_T = None         # the variant's decisions a cell; None = pilot_b2.J24_T
 # Kernels a run may take, per variant (J31 12-06 QUESTION): a variant's
 # `max_segments` key, else r1_run's 3. Controller-side only — the kernel body
@@ -194,7 +197,8 @@ def set_variant(name: str) -> None:
     STAMP = v.get("stamp", "**STATUS:")
     MAX_SEGS = int(v.get("max_segments", rr.MAX_SEGMENTS))
     TIMING_CELLS = v.get("timing_cells")       # None = every arm on TIMING_SEED
-    RELAUNCH = dict(ER_RELAUNCH) if name == "race" else {}
+    RELAUNCH = (dict(ER_RELAUNCH) if name == "race"
+                else dict(S2_RELAUNCH) if name == "stage2" else {})
     if name == "b20":
         from experiments.pilot_b2 import B20_T
         PACK, RUN_T = b20_pack(), B20_T
@@ -625,6 +629,7 @@ def export_s2(units=None) -> list:
         raise rr.Refused("j24_launch: export_s2 is the stage2 variants' (--variant stage2|stage2mem)")
     out, wrote = OUT / "cells", []
     out.mkdir(parents=True, exist_ok=True)
+    redo = {b: (r, {f"{a}_s{sd}" for a, sd in cl}) for r, (b, cl) in RELAUNCH.items()}
     for u in units or list(SEEDS):
         if not raw_file(u).exists():
             continue
@@ -639,6 +644,14 @@ def export_s2(units=None) -> list:
                 continue
             cell = jc.s2_cell(rec)
             cell.update(unit=int(u), pin=raw.get("pin"), job_id=raw["kernel"]["job_id"])
+            r, keys = redo.get(int(u), (None, ()))
+            if key in keys and not cell["complete"]:
+                if not raw_file(r).exists():
+                    continue     # its one relaunch is not home: written then, never twice
+                rr_ = json.loads(raw_file(r).read_text())
+                cell = jc.s2_cell(rr_["cells"][key])
+                cell.update(unit=int(r), pin=rr_.get("pin"), job_id=rr_["kernel"]["job_id"],
+                            relaunch_of=int(u), first_error=str(rec.get("error", ""))[:300])
             f.write_text(json.dumps(cell, indent=1) + "\n")
             wrote.append(f.name)
     return wrote
