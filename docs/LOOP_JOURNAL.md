@@ -5062,3 +5062,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - `/data` measured 32 GB free (bar 22; was 17 at 06:55). The +15 GB came from outside our dirs: ours unchanged (corpora 15, jack-data 12, logs 5.7, worktrees 0.8 GB).
 - Removed the finished `jack-t201` worktree (no pid, clean tree, PASS in ledger); `jack-lab-bet2` was already gone. Top-15 du → INBOX; vctk (12 G) is the next lever if the disk tightens.
 - S31 untouched: its "done when" waits on the next waiter launch. Served: 6 (stage-2 harvests have room; no slot spent deleting what was not in the way).
+
+## 2026-12-06 15:35 · JACK · J45 timing kernel seated; J46 adapter built, B and B-mem smoked
+- Meters landed first (`b9c041af`). J31: three B chains on round 2, no LOST/ERROR. J43: chain 7→8 `CHAIN DONE` 14:58Z; 9→10 on unit 10. J41 walk video: nothing home yet. J37 twin: log unchanged.
+- J45: r2's freed seat met the waiter's anchored gate → B-mem timing kernel `jack-cpu-1796570592` pushed 15:23Z, Kaggle RUNNING.
+- J46 (ruling 196): world-side argmax adapter in `experiments/battery/bsuite_env.py`, test 3/3 (scorer random 0.0 / oracle 1.0 through it). B smoke: 544 updates, ok. B-mem smoke: **0 updates at memory 30** (episodes 31 < its 64-step window, all 32 lives skipped), 501 at memory 70. My adapter's `.n` first collided with the life logger's `env.n` — renamed `n_actions`.
+- Cut 1 priced per D a brain; the only fitting sub-cut {8,17} gives B-mem nothing to learn. INBOX for the sitting.
+- Served: 3 (the tie-break battery can now run both brains, and a hidden void in B-mem's row was found before any seed was bought), 4 (a row that could not have failed is named, not run), 6 (the free seat was filled the hour it freed).
