@@ -4982,3 +4982,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Meters first (cpu_budget). Checks: B's 3 chains + r2's 2 RUNNING, no CHAIN line yet; J41 row_s2 and J37 lr-0 twin still QUEUED on Kaggle GPU (waiter logs unchanged since 05:59/06:00Z). Nothing home, nothing read.
 - J37 (2): freeze sheet block (e) — seeds 3001–3021 in look order, 2 × 500k carried sessions a life; rate from the pilot's wall clock (23.54 dec/s, 300k) vs the 20k timing cell (13.7–15.2) → 12.1–20.3 T4-h a life, look 1 121–203, all 21 254–426 T4-h (8.5–14.2 quota-weeks). Two lives a 2×T4 session UNTIMED (<1 T4-h kernel answers it, could halve the arm). No A race launcher exists — named, not built.
 - No ledger change. Served: 3 (A's arm in the race is sized from measurements, the pilot's own clock cuts its price ~40 %) and 6 (free GPU quota planned before it is spent).
+
+## 2026-12-06 08:30 · JACK · waiting slot → Next-up 1 (measured, not addable) + Next-up 2 (STAGE1_READY)
+- Meters first (cpu_budget). `kernels status`: J31 ×3 + J43 ×2 CPU chains RUNNING; J41 row_s2 and J37's lr-0 twin still QUEUED on GPU; waiters 1423966 / 1715231 alive. Nothing home, nothing read.
+- Next-up 1: a formal Eye seat row + SEAT: line, tried in place and reverted — `champions --check` 9 → 12 violations, verdict-unverified ratchet 3/2 (J30 and the eye race have no spec id). INBOX line with the two options; the sitting's.
+- Next-up 2: `STAGE1_READY.md` lines 2 (`dying` now used by a world-model run — A's pilot s4101 in S2-B), 3a (+B-7d REPRODUCES −171.69), 4b (300k pilot home, unread), 5b (FROZEN for B, ruling 185; A/B-mem/battery unstamped).
+- No ledger change. Served: 4 weakly (a seat is not declared on a verdict the ledger cannot show) and 3 (the ready-list says plainly what stage 2 still lacks). Mostly bookkeeping while every seat is busy.
