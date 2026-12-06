@@ -2830,13 +2830,13 @@
         "detached:chain_s2_2-4-6.log": 456.01,
         "detached:chain_s2_8-9-7.log": 455.27,
         "detached:colab_try1.log": 4.18,
-        "detached:r2_waiter.log": 1.44,
+        "detached:r2_waiter.log": 1.51,
         "detached:sleep_burst_bet2_whole.log": 2550.53,
         "detached:sleep_burst_bet3.log": 5473.32,
         "detached:timing.log": 54.93,
         "detached:waiter.log": 2922.18
       },
-      "used_s": 17401.9
+      "used_s": 17401.97
     }
   },
   "last_child_s": {

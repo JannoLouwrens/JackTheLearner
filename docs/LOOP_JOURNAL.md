@@ -5044,3 +5044,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - First real run: ERROR RowNotHome, RECORDED — the wired spec read the read-record folder, not where kernels land. One-line path fix + tests 20/20 (shim), committed `75c8cd52` before the re-run; no score seen before the fix.
 - Re-run: **PASS** — 746.4 / 769.7 / 750.3 vs random 3.37, z 60.4 (bar 5), lr-0 twin 3.41 (z 0.02) fails as it must. Frees 10 direct specs (listed in INBOX). Prereg READ line + §29 ours written.
 - Served: 4 (a capability claimed by a test with seeds and a control that failed) and 1 (his body class can learn to walk from scratch on free compute). 2 GPU-guard refusals cost ~3 min.
+
+## 2026-12-06 14:30 · JACK · J45 (no waiting slot: B-mem's timing waiter built; Next-up 1 re-tried by mistake)
+- Chains: J31 ×3 flying (chain 1-3-5 carried to its next segment 14:19Z), no LOST/ERROR; J43 units 7, 9 home, 8, 10 out; r2 read waiter armed. A's twin still QUEUED on Kaggle (8 h); walk video on Colab, nothing home. Meters landed `941d4023`.
+- Next-up 1 (Eye seat row): added row + SEAT line, `champions --check` went 9→12 violations, ratchet BROKEN (no spec id behind J30/J38) → reverted. Already measured at 08:30 and closed by ruling 194; I did not read INBOX first. Cost ~5 min, no commit.
+- J45: built `scripts/j45_timing_waiter.sh` (`ba50bb02`) — anchored `^CHAIN DONE ` gate on r2's logs → B-mem timing kernel from clean wt `/data/wt/jack-bmemt` @bc57196a, once-guarded; planted gate test passes both ways. `launch_detached` REFUSED it (6/6 cpu pollers); not relabelled. Launch line in J45's state.
+- Usage `week:all models` 30 % (Fable 1 %), reset Dec 11 03:59Z; ORDERS' 89 % banner is stale — INBOX'd.
+- Served: 3 (B-mem's arm in the brain race gets a measured price, not an inferred one), 6 (free seat, the moment it frees). Thin slot: the seat-fill itself still waits for a human-held slot.
