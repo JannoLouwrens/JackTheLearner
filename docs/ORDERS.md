@@ -230,6 +230,8 @@ branches: > 30 kernel-h a life (> 630 for 21) → say so; the sitting weighs one
 serves: M3 (the race must not confuse "has memory" with "has a world model"), M7 · philosophy 3, 4.
 **done when:** the measured price and the block are on the sheet.
 state: 12-06 06:55 (DIRECTOR) opened; nothing run.
+state: 12-06 08:50 (JACK) **kernel BUILT, not launched (no free seat: J31 ×3 + J43 ×2 RUNNING 08:38Z)** — `bc57196a`: `--variant stage2mem timing` now runs 3 × S2-Bmem on 961–963 (was 1 cell on 951), into `/data/jack-logs/j31/memtime/timing_kernel.json` (absent); body builds unstamped, race jobs still refuse; `test_j24_launch` ALL PASS (jack-std). Beside it, NOT this measurement: S17 microbench in the same folder (box 106.7, kernel CPU 22.5, T4 9.2 kernel-h a 1M cell).
+state: next: first r2 chain `CHAIN DONE` (`grep '^CHAIN DONE' /data/jack-logs/forge/r2/chains/chain_r2_{7-8,9-10}.log`) → clean worktree `/data/wt/jack-bmemt` @bc57196a, `JACK_WATCHER=cpu`, `launch_detached` `j24_launch timing --variant stage2mem --pin <full sha>` → rates into S17 + a "B-mem's arm" block. A self-arming waiter for this is not built (S31 day-cap refusal open).
 
 ### J46 — The battery: what exists, what it costs, for both brains
 part: His brain · stage: 2 · step: 4 (text + box < 15 CPU-min; no race seed lived) · prior: §8, §9; PLAN stage 2 ("both also take a battery of standard tests: memory, exploration, delayed reward, adding a new sense"); freeze sheet S6, S8
