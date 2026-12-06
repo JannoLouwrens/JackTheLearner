@@ -72,11 +72,13 @@ Tasks = S6's rows: bsuite 0.3.6 `memory_len`, `memory_size` (memory), `umbrella_
 
 | task | box import | 1,000 random steps (box) | obs / actions | published (§9, bsuite paper) A / B(DQN) / PPO | decisions, whole sweep, 1 seed (counted from `bsuite.sweep`) | S6 seeds |
 |---|---|---|---|---|---|---|
-| memory_len (23 lengths 1–100, 10k ep.) | yes* | 0.004 s | (1,3) f32 / Discrete(2) | 0.65 / 0.04 / 0.17 | 6.86 M | 5 |
-| memory_size (17 sizes, 10k ep.) | yes* | 0.009 s | (1,19) at 17 bits / Discrete(2) | 0.59 / 0.00 / 0.47 | 0.51 M | 5 |
-| umbrella_distract (23 counts) | yes* | 0.008 s | (1,23) at 20 / Discrete(2) | 0.74 / 0.30 / 1.00 | 4.60 M | 10 |
-| umbrella_length (23 lengths) | yes* | 0.008 s | (1,3) / Discrete(2) | 0.78 / 0.39 / 0.87 | 6.63 M | 10 |
-| discounting_chain (20 configs, 1k ep.) | yes* | 0.004 s | (1,2) / Discrete(5) | 0.40 / 0.25 / 0.24 | 2.00 M | 10 |
+| memory_len (23 lengths 1–100, 10k ep.) | yes* | 0.004 s | (1,3) f32 / Discrete(2) | **0.478** / 0.04 / 0.17 | 6.86 M | 5 |
+| memory_size (17 sizes, 10k ep.) | yes* | 0.009 s | (1,19) at 17 bits / Discrete(2) | **0.706** / 0.00 / 0.47 | 0.51 M | 5 |
+| umbrella_distract (23 counts) | yes* | 0.008 s | (1,23) at 20 / Discrete(2) | **0.957** / 0.30 / 1.00 | 4.60 M | 10 |
+| umbrella_length (23 lengths) | yes* | 0.008 s | (1,3) / Discrete(2) | **0.783** / 0.39 / 0.87 | 6.63 M | 10 |
+| discounting_chain (20 configs, 1k ep.) | yes* | 0.004 s | (1,2) / Discrete(5) | **0.290** / 0.25 / 0.24 | 2.00 M | 10 |
+
+**12-06 16:50Z (J46) A column CORRECTED** to DreamerV3 v1's own bsuite table (read in source by RESEARCH, PUBLISHED_PRIORS §9 l. 359; XL, ratio 1024): the old 0.65 / 0.59 / 0.74 / 0.78 / 0.40 had no traceable source. memory_len 0.478 = DV3 passes only L ≤ ~18 (R2I: 0.07 at 21, ≈ 0 from 31). bsuite scores cumulatively over 10k episodes — cut lengths, never episodes.
 
 \* **Not under jack-std as it stands.** `pip install bsuite` (no deps) into an overlay venv (`/data/tmp/j46`, jack-std untouched — one world, ruling 76); `import bsuite` then needs `immutabledict`, `frozendict`, `termcolor` (installed in the overlay) and `pandas`, `scikit-image` (absent from jack-std; STUBBED for this smoke — the environments do not use them, bsuite's logging/analysis path does). The scored path (csv logging → bsuite analysis) is NOT checked. Kaggle image: NOT checked (no free seat; pandas/scikit-image ship in it).
   **Scored path CHECKED 12-06 09:40Z (J46, box ≈ 2 CPU-min, overlay only, no brain):** stubs replaced by the real deps (`pandas 3.1.2`, `scikit-image`, `six`, `dm-env`, `matplotlib`, `plotnine` — bsuite's `analysis` imports plotting; overlay now 680 MB). Whole `memory_len` sweep, 23 ids × 10k episodes, `load_and_record_to_csv` → `csv_load.load_bsuite` → `memory_len.analysis.score`: **random agent 0.0, cheating oracle (reads the env's own context/query) 1.0** — the scorer can fail and can pass, at both ends of the published 0–1 scale. Wall 44 s random / 25 s oracle = the world's own cost of the whole sweep ≈ 1 min (the learner's update is the whole price, as inferred above). Scripts `/data/tmp/j46/scripts/score_{smoke,controls}.py`. Kaggle import still unchecked (5 seats busy).
@@ -114,6 +116,8 @@ Tasks = S6's rows: bsuite 0.3.6 `memory_len`, `memory_size` (memory), `umbrella_
 **Cheapest sub-cut inside 100 kernel-h + 30 T4-h:** A binds. **{8, 17}** = A 24.6–27.4 T4-h, B 6.9 kernel-h, B-mem 14.4–15.6 kernel-h — fits, but B-mem learns nothing at either length (chunk 64). The cheapest sub-cut where all three brains learn is **{70} alone** = A 64.8–72.1 T4-h (≈ 2.2–2.4 quota-weeks; over the 30), B 18.3, B-mem 38.0–41.2 kernel-h. No sub-cut fits AND lets B-mem learn at chunk 64. The cut stays the sitting's (ruling 196). Kaggle import check: not done (no free seat; J45's timing kernel took the one r2 freed).
 
 ## (f) B-mem's arm — measured price, for the sitting to stamp (J45, 12-06 16:30Z; text only, NOT frozen — `**STATUS-BMEM: FROZEN` is a sitting's line)
+
+**12-06 16:50Z (J46) — THE PRICE BELOW IS OF THE WRONG SHAPE. Read in code, not run:** the runner J45 timed and that `--variant stage2mem` would launch, `s2_mem.run_mem_cell` (via `j24_chain.run_cell_carried`), builds `c = mem_cfg()` = `brain_b_mem.CFG` + `chunk=(64, 32)` (`s2_mem.py:41,123`) — **LSTM (no `core` key), chunk 64/32, and ONE update per decision** (`s2_mem.py:160–161`; `c["ratio"]` is honoured only in `brain_b_mem`'s iteration runner, l. 428). The kernel's own receipt agrees: 15,001 updates in 20,000 decisions after a 5k warm-up = ratio 1.0. Ruling 188 / S7 seats **GRU, ratio 0.25, chunk 128/32** (B-7d). So: (1) 40.6–54.1 kernel-h a unit is the price of LSTM at ratio 1 — the seated shape does ~¼ the updates, so it is probably far cheaper, UNMEASURED; (2) a stamp today would race a B-mem that is not B-7d. Fix (JACK, next): `S2-Bmem` builds `mem_cfg(chunk=(128,32), core="gru", ratio=0.25)` and the per-decision loop updates at `ratio`, with a test that the carried cut/resume stays bit-equal; then ONE re-timing kernel. Also (d)'s B-mem smokes ran at 64/32: at 128/32 every memory_len episode (≤ 101 steps) is skipped, including L 70 (RESEARCH 16:25).
 
 **Shape (ruling 188, unchanged):** B-7d's (S7: GRU, ratio 0.25, chunk 128 / burn-in 32), every other line at the sheet's default (S12/S23 raw, S13 ×0.25, S14, S15, S16 K1 as B's, S22 late meals only); n 21, T 1M, seeds 3001–3021 in look order (S18, as B and A).
 
