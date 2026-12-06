@@ -727,6 +727,54 @@ def test_stage2mem_timing_times_a_bmem_units_shape_on_961_963_without_the_stamp(
     finally:
         jl.set_variant("j24")
 
+def test_segment_cap_is_per_variant_and_no_variant_moves_it_today():
+    """J31 12-06: stage 2's B units need all 3 segments r1_run allows. A variant's
+    `max_segments` key is the ONLY way to move the cap; no variant sets it today
+    (so no running chain changes); with it set to 4, segment 3 builds and a unit
+    whose seg 2 still carries resumes at seg 3 instead of assembling not-whole.
+    Planted: at the default cap the same unit assembles (cut) — the key matters."""
+    import json as _j
+    assert not any("max_segments" in v for v in jl.VARIANTS.values()), "no variant moves the cap yet"
+    A = "B20-bins16"
+    segs = [_j32_seg(0, [(A, 2001, True), (A, 2002, True), (A, 2003, True)]),
+            _j32_seg(1, [(A, 2001, True), (A, 2002, True), (A, 2003, True)]),
+            _j32_seg(2, [(A, 2001, False), (A, 2002, True), (A, 2003, False)])]
+    try:
+        for name in jl.VARIANTS:
+            jl.set_variant(name)
+            assert jl.MAX_SEGS == rr.MAX_SEGMENTS == 3, name
+        jl.set_variant("b20")
+        assert refused(lambda: with_prereg(FROZEN, lambda: jl.job_body(1, HEAD, 3, cl=[(A, 2002)]))), \
+            "segment 3 refused at the default cap"
+        with tempfile.TemporaryDirectory() as t:     # planted: default cap -> assembles cut
+            _dirs(t)
+            jl.SEGS.mkdir()
+            for i, sg in enumerate(segs):
+                jl.seg_file(1, i).write_text(_j.dumps(sg))
+            raw = jl.assemble_home(1, HEAD)
+            assert raw["cells"][f"{A}_s2002"].get("cut"), "cap 3: s2002 assembles cut (not whole)"
+        jl.VARIANTS["b20"]["max_segments"] = 4
+        jl.set_variant("b20")
+        assert jl.MAX_SEGS == 4
+        ast.parse(with_prereg(FROZEN, lambda: jl.job_body(1, HEAD, 3, cl=[(A, 2002)])))
+        assert refused(lambda: with_prereg(FROZEN, lambda: jl.job_body(1, HEAD, 4, cl=[(A, 2002)])))
+        with tempfile.TemporaryDirectory() as t:
+            _dirs(t)
+            jl.SEGS.mkdir()
+            for i, sg in enumerate(segs):
+                jl.seg_file(1, i).write_text(_j.dumps(sg))
+            assert refused(lambda: jl.assemble_home(1, HEAD)), "seg 2 still carries under cap 4"
+            calls = []
+            jl.chain([1], HEAD, sleep=lambda s: None,
+                     kernel_fn=lambda sd, pin, seg: calls.append((sd, seg)) or {})
+            assert calls == [(1, 3)], f"cap 4 resumes at seg 3: {calls}"
+            assert not jl.raw_file(1).exists()
+    finally:
+        jl.VARIANTS["b20"].pop("max_segments", None)
+        jl.set_variant("j24")
+    assert jl.MAX_SEGS == 3
+
+
 if __name__ == "__main__":
     for k, v in list(globals().items()):
         if k.startswith("test_"):

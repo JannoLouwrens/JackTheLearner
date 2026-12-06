@@ -177,10 +177,14 @@ PACK = None          # {unit: cells} for a packed variant; None = one seed's ARM
 ER_RELAUNCH = {110: (10, (("H-bins16", 3210), ("T-randlit", 3204)))}
 RELAUNCH = {}        # the variant's ER_RELAUNCH; never in SEEDS (no default chain runs one)
 RUN_T = None         # the variant's decisions a cell; None = pilot_b2.J24_T
+# Kernels a run may take, per variant (J31 12-06 QUESTION): a variant's
+# `max_segments` key, else r1_run's 3. Controller-side only — the kernel body
+# never reads it. No variant sets the key today, so nothing running changes.
+MAX_SEGS = rr.MAX_SEGMENTS
 
 
 def set_variant(name: str) -> None:
-    global PREREG, ARMS, OUT, SEGS, TAG, TIMING_FILE, SEEDS, PACK, RUN_T, RELAUNCH, TIMING_CELLS, STAMP
+    global PREREG, ARMS, OUT, SEGS, TAG, TIMING_FILE, SEEDS, PACK, RUN_T, RELAUNCH, TIMING_CELLS, STAMP, MAX_SEGS
     if name not in VARIANTS:
         raise rr.Refused(f"j24_launch: no variant {name!r} (have {sorted(VARIANTS)})")
     v = VARIANTS[name]
@@ -188,6 +192,7 @@ def set_variant(name: str) -> None:
                                            v["timing"])
     SEGS = OUT / "segments"
     STAMP = v.get("stamp", "**STATUS:")
+    MAX_SEGS = int(v.get("max_segments", rr.MAX_SEGMENTS))
     TIMING_CELLS = v.get("timing_cells")       # None = every arm on TIMING_SEED
     RELAUNCH = dict(ER_RELAUNCH) if name == "race" else {}
     if name == "b20":
@@ -343,8 +348,8 @@ def job_body(seed: int, pin: str, segment: int = 0, T: int | None = None,
     from experiments.pilot_b2 import J24_T
     if len(pin) != 40 or any(c not in "0123456789abcdef" for c in pin):
         raise rr.Refused("j24_launch: --pin must be a full 40-hex commit sha")
-    if not 0 <= int(segment) < rr.MAX_SEGMENTS:
-        raise rr.Refused(f"j24_launch: segment {segment}; at most {rr.MAX_SEGMENTS} kernels a run")
+    if not 0 <= int(segment) < MAX_SEGS:
+        raise rr.Refused(f"j24_launch: segment {segment}; at most {MAX_SEGS} kernels a run")
     full = cells(seed)
     if cl is None:
         cl = full
@@ -429,7 +434,7 @@ def kernel(seed: int, pin: str, segment: int = 0) -> dict:
               + (f" ERROR {rec['error']}" if "error" in rec else ""), flush=True)
     SEGS.mkdir(parents=True, exist_ok=True)
     seg_file(seed, segment).write_text(json.dumps(r, indent=1) + "\n")
-    if rr.resumable(r) and segment + 1 < rr.MAX_SEGMENTS:
+    if rr.resumable(r) and segment + 1 < MAX_SEGS:
         r["next_segment"] = segment + 1
         return r
     raw = rr.assemble(prior + [r])
@@ -567,7 +572,7 @@ def assemble_home(seed: int, pin: str) -> dict:
     segs = [json.loads(seg_file(seed, i).read_text()) for i in range(n)]
     if any(p.get("pin") != pin for p in segs):
         raise rr.Refused("j24_launch: assembling a run on a pin it did not run on")
-    if rr.resumable(segs[-1]) and n < rr.MAX_SEGMENTS:
+    if rr.resumable(segs[-1]) and n < MAX_SEGS:
         raise rr.Refused(f"j24_launch: s{seed} segment {n - 1} still carries "
                          f"{rr.resumable(segs[-1])} on — run segment {n}")
     raw = rr.assemble(segs)

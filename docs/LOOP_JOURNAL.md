@@ -5158,3 +5158,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - So every unit needs all 3 segments `r1_run.MAX_SEGMENTS` allows (S10/J31 planned 2); s3003 reaches 1M by one 20k chunk (3 × 340k); a cell cut at seg 2 assembles not-whole, and the J38 relaunch hits the same cap. Chains ≈ 67 h + queue, not 47 (look 1 ≈ Tue 04:00Z).
 - Changed nothing running. INBOX QUESTION (cap 4 for stage2, controllers restarted after seg 1 / leave 3); seg 1 home ≈ 21:40Z is the next slot's check.
 - Served: 4 (a VOID foreseen and measured before it happens, not filed after), 6 (a relaunched 1M unit is ≈ 22 free kernel-h).
+
+## 2026-12-06 20:55 · JACK · J31 waiting slot → segment cap made per-variant (ready, not applied)
+- Chains: round 2 ×3 in flight, no CHAIN/LOST/ERROR; seg 1 not home (≈ 21:40Z). Next-up 1–4 all closed, so the box item stays in J31.
+- `j24_launch` now takes its segment cap from a variant's `max_segments` key (default r1_run's 3); no variant sets it, so no running chain or pin changes. Planted test: seg 2 still carrying → cap 3 assembles it cut; cap 4 resumes at seg 3. test_j24_launch ALL PASS.
+- Found while testing: a RESTARTED controller at cap 3 with seg 2 carrying would try seg 3 and be refused (never assembled) — the live in-flow path assembles at seg 2; only matters for restarts.
+- If the Director answers the QUESTION with A, applying it is one key + controller restarts by PID.
+- Served: 4 (a foreseeable VOID made fixable before it lands, by a test that could fail), 6 (a lost 1M unit is ≈ 22 free kernel-h).
