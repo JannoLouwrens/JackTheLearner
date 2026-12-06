@@ -5202,3 +5202,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Bet 4 `sleep1000do` DEAD (lived −376.2 < −358.2; final −155.9 best) — dropout does not cure the early stale-policy cost.
 - LAB.md entry rewritten; INBOX line proposes grow as a stage-3 candidate beside bet 2. No new launch this slot.
 - Served: 3, 4, 7 (END-FIT 2: long awake stretches without learning compute).
+
+## 2026-12-06 23:35 · JACK · J31 waiting slot → VOID-by-name built in the reader
+- Chains untouched (seg 2 in flight, due ≈ 05:00Z). Built `stage2_read --void ARM:SEED` (`369eb08b`) for B's half: only an existing, not-whole cell carrying `relaunch_of` can be voided; n and the void list are printed and recorded; floor bar from the seeds left, refused below 4.
+- Planted: whole / absent / unrelaunched / off-look / A-arm voids refused; B s3003 void → n 9; floor void → bar from 4. Mutants (skipped check, MIN_FLOOR 3) caught. 8/9 (the red one is pre-existing, INBOX 19:45).
+- Found: stage 2 has NO relaunch path (`RELAUNCH` empty for s2, `export_s2` never writes `relaunch_of`) → a not-whole s3003 is refused until one is built; next step in J31 state.
+- Served: 4 (a seed can be dropped only by name, after its one relaunch — never cherry-picked).
