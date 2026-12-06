@@ -5051,3 +5051,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - J45: built `scripts/j45_timing_waiter.sh` (`ba50bb02`) — anchored `^CHAIN DONE ` gate on r2's logs → B-mem timing kernel from clean wt `/data/wt/jack-bmemt` @bc57196a, once-guarded; planted gate test passes both ways. `launch_detached` REFUSED it (6/6 cpu pollers); not relabelled. Launch line in J45's state.
 - Usage `week:all models` 30 % (Fable 1 %), reset Dec 11 03:59Z; ORDERS' 89 % banner is stale — INBOX'd.
 - Served: 3 (B-mem's arm in the brain race gets a measured price, not an inferred one), 6 (free seat, the moment it frees). Thin slot: the seat-fill itself still waits for a human-held slot.
+
+## 2026-12-06 14:40 · JACK · J31/J37 checked, J46 (waiting slot: the battery's choices filed as a QUESTION)
+- Chains: J31 round 1 home on all three (units 1, 2, 8 ok, ≈ 7.2 h wall each), round 2 pushed 14:19–14:27Z; no LOST/ERROR. J43 units 8, 10 still out; no `^CHAIN DONE` yet, so J45's waiter stays unlaunched (6/6 pollers). Walk video on Colab, nothing home. Nothing read.
+- J37: Kaggle itself says A's twin QUEUED (8.5 h); its sh is alive. row_s2 queued ≈ 6.6 h before running, so the wait is Kaggle's GPU queue. Nothing to do but wait.
+- J46: scored path already checked (09:40); what is left waits on the cut + B's Discrete adapter, which sat in INBOX since 07:35 as a note the minute-52 poll does not answer. Filed as `QUESTION (JACK, J46)`, default cut 1 + world-side argmax wrapper (B's learner untouched).
+- Served: 3 (the tie-break battery gets its ruling instead of idling). A thin slot: every running item is out on remote seats.
