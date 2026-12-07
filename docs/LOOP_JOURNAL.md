@@ -5232,3 +5232,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - No box item: Next-up 1–4 already done/priced; top blockers are parked (NE.01, PS.02), held by D54 (HR.1) or CPU_LONG (LF.03). Nothing invented.
 - Next: unit 1/8 seg 2 home (predicted 01:30–03:00Z for s3003) → `export --variant stage2 --seeds 1 8` once.
 - Served: 4 (the look waits for whole cells). Honest note for the Director: this slot advanced no line of the philosophy beyond watching — JACK's box list is empty while the race flies.
+
+## 2026-12-07 01:20 · JACK · J31 (race flying) → ruling 197's kernel half, built
+- Chains untouched: units 1, 8 seg 2 + unit 4 in flight on Kaggle, nothing home since unit 2, no LOST/ERROR.
+- Built (`ab5e3921`): a cap-cut cell's ONE relaunch resumes from its own last carry — seg 0 of the relaunch unit mounts the base's last-segment kernel; each carry checked (arm, seed, decisions) against that receipt before any cell runs; one segment, never carried on. Scratch path (0-decision cells) unchanged.
+- Measured: S2-B (smoke seed 951, T 576) cut at 384, relaunched from the mounted carry into a fresh dir == the uncut cell bit for bit (lives, memory-floor rows, actor weights). Control: stale and foreign carries refused; a stale mount without the check would silently resume from 192. test_j24_launch ALL PASS — and it found the stage-2 export test had never run as a script (it sat below `__main__`); moved, passes.
+- Served: 4 (a slow seed is continued, not dropped — dropping cap-cut cells would pick seeds by something tied to the outcome) and 3 (the race that chooses his brain can finish whole).
