@@ -13,44 +13,9 @@ The current baseline's sustained-life rate at the entry rung, beside its floor.
 
 ## Rounds
 
-### r1 — KEEP on E-food: which published setting keeps brain B eating in the LATE half of a run (the baseline reaches 4/5 and loses it 10/10)?
+### r1 — REFUSED
 
-Baseline `E-food` · outcome `sustained_rate` (requires eating) · cost 216.66 of 270 core-h, 56.40 of 68 kernel-h
-
-**Rung S** (150,000 decisions × 3 seeds): 8 in, 3 climb. Baseline 0.03509; plain variation (control mean) 0.1008.
-
-| arm | source | mean | tiebreak | runs lost | vs baseline | result |
-|---|---|---|---|---|---|---|
-| `E-food` | baseline | 0.03509 | 4.219 | 0 | +0 | the thing to beat |
-| `E-food-lr0` | never trains | 0 | 1.128 | 0 | -0.03509 | the twin to beat |
-| `N3` | published | 0.8519 | 54.84 | 0 | +0.8168 | CLIMBS |
-| `K1` | published | 0.8056 | 53.01 | 0 | +0.7705 | CLIMBS |
-| `K2` | published | 0.5139 | 35.2 | 0 | +0.4788 | CLIMBS |
-| `K3` | published | 0.1898 | 18.12 | 0 | +0.1547 | not in the top third (first below the cut, 0.1898) |
-| `C2` | control | 0.1429 | 11.15 | 0 | +0.1078 | not in the top third (cut 0.1898) |
-| `K5` | published | 0.1161 | 5.427 | 0 | +0.08105 | not in the top third (cut 0.1898) |
-| `C1` | control | 0.05882 | 6.49 | 0 | +0.02374 | not in the top third (cut 0.1898) |
-| `K6` | published | 0 | 0.4914 | 0 | -0.03509 | not in the top third (cut 0.1898) |
-
-Mean = the outcome over the rung's seeds; a lost run (crash, cut, missing) counts 0. Tiebreak: late meals per life (mean over the same late lives), used only to order arms equal on the score.
-
-**Rung M** (300,000 decisions × 5 seeds): 3 in, 1 climb. Baseline 0.05926; plain variation (control mean) 0.1843.
-
-| arm | source | mean | tiebreak | runs lost | vs baseline | result |
-|---|---|---|---|---|---|---|
-| `E-food` | baseline | 0.05926 | 4.629 | 0 | +0 | the thing to beat |
-| `E-food-lr0` | never trains | 0.01683 | 1.751 | 0 | -0.04243 | the twin to beat |
-| `K1` | published | 0.8374 | 62.93 | 0 | +0.7781 | CLIMBS |
-| `K2` | published | 0.8164 | 60.56 | 0 | +0.7571 | not in the top third (first below the cut, 0.8164) |
-| `N3` | published | 0.6127 | 43.61 | 0 | +0.5535 | not in the top third (cut 0.8164) |
-| `C2` | control | 0.1843 | 14.36 | 0 | +0.125 | yardstick only |
-
-Mean = the outcome over the rung's seeds; a lost run (crash, cut, missing) counts 0. Tiebreak: late meals per life (mean over the same late lives), used only to order arms equal on the score.
-
-| source | in | reached M | reached L | paying (beats plain variation's yield)? |
-|---|---|---|---|---|
-| published | 6 | 3 | 1 | yes |
-| control | 2 | 0 | 0 | the yardstick |
+Not read: the judge moved since the lock e49bfd366d: ['experiments/registry.py']
 
 ### r1L — LONG LIFE on E-food: does K1 (periodic full resets, the record's best-supported setting) reach W = 2 consecutive sustained lives sooner than the baseline within 1,000,000 decisions — and, beside it and deciding nothing by test, which of K1/K2 still learns late in a long life?
 
@@ -121,11 +86,48 @@ Note: Harness check #2 (ORDERS J35, ruling 150), run ONCE by JACK as check2_read
 
 ### r2 — KEEP without the 50k wipe: on his own eye (bins16, kind paint), does a gentler keep line hold brain B's late-half eating as well as or better than B+K1 at 300k decisions — strictly above B+K1, its never-trains twin, and the plain-variation control C5?
 
-Baseline `B+K1` · outcome `sustained_rate` (requires eating) · cost 0.00 of 200 core-h, 0.00 of 50 kernel-h
+Baseline `B+K1` · outcome `sustained_rate` (requires eating) · rung S 300,000 decisions × 5 seeds · budget 200 core-h, 50 kernel-h · read by its own reader, ruler first (base mean ≥ 0.176 or no arm is read).
 
-Rule frozen; no rung read yet.
+**Look 1, attempt 1** (2026-12-06 15:35 UTC, reader output sha256 `36619f91b600`): ruler passed (base 0.2387 ≥ 0.176) → judged by `climb()`, **OK**, 2 climb: `P2`, `P6`. Plain variation (control mean) 0.2552.
 
-| source | in | reached M | reached L | paying (beats plain variation's yield)? |
+| arm | source | mean | vs baseline | result |
 |---|---|---|---|---|
-| published | 3 | 0 | 0 | not read yet |
+| `B+K1` | baseline | 0.2387 | — | the thing to beat |
+| `B+K1-lr0` | never trains | 0.01952 | -0.2191 | the twin to beat |
+| `P2` | published | 0.3348 | +0.09612 | CLIMBS |
+| `P6` | published | 0.3302 | +0.09156 | CLIMBS |
+| `C5` | control | 0.2552 | +0.0165 | not in the top third (equal on the score at the cut 0.2552; tiebreak 10.13 vs 10.13) |
+| `P0` | published | 0.07911 | -0.1596 | not in the top third (cut 0.2552) |
+
+```
+{
+ "status": "OK",
+ "baseline_mean": 0.23867226890756302,
+ "climbers": [
+  "P2",
+  "P6"
+ ],
+ "means": {
+  "B+K1": 0.23867226890756302,
+  "P0": 0.07911138096621968,
+  "P2": 0.33478810879190385,
+  "P6": 0.3302292093871041,
+  "C5": 0.255175983436853,
+  "B+K1-lr0": 0.019523809523809523
+ },
+ "control_mean": 0.255175983436853,
+ "reasons": {
+  "P0": "not in the top third (cut 0.2552)",
+  "P2": "CLIMBS",
+  "P6": "CLIMBS",
+  "C5": "not in the top third (equal on the score at the cut 0.2552; tiebreak 10.13 vs 10.13)"
+ }
+}
+```
+
+Note: THE read of record: r2_waiter ran the frozen r2_read ONCE at 15:35:50Z when all 10 units were home (30 cells x 300,000). Rung S filters, it does not judge Jack: seeds swing about 0.2. P2 and P6 go to round 3 rung M (1M x 10) as candidates; K1 keeps the seat. A duplicate hand read by JACK at 15:43 is not a second look (DUPLICATE_hand_read_jack_1543.json).
+
+| source | in | climbed S | reached L | paying (beats plain variation's yield)? |
+|---|---|---|---|---|
+| published | 3 | 2 | 0 | yes |
 | control | 1 | 0 | 0 | the yardstick |

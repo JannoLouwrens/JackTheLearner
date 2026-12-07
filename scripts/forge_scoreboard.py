@@ -93,6 +93,50 @@ def reader_lines(text: str) -> list:
     return lines[1:] if lines and _STAMP.match(lines[0]) else lines
 
 
+# A ruler reader's JSON (`r2_read`, ORDERS J43): the ruler is applied FIRST —
+# base below it -> NOT JUDGED and no arm read; only then the locked climb().
+_RULER_KEYS = {"OK": {"status", "baseline_mean", "climbers", "means", "control_mean", "reasons"},
+               "STOPPED": {"status", "baseline_mean", "climbers", "means", "control_mean", "reasons"},
+               "NOT JUDGED (ruler)": {"status", "baseline_mean", "ruler"},
+               "INCOMPLETE": {"status", "baseline_n", "rows"}}
+
+
+def ruler_read(text: str) -> dict:
+    """Parse and check a ruler reader's JSON output. Refuses: not JSON, an
+    unknown status, keys other than that status's, a climber list (or any arm
+    reading) beside NOT JUDGED, a NOT JUDGED whose base is not below its ruler,
+    a judged read whose base is below the reader's ruler, a climber whose
+    reason is not CLIMBS (or a CLIMBS not in the list), a climber over budget."""
+    from experiments.forge.r2_read import RULER
+    try:
+        d = json.loads("\n".join(reader_lines(text)))
+    except ValueError as e:
+        raise Refused(f"ruler read is not JSON ({e})") from e
+    if not isinstance(d, dict) or d.get("status") not in _RULER_KEYS:
+        raise Refused(f"ruler read: unknown status {d.get('status') if isinstance(d, dict) else d!r}")
+    st = d["status"]
+    if set(d) != _RULER_KEYS[st]:
+        extra = sorted(set(d) - _RULER_KEYS[st])
+        raise Refused(f"ruler read: status {st!r} with keys {sorted(d)}"
+                      + (f" — {extra} beside {st} (no arm is read when the ruler fails)"
+                         if st == "NOT JUDGED (ruler)" and extra else ""))
+    if st == "NOT JUDGED (ruler)" and not d["baseline_mean"] < d["ruler"]:
+        raise Refused(f"ruler read: NOT JUDGED but base {d['baseline_mean']:.4g} is not below "
+                      f"the ruler {d['ruler']:.4g}")
+    if st in ("OK", "STOPPED"):
+        if not d["baseline_mean"] >= RULER:
+            raise Refused(f"ruler read: judged although base {d['baseline_mean']:.4g} is below "
+                          f"the ruler {RULER}")
+        cl, why = d["climbers"], d["reasons"]
+        if st == "STOPPED" and cl:
+            raise Refused("ruler read: STOPPED (over budget) yet names climbers")
+        if set(cl) != {c for c, w in why.items() if w == "CLIMBS"} or len(set(cl)) != len(cl):
+            raise Refused(f"ruler read: climbers {cl} disagree with the reasons marked CLIMBS")
+        if not set(why) <= set(d["means"]):
+            raise Refused("ruler read: a reason for an arm with no mean")
+    return d
+
+
 def load_reads(round_dir: Path) -> list:
     """`reads.jsonl`: one row per time a continuation round's reader was run,
     carrying the reader's printed output VERBATIM and its sha256. The board
@@ -121,6 +165,11 @@ def load_reads(round_dir: Path) -> list:
             if not _PRIMARY2.match(second):
                 raise Refused(f"reads.jsonl line {n}: PRIMARY 1 without PRIMARY 2 on the next line "
                               "(ruling 153: both primaries come from one command)")
+        elif first.startswith("{"):
+            try:
+                ruler_read(r["text"])
+            except Refused as e:
+                raise Refused(f"reads.jsonl line {n}: {e}") from e
         elif not (first.startswith("REFUSED:") or _PRIMARY.match(first) or cm):
             raise Refused(f"reads.jsonl line {n}: not a reader's output (first line {first[:40]!r})")
         rows.append(r)
@@ -194,6 +243,17 @@ def render_round(round_dir: Path, *, require_committed: bool = True) -> list:
         y = source_yield(spec, rows)
     except Refused as e:
         return [f"### {round_dir.name} — REFUSED", "", f"Not read: {e}", ""]
+    try:
+        reads = load_reads(round_dir)
+    except (Refused, ValueError) as e:
+        return [f"### {round_dir.name} — REFUSED", "", f"Reads not read: {e}", ""]
+    rr = [r for r in reads if reader_lines(r["text"])[:1] and reader_lines(r["text"])[0].startswith("{")]
+    if rr:
+        if rows:
+            return [f"### {round_dir.name} — REFUSED", "",
+                    "Not read: rows in results.jsonl beside a ruler reader's read — the board's "
+                    "climb() applies no ruler, so it would rank arms the reader may not judge.", ""]
+        return render_ruler_round(spec, reads)
     cost, bud = spent(rows), spec["budget"]
     out = [f"### {spec['round']} — {spec['question']}", "",
            f"Baseline `{spec['baseline']}` · outcome `{spec['outcome'].get('metric')}` "
@@ -250,6 +310,78 @@ def render_round(round_dir: Path, *, require_committed: bool = True) -> list:
     for s, t in y["sources"].items():
         out.append(f"| {s} | {t['in']} | {t['M']} | {t['L']} | "
                    f"{'the yardstick' if s == 'control' else word[t['paying']]} |")
+    return out + [""]
+
+
+def render_ruler_round(spec: dict, reads: list) -> list:
+    """A rung-S round read by its own ruler reader (r2). Its rows live only in
+    the reader's verbatim output; the source table is computed from the LAST
+    read by `source_yield`'s rule (share climbing strictly above control's)."""
+    from experiments.forge.r2_read import RULER
+    src = {c["id"]: c["source"] for c in spec["candidates"]}
+    base, twins = spec["baseline"], list(spec.get("twins", []))
+    S = spec["rungs"]["S"]
+    out = [f"### {spec['round']} — {spec['question']}", "",
+           f"Baseline `{base}` · outcome `{spec['outcome'].get('metric')}` (requires eating) · rung S "
+           f"{S['decisions']:,} decisions × {len(S['seeds'])} seeds · budget {spec['budget']['core_hours']:g} "
+           f"core-h, {spec['budget']['kernel_hours']:g} kernel-h · read by its own reader, ruler first "
+           f"(base mean ≥ {RULER} or no arm is read).", ""]
+    last = None
+    for r in reads:
+        tag = f"**Look {r['look']}, attempt {r['attempt']}** ({r['at']} UTC, reader output sha256 `{r['sha256'][:12]}`)"
+        lines = reader_lines(r["text"])
+        if not lines[0].startswith("{"):
+            out += [f"{tag}: not a ruler read — shown verbatim.", "", "```", *lines, "```", ""]
+            continue
+        d = ruler_read(r["text"])
+        st = d["status"]
+        if st == "NOT JUDGED (ruler)":
+            out += [f"{tag}: **NOT JUDGED** — base `{base}` {d['baseline_mean']:.4g} is below the ruler "
+                    f"{d['ruler']:.4g}; no arm was read.", ""]
+        elif st == "INCOMPLETE":
+            out += [f"{tag}: **INCOMPLETE** — {d['baseline_n']} base runs of {len(S['seeds'])}, "
+                    f"{d['rows']} rows; nothing judged.", ""]
+        else:
+            arms = set(d["means"])
+            want = {base, *twins, *src}
+            if arms != want:
+                return out + [f"{tag}: REFUSED — the read's arms {sorted(arms)} are not the spec's "
+                              f"{sorted(want)}.", ""]
+            if d["means"][base] != d["baseline_mean"]:
+                return out + [f"{tag}: REFUSED — base mean {d['baseline_mean']} is not the read's "
+                              f"mean for `{base}` {d['means'][base]}.", ""]
+            bm, m = d["baseline_mean"], d["means"]
+            out += [f"{tag}: ruler passed (base {bm:.4g} ≥ {RULER}) → judged by `climb()`, "
+                    f"**{st}**, {len(d['climbers'])} climb"
+                    + (f": {', '.join(f'`{c}`' for c in d['climbers'])}" if d["climbers"] else "")
+                    + f". Plain variation (control mean) {d['control_mean']:.4g}.", "",
+                    "| arm | source | mean | vs baseline | result |", "|---|---|---|---|---|",
+                    f"| `{base}` | baseline | {bm:.4g} | — | the thing to beat |"]
+            out += [f"| `{t}` | never trains | {m[t]:.4g} | {m[t] - bm:+.4g} | the twin to beat |"
+                    for t in twins]
+            out += [f"| `{c}` | {src[c]} | {m[c]:.4g} | {m[c] - bm:+.4g} | {d['reasons'].get(c, '—')} |"
+                    for c in sorted(src, key=lambda c: -m[c])]
+            out.append("")
+            last = d
+        out += ["```", *lines, "```", "", f"Note: {r['note']}", ""]
+    if not reads:
+        out += ["Rule frozen; no run read yet.", ""]
+    out += ["| source | in | climbed S | reached L | paying (beats plain variation's yield)? |",
+            "|---|---|---|---|---|"]
+    table = {}
+    for c, s in src.items():
+        t = table.setdefault(s, {"in": 0, "S": 0})
+        t["in"] += 1
+        t["S"] += bool(last and c in last["climbers"])
+    ctrl = table.get("control")
+    for s, t in table.items():
+        if s == "control":
+            pay = "the yardstick"
+        elif not (last and last["status"] == "OK" and ctrl):
+            pay = "not read yet"
+        else:
+            pay = "yes" if t["S"] / t["in"] > ctrl["S"] / ctrl["in"] else "**NO**"
+        out.append(f"| {s} | {t['in']} | {t['S']} | 0 | {pay} |")
     return out + [""]
 
 
