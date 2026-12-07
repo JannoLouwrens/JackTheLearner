@@ -67,7 +67,12 @@ def test_run_resolves_to_frozen_row_and_not_torch():
     assert p.name == "t2_01_frozen_row.py"
     assert BY_ID["T2.01"].depends_on == ["T1.14", "T0.10"]
     import experiments.tests.t2_01_frozen_row as W
-    assert W._check is S._check and W._experiment is S._experiment
+    # The stamp's writer and the staleness reader must hash the same file (12-07: aliasing
+    # S._experiment stamped t201_row_spec.py's sha, so the PASS read STALE forever).
+    import inspect
+    from experiments.protocol import _impl_sha, impl_sha_of
+    assert inspect.getsourcefile(W._experiment) == str(p)
+    assert _impl_sha(W._experiment) == impl_sha_of(str(p))
     assert set(W.IMPL_DEPS) == {"experiments/body/t201_row_spec.py", "experiments/body/t201_row_read.py"}
 
 

@@ -24,10 +24,29 @@ from ..protocol import Ledger
 IMPL_DEPS = ["experiments/body/t201_row_spec.py", "experiments/body/t201_row_read.py"]
 
 # Exposed so `_experiment/_control/_check` can be exercised without writing the ledger.
-_experiment = _S._experiment
-_control = _S._control
-_check = _S._check
+#
+# Defined HERE as thin wrappers, not aliased (12-07 repair): `run_spec` stamps `impl_sha` from the
+# source file of the experiment function it is handed (`protocol._impl_sha` -> getsourcefile), while
+# `run stale` re-hashes the REGISTERED module (this file + IMPL_DEPS). Handing it
+# `t201_row_spec._experiment` stamped the spec module's hash (d5beb098, without t201_row_read.py),
+# so the 12-06 PASS read STALE from the moment it was written and no re-run could clear it.
+# With the functions defined in this file the writer and the reader hash the same bytes.
+
+
+def _experiment(seed: int) -> dict:
+    return _S._experiment(seed)
+
+
+def _control(seed: int) -> dict:
+    return _S._control(seed)
+
+
+def _check(m: dict, c: dict):
+    return _S._check(m, c)
 
 
 def run(ledger: Ledger | None = None):
-    return _S.run(ledger)
+    from ..protocol import run_spec
+    from ..registry import BY_ID
+    _S._CACHE.clear()
+    return run_spec(BY_ID["T2.01"], _experiment, _check, control_fn=_control, ledger=ledger)
