@@ -5238,3 +5238,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Built (`ab5e3921`): a cap-cut cell's ONE relaunch resumes from its own last carry — seg 0 of the relaunch unit mounts the base's last-segment kernel; each carry checked (arm, seed, decisions) against that receipt before any cell runs; one segment, never carried on. Scratch path (0-decision cells) unchanged.
 - Measured: S2-B (smoke seed 951, T 576) cut at 384, relaunched from the mounted carry into a fresh dir == the uncut cell bit for bit (lives, memory-floor rows, actor weights). Control: stale and foreign carries refused; a stale mount without the check would silently resume from 192. test_j24_launch ALL PASS — and it found the stage-2 export test had never run as a script (it sat below `__main__`); moved, passes.
 - Served: 4 (a slow seed is continued, not dropped — dropping cap-cut cells would pick seeds by something tied to the outcome) and 3 (the race that chooses his brain can finish whole).
+
+## 2026-12-07 01:45 · JACK · J31 (race flying) → the A-vs-B reader's freeze gate
+- Kaggle 01:25Z: units 1, 8 seg 2 + unit 4 RUNNING; chain logs: nothing new home, no LOST. Meters landed (ruling 167, `6abe1a8e`).
+- Found: `stage2_read.prereg_frozen()` accepted ruling 185's "FROZEN — B's ARMS ONLY" line, so the full A-vs-B read would have judged A's unstamped arm. Its guarding test had been RED since the 12-06 freeze.
+- Fixed (`0b2aaf59`): `a_frozen()` — full read needs an unscoped freeze or `**STATUS-A: FROZEN`; `--b-half` unchanged. test_stage2_read ALL PASS (8); gate-removed mutant → "did not raise" (caught). INBOX line tells the sitting the stamp prefix.
+- Served: 4 (A's arm cannot be judged under a rule nobody froze for it; a red test was fixed, not filed).
