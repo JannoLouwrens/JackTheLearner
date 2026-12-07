@@ -2872,9 +2872,11 @@
     },
     "2026-12-07": {
       "by_spec": {
-        "detached:chain_s2_8-9-7.log": 5.83
+        "detached:chain_s2_1-3-5.log": 31.64,
+        "detached:chain_s2_2-4-6.log": 31.77,
+        "detached:chain_s2_8-9-7.log": 37.93
       },
-      "used_s": 5.83
+      "used_s": 101.34
     }
   },
   "last_child_s": {
