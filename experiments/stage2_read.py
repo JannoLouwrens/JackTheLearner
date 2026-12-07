@@ -110,9 +110,30 @@ class Refused(Exception):
 
 
 def prereg_frozen(path: Path = PREREG) -> bool:
+    """B's arms: the first `**STATUS:` line begins `**STATUS: FROZEN`."""
     for line in path.read_text().splitlines():
         if line.startswith("**STATUS:"):
             return line.startswith("**STATUS: FROZEN")
+    return False
+
+
+A_STAMP = "**STATUS-A:"   # A's own stamp line (mirrors j24_launch's STATUS-BMEM)
+
+
+def a_frozen(path: Path = PREREG) -> bool:
+    """The full A-vs-B read needs A's arm frozen too. Ruling 185 froze B's arms
+    ONLY (`**STATUS: FROZEN — B's ARMS ONLY …`), and A is stamped by a later
+    sitting (gate 4, J37). So: B frozen AND either the main STATUS line is an
+    unscoped freeze (no "ONLY") or a `**STATUS-A: FROZEN` line exists. Before
+    12-07 the full read accepted the B-only stamp as a whole freeze."""
+    if not prereg_frozen(path):
+        return False
+    for line in path.read_text().splitlines():
+        if line.startswith(A_STAMP):
+            return line.startswith(A_STAMP + " FROZEN")
+    for line in path.read_text().splitlines():
+        if line.startswith("**STATUS:"):
+            return "ONLY" not in line.upper()
     return False
 
 
@@ -333,6 +354,10 @@ def load(raw_dir: Path) -> dict:
 def read(raw_dir: Path, look: int, prereg: Path = PREREG, reads: Path = READS) -> dict:
     if not prereg_frozen(prereg):
         raise Refused("prereg stage2_a_vs_b.md is not FROZEN: nothing is judged")
+    if not a_frozen(prereg):
+        raise Refused("prereg stage2_a_vs_b.md freezes B's arms only — A's arm is "
+                      "not FROZEN (no `**STATUS-A: FROZEN` line): the A-vs-B read "
+                      "waits for A's stamp; B's half is `--b-half`")
     if reads.exists():
         for line in reads.read_text().splitlines():
             if line.strip() and json.loads(line).get("look") == look:

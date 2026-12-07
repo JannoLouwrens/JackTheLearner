@@ -112,7 +112,18 @@ def test_read_refuses_draft_and_second_read():
     with pytest.raises(R.Refused, match="already read"):
         R.read(raw, 2, prereg=frozen, reads=reads)
     assert R.read(raw, 1, prereg=frozen, reads=reads)["look"] == 1
-    assert R.prereg_frozen() is False           # the real draft stays unjudged
+    # the real prereg froze B's arms ONLY (ruling 185): the A-vs-B read must refuse it
+    assert R.prereg_frozen() is True and R.a_frozen() is False
+    bonly = tmp_path / "b.md"
+    bonly.write_text("**STATUS: FROZEN — B's ARMS ONLY — sitting 12-06.**\n")
+    with pytest.raises(R.Refused, match="B's arms only"):
+        R.read(raw, 2, prereg=bonly, reads=tmp_path / "r2.jsonl")
+    assert not (tmp_path / "r2.jsonl").exists()   # nothing written on refusal
+    bonly.write_text(bonly.read_text() + "**STATUS-A: DRAFT**\n")
+    with pytest.raises(R.Refused, match="B's arms only"):
+        R.read(raw, 2, prereg=bonly, reads=tmp_path / "r2.jsonl")
+    bonly.write_text(bonly.read_text().replace("STATUS-A: DRAFT", "STATUS-A: FROZEN 2026-12-12"))
+    assert R.read(raw, 2, prereg=bonly, reads=tmp_path / "r2.jsonl")["verdict"] == "A_AHEAD"
 
 
 def test_b_half():
