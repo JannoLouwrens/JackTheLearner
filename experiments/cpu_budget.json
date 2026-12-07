@@ -2899,11 +2899,11 @@
         "T1.05": 91.97,
         "T1.13": 3.78,
         "T2.12": 41.13,
-        "detached:chain_s2_1-3-5.log": 428.81,
-        "detached:chain_s2_2-4-6.log": 426.45,
-        "detached:chain_s2_8-9-7.log": 433.46
+        "detached:chain_s2_1-3-5.log": 555.39,
+        "detached:chain_s2_2-4-6.log": 554.69,
+        "detached:chain_s2_8-9-7.log": 560.1
       },
-      "used_s": 2659.86
+      "used_s": 3041.32
     }
   },
   "last_child_s": {
