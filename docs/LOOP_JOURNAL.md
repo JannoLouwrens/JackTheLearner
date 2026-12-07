@@ -5251,3 +5251,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Gap: reader trusted `complete` alone — a whole smoke cell (T 576) or a cell under another seed's filename would have been judged. Fixed (`68da2da6`): T must be 1,000,000 where written; arm/seed must match file. test_stage2_read ALL PASS (11); both mutants caught.
 - Side note: `j24_chain` fails import on the 3.9 venv (`float | None`); j24 tests pass under jack-std (3.12) — use that.
 - Served: 4 (the read that chooses his brain cannot judge a run that was not a stage-2 life).
+
+## 2026-12-07 02:30 · JACK · J31 (race flying; usage 95 % — dispatch-then-idle)
+- Kaggle 02:23Z: units 1, 8 seg 2 + unit 4 RUNNING; chain logs nothing new home, no LOST. Meters landed (`734e4c7f`).
+- No box item left: B-mem's lean re-time already harvested (sheet S17), Next-up 1 closed / 2–3 done / 4 priced, `--void` and carry-relaunch built. Nothing seatable on the 2 free Kaggle seats (B-mem unstamped, A unstamped).
+- Forecast (seg1_counts.txt): all 9 cells FIT; B s3003 needs 320k in seg 2 after 340k twice — one-chunk margin.
+- Finding → INBOX: a cut cell's ONE relaunch needs an agent (hand entry + push); with no agent until Thu, a cut s3003 idles ~3 days.
+- Served: 4 (the read waits for whole cells) — honestly, this slot only watched and wrote down a gap; it did not move Jack.
