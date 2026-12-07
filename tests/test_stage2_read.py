@@ -292,6 +292,38 @@ def test_type_i_known_answer():
     assert R.type_i(21, 21, 1.0, "welch", sims=2000) <= 0.04
 
 
+def test_cell_must_be_a_stage2_run_and_name_its_file():
+    """J31 12-07 rehearsal on the REAL export schema: the reader trusted
+    `complete` alone, so a whole smoke cell (T 576) or a cell copied under
+    another seed's name would have been judged. Each fault refused by name;
+    the honest cell (T 1,000,000, fields == file) still reads."""
+    c = cells(b=20, floor=5.0, spread=0); del c["A"]
+    for arm, runs in c.items():
+        for s, r in runs.items():
+            r.update(T=R.S2_T, arm=arm, seed=s)
+    assert R.judge_b_half(c, 1)["verdict"] == "B_HALF"          # control: honest reads
+    c["B"][3007]["T"] = 576
+    with pytest.raises(R.Refused, match=r"not 1,000,000 decisions \[3007\]"):
+        R.judge_b_half(c, 1)
+    c["B"][3007]["T"] = R.S2_T
+    c["F-blind"][3002]["T"] = 500_000
+    with pytest.raises(R.Refused, match=r"F-blind: runs not 1,000,000"):
+        R.judge_b_half(c, 1)
+    c["F-blind"][3002]["T"] = R.S2_T
+    d = Path(tempfile.mkdtemp())
+    for arm, runs in c.items():
+        for s, r in runs.items():
+            (d / f"s2_{arm}_s{s}.json").write_text(json.dumps(r))
+    assert R.judge_b_half(R.load(d), 1)["verdict"] == "B_HALF"   # control via files
+    f = d / "s2_B_s3008.json"; r = json.loads(f.read_text())
+    f.write_text(json.dumps({**r, "seed": 3004}))
+    with pytest.raises(R.Refused, match="cell says seed 3004, file says 3008"):
+        R.load(d)
+    f.write_text(json.dumps({**r, "arm": "F-blind"}))
+    with pytest.raises(R.Refused, match="cell says arm 'F-blind', file says 'B'"):
+        R.load(d)
+
+
 if __name__ == "__main__":
     for k, v in list(globals().items()):
         if k.startswith("test_"):

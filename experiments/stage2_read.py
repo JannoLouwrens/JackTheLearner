@@ -97,6 +97,7 @@ ALL_SEEDS = tuple(range(3001, 3022))
 LOOK_SEEDS = {1: ALL_SEEDS[:10], 2: ALL_SEEDS}
 FLOOR_SEEDS = tuple(range(3001, 3006))
 ALPHA = 0.025
+S2_T = 1_000_000   # decisions a stage-2 life-run (J31: 21 lives of 1,000,000 decisions)
 N_RESAMPLES = 100_000
 PERM_SEED = 3001
 BAR_MULT = 2.0
@@ -202,6 +203,12 @@ def _check(cells: dict, look: int, main: tuple = MAIN, void=()) -> tuple[int, ..
         bad = [s for s in use if s in runs and not runs[s].get("complete")]
         if bad:
             raise Refused(f"{arm}: runs not whole {bad}")
+        # `complete` means all of the cell's OWN T; a whole smoke cell (T 576)
+        # is not a stage-2 life. Where T is written it must be stage 2's T.
+        short = [s for s in use if s in runs and runs[s].get("T") is not None
+                 and int(runs[s]["T"]) != S2_T]
+        if short:
+            raise Refused(f"{arm}: runs not {S2_T:,} decisions {short}")
         nolate = [s for s in use if s in runs
                   and not np.isfinite(float(runs[s].get("late_meals_per_life", float("nan"))))]
         if nolate:   # OPEN S21: a life spanning the whole late half has no late value
@@ -344,10 +351,18 @@ def judge(cells: dict, look: int, void=()) -> dict:
 
 
 def load(raw_dir: Path) -> dict:
+    """A cell's own `arm`/`seed` fields, where written (the stage-2 export
+    writes both), must name its file: a renamed or mis-copied cell would
+    otherwise be judged as another seed's run. REFUSED by name."""
     cells: dict = {}
     for f in sorted(Path(raw_dir).glob("s2_*_s*.json")):
         arm, _, seed = f.stem[3:].rpartition("_s")
-        cells.setdefault(arm, {})[int(seed)] = json.loads(f.read_text())
+        rec = json.loads(f.read_text())
+        if rec.get("arm") is not None and rec["arm"] != arm:
+            raise Refused(f"{f.name}: cell says arm {rec['arm']!r}, file says {arm!r}")
+        if rec.get("seed") is not None and int(rec["seed"]) != int(seed):
+            raise Refused(f"{f.name}: cell says seed {rec['seed']}, file says {seed}")
+        cells.setdefault(arm, {})[int(seed)] = rec
     return cells
 
 
