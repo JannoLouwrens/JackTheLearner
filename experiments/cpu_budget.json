@@ -2880,11 +2880,11 @@
         "T0.20": 6.76,
         "T0.28": 133.93,
         "T1.05": 91.97,
-        "detached:chain_s2_1-3-5.log": 84.62,
-        "detached:chain_s2_2-4-6.log": 85.06,
-        "detached:chain_s2_8-9-7.log": 90.89
+        "detached:chain_s2_1-3-5.log": 148.64,
+        "detached:chain_s2_2-4-6.log": 148.54,
+        "detached:chain_s2_8-9-7.log": 154.47
       },
-      "used_s": 862.42
+      "used_s": 1053.5
     }
   },
   "last_child_s": {
