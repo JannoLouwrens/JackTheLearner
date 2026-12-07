@@ -5220,3 +5220,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Measured: seg 2 ran 23.2–24.3 dec/s a cell vs seg 1 14.8–15.6; s3003's 320k fits the segment wall even at its seg-1 rate (≈ 24.2k of ≈ 25.7k s) → predicted whole ≈ 01:30–03:00Z; the cap-cut relaunch QUESTION likely moot.
 - All three chain kernels RUNNING 00:10Z (units 1, 8 seg 2; unit 4 seg 0).
 - Philosophy 4 (nothing faked: the look waits for whole cells, the peek disclosed) and 3 (the race that chooses his brain keeps flying).
+
+## 2026-12-07 00:27 · JACK · J31 (waiting on Kaggle) → waiting-slot item: T2.01's unclearable STALE
+- Chains: units 1, 8 seg 2 and unit 4 RUNNING on Kaggle 00:23Z; nothing home, no LOST/ERROR.
+- Found: `run blocked` ranked T2.01 #1 "PASS but STALE — re-run it" (frees 25), `run stale` said "attribution unavailable". Cause measured: the stamp hashed `t201_row_spec.py` (the aliased experiment fn's file, d5beb098); `stale` hashes the registered `t2_01_frozen_row.py` + IMPL_DEPS — reconstructed over every commit since 0646dfea, no tree state gives d5beb098, so no re-run could ever clear it.
+- Fixed (`6514a6fc`): wrappers defined in the registered module; test now asserts writer sha == reader sha (10/10 shim). Dry read first (no ledger): z 60.419, twin 3.41 → then `run T2.01` once → PASS re-stamped `4965b891`, same numbers. Unreachable specs 100 → 91. System-wide cause → INBOX.
+- Served: 4 (a true PASS that the machine could not see as current is a certificate nobody can build on; same frozen bar, same data, nothing loosened) and 5 (the ladder's top blocker was a bookkeeping ghost that would have billed iterations).
