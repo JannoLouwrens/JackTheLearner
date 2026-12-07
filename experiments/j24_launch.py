@@ -277,15 +277,36 @@ def find_carry(root, arm: str, seed: int) -> Path:
     return hits[0]
 
 
+def check_receipt(carry, arm: str, seed: int, decisions: int) -> None:
+    """Ruling 197 (a): a carry relaunch resumes ONLY the carry its base segment's
+    receipt names — same run (arm, seed) at exactly the receipt's decision count.
+    A stale carry (an earlier save of the same run) or a foreign one refuses."""
+    meta = json.loads((Path(carry) / "carry.json").read_text())
+    got = (meta.get("j24_arm"), meta.get("seed"), meta.get("decisions"))
+    if got != (arm, int(seed), int(decisions)):
+        raise rr.Refused(f"j24_launch: the carry at {carry} is (arm, seed, decisions) {got}; "
+                         f"the base receipt says {(arm, int(seed), int(decisions))} — "
+                         "a stale or foreign carry is never relaunched")
+
+
 def run_parallel(cell_list: list, outdir, T: int, carry_root, resume_root=None,
-                 deadline: float | None = None) -> dict:
+                 deadline: float | None = None, expect=None) -> dict:
     """The seed's cells at once as child processes; one missing carry in a
-    continuation refuses the whole kernel before any cell runs."""
+    continuation refuses the whole kernel before any cell runs. `expect`
+    [(arm, seed, decisions), ...] = a carry relaunch (ruling 197): every cell's
+    mounted carry must match its base receipt, checked before any cell runs."""
     from experiments.pilot_b import CHILD_TIMEOUT_S, from_partial, partial_file
     outdir = Path(outdir)
     outdir.mkdir(parents=True, exist_ok=True)
     src = ({c: find_carry(resume_root, *c) for c in map(tuple, cell_list)}
            if resume_root is not None else {})
+    if expect is not None:
+        exp = {(a, int(sd)): int(n) for a, sd, n in expect}
+        if resume_root is None or set(exp) != set(src):
+            raise rr.Refused(f"j24_launch: a carry relaunch names {sorted(exp)}; "
+                             f"the kernel runs {sorted(src)}")
+        for c, d in src.items():
+            check_receipt(d, c[0], c[1], exp[c])
     procs = []
     for arm, seed in cell_list:
         f = outdir / cell_file(arm, seed)
@@ -335,7 +356,7 @@ from experiments.j24_launch import run_parallel
 from experiments.brain_b import versions
 r = run_parallel(__CELLS__, os.environ["JACK_OUT"], __T__,
                  carry_root=os.path.join(os.environ["JACK_OUT"], "carry"),
-                 resume_root=__RESUME__, deadline=_T0 + SEG_WALL_S)
+                 resume_root=__RESUME__, deadline=_T0 + SEG_WALL_S, expect=__EXPECT__)
 json.dump({"cells": r, "versions": versions(), "round": __ROUND__, "rung": "J24",
            "pin": _PIN, "spec_sha256": __PREREG_SHA__, "segment": __SEGMENT__},
           open(os.path.join(os.environ["JACK_OUT"], __SUMMARY__), "w"))
@@ -344,7 +365,7 @@ print("DONE", flush=True)
 
 
 def job_body(seed: int, pin: str, segment: int = 0, T: int | None = None,
-             cl: list | None = None) -> str:
+             cl: list | None = None, expect: list | None = None) -> str:
     """One seed's kernel, segment `segment` (0 = fresh, n > 0 = resume from the
     mounted segment n-1). Refuses a short pin, a segment out of range, a seed
     not the prereg's, and a pin whose prereg is not FROZEN."""
@@ -366,7 +387,14 @@ def job_body(seed: int, pin: str, segment: int = 0, T: int | None = None,
     if not frozen(text):
         raise rr.Refused(f"j24_launch: {PREREG} at {pin[:10]} is not FROZEN — "
                          "no learner seed runs on a draft")
-    return (_JOB.replace("__RESUME__", repr("/kaggle/input" if segment else None))
+    if expect is not None:   # ruling 197: a carry relaunch is segment 0 of its own unit,
+        if segment or int(seed) not in RELAUNCH:    # resuming the base's mounted carry
+            raise rr.Refused("j24_launch: a carry relaunch is segment 0 of a relaunch unit")
+        expect = [(str(a), int(sd), int(n)) for a, sd, n in expect]
+        if sorted((a, sd) for a, sd, _ in expect) != sorted(map(tuple, cl)):
+            raise rr.Refused(f"j24_launch: relaunch receipts {expect} are not the cells {cl}")
+    return (_JOB.replace("__RESUME__", repr("/kaggle/input" if segment or expect else None))
+            .replace("__EXPECT__", repr(expect))
             .replace("__SEGMENT__", repr(int(segment)))
             .replace("__CELLS__", repr([tuple(c) for c in cl]))
             .replace("__T__", repr(int(T or RUN_T or J24_T)))
@@ -403,9 +431,12 @@ def kernel(seed: int, pin: str, segment: int = 0) -> dict:
              if seg_file(seed, i).exists()]
     if len(prior) != segment:
         raise rr.Refused(f"j24_launch: segment {segment} of s{seed} needs 0..{segment - 1} home")
-    if int(seed) in RELAUNCH and not segment:
-        relaunch_ok(seed)
+    rl = relaunch_ok(seed) if int(seed) in RELAUNCH else None
+    if rl and rl["mode"] == "carry" and segment:
+        raise rr.Refused(f"j24_launch: relaunch {seed} from a carry is ONE segment (ruling 197)")
     sources = None
+    if rl and rl["mode"] == "carry":
+        sources = [rl["mount"]]
     if segment:
         if prior[-1].get("pin") != pin:
             raise rr.Refused("j24_launch: a continuation runs the pin its run started on")
@@ -416,7 +447,8 @@ def kernel(seed: int, pin: str, segment: int = 0) -> dict:
         if not job or "/" not in str(job):
             raise rr.Refused(f"j24_launch: segment {segment - 1} names no kernel to mount")
         sources = [job]
-    body = job_body(seed, pin, segment, cl=cl if segment else None)
+    body = job_body(seed, pin, segment, cl=cl if segment else None,
+                    expect=rl["expect"] if rl and rl["mode"] == "carry" else None)
     fetch = [SUMMARY] + [n for a, sd in cl
                          for n in (cell_file(a, sd), partial_file(Path(cell_file(a, sd))).name)]
     sub = submit(build_job(body), prefer="kaggle-cpu", est_hours=EST_HOURS,
@@ -438,7 +470,7 @@ def kernel(seed: int, pin: str, segment: int = 0) -> dict:
               + (f" ERROR {rec['error']}" if "error" in rec else ""), flush=True)
     SEGS.mkdir(parents=True, exist_ok=True)
     seg_file(seed, segment).write_text(json.dumps(r, indent=1) + "\n")
-    if rr.resumable(r) and segment + 1 < MAX_SEGS:
+    if rr.resumable(r) and segment + 1 < MAX_SEGS and not (rl and rl["mode"] == "carry"):
         r["next_segment"] = segment + 1
         return r
     raw = rr.assemble(prior + [r])
@@ -540,18 +572,60 @@ def _from_artifacts(artifacts: dict, cl: list) -> dict | None:
     return {"cells": res, "assembled": True} if found else None
 
 
-def relaunch_ok(unit: int) -> None:
-    """A relaunch unit runs only cells its base unit brought home NOT whole and
-    carrying nothing (so 'from its last whole carry' = from scratch)."""
+def _whole(rec: dict) -> bool:
+    return (jc.s2_cell(rec) if TAG in ("s2", "s2m") else jc.er_cell(rec))["complete"]
+
+
+def relaunch_ok(unit: int) -> dict:
+    """A relaunch unit runs only cells its base unit brought home NOT whole.
+    Either every cell is lost at 0 decisions with no carry -> {"mode": "scratch"}
+    (ruling 197 (e); unit 110), or every cell was cut at the segment cap with a
+    carry -> {"mode": "carry", "mount": the base's LAST segment kernel,
+    "expect": [(arm, seed, decisions), ...]} (ruling 197 (a)): ONE segment from
+    that carry. The receipt is the base's last segment file; it must agree with
+    the assembled raw on the kernel and on each cell's decisions."""
     base, cl = RELAUNCH[int(unit)]
     if not raw_file(base).exists():
         raise rr.Refused(f"j24_launch: relaunch {unit} needs unit {base} home first")
-    got = json.loads(raw_file(base).read_text())["cells"]
+    raw = json.loads(raw_file(base).read_text())
+    got, modes, expect = raw["cells"], set(), []
     for a, sd in cl:
         rec = got.get(f"{a}_s{sd}")
-        if rec is None or jc.er_cell(rec)["complete"] or rec.get("resumable") or rec.get("lives"):
-            raise rr.Refused(f"j24_launch: {a}_s{sd} of unit {base} is not a lost "
-                             "0-decision cell — nothing to relaunch from scratch")
+        if rec is None or _whole(rec):
+            raise rr.Refused(f"j24_launch: {a}_s{sd} of unit {base} is whole or absent — "
+                             "a whole cell is never re-run")
+        if not rec.get("resumable") and not rec.get("lives") and not rec.get("decisions"):
+            modes.add("scratch")
+        elif (rec.get("cut") and rec.get("resumable") and not rec.get("error")
+              and int(rec.get("decisions") or 0) > 0):
+            modes.add("carry")
+            expect.append((a, int(sd), int(rec["decisions"])))
+        else:
+            raise rr.Refused(f"j24_launch: {a}_s{sd} of unit {base} is neither lost at 0 "
+                             "decisions nor cut with a carry — nothing to relaunch from")
+    if len(modes) != 1:
+        raise rr.Refused(f"j24_launch: relaunch {unit} mixes scratch and carry cells")
+    if modes == {"scratch"}:
+        return {"mode": "scratch"}
+    n = int(raw.get("segments") or 0)
+    if n != MAX_SEGS:
+        raise rr.Refused(f"j24_launch: unit {base} assembled after {n} segments, not at the "
+                         f"cap {MAX_SEGS} — a cut below the cap is carried on, not relaunched")
+    last = seg_file(base, n - 1)
+    if not last.exists():
+        raise rr.Refused(f"j24_launch: {last} (the base receipt) is not home")
+    seg = json.loads(last.read_text())
+    job = (seg.get("kernel") or {}).get("job_id")
+    jobs = (raw.get("kernel") or {}).get("job_id")
+    if not job or "/" not in str(job) or not isinstance(jobs, list) or jobs[-1] != job:
+        raise rr.Refused(f"j24_launch: unit {base}'s last segment names kernel {job}, "
+                         f"its raw {jobs} — no receipt to mount")
+    for a, sd, d in expect:
+        r = seg["cells"].get(f"{a}_s{sd}") or {}
+        if not (r.get("resumable") and int(r.get("decisions") or -1) == d):
+            raise rr.Refused(f"j24_launch: {a}_s{sd}: the last segment's receipt says "
+                             f"{r.get('decisions')} decisions, the raw {d}")
+    return {"mode": "carry", "mount": job, "expect": expect}
 
 
 def resume_point(seed: int) -> int:

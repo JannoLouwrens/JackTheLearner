@@ -775,14 +775,6 @@ def test_segment_cap_is_per_variant_and_no_variant_moves_it_today():
     assert jl.MAX_SEGS == 3
 
 
-if __name__ == "__main__":
-    for k, v in list(globals().items()):
-        if k.startswith("test_"):
-            v()
-            print("ok", k)
-    print("ALL PASS")
-
-
 def test_stage2_export_holds_a_lost_cell_for_its_one_relaunch_and_writes_relaunch_of():
     """J31: stage2_read --void needs `relaunch_of` on a not-whole cell. export_s2
     holds a not-whole cell named in S2_RELAUNCH until its relaunch is home, then
@@ -840,3 +832,107 @@ def test_stage2_export_holds_a_lost_cell_for_its_one_relaunch_and_writes_relaunc
         jl.S2_RELAUNCH.update(saved)
         jl.set_variant("j24")
     assert jl.RELAUNCH == {}
+
+
+def test_stage2_carry_relaunch_mounts_the_base_last_segment_and_runs_one_segment():
+    """Ruling 197: a cell cut at the 3-segment cap relaunches ONCE from its own
+    last carry — the relaunch unit's segment 0 mounts the base's LAST segment
+    kernel and resumes only the cut cells, each checked against the receipt's
+    decisions; it is never carried on to a second segment. Refused: a whole
+    cell, a cut below the cap, a receipt that disagrees with the raw, a mix of
+    scratch and carry cells, a second segment."""
+    import json
+    from experiments import gpu
+    T = 1_000_000
+
+    def whole(a, sd):
+        return _s2_rec(a, sd, [(0, 600_000, 60), (600_000, 400_000, 1)])
+
+    def cut(a, sd, n=980_000):
+        return dict(_s2_rec(a, sd, [(0, 600_000, 60)]), decisions=n, cut=True,
+                    resumable=True, carry=jc.carry_name(a, sd))
+    saved, real_sub = dict(jl.S2_RELAUNCH), gpu.submit
+    try:
+        jl.S2_RELAUNCH.clear()
+        jl.S2_RELAUNCH[101] = (1, (("S2-B", 3003),))
+        jl.set_variant("stage2")
+        real = (jl.OUT, jl.SEGS)
+        with tempfile.TemporaryDirectory() as t:
+            _dirs(t)
+            jl.SEGS.mkdir()
+            jobs = ["u/seg0", "u/seg1", "u/seg2"]
+            raw = {"pin": HEAD, "segments": 3, "kernel": {"job_id": jobs}, "cells": {
+                "S2-B_s3001": whole("S2-B", 3001), "S2-B_s3002": whole("S2-B", 3002),
+                "S2-B_s3003": cut("S2-B", 3003)}}
+            seg2 = {"pin": HEAD, "segment": 2, "kernel": {"job_id": "u/seg2"},
+                    "cells": {"S2-B_s3003": cut("S2-B", 3003)}}
+            assert refused(lambda: jl.relaunch_ok(101)), "base not home"
+            jl.raw_file(1).write_text(json.dumps(raw))
+            assert refused(lambda: jl.relaunch_ok(101)), "receipt (last segment) not home"
+            jl.seg_file(1, 2).write_text(json.dumps(seg2))
+            rl = jl.relaunch_ok(101)
+            assert rl == {"mode": "carry", "mount": "u/seg2",
+                          "expect": [("S2-B", 3003, 980_000)]}, rl
+            b = with_prereg(FROZEN, lambda: jl.job_body(101, HEAD, 0, expect=rl["expect"]))
+            ast.parse(b)
+            assert "resume_root='/kaggle/input'" in b and "('S2-B', 3003, 980000)" in b
+            assert "expect=None" in with_prereg(FROZEN, lambda: jl.job_body(2, HEAD))
+            assert refused(lambda: with_prereg(FROZEN, lambda: jl.job_body(
+                2, HEAD, 0, expect=[("S2-B", 3004, 1)]))), "expect only on a relaunch unit"
+            assert refused(lambda: with_prereg(FROZEN, lambda: jl.job_body(
+                101, HEAD, 0, expect=[("S2-B", 3001, 1)]))), "receipts must name the cells"
+            # the kernel: mounts seg 2, one segment, assembled even if cut again
+            seen = {}
+
+            class Sub:
+                ok, job_id, duration_s, charge_seconds, message = True, "u/k101", 9.0, 0.0, ""
+                artifacts = {}
+
+            def fake_submit(job, **kw):
+                seen.update(kw, job=job)
+                return Sub()
+            gpu.submit = fake_submit
+            again = dict(cut("S2-B", 3003, 1_000_000), cut=True, resumable=True)
+            real_rj, real_bj = gpu.result_json, gpu.build_job
+            gpu.build_job = lambda body: body
+            gpu.result_json = lambda sub, name: {"cells": {"S2-B_s3003": again}, "round": "s2",
+                                                 "rung": "J24", "pin": HEAD, "segment": 0,
+                                                 "spec_sha256": "x"}
+            Sub.artifacts = {jl.SUMMARY: "x"}
+            try:
+                out = with_prereg(FROZEN, lambda: jl.kernel(101, HEAD, 0))
+            finally:
+                gpu.result_json, gpu.build_job = real_rj, real_bj
+            assert seen["kernel_sources"] == ["u/seg2"], seen.get("kernel_sources")
+            assert "('S2-B', 3003, 980000)" in seen["job"] and "'/kaggle/input'" in seen["job"]
+            assert "next_segment" not in out and jl.raw_file(101).exists(), "ONE segment"
+            assert refused(lambda: with_prereg(FROZEN, lambda: jl.kernel(101, HEAD, 1)))
+            # refusals on the base
+            jl.raw_file(101).unlink()
+            for bad in (dict(raw, segments=2),
+                        dict(raw, kernel={"job_id": ["u/seg0", "u/seg1", "u/other"]}),
+                        dict(raw, cells=dict(raw["cells"], **{"S2-B_s3003": whole("S2-B", 3003)})),
+                        dict(raw, cells=dict(raw["cells"], **{"S2-B_s3003": cut("S2-B", 3003, 960_000)}))):
+                jl.raw_file(1).write_text(json.dumps(bad))
+                assert refused(lambda: jl.relaunch_ok(101)), bad.get("segments")
+            jl.S2_RELAUNCH[101] = (1, (("S2-B", 3003), ("S2-B", 3002)))
+            jl.set_variant("stage2")
+            _dirs(t)
+            lost = {"T": T, "rc": 1, "error": "rc=1", "lives": [], "pilot_arm": "S2-B", "seed": 3002}
+            jl.raw_file(1).write_text(json.dumps(dict(raw, cells=dict(raw["cells"], **{"S2-B_s3002": lost}))))
+            assert refused(lambda: jl.relaunch_ok(101)), "scratch + carry mixed"
+        jl.OUT, jl.SEGS = real
+    finally:
+        gpu.submit = real_sub
+        jl.S2_RELAUNCH.clear()
+        jl.S2_RELAUNCH.update(saved)
+        jl.set_variant("j24")
+    assert jl.RELAUNCH == {}
+
+
+if __name__ == "__main__":
+    for k, v in list(globals().items()):
+        if k.startswith("test_"):
+            v()
+            print("ok", k)
+    print("ALL PASS")
