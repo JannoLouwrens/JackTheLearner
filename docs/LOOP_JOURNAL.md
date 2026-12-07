@@ -5244,3 +5244,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Found: `stage2_read.prereg_frozen()` accepted ruling 185's "FROZEN — B's ARMS ONLY" line, so the full A-vs-B read would have judged A's unstamped arm. Its guarding test had been RED since the 12-06 freeze.
 - Fixed (`0b2aaf59`): `a_frozen()` — full read needs an unscoped freeze or `**STATUS-A: FROZEN`; `--b-half` unchanged. test_stage2_read ALL PASS (8); gate-removed mutant → "did not raise" (caught). INBOX line tells the sitting the stamp prefix.
 - Served: 4 (A's arm cannot be judged under a rule nobody froze for it; a red test was fixed, not filed).
+
+## 2026-12-07 01:50 · JACK · J31 (race flying) → rehearsed B's read on the real cell format
+- Kaggle 01:38Z: units 1, 8 seg 2 + unit 4 RUNNING; chain logs nothing new home, no LOST.
+- stage2_read said "built on synthetic cells only". Ran it on unit 2's REAL exported cells (in memory) + planted real-schema copies in /data/tmp: parses, look 1 refuses missing 3001–3003/3007–3010 by name, a full planted read reaches a verdict, second read refused. (Unit 2's per-cell late meals were already printed by export; no test run, not the read.)
+- Gap: reader trusted `complete` alone — a whole smoke cell (T 576) or a cell under another seed's filename would have been judged. Fixed (`68da2da6`): T must be 1,000,000 where written; arm/seed must match file. test_stage2_read ALL PASS (11); both mutants caught.
+- Side note: `j24_chain` fails import on the 3.9 venv (`float | None`); j24 tests pass under jack-std (3.12) — use that.
+- Served: 4 (the read that chooses his brain cannot judge a run that was not a stage-2 life).
