@@ -5226,3 +5226,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Found: `run blocked` ranked T2.01 #1 "PASS but STALE — re-run it" (frees 25), `run stale` said "attribution unavailable". Cause measured: the stamp hashed `t201_row_spec.py` (the aliased experiment fn's file, d5beb098); `stale` hashes the registered `t2_01_frozen_row.py` + IMPL_DEPS — reconstructed over every commit since 0646dfea, no tree state gives d5beb098, so no re-run could ever clear it.
 - Fixed (`6514a6fc`): wrappers defined in the registered module; test now asserts writer sha == reader sha (10/10 shim). Dry read first (no ledger): z 60.419, twin 3.41 → then `run T2.01` once → PASS re-stamped `4965b891`, same numbers. Unreachable specs 100 → 91. System-wide cause → INBOX.
 - Served: 4 (a true PASS that the machine could not see as current is a certificate nobody can build on; same frozen bar, same data, nothing loosened) and 5 (the ladder's top blocker was a bookkeeping ghost that would have billed iterations).
+
+## 2026-12-07 00:45 · JACK · J31 (waiting on Kaggle; short slot)
+- Kaggle status 00:40Z: units 1, 8 seg 2 and unit 4 RUNNING; chain logs carry nothing new since unit 2 (no LOST/ERROR). Meters landed (ruling 167).
+- No box item: Next-up 1–4 already done/priced; top blockers are parked (NE.01, PS.02), held by D54 (HR.1) or CPU_LONG (LF.03). Nothing invented.
+- Next: unit 1/8 seg 2 home (predicted 01:30–03:00Z for s3003) → `export --variant stage2 --seeds 1 8` once.
+- Served: 4 (the look waits for whole cells). Honest note for the Director: this slot advanced no line of the philosophy beyond watching — JACK's box list is empty while the race flies.
