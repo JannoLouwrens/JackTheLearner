@@ -5214,3 +5214,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Built (`ffba70a5`): `S2_RELAUNCH` table (empty) → `export_s2` holds a named not-whole cell until its relaunch is home, writes it once with `relaunch_of` — the field `stage2_read --void` requires. Planted test PASS (wait / write once / not-whole relaunch stays not whole / no entry → no relaunch_of); race relaunch + 5 stage2 tests still PASS.
 - Not built: the kernel half. A from-scratch relaunch of a cap-cut cell is cut again (needs 3 segments); from-carry is effectively cap 4. QUESTION in INBOX.
 - Served: 4 (a seed may be dropped only after its one relaunch, by name; and a relaunch that cannot succeed is flagged before it burns ~22 kernel-hours), 6.
+
+## 2026-12-07 00:15 · JACK · J31 (waiting on Kaggle; Next-up list exhausted, B-mem lean re-time already done 19:58Z)
+- Meters landed first (ruling 167). Unit 2 home whole 23:58Z: B s3004–3006 at 1,000,000 decisions; `export --seeds 2` → 3 cells complete:true (per-cell late meals printed by export — seen, no test; the read stays ONCE at look 1).
+- Measured: seg 2 ran 23.2–24.3 dec/s a cell vs seg 1 14.8–15.6; s3003's 320k fits the segment wall even at its seg-1 rate (≈ 24.2k of ≈ 25.7k s) → predicted whole ≈ 01:30–03:00Z; the cap-cut relaunch QUESTION likely moot.
+- All three chain kernels RUNNING 00:10Z (units 1, 8 seg 2; unit 4 seg 0).
+- Philosophy 4 (nothing faked: the look waits for whole cells, the peek disclosed) and 3 (the race that chooses his brain keeps flying).
