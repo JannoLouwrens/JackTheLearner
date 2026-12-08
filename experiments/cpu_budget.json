@@ -2971,11 +2971,11 @@
         "T0.33": 2.55,
         "T1.13": 2.76,
         "T2.12": 42.35,
-        "detached:chain_s2_1-3-5.log": 416.39,
-        "detached:chain_s2_2-4-6.log": 415.01,
-        "detached:chain_s2_8-9-7.log": 424.24
+        "detached:chain_s2_1-3-5.log": 542.14,
+        "detached:chain_s2_2-4-6.log": 540.95,
+        "detached:chain_s2_8-9-7.log": 926.44
       },
-      "used_s": 2512.65
+      "used_s": 3266.54
     }
   },
   "last_child_s": {
