@@ -178,7 +178,9 @@ while the chains fly if the reader lacks it.
 branches: a cell cut at the cap → ruling 197's ONE relaunch from its last carry; not whole after → `--void` by name. · a unit's first segment runs < 8 dec/s → finish it, say so, do not shrink n. · the reader refuses → fix the reader with a planted test; never read by hand.
 serves: M3 (the race must not mistake "has memory" for "has a world model"), M7 · philosophy 3, 4.
 **done when:** look 1 is read once and written under "B-mem's HALF" in `stage2_a_vs_b.md`.
-state: 12-09 12:35 (DIRECTOR) STAMPED in the prereg (`d5081c0e`, ruling 198); the two 'unstamped' asserts in `tests/test_j24_launch.py` already re-pointed to the pre-stamp commit, ALL PASS under jack-std. Left for the worker: `max_segments` 6, the dry-print of every variant, then launch. Nothing launched.
+state: 12-09 14:38 (JACK) `16906915`: stage2mem `max_segments` 6; dry-print of every variant's job body (seg 0/1/3/4/5/6) at one pin before vs after — only stage2mem moved (seg 3–5 build, 6 refuses), all others byte-identical; cap test map {e2: 4, stage2mem: 6}; test_j24_launch ALL PASS (jack-std).
+state: LAUNCHED 14:39Z from clean wt `/data/wt/jack-s2m` @16906915 (pushed, ≥ f8a7bec6), JACK_WATCHER=cpu: unit 1 (3001–3003) → jack-cpu-1796827139, unit 2 (3004–3006) → jack-cpu-1796827154, both RUNNING. Logs `/data/jack-logs/stage2mem/chains/chain_s2m_{1,2}.log`.
+state: Next: first segment's dec/s from each unit's seg0 file (< 8 → finish, say so); when E2's timing seat frees and E2's 3 units seat, units 3+ wait for seats; build `--bmem-half` reader path with a planted test while they fly.
 
 ### J50 — Brain A: spend W49's last 5 GPU-hours on timing, build the launcher, launch no life
 part: His brain (A) · stage: 2 · step: 4 (timing — decides no verdict) · prior: §2, §33, §1; `a2_official.md` (A2-off REPRODUCES 851.8); `a_pilot_s2.md` READ (s4101 8.0 late meals a life vs lr-0 twin 1.26 — eats late, one seed); sheet (e); rulings 187, 199
