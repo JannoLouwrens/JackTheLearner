@@ -3078,9 +3078,9 @@
         "VO.01": 296.14,
         "W.1": 42.25,
         "W0.PL": 181.93,
-        "detached:chain_e2_1.log": 461.81,
-        "detached:chain_e2_2.log": 461.82,
-        "detached:chain_e2_3.log": 462.46,
+        "detached:chain_e2_1.log": 514.93,
+        "detached:chain_e2_2.log": 514.83,
+        "detached:chain_e2_3.log": 515.58,
         "detached:chain_s2m_1.log": 932.51,
         "detached:chain_s2m_2.log": 906.87,
         "detached:e1_run.log": 917.5,
@@ -3088,7 +3088,7 @@
         "detached:launch_j50_paired2.log": 6.3,
         "detached:timing.log": 30.56
       },
-      "used_s": 12265.17
+      "used_s": 12424.42
     }
   },
   "last_child_s": {
