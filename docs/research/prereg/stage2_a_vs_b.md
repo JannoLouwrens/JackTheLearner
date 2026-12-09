@@ -2,6 +2,8 @@
 
 **STATUS: FROZEN — B's ARMS ONLY — Director sitting 2026-12-06 06:55 UTC, ruling 185.** No stage-2 seed of any arm had run when this line was written.
 
+**STATUS-BMEM: FROZEN — Director sitting 2026-12-09 12:35 UTC, ruling 198.** B-mem's arm (S2-Bmem): GRU, ratio 0.25, chunk 128 / burn-in 32 (S7, ruling 188), the bit-equal lean update `f8a7bec6`, seeds 3001–3021, T 1M, looks at 10 and 21, every other B-mem line the sheet's default (S12–S17, S22–S23, block (f)). No B-mem race seed had run when this line was written (only timing seeds 961–963). Brain A's arm and the battery remain unfrozen (rulings 199, 203).
+
 **What is frozen (and what a launch from this pin may run):** arm **S2-B** (brain B + K1, `ent_coef="auto"`, `terminal_obs="dying"`, world `s2`, eye `bins16` on the kind paint) on seeds **3001–3021**, 1,000,000 decisions a life-run, and the floor **S2-F-blind** on seeds **3001–3005** — nothing else. The ten lines of `stage2_freeze_sheet.md` that bind B are frozen at its defaults, as built in `j24_launch --variant stage2` and `experiments/stage2_read.py` at this commit:
 - S24 eye = bins16 (BY VERDICT: J30; J38 read NOT SHOWN for the challenger). S4 dark eye ρ = 1/500, D ∈ {8, 16, 32, 64}. S9 seeds 3001–3021, never lived. S20 + S11 floor = F-blind on 3001–3005, the only floor on B's chains. S10 timing measured 12-06 (15.6 kernel-h a unit).
 - S1 θ_late: late meals a life (lives starting ≥ 500k) against 2 × the F-blind mean. S18 looks: look 1 = seeds 3001–3010, look 2 = all 21. S19 test: permutation on per-run late meals a life, α 0.025 a look; Boschloo on eating counts printed beside, deciding nothing. S21 a run with no late life is refused by name. Gates 1 and 2, row 4 (K1), row 13 (the dark-eye floor), row 14 (n 21) as the sheet's "Answered".
