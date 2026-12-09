@@ -67,12 +67,7 @@ def test_run_resolves_to_frozen_row_and_not_torch():
     assert p.name == "t2_01_frozen_row.py"
     assert BY_ID["T2.01"].depends_on == ["T1.14", "T0.10"]
     import experiments.tests.t2_01_frozen_row as W
-    # The stamp's writer and the staleness reader must hash the same file (12-07: aliasing
-    # S._experiment stamped t201_row_spec.py's sha, so the PASS read STALE forever).
-    import inspect
-    from experiments.protocol import _impl_sha, impl_sha_of
-    assert inspect.getsourcefile(W._experiment) == str(p)
-    assert _impl_sha(W._experiment) == impl_sha_of(str(p))
+    # writer == reader file: test_run_spec_refuses_an_aliased_experiment (S34).
     assert set(W.IMPL_DEPS) == {"experiments/body/t201_row_spec.py", "experiments/body/t201_row_read.py"}
 
 
@@ -108,3 +103,18 @@ def test_refuses_without_w1_reproduces(tmp_path, monkeypatch):
     with pytest.raises(S.W1NotReproduced):
         S._experiment(0)
     assert S._w1_reproduces() is False and S._w1_reproduces(S.KNOWN_ANSWERS) is False
+
+
+def test_run_spec_refuses_an_aliased_experiment(tmp_path):
+    """S34 / ruling 204: handing run_spec a fn defined outside the registered module (the 12-06
+    alias) is refused before anything is run or written; the registered wrapper is not."""
+    from experiments.protocol import Ledger, run_spec, _refuse_foreign_impl, _impl_sha, impl_sha_of, module_path_for
+    from experiments.registry import BY_ID
+    import experiments.tests.t2_01_frozen_row as W
+    led = Ledger(tmp_path / "ledger.json")
+    with pytest.raises(RuntimeError, match="t201_row_spec.py.*t2_01_frozen_row.py"):
+        run_spec(BY_ID["T2.01"], S._experiment, S._check, control_fn=S._control, ledger=led)
+    assert not (tmp_path / "ledger.json").exists()
+    _refuse_foreign_impl("T2.01", W._experiment)                      # ordinary: no raise
+    assert _impl_sha(W._experiment) == impl_sha_of(str(module_path_for("T2.01")))  # sha unchanged
+    _refuse_foreign_impl("NO.SUCH", S._experiment)                    # unregistered: left alone

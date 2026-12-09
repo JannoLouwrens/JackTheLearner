@@ -2183,15 +2183,9 @@ def impl_sha_of(path, file_bytes: Optional[bytes] = None,
     instead of silently reverting to test-file-only hashing.
 
     THIS FUNCTION IS THE WHOLE DEFINITION OF `impl_sha`, and it takes a PATH so
-    that the writer and the reader are one code path. They were two, and they
-    disagreed: `_impl_sha` hashed file + `IMPL_DEPS` while `run.stale_claims`
-    hashed the file alone, so all twelve specs declaring `IMPL_DEPS` were
-    reported stale FOREVER and no re-run could clear the flag. XL.00 re-ran
-    clean on 2026-08-10 and was still listed. A checker whose false positives
-    survive the only action it recommends is worse than absent — it bills real
-    iterations for nothing (the previous hand-off had already queued a needless
-    LC.02 re-run on its say-so). Two functions computing "the same" hash is a
-    thing to remove, not to keep in sync.
+    that the writer and the reader are one code path (they were two and
+    disagreed, 2026-08-10; history in git). `run_spec` refuses an fn from
+    any other file (`_refuse_foreign_impl`) so the path is the same one too.
     """
     import hashlib
     try:
@@ -3694,6 +3688,24 @@ def _impl_sha(fn: Callable) -> Optional[str]:
         return None
 
 
+def _refuse_foreign_impl(spec_id: str, fn: Callable, path_for=None) -> None:
+    """Raise, before anything runs or is written, if `fn` lives outside the
+    spec's registered module. Unknown on either side (no registered file,
+    no source file) is left to `_impl_sha`, which already stamps None."""
+    import inspect
+    try:
+        src = inspect.getsourcefile(fn)
+    except TypeError:
+        return
+    reg = (path_for or module_path_for)(spec_id)
+    if src and reg and Path(src).resolve() != Path(reg).resolve():
+        raise RuntimeError(
+            f"{spec_id}: experiment fn {getattr(fn, '__name__', fn)!r} is defined in "
+            f"{Path(src).name}, but the registered module is {Path(reg).name}. "
+            "impl_sha would hash the first and `run stale` the second, so the row "
+            "could never read current. Define a thin wrapper in the registered module.")
+
+
 def _drain_gpu_job_ids() -> List[str]:
     """Job ids `gpu.submit()` recorded in this process, cleared on read.
 
@@ -4174,6 +4186,7 @@ def run_spec(spec: Spec, fn: Callable[[int], Dict[str, Any]],
             + ". Declare in the registry WHAT the control is "
             f"and WHICH WAY it must fail; that field is the audit surface.")
 
+    _refuse_foreign_impl(spec.id, fn)
     ledger = ledger or Ledger()
     impl_sha = _impl_sha(fn)
     blocked = ledger.unsatisfied(spec)
