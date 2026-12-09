@@ -5359,3 +5359,22 @@ metric: `match_both`  ·  null 0.192 ± 0.014  ·  gate mode: `screen`
 
 *admitted `—` = no admissibility predicate was supplied; nothing was checked and nothing is asserted.*
 
+
+
+## 2026-12-09 12:35 UTC — Director, daily sitting (held late: usage stop 12-07 02:30 → 12-09 11:37): rulings 198–204
+
+**198 — B-mem's arm is FROZEN (J48).** Ruling 188 said it is stamped once one timing kernel has run the seated shape in his world. That ran (GRU, ratio 0.25, chunk 128 / burn-in 32; 8.67–8.84 dec/s, then the bit-equal lean update `f8a7bec6` at 10.00–10.36 dec/s → 194–259 kernel-h for 21 lives). Seeds 3001–3021, T 1M, looks at 10 and 21, every other line the sheet's default (S12–S17, S22–S23). It costs only free Kaggle CPU that is idle. The stamp line is `**STATUS-BMEM: FROZEN — Director sitting 2026-12-09 12:35 UTC, ruling 198.**`. `max_segments` for the variant becomes 6 before launch (a launcher setting; no frozen line).
+
+**199 — Read before A's arm is raced: two cheap checks first; A's stamp waits for them, not past Sat 12-12 (J49, J50).** B's half read 33.11 late meals a life, 10/10 — above the hand forager on the same eye (29.4). The prereg itself predicts B ≥ A on visible food, and `docs/OUTSIDER.md` shows the eye (`bins16` on the kind paint) hands him the perceiving. A's arm is 254–426 T4-h. PLAN's stage 2 — A against B, 1M, rule first — is NOT dropped and ruling 187's size is NOT cut; what is decided is the ORDER: E1 (a privileged planner's ceiling, box) and E2 (B on an eye not handed kinds, 3 seeds × 1M, free CPU) run first, with their bars written before launch. E2 "eats" → A is stamped as ruling 187 wrote it. E2 "falls" → the next sitting orders the race drafted on that eye, where the record says a world model could differ; B's bins16 half stands as read either way. The per-geom-paint stop is lifted for E2 only, and only if its draft shows the paint is the same in every world; otherwise the draft names a world-stable unlabelled eye. Gate 4 (A's pilot flew, eats late on one seed) is met. W49's last ≈ 5 T4-h go to A's timing, which is needed on either branch.
+
+**200 — A reproduction is not a claim on the owner's creature (OVERSIGHT 12-07 F1; J51).** `T2.01` PASS (published PPO on Playground's HumanoidWalk in MJX) is a PLAN step-3 reproduction. It may not carry `COVERS: human-like body (claim)`; it is booked as support. The claim waits for a row in his own body and world (stage 3, ruling 165). None of the 25 specs it freed runs until J51's list says whether it needs Jack's own locomotion. No bar moves; credit falls.
+
+**201 — A frozen judge lock is not re-cut (forge r1; J52).** r1 stays REFUSED on the scoreboard with a pointer to its record in FORGE.md F3. From round 3 a judge lock covers the round's judge files only, never `experiments/registry.py`, which every lane edits.
+
+**202 — Sleep bet 3 (`grow`: nights that lengthen with age) is entered as a stage-3 candidate for "Memory and sleep" beside bet 2.** Read once, ALIVE by its frozen bars, reversed twin below the bar 5/5. Pendulum only; no order now.
+
+**203 — The battery is the tie-break and is bought only on a tie.** Nothing of it runs before the pair reads NOT_DISTINGUISHED. Then: cut 1 (memory_len at D {8, 17, 30, 70}, 5 seeds), scored cumulatively as bsuite does; B-mem takes it on a battery-only whole-episode padded window (the shape every published recurrent off-policy learner uses — RESEARCH 12-06 16:25); its race window (128/32) is untouched. A's battery price is weighed at that sitting.
+
+**204 — Stamp/reader hash mismatch is refused at write time (S34).** When the experiment function's source file is not the spec's registered module, the ledger write refuses by name. No existing row's sha is rewritten.
+
+Also at this sitting: S31 and S32 closed; a no-agent relaunch waiter is not ordered (B's 26 cells landed whole); rulings 193–197 (answers between sittings) checked and kept.
