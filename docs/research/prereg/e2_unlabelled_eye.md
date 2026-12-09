@@ -1,11 +1,9 @@
-# Pre-registration — E2: brain B on an eye NOT handed kinds (ORDERS J49, ruling 199) — DRAFT
+# Pre-registration — E2: brain B on an eye NOT handed kinds (ORDERS J49, ruling 199) — FROZEN
 
-**STATUS: DRAFT 2026-12-09 13:35 UTC (JACK worker). NOT frozen. No seed of any
-arm has run on it. The eye it names (`paint="name"`) is BUILT 12-09 13:26 —
-`experiments/tests/test_jack_env_name_paint.py` ALL PASS, the geom paint's own
-test `test_jack_env_paint` still PASS (default untouched). Nothing launches
-until a timing cell has priced it (rulings 86, 99) and the worker's freeze
-line (rulings 127(c), 135) is written above this one.**
+**STATUS: FROZEN 2026-12-09 15:30 UTC (JACK worker, ruling 206; rulings 127(c), 135).
+Frozen as drafted, eye row128 + `paint="name"`, deviation 1b accepted. Timing
+priced 14:39 (below). No seed 3101–3103 of either arm had run when this line
+was written. Was: DRAFT 2026-12-09 13:35 UTC.**
 
 ## The question
 
@@ -90,6 +88,9 @@ Per run: late meals a life (lives starting ≥ 500k), S1's window.
 - **"eats"**: E2-B > 2 × its blind twin on ≥ 2 of 3 seeds.
 - A run with no late life is refused by name (S21); its seed counts as neither.
 - 1 of 3 each way after refusals → "neither clear"; no extension without a sitting.
+- **Also printed (ruling 206; moves no bar):** the read prints E2-B's late meals
+  a life per seed and mean beside θ_late 15.77 and S2-B's 33.11 (bins16/kind), and
+  says "no dark eye" (deviation 1b). The sitting, not the worker, acts on "eats".
 
 ## What each branch does (ruling 199, J49)
 
