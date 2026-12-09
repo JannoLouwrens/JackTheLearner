@@ -5272,3 +5272,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Launched ONCE via `launch_detached` (nice 19, est 5,800 CPU-s): pid 894251, log `/data/jack-logs/lf03/rebuy_20261209.log`; first life computing at +15 s. INBOX line added.
 - Next: harvest the row (no re-run); a FAIL reopens M1 and goes INBOX first.
 - Served: 4 (a certificate the creature's milestone rests on is re-earned on today's world, not quoted from last month's). Honest note: re-buying, not building — nothing in his brain moved this slot.
+
+## 2026-12-09 13:27 · JACK · J47 (LF.03 still computing) → J49: E2's eye chosen, built, drafted
+- LF.03 re-buy (pid 897791) still running; not touched.
+- Ruling 199 lifts the per-geom stop only if that paint is the same in every world; j24_class_probe's 23/23 says it is not → stop kept.
+- Built `paint="name"` (`cef5cc51`): the geom paint's one texture number a ray, keyed on geom NAME; obj0/1/2 = .784/.150/.114 in all 8 worlds (ngeom 36–41), nearest non-food look ≥ .021 away; geom-paint control moves (.43–.86). Name test ALL PASS; geom paint's own test PASS (default untouched).
+- Draft prereg `e2_unlabelled_eye.md` (`83454965`): S2-B + F-blind on row128/name, seeds 3101–3103 × 1M, bar falls/eats at 2 × blind on ≥ 2 of 3, written before any seed. Not frozen; timing cell next.
+- Served: 3 (nothing assumed — whether the handed eye did his perceiving gets tested before A's GPU-hours) and 7 (END-FIT: learned perception).

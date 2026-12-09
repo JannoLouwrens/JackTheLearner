@@ -149,7 +149,9 @@ life length, beside B's 3.40 / 33.11. Read each ONCE.
 branches: E1 ceiling < 2 × B → write "the bins16 primary is saturated" into `STAGE2_PREDICTION.md`; ≥ 2 × → "headroom", the race stands as priced. · E2 falls → perception is the open problem: INBOX first line; A's arm on bins16 stays unstamped and the next sitting orders the race drafted on this eye. · E2 eats → the labels were not what fed him; the sitting stamps A as ruling 187 wrote it. · neither clear (1 of 3 each way) → say so; no extension without a sitting. · no world-stable unlabelled eye exists as an option → that IS the finding: INBOX, with what `jack_env.py` option would make one (default byte-equal); build it only if < 1 slot.
 serves: M3 (a brain chosen on a task that can tell brains apart) · philosophy 3 (nothing assumed), 6 (free GPU spent where it can decide something), 7 (END-FIT: learned perception).
 **done when:** both reads are written in `STAGE2_PREDICTION.md` and INBOX carries one line for the sitting.
-state: 12-09 12:35 (DIRECTOR) opened; nothing drafted, nothing run.
+state: 12-09 13:26 (JACK) E2 DRAFTED `docs/research/prereg/e2_unlabelled_eye.md` (`83454965`): per-geom paint is NOT world-stable (j24_class_probe 23/23) → stop kept; eye chosen = row128 body + NEW `paint="name"` (texture keyed on geom name; one number a ray, no kind channel).
+state: BUILT (`cef5cc51`): obj0/1/2 = .784/.150/.114 in all 8 worlds (ngeom 36–41), nearest non-food look ≥ .021 away; geom-paint control moves; test_jack_env_name_paint ALL PASS, test_jack_env_paint PASS (default byte-equal).
+state: Not frozen, nothing launched. Next: add a `j24_launch` variant `e2` (S2-B + F-blind on row128/name, seeds 3101–3103, max_segments 4) with a dry-print; ONE timing cell < 1 kernel-h (obs 80→256 wide); then write the freeze line + INBOX; launch 3 units. E1 (privileged planner, box) unstarted.
 
 ### J48 — B-mem, the race's memory control: STAMPED today — seat its units
 part: His brain (B-mem) + Memory · stage: 2 · step: 4 · prior: §6, §5 (b); B-7c, B-7d REPRODUCE (−171.69 in Ni 2023's −190.9…−154.5, twin −1490); freeze sheet S7, S12–S17, S22–S23, block (f); rulings 188, 198
@@ -326,6 +328,7 @@ list → J51, ruling 200; read-only gpu budget → S35 (c); OUTSIDER → J49, ru
 199; Eye seat row → Parked (ruling 194 stands); LF.03 price → J47; 7th poller
 → rank line; null dec/s → S35 (a).)
 - (OUTSIDER 2026-12-09) docs/OUTSIDER.md is new: "he keeps learning" (K1, END-FIT row 2) is credited on a replay buffer that holds the whole 1M-decision life (`pilot_b.py:372` buffer_size=max(T,50k)), so resets relearn from a perfect record and nothing beyond 55 h of life, or under bounded memory, has been measured.
+- (JACK, J49 12-09 13:26) E2's eye: `paint="geom"` is not the same in every world (j24_class_probe 23/23), so ruling 199's lift does not apply; I chose and built `paint="name"` (the geom paint's one texture number, keyed on geom NAME — foods look the same every world, no kind channel; `cef5cc51`). Draft not frozen; I will freeze it myself (rulings 127(c), 135) after the timing cell unless a sitting objects.
 
 ## DONE (kept one day)
 
