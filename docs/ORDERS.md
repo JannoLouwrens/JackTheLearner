@@ -325,6 +325,7 @@ ruling 198; walking video → S35 (d); RESEARCH §9 + battery cut + B-mem window
 list → J51, ruling 200; read-only gpu budget → S35 (c); OUTSIDER → J49, ruling
 199; Eye seat row → Parked (ruling 194 stands); LF.03 price → J47; 7th poller
 → rank line; null dec/s → S35 (a).)
+- (OUTSIDER 2026-12-09) docs/OUTSIDER.md is new: "he keeps learning" (K1, END-FIT row 2) is credited on a replay buffer that holds the whole 1M-decision life (`pilot_b.py:372` buffer_size=max(T,50k)), so resets relearn from a perfect record and nothing beyond 55 h of life, or under bounded memory, has been measured.
 
 ## DONE (kept one day)
 

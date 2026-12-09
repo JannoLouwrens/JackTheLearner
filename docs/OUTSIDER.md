@@ -1,102 +1,99 @@
-# OUTSIDER — 2026-12-06 (cold read, 40 minutes)
+# OUTSIDER — 2026-12-09 (cold read: code, PLAN, PRIORS, PROGRESS, results)
 
 ## 1. The one thing most likely wrong
 
-**The stage-2 race picks his brain on a task that is already solved, through an
-eye that already did the perceiving. So it cannot tell the two brains apart on
-anything the finished Jack needs.**
+**"He keeps learning" is credited on a replay buffer that never forgets.**
+`pilot_b.py:372` sets `buffer_size=max(int(T), 50_000)`: at T = 1M the buffer
+holds every decision of the run. K1 (`forge/r1.py:21`, resets every 50k; S2-B's
+`param_resets` stop at 950k, `pilot_b2.py:661`) wipes the network and relearns
+from that whole record. So the 10/10 and 20/20 "keeps eating late" results test
+*retraining on everything ever seen*, not learning that keeps going. The record
+is not in doubt: Continual-Dreamer (FIFO forgets by 2–4M) and AltNet ("a 400k
+FIFO worse") are already in PRIORS §6 and §31. END-FIT row 2 ("collapse guard
+has a verdict") and M7 lean on a regime that ends at 55 h of life. His life on
+an owner's machine runs past that, and with a pixel eye a whole-life buffer
+cannot be stored. Past 1M, either resets continue and each one erases whatever
+has scrolled out of the buffer, or they stop and the learn-then-lose that K1
+was seated to cure comes back. Neither case has been measured. Stage 3 and
+every later seat are being built on this keep.
 
-- The race eye is `bins16` on `paint="kind"` (`jack_env.py:286-293`,
-  `fast_sim.py:258-266`). It is 5 hand-labelled channels (food, water, obstacle,
-  wall, panel) × 16 bearing bins, each holding "how close is the nearest thing of
-  this kind". That is a handed object detector, not vision. The record shows the
-  labels carry the skill: the shuffled-bins twin starves at 1.0 meals a life,
-  while the plain rule forager on the same eye gets 29.4 (prereg l.104).
-- The task is at its ceiling. B with resets eats **3.40** late meals per 1,000
-  decisions (PROGRESS, eye race). The hand-written forager on that same eye eats
-  **3.27** (prereg l.104). 20 of 20 runs clear the bar at 1.8× (33.20 against
-  18.17; prereg l.392). A can at best tie. The prereg says so itself (l.12): "the
-  record predicts B ≥ A on visible food at 1M".
-- It is priced as the largest spend in the project. A's arm costs **383–426
-  T4-hours, 12.8–14.2 weeks of the whole free GPU quota** (prereg l.321-323). It
-  competes with the walking body (M4) for the same GPU. The tie-break is the
-  battery, and INBOX 12-06 07:35 prices it at 3,080–3,430 T4-hours for A, so it
-  cannot be afforded either. The likely result is NOT_DISTINGUISHED with no way
-  to break the tie, a quarter of a year from now.
-- The record says where world models earn their seat: raw high-dimensional input
-  (Atari pixels), memory, and long credit. On low-dimensional, pre-digested state
-  inputs, MR.Q (Fujimoto et al., ICLR 2025, arXiv 2501.16142) and BRO/SimBa match
-  or beat DreamerV3 with far less compute. The race world removes exactly the
-  conditions in which A could win. It also removes three things END-FIT needs:
-  learned perception, a sense added later, and words grounded in what he sees.
+A related point: `GAMMA = 0.995` (`pilot_b.py:148`) is a horizon of 200
+decisions, about 40 s. That works today only because `dr100-eat` pays +100 at
+the moment of eating. Basal drain alone empties him in 3,000 decisions
+(`drives.py:66`), and sleep and temperature (`needs.py`) run on hours. Nothing
+in the seated learner can value those needs.
 
 ## 2. Is the first job the right job?
 
-Partly. Stage 1 (reproduce, then judge) is what a strong group does. But a strong
-group would not spend a quarter-year of GPU confirming a prediction its own
-prereg already writes down. They would let B's 21 CPU lives finish: they are
-cheap and set a floor. They would hold A's 1M arm. With the GPU saved they would
-answer two questions first:
+Partly. Check 2 (B without handed kinds) is exactly right. The `bins16`/kind
+eye hands him "this is food", and a learner beating the hand forager (33.1 vs
+29.4) shows the ceiling was never a ceiling. But the race world itself is
+wrong for choosing a brain. It has one need (food_floor_only, energy), an
+immediate +100 meal reward, full visibility of labelled kinds, a rover with 8
+actions, and a buffer the size of the whole life. Model-free SAC is known to
+win in exactly that setting, and the prereg says so (B ≥ A predicted). A strong
+group would not spend 250–430 GPU-h, two to three months of quota, to confirm
+a predicted tie on a task Jack has already outgrown. They would (a) finish
+check 2, (b) add a bounded memory and a second need to the race world, and
+only then (c) price A, on a world where planning and memory could actually
+matter.
 
-1. Does anything eat when the eye is not handed the answer? Use `row128` with
-   `paint="geom"`, or the kind channels kept away from the policy.
-2. Does the dark-eye memory condition separate the brains at all?
+## 3. Three experiments
 
-A brain choice made on a pre-segmented 80-float input has to be made again the
-day his eye becomes real.
+**E1 — bounded-buffer keep (stationary).** S2-B unchanged except
+`buffer_size` = 100k, 1M decisions, 3 seeds (3001–3003). The existing 1M-buffer
+runs serve as the arm it is compared with. Cost: 3 × 1M = 3M decisions ≈ 30
+kernel-h at 28/s (about 47 at the 15.6 h/unit price). Prediction: late meals
+stay near 30 but dip after each reset. In a stationary world, recent data from
+a competent forager is enough to relearn from. If it holds, K1 stands for
+stationary worlds only. If it falls, K1 is not a keep, and END-FIT row 2 is
+reopened.
 
-## 3. Three experiments I would run next
+**E2 — the swap test (non-stationary, the real question).** Same world, but
+at 300k the kind paint swaps which kind is food, and at 600k it swaps back.
+Arms: K1 + 100k buffer; K1 + 1M buffer; no resets + 100k; continual backprop
+(Dohare 2024) or L2-init (Kumar 2023) + 100k, with no resets. Read meals in
+the first 20k decisions after the swap back (savings). Cost: 4 arms × 3
+seeds × 900k ≈ 107 kernel-h, about a third of A's GPU price, all on free CPU.
+Prediction: K1 + 100k shows no savings at the swap back (it relearns from
+nothing), the 1M arm does, and the unit-level methods sit between them. The
+winner becomes the keep for stage 3. This is T5.03 / LF.06 in miniature,
+run before they are built on top of the keep.
 
-**E1 — Find the real ceiling (about 3 CPU-hours).** Write a privileged planner
-that knows the true food positions and walks the shortest path, using the same
-body and motor. Run 3 seeds × 100k decisions. *Prediction:* ≤ 4.5 meals per 1k.
-B's 3.40 would then be within about 25% of the ceiling.
-*If so:* the race's primary measure is saturated. Write that down and drop A's
-1M arm, or rescope it.
-*If the ceiling is ≥ 2× B:* the task has headroom and the race can stand as
-priced.
-
-**E2 — B without handed labels (3 seeds × 1M = 3M decisions, about 30 CPU-hours,
-3 kernels in parallel).** Run S2-B with `eye="row128"` and `paint="geom"`, which
-gives raw distance plus texture per ray. Keep the F-blind floor. *Prediction:* B
-falls toward blind (≤ 2× the 9.09 floor) on at least 2 of 3 seeds.
-*If it falls:* perception is the open problem. A's 300k pilot on the same eye
-(5.6–6.2 T4-h a life, already priced) becomes the race that can show a
-difference.
-*If B still eats:* the kind labels were not needed, so the race result
-generalises further than I think, and finding 1 is weaker.
-
-**E3 — Teacher-only labels (3 seeds × 1M, about 30 CPU-hours).** Asymmetric
-actor-critic: the critic gets the `bins16` kind channels and the actor gets only
-`row128`/geom. *Prediction:* it eats between E2 and S2-B. This keeps rule 2: the
-labels stand around him as a teacher and are never inside him.
-*If it works:* the handed eye can leave his body without losing the meals, and
-the world becomes the teacher the philosophy asks for.
+**E3 — a second need in the race world.** Add a drink event: a second floor
+kind that refills a second need (needs.py's `w` already exists as a
+substrate; `jack_env` says no drinking event exists). Run S2-B at γ 0.995 and
+γ 0.999, 3 seeds × 1M. Cost: one build day plus ≈ 60 kernel-h. Prediction: at
+0.995 B over-serves whichever need pays sooner and dies of the other more
+often than its single-need run. 0.999 does better but learns slower. If B
+handles two needs, the current race world is fair; if not, A's race should be
+run there, where a world model's longer horizon is what is being tested.
 
 ## 4. What the field already knows that this code ignores
 
-- **Asymmetric actor-critic / privileged teacher** (Pinto et al. 2017, arXiv
-  1710.06542; "Learning by Cheating", Chen et al. 2019). Privileged state trains
-  the critic or a teacher, and the deployed policy sees only raw senses. This is
-  rule 2 in algorithm form. Today the privileged labels sit inside his eye
-  instead.
-- **Self-supervised auxiliary losses for learned perception in model-free RL**:
-  SPR (Schwarzer et al. 2021), CURL (Laskin et al. 2020), and MR.Q's
-  model-based representation with a model-free head (2501.16142). This is a
-  third arm between A and B, priced like B. On the record it is the strongest
-  general continuous-control method.
-- **Craftax / Crafter** (Matthews et al. 2024; Hafner 2021) are the field's
-  standard needs-and-survival worlds with long chains: food, water, sleep,
-  crafting. Published A and B numbers exist there, on a CPU-runnable JAX
-  simulator. A brain choice read across those achievements would cover the
-  "chains with a late payoff" END-FIT row, which the eating race does not touch.
-- The living stack still discounts at `survival.py:63` GAMMA 0.95 (about 20
-  decisions). The tree → fire chain needs hundreds. This is noted for stage 3,
-  so the old LF.04 numbers are not carried forward as evidence about him.
+- **Replay that keeps a lifetime within bounded memory:** reservoir and
+  distribution-matching replay (Isele & Cosgun 2018, AAAI); CLEAR (Rolnick et
+  al. 2019, NeurIPS), which mixes old replay with behaviour cloning of its own
+  past policy. Both are cited for A (§31 A-M1) but never applied to the seated
+  B.
+- **Plasticity without wiping:** continual backprop (Dohare et al., Nature
+  2024), Shrink & Perturb (Ash & Adams 2020), L2-init (Kumar et al. 2023).
+  Each keeps the skill in the weights instead of relearning from a replay
+  that must be kept forever. They are cited in PRIORS §6 but never raced
+  against K1.
+- **Homeostatic RL across many needs:** Keramati & Gutkin 2014 (eLife) and
+  Yoshida et al. 2024 (Neural Networks), whose agent integrates several
+  needs from a drive-reduction reward alone, with no eat bonus. Here the
+  `dr100-eat` +100 is a hand-shaped meal bonus that will not carry over to
+  sleep or warmth.
+- **Crafter (Hafner 2021):** food, water, sleep and health in one world, with
+  published DreamerV3 and model-free numbers. It is an outside known answer
+  for multi-need survival that would cost no GPU here.
 
 ## 5. What they are doing right
 
-Controls that must fail (blind twin, shuffled bins, never-trains twin), rules
-frozen before the data, and reproducing published numbers before trusting a
-learner. This is rarer and more valuable than any architecture choice, and it
-is why the numbers above can be trusted enough to argue from.
+Rules are frozen before any data, every claim has a twin that must fail, and
+a failure is diagnosed in numbers (LF_04_FAIL.md is exemplary). The Director
+caught the handed-kinds problem on their own and re-ordered the work before
+spending A's quota. That is the right reflex; this note asks the same
+question of the buffer.
