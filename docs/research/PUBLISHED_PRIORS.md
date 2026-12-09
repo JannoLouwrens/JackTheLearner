@@ -391,6 +391,8 @@ Long form: `/data/jack-research/sec9r_{A,B,C}/notes.md`, `sec9r_main.md`; the 11
 
 ## 10. The Mac mini M6: expected speeds, the software path, and the first day (2026-11-15; serves the decisive test in PLAN, order J5, and the move to the Mac)
 
+**RE-CHECK IN PROGRESS (2026-12-09, researcher slot):** ruling 113 removed the Mac; this section is being re-pointed at what it still serves — END-FIT row 3 ("trained here, handed over, still learning on a person's own computer", untested for both brains, CHAMPIONS.md) and OUTSIDER 12-09 (K1 credited on a whole-life replay). Notes: `/data/jack-research/sec10r_*`.
+
 Long form: `/data/jack-research/reports/Mac mini M6 speed for Jack.md`. No MuJoCo, SAC or Dreamer timing exists for any M6; all workload numbers are scaled **(inf)**.
 
 **Already known**
