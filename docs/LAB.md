@@ -126,3 +126,16 @@ Folded 2026-11-12 23:40 (was 20 KB): full text of every entry is in git
   which confirms the cost is a stale policy, not an overfit critic (SPEQ's
   fix answers a different failure). → stage-3 candidate beside bet 2
   (INBOX). Pendulum only. Philosophy 3, 4, 7.
+
+- 12-09 · **The world's true ceiling — a told forager that cannot get stuck**
+  (World / Curriculum seat, VACANT; PLAN "His world" right column: entry
+  settings; J49 E1's read `708952b4`). **Bet:** E1's "saturated" (told planner
+  3.067/1k vs B 3.40) is a planner pinned on obstacles, not the world's supply:
+  instrumented replay of E1's seed 4302 — life 5 had food ready 100 % of 2,680
+  decisions at 3.1 m and moved 0.007 m per 100 decisions; lives 2/1 moved
+  0.001 / 0.026. **Arm:** E1's planner byte-for-byte + an escape (no progress
+  over 10 decisions → random heading 15 decisions; 3 escapes on one target →
+  skip it 200 decisions). Same world, seeds 4301–4303 × 100k, same ruler
+  (obj0+obj1 per 1k). **Kill, set before the run:** per_1k < 6.80 (2 × B) →
+  saturation STANDS, E1 confirmed by a stronger ceiling. ≥ 6.80 → the race
+  has headroom; INBOX. Prior: none to cite — a world-specific ceiling.
