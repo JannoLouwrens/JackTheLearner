@@ -118,7 +118,7 @@ deleting its scratch dir (S33), not Jack.
 branches: PASS → state line, ROADMAP M1 status "MET, current"; done. · FAIL → INBOX first line; M1 reopens and outranks everything: diff what `cfb49f25` (`terminal_obs` "dying") changed for the learner in the loop, say which clause failed on which seed; no line moves (ruling 114). · ERROR again → the log's last 30 lines to INBOX; if the scratch dir vanished again, relaunch ONCE just after the reaper's next pass (16:13Z) with a file touched in the dir first.
 serves: M1 (one whole life) · philosophy 4 (a certificate re-earned, not quoted).
 **done when:** a current `LF.03` row is in the ledger and M1's status says what it read.
-state: 12-09 12:25 (JACK) relaunched after the reaper ERROR; harvest pending.
+state: 12-09 13:55 (JACK) DONE `d463d0c1` — LF.03 PASS attempt 5 (2276 s, seeds 0–2, 5 deaths each, meals 1/2/2; statue/frozen/wiped controls fail as required). ROADMAP M1 "MET, current".
 
 ### J49 — Is the race's task already solved? Two checks on idle seats BEFORE brain A's 250+ GPU-hours
 part: His brain + Eye · stage: 2 · step: 1 → 4 (a prior for the race itself; names no brain) · prior: `docs/OUTSIDER.md` §1, §3 (E1, E2); `stage2_a_vs_b.md` l. 12, l. 104; §8
@@ -149,9 +149,10 @@ life length, beside B's 3.40 / 33.11. Read each ONCE.
 branches: E1 ceiling < 2 × B → write "the bins16 primary is saturated" into `STAGE2_PREDICTION.md`; ≥ 2 × → "headroom", the race stands as priced. · E2 falls → perception is the open problem: INBOX first line; A's arm on bins16 stays unstamped and the next sitting orders the race drafted on this eye. · E2 eats → the labels were not what fed him; the sitting stamps A as ruling 187 wrote it. · neither clear (1 of 3 each way) → say so; no extension without a sitting. · no world-stable unlabelled eye exists as an option → that IS the finding: INBOX, with what `jack_env.py` option would make one (default byte-equal); build it only if < 1 slot.
 serves: M3 (a brain chosen on a task that can tell brains apart) · philosophy 3 (nothing assumed), 6 (free GPU spent where it can decide something), 7 (END-FIT: learned perception).
 **done when:** both reads are written in `STAGE2_PREDICTION.md` and INBOX carries one line for the sitting.
-state: 12-09 13:26 (JACK) E2 DRAFTED `docs/research/prereg/e2_unlabelled_eye.md` (`83454965`): per-geom paint is NOT world-stable (j24_class_probe 23/23) → stop kept; eye chosen = row128 body + NEW `paint="name"` (texture keyed on geom name; one number a ray, no kind channel).
-state: BUILT (`cef5cc51`): obj0/1/2 = .784/.150/.114 in all 8 worlds (ngeom 36–41), nearest non-food look ≥ .021 away; geom-paint control moves; test_jack_env_name_paint ALL PASS, test_jack_env_paint PASS (default byte-equal).
-state: Not frozen, nothing launched. Next: add a `j24_launch` variant `e2` (S2-B + F-blind on row128/name, seeds 3101–3103, max_segments 4) with a dry-print; ONE timing cell < 1 kernel-h (obs 80→256 wide); then write the freeze line + INBOX; launch 3 units. E1 (privileged planner, box) unstarted.
+state: 12-09 13:26 (JACK) eye chosen + built: row128 body + `paint="name"` (`cef5cc51`); per-geom paint not world-stable → stop kept. Draft prereg `e2_unlabelled_eye.md`.
+state: 12-09 13:55 `e2` variant ADDED (pilot_b2.PILOT_E2_ARMS, jc.E2_ONLY, e2_pack: 3 units = seed + blind twin, 1M, max_segments 4, timing cells E2-B/E2-F-blind on 971); refuses at HEAD (prereg DRAFT). Obs 298 wide (S2-B 122).
+state: FOUND: jack_env `eye_blackout` is bins16-only → E2 drops the dark-eye condition (prereg deviation 1b). NOT done: `export_s2` still only accepts tags s2/s2m (add "e2"); blind twin on row128 not yet checked zero; no test for the variant.
+state: Next: (a) let export_s2 take tag e2 + a test that set_variant('e2') packs 3 units and E2-F-blind's vision block is zero; (b) push, ONE timing cell (`--variant e2 timing`, < 1 kernel-h); (c) freeze line + INBOX; launch 3 units. E1 unstarted.
 
 ### J48 — B-mem, the race's memory control: STAMPED today — seat its units
 part: His brain (B-mem) + Memory · stage: 2 · step: 4 · prior: §6, §5 (b); B-7c, B-7d REPRODUCE (−171.69 in Ni 2023's −190.9…−154.5, twin −1490); freeze sheet S7, S12–S17, S22–S23, block (f); rulings 188, 198

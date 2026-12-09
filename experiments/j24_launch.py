@@ -105,6 +105,15 @@ VARIANTS = {
     # round's spec in rounds/r2/ — it does not exist there until the freeze moves
     # it (forge: the commit IS the freeze) and its status must begin "FROZEN",
     # so every job refuses before then.
+    # J49 E2 DRAFT (prereg/e2_unlabelled_eye.md): E2-B + its blind twin E2-F-blind
+    # on seeds 3101-3103, one seed + its twin a unit (3 units), 1M, max_segments 4.
+    # Timing (rulings 86, 99): one unit's shape on timing seed 971 (no probe seed).
+    # Every job refuses until the prereg's STATUS line reads FROZEN.
+    "e2": {"prereg": "docs/research/prereg/e2_unlabelled_eye.md", "arms": jc.E2_ONLY,
+           "out": Path("/data/jack-logs/e2/chains"), "tag": "e2",
+           "timing": Path("/data/jack-logs/e2/timing_kernel.json"),
+           "timing_cells": (("E2-B", 971), ("E2-F-blind", 971)),
+           "max_segments": 4},
     "r2": {"prereg": "experiments/forge/rounds/r2/spec.json", "arms": jc.R2_ONLY,
            "out": Path("/data/jack-logs/forge/r2/chains"), "tag": "r2",
            "timing": Path("/data/jack-logs/pilot_b20/timing_kernel.json")},
@@ -158,6 +167,12 @@ def s2_pack() -> dict:
     flat = ([("S2-B", s) for s in S2_SEEDS]
             + [("S2-F-blind", s) for s in S2_FLOOR_SEEDS])
     return {i // 3 + 1: flat[i:i + 3] for i in range(0, len(flat), 3)}
+
+
+def e2_pack() -> dict:
+    """{unit: [(arm, seed), ...]} — J49 E2: seed 3101+i and its blind twin, a unit -> 3 units."""
+    from experiments.pilot_b2 import E2_SEEDS
+    return {i + 1: [("E2-B", s), ("E2-F-blind", s)] for i, s in enumerate(E2_SEEDS)}
 
 
 def s2m_pack() -> dict:
@@ -222,6 +237,10 @@ def set_variant(name: str) -> None:
     elif name == "r2":
         from experiments.pilot_b2 import R2_T
         PACK, RUN_T = r2_pack(), R2_T
+        SEEDS = tuple(sorted(PACK))
+    elif name == "e2":
+        from experiments.pilot_b2 import E2_T
+        PACK, RUN_T = e2_pack(), E2_T
         SEEDS = tuple(sorted(PACK))
     elif name == "memfloor":
         from experiments.pilot_b2 import MF_SEEDS, MF_T

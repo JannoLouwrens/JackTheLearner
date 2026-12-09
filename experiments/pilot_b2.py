@@ -668,6 +668,21 @@ S2_FLOOR_SEEDS = tuple(range(3001, 3006))
 PILOT_S2_ARMS["S2-F-blind"] = dict(PILOT_B20_ARMS["B20-bins16-blind"],
                                    eye_blackout=[MF_BLACKOUT[0], list(MF_BLACKOUT[1])])
 
+# ---- J49 E2 DRAFT (prereg/e2_unlabelled_eye.md, NOT frozen; ruling 199) ------
+# S2-B and its blind twin EXACTLY, with ONE change: the eye is row128 on the
+# name paint (texture keyed on geom name — world-stable, no kind channel)
+# instead of bins16 on the kind paint. Seeds 3101-3103, 1M. SEPARATE dict;
+# every dict above byte-identical. Nothing launches it until the prereg is frozen.
+E2_T = 1_000_000
+E2_SEEDS = (3101, 3102, 3103)
+# Deviation 2 (found 12-09 at build): jack_env's eye_blackout is bins16-only
+# (ValueError on row128), so E2 drops the race's dark-eye condition; E2's bar
+# reads against its OWN blind twin in the same no-blackout world.
+PILOT_E2_ARMS = {"E2-" + a[3:]: {**{k: v for k, v in PILOT_S2_ARMS[a].items()
+                                    if k != "eye_blackout"},
+                                 "eye": "row128", "paint": "name"}
+                 for a in ("S2-B", "S2-F-blind")}
+
 # ---- J43 forge r2 DRAFT (experiments/forge/drafts/r2_spec.json, NOT frozen) --
 # Rung S: J32's sighted cell (B20-bins16: bins16 eye, kind paint, ent_coef auto,
 # terminal_obs "dying"; ruling 171) cut to 300k, with K1's resets 50k..250k as
@@ -706,7 +721,7 @@ def r2_cells() -> list:
 def arm_cfg(arm: str) -> dict:
     for d in (PILOT_ARMS, E2C_ARMS, E2C_AUTO_ARMS, J17_ARMS, J17_HUNT_ARMS, J24_ARMS,
               J24K1_ARMS, PILOT_B20_ARMS, PILOT_MF_ARMS, PILOT_ER_ARMS,
-              PILOT_S2_ARMS, PILOT_R2_ARMS):
+              PILOT_S2_ARMS, PILOT_R2_ARMS, PILOT_E2_ARMS):
         if arm in d:
             return d[arm]
     raise KeyError(arm)

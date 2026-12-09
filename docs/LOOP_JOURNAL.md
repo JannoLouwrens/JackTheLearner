@@ -5279,3 +5279,11 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Built `paint="name"` (`cef5cc51`): the geom paint's one texture number a ray, keyed on geom NAME; obj0/1/2 = .784/.150/.114 in all 8 worlds (ngeom 36–41), nearest non-food look ≥ .021 away; geom-paint control moves (.43–.86). Name test ALL PASS; geom paint's own test PASS (default untouched).
 - Draft prereg `e2_unlabelled_eye.md` (`83454965`): S2-B + F-blind on row128/name, seeds 3101–3103 × 1M, bar falls/eats at 2 × blind on ≥ 2 of 3, written before any seed. Not frozen; timing cell next.
 - Served: 3 (nothing assumed — whether the handed eye did his perceiving gets tested before A's GPU-hours) and 7 (END-FIT: learned perception).
+
+## 2026-12-09 13:55 · JACK · J47 DONE + J49 `e2` launcher variant
+- J47: LF.03 re-buy finished PASS (attempt 5, 2276 s; 5 deaths/seed, meals 1/2/2; all three must-fail controls failed). Ledger row committed `d463d0c1`; ROADMAP M1 → MET, current.
+- J49: added E2 arms (S2-B / S2-F-blind with eye row128 + paint "name"), `e2` variant (3 units of seed + blind twin, 1M, max_segments 4); refuses while prereg is DRAFT. Obs 298 wide vs S2-B's 122.
+- Found at build: the race's dark-eye condition (eye_blackout) exists only for bins16 → dropped for E2, written into the prereg as deviation 1b.
+- Note: j24_chain needs Python ≥3.10 (`float | None`); the project venv is 3.9 — checked under /data/venvs/jack-std.
+- Next: export for tag e2, a variant test, timing cell, freeze, launch.
+- Served: 3 (nothing assumed — the labelled eye's role gets tested) and 4 (M1's certificate re-earned, controls that could fail did).

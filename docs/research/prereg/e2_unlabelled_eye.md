@@ -89,5 +89,9 @@ Per run: late meals a life (lives starting ≥ 500k), S1's window.
 ## Settings that differ from S2-B as raced
 
 1. eye `bins16`/`kind` → `row128`/`name` (the point of the probe).
+1b. no `eye_blackout` (found 12-09 building the `e2` launcher variant: jack_env
+   raises "eye_blackout is built for eye='bins16' only"). The race's dark-eye
+   condition (ρ 1/500) is dropped for both E2 arms; the bar reads E2-B against
+   its own blind twin in the same world, so the comparison stays paired.
 2. Seeds 3101–3103 (fresh) instead of 3001–3021.
 3. n = 3, not 21 (a probe, ruling 199).

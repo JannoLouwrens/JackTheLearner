@@ -56,7 +56,11 @@ S2_ONLY = ("S2-B", "S2-F-blind")
 # save/load; P2's life-reset callback re-derives its next mark from the carried
 # model's param_resets, which the carry stores and checks (life_resets_at).
 R2_ONLY = ("R2-BK1", "R2-BK1-lr0", "R2-P0", "R2-P2", "R2-P6", "R2-C5")
-CARRIED_ARMS = J24_ONLY + J24K1_ONLY + B20_ONLY + MF_ONLY + ER_ONLY + S2_ONLY + R2_ONLY
+# J49 E2 DRAFT (prereg/e2_unlabelled_eye.md, NOT frozen): S2-B and its blind
+# twin on row128/name paint (pilot_b2.PILOT_E2_ARMS); same MF carry path.
+E2_ONLY = ("E2-B", "E2-F-blind")
+CARRIED_ARMS = (J24_ONLY + J24K1_ONLY + B20_ONLY + MF_ONLY + ER_ONLY + S2_ONLY + R2_ONLY
+                + E2_ONLY)
 MF_FILE = "memfloor.pkl"
 ER_FILE = "racecount.json"
 ER_WINDOW = 50_000                # beside-table window (prereg "Beside")
@@ -219,7 +223,8 @@ def er_cell(rec: dict) -> dict:
 
 
 S2_READER_ARM = {"S2-B": "B", "S2-F-blind": "F-blind",   # chain arm -> stage2_read arm
-                 "S2-Bmem": "B-mem"}                     # s2_mem.run_mem_cell_carried
+                 "S2-Bmem": "B-mem",                     # s2_mem.run_mem_cell_carried
+                 "E2-B": "B", "E2-F-blind": "F-blind"}   # J49 E2: same reader contract
 S2_LATE_FROM = 500_000
 S2_WINDOW = 50_000
 
