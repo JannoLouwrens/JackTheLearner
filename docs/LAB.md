@@ -63,22 +63,11 @@ Folded 2026-11-12 23:40 (was 20 KB): full text of every entry is in git
   BY ITS RULE: live 73, yoked 57 — on the kind paint both sit on the regrow
   ceiling, so the twin did not fail (ruling 134 asks for a ruler that can).
 
-- 12-02 · **A ruler that can fail on the kind eye** (Vision encoder; ruling
-  134/140, ORDERS "the lab's next unit"; `kind_ruler.py`, rule frozen and
-  pushed `6e9b2155` before the run). Bet: decisions from first meal to
-  fifth separates a namer that KNOWS food (`told`) from guess-and-cross-off
-  (`yoked`). Kill: told not faster on 6 of 8 worlds and 1.5x by median.
-  Prior: own_kind's ceiling; no published forager is judged on time to
-  re-find a class after one meal (§26/§28). **Dev found the plain measure
-  dead**: on 1101 all six arms ate every 251 decisions (T5 1003 each) —
-  parked on the item, eating its regrowth. Fix: RELOCATE after every meal
-  (forced respawn, food re-laid). **CAN FAIL**, 8 fresh worlds 3101-3108:
-  told median **630** (7 of 8 reached), yoked / its no-unlearning twin /
-  babble censored 8 of 8. Beside: his own mouth's table median 805 (equals
-  told on 4, lost 3 — one wall named first never recovered); without
-  unlearning 1,627. Caveat: yoked's imprints were 0 of 10 on food here, an
-  easy twin — the race adds a random-lit-kind twin. Ruler EXISTS → INBOX.
-  END-FIT 2. Philosophy 3, 4, 5.
+- 12-02 · **A ruler that can fail on the kind eye** (Vision encoder; `kind_ruler.py`,
+  long form in git at `ed40a855`) · ALIVE → INBOX: decisions from first meal to
+  fifth, RELOCATE after every meal; 8 fresh worlds 3101–3108: told median
+  **630** (7 of 8), yoked / no-unlearning / babble censored 8 of 8; his own
+  table 805. Caveat: yoked imprints 0 of 10 on food (easy twin). Philosophy 3–5.
 
 - 11-26 · forge pool: scout N2 entered as **K9** (resets with the critic's
   layer norm off) + its control **C4**, round 2 only (ruling 129); pool ok 18.
@@ -136,6 +125,15 @@ Folded 2026-11-12 23:40 (was 20 KB): full text of every entry is in git
   0.001 / 0.026. **Arm:** E1's planner byte-for-byte + an escape (no progress
   over 10 decisions → random heading 15 decisions; 3 escapes on one target →
   skip it 200 decisions). Same world, seeds 4301–4303 × 100k, same ruler
-  (obj0+obj1 per 1k). **Kill, set before the run:** per_1k < 6.80 (2 × B) →
-  saturation STANDS, E1 confirmed by a stronger ceiling. ≥ 6.80 → the race
-  has headroom; INBOX. Prior: none to cite — a world-specific ceiling.
+  (obj0+obj1 per 1k). **Kill, set before the run (`ed40a855`):** per_1k < 6.80
+  (2 × B) → saturation STANDS. Prior: none to cite — a world-specific ceiling.
+  **READ ONCE 23:32Z** (`e1b_unstuck_ceiling.py`, `/data/jack-logs/lab/
+  e1b_unstuck/`): **5.51 / 1k** (5.82 / 5.79 / 4.92; 1.62 × B, 1.80 × E1) →
+  **DEAD by its kill: saturation STANDS** (now on a stronger ceiling). But the
+  stuck planner was the whole of E1's dying: unstuck, the told forager lived
+  **100,000 decisions on 3 of 3 seeds, 0 deaths** (E1: 27 lives, all energy),
+  ~947 escapes a seed. So §9's "it starves" and "eating is supply-limited, a
+  life cannot be kept" are wrong: the world feeds a forager that can move;
+  at the race's ~8.6k-decision life it is ≈ 47 meals vs B's 33.11 (1.4 ×).
+  Escape is crude, so 5.51 is still a lower bound; not re-run to pass a bar.
+  → INBOX (correct §9's limits line). END-FIT 4–5. Philosophy 3, 4.
