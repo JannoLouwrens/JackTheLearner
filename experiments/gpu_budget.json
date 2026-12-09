@@ -2032,6 +2032,12 @@
       "ok": true,
       "week": "2026-W49"
     },
+    "jannolouwrens/jack-ladder-1796837936": {
+      "backend": "kaggle",
+      "hours": 0.0,
+      "ok": false,
+      "week": "2026-W49"
+    },
     "jannolouwrens/jack-tpu-1795187561": {
       "backend": "kaggle-tpu",
       "hours": 0.0,
@@ -2667,11 +2673,22 @@
       "hours": 2.7176,
       "ok": true,
       "week": "2026-W49"
+    },
+    "ladder-1796837939": {
+      "backend": "colab",
+      "hours": 0.0105,
+      "ok": false,
+      "week": "2026-W49"
     }
   },
   "full_weeks": {
     "2026-W48:kaggle": {
       "at": "2026-12-04T20:16:35",
+      "closed_by": "kaggle",
+      "said": "push failed: Warning: Looks like you're using an outdated `kaggle` version (installed: 2.2.4), please consider upgrading to the latest version (2.2.5) Kernel push error: Maximum weekly GPU quota of 30"
+    },
+    "2026-W49:kaggle": {
+      "at": "2026-12-09T17:38:59",
       "closed_by": "kaggle",
       "said": "push failed: Warning: Looks like you're using an outdated `kaggle` version (installed: 2.2.4), please consider upgrading to the latest version (2.2.5) Kernel push error: Maximum weekly GPU quota of 30"
     }
@@ -3100,6 +3117,7 @@
     },
     "2026-W49": {
       "colab": 2.7176,
+      "colab_failed": 0.0105,
       "kaggle": 24.8728,
       "kaggle_failed": 0.0
     }
