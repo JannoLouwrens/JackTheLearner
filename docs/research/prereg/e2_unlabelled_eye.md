@@ -1,9 +1,11 @@
 # Pre-registration — E2: brain B on an eye NOT handed kinds (ORDERS J49, ruling 199) — DRAFT
 
 **STATUS: DRAFT 2026-12-09 13:35 UTC (JACK worker). NOT frozen. No seed of any
-arm has run on it. The eye it names (`paint="name"`) is NOT BUILT yet — see
-"The eye" — so nothing below can launch until it is built, its proof test
-passes, and a timing cell has priced it (rulings 86, 99).**
+arm has run on it. The eye it names (`paint="name"`) is BUILT 12-09 13:26 —
+`experiments/tests/test_jack_env_name_paint.py` ALL PASS, the geom paint's own
+test `test_jack_env_paint` still PASS (default untouched). Nothing launches
+until a timing cell has priced it (rulings 86, 99) and the worker's freeze
+line (rulings 127(c), 135) is written above this one.**
 
 ## The question
 
@@ -34,7 +36,7 @@ it would fail for the reason ruling 111 already diagnosed (a world that is
 re-painted every life), not because labels were missing — the probe could not
 tell "perception is the open problem" from "the paint lies". So the stop stays.
 
-## The eye (CHOSEN, not built): `eye="row128"`, `eye_frame="body"`, `paint="name"`
+## The eye (CHOSEN, built): `eye="row128"`, `eye_frame="body"`, `paint="name"`
 
 Per ray: `[distance / 8 m, texture]`, 128 body-frame azimuths, 256 wide — the
 geom paint's shape exactly. The only change: texture is keyed on the geom's
@@ -45,17 +47,19 @@ their id's value as today). The noise panel keeps its noise, draw for draw.
   floor foods) look the same in every world; so do `wall0..3`, `pool_water`,
   the ramp and each stair.
 - **Not kind-coded:** one number per ray, no channel per kind, no bins; food
-  is two arbitrary values among ~35, as near some obstacle's as chance makes
+  is three arbitrary values among ~35, as near some obstacle's as chance makes
   them. Nothing says which look feeds him; he must learn that, and learn
   where it is from 128 raw rays — what `bins16` did for him.
 - Default `paint="geom"` stays byte-equal. Proof test to write:
   `test_jack_env_paint.py` — (a) `obj0`'s texture equal across ≥ 5 worlds of
   different geom count; (b) geom paint unchanged byte for byte; (c) control
   that must fail: the same check on `paint="geom"` finds `obj0` moving.
-- Pre-check before freezing: print the two food values and the nearest
-  non-food value; if a food's value is within 0.01 of a non-food geom a ray
-  can hit, say so here (it is still "his world's look", but the reader must
-  know).
+- Pre-check (READ 12-09, the test's printout, 8 worlds, ngeom 36–41): the
+  pilot world's floor foods are obj0, obj1 and the dial's obj2. Name paint:
+  obj0 0.7840, obj1 0.1501, obj2 0.1137 in EVERY world; nearest non-food look
+  a ray can hit is 0.0212 / 0.0351 / 0.0715 away (none within 0.01). Geom
+  paint, same worlds: obj0 moves 0.43 / 0.49 / 0.80 / 0.86 (the control fails
+  as it must). Three foods, three different looks: no shared "food" value.
 
 ## Arms, seeds, size
 

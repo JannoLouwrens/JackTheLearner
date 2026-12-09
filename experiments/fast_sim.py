@@ -209,7 +209,7 @@ def _row_vision(self) -> np.ndarray:
 KINDS = ("food", "water", "obstacle", "wall", "panel")
 N_KINDS = len(KINDS)
 KIND_WALLS = ("wall0", "wall1", "wall2", "wall3")
-PAINTS = ("geom", "kind")
+PAINTS = ("geom", "kind", "name")
 
 
 def kind_table(w, floor_foods) -> np.ndarray:
@@ -242,6 +242,32 @@ def apply_kind_paint(w) -> None:
 
 def set_kind_table(w, floor_foods) -> None:
     w._kind_of = kind_table(w, floor_foods)
+
+
+# ── J49 (E2, ruling 199): paint="name" — the per-geom look, keyed on NAME
+# The geom paint's texture is a hash of the geom's ID, so the same object
+# looks different whenever the world's geom count moves (j24_class_probe,
+# 23/23). paint="name" keeps ONE number per ray and changes only the key:
+# a named geom's texture is 0.1 + 0.8 * (crc32(name) % 10**6) / 10**6, so
+# obj0, obj1, wall0..3, pool_water, the ramp and each stair look the same in
+# every world. No channel per kind, nothing says which look feeds him. An
+# unnamed geom keeps its id value (as today). The noise panel keeps its noise,
+# draw for draw (its texture is overwritten per look, as before).
+def name_texture(w) -> np.ndarray:
+    import mujoco
+    import zlib
+    m = w.model
+    tex = ((np.arange(m.ngeom) * 0.37) % 0.8) + 0.1
+    for g in range(m.ngeom):
+        name = mujoco.mj_id2name(m, mujoco.mjtObj.mjOBJ_GEOM, g)
+        if name:
+            tex[g] = 0.1 + 0.8 * (zlib.crc32(name.encode()) % 10**6) / 10**6
+    return tex
+
+
+def apply_name_paint(w) -> None:
+    """Re-key this W0's texture table on geom names (any eye)."""
+    w._tex = name_texture(w)
 
 
 # ── J24 (1): eye="bins16" — closeness bins per kind, from the kind-painted

@@ -294,6 +294,12 @@ experiments/tests/test_jack_env_options.py). Ours beside theirs:
                          the body, the world and its random streams are the
                          geom paint's exactly.
                          Proof: experiments/tests/test_jack_env_paint.py.
+                         "name" (J49, ruling 199; any eye): the geom paint's
+                         one texture number per ray, keyed on the geom's
+                         NAME, not its id (fast_sim.name_texture): obj0,
+                         obj1, walls, water look the same in every world;
+                         no kind channel. Vision width as the geom paint's.
+                         Proof: experiments/tests/test_jack_env_name_paint.py.
   eye_blackout=None     J34, ruling 144 (prereg/stage2_a_vs_b.md "The form").
                          None = today: nothing drawn, nothing touched.
                          (rho, (D, ...)): eye="bins16" only. At each step a
@@ -446,7 +452,7 @@ REWARDS = ("homeo-dr", "dr100-eat", "dr100-eat-pos")
 TERMINAL_OBS = ("reborn", "dying")
 INTEGRATORS = ("shipped", "implicitfast")  # J6(4); shipped = RK4
 EYES = ("rays16", "row128", "bins16")       # J12 (1); rays16 = today's eye
-PAINTS = ("geom", "kind")                   # J24 (0), ruling 111; geom = today
+PAINTS = ("geom", "kind", "name")           # J24 (0), ruling 111; J49 name; geom = today
 EYE_FRAMES = ("world", "body")              # J12 (0), ruling 38; world = today
 MOTOR_FRAMES = ("world", "body")            # J12 (2); world = today
 FLOOR_FOODS = ("obj0", "obj1")
@@ -716,6 +722,10 @@ class JackEnv(gym.Env):
             if self.eye == "bins16":
                 from experiments.fast_sim import apply_bins16
                 apply_bins16(self.w)
+        if self.paint == "name":
+            # J49 (E2): texture keyed on geom name, any eye; before any look
+            from experiments.fast_sim import apply_name_paint
+            apply_name_paint(self.w)
         if self.eye_frame == "body":
             from experiments.fast_sim import apply_body_frame_eye
             apply_body_frame_eye(self.w)
