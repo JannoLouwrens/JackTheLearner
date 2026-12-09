@@ -1,0 +1,89 @@
+# Pre-registration — E2: brain B on an eye NOT handed kinds (ORDERS J49, ruling 199) — DRAFT
+
+**STATUS: DRAFT 2026-12-09 13:35 UTC (JACK worker). NOT frozen. No seed of any
+arm has run on it. The eye it names (`paint="name"`) is NOT BUILT yet — see
+"The eye" — so nothing below can launch until it is built, its proof test
+passes, and a timing cell has priced it (rulings 86, 99).**
+
+## The question
+
+S2-B ate 33.11 late meals a life on seeds 3001–3010 (10/10 over θ_late 15.77),
+above the hand forager's 29.4 on the same eye. That eye is `bins16` on the kind
+paint: per bearing, "how close is the nearest FOOD", already computed. Does a
+plain learner still eat in the same world when the eye does NOT hand him kinds —
+when he must learn for himself which look feeds him and where it is?
+
+## What the record and our rows already say
+
+- Published (`docs/OUTSIDER.md` @ `e08f48c3` §3 E2; PUBLISHED_PRIORS §28): 0 of
+  12 published foragers were given a per-object code that is re-dealt each
+  episode; every one gets a CLASS or an appearance that is the same in every
+  episode. Where look→meaning is re-drawn per episode, only agents with memory
+  have learned it.
+- Ours: ruling 111 / `experiments/j24_class_probe.py` (23 worlds): today's
+  `paint="geom"` texture is `((gid·0.37) % 0.8) + 0.1` — a hash of the geom's
+  ID, which moves with the world's geom count (36–41). Foods carry 4 different
+  value-sets in 23 worlds; in 23/23 worlds a value that is food elsewhere is a
+  non-food geom here.
+
+## Why NOT `paint="geom"` (the outsider's named eye)
+
+Ruling 199 lifts the per-geom stop for E2 **only if the draft shows the paint is
+the same in every world**. It is not (above, 23/23). A learner that failed on
+it would fail for the reason ruling 111 already diagnosed (a world that is
+re-painted every life), not because labels were missing — the probe could not
+tell "perception is the open problem" from "the paint lies". So the stop stays.
+
+## The eye (CHOSEN, not built): `eye="row128"`, `eye_frame="body"`, `paint="name"`
+
+Per ray: `[distance / 8 m, texture]`, 128 body-frame azimuths, 256 wide — the
+geom paint's shape exactly. The only change: texture is keyed on the geom's
+NAME, not its id: `tex = 0.1 + 0.8 · (crc32(name) mod 10⁶) / 10⁶` (unnamed geoms:
+their id's value as today). The noise panel keeps its noise, draw for draw.
+
+- **World-stable:** `obj0` and `obj1` (`jack_env.FLOOR_FOODS`, the race world's
+  floor foods) look the same in every world; so do `wall0..3`, `pool_water`,
+  the ramp and each stair.
+- **Not kind-coded:** one number per ray, no channel per kind, no bins; food
+  is two arbitrary values among ~35, as near some obstacle's as chance makes
+  them. Nothing says which look feeds him; he must learn that, and learn
+  where it is from 128 raw rays — what `bins16` did for him.
+- Default `paint="geom"` stays byte-equal. Proof test to write:
+  `test_jack_env_paint.py` — (a) `obj0`'s texture equal across ≥ 5 worlds of
+  different geom count; (b) geom paint unchanged byte for byte; (c) control
+  that must fail: the same check on `paint="geom"` finds `obj0` moving.
+- Pre-check before freezing: print the two food values and the nearest
+  non-food value; if a food's value is within 0.01 of a non-food geom a ray
+  can hit, say so here (it is still "his world's look", but the reader must
+  know).
+
+## Arms, seeds, size
+
+- **E2-B**: S2-B exactly as raced (K1, ruling 185's settings, `ent_coef="auto"`,
+  `terminal_obs="dying"`, world `s2`, VecNormalize clip 10), eye above.
+- **E2-F-blind** (twin, MUST be the floor): F-blind on the same eye, same seeds.
+- Seeds **3101–3103**, fresh, 1,000,000 decisions each. One seed + its twin a
+  unit; 3 units, `max_segments` 4, through `j24_launch` as a new variant.
+- Obs width changes (bins16 80 → row128 256): **a timing cell < 1 kernel-h
+  first** (rulings 86, 99); a cap-cut cell gets ruling 197's one relaunch.
+
+## The bar (written before any seed)
+
+Per run: late meals a life (lives starting ≥ 500k), S1's window.
+- **"falls"**: E2-B ≤ 2 × its own blind twin's late meals a life on ≥ 2 of 3 seeds.
+- **"eats"**: E2-B > 2 × its blind twin on ≥ 2 of 3 seeds.
+- A run with no late life is refused by name (S21); its seed counts as neither.
+- 1 of 3 each way after refusals → "neither clear"; no extension without a sitting.
+
+## What each branch does (ruling 199, J49)
+
+- falls → perception is the open problem: INBOX first line; A's bins16 arm
+  stays unstamped and the next sitting orders the race drafted on this eye.
+- eats → the labels were not what fed him; the sitting stamps A as ruling 187.
+- Pilot status: 3 seeds is a probe of a direction, not a race verdict.
+
+## Settings that differ from S2-B as raced
+
+1. eye `bins16`/`kind` → `row128`/`name` (the point of the probe).
+2. Seeds 3101–3103 (fresh) instead of 3001–3021.
+3. n = 3, not 21 (a probe, ruling 199).
