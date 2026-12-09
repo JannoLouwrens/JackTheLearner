@@ -747,7 +747,7 @@ def test_segment_cap_is_per_variant_and_no_variant_moves_it_today():
     # launched; 3 units need 4 sessions) took max_segments 4. The assert is kept,
     # narrowed to an exact map: every OTHER variant — every chain that has flown —
     # still sits at r1_run's 3, and a new key anywhere turns this red.
-    MOVED = {"e2": 4}
+    MOVED = {"e2": 4, "stage2mem": 6}   # J48 12-09: B-mem units need 4-5 sessions (ruling 198)
     assert {k: v["max_segments"] for k, v in jl.VARIANTS.items()
             if "max_segments" in v} == MOVED, "only the named variants move the cap"
     A = "B20-bins16"

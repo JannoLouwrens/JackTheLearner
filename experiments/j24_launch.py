@@ -98,7 +98,10 @@ VARIANTS = {
                   "timing_cells": (("S2-Bmem", 961), ("S2-Bmem", 962), ("S2-Bmem", 963)),
                   # ruling 185/188 (12-06): the shared prereg's `**STATUS: FROZEN` line
                   # stamps B's arms ONLY; B-mem needs its own stamp line.
-                  "stamp": "**STATUS-BMEM:"},
+                  "stamp": "**STATUS-BMEM:",
+                  # J48 / ruling 198: a 3-cell B-mem unit at 10.0-10.4 dec/s needs
+                  # 27.8-37.0 kernel-h = 4-5 sessions; r1_run's 3 would cut it.
+                  "max_segments": 6},
     # J43 forge r2 DRAFT (experiments/forge/drafts/r2_spec.json): rung S's 30 cells
     # (pilot_b2.r2_cells: 5 arms x 1451-1455 + the lr-0 twin on 1451-1455, seed-
     # major, every unit mixed) 3 a kernel -> 10 UNITS, 300k. The "prereg" is the
@@ -200,7 +203,7 @@ RELAUNCH = {}        # the variant's ER_RELAUNCH / S2_RELAUNCH; never in SEEDS (
 RUN_T = None         # the variant's decisions a cell; None = pilot_b2.J24_T
 # Kernels a run may take, per variant (J31 12-06 QUESTION): a variant's
 # `max_segments` key, else r1_run's 3. Controller-side only — the kernel body
-# never reads it. No variant sets the key today, so nothing running changes.
+# never reads it. Set today: e2 (4), stage2mem (6) — neither has flown a race job.
 MAX_SEGS = rr.MAX_SEGMENTS
 
 
