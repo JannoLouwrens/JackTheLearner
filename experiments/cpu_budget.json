@@ -3065,11 +3065,15 @@
         "VO.01": 147.86,
         "W.1": 21.15,
         "W0.PL": 90.84,
-        "detached:chain_s2m_1.log": 43.47,
-        "detached:chain_s2m_2.log": 43.16,
+        "detached:chain_e2_1.log": 12.63,
+        "detached:chain_e2_2.log": 12.44,
+        "detached:chain_e2_3.log": 12.73,
+        "detached:chain_s2m_1.log": 64.77,
+        "detached:chain_s2m_2.log": 64.72,
+        "detached:e1_run.log": 917.5,
         "detached:timing.log": 30.56
       },
-      "used_s": 6437.98
+      "used_s": 7436.14
     }
   },
   "last_child_s": {
