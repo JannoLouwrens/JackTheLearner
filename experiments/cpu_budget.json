@@ -3072,17 +3072,17 @@
         "VO.01": 296.14,
         "W.1": 21.15,
         "W0.PL": 90.84,
-        "detached:chain_e2_1.log": 232.62,
-        "detached:chain_e2_2.log": 232.03,
-        "detached:chain_e2_3.log": 232.85,
-        "detached:chain_s2m_1.log": 274.74,
-        "detached:chain_s2m_2.log": 274.25,
+        "detached:chain_e2_1.log": 243.18,
+        "detached:chain_e2_2.log": 242.32,
+        "detached:chain_e2_3.log": 243.1,
+        "detached:chain_s2m_1.log": 295.73,
+        "detached:chain_s2m_2.log": 294.82,
         "detached:e1_run.log": 917.5,
         "detached:launch_j50_paired.log": 4.33,
         "detached:launch_j50_paired2.log": 6.3,
         "detached:timing.log": 30.56
       },
-      "used_s": 9926.64
+      "used_s": 9999.3
     }
   },
   "last_child_s": {
