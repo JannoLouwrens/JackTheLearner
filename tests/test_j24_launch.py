@@ -743,7 +743,13 @@ def test_segment_cap_is_per_variant_and_no_variant_moves_it_today():
     whose seg 2 still carries resumes at seg 3 instead of assembling not-whole.
     Planted: at the default cap the same unit assembles (cut) — the key matters."""
     import json as _j
-    assert not any("max_segments" in v for v in jl.VARIANTS.values()), "no variant moves the cap yet"
+    # 12-09: the "no variant sets it" premise expired when J49's e2 variant (never
+    # launched; 3 units need 4 sessions) took max_segments 4. The assert is kept,
+    # narrowed to an exact map: every OTHER variant — every chain that has flown —
+    # still sits at r1_run's 3, and a new key anywhere turns this red.
+    MOVED = {"e2": 4}
+    assert {k: v["max_segments"] for k, v in jl.VARIANTS.items()
+            if "max_segments" in v} == MOVED, "only the named variants move the cap"
     A = "B20-bins16"
     segs = [_j32_seg(0, [(A, 2001, True), (A, 2002, True), (A, 2003, True)]),
             _j32_seg(1, [(A, 2001, True), (A, 2002, True), (A, 2003, True)]),
@@ -751,7 +757,7 @@ def test_segment_cap_is_per_variant_and_no_variant_moves_it_today():
     try:
         for name in jl.VARIANTS:
             jl.set_variant(name)
-            assert jl.MAX_SEGS == rr.MAX_SEGMENTS == 3, name
+            assert rr.MAX_SEGMENTS == 3 and jl.MAX_SEGS == MOVED.get(name, 3), name
         jl.set_variant("b20")
         assert refused(lambda: with_prereg(FROZEN, lambda: jl.job_body(1, HEAD, 3, cl=[(A, 2002)]))), \
             "segment 3 refused at the default cap"
@@ -937,6 +943,64 @@ def test_stage2_carry_relaunch_mounts_the_base_last_segment_and_runs_one_segment
         jl.S2_RELAUNCH.update(saved)
         jl.set_variant("j24")
     assert jl.RELAUNCH == {}
+
+
+def test_e2_variant_packs_three_seed_twin_units_exports_and_its_twin_is_blind():
+    """J49 E2 (prereg/e2_unlabelled_eye.md): --variant e2 = 3 units, each seed
+    3101-3103 with its OWN blind twin, 1M, max_segments 4, tag e2 in its own
+    folder; every race job refuses on a commit where the prereg is a DRAFT
+    (276e1876 — a fixed commit, so a later freeze cannot turn this green by
+    accident); export writes stage2_read's files (B / F-blind) for tag e2; and
+    the twin's eye is ZERO on row128 while E2-B's is not (the control that must
+    fail actually sees nothing). Mutant: export refusing tag e2 is caught."""
+    import json as _j
+    import numpy as np
+    from experiments import pilot_b2 as P
+    from experiments import stage2_read as SR
+    j24 = (jl.PREREG, jl.ARMS, jl.OUT, jl.SEGS, jl.TAG, jl.SEEDS, jl.PACK, jl.RUN_T)
+    with tempfile.TemporaryDirectory() as td:
+        try:
+            jl.set_variant("e2")
+            assert jl.PREREG == "docs/research/prereg/e2_unlabelled_eye.md"
+            assert jl.TAG == "e2" and jl.SEEDS == (1, 2, 3) and jl.RUN_T == 1_000_000
+            assert jl.MAX_SEGS == 4
+            assert jl.OUT == Path("/data/jack-logs/e2/chains")
+            for u, sd in zip(jl.SEEDS, (3101, 3102, 3103)):
+                assert jl.cells(u) == [("E2-B", sd), ("E2-F-blind", sd)], jl.cells(u)
+            others = {str(v["out"]) for k, v in jl.VARIANTS.items() if k != "e2"}
+            assert str(jl.OUT) not in others, "e2 writes its own folder"
+            assert refused(lambda: jl.job_body(1, "276e1876")), "no E2 job on the draft prereg"
+            # export under tag e2 -> the reader's contract
+            jl.OUT = Path(td)
+            u2 = {f"{a}_s{sd}": _s2_rec(a, sd, [(0, 500_000, 1), (500_000, 500_000, 3)])
+                  for a, sd in jl.cells(2)}
+            jl.raw_file(2).parent.mkdir(parents=True, exist_ok=True)
+            jl.raw_file(2).write_text(_j.dumps({"cells": u2, "pin": "x",
+                                                "kernel": {"job_id": "k"}}))
+            assert jl.raw_file(2).name == "e2_s2.json"
+            assert sorted(jl.export_s2()) == ["s2_B_s3102.json", "s2_F-blind_s3102.json"]
+            got = SR.load(Path(td) / "cells")
+            assert set(got) == {"B", "F-blind"} and got["B"][3102]["complete"] is True
+            old = jl.S2_TAGS
+            try:
+                jl.S2_TAGS = ("s2", "s2m")
+                assert refused(lambda: jl.export_s2()), "mutant: e2 outside S2_TAGS not caught"
+            finally:
+                jl.S2_TAGS = old
+        finally:
+            jl.set_variant("j24")
+    assert (jl.PREREG, jl.ARMS, jl.OUT, jl.SEGS, jl.TAG, jl.SEEDS, jl.PACK, jl.RUN_T) == j24
+    # the twin is blind on THIS eye (row128 + name paint), the sighted arm is not
+    seen = {}
+    for arm in ("E2-B", "E2-F-blind"):
+        env = P.pilot_world(arm, True, "body", "body")(3101)
+        o, _ = env.reset(seed=3101)
+        w = env.w if hasattr(env, "w") else env.unwrapped.w
+        n = int(np.asarray(w.observe_pure()["vision"]).size)
+        assert 0 < n < o.shape[0]
+        seen[arm] = (n, o.shape[0], float(np.abs(o[:n]).sum()))
+    assert seen["E2-B"][:2] == seen["E2-F-blind"][:2], seen
+    assert seen["E2-F-blind"][2] == 0.0 and seen["E2-B"][2] > 0.0, seen
 
 
 if __name__ == "__main__":

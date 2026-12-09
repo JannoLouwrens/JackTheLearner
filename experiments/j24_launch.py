@@ -183,6 +183,9 @@ def s2m_pack() -> dict:
     return {i // 3 + 1: flat[i:i + 3] for i in range(0, len(flat), 3)}
 
 
+# Tags whose cells use stage2_read's contract (jc.s2_cell): stage 2's arms and
+# J49's E2 (same late-meals reader, seed + blind twin). Everything else: er_cell.
+S2_TAGS = ("s2", "s2m", "e2")
 PACK = None          # {unit: cells} for a packed variant; None = one seed's ARMS a kernel
 # The eye race's rule line 1: a cell not home whole "after one relaunch from its
 # last whole carry" VOIDs the race. 12-05: unit 10 lost H-bins16_s3210 and
@@ -592,7 +595,7 @@ def _from_artifacts(artifacts: dict, cl: list) -> dict | None:
 
 
 def _whole(rec: dict) -> bool:
-    return (jc.s2_cell(rec) if TAG in ("s2", "s2m") else jc.er_cell(rec))["complete"]
+    return (jc.s2_cell(rec) if TAG in S2_TAGS else jc.er_cell(rec))["complete"]
 
 
 def relaunch_ok(unit: int) -> dict:
@@ -718,8 +721,8 @@ def export_s2(units=None) -> list:
     (`jc.s2_cell`, stage2_read's contract; `python -m experiments.stage2_read OUT/cells LOOK`).
     Writes a cell once; a unit not home is skipped (the reader refuses a missing
     run — it is never invented)."""
-    if TAG not in ("s2", "s2m"):
-        raise rr.Refused("j24_launch: export_s2 is the stage2 variants' (--variant stage2|stage2mem)")
+    if TAG not in S2_TAGS:
+        raise rr.Refused("j24_launch: export_s2 is the stage2-contract variants' (--variant stage2|stage2mem|e2)")
     out, wrote = OUT / "cells", []
     out.mkdir(parents=True, exist_ok=True)
     redo = {b: (r, {f"{a}_s{sd}" for a, sd in cl}) for r, (b, cl) in RELAUNCH.items()}
@@ -833,7 +836,7 @@ def main(argv):
             except rr.Refused as e:
                 print(f"s{sd}: refused: {e}", flush=True)
     elif a.cmd == "export":
-        print("wrote", (export_s2 if TAG in ("s2", "s2m") else export_race)(a.seeds), flush=True)
+        print("wrote", (export_s2 if TAG in S2_TAGS else export_race)(a.seeds), flush=True)
     elif a.cmd == "timing":
         timing(a.pin, a.T or TIMING_T)
 
