@@ -5378,3 +5378,27 @@ metric: `match_both`  ·  null 0.192 ± 0.014  ·  gate mode: `screen`
 **204 — Stamp/reader hash mismatch is refused at write time (S34).** When the experiment function's source file is not the spec's registered module, the ledger write refuses by name. No existing row's sha is rewritten.
 
 Also at this sitting: S31 and S32 closed; a no-agent relaunch waiter is not ordered (B's 26 cells landed whole); rulings 193–197 (answers between sittings) checked and kept.
+
+## LG.13 — WINNER — meaning-mass
+meaning-mass beats topk-softmax by 4.13 sigma and clears the null by 56.00 sigma.
+
+metric: `match_both`  ·  null 0.192 ± 0.014  ·  gate mode: `screen`
+
+> **screen rationale** (why these arms are observables, not learners): The arms are OBSERVABLES, not learners, and the rig makes that structural rather than asserted: every arm is a deterministic function of ONE already-cached verdict table (1588 frozen log-probabilities, content-hash keyed) that no arm can perturb, and no arm has a parameter fitted to anything. A low score is therefore a property of the RULE and not evidence that its run broke, which is exactly the case `validity` mode would mis-VOID. The gate is unmoved at 3 sigma and MIN_FINISHERS still applies. Declared in advance and not expected to bind: LG.10's published incumbent reads match 0.60-0.78 against a 0.18 null, so the mode is on the record before any arm number exists rather than switched on after a VOID.
+
+| arm | mean | sigma over null | gate | admitted | cost |
+|---|---|---|---|---|---|
+| meaning-mass | 1.000 | 56.00 | pass | — | 1.0 |
+| topk-softmax | 0.850 | 18.13 | pass | — | 2.0 |
+| softmax-full | 0.694 | 8.59 | pass | — | 1.0 |
+| topk-uniform | 0.661 | 32.52 | pass | — | 1.0 |
+| control:state-free-prompt | 0.064 | -5.02 | FAIL | — | 1.0 |
+
+*admitted `—` = no admissibility predicate was supplied; nothing was checked and nothing is asserted.*
+
+
+## 2026-12-09 14:57 UTC — Director, answers between sittings: rulings 205–206
+
+**205 — A round's arm list must be judgeable by its own locked rule; the control the rule needs is added, the rule is not read around (forge r3; J52).** Asked: J52 named P2, P6, K1 and the lr-0 twin for rung M, but the locked `forge.climb()` at M compares entrants with the best control of rung S (C5), and without C5 it names no climber (`tests/test_r3_spec_judgeable.py`, mutant). Ruled A: C5 runs at rung M — 50 cells / 17 units, rung M 253 kernel-h (< J52's 300, no arm cut), round line 310. Reading M outside `climb()` is refused: that is a judge chosen after the list. Adding a control an order's own frozen judge requires is the worker's to do under ruling 127(c) whenever the price stays inside the order's line; it is said in the INBOX, not waited on. Seats as J52 wrote.
+
+**206 — E2 is frozen as drafted, now; an answered question ends ruling 135's three-hour wait (J49).** Asked: freeze `docs/research/prereg/e2_unlabelled_eye.md` (eye row128 body-frame + `paint="name"`, E2-B + E2-F-blind twin, seeds 3101–3103, 1M, `max_segments` 4, bar 2 × twin on ≥ 2 of 3; timing 26.0 dec/s → ≈ 10.7 h a unit). Ruled: freeze and launch the 3 units at once. `paint="name"` is accepted as ruling 199's world-stable unlabelled eye (per-geom paint moves in 23/23 worlds). Deviation 1b (no dark eye — `eye_blackout` is bins16-only) is accepted for this probe because both arms lose it and the bar is paired; it makes E2 easier than the race, so a "falls" is the stronger read and an "eats" carries the words "no dark eye". Before the FROZEN stamp one line is added that moves no bar: the read also prints E2-B's late meals a life beside θ_late 15.77 and S2-B's 33.11. The bar decides falls/eats; the sitting, which stamps A, reads the absolute number beside it — twice a blind floor near 1 is not yet 33.
