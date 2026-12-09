@@ -558,3 +558,17 @@ reader needed that the rule does not yet state:
   alternative (both normalised) is one flag but needs B-7c re-run first.
 
 **OPEN lines left for the sitting: S1–S23, plus gate 2 (J37).**
+
+## B's HALF — READ ONCE, look 1, 2026-12-09 11:55 UTC (J31; `stage2_read --b-half … 1`)
+
+All 9 units home, every one of the 26 cells (B 3001–3021, F-blind 3001–3005)
+`complete: true` at T 1,000,000; exported by `j24_launch export --variant
+stage2` into `/data/jack-logs/stage2/chains/cells/`; no void, no relaunch.
+Read record: `/data/jack-logs/stage2/reads_b_half.jsonl` (look 1, once).
+- **S1 gate MET.** F-blind late meals a life 14.85 / 7.36 / 5.95 / 4.47 /
+  6.80 (mean 7.89) → θ_late 15.77. **B at look 1 (3001–3010): 10/10 runs over
+  θ_late, mean 33.11** (per run 35.07 26.05 35.18 33.21 31.03 36.05 30.62
+  35.68 32.47 35.78); none reached-and-lost.
+- Exported beside, NOT read (look 2 is the A-vs-B look's): B 3011–3021
+  20.18–40.96 (export prints only).
+- Names no brain: the A-vs-B verdict needs A's arm (J37, unstamped).

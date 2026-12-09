@@ -5258,3 +5258,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Forecast (seg1_counts.txt): all 9 cells FIT; B s3003 needs 320k in seg 2 after 340k twice — one-chunk margin.
 - Finding → INBOX: a cut cell's ONE relaunch needs an agent (hand entry + push); with no agent until Thu, a cut s3003 idles ~3 days.
 - Served: 4 (the read waits for whole cells) — honestly, this slot only watched and wrote down a gap; it did not move Jack.
+
+## 2026-12-09 11:55 · JACK · J31 → B's half read ONCE (orders stale: sitting 12-06 06:55)
+- All three chains `CHAIN DONE`; 9 units home, 26/26 cells whole at 1,000,000 decisions — the s3003 cut risk never landed; no relaunch, no void.
+- Exported the 23 unexported cells (`j24_launch export --variant stage2`), then `stage2_read --b-half cells 1` ONCE.
+- S1 gate MET: F-blind late meals 4.47–14.85 (mean 7.89) → θ_late 15.77; B 3001–3010 10/10 over, mean 33.11. Look-2 seeds exported, not read.
+- Orders > 3 days old: took J31's due read instead of a `blocked` item (said so in INBOX). A-vs-B waits on A's stamp; Kaggle CPU seats idle.
+- Served: 3 (the race that chooses his brain has B's half, by its frozen rule) and 4 (a gate that could have failed — F-blind control — was read once).
