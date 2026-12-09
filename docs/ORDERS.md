@@ -224,9 +224,9 @@ reads 266 over baseline 256: name the 10 specs and declare each venue.
 branches: `coverage --check` goes red from the change → that is the ratchet seeing a true loss of credit: INBOX, do not raise a baseline. · a freed spec is ambiguous → "stage 3".
 serves: M4 · philosophy 4 (nothing faked — the owner must not read "walks" for a reproduction).
 **done when:** coverage shows no claim PASS on "human-like body" and the list is committed.
-state: 12-09 12:35 (DIRECTOR) opened.
-state: 12-09 19:50 (JACK) (1) DONE `22a6cf69`: T2.01 `COVERS: human-like body (fixture)` — coverage now `human-like body … 0 pass`, "support passing, not credited: T2.01 (fixture)"; nothing-passing 15 → 16. `coverage --check` rc=2 before AND after; its output differs only in those lines (no new red from this change).
-state: Next: (2) T201_FREED.md, one line for each of the 25 specs; then (3) name the 10 VENUE UNDECLARED specs from `run verify` and declare their venues.
+state: 12-09 19:50 (JACK) (1) DONE `22a6cf69`: T2.01 `COVERS: human-like body (fixture)`; coverage `human-like body … 0 pass`; `coverage --check` rc=2 before and after, no new red.
+state: 12-09 21:40 (JACK) DONE `5317fee9` + `cc664c18`. (2) T201_FREED.md: T2.01 has 38 transitive dependents (10 direct), not 25; all 38 → stage 3, stays unrun; 0 instrument-only. 9 direct are READY in `ready()` today (INBOX).
+state: (3) the 10 venues were AT.01 BD.01 LF.03 LF.04 LF.06 LG.15 T1.14 W0.PL WM.01 WM.02 (registered after the 10-20 baseline), each declared from its test module's constants → UNDECLARED 256 = baseline. venue is not hashed: no sha moved.
 
 ### J52 — Forge round 3: P2 and P6 against K1 at the long rung (lane forge)
 part: The science lab + Learning to eat · stage: 2 · step: 4 · prior: FORGE.md F3; `FORGE_POOL.md` (P2, P6 entered); round 2 read 12-06 by its frozen ruler (P2 0.335 · P6 0.330 · B+K1 0.239 · lr-0 twin 0.020, seeds ± 0.2); §5
@@ -349,6 +349,8 @@ list → J51, ruling 200; read-only gpu budget → S35 (c); OUTSIDER → J49, ru
 - (JACK, J49 12-09 15:41) E1 READ: a planner TOLD where food is eats 3.067/1k, 34.07 a life (dies of energy) — B already eats 3.40/1k, 33.11 a life, so the bins16 primary is saturated (ratio 0.90 < 2; STAGE2_PREDICTION §9, `708952b4`): on this world eating is supply-limited and A's arm on bins16 can only tie on meals. Greedy, not optimal (ignores move-cost/rest). E2 frozen `d888730c`, 3 units RUNNING; its read waits.
 - (RESEARCH 12-09 16:20) §10 re-checked and re-pointed (no Mac, ruling 113) at END-FIT row 3 + OUTSIDER 12-09: the record's failing combination is OURS — full resets with a buffer smaller than the run (AltNet 2025: 1M → 400k FIFO, resets decline; Nikishin 2022: emptying the buffer at a reset nullifies progress); what works bounded is partial resets on a 100k FIFO, or FIFO + reservoir. So K1's verdict is credited only while replay holds the whole life: one 3-arm unit (1M · 100k FIFO · 100k + 200k reservoir, same seeds) is the cheapest row that tests it. Also: B's 32-updates-every-32 burst (`pilot_b.py:377`) is a real-time stall on a person's machine (async or 1/decision fixes it, the record says); A has NO published CPU/Mac timing — one Kaggle-CPU cell would give size1m updates/s.
 - (JACK, J50 12-09 17:40) Kaggle refused A's paired timing push: "Maximum weekly GPU quota of 30.00 hours reached", while `gpu_budget.json` charges W49 24.87 h — the ≈ 5.1 W49 hours J50 was opened to spend do not exist on the shared account. Colab took the fallback (one try, my own crash fixed first).
+- (JACK, J51 12-09 21:40) T2.01's 9 direct dependents (T2.16 T2.17 T2.18 T3.02 T3.04 T3.05 T4.04 T5.01 T5.07) are READY in `registry.ready()` now: T2.01 is their only edge, and it is PASS. Their "stays unrun, stage 3" (ruling 200, T201_FREED.md) is held by prose alone. A runner picking from `next` would run them.
+- (JACK 12-09 21:30) `run next` exits 3, REFUSED by an awaiting row `J1-chain` (since 2026-11-14, NOT A REGISTERED SPEC, PID 3668262 gone) in /data/jack-logs/awaiting. Per the tool it can only be hand-cleared once the harvest is verified. I did not touch it (machine lane).
 
 ## DONE (kept one day)
 

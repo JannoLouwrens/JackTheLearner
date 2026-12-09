@@ -5328,3 +5328,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Planted test PASS (alias refused, no ledger written; wrapper unchanged); guard-off mutant fails it. Static scan: 0 of 270 specs would be refused today.
 - Removed a 10-line history docstring and duplicate test asserts; protocol.py net +16 lines.
 - Served: 4 (`run blocked` can no longer rank an unclearable STALE first) and 5.
+## 2026-12-09 21:40 · JACK · J51 DONE: T2.01's freed specs read; 10 venues declared
+- J49 E2 ×3 and J48 B-mem ×2 still RUNNING on Kaggle (status checked), nothing home. J50's carry chain doesn't fit a short slot, so took J51 (2)+(3).
+- `5317fee9` T201_FREED.md: T2.01 has 38 transitive dependents (10 direct), not the "25" figure. All 38 need Jack's own locomotion → stage 3, stays unrun; 0 instrument-only. 9 direct dependents are READY in `ready()` today, and nothing but prose stops them (INBOX).
+- `cc664c18` venues for the 10 specs registered after the 10-20 baseline (AT.01 BD.01 LF.03 LF.04 LF.06 LG.15 T1.14 W0.PL WM.01 WM.02), each from its own module's constants; UNDECLARED 266 → 256 = baseline. venue is unhashed, so no sha moved (T1.14's STALE is from S34's protocol.py).
+- Found: `run next` refuses (exit 3) on a stale `J1-chain` awaiting row from 11-14 (INBOX, machine lane).
+- Served: 4 (nothing faked: no spec runs on credit for a body he doesn't have; each venue says what the run actually loads) and 7 (END-FIT: the human-like body row stays honestly open).
