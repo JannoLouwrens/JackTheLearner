@@ -524,6 +524,51 @@ print("DONE", flush=True)
 '''
 
 
+
+# J50 (1): two A lives side by side in ONE Kaggle GPU session — timing only, no behaviour read.
+# Seeds 4201/4202 (not race 3001-3021, not pilot 4101/4102). Each life is its own child process; with
+# >= 2 GPUs visible each child is pinned to one (CUDA_VISIBLE_DEVICES), else both share GPU 0 and the
+# json says so. Alone rate is J37's cell (`jack-ladder-1796466596`): 15.21 dec/s (13.69 steady).
+PAIRED_SEEDS = (4201, 4202)
+PAIRED_DECISIONS = 20_000
+PAIRED_DEADLINE_S = 40 * 60
+PAIRED_NAME = "a_timing_s2_paired"
+_PAIRED_TAIL = r"""
+import subprocess as _sp2, sys as _sys2
+import experiments as _exp
+_REPO = os.path.dirname(os.path.dirname(os.path.abspath(_exp.__file__)))
+from experiments.brain_a.in_world import PAIRED_SEEDS, PAIRED_DECISIONS, PAIRED_DEADLINE_S, PAIRED_NAME
+try:
+    _L = _sp2.run(["nvidia-smi", "-L"], capture_output=True, text=True, timeout=30).stdout.strip().splitlines()
+except Exception as _e:
+    _L = ["ERR " + repr(_e)[:200]]
+_NG = sum(1 for _x in _L if _x.startswith("GPU "))
+_procs = []
+for _i, _s in enumerate(PAIRED_SEEDS):
+    _env = dict(os.environ, PYTHONPATH=_REPO + os.pathsep + os.environ.get("PYTHONPATH", ""))
+    if _NG >= 2:
+        _env["CUDA_VISIBLE_DEVICES"] = str(_i)
+    _src = ("import json; from experiments.brain_a.in_world import run; "
+            f"r = run({WORK!r}, total={PAIRED_DECISIONS}, seed={_s}, device='cuda', "
+            f"deadline_s={PAIRED_DEADLINE_S}, name='{PAIRED_NAME}_s{_s}', preset='a2off', world='s2'); "
+            "print('LIFE ' + json.dumps({k: r.get(k) for k in ('rc','cut','wall_s','last_step',"
+            "'reached_decisions_per_s')}, default=str), flush=True)")
+    _procs.append((_s, _sp2.Popen([_sys2.executable, "-c", _src], env=_env, cwd=_REPO,
+                                  stdout=_sp2.PIPE, stderr=_sp2.STDOUT, text=True)))
+_out = {"cell": "J50 paired timing", "timing_only": True, "gpus": _L, "n_gpus": _NG,
+        "placement": "one GPU each" if _NG >= 2 else "shared GPU 0", "lives": {}}
+for _s, _p in _procs:
+    _txt = _p.communicate()[0]
+    _life = [json.loads(_x[5:]) for _x in _txt.splitlines() if _x.startswith("LIFE ")]
+    _out["lives"][str(_s)] = {"proc_rc": _p.returncode, "life": _life[-1] if _life else None,
+                              "tail": _txt[-1500:]}
+json.dump(_out, open(os.path.join(WORK, PAIRED_NAME + ".json"), "w"), default=str)
+print("PAIRED " + json.dumps({k: _out[k] for k in ("n_gpus", "placement")}) + " " + json.dumps(
+      {s: v["life"] for s, v in _out["lives"].items()}, default=str), flush=True)
+print("DONE", flush=True)
+"""
+
+
 # J37 PILOT (`docs/research/prereg/a_pilot_s2.md`, FROZEN): brain A as reproduced, world s2, seeds
 # 4101, 4102 + an lr-0 twin on 4101, N = 300k decisions, ONE Kaggle session a life. The runner is cut
 # at 8.2 h (a cut life still reads: unfinished lives never count, and the run json says `cut`).
@@ -576,6 +621,12 @@ def timing_kernel_body() -> str:
     """kernel_body()'s preamble, byte-equal up to its tail, + the timing tail."""
     flat = kernel_body("flat")
     return flat[: flat.index(_KERNEL_TAIL)] + _TIMING_TAIL
+
+
+def paired_timing_kernel_body() -> str:
+    """kernel_body()'s preamble, byte-equal up to its tail, + J50's paired-lives timing tail."""
+    flat = kernel_body("flat")
+    return flat[: flat.index(_KERNEL_TAIL)] + _PAIRED_TAIL
 
 
 def kernel_out_name(keys: str = "flat") -> str:
@@ -651,6 +702,19 @@ def main(argv) -> int:
         fname = name + ".json"
         sub = submit(build_job(pilot_kernel_body(seed, lr0)), prefer="kaggle", est_hours=6.5,
                      timeout_s=10 * 3600, fetch=[fname])
+        print("SUBMIT", sub.backend, sub.ok, sub.job_id, sub.message, flush=True)
+        if not sub.ok:
+            return 1
+        dst = _os.path.join(OUT, fname)
+        open(dst, "w").write(_json.dumps(result_json(sub, fname)))
+        print("WROTE", dst, flush=True)
+        return 0
+    if cmd == "kernel" and "--paired-timing" in argv:
+        # J50 (1): two A lives in one session, 20k decisions each -> OUT/a_timing_s2_paired.json
+        from experiments.gpu import build_job, result_json, submit
+        fname = PAIRED_NAME + ".json"
+        sub = submit(build_job(paired_timing_kernel_body()), prefer="kaggle", est_hours=0.9,
+                     timeout_s=2 * 3600, fetch=[fname])
         print("SUBMIT", sub.backend, sub.ok, sub.job_id, sub.message, flush=True)
         if not sub.ok:
             return 1
