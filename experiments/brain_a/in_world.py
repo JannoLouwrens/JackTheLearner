@@ -535,8 +535,8 @@ PAIRED_DEADLINE_S = 40 * 60
 PAIRED_NAME = "a_timing_s2_paired"
 _PAIRED_TAIL = r"""
 import subprocess as _sp2, sys as _sys2
-import experiments as _exp
-_REPO = os.path.dirname(os.path.dirname(os.path.abspath(_exp.__file__)))
+import experiments.brain_a.in_world as _iw   # `experiments` is a namespace package: no __file__
+_REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(_iw.__file__))))
 from experiments.brain_a.in_world import PAIRED_SEEDS, PAIRED_DECISIONS, PAIRED_DEADLINE_S, PAIRED_NAME
 try:
     _L = _sp2.run(["nvidia-smi", "-L"], capture_output=True, text=True, timeout=30).stdout.strip().splitlines()
