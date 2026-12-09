@@ -389,34 +389,49 @@ Long form: `/data/jack-research/sec9r_{A,B,C}/notes.md`, `sec9r_main.md`; the 11
 
 **Not verified:** R2I curve values (vector extraction by a sub-agent; "memory steps" vs `memory_length` offset unknown); A2C-LSTM episodes-to-solve (inferred from regret); R2D2 / Memoroids per-task numbers (plots only); DV3's bsuite model size beyond "XL" in v1; the source of the old 0.65 / 0.59 / 0.74 / 0.40 A column; POPGym Arcade, MIKASA budgets.
 
-## 10. The Mac mini M6: expected speeds, the software path, and the first day (2026-11-15; serves the decisive test in PLAN, order J5, and the move to the Mac)
+## 10. Still learning on a person's own computer: real-time learning on small machines, and a life longer than its replay (re-checked 2026-12-09; written 11-15 as "the Mac mini M6", removed by ruling 113; serves END-FIT row 3, OUTSIDER 12-09, M7, M3)
 
-**RE-CHECK IN PROGRESS (2026-12-09, researcher slot):** ruling 113 removed the Mac; this section is being re-pointed at what it still serves — END-FIT row 3 ("trained here, handed over, still learning on a person's own computer", untested for both brains, CHAMPIONS.md) and OUTSIDER 12-09 (K1 credited on a whole-life replay). Notes: `/data/jack-research/sec10r_*`.
+Long form: `/data/jack-research/sec10r_{A,B,C}/notes.md` (real-time SAC; bounded replay; world models). The 11-15 Mac section (unmeasured estimates): `/data/jack-research/sec10_as_of_2026-11-15.md`.
 
-Long form: `/data/jack-research/reports/Mac mini M6 speed for Jack.md`. No MuJoCo, SAC or Dreamer timing exists for any M6; all workload numbers are scaled **(inf)**.
+**Question.** Can either brain keep learning at ≈ 5 decisions/s on an ordinary computer, and what does B + K1 do when replay cannot hold the whole life?
 
 **Already known**
-- **Measured on the M6:** Geekbench 6 4,698 / 21,302 (A1 core ≈ 1,100; our VM ≈ 3,500; Kaggle 786 / 1,687). Cores: 2 super + 4 performance (4.5–4.8 GHz) + 6 efficiency (2.9 GHz). Wall power 2.1–4 W idle, ~55 W sustained, 70–74 W peak; fan ≤ 42 dB(A). 32 GB max, not upgradable.
-- **MuJoCo, scaled:** fast M6 core = 2.5–4× an Ampere core (Geekbench discounted by the one Apple MuJoCo figure: M3 Max 650K humanoid steps/s, all cores). Jack's world per fast core: RK4 7,000–12,500 sub-steps/s, implicitfast 26,000–48,000. Loop today 85–150 decisions/s (RK4), 160–250 (implicitfast); after loop fixes 300–800. Whole chip 4.5–8× our VM, 10–16× a Kaggle session; efficiency cores add +15–35%.
-- **SAC update (2×256, batch 256), scaled:** SB3 on CPU 3–15 ms; SBX 2–7 ms; MPS no faster. 1M-decision B run: 1.7–5.6 h; **20 runs take 6–22 h on six fast cores (inf).**
-- **Dreamer, scaled, steps/s for 0.64M / 9.7M:** JAX on CPU 2–6 / 0.15–0.4; PyTorch on CPU 3–10 / 0.2–0.6; MPS 3–12 / 0.8–2.5; MLX (unwritten) 6–25 / 1.5–5. T4 arithmetic: 20–50 / 2–5. So the Mac is **0.2–0.6× a T4 on PyTorch and 0.3–1× on MLX**. Basis: T4 beat M3 Pro 1.6–1.8× on ResNet-50; a GRU cell ran 2.1–3.5× slower on MPS than CPU (M3 Max).
-- **Decisive test for A at 0.64M, full ratio (inf):** 460–1,860 Mac h (3–11 weeks). T4 alone: 4–9 weeks; **the two together need 1.6–5 weeks.** 9.7M at full ratio: 2,200–7,000 Mac h, unaffordable anywhere.
-- **No Dreamer code has been reported running on Apple silicon.** JAX has no Mac GPU route (jax-metal abandoned). MuJoCo on Mac GPU: unusable.
+- Walk in the Park ([2208.07860](https://arxiv.org/abs/2208.07860), §VI-A, Tab. I): SAC+LN, UTD 20: a real A1 walks after ≈ 20k steps / 20 min at 20 Hz on a laptop (RTX 2070); 700 → 2,400 updates/s only after compiling the 20 updates into one call; PyTorch reached 7.5 Hz.
+- RLtools ([2306.03530](https://arxiv.org/abs/2306.03530), Tab. 4): SAC on Pendulum, 64×64, batch 100, 10k steps in 2.59 s on an i9 laptop CPU (≈ 3,900 steps + updates/s).
+- Yuan & Mahmood 2022 ([2203.12759](https://arxiv.org/abs/2203.12759), Figs 4–7): sequential SAC stretches the cycle 40 → 80–200 ms as updates grow, worst on moving targets; async keeps it.
+- ReLoD ([2210.02317](https://arxiv.org/abs/2210.02317), Fig 3): image SAC on a 2016 laptop (batch 64, 16k buffer) ≈ 28% below a workstation; Jetson Nano 0.5 s/update, hung.
+- AVG ([2411.15370](https://arxiv.org/abs/2411.15370)) and streaming RL ([2410.14606](https://arxiv.org/abs/2410.14606)): bufferless learners work on a Jetson and an ESP32 (Pong 45 → 97%, 500k steps); SAC with buffer 1 ≈ random (Fig 1c); SAC with 1M FIFO **collapses after the first friction switch** of a 20M Ant run, stream-AC improves each revisit (Fig 4).
+- DayDreamer ([2206.14176](https://arxiv.org/abs/2206.14176)): Dreamer online on an A1, 1 h ≈ 72k steps at 20 Hz, learner and actor threads split; **learner hardware, updates/s, ratio unstated**. DreamerV3 Tab. 2: proprio DMC, 12M, ratio 512 ≈ 19 steps/s on an A100.
+- Fedus 2020 ([2007.06700](https://arxiv.org/abs/2007.06700), Fig 2; Rainbow, Atari): a 100k buffer against 1M is −31.9% at a fixed replay ratio, and −70% at a fixed oldest-policy age.
+- Wang & Ross 2019 (ERE, [1906.04009](https://arxiv.org/abs/1906.04009), Fig 2; SAC, MuJoCo): 0.1M learns fastest for 0.75M steps, then plateaus below 1M (forgets the evicted).
+- Primacy bias ([2205.07802](https://arxiv.org/abs/2205.07802), Tab. 2, App. B): SAC + full resets (buffer keeps everything) IQM 501 → 656. DrQ with a 100k FIFO and resets of the **last 3 layers only** 569 → 762. **Emptying the buffer at a reset "nullifies" progress.**
+- AltNet 2025 (Fig 6, no number extractable): SAC with alternating resets, buffer cut 1M → 400k FIFO, "noticeable decline".
+- CLEAR ([1811.11682](https://arxiv.org/abs/1811.11682)): a reservoir of 5M in 900M frames matches 50M (50/50 new/replay + cloning). Isele 2018: 1k FIFO forgets, reservoir/coverage does not. Continual World (SAC 4×256 LN): keeping all 20M stops forgetting **and** new learning (0.12, transfer −1.34).
 
-**Take as-is**
-- Physics: native MuJoCo on CPU, one process per world, 6 on fast cores (≤ 12 total), `nstep=40` in one call. No GPU physics.
-- B: SBX on CPU, `OMP_NUM_THREADS=1`, 4–6 runs side by side; SB3 on CPU as reference. Not MPS.
-- A 0.64M: keep the fastest of official JAX (CPU), sheeprl `dreamer_v3_5_1M` (CPU), sheeprl on MPS. A 9.7M: sheeprl on MPS. MLX port only after it reproduces §2's DMC rows.
-- **Never `nice 19`, `taskpolicy -b` or a launchd `ProcessType` of Background**: background priority pins work to efficiency cores (2–3× loss, no error). Cap worker counts in code.
-- `sudo pmset -a sleep 0 disksleep 0 autorestart 1`; App Nap off; long runs under `caffeinate -dimsu`.
-- **The camera needs a logged-in desktop session** (else the CGL renderer hangs). Auto-login a dedicated user (FileVault off, or `fdesetup authrestart`), add an HDMI dummy plug, run GPU & render jobs as that user's LaunchAgents; CPU-only services as LaunchDaemons. A ray-cast eye needs neither.
-- Data on external case-sensitive APFS drive; paths from env vars; float32 before MPS; checkpoint & restart every N hours; compare with Linux statistically.
+**Candidates**
+1. **B as it is, learner moved off the acting path** (async thread, or 1 update a decision instead of 32 every 32). Proven: Walk in the Park, ReLoD, Yuan. Laptop CPU carries UTD 1 at 5 Hz with ≥ 5× headroom **(inf, from 26 dec/s on a weak Kaggle core)**. Weak: today's 32-update burst (`pilot_b.py:377`) misses 3–5 deadlines in a row at an assumed 20–30 ms/update.
+2. **Bounded B: recent FIFO + long-term reservoir, sampled 50/50**, with resets relearning from both (Isele; CLEAR). Proven for DQN, IMPALA; never with SAC + full resets.
+3. **Bounded B: 100–300k FIFO + partial resets** (last layers only, or shrink-and-perturb) (Nikishin DrQ, 100k over 0.5–2M). **Full** resets on a cut buffer declined (AltNet).
+4. **A on one consumer GPU** (separate actor and learner). T4 23 dec/s at ratio 512 → 4.6× headroom at 5 Hz **(inf)**. On a laptop CPU, an estimated 1–4× short, i.e. an effective ratio of 128–512; our ratio-64 miss (282/276/316 vs ≈ 932) says the low end breaks it **(inf)**. On Apple silicon: no Dreamer number exists, and official JAX has no Metal route.
 
-**Reproduce first** (first day: twelve measurements, each replacing an estimate above; commands in long form, "The first day"): core layout; `testspeed humanoid.xml` (50–90K steps/s per fast core); Jack's world under integrators 0/1/3; decision loop on 1–12 processes (750–1,300/s today); SAC updates/s on SB3 / SBX / SB3-MPS (70–300 / 150–500 / 50–200), then 1–6 runs at once; 4096² matmul (2.5–5 TFLOPS); GRU cell on CPU, MPS, MLX (15–30 µs per GPU job); Dreamer steps/s on JAX, sheeprl, sheeprl-MPS at 1M then 12M, same script on T4; 2,000 sheeprl steps CPU vs MPS (any divergence bars MPS, PyTorch issue 204359); 64×64 renders logged in, over SSH, from a LaunchAgent and a LaunchDaemon (300–2,000 fps; which contexts work); 24 h soak, 6 worlds + 1 MPS learner, behind a wall meter (55 W, ~$7/month, no throttling or creep).
+**Ours beside theirs**
+| Setting | published | ours | cost |
+|---|---|---|---|
+| buffer | 1M on ≤ 1–3M runs; cuts lose 30–70% (Fedus) | `max(T, 50k)`, never evicts (`pilot_b.py:372`) | K1 unmeasured under any bound |
+| reset | full, buffer keeps all; or partial on 100k | full, every 50k (`forge/r1_read.py:55`) | the record's failing combination |
+| update schedule | every step, or async | 32 updates every 32 decisions (`pilot_b.py:377`) | a real-time stall, not a learning cost |
+| bytes/step | — | obs 122 ×2 + act 8, f32 ≈ 1.0 KB → 1M ≈ 1 GB | fits a laptop; 10M does not |
+| A's rate | DayDreamer 20 Hz, learner unstated | T4 ≈ 23 dec/s, ratio 512–1024 | GPU-bound; no CPU or Mac number exists |
 
-**The last 10%** (first anywhere; publish logs): MuJoCo per-core speed on an M4-or-later core and the M6's two tiers; SAC & Dreamer timings on any Apple chip; MPS vs CPU vs MLX on a recurrent world model; Apple vs T4 on the same Dreamer script; offscreen render fps on macOS; whether MPS runs in a no-login LaunchDaemon; whether two Dreamer learners (one MPS, one CPU) beat one; multi-day training soak on a Mac mini.
+**Known-answer check.** Bounded buffer: SAC Walker2d/Ant, 0.1M vs 1M over 1M steps reproduces ERE Fig 2's fast-then-plateau, ≈ 2–4 Kaggle-CPU h a seed **(inf)**; read off a figure, a direction check only. Speed: RLtools Pendulum 10k SAC steps ≈ 2.6 s on a laptop CPU; our SBX on the same task gives the box's factor in < 2 min.
 
-**Not verified:** prices ($1,499 for 32/512 per Abt and AppleInsider; $1,299 for 32/256 per one blog; not Apple's store); M6 GPU's 4.9 TFLOPS (estimate); T4 datasheet figures (not re-read); performance cores' clock and per-clock speed; MLX's 1.3–2.5× gain over MPS (one M5 repository); launchd key names; multi-day thermals.
+**What the record does NOT answer (worth our compute)**
+- (a) **K1 under a bounded buffer in one continuing world.** Same seeds, 1M life: 1M · 100k FIFO · 100k FIFO + 200k reservoir; late meals a life + post-reset dip; ≈ 3 chain units. Guess: FIFO −15…−30% late, deeper dips; split within 10%.
+- (b) **B's per-update ms and decision latency**, burst vs 1-per-decision; minutes on the box. Guess: p99 > 200 ms burst, < 50 ms spread.
+- (c) **A size1m updates/s on a CPU**, one short Kaggle cell. Guess 1–5/s: ratio 512 at 5 Hz marginal.
+- (d) Lives > 1M: SAC + 1M FIFO collapses after a world change (streaming Fig 4); resets there untested.
+
+**Not verified:** D'Oro 2023 small-buffer ablation; AltNet's number; streaming App. E.9; Reset & Distill sweep; DayDreamer's learner; any Apple-silicon SAC/Dreamer timing (none found); laptop core speed and per-update ms (assumed); DreamerV3 replay bytes/step.
 
 ## 11. Porting Dreamer to MLX, and renting a GPU for the large runs (2026-11-15; serves order J5, the decisive test in PLAN, and the move to the Mac)
 
