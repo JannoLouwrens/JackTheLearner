@@ -1008,15 +1008,15 @@ def test_stage2mem_errored_kernel_is_reattached_once_and_its_cut_cells_carried_o
     then `run_parallel` raised KeyError 'lives' (a cut B-mem record has none):
     Kaggle said ERROR, the fresh watcher fetched nothing, the chain died. Now:
     no KeyError on a lives-less record; a submit that ends status=error with
-    nothing fetched is reattached ONCE to the kernel named in THIS process's own
-    receipt (JACK_REUSE_KERNEL set only for that call), its cell files become
-    segment 0 and the chain carries on. No receipt / another pid's -> raises."""
+    nothing fetched has the named files of the kernel in THIS process's own
+    receipt pulled (submit's final result drops artifacts on an error); they
+    become segment 0 and the chain carries on. No receipt / another pid's -> raises."""
     import json
     import os
     from experiments import gpu
     from experiments.gpu import JobResult
     bm = b"# s2\n\n**STATUS: FROZEN (B only)**\n**STATUS-BMEM: FROZEN (planted)**\n"
-    real = (gpu.submit, gpu.build_job, gpu.SUBMISSION_LOG)
+    real = (gpu.submit, gpu.build_job, gpu.SUBMISSION_LOG, gpu._kaggle_fetch_output)
     try:
         jl.set_variant("stage2mem")
         with tempfile.TemporaryDirectory() as t:
@@ -1031,16 +1031,22 @@ def test_stage2mem_errored_kernel_is_reattached_once_and_its_cut_cells_carried_o
                                          "T": 1_000_000, "decisions": 219000, "cut": True,
                                          "resumable": True, "carry": jc.carry_name(a, sd)}))
                 files[f.name] = str(f)
-            calls = []
+            calls, pulled = [], []
 
             def fake_submit(body, **kw):
                 calls.append(os.environ.get("JACK_REUSE_KERNEL"))
-                if len(calls) == 1:
-                    return JobResult("kaggle-cpu", False,
-                                     message="all backends failed: kaggle-cpu: status=error")
-                return JobResult("kaggle-cpu", False, artifacts=dict(files), job_id=job,
-                                 message="status=error")
-            gpu.submit = fake_submit
+                return JobResult("kaggle-cpu", False,
+                                 message="all backends failed: kaggle-cpu: status=error")
+
+            def fake_fetch(ref, work, fetch, fetch_only, timeout_s=300):
+                pulled.append((ref, sorted(fetch), fetch_only))
+                d = Path(work) / "out"
+                d.mkdir()
+                for n, f in files.items():
+                    (d / n).write_text(Path(f).read_text())
+                (d / (ref.split("/")[-1] + ".log")).write_text("[]")
+                return d, ""
+            gpu.submit, gpu._kaggle_fetch_output = fake_submit, fake_fetch
             other = {"phase": "result", "attempt_id": "1-99999999-kaggle-cpu",
                      "message": "status=error", "job_id": "u/not-mine"}
             log.write_text(json.dumps(other) + "\n")
@@ -1049,13 +1055,14 @@ def test_stage2mem_errored_kernel_is_reattached_once_and_its_cut_cells_carried_o
                 raise AssertionError("another process's errored kernel was reattached")
             except RuntimeError:
                 pass
-            assert calls == [None] and not jl.seg_file(1, 0).exists()
+            assert calls == [None] and not pulled and not jl.seg_file(1, 0).exists()
             mine = dict(other, attempt_id=f"1-{os.getpid()}-kaggle-cpu", job_id=job)
             log.write_text(json.dumps(other) + "\n" + json.dumps(mine) + "\n")
             calls.clear()
             r = with_prereg(bm, lambda: jl.kernel(1, HEAD, 0))
-            assert calls == [None, job], calls
-            assert "JACK_REUSE_KERNEL" not in os.environ
+            assert calls == [None], "one submit, no second push"
+            assert len(pulled) == 1 and pulled[0][0] == job and pulled[0][2] is True
+            assert set(files) <= set(pulled[0][1]), "only the named files"
             assert r.get("next_segment") == 1, r
             seg = json.loads(jl.seg_file(1, 0).read_text())
             assert seg["kernel"]["job_id"] == job and seg["pin"] == HEAD
@@ -1063,7 +1070,7 @@ def test_stage2mem_errored_kernel_is_reattached_once_and_its_cut_cells_carried_o
                 [f"{a}_s{sd}" for a, sd in cells]
             assert rr.resumable(seg), "segment 1 must mount this kernel's carries"
     finally:
-        gpu.submit, gpu.build_job, gpu.SUBMISSION_LOG = real
+        gpu.submit, gpu.build_job, gpu.SUBMISSION_LOG, gpu._kaggle_fetch_output = real
         jl.set_variant("j24")
 
 

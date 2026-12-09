@@ -605,23 +605,28 @@ def errored_job(log=None, pid=None) -> str | None:
 def reattach_errored(sub, body: str, fetch: list, sources):
     """J48 12-09: a stage2mem kernel at pin 16906915 wrote every cell file and
     carry, then raised in `run_parallel`'s print (a cut B-mem record has no
-    `lives`), so Kaggle marked it ERROR and a fresh watcher fetches nothing from
-    an errored kernel. Reattach ONCE (JACK_REUSE_KERNEL, which fetches on any
-    terminal status) to bring its outputs home; `_from_artifacts` then reads only
-    what the kernel wrote — never invented. None = nothing to reattach."""
-    from experiments.gpu import build_job, submit
+    `lives`), so Kaggle marked it ERROR — and `submit`'s final "all backends
+    failed" result carries no artifacts (a reattach's fetched files are dropped
+    there too). So pull ONLY the named `fetch` files of the kernel this
+    process's own receipt says ended status=error (the reattach fetcher's own
+    path) and hand them to `_from_artifacts`, which reads only what the kernel
+    wrote — never invented. None = nothing to fetch."""
+    import tempfile
+    from experiments import gpu
     job = errored_job()
     if not job or "status=error" not in str(sub.message):
         return None
-    print(f"j24: {job} ended ERROR with nothing fetched — reattaching once to "
-          "harvest what it wrote", flush=True)
-    os.environ["JACK_REUSE_KERNEL"] = job
-    try:
-        return submit(build_job(body), prefer="kaggle-cpu", est_hours=EST_HOURS,
-                      timeout_s=rr.REMOTE_TIMEOUT_S, fetch=fetch, kernel_sources=sources,
-                      fetch_only=True)
-    finally:
-        os.environ.pop("JACK_REUSE_KERNEL", None)
+    print(f"j24: {job} ended ERROR with nothing fetched — fetching the files it wrote",
+          flush=True)
+    OUT.mkdir(parents=True, exist_ok=True)
+    work = Path(tempfile.mkdtemp(prefix="errfetch_", dir=OUT))
+    outdir, note = gpu._kaggle_fetch_output(job, work, list(fetch), True)
+    artifacts, log_path, _, _ = gpu._kaggle_collect(outdir, job.split("/")[-1])
+    if note:
+        print(f"j24: {job}: {note}", flush=True)
+    return gpu.JobResult("kaggle-cpu", False, artifacts=artifacts, job_id=job,
+                         log_path=log_path, message=f"status=error (files fetched: "
+                         f"{sorted(artifacts)})")
 
 
 def _from_artifacts(artifacts: dict, cl: list) -> dict | None:
