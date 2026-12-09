@@ -358,7 +358,7 @@ def run_parallel(cell_list: list, outdir, T: int, carry_root, resume_root=None,
         if p.returncode != 0:
             rec["error"] = f"rc={p.returncode}: {err.decode()[-800:]}"
         res[f"{arm}_s{seed}"] = rec
-        print(f"{arm} s{seed}: rc {p.returncode}, {len(rec['lives'])} lives", flush=True)
+        print(f"{arm} s{seed}: rc {p.returncode}, {len(rec.get('lives') or [])} lives", flush=True)
     return res
 
 
@@ -479,6 +479,8 @@ def kernel(seed: int, pin: str, segment: int = 0) -> dict:
     sub = submit(build_job(body), prefer="kaggle-cpu", est_hours=EST_HOURS,
                  timeout_s=rr.REMOTE_TIMEOUT_S, fetch=fetch, kernel_sources=sources,
                  fetch_only=True)
+    if not sub.ok and not sub.artifacts:
+        sub = reattach_errored(sub, body, fetch, sources) or sub
     if sub.ok and SUMMARY in sub.artifacts:
         r = result_json(sub, SUMMARY)
     else:
@@ -490,7 +492,7 @@ def kernel(seed: int, pin: str, segment: int = 0) -> dict:
     r["kernel"] = {"job_id": sub.job_id, "duration_s": sub.duration_s,
                    "charge_seconds": sub.charge_seconds, "name": f"{TAG}_s{seed}", "pin": pin}
     for k, rec in r["cells"].items():
-        print(f"{k}: {len(rec['lives'])} lives" + (" (cut)" if rec.get("cut") else "")
+        print(f"{k}: {len(rec.get('lives') or [])} lives" + (" (cut)" if rec.get("cut") else "")
               + (" (carried on)" if rec.get("resumable") else "")
               + (f" ERROR {rec['error']}" if "error" in rec else ""), flush=True)
     SEGS.mkdir(parents=True, exist_ok=True)
@@ -577,6 +579,49 @@ def timing(pin: str, T: int = TIMING_T) -> dict:
     TIMING_FILE.write_text(json.dumps(out, indent=1) + "\n")
     print(json.dumps({k: out[k] for k in ("decisions_per_s", "slowest_decisions_per_s", "setup_s")}), flush=True)
     return out
+
+
+def errored_job(log=None, pid=None) -> str | None:
+    """The Kaggle kernel THIS process last saw end `status=error`, read from its
+    own result receipt (attempt ids carry the pid). `submit`'s final result drops
+    the job id when every backend failed, so the receipt is where it survives."""
+    from experiments import gpu
+    log = Path(log or gpu.SUBMISSION_LOG)
+    tag = f"-{pid or os.getpid()}-kaggle-cpu"
+    job = None
+    if log.exists():
+        for line in log.read_text().splitlines():
+            try:
+                e = json.loads(line)
+            except ValueError:
+                continue
+            if (e.get("phase") == "result" and str(e.get("attempt_id", "")).endswith(tag)
+                    and str(e.get("message", "")).startswith("status=error")
+                    and "/" in str(e.get("job_id", ""))):
+                job = e["job_id"]
+    return job
+
+
+def reattach_errored(sub, body: str, fetch: list, sources):
+    """J48 12-09: a stage2mem kernel at pin 16906915 wrote every cell file and
+    carry, then raised in `run_parallel`'s print (a cut B-mem record has no
+    `lives`), so Kaggle marked it ERROR and a fresh watcher fetches nothing from
+    an errored kernel. Reattach ONCE (JACK_REUSE_KERNEL, which fetches on any
+    terminal status) to bring its outputs home; `_from_artifacts` then reads only
+    what the kernel wrote — never invented. None = nothing to reattach."""
+    from experiments.gpu import build_job, submit
+    job = errored_job()
+    if not job or "status=error" not in str(sub.message):
+        return None
+    print(f"j24: {job} ended ERROR with nothing fetched — reattaching once to "
+          "harvest what it wrote", flush=True)
+    os.environ["JACK_REUSE_KERNEL"] = job
+    try:
+        return submit(build_job(body), prefer="kaggle-cpu", est_hours=EST_HOURS,
+                      timeout_s=rr.REMOTE_TIMEOUT_S, fetch=fetch, kernel_sources=sources,
+                      fetch_only=True)
+    finally:
+        os.environ.pop("JACK_REUSE_KERNEL", None)
 
 
 def _from_artifacts(artifacts: dict, cl: list) -> dict | None:
