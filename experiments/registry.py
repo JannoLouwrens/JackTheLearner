@@ -492,7 +492,7 @@ LADDER: list[Spec] = [
          notes="RE-REGISTERED 2026-12-06 (ruling 186): bar unchanged (5 sigma, every seed > random, "
                "twin must not clear), now on the Playground HumanoidWalk row at E 127,795,200; the "
                "old torch implementation is tests/t201_torch_superseded.py, unreachable. "
-               "COVERS: human-like body (claim). Budget GPU->GPU_LONG after v3: first healthy run (all seeds "
+               "COVERS: human-like body (fixture). Ruling 200 (2026-12-09): a reproduction of a published learner on a published body, not his own body, so it supports and never claims. Budget GPU->GPU_LONG after v3: first healthy run (all seeds "
                "beat random, curve climbing at cutoff) failed only effect "
                "size, 2.21 sigma at 192K steps/seed. Threshold unchanged. "
                "REPAIRED_BY D1.0 (69th audit B3, 2026-09-04): this is the "
