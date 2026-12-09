@@ -2679,6 +2679,12 @@
       "hours": 0.0105,
       "ok": false,
       "week": "2026-W49"
+    },
+    "ladder-1796838010": {
+      "backend": "colab",
+      "hours": 0.6805,
+      "ok": true,
+      "week": "2026-W49"
     }
   },
   "full_weeks": {
@@ -3116,7 +3122,7 @@
       "kaggle_failed": 3.2333
     },
     "2026-W49": {
-      "colab": 2.7176,
+      "colab": 3.3981,
       "colab_failed": 0.0105,
       "kaggle": 24.8728,
       "kaggle_failed": 0.0
