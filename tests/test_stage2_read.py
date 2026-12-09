@@ -324,6 +324,102 @@ def test_cell_must_be_a_stage2_run_and_name_its_file():
         R.load(d)
 
 
+def test_bmem_half():
+    """B-mem's half (J48 (3)): planted each way, paired seeds, same bar as B's
+    half, its own stamp and reads file; mutants caught."""
+    c = cells(b=20, bmem=30, floor=5.0); del c["A"]
+    r = R.judge_bmem_half(c, 1)
+    assert r["verdict"] == "BMEM_HALF" and r["comparison"] == "BMEM_AHEAD" and r["p"] < R.ALPHA
+    assert r["seat"] is None and r["n"] == 10 and r["eats"] == {"B-mem": "10/10", "B": "10/10"}
+    assert r["theta_late"] == R.judge_b_half(c, 1)["theta_late"] == 10.0   # one bar
+    assert R.judge_bmem_half(cells(b=20, bmem=12), 1)["comparison"] == "B_AHEAD"
+    r = R.judge_bmem_half(cells(b=20, bmem=20), 1)
+    assert r["comparison"] == "NOT_DISTINGUISHED" and r["p"] > 0.5
+    # paired: look 1 reads seeds 3001-3010 of BOTH arms; B's look-2 seeds cannot move it
+    c = cells(b=20, bmem=20)
+    for s in S[10:]:
+        c["B"][s]["late_meals_per_life"] = 0.0
+    assert R.judge_bmem_half(c, 1)["comparison"] == "NOT_DISTINGUISHED"
+    assert R.judge_bmem_half(cells(b=20, bmem=20, drop=("B-mem", 3021)), 1)["n"] == 10
+    with pytest.raises(R.Refused, match="B-mem: missing"):
+        R.judge_bmem_half(cells(bmem=20, drop=("B-mem", 3004)), 1)
+    with pytest.raises(R.Refused, match="absent"):
+        R.judge_bmem_half(cells(), 1)
+    c = cells(bmem=20); c["B-mem"][3002]["complete"] = False
+    with pytest.raises(R.Refused, match="not whole"):
+        R.judge_bmem_half(c, 1)
+    c = cells(bmem=20); c["B-mem"][3002]["T"] = 576
+    with pytest.raises(R.Refused, match="1,000,000"):
+        R.judge_bmem_half(c, 1)
+    assert R.judge_bmem_half(cells(bmem=20, floor_hi=2), 1)["verdict"] == "VOID"
+    # void: B-mem only, after its ONE relaunch; B's same seed drops too (equal, paired n)
+    c = _not_whole(cells(b=20, bmem=20), "B-mem", 3003)
+    r = R.judge_bmem_half(c, 1, void=[("B-mem", 3003)])
+    assert r["n"] == 10 - 1 and 3003 not in r["per_run_B"] and r["void"] == ["B-mem:3003"]
+    with pytest.raises(R.Refused, match="only B-mem seeds"):
+        R.judge_bmem_half(_not_whole(cells(bmem=20), "B", 3003), 1, void=[("B", 3003)])
+    with pytest.raises(R.Refused, match="relaunch"):
+        R.judge_bmem_half(_not_whole(cells(bmem=20), "B-mem", 3003, relaunched=False), 1,
+                          void=[("B-mem", 3003)])
+    # files: two dirs, each gives only its own arms; stamp; once a look
+    tmp = Path(tempfile.mkdtemp()); dm = tmp / "m"; db = tmp / "b"; dm.mkdir(); db.mkdir()
+    c = cells(b=20, bmem=30)
+    for s, d in c["B-mem"].items():
+        (dm / f"s2_B-mem_s{s}.json").write_text(json.dumps(d))
+    (dm / "s2_B_s3001.json").write_text(json.dumps({**c["B"][3001], "late_meals_per_life": 99.0}))
+    for arm in ("B", "F-blind"):
+        for s, d in c[arm].items():
+            (db / f"s2_{arm}_s{s}.json").write_text(json.dumps(d))
+    (db / "s2_B-mem_s3001.json").write_text(json.dumps({**c["B-mem"][3001], "complete": False}))
+    bonly = tmp / "b.md"; bonly.write_text("**STATUS: FROZEN — B's ARMS ONLY — 12-06.**\n")
+    rd = tmp / "r.jsonl"
+    with pytest.raises(R.Refused, match="STATUS-BMEM"):
+        R.read_bmem_half(dm, db, 1, prereg=bonly, reads=rd)
+    bonly.write_text(bonly.read_text() + "**STATUS-BMEM: DRAFT**\n")
+    with pytest.raises(R.Refused, match="STATUS-BMEM"):
+        R.read_bmem_half(dm, db, 1, prereg=bonly, reads=rd)
+    assert not rd.exists()
+    bm = tmp / "m.md"; bm.write_text("**STATUS: DRAFT**\n**STATUS-BMEM: FROZEN 12-09**\n")
+    with pytest.raises(R.Refused, match="STATUS-BMEM"):     # B's arms must be frozen too
+        R.read_bmem_half(dm, db, 1, prereg=bm, reads=rd)
+    fz = tmp / "f.md"
+    fz.write_text("**STATUS: FROZEN — B's ARMS ONLY.**\n**STATUS-BMEM: FROZEN — 12-09.**\n")
+    r = R.read_bmem_half(dm, db, 1, prereg=fz, reads=rd)
+    assert r["comparison"] == "BMEM_AHEAD" and r["per_run_B"][3001] == 19.0   # stray B ignored
+    with pytest.raises(R.Refused, match="already read"):
+        R.read_bmem_half(dm, db, 1, prereg=fz, reads=rd)
+    assert R.bmem_frozen() is True                       # the real prereg carries ruling 198
+    assert R.BMEM_READS != R.READS and R.BMEM_READS.name != "reads_b_half.jsonl"
+    # mutants: the comparison reading B's look-2 seeds, a bar from B-mem, B's stamp alone
+    mp = _MP()
+    try:
+        mp.setattr(R, "LOOK_SEEDS", {1: S[10:20], 2: S})
+        c = cells(b=20, bmem=20)
+        for s in S[10:]:
+            c["B"][s]["late_meals_per_life"] = 0.0
+        assert R.judge_bmem_half(c, 1)["comparison"] == "BMEM_AHEAD"   # mutant moves it
+    finally:
+        mp.undo()
+    try:
+        mp.setattr(R, "FLOOR", ("B-mem",))
+        assert R.judge_bmem_half(cells(b=20, bmem=30), 1)["verdict"] == "VOID"  # mutant bar
+    finally:
+        mp.undo()
+    assert R.judge_bmem_half(cells(b=20, bmem=30), 1)["verdict"] == "BMEM_HALF"
+    try:
+        mp.setattr(R, "_check", lambda *a, **k: None)          # mutant: no whole-run check
+        c = cells(bmem=20); c["B-mem"][3002]["complete"] = False
+        assert R.judge_bmem_half(c, 1)["verdict"] == "BMEM_HALF"
+    finally:
+        mp.undo()
+    try:
+        mp.setattr(R, "bmem_frozen", R.prereg_frozen)
+        assert R.bmem_frozen(bonly) is True                  # mutant would read on B's stamp
+    finally:
+        mp.undo()
+    assert R.bmem_frozen(bonly) is False
+
+
 if __name__ == "__main__":
     for k, v in list(globals().items()):
         if k.startswith("test_"):

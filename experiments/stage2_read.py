@@ -78,6 +78,9 @@ came home — the race variant's mark, `export_race`). A voided main seed drops
 from n (printed); a voided floor seed drops from the bar, which is computed
 over the floor seeds left — refused below MIN_FLOOR (the order's "bar from
 4"). The full A-vs-B read refuses any void (unequal n: a sitting's line).
+B-mem's half (J48 (3), ruling 198's stamp): `python -m experiments.stage2_read
+--bmem-half BMEM_DIR B_DIR LOOK` — B-mem vs B on the same seeds, same bar, the
+primary test's form printed beside; seats nothing; `reads_bmem_half.jsonl`.
 Built on synthetic cells only. Nothing here has read a real stage-2 run.
 """
 from __future__ import annotations
@@ -304,6 +307,93 @@ def read_b_half(raw_dir: Path, look: int, prereg: Path = PREREG, reads: Path = N
     return res
 
 
+BMEM_STAMP = "**STATUS-BMEM:"   # ruling 198's stamp line (j24_launch refuses without it too)
+BMEM_READS = Path("/data/jack-logs/stage2mem/reads_bmem_half.jsonl")
+
+
+def bmem_frozen(path: Path = PREREG) -> bool:
+    """B-mem's half needs B's arms frozen AND its own `**STATUS-BMEM: FROZEN`
+    line (ruling 198). B's stamp alone (ruling 185) never freezes B-mem."""
+    if not prereg_frozen(path):
+        return False
+    for line in path.read_text().splitlines():
+        if line.startswith(BMEM_STAMP):
+            return line.startswith(BMEM_STAMP + " FROZEN")
+    return False
+
+
+def judge_bmem_half(cells: dict, look: int, void=()) -> dict:
+    """B-mem's half (J48 (3); prereg reader line "Beside: B-mem vs B the same
+    test"): B-mem's look seeds against B's SAME seeds (paired by world seed,
+    `j24_launch.SEEDS` for stage2mem), the same floor bar as B's half (F-blind
+    3001-3005, computed before any arm), per-arm eats k/n, reached-and-lost,
+    Boschloo on eating counts, and the primary test's form (PRIMARY_TEST, alpha
+    ALPHA a look). `seat` is always None (ruling 137: B-mem is read beside B,
+    it seats nothing). VOID by name: B-mem seeds only (its ONE relaunch came
+    home not whole); a voided B-mem seed drops B's same seed too, so n stays
+    equal and paired. B's and the floor's cells were read whole in B's half —
+    voiding them here is refused. A's cells are ignored. Pure."""
+    void = sorted({(str(a), int(s)) for a, s in void})
+    other = [f"{a}:{s}" for a, s in void if a != "B-mem"]
+    if other:
+        raise Refused(f"void {other}: only B-mem seeds are voided in B-mem's half "
+                      "(B and the floor were read in B's half)")
+    use = {a: r for a, r in cells.items() if a in ("B-mem", "B") + FLOOR}
+    if "B-mem" not in use:
+        raise Refused("B-mem's cells absent")
+    _check(use, look, main=("B-mem", "B"), void=void)
+    gone = {s for _, s in void}
+    seeds = tuple(s for s in LOOK_SEEDS[look] if s not in gone)
+    theta, floor_eats = _bar(cells)
+    out = {"half": "B-mem", "look": look, "n": len(seeds), "theta_late": theta,
+           "n_floor": len(FLOOR_SEEDS), "void": [f"{a}:{s}" for a, s in void],
+           "floor_eats": floor_eats, "seat": None, "test": PRIMARY_TEST}
+    if floor_eats > 1:
+        return {**out, "verdict": "VOID", "line": 1,
+                "why": f"floor runs eating {floor_eats} > 1 at θ {theta:.3f}"}
+    v = {a: [float(cells[a][s]["late_meals_per_life"]) for s in seeds] for a in ("B-mem", "B")}
+    eats = {a: [s for s, x in zip(seeds, v[a]) if x > theta] for a in v}
+    lost = [s for s, x in zip(seeds, v["B-mem"]) if x <= theta
+            and float(cells["B-mem"][s].get("best_window_meals_per_life", 0)) > theta]
+    p = _perm_p(v["B-mem"], v["B"])
+    diff = float(np.mean(v["B-mem"]) - np.mean(v["B"]))
+    cmp_ = ("BMEM_AHEAD" if diff > 0 else "B_AHEAD") if p < ALPHA else "NOT_DISTINGUISHED"
+    return {**out, "verdict": "BMEM_HALF", "line": None, "comparison": cmp_, "p": p,
+            "diff": diff, "per_run": {s: x for s, x in zip(seeds, v["B-mem"])},
+            "per_run_B": {s: x for s, x in zip(seeds, v["B"])},
+            "eats": {a: f"{len(eats[a])}/{len(seeds)}" for a in v},
+            "eating_runs": eats["B-mem"], "means": {a: float(np.mean(v[a])) for a in v},
+            "reached_and_lost": lost,
+            "beside": {"boschloo_eats_Bmem_vs_B": _boschloo_p(
+                len(eats["B-mem"]), len(seeds), len(eats["B"]), len(seeds))},
+            "why": f"B-mem - B late meals/life {diff:+.3f}, p {p:.4f} ({PRIMARY_TEST}, "
+                   f"alpha {ALPHA} a look, paired seeds {seeds[0]}-{seeds[-1]}); "
+                   f"B-mem {len(eats['B-mem'])}/{len(seeds)} over θ_late {theta:.3f}; seats nothing"}
+
+
+def read_bmem_half(bmem_dir: Path, b_dir: Path, look: int, prereg: Path = PREREG,
+                   reads: Path = None, void=()) -> dict:
+    """B-mem's half ONCE a look, into its own file (never READS or B's half's).
+    B-mem's cells from its own export (`stage2mem/chains/cells`), B's and the
+    floor's from stage 2's (`stage2/chains/cells`) — each dir gives only its
+    own arms, so a stray copy cannot stand in for the other's run."""
+    reads = reads or BMEM_READS
+    if not bmem_frozen(prereg):
+        raise Refused("prereg stage2_a_vs_b.md has no `**STATUS-BMEM: FROZEN` line "
+                      "(or B's arms are not frozen): B-mem's half is not judged")
+    if reads.exists():
+        for line in reads.read_text().splitlines():
+            if line.strip() and json.loads(line).get("look") == look:
+                raise Refused(f"B-mem's half at look {look} was already read: {reads}")
+    cm, cb = load(bmem_dir), load(b_dir)
+    cells = {"B-mem": cm.get("B-mem", {}), **{a: r for a, r in cb.items() if a in ("B",) + FLOOR}}
+    res = judge_bmem_half(cells, look, void=void)
+    reads.parent.mkdir(parents=True, exist_ok=True)
+    with reads.open("a") as fh:
+        fh.write(json.dumps(res) + "\n")
+    return res
+
+
 def judge(cells: dict, look: int, void=()) -> dict:
     """The reading order above. Pure: no files, no freeze check."""
     if void:
@@ -412,12 +502,15 @@ if __name__ == "__main__":
             arm, _, sd = argv[i + 1].rpartition(":")
             void.append((arm, int(sd)))
             del argv[i:i + 2]
-        if argv[:1] == ["--b-half"]:
+        if argv[:1] == ["--bmem-half"]:
+            print(json.dumps(read_bmem_half(Path(argv[1]), Path(argv[2]), int(argv[3]),
+                                            void=void), indent=1))
+        elif argv[:1] == ["--b-half"]:
             print(json.dumps(read_b_half(Path(argv[1]), int(argv[2]), void=void), indent=1))
         elif void:
-            raise Refused("--void is B's half only (--b-half)")
+            raise Refused("--void is a half's only (--b-half / --bmem-half)")
         else:
             print(json.dumps(read(Path(argv[0]), int(argv[1])), indent=1))
     except (Refused, IndexError, ValueError) as e:
-        print(f"REFUSED: {e}  (usage: stage2_read [--b-half [--void ARM:SEED ...]] RAW_DIR LOOK)")
+        print(f"REFUSED: {e}  (usage: stage2_read [--b-half [--void ARM:SEED ...]] RAW_DIR LOOK | --bmem-half [--void B-mem:SEED ...] BMEM_DIR B_DIR LOOK)")
         sys.exit(2)
