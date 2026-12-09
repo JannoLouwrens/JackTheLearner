@@ -71,6 +71,18 @@ their id's value as today). The noise panel keeps its noise, draw for draw.
 - Obs width changes (bins16 80 → row128 256): **a timing cell < 1 kernel-h
   first** (rulings 86, 99); a cap-cut cell gets ruling 197's one relaunch.
 
+## Timing (priced 12-09 14:39, before any seed)
+
+Timing kernel `jannolouwrens/jack-cpu-1796826274` at pin `248a263e`, one unit's
+shape (E2-B + E2-F-blind, timing seed 971, 20k decisions each, 2 cells in
+parallel, nproc 4): **26.04 / 26.00 decisions/s** (setup 21 s; 891 s kernel;
+receipt `/data/jack-logs/e2/timing_kernel.json`). S2-B's own timing on bins16
+(3 cells a kernel) was 17.82–19.20. So 1M a cell ≈ 38.5k s ≈ 10.7 h wall a
+unit, plus carry overhead — about 2 of the 4 sessions `max_segments` allows;
+the cap leaves ~2 sessions' slack for a slowdown late in the life (the
+buffer grows). 3 units ≈ 32 kernel-h of Kaggle CPU (CPU sessions are not on
+the 30 GPU-h meter).
+
 ## The bar (written before any seed)
 
 Per run: late meals a life (lives starting ≥ 500k), S1's window.
