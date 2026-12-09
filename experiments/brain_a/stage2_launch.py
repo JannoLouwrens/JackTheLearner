@@ -67,6 +67,38 @@ def segment_overrides(seed: int, segment: int, resume_from: str | None = None) -
                      resume_from=resume_from if segment else None)
 
 
+def carry_source(seed: int, segment: int, prev: dict | None) -> tuple:
+    """Segment `segment`'s Kaggle source and resume path, from the PREVIOUS segment's receipt
+    `prev` = {"seed", "segment", "kernel": "<user>/<slug>", "status", "ckpt": "<file name>",
+    "ckpt_step"}. Returns (kernel_sources, resume_from); segment 0 -> (None, None).
+
+    Refuses, by name, every carry Kaggle or the race would not honour:
+    - a source kernel whose status is not `complete` — Kaggle refuses an ERROR kernel as a
+      kernel source ("not valid kernel sources"; J48 12-09 lost B-mem units 1/2's whole seg 0
+      to it: the carries were saved, then a print raised, and nothing could be mounted). So a
+      segment kernel must end COMPLETE once its checkpoint is written (the chain's job body).
+    - a receipt for another seed or not the immediately previous segment;
+    - a checkpoint not AT the segment boundary (a cut life is not a carried life: ruling 197).
+    """
+    if segment == 0:
+        if prev is not None:
+            raise Refused("stage2_launch: segment 0 takes no source")
+        return None, None
+    if not prev:
+        raise Refused(f"stage2_launch: segment {segment} of {seed} needs the previous segment's receipt")
+    if prev.get("seed") != seed or prev.get("segment") != segment - 1:
+        raise Refused(f"stage2_launch: receipt is seed {prev.get('seed')} segment {prev.get('segment')}, "
+                      f"not seed {seed} segment {segment - 1}")
+    if str(prev.get("status", "")).lower() != "complete":
+        raise Refused(f"stage2_launch: source kernel {prev.get('kernel')} ended status="
+                      f"{prev.get('status')} — Kaggle mounts only a COMPLETE kernel as a source")
+    if prev.get("ckpt_step") != segment * SEG_T or not prev.get("ckpt"):
+        raise Refused(f"stage2_launch: source checkpoint at step {prev.get('ckpt_step')}, not the "
+                      f"segment boundary {segment * SEG_T} — a cut segment is not a carry")
+    slug = str(prev["kernel"]).split("/")[-1]
+    return [prev["kernel"]], f"/kaggle/input/{slug}/{prev['ckpt']}"
+
+
 def plan(look: int = 1) -> list:
     return [{"seed": s, "segment": g, "decisions": (g * SEG_T, (g + 1) * SEG_T)}
             for s in LOOKS[look] for g in range(N_SEGS)]

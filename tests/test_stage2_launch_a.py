@@ -67,6 +67,24 @@ def test_segment_overrides_carry():
     assert "checkpoint.resume_from=/kaggle/input/x/ckpt.ckpt" in o1
 
 
+def test_carry_source_refuses_what_kaggle_or_the_race_would_not_honour():
+    ok = {"seed": 3001, "segment": 0, "kernel": "u/a-s2-3001-seg0", "status": "complete",
+          "ckpt": "ckpt_500000_0.ckpt", "ckpt_step": 500_000}
+    assert L.carry_source(3001, 0, None) == (None, None)
+    assert L.carry_source(3001, 1, ok) == (["u/a-s2-3001-seg0"],
+                                           "/kaggle/input/a-s2-3001-seg0/ckpt_500000_0.ckpt")
+    with refused("COMPLETE"):          # J48 12-09: an ERROR kernel cannot be a source
+        L.carry_source(3001, 1, dict(ok, status="error"))
+    with refused("receipt"):
+        L.carry_source(3001, 1, None)
+    with refused("not seed 3001 segment 0"):
+        L.carry_source(3001, 1, dict(ok, seed=3002))
+    with refused("boundary"):          # a cut segment is not a carry
+        L.carry_source(3001, 1, dict(ok, ckpt_step=214_000))
+    with refused("takes no source"):
+        L.carry_source(3001, 0, ok)
+
+
 def test_real_prereg_at_head_is_unstamped_for_A():
     # today (12-09) A waits on J49; when a sitting stamps it, re-point this to a planted draft
     assert not L.stamped(L.prereg_at("HEAD"))
