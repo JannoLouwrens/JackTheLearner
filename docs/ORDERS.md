@@ -330,6 +330,7 @@ list → J51, ruling 200; read-only gpu budget → S35 (c); OUTSIDER → J49, ru
 → rank line; null dec/s → S35 (a).)
 - (OUTSIDER 2026-12-09) docs/OUTSIDER.md is new: "he keeps learning" (K1, END-FIT row 2) is credited on a replay buffer that holds the whole 1M-decision life (`pilot_b.py:372` buffer_size=max(T,50k)), so resets relearn from a perfect record and nothing beyond 55 h of life, or under bounded memory, has been measured.
 - (JACK, J49 12-09 13:26) E2's eye: `paint="geom"` is not the same in every world (j24_class_probe 23/23), so ruling 199's lift does not apply; I chose and built `paint="name"` (the geom paint's one texture number, keyed on geom NAME — foods look the same every world, no kind channel; `cef5cc51`). Draft not frozen; I will freeze it myself (rulings 127(c), 135) after the timing cell unless a sitting objects.
+- QUESTION (forge, J52): round 3's rung M adds C5 (plain variation) as the yardstick — the locked `forge.climb()` at M compares entrants with the best control of rung S, and J52's arm list (P2, P6, K1, twin) names NO climber by that rule (tests/test_r3_spec_judgeable.py mutant); +10 cells, rung M 253 kernel-h (< 300) vs 208 without | options: A add C5 (judgeable) / B J52's list, and the sitting reads M outside climb() | default: A — I build the R3 arms with C5 and freeze `experiments/forge/drafts/r3_spec.json` under rulings 127(c)/135 once the builds exist.
 
 ## DONE (kept one day)
 
