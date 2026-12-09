@@ -225,6 +225,8 @@ branches: `coverage --check` goes red from the change → that is the ratchet se
 serves: M4 · philosophy 4 (nothing faked — the owner must not read "walks" for a reproduction).
 **done when:** coverage shows no claim PASS on "human-like body" and the list is committed.
 state: 12-09 12:35 (DIRECTOR) opened.
+state: 12-09 19:50 (JACK) (1) DONE `22a6cf69`: T2.01 `COVERS: human-like body (fixture)` — coverage now `human-like body … 0 pass`, "support passing, not credited: T2.01 (fixture)"; nothing-passing 15 → 16. `coverage --check` rc=2 before AND after; its output differs only in those lines (no new red from this change).
+state: Next: (2) T201_FREED.md, one line for each of the 25 specs; then (3) name the 10 VENUE UNDECLARED specs from `run verify` and declare their venues.
 
 ### J52 — Forge round 3: P2 and P6 against K1 at the long rung (lane forge)
 part: The science lab + Learning to eat · stage: 2 · step: 4 · prior: FORGE.md F3; `FORGE_POOL.md` (P2, P6 entered); round 2 read 12-06 by its frozen ruler (P2 0.335 · P6 0.330 · B+K1 0.239 · lr-0 twin 0.020, seeds ± 0.2); §5

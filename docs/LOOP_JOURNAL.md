@@ -5318,3 +5318,8 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Paired A timing (Colab, ONE T4 shared, Kaggle quota gone) READ ONCE `a7b153a5`: both lives cut at 2,400 s, step 9,000–9,999 → 3.75–4.17 dec/s each vs 15.21 alone (Kaggle cell) → 0.25–0.30 × a life, 0.49–0.61 × as a pair. Halving branch does not fire; one-GPU-a-life on 2×T4 untimed (venue confound said). Sheet (e).
 - `be60a286`: A's launcher, first half — plan (3001–3021 look order, 2 × 500k carried) + guard refusing every race seed without `**STATUS-A: FROZEN`; launch still refuses "chain not built". Planted test 7/7, mutant caught.
 - Served: 6 (A's GPU price measured, not assumed; no free hours spent on a pairing that loses) and 4 (A cannot fly a race life before a sitting stamps it).
+## 2026-12-09 19:50 · JACK · J51 (1): T2.01 no longer claims "human-like body"
+- J49 E2 ×3 and J48 B-mem ×2 are still on Kaggle with nothing home, and J50's carry chain would not fit a 27-min slot → J51.
+- `22a6cf69`: T2.01's cover for human-like body changed from claim to fixture (ruling 200: it reproduces a published learner on a published body). coverage: human-like body 1 pass → 0 pass, credited as support; nothing-passing 15 → 16. `coverage --check` was rc=2 before and after, and its only output change is these lines.
+- Next: (2) the 25 freed specs in T201_FREED.md, then (3) the 10 undeclared venues.
+- Served: 4 (nothing faked: the owner must not read "walks" from a reproduction) and 7 (the human-like body row now says honestly that it is open).
