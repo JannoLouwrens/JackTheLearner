@@ -5287,3 +5287,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Note: j24_chain needs Python ≥3.10 (`float | None`); the project venv is 3.9 — checked under /data/venvs/jack-std.
 - Next: export for tag e2, a variant test, timing cell, freeze, launch.
 - Served: 3 (nothing assumed — the labelled eye's role gets tested) and 4 (M1's certificate re-earned, controls that could fail did).
+
+## 2026-12-09 14:28 · JACK · J49: E2's export + test, timing cell on Kaggle
+- All Kaggle seats were empty (no watcher alive). J49 next step taken.
+- `248a263e`: `export_s2` takes tag e2 (`S2_TAGS`); new test: e2 = 3 units (seed + own blind twin, 3101–3103), 1M, max_segments 4, refuses on the draft commit, exports reader files; E2-F-blind's row128 vision block is zero, E2-B's is not; mutant (e2 outside S2_TAGS) caught.
+- Found: `test_segment_cap…` had been red since `3e36e2f6` (its "no variant moves the cap" premise expired with e2). Narrowed to an exact map {e2: 4}, not deleted; every flown variant still asserts 3. test_j24_launch ALL PASS (jack-std).
+- Timing cell `jack-cpu-1796826274` pushed 14:24Z from clean wt `jack-e2t`; next slot reads `/data/jack-logs/e2/timing_kernel.json`, freezes, launches 3 units.
+- Served: 4 (the must-fail twin is checked to see nothing on the new eye before it is trusted as the floor) and 3 (whether the handed labels fed him is measured, not assumed).
