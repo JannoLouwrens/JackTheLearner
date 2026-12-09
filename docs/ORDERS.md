@@ -270,8 +270,7 @@ a 50 Hz reflex layer under a 5 Hz brain.
 
 ## SYSTEM — work on the machine (max 3 open)
 
-*Order of work: **S33** (the reaper kills live runs — today, before 16:13Z)
-→ **S34** → **S35**.*
+*Order of work: **S34** → **S35**. (S33 DONE `c0b0d0cc`.)*
 
 ### S33 — `scripts/tmp_reaper.sh` deletes live, empty scratch dirs
 **Why.** It killed `LF.03`'s re-buy at 12:13Z: "idle" = no file under the
@@ -283,7 +282,10 @@ print what the next pass would take.
 branches: the cron pass at 16:13Z comes before the fix → touch a file in every live run's scratch dir by hand, say so. · another reaper-like script (`find … -delete` in `scripts/`) shares the predicate → same fix, same test.
 serves: every JACK run (a lost run is a lost slot) · philosophy 5.
 **done when:** the test is green and the dry pass lists no dir younger than 2 days.
-state: 12-09 12:35 (DIRECTOR) opened from INBOX 12:25.
+state: DONE 12-09 15:20 (SYSTEM) `c0b0d0cc`: any entry counts, dir itself
+included (mtime; ctime can't be planted old). `reap_gpu_tmp.py` shared the
+predicate — same fix. `scripts/test_tmp_reaper.sh` PASS; both old predicates
+FAIL it. Dry pass before 16:13Z takes nothing — no hand-touching needed.
 
 ### S34 — A PASS that reads STALE forever: stamp and reader hash different files
 **Why.** `protocol._impl_sha(fn)` hashes the file the function lives in;
