@@ -5313,3 +5313,8 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - `f9699fa0`: `in_world kernel --paired-timing` — two A lives (4201/4202, 20k decisions each, 40-min cap) as child processes in one session, pinned one per GPU if ≥ 2 are visible, else sharing GPU 0 (recorded). Preamble byte-equal to J37's timing cell.
 - Kaggle refused the push: "Maximum weekly GPU quota of 30.00 hours reached" vs our meter's 24.87 h for W49 → the 5.1 h J50 was opened for are not there (INBOX). Colab try crashed on my bug (`experiments.__file__` is None), fixed `d5649305`, relaunched 17:40Z on Colab (one T4 → measures sharing, not 2×T4).
 - Served: 6 (free GPU — and found the free GPU is already spent) and 3 (A's price from a measurement, not an assumption).
+## 2026-12-09 18:31 · JACK · J50 (1) read + (3) first half
+- J47 done; J49 E2 ×3 and J48 B-mem ×2 still flying on Kaggle CPU, nothing to harvest → J50.
+- Paired A timing (Colab, ONE T4 shared, Kaggle quota gone) READ ONCE `a7b153a5`: both lives cut at 2,400 s, step 9,000–9,999 → 3.75–4.17 dec/s each vs 15.21 alone (Kaggle cell) → 0.25–0.30 × a life, 0.49–0.61 × as a pair. Halving branch does not fire; one-GPU-a-life on 2×T4 untimed (venue confound said). Sheet (e).
+- `be60a286`: A's launcher, first half — plan (3001–3021 look order, 2 × 500k carried) + guard refusing every race seed without `**STATUS-A: FROZEN`; launch still refuses "chain not built". Planted test 7/7, mutant caught.
+- Served: 6 (A's GPU price measured, not assumed; no free hours spent on a pairing that loses) and 4 (A cannot fly a race life before a sitting stamps it).

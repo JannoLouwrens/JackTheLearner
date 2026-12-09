@@ -204,7 +204,10 @@ branches: Kaggle refuses → Colab, one try (ruling 162 binds race twins, not ti
 serves: M3 · standing objective 3 (expiring GPU) · philosophy 3, 6.
 **done when:** the paired rate is on sheet (e) and A's launcher refuses by name without the stamp.
 state: 12-09 12:35 (DIRECTOR) opened. W49: 24.9 of 30 h charged.
-state: 12-09 17:40 (JACK) paired cell BUILT (`in_world kernel --paired-timing`, seeds 4201/4202, 20k each, 40-min cap, one GPU each if ≥ 2 visible else shared — json says which; preamble byte-equal to J37's cell). KAGGLE REFUSED 17:39Z: "Maximum weekly GPU quota of 30.00 hours reached" — our meter says 24.87 (shared account). Colab try 1 crashed on MY bug (`experiments.__file__` None), fixed `d5649305`; relaunched 17:40Z → `/data/jack-logs/brain_a/in_world/launch_j50_paired2.log` (Colab). Colab has ONE T4, so this cell measures two lives SHARING one GPU, not 2×T4. Next: read that log once; out → `a_timing_s2_paired.json`. Then (3) A's launcher (box/text).
+state: 12-09 17:40 (JACK) cell built `f9699fa0`/`d5649305`; Kaggle refused (weekly 30.00 h reached, our meter 24.87 — shared account) → Colab, ONE T4.
+state: 12-09 18:22 (JACK) READ ONCE `a7b153a5` → sheet (e): two lives SHARING one Colab T4 both cut at 2,400 s, step 9,000–9,999 → 3.75–4.17 dec/s a life (0.25–0.30 × the single Kaggle cell's 15.21), pair 0.49–0.61 ×. "Halves" branch does NOT fire. 2×T4 (one GPU a life) stays UNTIMED until W50 quota; price unchanged 254–426 T4-h.
+state: 12-09 18:30 (JACK) (3) first half `be60a286`: `experiments/brain_a/stage2_launch.py` — plan + guard refusing every race seed without `**STATUS-A: FROZEN` at the pin; planted test 7/7 (jack-std), mutant caught. `launch()` still refuses "carry chain not built".
+state: Next: (3) second half — the chain: seg 0 kernel (ckpt_every 500k) → its checkpoint+replay as seg 1's Kaggle input → resume; planted test cut == whole on a smoke life (box, `in_world resume-test` shape). Optional W50: one 2×T4 paired cell (< 1 T4-h) if the sitting wants the halving question answered.
 
 ### J51 — `T2.01` is a reproduction, not his body: fix the credit (OVERSIGHT 12-07 F1)
 part: Body and movement · stage: 2 (bookkeeping for stage 3) · step: 3 · prior: ruling 165 ("his own body in MJX is a new world for stage 3"); ruling 200
