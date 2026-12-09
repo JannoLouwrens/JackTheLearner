@@ -53,7 +53,10 @@ def main(apply: bool) -> int:
     want_sizes = set()
     for d in folders():
         files = [p for p in d.rglob("*") if p.is_file() and not p.is_symlink()]
-        newest = max((p.stat().st_mtime for p in files), default=d.stat().st_mtime)
+        # every entry counts, the folder itself included: a fresh job folder whose
+        # only new thing is an empty subdir must read "touched" (S33, scar 3).
+        newest = max([d.stat().st_mtime] + [p.stat().st_mtime for p in d.rglob("*")
+                                            if not p.is_symlink()])
         if now - newest < AGE_H * 3600:
             plan.append((d, [], f"touched {(now - newest) / 3600:.1f} h ago"))
             continue
