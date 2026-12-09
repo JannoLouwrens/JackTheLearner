@@ -175,7 +175,7 @@ while the chains fly if the reader lacks it.
 branches: a cell cut at the cap → ruling 197's ONE relaunch from its last carry; not whole after → `--void` by name. · a unit's first segment runs < 8 dec/s → finish it, say so, do not shrink n. · the reader refuses → fix the reader with a planted test; never read by hand.
 serves: M3 (the race must not mistake "has memory" for "has a world model"), M7 · philosophy 3, 4.
 **done when:** look 1 is read once and written under "B-mem's HALF" in `stage2_a_vs_b.md`.
-state: 12-09 12:35 (DIRECTOR) stamped by ruling 198; nothing launched.
+state: 12-09 12:35 (DIRECTOR) STAMPED in the prereg (`d5081c0e`, ruling 198); the two 'unstamped' asserts in `tests/test_j24_launch.py` already re-pointed to the pre-stamp commit, ALL PASS under jack-std. Left for the worker: `max_segments` 6, the dry-print of every variant, then launch. Nothing launched.
 
 ### J50 — Brain A: spend W49's last 5 GPU-hours on timing, build the launcher, launch no life
 part: His brain (A) · stage: 2 · step: 4 (timing — decides no verdict) · prior: §2, §33, §1; `a2_official.md` (A2-off REPRODUCES 851.8); `a_pilot_s2.md` READ (s4101 8.0 late meals a life vs lr-0 twin 1.26 — eats late, one seed); sheet (e); rulings 187, 199

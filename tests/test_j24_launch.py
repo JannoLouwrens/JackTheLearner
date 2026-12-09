@@ -589,7 +589,13 @@ def test_stage2mem_variant_packs_bmem_on_bs_seeds_at_1m_and_refuses_the_draft():
     try:
         jl.set_variant("stage2mem")
         assert jl.PREREG == "docs/research/prereg/stage2_a_vs_b.md"
-        assert refused(lambda: jl.job_body(1, HEAD)), "no B-mem job on the real draft"
+        # B-mem was stamped at d5081c0e (ruling 198, 12-09); the "real draft"
+        # premise expired there, so the guard is checked on the real pre-stamp
+        # commit (same pattern as FREEZE_SHA above) and, below, on B's stamp alone.
+        pre_bmem = subprocess.run(["git", "-C", str(REPO), "rev-parse", "d5081c0e^"],
+                                  capture_output=True, text=True).stdout.strip()
+        assert refused(lambda: jl.job_body(1, pre_bmem)), \
+            "no B-mem job on the real pre-stamp prereg"
         assert jl.SEEDS == tuple(range(1, 8)) and jl.RUN_T == 1_000_000 and jl.TAG == "s2m"
         flat = [cc for u in jl.SEEDS for cc in jl.cells(u)]
         assert flat == [("S2-Bmem", s) for s in range(3001, 3022)], "paired with S2-B's seeds"
@@ -720,7 +726,10 @@ def test_stage2mem_timing_times_a_bmem_units_shape_on_961_963_without_the_stamp(
         compile(b, "timing", "exec")
         assert "[('S2-Bmem', 961), ('S2-Bmem', 962), ('S2-Bmem', 963)]" in b
         assert "'S2-B'," not in b, "times B-mem, never B"
-        assert refused(lambda: jl.job_body(1, HEAD)), "race jobs still refuse unstamped"
+        pre_bmem = subprocess.run(["git", "-C", str(REPO), "rev-parse", "d5081c0e^"],
+                                  capture_output=True, text=True).stdout.strip()
+        assert refused(lambda: jl.job_body(1, pre_bmem)), \
+            "race jobs still refuse unstamped (real pre-stamp commit; stamped d5081c0e)"
         # mutant: a B-mem timing cell on a race seed is refused
         jl.TIMING_CELLS = (("S2-Bmem", 3001),)
         assert refused(lambda: jl.timing_cells()), "timing cell on race seed 3001 was taken"
