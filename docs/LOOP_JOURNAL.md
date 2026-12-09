@@ -5300,3 +5300,8 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - 2026-12-09 15:20 · SYSTEM · S33 DONE `c0b0d0cc`: `tmp_reaper.sh` reaped fresh EMPTY mkdtemp dirs (it counted only files newer than 2 d) — killed LF.03's re-buy at 12:13Z. Now any entry incl. the dir itself counts (mtime). `reap_gpu_tmp.py` had the same newest-FILE predicate — same fix.
 - Test `scripts/test_tmp_reaper.sh` (4 planted dirs + 2 GPU folders) PASS; controls: old predicate takes fresh_empty + old_freshsub, HEAD gpu reaper misses the fresh subdir. Dry pass over live roots before the 16:13Z cron: takes nothing.
 - Philosophy served: 5 (a lost run is a lost JACK slot).
+## 2026-12-09 15:22 · JACK · J49: E2 frozen and flying; E1 built and running on the box
+- Ruling 206 carried out: 'also printed' line added (E2-B late meals beside 15.77 / 33.11, 'no dark eye'), then STATUS FROZEN alone `d888730c`, pushed. Only the timing kernel had been submitted before.
+- Clean wt `/data/wt/jack-e2`; dry-print: draft pin refuses, frozen pin builds. 3 chains (3101/3102/3103, seed + blind twin) RUNNING on Kaggle CPU (jack-cpu-1796829809/-844/-879). 5 of 5 seats now held (B-mem 2, E2 3).
+- E1 `57cd5633`: privileged planner (true uneaten-food positions → body-frame bearing, same body/motor, race world), 3 × 100k, detached 15:26Z. Smoke: 10 meals in 1.5k decisions (6.7/1k vs B 3.40).
+- Served: 3 (nothing assumed — whether the handed eye and a saturated task did his eating is measured before A's GPU-hours), 6 (idle free seats filled), 7 (END-FIT: learned perception).
