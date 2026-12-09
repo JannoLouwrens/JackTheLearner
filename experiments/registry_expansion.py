@@ -8533,6 +8533,7 @@ EXPANSION: list[Spec] = [
                       "any bit of world, needs, learner or diary — on ANY seed.",
          null_baseline="LF.01/LF.02's scripted forager: the harness has only "
                        "ever run with a script in the learner's seat.",
+         venue="lethal W0 (playground + w0 + drives) | axis: seated learner wm-latent in the loop vs scripted-forager harness | >= 5 deaths a seed, cap 30000 decisions, senses vision/audio/touch/proprio/needs, mid-life save+resume checked 200 decisions",
          metric="learner_life_integration", budget=Budget.CPU_LONG, seeds=3,
          depends_on=["LF.02", "PS.01", "LC.02", "XL.00"],
          control="Two controls, each actually run to 2 deaths, read by the SAME "
@@ -8567,6 +8568,7 @@ EXPANSION: list[Spec] = [
                        "updated. A statue (zero action) is REPORTED as a "
                        "reference, never gated: it separates foraging from "
                        "keeping still.",
+         venue="lethal W0 | axis: wm-latent updating online vs its own frozen twin (same init, world seed, noise, exploration) | 15 lives a arm, cap 12000 decisions a life, last 5 vs first 5, claim seeds 100-102",
          metric="late_life_gain_vs_frozen_twin", budget=Budget.KAGGLE_CPU,
          seeds=3, depends_on=["LF.03"],
          control="MUST FAIL, both RUN through the same gate_fires(): (1) "
@@ -8614,6 +8616,7 @@ EXPANSION: list[Spec] = [
          null_baseline="His own frozen hand-over twin (for b) and the exam "
                        "taken here (for a): the creature that does not travel, "
                        "or travels and stops learning.",
+         venue="lethal W0 | axis: one checkpoint carried across machines (trained in a Kaggle CPU kernel, loaded on this box) vs its frozen hand-over twin | 10 lives here, 10 there, 5-life exam, claim seeds 110-112",
          metric="handover_exam_match_and_gain_vs_frozen_twin",
          budget=Budget.KAGGLE_CPU, seeds=3, depends_on=["LF.03"],
          control="MUST FAIL, both RUN through the same two gates: (1) a "
@@ -8902,6 +8905,7 @@ EXPANSION: list[Spec] = [
                       "or the control firing the same gate.",
          null_baseline="Today's pole body (capsule on a ball foot) under the "
                        "identical oracle, world seed and birth stream.",
+         venue="W0 via body_probe ORACLE=path | axis: plinth base vs pole body under one privileged path-follower | adhesion 0.5, 250 decisions, food ready at birth, 40 births x world seeds 100-102",
          metric="fed_births_plinth_minus_pole", budget=Budget.CPU_DAYS,
          seeds=3, depends_on=[],
          control="MUST FAIL, RUN through the same gate_fires(): the plinth "
@@ -8928,6 +8932,7 @@ EXPANSION: list[Spec] = [
                       "clearing 0.90.",
          null_baseline="The same body, crossing and seed with water forces "
                        "removed (xfrc restored after apply).",
+         venue="W0 pool with the shipped playground.Water.apply | axis: water forces on vs off (xfrc restored) | pole and plinth, 4 crossings from the pool geometry, 40 decisions, world seeds 100-102",
          metric="min_ratio_shipped_over_off", budget=Budget.CPU,
          seeds=3, depends_on=[],
          control="MUST FAIL, RUN through the same gate_fires(): a frozen copy "
@@ -9805,6 +9810,7 @@ EXPANSION: list[Spec] = [
                       "reweighting policy on occluded trials.",
          null_baseline="Fixed modality weights fitted on unoccluded trials "
                        "and frozen — uniform pooling with no selection.",
+         venue="AT.01 synthetic cue venue (codebooks seed 424242) | axis: vision occluded at test, cue by audio+smell; fixed-weight null fitted on clean trials | K 8 classes, 3 channels x D 16, 1200 iters, 512 eval trials a block",
          metric="occluded_cue_acc_vs_fixed_null", budget=Budget.CPU,
          depends_on=["UB.9"], seeds=3,
          control="MUST FAIL: an UNOCCLUDED block where vision itself carries "
@@ -9840,6 +9846,7 @@ EXPANSION: list[Spec] = [
                       "decoration and should be deleted.",
          null_baseline="No separate working memory: attention over the "
                        "episodic store, same parameter count.",
+         venue="relative-update register v2 (synthetic) | axis: recurrent WM buffer vs attention over the episodic store alone, params matched | T 40, 8 classes, depth 1-5 writes, 4 noise channels, 512 holdout episodes",
          metric="buffer_vs_no_buffer_margin", budget=Budget.CPU,
          depends_on=["ME.8"], seeds=3,
          control="MUST FAIL: SHUFFLE the buffer contents between steps while "
@@ -9877,6 +9884,7 @@ EXPANSION: list[Spec] = [
                       "passing.",
          null_baseline="WM.01's no-buffer arm: attention over the episodic "
                        "record, no recurrent state (4,883 parameters).",
+         venue="WM.01's relative-update register v2 (synthetic) | axis: RingMemory vs the shipped GRU buffer vs no buffer | same 32-float state, claim seeds 100-104, 512 holdout episodes",
          metric="ring_vs_gru_margin", budget=Budget.CPU,
          depends_on=[], seeds=5,
          control="MUST FAIL, both RUN: (1) the trained ring's state entries "
@@ -9936,6 +9944,7 @@ EXPANSION: list[Spec] = [
                        "experiment's divergence is read against this floor, "
                        "never against zero. If the sheet contributes nothing "
                        "to content, experiment divergence matches this null.",
+         venue="UnifiedBrain.answer_question with SmolLM2-360M-Instruct as the listener | axis: character sheet present vs absent on diary-grounded questions; null = sheet-present resampled | seeds 0-2",
          metric="life_answer_invariance_vs_sheet", budget=Budget.CPU,
          depends_on=["LG.00"], seeds=3,
          control="MUST MOVE (the manner instrument's liveness): a "

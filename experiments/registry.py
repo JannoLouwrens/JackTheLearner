@@ -466,6 +466,7 @@ LADDER: list[Spec] = [
          depends_on=["T1.01"],
          control="Seeds must ACTUALLY change the outcome: three arms differing only by seed must give three distinct held-out results with spread > 1e-6. An arm that ignored its seed would read zero spread -- and since 2026-11-12 that arm is RUN: the same job trains seed 0 twice more, and the same spread/distinct clause must REJECT the seed-ignoring triple (arm0, arm0', arm0''), else FAIL (seed noise not separable from run-to-run noise).",
          kills="Any multi-seed comparison that has no published noise floor to beat.",
+         venue="T1.08's fixed synthetic rank-8 regression (task seed 900) through UnifiedBrain's action head, one GPU job | axis: training seed only (0, 1, 2) | 2048 train / 512 test, 1500 steps, batch 64",
          notes="REGISTERED 2026-11-11 (ORDERS.md J1; ruling in "
                "docs/DECISIONS_RESOLVED.md, same date). T1.08's August claim, "
                "verbatim, split out as its own spec. T1.08's 7% held-out-CV "
