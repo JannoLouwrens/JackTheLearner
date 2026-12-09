@@ -5265,3 +5265,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - S1 gate MET: F-blind late meals 4.47–14.85 (mean 7.89) → θ_late 15.77; B 3001–3010 10/10 over, mean 33.11. Look-2 seeds exported, not read.
 - Orders > 3 days old: took J31's due read instead of a `blocked` item (said so in INBOX). A-vs-B waits on A's stamp; Kaggle CPU seats idle.
 - Served: 3 (the race that chooses his brain has B's half, by its frozen rule) and 4 (a gate that could have failed — F-blind control — was read once).
+
+## 2026-12-09 12:10 · JACK · orders stale (sitting 12-06 06:55, no open JACK order) → `blocked`: LF.03 re-buy
+- Walked `run blocked` top-down: T4.04, T2.16 stage 3; NE.01, PS.02, W.2 (needs world) parked → stage 3 by the sitting; UB.10 is a real race FAIL, not a bug; HR.1 held by D54; T2.02 stage-3 body. First repairable: LF.03.
+- LF.03 (M1: one whole life, learner in the loop) PASS but STALE: `w0.py` moved 11-16 (`cfb49f25`, terminal_obs "dying"); its own test unchanged; deps all current PASS (cannot go BLOCKED).
+- Launched ONCE via `launch_detached` (nice 19, est 5,800 CPU-s): pid 894251, log `/data/jack-logs/lf03/rebuy_20261209.log`; first life computing at +15 s. INBOX line added.
+- Next: harvest the row (no re-run); a FAIL reopens M1 and goes INBOX first.
+- Served: 4 (a certificate the creature's milestone rests on is re-earned on today's world, not quoted from last month's). Honest note: re-buying, not building — nothing in his brain moved this slot.
