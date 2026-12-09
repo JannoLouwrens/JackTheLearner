@@ -5323,3 +5323,8 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - `22a6cf69`: T2.01's cover for human-like body changed from claim to fixture (ruling 200: it reproduces a published learner on a published body). coverage: human-like body 1 pass → 0 pass, credited as support; nothing-passing 15 → 16. `coverage --check` was rc=2 before and after, and its only output change is these lines.
 - Next: (2) the 25 freed specs in T201_FREED.md, then (3) the 10 undeclared venues.
 - Served: 4 (nothing faked: the owner must not read "walks" from a reproduction) and 7 (the human-like body row now says honestly that it is open).
+## 2026-12-09 21:09 · SYSTEM · S34 DONE: aliased experiment fns refused at write time
+- `39f01b16`: run_spec raises when the experiment fn's file is not the spec's registered module (ruling 204) — the T2.01 shape that stamped a PASS reading STALE forever. No existing sha moves.
+- Planted test PASS (alias refused, no ledger written; wrapper unchanged); guard-off mutant fails it. Static scan: 0 of 270 specs would be refused today.
+- Removed a 10-line history docstring and duplicate test asserts; protocol.py net +16 lines.
+- Served: 4 (`run blocked` can no longer rank an unclearable STALE first) and 5.

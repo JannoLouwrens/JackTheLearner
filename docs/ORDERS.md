@@ -277,7 +277,7 @@ a 50 Hz reflex layer under a 5 Hz brain.
 
 ## SYSTEM — work on the machine (max 3 open)
 
-*Order of work: **S34** → **S35**. (S33 DONE `c0b0d0cc`.)*
+*Order of work: **S35**. (S33 DONE `c0b0d0cc`, S34 DONE `39f01b16`.)*
 
 ### S33 — `scripts/tmp_reaper.sh` deletes live, empty scratch dirs
 **Why.** It killed `LF.03`'s re-buy at 12:13Z: "idle" = no file under the
@@ -307,7 +307,9 @@ registered spec that would be refused today (print only).
 branches: more than 5 specs would be refused → INBOX the list; do not mass-edit specs. · none → done.
 serves: `run blocked` tells the truth (the Director ranks by it) · philosophy 4.
 **done when:** test green, list printed in the state line.
-state: 12-09 12:35 (DIRECTOR) opened from INBOX 12-07 00:27.
+state: DONE 12-09 (SYSTEM) `39f01b16`: `_refuse_foreign_impl` raises in run_spec before
+anything runs or is written. Planted test PASS, guard-off mutant FAILS it. Scan of 270
+specs: 184 local fn, 0 would be refused, 85 no registered file, LC.09 has no run_spec.
 
 ### S35 — Small harvest faults found during the stop (one slot)
 **Do.** (a) `j24_launch` timing harvest writes `decisions_per_s: null` for
