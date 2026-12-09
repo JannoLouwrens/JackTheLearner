@@ -180,3 +180,27 @@ wins at 5 v 21, sd 3:1) and NOT_DISTINGUISHED must be re-read under Welch
 late-half arm contains reached-and-lost runs (`reached_and_lost`) means A
 collapses late as plain B did (§6 open item 1) — written beside the verdict,
 because a tie on means can hide one arm that stops eating.
+
+## 9. E1 read once — the race task's ceiling with the food's positions handed over (J49, ruling 199; 2026-12-09 15:41 UTC, JACK)
+
+`experiments/e1_planner_ceiling.py` @ `57cd5633`, log `/data/jack-logs/e1/e1_run.log`.
+A privileged planner (scored-and-ineligible, never a part of him) walks straight at
+the nearest UNEATEN floor food by true world position, body-frame bearing, the same
+body and motor command (`a_set`) every hand forager uses, in the race's own world
+(`j31_bins_ceiling.make_env`). Seeds 4301–4303 × 100,000 decisions, lives as they come.
+
+- **3.067 floor meals / 1k decisions** (per seed 3.59 / 2.37 / 3.24); 27 lives,
+  **34.07 meals a life**, 11,111 decisions a life; causes: energy, censored.
+- Beside B: 3.40 / 1k (H-bins16, eye race, late ≥ 250k) and 33.11 late meals a life
+  (S2-B, 21 seeds; race late lives ≈ 8.6k decisions). Ratio 0.90 per 1k.
+- **Branch (J49): ceiling < 2 × B → "the bins16 primary is saturated."** A learner on
+  the kind-bins eye already eats as much as a planner that is TOLD where food is; a
+  better brain on that primary has nothing left to show on meals.
+- Limits, said plainly: the planner is greedy, not optimal — it walks at full command,
+  ignores the move-cost dial and rest, and it starves (energy deaths). So "ceiling"
+  means "the obvious perfect-information strategy", not a proven bound; a smarter
+  privileged policy (pace, rest, route) could sit higher. Its first 1.5k decisions ran
+  6.7 / 1k (food all ready); the long-run rate is set by respawn, not finding — which is
+  itself the finding: on this world, eating is supply-limited, not perception-limited.
+- E2 (same question from the other side: does B still eat when the eye is not handed
+  kinds) is FROZEN `d888730c` and flying; its read is the sitting's to act on.
