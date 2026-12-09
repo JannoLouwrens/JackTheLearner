@@ -4,7 +4,7 @@
 Every line here is backed by an experiment that could have failed;
 `experiments/ledger.json` holds the evidence.
 
-## 111 / 270 demonstrated
+## 112 / 270 demonstrated
 
 `[x]` proved · `[!]` failed, needs a fix · `[-]` blocked by a dependency · `[ ]` not run
 
@@ -1137,7 +1137,7 @@ Every line here is backed by an experiment that could have failed;
       - _asserts:_ Killing a process mid-life and resuming restores the world state, the need variables, the episodic store and the recurrent state such that the continuation is indistinguishable from the uninterrupted run over the next 1000 steps.
       - _dies if:_ Any of the four stores lost or silently defaulted; a resumed trajectory that diverges beyond float tolerance.
       - _then delete:_ Multi-session lives, hence every life longer than one Kaggle session or one 50-minute loop iteration.
-- [!] **LF.03** One whole life with the learner in the loop
+- [x] **LF.03** One whole life with the learner in the loop
       - _asserts:_ The seated learning core (wm-latent) drives the body in lethal W0 across >= 5 deaths with every W0 sense live, updating its weights online; the world-written diary carries every earlier death across every respawn; one mid-life save-and-resume in a fresh process carrying the learner's weights, optimiser and replay continues the uninterrupted life bit-exactly for 200 decisions; no crash, no non-finite state, weights measurably changed.
       - _dies if:_ A crash or non-finite state; weights that did not move (relative L2 < 1e-3 or zero optimiser steps); a respawn at which an earlier death row is missing from the diary; a dead sense (zero variance over the life); a resumed continuation that differs from the uninterrupted one in any bit of world, needs, learner or diary — on ANY seed.
       - _then delete:_ Every claim about Jack that assumes the creature-as-built runs end to end — every performance spec on a whole life.

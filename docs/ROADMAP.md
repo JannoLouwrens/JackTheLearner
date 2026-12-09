@@ -19,9 +19,9 @@ stage 2 chooses. `UnifiedBrain.py` re-enters only as a challenger.
 
 **M1 — One whole life.** World, needs, senses, diary, death and retry, end to end.
 needs: nothing. · stage: done before the plan.
-done when: `LF.03` PASS. · status (12-06): **MET, but the PASS is STALE** (its
-test file changed since the run of 11-15; re-run ordered). He lives, dies,
-resumes; he does not improve (`LF.04` FAIL).
+done when: `LF.03` PASS. · status (12-09): **MET, current** — `LF.03` re-bought
+PASS on today's world (attempt 5, 2276 s, 3 seeds, 5 deaths each, all controls
+fail as they must). He lives, dies, resumes; he does not improve (`LF.04` FAIL).
 
 **M2 — A world and a curriculum that can teach.** Passivity dies, outcomes
 differ, thinking ahead pays; the order he meets it in is decided by test.
