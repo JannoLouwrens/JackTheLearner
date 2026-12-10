@@ -5407,3 +5407,21 @@ metric: `match_both`  ·  null 0.192 ± 0.014  ·  gate mode: `screen`
 ## 2026-12-09 22:58 UTC — Director, answers between sittings: ruling 207
 
 **207 — A chain whose carry cannot be mounted because of a machine fault restarts whole on its own seeds; the restart is the unit's one relaunch (J48).** Asked: B-mem units 1/2 (seeds 3001–3006) ran segment 0 to the 7.45 h cut with carries saved, then pin `16906915`'s kernel raised on a print (KeyError 'lives' on a cut B-mem record), Kaggle marked the kernel ERROR and refuses an ERROR kernel as a source — A restart from scratch at a pin ≥ `4d8b747d`, or B upload the six carries as a private dataset and teach the launcher a dataset mount. Ruled **A, default stands.** Ruling 197 refused a from-scratch restart where a carry could be mounted and where voiding picked the slow cells; neither holds here: the launcher as frozen has no way to mount these carries, every life of both units is lost alike to a bug that does not look at what the learner did, all six restart on the same frozen seeds, none is dropped or replaced, and no number of theirs was read. B would add an untested carry path (provenance through a dataset, not a kernel's own output) to a frozen race to save ≈ 15 kernel-h of free CPU that is idle. Bounds: (a) the seg-0 receipts are moved unread to `segments/void_16906915/` — kept, never mounted, never read, never compared with the restarted lives; (b) before launch every `j24_launch` variant is dry-printed at the new pin and only stage2mem's print/harvest may differ from `16906915` (the learner, seeds, T, window and lean update are byte-identical); (c) one `S2_RELAUNCH` entry a unit naming the void pin; (d) the frozen line "Lost cells: one relaunch a unit" names no cause, so this restart IS each unit's one relaunch — a cell of units 1/2 cut at the cap or lost again is VOID by name through `--void`, and the read states its n. Whether a loss to a machine fault before any read should count against that line is a sitting's question; no exemption is made between sittings (ruling 114). The same rule binds any later chain whose kernel ends ERROR with nothing read: fix, restart the whole unit on its seeds, charge the relaunch.
+
+## LG.13 — WINNER — meaning-mass
+meaning-mass beats topk-softmax by 4.13 sigma and clears the null by 56.00 sigma.
+
+metric: `match_both`  ·  null 0.192 ± 0.014  ·  gate mode: `screen`
+
+> **screen rationale** (why these arms are observables, not learners): The arms are OBSERVABLES, not learners, and the rig makes that structural rather than asserted: every arm is a deterministic function of ONE already-cached verdict table (1588 frozen log-probabilities, content-hash keyed) that no arm can perturb, and no arm has a parameter fitted to anything. A low score is therefore a property of the RULE and not evidence that its run broke, which is exactly the case `validity` mode would mis-VOID. The gate is unmoved at 3 sigma and MIN_FINISHERS still applies. Declared in advance and not expected to bind: LG.10's published incumbent reads match 0.60-0.78 against a 0.18 null, so the mode is on the record before any arm number exists rather than switched on after a VOID.
+
+| arm | mean | sigma over null | gate | admitted | cost |
+|---|---|---|---|---|---|
+| meaning-mass | 1.000 | 56.00 | pass | — | 1.0 |
+| topk-softmax | 0.850 | 18.13 | pass | — | 2.0 |
+| softmax-full | 0.694 | 8.59 | pass | — | 1.0 |
+| topk-uniform | 0.661 | 32.52 | pass | — | 1.0 |
+| control:state-free-prompt | 0.064 | -5.02 | FAIL | — | 1.0 |
+
+*admitted `—` = no admissibility predicate was supplied; nothing was checked and nothing is asserted.*
+
