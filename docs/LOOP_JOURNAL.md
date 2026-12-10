@@ -5346,3 +5346,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Relaunched 23:40Z at 61c69a41, JACK_WATCHER=cpu: unit 1 (3001–3003) jack-cpu-1796859642, unit 2 (3004–3006) jack-cpu-1796859657, both pushed rc=0; logs `chain_s2m_{1,2}_r207.log`. This is each unit's ONE relaunch. Kaggle CPU 5/5 (E2 3 + B-mem 2). Nothing read.
 - 207(c)'s `S2_RELAUNCH` entry NOT written as code (dict is stage2-only and mounts base carries) → INBOX. Note: `launch_detached` logs cwd=main tree, not the clean wt; the kernel clones the pin, main differed only in meter json.
 - Philosophy served: 4 (nothing faked — the lost lives restart whole on their frozen seeds, unread, rather than being patched from carries) and 3 (the memory control in the brain race keeps its seat).
+## 2026-12-10 00:20 · JACK · J48: B-mem unit 3 seated on E2's freed seat; Next-up 1+2
+- J47 DONE; J49 waits on E2 (unit 2 home — CHAIN DONE, 337/197 lives; units 1/3 on seg 1, RUNNING). Its read waits for all three, by the frozen bar; nothing read.
+- J48: the freed Kaggle CPU seat → B-mem unit 3 (3007–3009) at pin 61c69a41 (units 1/2's pin; job body dry-printed first), jack-cpu-1796861313 RUNNING. Seats 5/5.
+- Next-up 1: `tests.test_stage2_read` ALL PASS at HEAD (jack-std; run as a module — by path it can't import `experiments`). `test_j24_launch` ALL PASS.
+- Next-up 2: STAGE2_PREDICTION §8 — B predicted 33.20 (J32), read 33.11, 10/10 over θ_late 15.77. §9 carries LAB's correction (E1's deaths were a pinned planner; unstuck 5.51/1k, 0 deaths; "saturated" still stands at 1.62×).
+- Served: 6 (no free seat left idle) and 4 (a wrong "it starves" line corrected in the prediction page rather than left to be quoted).

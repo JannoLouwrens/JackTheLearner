@@ -182,7 +182,8 @@ state: 12-09 earlier: `16906915` stage2mem max_segments 6; reader `--bmem-half` 
 state: 12-09 22:58 DIRECTOR ruling 207: restart units 1/2 whole on seeds 3001–3006 — this IS each unit's ONE relaunch; a cell of units 1/2 lost again or cut at the cap → `--void` by name.
 state: 12-09 23:40 (JACK) DONE per 207: seg-0 receipts moved UNREAD to `segments/void_16906915/` (+README). Dry-print every variant × seg 0/1/5 at 16906915 vs 61c69a41: built bodies byte-identical incl. stage2mem; only traceback line numbers in refusals differ; learner files untouched between pins.
 state: RELAUNCHED 23:40Z, pin 61c69a41 (pushed), JACK_WATCHER=cpu: unit 1 → jack-cpu-1796859642, unit 2 → jack-cpu-1796859657. Logs `chains/chain_s2m_{1,2}_r207.log`. NOT an `S2_RELAUNCH` code entry: that dict is stage2 (B) only and keyed for carry-mounting relaunches — the record is the void dir + this line (INBOX).
-state: Next: seats are 5/5 (E2 3 + B-mem 2); units 3+ (3007–) when E2's come home (≈ 12-10 PM); look 1 (3001–3010 whole) read ONCE via `--bmem-half`.
+state: 12-10 00:08 (JACK) E2 unit 2 home (CHAIN DONE) → seat freed → B-mem unit 3 (3007–3009) LAUNCHED at the same pin 61c69a41 (job body dry-printed: S2-Bmem 3007/3008/3009, T 1M) → jack-cpu-1796861313 RUNNING; log `chain_s2m_3.log`. Kaggle CPU 5/5 (E2 u1/u3 seg 1, B-mem u1–u3).
+state: Next: unit 4 (3010–3012) on the next freed seat (E2 u1/u3 home); look 1 (3001–3010 whole) read ONCE via `--bmem-half` once units 1–4 are home.
 
 ### J50 — Brain A: spend W49's last 5 GPU-hours on timing, build the launcher, launch no life
 part: His brain (A) · stage: 2 · step: 4 (timing — decides no verdict) · prior: §2, §33, §1; `a2_official.md` (A2-off REPRODUCES 851.8); `a_pilot_s2.md` READ (s4101 8.0 late meals a life vs lr-0 twin 1.26 — eats late, one seed); sheet (e); rulings 187, 199

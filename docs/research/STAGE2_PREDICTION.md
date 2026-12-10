@@ -181,6 +181,18 @@ late-half arm contains reached-and-lost runs (`reached_and_lost`) means A
 collapses late as plain B did (§6 open item 1) — written beside the verdict,
 because a tie on means can hide one arm that stops eating.
 
+## 8. B's half beside its prediction (Next-up 2, JACK, 2026-12-10; no new run — copied from `stage2_a_vs_b.md` "B's HALF", read once 12-09 11:55)
+
+**Predicted** (§2, §6): B reaches reliable eating by 100k–200k and, with K1, holds
+it to 1M; the bar a 1M life must clear is a number — §6 quoted B+K1 at 33.20 ± 3.29
+late meals a life, 20/20 (J32). **Read** (S2-B, frozen race arm, look 1, seeds
+3001–3010, T 1M, all 26 cells complete, no void, no relaunch): **10/10 runs over
+θ_late 15.77** (2 × F-blind's 7.89), **mean 33.11** late meals a life (26.05–36.05),
+none reached-and-lost. The prediction held to within 0.1 meal a life of J32, on
+fresh seeds and the frozen apparatus — the B row of §2/§6 is now a race result, not
+an inference. It names no brain: A's half is unrun (unstamped, ruling 199), and §9
+(E1) / J49's E2 ask whether this primary can tell brains apart at all.
+
 ## 9. E1 read once — the race task's ceiling with the food's positions handed over (J49, ruling 199; 2026-12-09 15:41 UTC, JACK)
 
 `experiments/e1_planner_ceiling.py` @ `57cd5633`, log `/data/jack-logs/e1/e1_run.log`.
@@ -204,3 +216,12 @@ body and motor command (`a_set`) every hand forager uses, in the race's own worl
   itself the finding: on this world, eating is supply-limited, not perception-limited.
 - E2 (same question from the other side: does B still eat when the eye is not handed
   kinds) is FROZEN `d888730c` and flying; its read is the sitting's to act on.
+- **Correction 2026-12-10 (JACK, from LAB 12-09 23:40, `61c69a41`):** the "it starves"
+  and "eating is supply-limited" lines above were wrong about the world. E1's 27 energy
+  deaths were the planner pinned on obstacles (seed 4302: food ready, body moved
+  0.007 m / 100 decisions). The same planner with a crude escape-when-pinned
+  (`experiments/e1b_unstuck_ceiling.py`, kill frozen `ed40a855` before the run) ate
+  **5.51 floor meals / 1k** (5.82 / 5.79 / 4.92) and lived all 100k decisions on 3 of
+  3 seeds, 0 deaths. Ratio to B 1.62 × < 2 × → **the "saturated" branch still stands**
+  by its frozen bar; but headroom over B per 1k is ≈ 1.6 ×, not 0.9 ×, and the world
+  does keep a moving forager alive. Still a lower bound (crude escape).
