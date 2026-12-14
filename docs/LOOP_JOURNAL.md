@@ -5472,3 +5472,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Box test, real sheeprl, a2off + e2nb: resume from a read-only, deeper-mounted carry after wiping the node — replay 100 rows/env bit-equal + 100 new (4/4); no-replay control rc 1 (must fail, did).
 - Found: a cut life ≠ the whole life after the cut (sheeprl saves no world state: one forced truncation a life per env) → sheet (e). Next: the chain loop in `launch()`.
 - Served: 4 (a test that could fail and a control that did), 5 (the machine that carries his lives across free sessions), 7 (a life that survives being handed on).
+
+## 2026-12-14 13:55 · JACK · J50: brain A's chain loop built — a life goes from session to session by itself
+- Seats unchanged (checked on Kaggle 13:23): 5/5 CPU B-mem RUNNING; s4103 + T1.14 QUEUED. J53/J54/J48/J55 cannot move → J50.
+- Found: the two QUEUED GPU kernels ARE the 2-session cap (no third party listed); T1.14's watcher is dead → INBOX.
+- `2fde9a80`: `run_chain` submits each 500k segment Kaggle-only, harvests the receipt, carries it to the next; FAILED rc 1 on any bad segment; resumes from home receipts.
+- Fake-Kaggle test ALL PASS: 7 planted faults each fail at the right segment with nothing pushed after; 3/3 mutants caught. Not yet run on real Kaggle.
+- Served: 4 (a launcher that cannot pass silently — every fault planted and caught), 5 (the machine that carries his lives across free sessions).
