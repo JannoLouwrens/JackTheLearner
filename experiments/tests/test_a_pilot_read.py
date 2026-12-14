@@ -170,3 +170,83 @@ def test_one_seed_label_uses_the_margin(tmp_path):
     _plant(src, "a_pilot_s2_s4101_lr0.json", 4101, True, 2)
     b = R.read(src)["branches"][0]
     assert "one seed" in b and "s4101 does not eat late" in b
+
+
+# ---- J54 (3): the e2 pilot (a_pilot_e2.md, FROZEN) — same rule, its own lives, world e2nb. Planted
+# before any e2 life was home (12-14 ~22:30Z; s4103 running since 19:39Z, twin since 21:23Z). ----
+
+def _plant_e2(d, name, seed, lr0, late, world="e2nb", **over):
+    _plant(d, name, seed, lr0, late, world=world, **over)
+
+
+def _all_e2(d, a1=12, a2=10, tw=1):
+    _plant_e2(d, "a_pilot_e2_s4103.json", 4103, False, a1)
+    _plant_e2(d, "a_pilot_e2_s4104.json", 4104, False, a2)
+    _plant_e2(d, "a_pilot_e2_s4103_lr0.json", 4103, True, tw)
+
+
+def test_e2_both_eat_says_where_b_fell(tmp_path):
+    _all_e2(tmp_path, 12, 10, 1)
+    res = R.read(tmp_path, "e2")
+    assert set(res["lives"]) == {"s4103", "s4104", "twin_s4103"}
+    assert all(g["state"] == "home" for g in res["lives"].values())
+    b = res["branches"][0]
+    assert b.startswith("branch (ruling 182)") and "A eats where B fell" in b
+    assert "a_pilot_e2.md" in res["prereg"]
+
+
+def test_e2_void_gated_on_4103(tmp_path):
+    _all_e2(tmp_path, 5, 10, 5)
+    assert "VOID" in R.read(tmp_path, "e2")["branches"][0] and "s4103" in R.read(tmp_path, "e2")["branches"][0]
+
+
+def test_e2_falls_points_at_j53(tmp_path):
+    _all_e2(tmp_path, 6, 1, 2)
+    b = R.read(tmp_path, "e2")["branches"][0]
+    assert "does not eat late" in b and "e2b_why_blind" in b
+
+
+def test_e2_wrong_world_refused(tmp_path):
+    # an s2-world life under an e2 name (or E2's unfixed `e2` eye) is refused, never read
+    _all_e2(tmp_path)
+    _plant_e2(tmp_path, "a_pilot_e2_s4104.json", 4104, False, 10, world="s2")
+    _plant_e2(tmp_path, "a_pilot_e2_s4103_lr0.json", 4103, True, 1, world="e2")
+    g = R.read(tmp_path, "e2")["lives"]
+    assert g["s4104"]["state"] == "refused" and "world" in g["s4104"]["why"]
+    assert g["twin_s4103"]["state"] == "refused"
+
+
+def test_e2_does_not_read_s2_files(tmp_path):
+    _all(tmp_path)                                  # only s2 lives home
+    res = R.read(tmp_path, "e2")
+    assert all(g["state"] == "lost" for g in res["lives"].values())
+    assert "not readable" in res["branches"][0]
+
+
+def test_e2_once_guard_own_dir_and_lost_names(tmp_path, capsys):
+    src, out = tmp_path / "src", tmp_path / "out"
+    src.mkdir()
+    _plant_e2(src, "a_pilot_e2_s4103.json", 4103, False, 12)
+    _plant_e2(src, "a_pilot_e2_s4103_lr0.json", 4103, True, 1)
+    args = ["x", "--pilot", "e2", "--src", str(src), "--out", str(out)]
+    assert R.main(args) == 3 and not (out / "read.json").exists()          # s4104 not home, not named
+    assert R.main(args + ["--accept-lost", "s4102"]) == 2                  # an s2 life is not e2's to waive
+    assert not (out / "read.json").exists()
+    assert R.main(args + ["--accept-lost", "s4104"]) == 0
+    res = json.loads((out / "read.json").read_text())
+    assert "one seed" in res["branches"][0] and res["pilot"] == "e2"
+    assert R.main(args + ["--accept-lost", "s4104"]) == 2                  # read happens once
+    o = capsys.readouterr().out
+    assert "0.69 / 0.57 / 1.3" in o and "5.84 / 9.55 / 12.2" in o and "8.0" in o
+
+
+def test_e2_default_dir_is_not_s2s():
+    assert R.PILOT_CFG["e2"]["read_dir"] != R.READ_DIR == R.PILOT_CFG["s2"]["read_dir"]
+
+
+def test_s2_unchanged_by_e2(tmp_path):
+    _all(tmp_path, 12, 10, 1)
+    assert R.read(tmp_path)["branches"] == R.read(tmp_path, "s2")["branches"]
+    assert R.read(tmp_path)["branches"][0] == ("branch (ruling 182): A eats late on both seeds -> S2 "
+                                               "answered 'A learns here' (s4101 eats late, s4102 eats late)")
+    assert "pilot" not in R.read(tmp_path)

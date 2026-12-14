@@ -4,6 +4,8 @@ at before the arithmetic is fixed (philosophy 4).
 
     python -m experiments.brain_a.a_pilot_read            # read what is home, write read.json ONCE
     python -m experiments.brain_a.a_pilot_read --dry DIR  # same arithmetic on DIR, writes nothing
+    python -m experiments.brain_a.a_pilot_read --pilot e2 # J54: a_pilot_e2.md (4103, 4104, twin 4103,
+                                                          # world e2nb) -> /data/jack-logs/brain_a/a_pilot_e2/read
 
 Inputs (harvested by `in_world kernel --pilot SEED [--lr0]` to `in_world.OUT`):
   a_pilot_s2_s4101.json, a_pilot_s2_s4102.json, a_pilot_s2_s4101_lr0.json — each the kernel's run
@@ -39,13 +41,31 @@ B_BESIDE = {"late_meals_a_life": 13.5, "late_sustained": 0.352, "runs": 20,
 LIVES = {"s4101": (4101, False), "s4102": (4102, False), "twin_s4101": (4101, True)}
 READ_DIR = Path("/data/jack-logs/brain_a/a_pilot/read")
 
+# J54 (3) — `docs/research/prereg/a_pilot_e2.md` (FROZEN 12-14): a_pilot_s2's shape and bar, ONLY the
+# world differs (e2nb). Built 12-14 ~22:30Z, before any e2 life was home. Its read 2 prints E2-B (B on
+# `name`), E2-B's eye-zeroed twin, A on bins16 s4101 and B+K1 @300k; the bar (ruling 182) is unchanged,
+# the first learner seed gating VOID exactly as 4101 did. `--pilot s2` (the default) reads as before.
+PILOT_CFG = {
+    "s2": {"lives": LIVES, "world": "s2", "first": "s4101", "second": "s4102", "twin": "twin_s4101",
+           "read_dir": READ_DIR, "beside": {"B+K1 @300k": [B_BESIDE["late_meals_a_life"]]},
+           "prereg": "docs/research/prereg/a_pilot_s2.md (FROZEN)"},
+    "e2": {"lives": {"s4103": (4103, False), "s4104": (4104, False), "twin_s4103": (4103, True)},
+           "world": "e2nb", "first": "s4103", "second": "s4104", "twin": "twin_s4103",
+           "read_dir": Path("/data/jack-logs/brain_a/a_pilot_e2/read"),
+           "beside": {"E2-B (B, name eye) s3101-3103": [0.69, 0.57, 1.30],
+                      "E2-B eye-zeroed twin s3101-3103": [5.84, 9.55, 12.20],
+                      "A on bins16 s4101 (a_pilot_s2)": [8.0],
+                      "B+K1 @300k on bins16": [B_BESIDE["late_meals_a_life"]]},
+           "prereg": "docs/research/prereg/a_pilot_e2.md (FROZEN)"},
+}
 
-def _fname(seed: int, lr0: bool) -> str:
-    return W.pilot_name(seed, lr0) + ".json"
+
+def _fname(seed: int, lr0: bool, pilot: str = "s2") -> str:
+    return W.pilot_name(seed, lr0, pilot) + ".json"
 
 
-def read_one(src: Path, seed: int, lr0: bool) -> dict:
-    f = src / _fname(seed, lr0)
+def read_one(src: Path, seed: int, lr0: bool, pilot: str = "s2") -> dict:
+    f = src / _fname(seed, lr0, pilot)
     if not f.exists():
         return {"state": "lost", "why": f"{f.name} not home"}
     rec = json.loads(f.read_text())
@@ -54,7 +74,7 @@ def read_one(src: Path, seed: int, lr0: bool) -> dict:
         bad.append(f"seed {rec.get('seed')} != {seed}")
     if bool(rec.get("lr0")) != lr0:
         bad.append(f"lr0 {rec.get('lr0')} != {lr0}")
-    for k, want in (("world", "s2"), ("preset", "a2off"), ("total", W.PILOT_N)):
+    for k, want in (("world", PILOT_CFG[pilot]["world"]), ("preset", "a2off"), ("total", W.PILOT_N)):
         if k in rec and rec[k] != want:
             bad.append(f"{k} {rec[k]!r} != {want!r}")
     if not isinstance(rec.get("lives"), list):
@@ -87,39 +107,59 @@ def seed_label(v, tw) -> str:
     return "eats late" if (v >= 2.0 * tw and v >= tw + 1.0) else "does not eat late"
 
 
-def branches(got: dict) -> list:
+# what each branch says, per pilot (the e2 words are a_pilot_e2.md's "Branches", frozen 12-14)
+_SAYS = {
+    "s2": {"one": "one seed — S2 not answered (ruling 177)",
+           "both": "A eats late on both seeds -> S2 answered 'A learns here'",
+           "falls": "A does not eat late on both seeds -> written as the pilot's reading, "
+                    "NOT a verdict on A; curves to INBOX",
+           "unclear": "not readable — S2 not answered"},
+    "e2": {"one": "one seed — not answered (a_pilot_e2.md; not re-bought)",
+           "both": "A eats late on both seeds, twin does not -> INBOX first line 'A eats where B fell'",
+           "falls": "A does not eat late on both seeds -> read beside J53's three-arm read "
+                    "(e2b_why_blind); the pilot's reading, NOT a verdict on A",
+           "unclear": "not readable — not answered"},
+}
+
+
+def branches(got: dict, pilot: str = "s2") -> list:
     """Ruling 182's labels (set 20:56Z 12-05, before any pilot life was home). A reading, never a
-    verdict: the frozen prereg's pilot decides nothing."""
+    verdict: the frozen prereg's pilot decides nothing. pilot="e2": the same rule on 4103/4104/twin 4103."""
+    C, say = PILOT_CFG[pilot], _SAYS[pilot]
+    k1, k2, kt = C["first"], C["second"], C["twin"]
+
     def late(k):
         g = got[k]
         return g["read"]["late_meals_a_life"] if g["state"] == "home" else None
-    tw, a1, a2 = late("twin_s4101"), late("s4101"), late("s4102")
+    tw, a1, a2 = late(kt), late(k1), late(k2)
     if tw is None:
-        why = "not home" if got["twin_s4101"]["state"] != "home" else "no complete late life"
+        why = "not home" if got[kt]["state"] != "home" else "no complete late life"
         return [f"{RULING}: not readable — twin {why}: the VOID gate cannot be read; numbers printed only"]
     if a1 is None:
-        why = "not home" if got["s4101"]["state"] != "home" else "no complete late life"
-        return [f"{RULING}: not readable — s4101 {why}: the VOID gate cannot be read; numbers printed only"]
+        why = "not home" if got[k1]["state"] != "home" else "no complete late life"
+        return [f"{RULING}: not readable — {k1} {why}: the VOID gate cannot be read; numbers printed only"]
     if tw >= a1:
-        return [f"{RULING}: VOID — the twin eats like the learner (twin {tw} >= s4101 {a1}); "
+        return [f"{RULING}: VOID — the twin eats like the learner (twin {tw} >= {k1} {a1}); "
                 "world leaks reward -> INBOX first line"]
     l1 = seed_label(a1, tw)
-    if got["s4102"]["state"] != "home":
-        return [f"{RULING}: one seed — S2 not answered (ruling 177); s4101 {l1}"]
+    if got[k2]["state"] != "home":
+        return [f"{RULING}: {say['one']}; {k1} {l1}"]
     l2 = seed_label(a2, tw)
-    each = f"s4101 {l1}, s4102 {l2}"
+    each = f"{k1} {l1}, {k2} {l2}"
     if l1 == l2 == "eats late":
-        return [f"{RULING}: A eats late on both seeds -> S2 answered 'A learns here' ({each})"]
+        return [f"{RULING}: {say['both']} ({each})"]
     if "does not eat late" in (l1, l2):
-        return [f"{RULING}: A does not eat late on both seeds -> written as the pilot's reading, "
-                f"NOT a verdict on A; curves to INBOX ({each})"]
-    return [f"{RULING}: not readable — S2 not answered ({each})"]
+        return [f"{RULING}: {say['falls']} ({each})"]
+    return [f"{RULING}: {say['unclear']} ({each})"]
 
 
-def read(src: Path) -> dict:
-    got = {k: read_one(src, s, l) for k, (s, l) in LIVES.items()}
-    return {"lives": got, "beside_B": B_BESIDE, "branches": branches(got),
-            "prereg": "docs/research/prereg/a_pilot_s2.md (FROZEN)"}
+def read(src: Path, pilot: str = "s2") -> dict:
+    C = PILOT_CFG[pilot]
+    got = {k: read_one(src, s, l, pilot) for k, (s, l) in C["lives"].items()}
+    out = {"lives": got, "beside_B": B_BESIDE, "branches": branches(got, pilot), "prereg": C["prereg"]}
+    if pilot != "s2":
+        out["pilot"], out["beside"] = pilot, C["beside"]
+    return out
 
 
 def _print(res: dict) -> None:
@@ -130,8 +170,12 @@ def _print(res: dict) -> None:
                   f" of {r['lives']}; cut {g['cut']}, last_step {g['last_step']})")
         else:
             print(f"{k:11s} {g['state'].upper()}: {g['why']}")
-    print(f"beside: B+K1 @300k {B_BESIDE['late_meals_a_life']} late meals a life "
-          f"({B_BESIDE['runs']} runs)")
+    if "beside" in res:
+        for name, v in res["beside"].items():
+            print(f"beside: {name}: {' / '.join(str(x) for x in v)} late meals a life")
+    else:
+        print(f"beside: B+K1 @300k {B_BESIDE['late_meals_a_life']} late meals a life "
+              f"({B_BESIDE['runs']} runs)")
     for b in res["branches"]:
         print(b)
 
@@ -139,20 +183,30 @@ def _print(res: dict) -> None:
 def main(argv) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry", type=Path, default=None, help="read DIR's files; write nothing, no once-guard")
-    ap.add_argument("--out", type=Path, default=READ_DIR)
+    ap.add_argument("--pilot", choices=sorted(PILOT_CFG), default="s2",
+                    help="s2 = a_pilot_s2.md (read 12-06); e2 = a_pilot_e2.md (J54, the fixed eye)")
+    ap.add_argument("--out", type=Path, default=None, help="default: the pilot's own read dir")
     ap.add_argument("--src", type=Path, default=Path(W.OUT), help=argparse.SUPPRESS)   # tests only
-    ap.add_argument("--accept-lost", action="append", default=[], choices=sorted(LIVES),
+    ap.add_argument("--accept-lost", action="append", default=[],
+                    choices=sorted({k for C in PILOT_CFG.values() for k in C["lives"]}),
                     help="a life whose session is LOST (Kaggle error/refusal/never seated in W49), "
                          "named so the once-read may go ahead without it")
     a = ap.parse_args(argv[1:])
+    C = PILOT_CFG[a.pilot]
+    bad = [k for k in a.accept_lost if k not in C["lives"]]
+    if bad:
+        print(f"REFUSED: --accept-lost {bad} is not a life of the {a.pilot} pilot {sorted(C['lives'])}")
+        return 2
     if a.dry is not None:
-        _print(read(a.dry))
+        _print(read(a.dry, a.pilot))
         return 0
+    if a.out is None:
+        a.out = C["read_dir"]
     rec = a.out / "read.json"
     if rec.exists():
         print("REFUSED: the pilot was already read (%s). The read happens once." % rec)
         return 2
-    res = read(a.src)
+    res = read(a.src, a.pilot)
     waiting = [k for k, g in res["lives"].items() if g["state"] == "lost" and k not in a.accept_lost]
     if waiting or all(g["state"] != "home" for g in res["lives"].values()):
         print("INCOMPLETE: not home %s (name a LOST one with --accept-lost); nothing written" % waiting)
