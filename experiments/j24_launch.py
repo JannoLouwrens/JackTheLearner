@@ -525,11 +525,16 @@ def kernel(seed: int, pin: str, segment: int = 0) -> dict:
               + (f" ERROR {rec['error']}" if "error" in rec else ""), flush=True)
     SEGS.mkdir(parents=True, exist_ok=True)
     seg_file(seed, segment).write_text(json.dumps(r, indent=1) + "\n")
+    bad = rr.failed_cells(r, [f"{a}_s{sd}" for a, sd in cl])   # S36: never "home"
     if rr.resumable(r) and segment + 1 < MAX_SEGS and not (rl and rl["mode"] == "carry"):
+        if bad:                                  # S36: a failed segment does not advance
+            rr.segment_failed(f"{TAG}_s{seed}", segment, bad, r)
         r["next_segment"] = segment + 1
         return r
     raw = assemble_segs(seed, prior + [r])
     raw_file(seed).write_text(json.dumps(raw, indent=1) + "\n")
+    if bad:                                      # the record is kept; the chain is told
+        rr.segment_failed(f"{TAG}_s{seed}", segment, bad, r)
     return raw
 
 
@@ -886,10 +891,16 @@ def chain(seeds: list, pin: str, sleep=time.sleep, kernel_fn=None) -> dict:
         if seg and not raw_file(seed).exists() and not rr.resumable(   # segments stop
                 json.loads(seg_file(seed, seg - 1).read_text())):
             try:                             # all home, nothing carried: assemble only
+                last = json.loads(seg_file(seed, seg - 1).read_text())
                 assemble_home(seed, pin)
+                bad = rr.failed_cells(last, list(last.get("cells") or {}))
+                if bad:                          # S36: "home" only from the cell records
+                    rr.segment_failed(f"{TAG}_s{seed}", seg - 1, bad, last)
                 done[seed] = "home"
             except rr.Refused as e:
                 done[seed] = f"refused: {e}"
+            except rr.SegmentFailed as e:
+                done[seed] = f"failed: {e}"
             print(f"CHAIN {TAG} s{seed}: {done[seed]}", flush=True)
             continue
         while True:
@@ -949,7 +960,7 @@ def main(argv):
     elif a.cmd == "kernel":
         kernel(a.seed, a.pin, a.segment)
     elif a.cmd == "chain":
-        chain(a.seeds or list(SEEDS), a.pin)
+        rr.chain_exit(chain(a.seeds or list(SEEDS), a.pin))
     elif a.cmd == "assemble":
         for sd in a.seeds or list(SEEDS):
             try:

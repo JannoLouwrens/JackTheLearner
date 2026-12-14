@@ -5415,3 +5415,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - J48: all five B-mem slugs RUNNING on Kaggle; nothing read.
 - Next: 4-cell timing kernel, freeze, seat ≤ 2.
 - Served: 3 (the encoder holds its seat only if it beats NB in the race), 4 (built with a test that could fail and a mutant that did).
+
+## 2026-12-14 09:16 · SYSTEM · S36 DONE: a dead chain segment can no longer say "home"
+- j24_launch / b7mem_launch / forge r1 chains: a segment with any cell rc≠0, error, not_found or missing record prints `SEGMENT k FAILED: <cells>`, writes `/data/jack-logs/chain_failed/<slug>`, is not carried on; the chain says "failed" and exits 1. Records are still written (relaunch tools read them). The re-launched-chain "assemble only" path checks too.
+- `run status` prints every flag file at the top (none today). Planted 12-10 replay (seg 0 carried, seg 1 all rc=1) → FAILED + exit 1 + flag; whole seg → home, no flag; mutant (old behaviour) → home, caught. Dry-print: 10 variants × 2 seeds job bodies byte-identical.
+- Removed in the same commit (one-shot waiters, fired 12-06): forge/r2_waiter.py + its test, scripts/j45_timing_waiter.sh — 343 lines out, ~70 code lines in.
+- Served: 4 (a failure is reported, not filed as home), 5 (a dead chain seen within the hour, not four days later).

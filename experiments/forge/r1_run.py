@@ -68,6 +68,43 @@ class Refused(RuntimeError):
     pass
 
 
+# S36: on 12-10 a chain said "CHAIN DONE home" when every cell of its segment
+# had died rc=1, and nobody saw it for four days. A failed segment now raises,
+# leaves a flag here (`run status` prints it) and the chain exits non-zero.
+CHAIN_FAILED = Path("/data/jack-logs/chain_failed")
+
+
+class SegmentFailed(RuntimeError):
+    pass
+
+
+def failed_cells(payload: dict, want) -> list:
+    """Cells of `want` (keys `{arm}_s{seed}`) whose record is missing, or whose
+    rc is non-zero, or that carry an error / not_found. Read off the records only."""
+    got = payload.get("cells") or {}
+    return [k for k in want if k not in got or got[k].get("rc") not in (0, None)
+            or "error" in got[k] or got[k].get("not_found")]
+
+
+def segment_failed(slug: str, segment: int, failed: list, payload: dict | None = None):
+    """Print `SEGMENT k FAILED: <cells>`, write the flag file, raise."""
+    cells = (payload or {}).get("cells") or {}
+    why = "; ".join(f"{k}: {str((cells.get(k) or {}).get('error', 'no record'))[-160:]}"
+                    for k in failed)
+    msg = f"SEGMENT {segment} FAILED: {' '.join(failed)}"
+    print(msg, flush=True)
+    CHAIN_FAILED.mkdir(parents=True, exist_ok=True)
+    (CHAIN_FAILED / slug).write_text(f"{time.strftime('%Y-%m-%dT%H:%MZ', time.gmtime())} "
+                                     f"{slug} {msg}\n{why}\n")
+    raise SegmentFailed(msg)
+
+
+def chain_exit(done: dict) -> None:
+    """A chain whose units are not all "home" exits non-zero."""
+    if any(v != "home" for v in done.values()):
+        sys.exit(1)
+
+
 def set_round(name: str) -> None:
     """Run another FROZEN round with this same kernel (J18, round 1-L): the
     rule, the raw folder, the cell files and the kernel's summary all follow
@@ -986,15 +1023,22 @@ def kernel(name: str, rung: str, pin: str, climbers: list | None = None,
               + (f" ERROR {rec['error']}" if "error" in rec else ""), flush=True)
     if not carries(rung):
         out.write_text(json.dumps(r, indent=1) + "\n")
+        if failed_cells(r, list(r["cells"])):
+            segment_failed(f"{rung}_{name}", 0, failed_cells(r, list(r["cells"])), r)
         return r
     SEGS.mkdir(parents=True, exist_ok=True)
     seg_file(rung, name, segment).write_text(json.dumps(r, indent=1) + "\n")
+    bad = failed_cells(r, list(r["cells"]))      # S36: a failed segment does not advance
     left = resumable(r)
     if left and segment + 1 < MAX_SEGMENTS:
+        if bad:
+            segment_failed(f"{rung}_{name}", segment, bad, r)
         r["next_segment"] = segment + 1
         return r
     raw = assemble(prior + [r])
     out.write_text(json.dumps(raw, indent=1) + "\n")
+    if bad:
+        segment_failed(f"{rung}_{name}", segment, bad, r)
     return raw
 
 
@@ -1090,7 +1134,7 @@ def main(argv):
         if a.claim is not None:
             claim(a.names, a.rung, a.claim, a.pin)
             print(f"CLAIMED {a.rung} {a.names} as {a.claim}", flush=True)
-        chain(a.names, a.rung, a.pin, a.climbers, owner=a.claim)
+        chain_exit(chain(a.names, a.rung, a.pin, a.climbers, owner=a.claim))
 
 
 if __name__ == "__main__":

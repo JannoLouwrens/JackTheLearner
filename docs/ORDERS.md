@@ -214,22 +214,7 @@ a 50 Hz reflex layer under a 5 Hz brain.
 
 ## SYSTEM — work on the machine (max 3 open)
 
-*Order of work: **S36** → **S37** → **S35**.*
-
-### S36 — A chain that says "CHAIN DONE home" when every cell died (cost: 4 days unseen)
-**Why.** `j24_chain` logged "s1: home / CHAIN DONE home" for B-mem units
-1–3 on 12-10 when every cell of segment 1 returned ERROR rc=1.
-**Do.** A segment with any cell rc≠0 or missing its record logs
-`SEGMENT k FAILED: <cells>` and the chain exits non-zero without advancing;
-"home" is printed only from the cell records. On failure it writes `/data/jack-logs/chain_failed/<slug>`
-and `run status` (or the slot's first-act check) prints any file there.
-Planted test: all-ERROR segment → FAILED + non-zero + flag file; whole
-segment → unchanged log; mutant (old behaviour) caught. Dry-print every
-`j24_launch` variant before/after: job bodies byte-identical.
-branches: the flying chains run the old code → do not restart them; the slot check in the header covers them. · other chain scripts share the line → same fix, same test.
-serves: every JACK run (a dead chain seen in an hour, not four days) · philosophy 4, 5.
-**done when:** test green, dry-print identical.
-state: 12-14 06:41 (DIRECTOR) opened.
+*Order of work: **S37** → **S35**.*
 
 ### S37 — `run next` must work and must not offer stage-3 specs (ruling 213)
 **Do.** (a) `/data/jack-logs/awaiting` row `J1-chain` (since 11-14, not a
@@ -275,6 +260,7 @@ code record → not needed, `S2M_RESUME` + the DEVIATIONS line are the record
 
 ## DONE (kept one day)
 
+- **S36** (12-14): a chain segment with any cell rc≠0 / error / no record prints `SEGMENT k FAILED`, writes `/data/jack-logs/chain_failed/<slug>` (`run status` prints it), chain exits 1; j24/b7mem/r1 chains; planted test + mutant; 10 variants' job bodies byte-identical. Flying chains run old code — their slot check stands.
 - **J49** (12-14 05:25): E1 read — `bins16` primary saturated (planner 1.62 × B). **E2 read once — FALLS 3/3** (0.69/0.57/1.30 vs blind twin 5.84/9.55/12.20) → J53, J54.
 - **J47** (12-09): `LF.03` PASS attempt 5 — M1 MET, current.
 - **J51** (12-09): T2.01 booked as a reproduction, not his body; 38 dependents listed for stage 3; venues declared.

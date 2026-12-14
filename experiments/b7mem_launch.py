@@ -271,6 +271,10 @@ def kernel(seed: int, pin: str, segment: int = 0, submit_fn=None, chunk=None) ->
                        else f"not complete after {MAX_SEGMENTS} segments")
     _out(chunk).mkdir(parents=True, exist_ok=True)
     raw_file(seed, chunk).write_text(json.dumps(raw, indent=1) + "\n")
+    if r.get("rc") not in (0, None):             # S36: a crashed segment is never "home"
+        from experiments.forge.r1_run import segment_failed
+        segment_failed(f"{_stem(chunk)}_s{seed}", segment, [f"B7mem_s{seed}"],
+                       {"cells": {f"B7mem_s{seed}": {"error": f"rc={r.get('rc')}"}}})
     return raw
 
 
@@ -326,7 +330,8 @@ def main(argv):
         print(json.dumps({k: v for k, v in kernel(a.seed, a.pin, a.segment, chunk=ch).items()
                           if k != "record"}, indent=1))
     else:
-        chain(a.seeds, a.pin, chunk=ch)
+        from experiments.forge.r1_run import chain_exit
+        chain_exit(chain(a.seeds, a.pin, chunk=ch))
 
 
 if __name__ == "__main__":

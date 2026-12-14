@@ -114,8 +114,17 @@ def test_kernel_stall_and_crash_are_lost():
     bl.kernel(0, HEAD, 0, submit_fn=_fake(20000, job="u/k0")[0])
     raw = bl.kernel(0, HEAD, 1, submit_fn=_fake(20000, job="u/k1")[0])  # did not move
     assert not raw["complete"] and raw["lost"].startswith("stalled")
-    _tmp_out()
-    raw = bl.kernel(0, HEAD, 0, submit_fn=_fake(20000, rc=1)[0])        # crashed
+    d = _tmp_out()
+    from experiments.forge import r1_run as rr
+    real, rr.CHAIN_FAILED = rr.CHAIN_FAILED, d / "chain_failed"
+    try:                                     # crashed: S36 raises, flags, keeps the record
+        bl.kernel(0, HEAD, 0, submit_fn=_fake(20000, rc=1)[0])
+        raise AssertionError("a crashed segment returned")
+    except rr.SegmentFailed as e:
+        assert str(e).startswith("SEGMENT 0 FAILED") and (d / "chain_failed" / "b7mem_s0").is_file()
+    finally:
+        rr.CHAIN_FAILED = real
+    raw = json.loads(bl.raw_file(0).read_text())
     assert raw.get("lost") and "next_segment" not in raw
 
 

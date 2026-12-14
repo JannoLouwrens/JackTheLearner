@@ -1159,6 +1159,77 @@ def test_ruling_208_resumes_bmem_seg1_on_a_moved_pin_and_holds_provisional_units
     assert jl.RESUME == {}
 
 
+def test_s36_a_chain_whose_segment_died_says_failed_not_home():
+    """S36 (12-10): B-mem units 1-3 logged "CHAIN DONE home" when every cell of
+    segment 1 returned ERROR rc=1. Planted: seg 0 cut and carried, seg 1 every
+    cell rc=1 -> `SEGMENT 1 FAILED`, the chain says failed, exits non-zero and
+    leaves a flag file; a re-launched chain (assemble only) says failed again.
+    A whole seg 1 -> "home", no flag, records unchanged. Mutant (the old
+    behaviour: no cell is read as failed) -> "home": the test catches it."""
+    import json
+    from experiments import gpu
+    from experiments.gpu import JobResult
+    real = (gpu.submit, gpu.build_job, rr.CHAIN_FAILED, rr.failed_cells)
+
+    def run(t, die, mutant=False):
+        _dirs(t)
+        rr.CHAIN_FAILED = Path(t) / "chain_failed"
+        if mutant:
+            rr.failed_cells = lambda payload, want: []
+
+        def fake_submit(body, **kw):
+            seg = 1 if kw.get("kernel_sources") else 0
+            cl = ast.literal_eval(body.split("r = run_parallel(")[1].split(", os.environ")[0])
+            if seg == 0:
+                cells = {f"{a}_s{sd}": {"pilot_arm": a, "seed": sd, "decisions": 20000, "rc": 0,
+                                        "cut": True, "resumable": True, "lives": []}
+                         for a, sd in cl}
+            elif die:
+                cells = {f"{a}_s{sd}": {"pilot_arm": a, "seed": sd, "rc": 1, "lives": [],
+                                        "error": "rc=1: KeyError: 'obj2'"} for a, sd in cl}
+            else:
+                cells = {f"{a}_s{sd}": {"pilot_arm": a, "seed": sd, "decisions": 40000,
+                                        "rc": 0, "lives": []} for a, sd in cl}
+            out = Path(t) / f"sum{seg}.json"
+            out.write_text(json.dumps({"cells": cells, "round": "s2", "rung": "J24", "pin": HEAD,
+                                       "spec_sha256": "x", "segment": seg}))
+            return JobResult("kaggle-cpu", True, artifacts={jl.SUMMARY: str(out)},
+                             job_id=f"u/seg{seg}", duration_s=1.0)
+        gpu.submit, gpu.build_job = fake_submit, (lambda body: body)
+        return with_prereg(FROZEN, lambda: jl.chain([1], HEAD, sleep=lambda s: None))
+
+    def exits(done):
+        try:
+            rr.chain_exit(done)
+        except SystemExit as e:
+            return e.code
+        return 0
+    try:
+        jl.set_variant("stage2")
+        with tempfile.TemporaryDirectory() as t:
+            done = run(t, die=True)
+            assert done[1].startswith("failed: SEGMENT 1 FAILED") and exits(done) == 1, done
+            flag = Path(t) / "chain_failed" / "s2_s1"
+            assert flag.is_file() and "KeyError" in flag.read_text(), list(Path(t).rglob("*"))
+            assert jl.raw_file(1).exists(), "the record is kept"
+            jl.raw_file(1).unlink()
+            flag.unlink()                        # a re-launched chain: assemble only
+            done = with_prereg(FROZEN, lambda: jl.chain([1], HEAD, sleep=lambda s: None))
+            assert done[1].startswith("failed: SEGMENT 1 FAILED") and flag.is_file(), done
+        with tempfile.TemporaryDirectory() as t:
+            done = run(t, die=False)
+            assert done == {1: "home"} and exits(done) == 0, done
+            assert not (Path(t) / "chain_failed").exists()
+            assert all(c["decisions"] == 40000 for c in
+                       json.loads(jl.raw_file(1).read_text())["cells"].values())
+        with tempfile.TemporaryDirectory() as t:
+            done = run(t, die=True, mutant=True)
+            assert done == {1: "home"}, "the mutant is the 12-10 behaviour"
+    finally:
+        gpu.submit, gpu.build_job, rr.CHAIN_FAILED, rr.failed_cells = real
+        jl.set_variant("j24")
+
+
 if __name__ == "__main__":
     for k, v in list(globals().items()):
         if k.startswith("test_"):

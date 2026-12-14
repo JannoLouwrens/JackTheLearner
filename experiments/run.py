@@ -712,6 +712,10 @@ def cmd_status(ledger: Ledger) -> int:
     total = len(LADDER)
     done = counts[Status.PASS.value]
     print(f"\nJack validation ladder — {done}/{total} demonstrated\n")
+    from .forge.r1_run import CHAIN_FAILED          # S36: a dead chain seen at once
+    for f in sorted(CHAIN_FAILED.glob("*")) if CHAIN_FAILED.is_dir() else []:
+        print(f"  ! CHAIN FAILED ({f}; delete once handled): "
+              + f.read_text().splitlines()[0][:200])
     current = None
     for s in LADDER:
         if s.tier != current:
