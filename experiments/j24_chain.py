@@ -241,15 +241,19 @@ def er_cell(rec: dict) -> dict:
 
 S2_READER_ARM = {"S2-B": "B", "S2-F-blind": "F-blind",   # chain arm -> stage2_read arm
                  "S2-Bmem": "B-mem",                     # s2_mem.run_mem_cell_carried
-                 "E2-B": "B", "E2-F-blind": "F-blind"}   # J49 E2: same reader contract
+                 "E2-B": "B", "E2-F-blind": "F-blind",   # J49 E2: same reader contract
+                 # J53 e2b / e2c (300k): read by experiments.e2b_read, files per variant dir
+                 "E2B-Z": "Z", "E2B-N": "N", "E2B-NB": "NB", "E2B-S": "S",
+                 "E2CM-Z": "Z", "E2CM-H": "H", "E2CM-HY": "HY"}
 S2_LATE_FROM = 500_000
+E2B_LATE_FROM = 150_000   # prereg/e2b_why_blind.md + e2c_mouth_eye.md "The bar": late = lives >= 150k
 S2_WINDOW = 50_000
 
 
 def s2_cell(rec: dict) -> dict:
     """A carried stage-2 record -> stage2_read's cell contract `s2_<arm>_s<seed>.json`:
     `late_meals_per_life` (meals a finished life over lives STARTING at decision
-    >= 500,000; nan if none — the reader then counts it NOT eating), `late_lives`,
+    >= 500,000 — >= 150,000 for J53's e2b/e2c arms, their preregs' bar; nan if none — the reader then counts it NOT eating), `late_lives`,
     `best_window_meals_per_life` (max over the 50k windows of meals a life, a life
     in the window it ENDS in — J32's table), `complete` (all T decisions, uncut,
     no error, rc 0, lives summing to T). Anything else is written complete False,
@@ -264,15 +268,16 @@ def s2_cell(rec: dict) -> dict:
            "seed": rec.get("seed"), "T": T, "complete": complete}
     if not complete:
         return out
+    late_from = E2B_LATE_FROM if rec.get("pilot_arm") in E2B_ONLY + E2CM_ONLY else S2_LATE_FROM
     t, late, rows = 0, [], [[] for _ in range(max(T // S2_WINDOW, 1))]
     for life in lives:
-        if life["cause"] != "unfinished" and t >= S2_LATE_FROM:
+        if life["cause"] != "unfinished" and t >= late_from:
             late.append(R._meals(life))
         t += int(life["decisions"])
         rows[min((t - 1) // S2_WINDOW, len(rows) - 1)].append(R._meals(life))
     win = [sum(r) / len(r) for r in rows if r]
     out.update(late_meals_per_life=(sum(late) / len(late)) if late else float("nan"),
-               late_lives=len(late), late_from=S2_LATE_FROM,
+               late_lives=len(late), late_from=late_from,
                best_window_meals_per_life=max(win) if win else float("nan"),
                windows=[round(sum(r) / len(r), 3) if r else None for r in rows])
     if rec.get("memfloor") is not None:

@@ -222,7 +222,7 @@ def s2m_pack() -> dict:
 
 # Tags whose cells use stage2_read's contract (jc.s2_cell): stage 2's arms and
 # J49's E2 (same late-meals reader, seed + blind twin). Everything else: er_cell.
-S2_TAGS = ("s2", "s2m", "e2")
+S2_TAGS = ("s2", "s2m", "e2", "e2b", "e2c")   # e2b/e2c: s2 contract, late >= 150k (jc.E2B_LATE_FROM)
 PACK = None          # {unit: cells} for a packed variant; None = one seed's ARMS a kernel
 # The eye race's rule line 1: a cell not home whole "after one relaunch from its
 # last whole carry" VOIDs the race. 12-05: unit 10 lost H-bins16_s3210 and
@@ -885,7 +885,7 @@ def export_s2(units=None) -> list:
     Writes a cell once; a unit not home is skipped (the reader refuses a missing
     run — it is never invented)."""
     if TAG not in S2_TAGS:
-        raise rr.Refused("j24_launch: export_s2 is the stage2-contract variants' (--variant stage2|stage2mem|e2)")
+        raise rr.Refused("j24_launch: export_s2 is the stage2-contract variants' (--variant stage2|stage2mem|e2|e2b|e2c)")
     out, wrote = OUT / "cells", []
     out.mkdir(parents=True, exist_ok=True)
     redo = {b: (r, {f"{a}_s{sd}" for a, sd in cl}) for r, (b, cl) in RELAUNCH.items()}
