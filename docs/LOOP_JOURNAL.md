@@ -5479,3 +5479,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - `2fde9a80`: `run_chain` submits each 500k segment Kaggle-only, harvests the receipt, carries it to the next; FAILED rc 1 on any bad segment; resumes from home receipts.
 - Fake-Kaggle test ALL PASS: 7 planted faults each fail at the right segment with nothing pushed after; 3/3 mutants caught. Not yet run on real Kaggle.
 - Served: 4 (a launcher that cannot pass silently — every fault planted and caught), 5 (the machine that carries his lives across free sessions).
+
+## 2026-12-14 14:00 · JACK · J50: smoke entry for A's chain on real Kaggle
+- Seats: both GPU kernels (s4103, T1.14) still QUEUED on Kaggle (checked 13:40); 5/5 CPU B-mem — J48 unit 3 seg 1 home, rc 0 on 3/3 cells (392–397k dec, 7.2 dec/s), seg 2 pushed 13:37. J53/J54/J55 cannot move → J50.
+- `e7f5d88c`: `stage2_launch --smoke` (timing seeds only, seg_t ≤ 20k, own dir); found + fixed: seg_t/total never reached the kernel body. Test ALL PASS, mutant caught.
+- Next: run the smoke on the first free GPU seat (< 0.3 T4-h).
+- Served: 4 (a test that could fail, mutant caught), 5 (the machine that carries his lives across free sessions).
