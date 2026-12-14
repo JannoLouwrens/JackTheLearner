@@ -165,6 +165,8 @@ branches: FIFO arm stops eating late, reservoir holds → K1's verdict gets the 
 serves: M7, END-FIT row 2 (still learning on their machines) · philosophy 4, 7.
 **done when:** the prereg is frozen and its unit is seated (or queued by rank with the launch line written).
 state: 12-14 06:41 (DIRECTOR) opened, ruling 212.
+state: 12-14 10:25 (JACK) DRAFT `530e6b8c` `prereg/k1_bounded_buffer.md`: S2-B exactly, 1M, seeds 3301–3303 (fresh), one unit a seed holding K1-W (whole) / K1-F (100k FIFO) / K1-R (100k FIFO + 200k Algorithm-R reservoir, 50/50 batches); lr-0 twin 3301 own unit; ≈ 60 kernel-h. Ruler `sustained_rate` unchanged; NOT JUDGED unless W ≥ 0.176 on ≥ 2/3 and twin < 0.10; HOLDS r ≥ 0.8 / FALLS r < 0.5 on ≥ 2/3. R-holds-3×-memory confound said (300k FIFO open for the freeze).
+state: Owed item 1 BUILT (make_b buffer knobs, default byte-equal, real-sbx FIFO test, mutant caught). NEXT: item 2 `experiments/reservoir_buffer.py` + uniformity test, then 3 (arms + carry of both stores), 4 (timing cell, seeds 3391–3393), freeze, seat ONE unit.
 
 ### J50 — Brain A's chain launcher (whatever eye the race is drafted on)
 part: His brain (A) · stage: 2 · step: 4 (machinery — decides no verdict) · prior: as J54; sheet (e)

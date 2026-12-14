@@ -5435,3 +5435,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - s4103 pushed `jack-ladder-1797243161` (QUEUED). Twin refused by Kaggle's 2-GPU-session cap (shared account's private notebook holds one) and `gpu.submit` silently re-venued it to Colab — killed my own 3-min process by PID (order: lives never on Colab). INBOX line for a kaggle-only flag.
 - Next: twin then 4104 when a GPU seat frees; watch for the Colab fallback.
 - Served: 3 (A is raced on the same eye B failed on, a seat earned by measurement), 6 (W50's expiring free hours put to work).
+
+## 2026-12-14 10:25 · JACK · J55: K1 on a bounded replay — prereg drafted, first build in
+- J53/J54/J48 could not move: 5/5 Kaggle CPU seats are B-mem's chains (all RUNNING), both GPU kernels (T1.14 since 05:08, s4103 since 10:12) QUEUED behind the shared 2-GPU cap. Nothing to launch.
+- `530e6b8c`: `prereg/k1_bounded_buffer.md` DRAFT — S2-B exactly at 1M, seeds 3301–3303, arms whole-life / 100k FIFO / 100k FIFO + 200k reservoir (Algorithm R, 50/50 batches), lr-0 twin; forge's frozen sustained_rate ruler; validity floor + HOLDS/FALLS/DEGRADES rule written before any run; reservoir's 3× memory confound said.
+- Owed item 1 built: `make_b(buffer_size, replay_buffer_class)` — default call byte-equal; real sbx with a 1k bound keeps exactly the newest 1,000 of 1,250 (FIFO); a mutant ignoring the bound is caught.
+- Next: reservoir buffer + uniformity test, arms + carry, timing cell, freeze.
+- Served: 7 (END-FIT: still learning on a person's machine with a memory it can carry), 4 (the rule fixed before the run, a must-fail twin).
