@@ -155,7 +155,7 @@ serves: M3 (the race must not mistake "has memory" for "has a world model"), M7 
 **done when:** look 1 is read once and written under "B-mem's HALF".
 state: 12-14 06:24 (JACK) ruling 208 executed `10466c49` (`S2M_RESUME`: seg 1 of units 1–3 on a pin holding `104b1482`, each mounting its own seg-0 kernel, carry checked against the seg-0 receipt). Units 1–4 RUNNING past the carry load; unit 5 (3013–3015) `jack-cpu-1797229424`. 5/5 seats. Nothing read. Dead seg-1 records → `segments/dead_seg1_61c69a41/`.
 state: 12-14 06:41 (DIRECTOR) rulings 209, 211 above. Later launches use `JACK_REPO=/data/wt/jack-s2m208`.
-state: 12-14 15:55 (JACK) tend: all 5 chain watchers alive (pids 59317/59526/59824/60044/66652); seg 1 home+carried for units 1–3, seg 0 for 4–5; next kernels pushed 13:37–13:51 (`jack-cpu-17972554xx/56296`). `kernels status` 429 all slugs. Nothing read.
+state: 12-14 19:40 (JACK) tend: 5 chain watchers alive (pids 59317/59526/59824/60044/66652); chain logs (`/data/jack-logs/stage2mem/chains/`) end at seg 1 home (units 1–3) / seg 0 home (4–5), next kernels pushed rc 0 13:37–13:51, all in `kernels list --mine`; est 7.5 h → first seats free ≈ 21:05–21:20Z. `kernels status` 429. Nothing read.
 
 ### J55 — Does "he keeps learning" survive a memory he could actually carry? (OUTSIDER 12-09)
 part: Learning to eat + Memory · stage: 2 · step: 1 → 4 · prior: PUBLISHED_PRIORS §10 (re-checked 12-09); `docs/OUTSIDER.md`; `pilot_b.py:372`
