@@ -5611,3 +5611,8 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Seats: 5/5 Kaggle CPU (B-mem chains since 21:05–21:29), 2/2 GPU (J54 s4103 + twin, waiters 192502/500453 alive). No launch possible.
 - Closed the risk 21:50 found: `timing()` had a fixed 1 h est / 3 h timeout; e2b's S cell prices ≈ 1.8 h on Kaggle before 4-cell contention. `6b83f4b3`: per-variant `timing_est_h`/`timing_timeout_s`, e2b 2.5 h / 6 h (inside Kaggle's 12 h), all other variants 1 h / 3 h, reset on every `set_variant`. test_j24_launch ALL PASS; mutant (hard-coded 3 h) caught.
 - Served: 5 (the first free seat buys a price, not a timeout and a hand harvest), 4. It did not move the creature itself — no seat.
+
+## 2026-12-14 23:10 · LAB · Person model: trust under partial checking — DEAD by .005, the seat's rig fault found
+- `lab_partial_trust.py` frozen `ea3a2445` before seeds 0–9. With partial checking, the shipped trust rule's migration after a swap falls .779 → .110; time-forgetting Laplace (h 30 rounds) .557, 9/10 seeds, +18 meals in the swap life.
+- DEAD by its own claim-life guard: .716 vs w30 .771, bar −.05. Not re-run. INBOX line: SO.10's arena needs a partial-checking life.
+- Served: 1 (advised in words; whose advice proved true), 3, 4, 7 (END-FIT "advised in words").

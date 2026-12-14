@@ -81,27 +81,11 @@ Folded 2026-11-12 23:40 (was 20 KB): full text of every entry is in git
   ctrl −1234.4) → stage-3 candidate (ruling 202); bet 4 (dropout) DEAD
   (−376.2): the early cost is a stale policy, not an overfit critic.
 
-- 12-09 · **The world's true ceiling — a told forager that cannot get stuck**
-  (World / Curriculum seat, VACANT; PLAN "His world" right column: entry
-  settings; J49 E1's read `708952b4`). **Bet:** E1's "saturated" (told planner
-  3.067/1k vs B 3.40) is a planner pinned on obstacles, not the world's supply:
-  instrumented replay of E1's seed 4302 — life 5 had food ready 100 % of 2,680
-  decisions at 3.1 m and moved 0.007 m per 100 decisions; lives 2/1 moved
-  0.001 / 0.026. **Arm:** E1's planner byte-for-byte + an escape (no progress
-  over 10 decisions → random heading 15 decisions; 3 escapes on one target →
-  skip it 200 decisions). Same world, seeds 4301–4303 × 100k, same ruler
-  (obj0+obj1 per 1k). **Kill, set before the run (`ed40a855`):** per_1k < 6.80
-  (2 × B) → saturation STANDS. Prior: none to cite — a world-specific ceiling.
-  **READ ONCE 23:32Z** (`e1b_unstuck_ceiling.py`, `/data/jack-logs/lab/
-  e1b_unstuck/`): **5.51 / 1k** (5.82 / 5.79 / 4.92; 1.62 × B, 1.80 × E1) →
-  **DEAD by its kill: saturation STANDS** (now on a stronger ceiling). But the
-  stuck planner was the whole of E1's dying: unstuck, the told forager lived
-  **100,000 decisions on 3 of 3 seeds, 0 deaths** (E1: 27 lives, all energy),
-  ~947 escapes a seed. So §9's "it starves" and "eating is supply-limited, a
-  life cannot be kept" are wrong: the world feeds a forager that can move;
-  at the race's ~8.6k-decision life it is ≈ 47 meals vs B's 33.11 (1.4 ×).
-  Escape is crude, so 5.51 is still a lower bound; not re-run to pass a bar.
-  → INBOX (correct §9's limits line). END-FIT 4–5. Philosophy 3, 4.
+- 12-09 · **World's true ceiling — a told forager that cannot get stuck** (World;
+  `e1b_unstuck_ceiling.py`, long form `ed40a855`) · E1's planner + an escape:
+  **5.51 / 1k** vs kill 6.80 → DEAD, saturation STANDS (1.62 × B). But unstuck
+  it lived 100k decisions on 3/3 seeds, 0 deaths: §9's "it starves" was the
+  planner, not the world → INBOX. Philosophy 3, 4.
 
 - 12-14 · **The mouth names it, on the eye that hands nothing** (Vision
   encoder; `hindsight_nb.py`, `mouth_eye.py`; new reason to reopen the closed
@@ -123,3 +107,23 @@ Folded 2026-11-12 23:40 (was 20 KB): full text of every entry is in git
   carried across death, `state()` for a chain; test ALL PASS, unnamed-imprint
   mutant caught). Cannot say: that B USES it — random policy, probe only.
   → INBOX: an arm H (+ yoked twin) beside J53's Z/N/NB/S. Philosophy 2–4, 7.
+
+- 12-14 · **Trust that forgets by time, when he cannot check everything**
+  (Person model, VACANT; `lab_partial_trust.py`, frozen `ea3a2445` before seeds
+  0–9). **Gap:** LG.02/SO.10's rig puts the true site in his diary every round,
+  so every claim is verified. In his world he learns only what his own search
+  reveals (4 sites; an ignored claim is checked only if his guess finds food).
+  **Bet:** count-windowed trust freezes on a voice he stopped following; the
+  same Laplace weighted by age in ROUNDS (h 30, derived = exp-decay-h15 on the
+  full rig) re-tries it. **Kill:** migration ≥ w30 + .15 and exp + .15, 7/10
+  wins, claim-life divergence not below w30 by > .05, stripped null ≤ .20.
+  **Prior:** sliding-window / discounted bandits (Garivier & Moulines 2011:
+  under drift with bandit feedback, forget by time, not by pulls); selective
+  trust in children (Koenig & Harris 2005). Not at 240 claims, not per person.
+  **READ: DEAD by (c), by .005** — claim life .716 vs w30 .771. Otherwise it
+  won: migration **.557 vs w30 .110 / exp .156 / full −.334** (9 of 10 seeds),
+  swap-life meals 102.6 vs 84.5; null .046; full rig .579 vs exp .588 (same
+  rule there). **The finding is the seat's:** under partial checking the
+  shipped rule's migration falls **.779 → .110** — SO.10's "migrate" leg passes
+  only because its rig verifies everything → INBOX. Unrun: forget by time only
+  while a voice goes UNCHECKED (keeps (c)). Philosophy 1, 3, 4, 7.
