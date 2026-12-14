@@ -5379,3 +5379,8 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Check: 12-10's dead seg-1 kernels ended ~90 s after push (seg-0 home 07:07:35, dead record 07:09). Units 1–3 (seg 1) and 4 RUNNING 12+ min at 06:24 → the carry load that killed them passed. Timing only; Kaggle gives no log until a kernel ends.
 - Unit 5 (3013–3015, fresh seg 0) → jack-cpu-1797229424 RUNNING. 5/5 CPU seats. Launched without JACK_REPO, so chain cwd = main tree (receipt head 1ba7fcd3); job body cmp byte-identical to the clean wt's at pin 10466c49, main = pin in code.
 - Nothing read. Served: 6 (the last idle free seat filled) and 4 (the load claimed by a measured comparison, its limits said).
+## 2026-12-14 06:45 · JACK · Next-up 1 + 4 (orders stale; J48 chains in flight)
+- Sitting 12-09 stale. J48: all five B-mem chain processes alive at 06:37 (units 1–5, pin 10466c49); seg 1 runs hours — nothing to harvest yet, nothing read. J50 needs W50 GPU + more than a short slot.
+- Next-up 1: `python -m tests.test_stage2_read` (jack-std) ALL PASS at HEAD, incl. test_bmem_half. No fix needed.
+- Next-up 4: ROADMAP M4 status was 12-06 ("T2.01 FAIL … 3 of 4 runs unread") — rewritten: PASS `6514a6fc` as a reproduction only (rulings 165/200), 0 claim passes on "human-like body", 38 dependents → stage 3, M4 NOT met.
+- Served: 4 (the owner's roadmap no longer says a stale FAIL, nor reads a reproduction as "he walks"). Small work — a short slot with every seat busy.

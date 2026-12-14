@@ -56,9 +56,10 @@ hands that hold, carry and strike.
 needs: the chosen brain (M3); the body review (no published learner does a
 human-like body with hands that also survives). · stage: 3, last and hardest.
 done when: `T2.01` PASS under the seated controller; `LT.08`; a grip test.
-status (12-06): `T2.01` FAIL since Aug 12 — re-registered on HumanoidWalk,
-FROZEN, 3 of 4 runs home unread, wiring ordered (J41). The GPU walking path
-reproduces its published row (W-1 972 / 972 / 971). His own body: stage 3.
+status (12-14): `T2.01` PASS (`6514a6fc`, 12-07) as a REPRODUCTION only —
+Playground's PPO on Playground's HumanoidWalk, not his body, brain or world
+(rulings 165, 200); it covers "human-like body" as a fixture, 0 claim passes;
+its 38 dependents stay unrun → stage 3 (`T201_FREED.md`). M4 is NOT met.
 
 **M5 — Every sense, in the one brain, each load-bearing.** Eye, learned ear,
 touch, balance, smell, taste, pain, temperature, hunger, thirst, voice — each
