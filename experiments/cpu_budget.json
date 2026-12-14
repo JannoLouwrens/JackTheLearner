@@ -3364,16 +3364,16 @@
         "T1.05": 53.89,
         "T1.13": 2.73,
         "T2.12": 39.3,
-        "detached:chain_s2m_1_r208.log": 139.01,
-        "detached:chain_s2m_2_r208.log": 138.97,
-        "detached:chain_s2m_3_r208.log": 139.5,
-        "detached:chain_s2m_4_r208.log": 139.02,
-        "detached:chain_s2m_5_r208.log": 128.51,
+        "detached:chain_s2m_1_r208.log": 160.22,
+        "detached:chain_s2m_2_r208.log": 160.27,
+        "detached:chain_s2m_3_r208.log": 160.72,
+        "detached:chain_s2m_4_r208.log": 160.34,
+        "detached:chain_s2m_5_r208.log": 139.26,
         "detached:launch_j54_paired_e2.log": 102.33,
         "detached:namebits.log": 362.73,
         "detached:namebits_conv.log": 289.3
       },
-      "used_s": 2555.37
+      "used_s": 2651.17
     }
   },
   "last_child_s": {
