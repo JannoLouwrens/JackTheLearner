@@ -5511,3 +5511,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Next-up 1/4 need a seat; 2 and 3 already done (ROADMAP M3/M4 lines carry E1, E2, T2.01-as-reproduction).
 - One item down (no-waiting-slot rule): INBOX QUESTION on LAB's MouthEye H/HY arms vs e2b's freeze — default B: freeze e2b as drafted, H/HY as `e2c` on the same seeds after, so J53's read is not held for unbuilt carry code.
 - Served: 3 (a challenger arm gets its race without stalling the running one), 4 (HY's must-fail control kept). Thin slot — the box had nothing it could launch.
+
+## 2026-12-14 16:35 · JACK · J53 (ruling 216): LAB's MouthEye family e2c built and carry-tested
+- Seats 16:23: 5/5 Kaggle CPU B-mem chain watchers alive; Kaggle status 429 again. No seat → ruling 216's "build e2c on waiting slots".
+- `132c349c`: `PILOT_E2CM_ARMS` (Z = E2B-Z's settings, H = MouthEye, HY = yoked must-fail), chain carry + planted `forget_mouth`, `j24_launch --variant e2c`, DRAFT `prereg/e2c_mouth_eye.md` (e2b's bar; H credited only if HY does not eat).
+- Found: first planted run FAILED honestly — 576 smoke decisions eat 0 meals, so the lift table is never read and identity said nothing about it. Test-only pre-imprint (both paths) → H identity + planted differ ALL PASS, HY identity ALL PASS. HY's yoke rng still unexercised (said in the test).
+- Found: `test_j24_launch` red since `e7143fc9` (e2b's max_segments unnamed in its exact map); named e2b + e2c → ALL PASS.
+- Served: 4 (a carry test that could not fail was made able to), 3 (a challenger eye gets its race without delaying e2b), 2 (he learns what food looks like by eating).
