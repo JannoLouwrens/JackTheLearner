@@ -5443,3 +5443,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Next: reservoir buffer + uniformity test, arms + carry, timing cell, freeze.
 - Served: 7 (END-FIT: still learning on a person's machine with a memory it can carry), 4 (the rule fixed before the run, a must-fail twin).
 - 10:29 addendum: owed item 2 built `ca4209c9` — FIFO + reservoir replay; the reservoir is uniform over the whole life (χ² p 0.878, 40 buffers) and a rigged always-replace mutant is caught; brain B learns through it.
+
+## 2026-12-14 10:40 · JACK · J55 item 3 (part): the bounded-memory arms reach the learner
+- J53/J54/J48 still blocked: both GPU kernels (s4103, T1.14) QUEUED behind the shared 2-GPU cap; 5/5 CPU seats B-mem. Nothing to launch.
+- `9025b70b`: `PILOT_K1B_ARMS` (W whole life / F 100k FIFO / R 100k FIFO + 200k reservoir / W-lr0 twin), each differing from S2-B only by its named keys; run_b + run_pilot_cell carry buffer_size / replay_buffer / reservoir_size into make_b and the record.
+- `tests/test_k1b_arms.py` ALL PASS (forwarding stub-checked, key-stripped mutant caught, bad combos refused); make_b knobs test still ALL PASS; real jack-std smoke of K1B-R: 2,016 decisions in 26.7 s, all offered to the reservoir.
+- Next: chain carry of both stores (cut == whole), timing cell, freeze.
+- Served: 7 (END-FIT row 2: still learning with a memory a person's machine can hold), 4 (the arm is tested to change only what it names).
