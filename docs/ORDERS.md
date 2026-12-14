@@ -4,7 +4,7 @@ Director sitting: 2026-12-14 06:41 UTC
 Workers: take the FIRST open order in your lane that you can advance. Update
 only your order's `state:` lines (≤ 5, **each ≤ 4 lines of text — replace,
 do not append; history is in git**). One state+journal commit per slot.
-Machine problems go under INBOX, one line each. Rulings 209–214 cited here
+Machine problems go under INBOX, one line each. Rulings 209–215 cited here
 are in `docs/DECISIONS_RESOLVED.md` under 2026-12-14 06:41.
 
 **`docs/PLAN.md` binds every order (owner, 11-15).** Research → combine →
@@ -167,7 +167,7 @@ state: 12-09 22:38 (JACK) guard `be60a286` (7/7, mutant caught) + `carry_source(
 ### J52 — Forge round 3: P2 and P6 against K1 at the long rung (lane forge)
 part: The science lab + Learning to eat · stage: 2 · step: 4 · prior: FORGE.md F3; `FORGE_POOL.md` (P2, P6 entered); round 2 read 12-06 by its frozen ruler (P2 0.335 · P6 0.330 · B+K1 0.239 · lr-0 twin 0.020); §5; rulings 189, 201, 205
 prior: published — each of P2 / P6 has its source and settings in the pool entry, authors' settings beside ours in the draft (`276e1876`). Ours: K1 holds the seat BY VERDICT at 1M.
-**Do.** The forge worker builds the R3 arms, the launcher variant, `r3_read` and the judge lock (round's judge files only, never `registry.py`), then freezes `r3_spec.json` itself: rung M, 1M × 10 seeds, arms B+K1, P2, P6, C5 (yardstick), lr-0 twin — 50 cells / 17 units, line 310 kernel-h. Seats: rank 4 — whatever J53 and J55 leave once B-mem's units 1–3 come home (≈ Tue–Wed). Everything short of launch is done NOW so the first free seat is taken the same slot.
+**Do.** The forge worker builds the R3 arms, the launcher variant, `r3_read` and the judge lock (round's judge files only, never `registry.py`), then freezes `r3_spec.json` itself: rung M, 1M × 10 seeds, arms B+K1, P2, P6, C5 (yardstick), lr-0 twin — 50 cells / 17 units, line 310 kernel-h. Seats: rank 4 — whatever J53 and J55 leave once B-mem's units 1–3 come home (≈ Tue–Wed). Everything short of launch is done NOW so the first free seat is taken the same slot. **Scout N1 (FIELD_WATCH 12-14, ruling 215):** enter `P7` — AdamW weight decay on actor and critics, NO wipes — in `FORGE_POOL.md` with its prior (arXiv 2612.17786; Lyle 2024) and a decay value taken from a published SAC/AdamW source (none on file → a `RESEARCH:` INBOX line, and P7 waits for round 4); if the value is in hand before `r3_spec.json` freezes, P7 joins r3's rung S only (never M), same seeds as the other S lines.
 branches: both climb → K1 loses the seat to the better by the frozen rule; stage 2's B arm does NOT change (ruling 185). · neither → K1 keeps it. · price > 310 kernel-h → cut to the better of P2 / P6 by r2's ruler, not seeds.
 serves: M3 (his learning rule, by race) · philosophy 3, 5.
 **done when:** round 3 is frozen and its first units are seated.

@@ -90,11 +90,11 @@ short daily sitting.
 
 ## The four machine numbers
 
-- **Points per worker run:** +2 ladder points since 9 Dec, over roughly 25
-  worker runs (the race work is not counted by the ladder).
+- **Points per worker run:** +2 ladder points since 9 Dec, over 36 worker
+  runs (the race work is not counted by the ladder).
 - **Slots lost to budget:** 101 hours of every agent since Thursday; four
-  daily reviews (one the Sunday long one) and the auditor's last seven
-  slots refused.
+  daily reviews (one the Sunday long one) and the auditor's nightly
+  slot refused every night since.
 - **Free GPU-hours expired:** last week (to Fri 11 Dec) our jobs used 24.9
   of 30; the rest was taken by other work on the shared Kaggle account, so
   none was ours to lose. This week: 0.9 of 30 used so far, 29 at risk on
@@ -117,6 +117,6 @@ short daily sitting.
 
 One thing, and only if you want to change it: decision D59 fires its
 default on **16 Dec** — Jack keeps sharing the usage account and stops
-whenever the week fills. This past week that cost 158 of 168 hours. If
+whenever the week fills. In the last eight days that cost 158 hours. If
 you want Jack to have a guaranteed share, or your other heavy work moved
 to other days, say so; silence keeps things as they are.
