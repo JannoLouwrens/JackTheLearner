@@ -5384,3 +5384,8 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Next-up 1: `python -m tests.test_stage2_read` (jack-std) ALL PASS at HEAD, incl. test_bmem_half. No fix needed.
 - Next-up 4: ROADMAP M4 status was 12-06 ("T2.01 FAIL … 3 of 4 runs unread") — rewritten: PASS `6514a6fc` as a reproduction only (rulings 165/200), 0 claim passes on "human-like body", 38 dependents → stage 3, M4 NOT met.
 - Served: 4 (the owner's roadmap no longer says a stale FAIL, nor reads a reproduction as "he walks"). Small work — a short slot with every seat busy.
+## 2026-12-14 07:25 · JACK · J54 (1) seated + J53 (1) read: the unlabelled eye does not show the food
+- Meters landed (ruling 167). J54 (1): world "e2" + paired timing cell `a944442d` (test ALL PASS, mutant caught, box smoke rc 0) → Kaggle jack-ladder-1797232244 RUNNING 07:10Z; W50's first use, nothing read yet.
+- J53 (1) `f74cba37`: food-bearing probe on unseen lives: E2 eye ridge 0.180 / MLP 0.192 / conv 0.213 vs chance 0.160; bins16, same lives, 0.566 / 0.428; controls ≤ 0.136. The 1.5k smoke had read 0.78. That was one life memorised, caught by the held-out-lives split.
+- Branch taken: the eye is broken, not the brain → no learner seed on E2's eye; J54 step 3 held (saves ~11 T4-h on an eye that carries no food direction). Normalised eye = 90 % of B's input.
+- Served: 4 (a failure traced to a fault, with controls that could fail) and 3 (the race's eye tested before brains are raced on it).
