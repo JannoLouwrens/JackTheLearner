@@ -309,6 +309,11 @@ def read_b_half(raw_dir: Path, look: int, prereg: Path = PREREG, reads: Path = N
 
 BMEM_STAMP = "**STATUS-BMEM:"   # ruling 198's stamp line (j24_launch refuses without it too)
 BMEM_READS = Path("/data/jack-logs/stage2mem/reads_bmem_half.jsonl")
+# Ruling 209 (12-14): B-mem units 1/2 (seeds 3001-3006) COUNT — both losses were
+# machine faults killing every cell alike before any read. The read also PRINTS
+# its statistic without them, labelled so; it decides nothing.
+RULED_209_SEEDS = tuple(range(3001, 3007))
+SENSITIVITY_LABEL = "sensitivity, decides nothing"
 
 
 def bmem_frozen(path: Path = PREREG) -> bool:
@@ -358,7 +363,21 @@ def judge_bmem_half(cells: dict, look: int, void=()) -> dict:
     p = _perm_p(v["B-mem"], v["B"])
     diff = float(np.mean(v["B-mem"]) - np.mean(v["B"]))
     cmp_ = ("BMEM_AHEAD" if diff > 0 else "B_AHEAD") if p < ALPHA else "NOT_DISTINGUISHED"
+    # Ruling 209: units 1/2 (3001-3006) COUNT. The same statistic with them left
+    # out is PRINTED beside it — "sensitivity, decides nothing": no field of the
+    # verdict, comparison or seat reads it.
+    keep = [i for i, s in enumerate(seeds) if s not in RULED_209_SEEDS]
+    sens = {"label": SENSITIVITY_LABEL, "left_out": list(RULED_209_SEEDS), "n": len(keep)}
+    if len(keep) >= 2:
+        vs = {a: [v[a][i] for i in keep] for a in v}
+        sp = _perm_p(vs["B-mem"], vs["B"])
+        sd_ = float(np.mean(vs["B-mem"]) - np.mean(vs["B"]))
+        sens.update(p=sp, diff=sd_, seeds=[seeds[i] for i in keep],
+                    eats={a: f"{sum(x > theta for x in vs[a])}/{len(keep)}" for a in vs},
+                    comparison_if_it_decided=(("BMEM_AHEAD" if sd_ > 0 else "B_AHEAD")
+                                              if sp < ALPHA else "NOT_DISTINGUISHED"))
     return {**out, "verdict": "BMEM_HALF", "line": None, "comparison": cmp_, "p": p,
+            "sensitivity": sens,
             "diff": diff, "per_run": {s: x for s, x in zip(seeds, v["B-mem"])},
             "per_run_B": {s: x for s, x in zip(seeds, v["B"])},
             "eats": {a: f"{len(eats[a])}/{len(seeds)}" for a in v},
@@ -503,8 +522,14 @@ if __name__ == "__main__":
             void.append((arm, int(sd)))
             del argv[i:i + 2]
         if argv[:1] == ["--bmem-half"]:
-            print(json.dumps(read_bmem_half(Path(argv[1]), Path(argv[2]), int(argv[3]),
-                                            void=void), indent=1))
+            res = read_bmem_half(Path(argv[1]), Path(argv[2]), int(argv[3]), void=void)
+            print(json.dumps(res, indent=1))
+            sn = res.get("sensitivity")
+            if sn:   # ruling 209: printed beside the read, never part of it
+                print(f"SENSITIVITY ({sn['label']}): without {sn['left_out'][0]}-"
+                      f"{sn['left_out'][-1]}, n {sn['n']}: "
+                      + (f"B-mem - B {sn['diff']:+.3f}, p {sn['p']:.4f}, eats {sn['eats']}"
+                         if "p" in sn else "too few seeds left to compute"))
         elif argv[:1] == ["--b-half"]:
             print(json.dumps(read_b_half(Path(argv[1]), int(argv[2]), void=void), indent=1))
         elif void:

@@ -57,6 +57,39 @@ def cells(a=20.0, b=20.0, bmem=None, floor=5.0, spread=1.0, floor_hi=0, drop=Non
     return c
 
 
+def test_bmem_half_sensitivity_ruling_209():
+    """Ruling 209: units 1/2 (3001-3006) COUNT; the read also prints the same
+    statistic without them, labelled "sensitivity, decides nothing". Planted:
+    B-mem ahead ONLY on 3001-3006 -> the read says BMEM_AHEAD (they count), the
+    sensitivity over 3007-3010 says NOT_DISTINGUISHED and moves nothing.
+    Mutants: the sensitivity deciding (verdict read from it), and an empty
+    left-out list (n 10), are caught."""
+    c = cells(b=20, bmem=20); del c["A"]
+    for s in range(3001, 3007):
+        c["B-mem"][s]["late_meals_per_life"] = 60.0
+    r = R.judge_bmem_half(c, 1)
+    assert r["comparison"] == "BMEM_AHEAD" and r["n"] == 10, r
+    sn = r["sensitivity"]
+    assert sn["label"] == "sensitivity, decides nothing" and sn["left_out"] == list(range(3001, 3007))
+    assert sn["seeds"] == list(range(3007, 3011)) and sn["n"] == 4
+    assert sn["comparison_if_it_decided"] == "NOT_DISTINGUISHED" and abs(sn["diff"]) < 1e-9
+    assert "comparison" not in sn and "verdict" not in sn
+    # the reverse: B-mem behind only on 3001-3006 -> sensitivity sees no gap, read sees B ahead
+    c2 = cells(b=20, bmem=20); del c2["A"]
+    for s in range(3001, 3007):
+        c2["B-mem"][s]["late_meals_per_life"] = 11.0
+    r2 = R.judge_bmem_half(c2, 1)
+    assert r2["comparison"] == "B_AHEAD" and r2["sensitivity"]["comparison_if_it_decided"] == "NOT_DISTINGUISHED"
+    mp = _MP()
+    try:
+        mp.setattr(R, "RULED_209_SEEDS", ())
+        assert R.judge_bmem_half(c, 1)["sensitivity"]["n"] == 10      # mutant: nothing left out
+    finally:
+        mp.undo()
+    # mutant: a reader that let the sensitivity decide would flip the planted read
+    assert r["comparison"] != sn["comparison_if_it_decided"]
+
+
 def test_planted_each_way():
     assert R.judge(cells(a=30, b=20), 2)["verdict"] == "A_AHEAD"
     assert R.judge(cells(a=20, b=30), 2)["verdict"] == "B_AHEAD"

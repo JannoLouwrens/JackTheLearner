@@ -244,6 +244,12 @@ RELAUNCH = {}        # the variant's ER_RELAUNCH / S2_RELAUNCH; never in SEEDS (
 # until a sitting rules them counted or void (ruling 207(d)); unit 3 is its one
 # relaunch (ruling 197) and counts as usual.
 S2M_RESUME = {1: True, 2: True, 3: False}
+# Ruling 209 (12-14): units 1/2 COUNT — decided before any B-mem number was seen
+# (both losses were machine faults that killed every cell alike). {unit: ruling}
+# lifts the PROVISIONAL export hold; a provisional unit NOT named here is still
+# held. Their relaunch allowance is spent: any further cut -> `--void` by name.
+S2M_COUNTED = {1: 209, 2: 209}
+COUNTED = {}         # the variant's S2M_COUNTED (stage2mem only)
 RESUME_FROM_PIN = "61c69a4145f7d63a938ad30474eae766f2bae706"
 RESUME_MIN_PIN = "104b14825a0a63e57f8c2f5bfdf126a786ec4156"
 RESUME = {}          # the variant's S2M_RESUME (stage2mem only)
@@ -256,7 +262,7 @@ MAX_SEGS = rr.MAX_SEGMENTS
 
 def set_variant(name: str) -> None:
     global PREREG, ARMS, OUT, SEGS, TAG, TIMING_FILE, SEEDS, PACK, RUN_T, RELAUNCH, TIMING_CELLS, STAMP, MAX_SEGS
-    global RESUME
+    global RESUME, COUNTED
     if name not in VARIANTS:
         raise rr.Refused(f"j24_launch: no variant {name!r} (have {sorted(VARIANTS)})")
     v = VARIANTS[name]
@@ -269,6 +275,7 @@ def set_variant(name: str) -> None:
     RELAUNCH = (dict(ER_RELAUNCH) if name == "race"
                 else dict(S2_RELAUNCH) if name == "stage2" else {})
     RESUME = dict(S2M_RESUME) if name == "stage2mem" else {}
+    COUNTED = dict(S2M_COUNTED) if name == "stage2mem" else {}
     if name == "b20":
         from experiments.pilot_b2 import B20_T
         PACK, RUN_T = b20_pack(), B20_T
@@ -893,7 +900,8 @@ def export_s2(units=None) -> list:
         if not raw_file(u).exists():
             continue
         raw = json.loads(raw_file(u).read_text())
-        if (raw.get("resumed") or {}).get("provisional") or RESUME.get(int(u)):
+        if ((raw.get("resumed") or {}).get("provisional") or RESUME.get(int(u))) \
+                and int(u) not in COUNTED:
             print(f"unit {u}: PROVISIONAL (ruling 208) — held for the sitting, not exported",
                   flush=True)
             continue

@@ -1148,12 +1148,20 @@ def test_ruling_208_resumes_bmem_seg1_on_a_moved_pin_and_holds_provisional_units
             # without the resume record assembly refuses the pin change as before
             assert refused(lambda: jl.assemble_segs(3, [seg0(3), {k: v for k, v in seg1.items()
                                                                   if k != "resumed"}]))
-            # unit 1: PROVISIONAL — resumed and assembled, never exported
+            # unit 1: PROVISIONAL — resumed and assembled; ruling 209 COUNTS it
             jl.seg_file(1, 0).write_text(json.dumps(seg0(1, dec=243000)))
             with_prereg(bm, lambda: jl.kernel(1, HEAD, 1))
             assert json.loads(jl.raw_file(1).read_text())["resumed"]["provisional"] is True
+            assert jl.COUNTED == {1: 209, 2: 209}
+            # the hold still holds a provisional unit no ruling counted (planted:
+            # unit 1 with its ruling withdrawn) — nothing exported
+            jl.COUNTED = {2: 209}
             wrote = jl.export_s2([1])
             assert wrote == [] and not list((jl.OUT / "cells").glob("*s300[1-3]*")), wrote
+            # counted (ruling 209): exported like any unit, one cell file a seed
+            jl.COUNTED = {1: 209, 2: 209}
+            wrote = jl.export_s2([1])
+            assert sorted(wrote) == [f"s2_B-mem_s{sd}.json" for sd in (3001, 3002, 3003)], wrote
     finally:
         gpu.submit, gpu.build_job = real
         jl.set_variant("j24")
