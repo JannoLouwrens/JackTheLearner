@@ -5485,3 +5485,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - `e7f5d88c`: `stage2_launch --smoke` (timing seeds only, seg_t ≤ 20k, own dir); found + fixed: seg_t/total never reached the kernel body. Test ALL PASS, mutant caught.
 - Next: run the smoke on the first free GPU seat (< 0.3 T4-h).
 - Served: 4 (a test that could fail, mutant caught), 5 (the machine that carries his lives across free sessions).
+
+## 2026-12-14 14:45 · JACK · J53: the four-eye test (Z/N/NB/S) can now be launched the moment a seat frees
+- Seats unchanged: 5/5 Kaggle CPU B-mem (all five chains pushed their next segment 13:37–13:50); both GPU sessions still held by our own queued s4103 + T1.14 (Kaggle API 429 on status this slot). J53/J54/J48/J55/J50 cannot launch → built J53's launch path.
+- `e7143fc9`: `j24_chain.E2B_ONLY` (N's own noise stream rides the pickled world; conv_s critic carried for S only) + `j24_launch --variant e2b` (3 units × 4 arms, 300k, timing on seed 972). Draft prereg → every race job REFUSED (checked).
+- Box test: E2B-N cut twice == unbroken PASS (first run caught the carried record missing `terminal_obs`, fixed). E2B-S identity + planted noise-reseed running detached (`/data/jack-logs/e2b/`); S's conv critic is slow on one core (8 CPU-min a 576-decision smoke) — a hint for the timing cell.
+- Next: harvest both test logs (ALL PASS) → timing kernel on first free CPU seat → price → freeze.
+- Served: 4 (a cut life must equal a whole one, and a planted lost stream must differ), 5 (the machine that lets the eye's repair be raced the moment a seat frees).
