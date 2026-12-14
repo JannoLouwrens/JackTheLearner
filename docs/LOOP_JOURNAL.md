@@ -5594,3 +5594,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Next-up 2 (E3 prior + draft, `14cce6ce`) and 3 (ROADMAP M3/M4, `59d84d00`/`eb20acb7`) were already done today but not struck — for the Director.
 - `set_variant(e2b|e2c)` + `timing_body`: cells Z/N/NB/S @972 and Z/H/HY @973, no prereg seed, own timing files absent, bodies build. Risk found: `timing()` has timeout_s 3 h; S alone prices ≈ 1.8 h at 0.78× before 4-way contention → if the watcher times out, harvest by slug, never re-push. Written into J53's NEXT.
 - Served: 5 (the first free seat is not lost to a launch fault). It did not move the creature itself — no seat.
+
+## 2026-12-14 22:40 · JACK · J54: the e2 pilot's reader built before any e2 life is home
+- Seats: 5/5 Kaggle CPU (B-mem chains re-pushed 21:05–21:29), 2/2 GPU = J54's s4103 (running since 19:39Z) and twin 4103 (since 21:23Z); `kernels status` 429, `kernels list --mine` read instead. J53/J55/J50 have no seat; J52 is the forge lane's (active 14:07).
+- Gap found: `a_pilot_read` was hard-wired to the s2 pilot (seeds 4101/4102, world "s2") — the e2 lives due home ≈ 02–04Z would all have read LOST or REFUSED.
+- `3e497bc5`: `--pilot e2` — lives s4103/s4104/twin s4103, world must be e2nb, ruling 182's bar unchanged (s4103 gates VOID), own once-dir, read 2 prints the prereg's beside-numbers and branch words. s2 default byte-equal (real s2 dry read unchanged, once-guard holds). 26/26 PASS; mutants caught both ways. No pytest in any venv — ran with a fixture shim (tmp_path, capsys).
+- Served: 4 (the arithmetic and the bar are fixed before any score is seen), 3. It did not move the creature itself — no seat.
