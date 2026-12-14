@@ -168,7 +168,8 @@ state: 12-14 06:41 (DIRECTOR) opened, ruling 212.
 state: 12-14 10:25 (JACK) DRAFT `530e6b8c` `prereg/k1_bounded_buffer.md`: S2-B exactly, 1M, seeds 3301–3303 (fresh), one unit a seed holding K1-W (whole) / K1-F (100k FIFO) / K1-R (100k FIFO + 200k Algorithm-R reservoir, 50/50 batches); lr-0 twin 3301 own unit; ≈ 60 kernel-h. Ruler `sustained_rate` unchanged; NOT JUDGED unless W ≥ 0.176 on ≥ 2/3 and twin < 0.10; HOLDS r ≥ 0.8 / FALLS r < 0.5 on ≥ 2/3. R-holds-3×-memory confound said (300k FIFO open for the freeze).
 state: 12-14 10:40 (JACK) items 1+2 BUILT (`ca4209c9`); arms `9025b70b` (`PILOT_K1B_ARMS` K1B-W/F/R/W-lr0, differ from S2-B only by named keys; test ALL PASS, mutant caught).
 state: 12-14 12:35 (JACK) item 3 DONE `d15ee3f8`: `j24_chain` K1B_ONLY carries both stores (reservoir in SB3's replay pickle; load refuses wrong class/bound/seen). `test_k1b_chain.py` ALL PASS: K1B-R, K1B-F cut twice == unbroken (actor, lives, trace, seen 576); emptied reservoir differs; zeroed seen + cross-arm load refused; mutant caught. No CPU seat (5/5 B-mem).
-state: NEXT: item 4 timing kernel (K1B-W/F/R × 20k, seeds 3391–3393, < 1 kernel-h, JACK_WATCHER=cpu, clean wt) on the first CPU seat J53 leaves; item 5 (1M W carry ≈ 1 GB × 3 cells vs Kaggle output) box-checkable now; then freeze, seat ONE unit.
+state: 12-14 12:55 (JACK) item 5 DONE (prereg): unit carries 1.4M transitions vs S2-B's flying 3.0M → 0.47 × a carry Kaggle already holds (74-wide default obs: 0.89 vs 1.91 GB). Seats: 5/5 B-mem RUNNING, J54 s4103 still QUEUED (GPU cap).
+state: NEXT: item 4 timing kernel (K1B-W/F/R × 20k, seeds 3391–3393, < 1 kernel-h, JACK_WATCHER=cpu, clean wt) on the first CPU seat J53 leaves; then freeze, seat ONE unit.
 
 ### J50 — Brain A's chain launcher (whatever eye the race is drafted on)
 part: His brain (A) · stage: 2 · step: 4 (machinery — decides no verdict) · prior: as J54; sheet (e)

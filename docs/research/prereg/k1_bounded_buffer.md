@@ -122,8 +122,13 @@ Per seed s, r_X(s) = score(K1-X, s) / score(K1-W, s).
 4. Timing cell (ruling 99; the reservoir is a new shape): one < 1 kernel-h
    Kaggle CPU kernel, 3 cells × 20k on seeds 3391–3393 (not race seeds), dec/s
    beside S10's 17.8; also the 4-cell wall for the open 300k-FIFO line.
-5. Carry size: K1-W's 1M buffer ≈ 1 GB a cell in the carry; check the Kaggle
-   output limit holds three cells' carries (S2-B units already do this).
+5. ~~Carry size~~ CHECKED 12-14 (box, by ratio): a unit's three buffers hold
+   1M + 100k + 300k = 1.4M transitions vs an S2-B unit's 3 × 1M = 3.0M, same
+   layout (obs+next_obs+act float32, `optimize_memory_usage` off in both), so a
+   K1B unit's replay carry is 0.47 × the S2-B unit's that already flies — holds
+   whatever the eye width. At the default world's 74-wide obs: W 0.64 / F 0.06 /
+   R 0.19 GB, unit 0.89 GB (S2-B 1.91). The real bins16 width was NOT built here.
+   The lr-0 twin is one W cell (0.33 × S2-B unit).
 
 ## Settings that differ from the published recipes
 Full resets (Nikishin's bounded recipe: last 3 layers); SAC + gSDE + learned α,

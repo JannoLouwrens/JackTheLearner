@@ -5459,3 +5459,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - `tests/test_k1b_chain.py` ALL PASS (7.3 min, jack-std): FIFO 200 + reservoir 150 overflow inside a 576-decision smoke, K1 resets fire in each segment; cut twice == unbroken for R and F; emptied reservoir differs; zeroed count and cross-arm load refused; mutant (keys dropped) caught.
 - Next: timing kernel on the first free CPU seat; carry-size check; freeze.
 - Served: 7 (END-FIT row 2: a memory a person's machine can carry, now carried across a cut), 4 (a test that could fail, and a mutant that did).
+
+## 2026-12-14 12:55 · JACK · J55 item 5: the bounded-memory unit's carry fits
+- All waits again: 5/5 Kaggle CPU seats B-mem (all RUNNING), J54 s4103 QUEUED since 10:12 behind the shared 2-GPU cap; J53/J54/J48 cannot move → J55 item 5 (12-05 rule). Meters + T1.14 attempt-9 ERROR (21600 s timeout) committed first.
+- Carry check by ratio: K1B unit = 1.4M transitions vs S2-B unit 3.0M (same buffer layout) → 0.47 × a carry Kaggle already holds. 74-wide default obs: 0.89 vs 1.91 GB. Real bins16 width not built (slot length).
+- Next: timing kernel on the first free CPU seat, then freeze.
+- Served: 7 (END-FIT row 2 — a memory a person's machine can carry), 6 (fits free Kaggle).
