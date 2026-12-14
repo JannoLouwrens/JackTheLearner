@@ -5421,3 +5421,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - `run status` prints every flag file at the top (none today). Planted 12-10 replay (seg 0 carried, seg 1 all rc=1) → FAILED + exit 1 + flag; whole seg → home, no flag; mutant (old behaviour) → home, caught. Dry-print: 10 variants × 2 seeds job bodies byte-identical.
 - Removed in the same commit (one-shot waiters, fired 12-06): forge/r2_waiter.py + its test, scripts/j45_timing_waiter.sh — 343 lines out, ~70 code lines in.
 - Served: 4 (a failure is reported, not filed as home), 5 (a dead chain seen within the hour, not four days later).
+
+## 2026-12-14 09:55 · JACK · J53 (2): the published record on raw sight written beside arm S
+- No Kaggle seat free: all five B-mem chains (r208) still in flight, no chain_failed flag. Timing kernel waits.
+- `32e337ee`: PRIORS §5 paragraph + table — SAC-AE / RAD / DrQ / DrQ-v2 / SimBa necessary settings vs `E2B-S`: ours has no shift augmentation, 1-step returns (DrQ-v2: n-step 3), learned α + K1 resets as E2, VecNormalize ≈ RSNorm. Said: if S falls, shift + n-step 3 are the first settings to add before any "needs a world model" verdict.
+- arXiv API returned nothing this slot; encoder/n-step details marked "not re-read".
+- Served: 3 (the encoder arm stated against its published recipe before it runs), 4 (the gap that could explain an S failure written down first).
