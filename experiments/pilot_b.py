@@ -366,6 +366,9 @@ def make_b(venv, seed: int, T: int, lr: float = 3e-4, use_sde: bool = True,
     if critic == "conv":      # J22 h4: conv encoder + random shift (experiments/conv_eye.py)
         from experiments.conv_eye import POLICY_KWARGS, ConvEyeSAC
         policy_kwargs, algo = dict(policy_kwargs, **POLICY_KWARGS), ConvEyeSAC
+    elif critic == "conv_s":  # J53 arm S: circular conv on the namebits eye, no shift (conv_eye_s.py)
+        from experiments.conv_eye_s import POLICY_KWARGS
+        policy_kwargs = dict(policy_kwargs, **POLICY_KWARGS)
     elif critic is not None:
         from experiments.ofn_critic import CRITICS
         policy_kwargs = dict(policy_kwargs, vector_critic_class=CRITICS[critic])

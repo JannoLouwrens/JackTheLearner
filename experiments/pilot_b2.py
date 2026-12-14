@@ -691,7 +691,9 @@ PILOT_E2NB_ARMS = {"E2NB-B": {**PILOT_E2_ARMS["E2-B"], "paint": "namebits"}}
 # dict; every dict above byte-identical. Arm S (conv encoder) is not built yet.
 PILOT_E2B_ARMS = {"E2B-Z": {**PILOT_E2NB_ARMS["E2NB-B"], "blind": True},
                   "E2B-N": {**PILOT_E2NB_ARMS["E2NB-B"], "eye_noise": True},
-                  "E2B-NB": dict(PILOT_E2NB_ARMS["E2NB-B"])}
+                  "E2B-NB": dict(PILOT_E2NB_ARMS["E2NB-B"]),
+                  # arm S (12-14): NB through experiments/conv_eye_s.py, ONE key changed
+                  "E2B-S": {**PILOT_E2NB_ARMS["E2NB-B"], "critic": "conv_s"}}
 
 # ---- J43 forge r2 DRAFT (experiments/forge/drafts/r2_spec.json, NOT frozen) --
 # Rung S: J32's sighted cell (B20-bins16: bins16 eye, kind paint, ent_coef auto,

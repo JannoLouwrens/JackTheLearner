@@ -46,8 +46,15 @@ All four: S2-B exactly as E2-B was raced (K1, ruling 185's settings, `ent_coef="
   critic each have their own copy (SB3 SAC default `share_features_extractor=False`). No
   augmentation: a ±k-ray circular shift is DrQ's idea, but it would rotate the body-frame bearing
   that is the thing to learn, so it is left out and listed as a deviation.
-  **TO BUILD:** an SB3 `features_extractor_class` with a planted test (a 1-ray shift of the input
-  shifts the conv map by one), and NB byte-equal when the option is off.
+  **BUILT 12-14** (`experiments/conv_eye_s.py`, arm `E2B-S` = E2NB-B + `critic="conv_s"`, ONE
+  key). Deviation from the draft's wording: B is sbx (JAX), which has no SB3
+  `features_extractor_class`, so the encoder lives in sbx actor/critic classes (as J22's
+  `conv_eye.py`): actor and critic each own one; ONE critic encoder feeds both Q heads; its
+  target is sbx's Polyak copy; the flattened 128×16 map goes straight into B's [256, 256] MLP
+  (the probe's linear readout = B's first layer). `tests/test_conv_eye_s.py` ALL PASS: a 1- and
+  5-ray roll rolls the map by exactly that (err < 1e-5; zero-padding mutant caught, err 0.91);
+  body numbers reach the heads; a real sbx SAC on E2B-S's world learns 600 decisions, params
+  finite, critic encoder moved. NB/Z/N dicts unchanged. Still to do before freeze: timing cell.
 
 The order's text has three arms (N, S, Z). **NB is added by this draft**, because the eye changed
 between the order and the draft. Without NB, an S win cannot tell "the eye was the fault" from
