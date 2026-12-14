@@ -49,7 +49,7 @@ def answers(seq):
     return run
 
 
-def through_submit(seq, timeout_s):
+def through_submit(seq, timeout_s, artifacts=None):
     """submit(prefer=kaggle) with run_on_kaggle reduced to the real poll."""
     clock, colab_calls = Clock(), []
     real = (gpu.time, gpu._run, gpu.run_on_kaggle, gpu.run_on_colab, gpu.STDOUT_DIR)
@@ -58,7 +58,7 @@ def through_submit(seq, timeout_s):
     def kaggle(script, timeout_s, *a, **k):
         st, bill, note = gpu._kaggle_poll("u/jack-ladder-1", timeout_s, clock.t)
         return gpu.JobResult("kaggle", st == "complete", job_id="u/jack-ladder-1",
-                             billable_s=bill,
+                             billable_s=bill, artifacts=dict(artifacts or {}),
                              message="" if st == "complete" else f"status={st}")
 
     def colab(*a, **k):
@@ -111,6 +111,12 @@ def main():
     res, colab, ph = through_submit(["QUEUED"] * 3 + ["RUNNING"] * 2 + ["ERROR"], 1000)
     check(not res.ok and colab == 1 and "abandoned" not in ph,
           "control: a true error still fails over to colab:", (res.message[:60], colab))
+    # S35 (e): an ERROR kernel's id and fetched files survive "all backends failed"
+    res, colab, _ = through_submit(["RUNNING", "ERROR"], 1000, artifacts={"r.json": "/x/r.json"})
+    check(not res.ok and res.message.startswith("all backends failed")
+          and res.job_id == "u/jack-ladder-1" and res.artifacts == {"r.json": "/x/r.json"},
+          "an errored kernel's job_id + artifacts reach the caller:",
+          (res.backend, res.job_id, res.artifacts))
     print("RESULT", json.dumps({"failed": bad}))
     return 1 if bad else 0
 

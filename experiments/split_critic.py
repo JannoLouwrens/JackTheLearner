@@ -28,6 +28,7 @@ Differences from the published designs (stated, not cured):
 An inventor's choice in its details; it runs as a hunt arm beside its own
 blind twin, a pilot (one seed), never as a claim.
 """
+from __future__ import annotations  # `X | None` on the 3.9 box venv (S35 b)
 from typing import Callable, Sequence
 
 import flax.linen as nn

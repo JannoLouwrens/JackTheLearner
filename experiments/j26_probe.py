@@ -53,6 +53,7 @@ TIMING (box, 11-26 07:38, jack-std, nice 19, load 4.6): 300 decisions
     ... j26_probe log OUTDIR [WORLD ...]      # the logger (box, detached)
     ... j26_probe fit LOOKS OUT.json          # the probe (20 epochs, all looks)
 """
+from __future__ import annotations  # `X | None` on the 3.9 box venv (S35 b)
 import json
 import math
 import os

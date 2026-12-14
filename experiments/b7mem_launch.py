@@ -36,6 +36,7 @@ segments unchanged. A chunked job has its own files (`OUT_C`, `b7c_s<seed>.*`) s
 never touches B-7's home seeds, and it is built only when the pinned row carries the
 B-7c FREEZE mark too. Only the ruled chunk (64, 32) is accepted.
 """
+from __future__ import annotations  # `X | None` on the 3.9 box venv (S35 b)
 import hashlib
 import json
 import os

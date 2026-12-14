@@ -897,6 +897,9 @@ VIDEO_DIR = Path(os.environ.get("JACK_VIDEO_DIR", "/data/jack-video"))
 ARCHIVE_CAP_MB = 400      # the most disk the film archive may ever hold
 KEEP_ALL_DAYS = 14        # every film this recent is kept
 WEEKLY_UNTIL_DAYS = 90    # older than that: one a week; older still: one a month
+# S35 (d): films pinned in the list, never thinned (their names are not dated stamps).
+DISPLAY_FILMS = [("walk_s20", VIDEO_DIR / "walk" / "walk_s20.mp4",
+                  "Walking (display only — a published walker, not Jack)")]
 
 
 def archive_films() -> list:
@@ -923,6 +926,30 @@ def archive_films() -> list:
         if side.is_file():
             shutil.copyfile(side, arc / f"{stamp}.json")
         break
+    pinned = []
+    for name, src, title in DISPLAY_FILMS:
+        if not (src.is_file() and src.stat().st_size > 0):
+            continue
+        arc.mkdir(parents=True, exist_ok=True)
+        dst = arc / f"display-{name}{src.suffix}"
+        if not dst.exists():
+            try:
+                os.link(src, dst)
+            except OSError:
+                shutil.copy2(src, dst)
+        side, info = src.with_suffix(".json"), {}
+        if side.is_file() and not dst.with_suffix(".json").exists():
+            shutil.copyfile(side, dst.with_suffix(".json"))
+        try:
+            info = json.loads(side.read_text(errors="replace"))
+        except (OSError, ValueError):
+            pass
+        pinned.append({"video": f"media/archive/{dst.name}",
+                       "made": iso(dt.datetime.fromtimestamp(src.stat().st_mtime, UTC)),
+                       "info": f"media/archive/{dst.stem}.json" if dst.with_suffix(".json").exists() else None,
+                       "title": title,
+                       "summary": clean(str(info.get("summary") or ""))[:400] if isinstance(info, dict) else "",
+                       "mb": round(dst.stat().st_size / 2**20, 1)})
     if not arc.is_dir():
         return []
     films = sorted((f for f in arc.iterdir() if f.suffix in (".mp4", ".webm")), key=lambda f: f.name, reverse=True)
@@ -966,7 +993,7 @@ def archive_films() -> list:
                     "title": clean(str(info.get("title") or ""))[:120] if isinstance(info, dict) else "",
                     "summary": clean(str(info.get("summary") or ""))[:400] if isinstance(info, dict) else "",
                     "mb": round(f.stat().st_size / 2**20, 1)})
-    return out
+    return out + pinned
 
 
 # ── watch: a recorded life, if a worker has made one ────────────────────────

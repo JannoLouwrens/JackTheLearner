@@ -1559,6 +1559,10 @@ def submit(script: Path, prefer: str = "colab", est_hours: float = 0.1,
     real accounting file. A function that hard-codes the path to the record it
     mutates cannot be tested except by corrupting it.
     """
+    ro = os.environ.get("JACK_GPU_READ_ONLY", "").strip()   # dispatch_guard.READ_ONLY_ENV
+    if ro and ro == os.environ.get("JACK_SPEC_ID", "").strip():
+        raise RuntimeError(f"gpu.submit refused: {ro} is registered read-only "
+                           f"(dispatch_guard.READ_ONLY_GPU) and may not submit (S35 c)")
     budget = budget or Budget()
     order = ["colab", "kaggle"] if prefer == "colab" else ["kaggle", "colab"]
     if prefer == "kaggle-tpu":
@@ -1585,6 +1589,7 @@ def submit(script: Path, prefer: str = "colab", est_hours: float = 0.1,
         order = order[:1]
 
     head = _head_sha()
+    kept = None   # S35 (e): the last failed attempt that named a remote job or brought files
     for backend in order:
         if backend == "kaggle-tpu" and not budget.afford(backend, est_hours):
             attempts.append(f"kaggle-tpu: {budget.remaining(backend):.1f}h "
@@ -1728,6 +1733,10 @@ def submit(script: Path, prefer: str = "colab", est_hours: float = 0.1,
                              message=f"{said} — no failover; harvest with "
                                      f"JACK_REUSE_KERNEL once it is COMPLETE")
         attempts.append(f"{backend}: {res.message}")
+        if res.job_id or res.artifacts:
+            kept = res
 
-    return JobResult(order[-1], False, head=head,
+    return JobResult(kept.backend if kept else order[-1], False, head=head,
+                     job_id=kept.job_id if kept else "", artifacts=dict(kept.artifacts) if kept else {},
+                     log_path=kept.log_path if kept else "",
                      message="all backends failed: " + "; ".join(attempts))

@@ -18,6 +18,7 @@ payload to OUT/segments, and assembles OUT/j24_s<seed>.json with the forge's
 `r1_run.assemble` once nothing is left to carry or the last segment is home.
 `chain(seeds, pin)` runs each seed's segments back to back in one session.
 """
+from __future__ import annotations  # `X | None` on the 3.9 box venv (S35 b)
 import hashlib
 import json
 import os

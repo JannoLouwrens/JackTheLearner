@@ -1,18 +1,7 @@
 """Pre-flight refusals for a GPU dispatch — the executable form of rules that
 until now existed only as prose.
 
-WHY THIS FILE EXISTS (overseer, 91st audit, 2026-09-13, RANK 1 / B1).
-`scripts/dispatch.sh` was 61 lines and refused exactly two things: an unpushed
-HEAD and a held GPU lock. Meanwhile three separate documents said `D1.0`'s
-attempt 3 may not be dispatched unchanged, `D1.0` had already consumed
-**33.78 GPU-hours across two attempts for one ledger row, and that row is
-VOID**, and attempt 3 measures ~17.6 h — 59% of a fresh weekly allocation. The
-audit asked the question that turns a compliment into a finding: the builder
-refused twice in eight hours, voluntarily — *what would have happened if it had
-not?* Nothing. It would have dispatched, charged the week, and been discovered
-afterwards.
-
-The lesson it earned is in `docs/LESSONS.md`: *a prohibition is a sentence in a
+The lesson behind it is in `docs/LESSONS.md`: *a prohibition is a sentence in a
 document; a refusal is a branch that returns non-zero.* This module is the
 branch. It adds NO new policy — every refusal below encodes a rule that was
 already binding in prose, and each one names where the prose lives.
@@ -51,11 +40,6 @@ is spent on work that needs the session length" — so a projection above
 `COLAB_MAX_HOURS` is Kaggle-only and is rationed; anything at or below it is
 reported and cleared.
 
-Consequence, checked rather than asserted: `D1.0` attempt 3 at 17.6 h against
-`W37`'s fresh 30.0 h does NOT trip R1, exactly as B1 predicted it should not.
-It trips at a projection above the floor, and the arithmetic is printed either
-way.
-
 ---------------------------------------------------------------------------
 R2 — AUTHORISATION. The comparator is `impl_sha`, and the choice is the whole
 substance of the guard, so B1 asked for it to be decided in writing.
@@ -71,15 +55,6 @@ RUN, and only THEN committed, so the recorded commit predates the test's own
 first commit and **every honest entry fires** — 15 of 54 at the time, a 100%
 false-positive rate on healthy rows. A refusal with that property would be
 switched off within a day. `impl_sha` answers the same question without a clock.
-
-*The ruling B1 asked for, on `D1.0` specifically:* commit `7cb00ea` committed
-the successor learning gate, and that gate lives INSIDE
-`d1_0_control_path_bakeoff.py`. So the module's bytes moved, so `impl_sha`
-moved — recorded `4db15d96b0312e50`, current `08621094c15c473a`. **`7cb00ea`
-counts as a change, and R2 does not trip for `D1.0` attempt 3.** Read that
-precisely: R2 has nothing to say about attempt 3; it does not authorise it. The
-row `d10-successor-rerun-under-adopted-gate` (DUE 09-14) is what authorises a
-dispatch, and this module cannot and does not speak for it.
 
 *The hole, named rather than hidden.* `impl_sha` only covers DECLARED deps. A
 spec that imports a repo-root module without declaring it can have that module
@@ -107,10 +82,6 @@ estimate existed only in prose; with a receipt at dispatch time and
 archaeology exercise. The write takes the same `fcntl.flock` on the same lock
 path `Budget.charge` uses, and `Budget._load()` preserves unknown top-level
 keys, so a concurrent charge cannot erase a projection and vice versa.
-
-This module deliberately does NOT edit `experiments/gpu.py`: `T0.12` declares
-that file in its `IMPL_DEPS`, and staling a PASS certificate to add a guard
-elsewhere would be a cost with no measurement behind it.
 """
 from __future__ import annotations
 
@@ -389,6 +360,14 @@ PROJECTION_ENV = "JACK_PROJECTED_HOURS"
 #: The reattach carve-out, already honoured by `dispatch.sh` and `gpu.submit`.
 REATTACH_ENV = "JACK_REUSE_KERNEL"
 
+#: S35 (c): GPU-budget specs that only READ kernels already home (T2.01 reads the
+#: frozen row's harvested sessions). They skip the projection/budget pre-flight and
+#: need no JACK_REUSE_KERNEL; in exchange `gpu.submit` refuses ANY submit while
+#: `READ_ONLY_ENV` names the running spec, so a spec that does spend cannot hide here.
+#: Listed here, not in the test module, so no certificate's impl_sha moves.
+READ_ONLY_GPU = frozenset({"T2.01"})
+READ_ONLY_ENV = "JACK_GPU_READ_ONLY"
+
 
 def runner_preflight(spec_id: str, *, env=None, budget: Budget | None = None,
                      ledger: Ledger | None = None,
@@ -404,6 +383,11 @@ def runner_preflight(spec_id: str, *, env=None, budget: Budget | None = None,
     import os
 
     env = os.environ if env is None else env
+    env.pop(READ_ONLY_ENV, None)
+    if spec_id in READ_ONLY_GPU:
+        env[READ_ONLY_ENV] = spec_id   # inherited by the run's child; gpu.submit enforces it
+        return True, None, [f"gpu pre-flight SKIPPED: {spec_id} is read-only (READ_ONLY_GPU) — "
+                            f"it submits nothing; any gpu.submit in this run is refused."]
     reuse = (env.get(REATTACH_ENV) or "").strip()
     if reuse:
         return True, None, [

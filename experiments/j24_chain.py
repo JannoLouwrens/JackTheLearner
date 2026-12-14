@@ -19,6 +19,7 @@ Identity (tests/test_j24_chain.py): a cell cut after chunk 1 and 2, each
 segment a new process, == the unbroken `run_pilot_cell` — every life row,
 every trace row, every actor weight — for all three J24 arms.
 """
+from __future__ import annotations  # `X | None` on the 3.9 box venv (S35 b)
 import json
 import os
 import time

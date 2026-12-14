@@ -22,6 +22,7 @@ with that one line before the output Dense. Differences from Hussing's recipe
     output gives 0 features instead of NaN (not in their formula);
   * update-to-data ratio 1 (theirs: high UTD; the paper's subject).
 """
+from __future__ import annotations  # `X | None` on the 3.9 box venv (S35 b)
 from typing import Callable, Sequence
 
 import flax.linen as nn

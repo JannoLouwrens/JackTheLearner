@@ -36,6 +36,7 @@ RULE (declared in docs/LAB.md and committed before the judge seeds are collected
     PYTHONPATH=. nice -19 /data/venvs/jack-std/bin/python -m experiments.hindsight_nb SEED [N]
 writes /data/jack-logs/lab/hindsight_nb/s<SEED>.json
 """
+from __future__ import annotations  # `X | None` on the 3.9 box venv (S35 b)
 import json
 import os
 import sys
