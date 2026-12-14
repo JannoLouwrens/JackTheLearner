@@ -5575,3 +5575,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - `070c5711`: `export_s2` no longer holds units 1/2 (`S2M_COUNTED`); a provisional unit without a ruling is still held (planted test + mutant). `stage2_read --bmem-half` now prints the same statistic without 3001–3006, labelled "sensitivity, decides nothing" (planted: read BMEM_AHEAD / sensitivity NOT_DISTINGUISHED; mutant caught). DEVIATIONS line under the B-mem stamp names rulings 207–209 and the pins.
 - test_j24_launch ALL PASS, test_stage2_read 13/13 ALL PASS. Flying chains build from their own pin — untouched. Tend: all 7 watchers alive.
 - Served: 4 (look 1 can now be read by its frozen rule, with the seed question disclosed, not hidden), 3.
+
+## 2026-12-14 20:50 · JACK · J53: e2c's two MouthEye arms priced on the box — Z, not H, binds
+- Seats 20:37: 7/7 watchers alive (5 CPU B-mem chains, 2 GPU J54); `kernels list` shows s4103 lastRun 19:39 (it left the queue then); `kernels status` 429. No seat → box work only.
+- Meters landed first (`cb7da585`).
+- `e2b_cost_probe` (seed 974, pinned, 1024 dec): E2CM-H 21.85, E2CM-HY 21.91 dec/s at obs 298 (MouthEye 256 replaces namebits 1152); e2c's own Z = 10.18 pays the 1194-wide zeroed input. At 0.78× → Z cell ≈ 10.5 h, H/HY ≈ 4.9 h → e2c `max_segments` ≥ 2, family ≈ 32 kernel-h (e2b ≈ 90). Written into the e2c draft prereg; timing cell still decides (imprint cost under-sampled in 1024 dec).
+- Served: 5 (a second family priced before any seat, so the freeze is not blocked on a guess), 4 (a cut-every-Z-cell failure caught on paper). It did not move the creature itself.

@@ -45,6 +45,14 @@ only; HY is H's width-matched control and the one that decides credit.
 - Timing cell first (new shape: 3 cells, a 256-wide eye): seed 973, `j24_launch timing --variant
   e2c`, its own file `/data/jack-logs/e2c/timing_kernel.json`. Rate and `max_segments` stated
   here before the freeze.
+- **Box-priced 12-14 20:45 (JACK, e2b's probe `e2b_cost_probe`, seed 974, pinned core, 1024
+  decisions; NOT the timing cell):** H **21.85**, HY **21.91** dec/s (obs 298: the MouthEye's 256
+  replaces namebits' 1152), Z = E2B-Z **10.18** (obs 1194 — the blind floor still pays the
+  1152-wide zeroed input). At e2b's Kaggle ratio 0.78 × a box core: H/HY ≈ 17.0 dec/s → 300k ≈
+  4.9 h; Z ≈ 7.9 → ≈ 10.5 h → **Z is the binding cell: `max_segments` ≥ 2** (3 if Kaggle's 4 vCPUs
+  are hyper-threads); a unit ≈ 7.5 + 3 kernel-h, the family ≈ 32 kernel-h (vs e2b's ≈ 90). Meals
+  are rare in 1024 decisions, so the imprint cost is under-sampled: the timing cell decides.
+  JSONs: `/data/jack-logs/e2b/cost_probe/e2c_{H,HY}.json`.
 
 ## The bar (e2b's, written before any seed)
 
