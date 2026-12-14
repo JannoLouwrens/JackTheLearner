@@ -98,7 +98,12 @@ Per seed s, r_X(s) = score(K1-X, s) / score(K1-W, s).
    pre-12-05 literal); `tests/test_make_b_buffer_knobs.py` ALL PASS (jack-std:
    real sbx, a 1k bound holds 250..1249 after 1,250 adds = FIFO); mutant that
    ignores `buffer_size` caught. Arms do not forward it yet (item 3).
-2. `experiments/reservoir_buffer.py`: SB3 `ReplayBuffer` subclass, FIFO 100k +
+2. ~~`experiments/reservoir_buffer.py`~~ BUILT 12-14 (`FifoReservoirBuffer`;
+   batches INTERLEAVED FIFO/reservoir so each of sbx's 32 slices of one draw
+   is exactly 50/50; `tests/test_reservoir_buffer.py` ALL PASS on jack-std:
+   χ² p 0.878 over 40 buffers, always-replace mutant through the real `add`
+   p < 1e-300, pickle carries the rng, sbx learns 2,016 Pendulum decisions
+   through it via `make_b`, finite). As drafted: SB3 `ReplayBuffer` subclass, FIFO 100k +
    Algorithm-R reservoir 200k, 50/50 batches; planted test: after N ≫ cap
    transitions the reservoir's index histogram is uniform over [0, N)
    (χ² p > 0.01 over seeds) and a FIFO-only mutant (recent-biased) is caught;
