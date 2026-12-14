@@ -5352,3 +5352,8 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Next-up 1: `tests.test_stage2_read` ALL PASS at HEAD (jack-std; run as a module — by path it can't import `experiments`). `test_j24_launch` ALL PASS.
 - Next-up 2: STAGE2_PREDICTION §8 — B predicted 33.20 (J32), read 33.11, 10/10 over θ_late 15.77. §9 carries LAB's correction (E1's deaths were a pinned planner; unstuck 5.51/1k, 0 deaths; "saturated" still stands at 1.62×).
 - Served: 6 (no free seat left idle) and 4 (a wrong "it starves" line corrected in the prediction page rather than left to be quoted).
+## 2026-12-14 05:15 · JACK · orders stale → top blocker: T1.14 re-dispatched
+- Director sitting 12-09 is 5 days old → `run blocked` rule. NE.01 (frees 8) is parked to stage 3 (ruling 35: heat); T4.04/T2.16 wait on locomotion (ruling 200). First repairable: T1.14, PASS but STALE (protocol.py moved, S34), blocks 18, frees D1.0 + T2.02; it is a GPU spec, so regate never re-buys it.
+- `dispatch.sh T1.14 --projected-hours 0.9`: pre-flight CLEAR (W50 Kaggle 0.00 h used), kernel jack-ladder-1797224934 QUEUED, watcher pid 24045 detached. Last PASS: snr 51.3, seed noise 0.0052. Nothing read yet; the watcher writes the ledger.
+- Found: every recent Kaggle CPU kernel is COMPLETE and no chain watcher lives — 0/5 CPU seats in use since ~12-10; J48/J49 chains need a harvest check (INBOX). Usage meter 0 % (week reset today).
+- Served: 6 (free GPU hours put to a certificate 18 specs stand on) and 4 (a PASS re-earned on current code, not trusted stale).
