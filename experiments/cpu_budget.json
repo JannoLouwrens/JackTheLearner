@@ -3364,13 +3364,13 @@
         "T1.05": 53.89,
         "T1.13": 2.73,
         "T2.12": 39.3,
-        "detached:chain_s2m_1_r208.log": 32.85,
-        "detached:chain_s2m_2_r208.log": 32.89,
-        "detached:chain_s2m_3_r208.log": 33.15,
-        "detached:chain_s2m_4_r208.log": 33.15,
-        "detached:chain_s2m_5_r208.log": 22.22
+        "detached:chain_s2m_1_r208.log": 53.84,
+        "detached:chain_s2m_2_r208.log": 53.81,
+        "detached:chain_s2m_3_r208.log": 54.35,
+        "detached:chain_s2m_4_r208.log": 54.06,
+        "detached:chain_s2m_5_r208.log": 43.18
       },
-      "used_s": 1270.26
+      "used_s": 1375.24
     }
   },
   "last_child_s": {
