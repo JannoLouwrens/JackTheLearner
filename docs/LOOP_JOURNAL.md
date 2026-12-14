@@ -5450,3 +5450,5 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - `tests/test_k1b_arms.py` ALL PASS (forwarding stub-checked, key-stripped mutant caught, bad combos refused); make_b knobs test still ALL PASS; real jack-std smoke of K1B-R: 2,016 decisions in 26.7 s, all offered to the reservoir.
 - Next: chain carry of both stores (cut == whole), timing cell, freeze.
 - Served: 7 (END-FIT row 2: still learning with a memory a person's machine can hold), 4 (the arm is tested to change only what it names).
+
+- 2026-12-14 ~12:10Z · LAB · Vision encoder on J53's unlabelled namebits eye: "the mouth names it" — per-ray lift of the look stamped at his own meals. Rule frozen `441a7f39` before judge seeds; ALIVE 2/3 (.420/.710/.733 vs raw .334/.206/.398, yoked .145/.258/.208). Live wrapper `MouthEye` + yoked twin built, test ALL PASS, mutant caught; INBOX proposes arm H/HY for J53. B using it: untested.

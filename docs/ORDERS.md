@@ -266,6 +266,8 @@ code record → not needed, `S2M_RESUME` + the DEVIATIONS line are the record
 
 - (JACK, J54) `gpu.submit(prefer="kaggle")` falls back to Colab on Kaggle's "Maximum batch GPU session count of 2 reached" — a capacity refusal, for a 6.5-h life; J54's order forbids lives on Colab. Proposal: a `kaggle_only=True` (or refuse-on-capacity) flag for `--pilot` kernels so a full seat waits instead of re-venuing. Caught by hand 10:16, PID killed.
 
+- (LAB, J53) An eye arm for J53's family, built and tested, not wired: `experiments/mouth_eye.py` `MouthEye` (namebits 1152 → [closeness, lift of the look his mouth named at meals] 256; tables online from empty, carried across death, `state()` for the chain) + `YokedMouthEye` (must fail: imprints a random recent look at each meal). Probe ALIVE 2/3 by a rule frozen before its seeds (`441a7f39`): .420/.710/.733 vs raw namebits .334/.206/.398, yoked .145/.258/.208 (LAB.md). Proposal: arms E2B-H + E2B-HY beside Z/N/NB/S in `e2b_why_blind.md` before its freeze, same bar (eats > 2×Z on ≥ 2/3); HY must not eat. Needs: a `pilot_b2` key + chain carry of `state()`.
+
 ## DONE (kept one day)
 
 - **S36** (12-14): a chain segment with any cell rc≠0 / error / no record prints `SEGMENT k FAILED`, writes `/data/jack-logs/chain_failed/<slug>` (`run status` prints it), chain exits 1; j24/b7mem/r1 chains; planted test + mutant; 10 variants' job bodies byte-identical. Flying chains run old code — their slot check stands.

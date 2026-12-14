@@ -72,49 +72,14 @@ Folded 2026-11-12 23:40 (was 20 KB): full text of every entry is in git
 - 11-26 · forge pool: scout N2 entered as **K9** (resets with the critic's
   layer norm off) + its control **C4**, round 2 only (ruling 129); pool ok 18.
 
-- 12-03/04 · **Sleep bets 1–2** (Consolidation; `sleep_burst.py`, long forms
-  in git at `03be8bd6`; Pendulum, B's row 1, 20k, equal updates). Bet 1 night
-  every 5 lives **DEAD by 1.2** (seeds 0–4: lived −337.3 vs even −292.3, bar
-  −336.1; final −171.8 vs −161.2 held) — the cost is waking on a stale policy,
-  EARLY (first 20 lives −949 vs −782; last 50 −189 vs −179); sleep4000 lived
-  −471 / final −140.6, unjudged. Bet 2 night every life **ALIVE** on fresh
-  seeds 5–9 (`sleep_burst_bet2_whole/`: lived −300.9 vs −292.6, final −164.8
-  vs −157.1; ctrl −1229.8) → stage-3 candidate (ruling 191). `sleep_burst_b2/`
-  and `sleep_burst_bet2/` are partial folders, NOT evidence, never read.
-  Philosophy 4, 7.
-
-- 12-06 · **Nights that grow with age** · **ALIVE** (Consolidation; PRIORS §6 "still
-  unpublished: sleep tied to his sleep need"; `sleep_burst.py --judge
-  grow,sleep1000do`). **Bet 3:** a night after every life while young
-  (decisions 0–4k), every 5 lives (4k–8k), then every 20 (8k–20k) costs B
-  nothing awake — bet 1 put the whole cost in early life, and infants sleep
-  in many short bouts, adults in one long one. If it holds, 60 % of his
-  life runs awake in 4,000-decision stretches with no learning compute
-  (END-FIT 2: inference by day on a person's machine, learning at night).
-  **Kill, declared before the run** (fresh seeds 10–14; arms even, grow,
-  shrink, sleep1000do, ctrl; 20k decisions): grow's final worse than even's
-  by > 50, or its lived worse by > 15 %; VOID if ctrl lives above −1000.
-  **Twin:** `shrink` = the same nights in reverse order (long first); the
-  AGE claim is SHOWN only if grow passes and shrink FAILS the lived bar —
-  else grow passing says only "a mix of nights is cheap". **Bet 4 (same
-  run, the record's predicted fix):** sleep1000do = bet 1's dead arm +
-  critic dropout 0.01, same two bars vs even. Prior: SPEQ (RLC 2025,
-  2501.08669) — critic bursts beat spread updates only with dropout;
-  Matsushima 2021 — SAC with few deployments does badly; nobody publishes a
-  night length that changes with age. Budget: 20 cells × ~10 CPU-min ≈
-  3.3 CPU-h, box, detached — reachable. Pendulum only: his world untested.
-  **READ ONCE 12-06 23:10Z** (25/25 + `summary.json`, `/data/jack-logs/lab/
-  sleep_burst_bet3/`). **Bet 3 ALIVE, age claim SHOWN:** grow lived −304.2
-  ± 25.9 vs even −311.5 (bar −358.2), final −160.2 vs −175.6 (bar −225.6);
-  shrink lived **−505.4**, below the bar on 5 of 5 seeds (final −167.6 —
-  it catches up, the cost is all early); ctrl −1234.4, not VOID. Plainly:
-  long nights are free once he can act, and costly while he cannot — it is
-  "do not go 4k decisions unlearning while incompetent", not proof of an
-  infant clock. **Bet 4 DEAD:** sleep1000do lived −376.2 (bar −358.2;
-  final −155.9, best of all) — dropout does not fix bet 1's early cost,
-  which confirms the cost is a stale policy, not an overfit critic (SPEQ's
-  fix answers a different failure). → stage-3 candidate beside bet 2
-  (INBOX). Pendulum only. Philosophy 3, 4, 7.
+- Folded 12-14 (long forms in git at `441a7f39`): 12-03/04 **sleep bets 1–2**
+  (Consolidation, `sleep_burst.py`, Pendulum, 20k): night every 5 lives DEAD
+  (lived −337.3 vs even −292.3; the cost is waking on a stale policy, early);
+  night every life ALIVE (−300.9 vs −292.6) → stage-3 candidate (ruling 191).
+  12-06 **bet 3, nights that grow with age** ALIVE, age claim SHOWN (seeds
+  10–14: grow lived −304.2 vs even −311.5; reversed twin −505.4, fails 5/5;
+  ctrl −1234.4) → stage-3 candidate (ruling 202); bet 4 (dropout) DEAD
+  (−376.2): the early cost is a stale policy, not an overfit critic.
 
 - 12-09 · **The world's true ceiling — a told forager that cannot get stuck**
   (World / Curriculum seat, VACANT; PLAN "His world" right column: entry
@@ -139,16 +104,22 @@ Folded 2026-11-12 23:40 (was 20 KB): full text of every entry is in git
   → INBOX (correct §9's limits line). END-FIT 4–5. Philosophy 3, 4.
 
 - 12-14 · **The mouth names it, on the eye that hands nothing** (Vision
-  encoder; `hindsight_nb.py`; new reason to reopen the closed hindsight eye:
-  on J53's unlabelled `namebits` eye the kind is NOT handed — ridge reads
-  food's bearing .308 vs bins16 .566). **Bet:** at each meal he stamps the
-  8-bit look of his nearest ray; each ray gets a channel = LIFT of its look
-  (at-mouth-when-eating ÷ near-at-all), 1152 numbers become 256, and "this
-  look is food" comes from his own mouth in a few meals instead of 128 rays'
-  weights over 1M decisions. Could beat NB/S in J53's race: smaller, faster to
-  bind, carried across death. **Kill (frozen before judge seeds; dev 7301
-  only: NB .308, HL .428, yoked .328, told-shape .667):** judge seeds
-  7341–7343, 20k random decisions, J53's probe; ALIVE iff on ≥ 2/3 HL ≥ NB
-  + .10 and ≥ yoked + .10, and mean HL ≥ .45; VOID < 3 meals. **Prior:**
-  hindsight relabelling (Andrychowicz 2017), object-tracking labels (Pathak
-  2017) at 10⁴–10⁶ clips; conditioned taste preference; nothing at ~5 meals.
+  encoder; `hindsight_nb.py`, `mouth_eye.py`; new reason to reopen the closed
+  hindsight eye: on J53's unlabelled `namebits` eye the kind is NOT handed).
+  **Bet:** at each meal he stamps the 8-bit look of his nearest ray; each ray
+  gets [closeness, LIFT of its look] (at-mouth-when-eating ÷ near-at-all),
+  1152 numbers → 256, "this look is food" from his own mouth in a few meals.
+  **Kill (frozen `441a7f39` before judge seeds; dev 7301: raw .308, HL .428,
+  yoked .328):** seeds 7341–7343, 20k random decisions, J53's ridge probe on
+  new lives; ALIVE iff on ≥ 2/3 HL ≥ raw + .10 and ≥ yoked + .10, mean ≥ .45.
+  **Prior:** hindsight relabelling (Andrychowicz 2017), tracking labels
+  (Pathak 2017) at 10⁴–10⁶ clips; conditioned taste preference; none at ~5
+  meals. **READ: ALIVE 2/3** — HL .420 / .710 / .733 (mean .621) vs raw .334
+  / .206 / .398, yoked .145 / .258 / .208; 7341 missed the raw margin by .014.
+  Kind-handed bins16 on the same lives .463 / .463 / .627 — HL beat it on 2/3
+  (not claimed: the told-shape table read lower, .521/.559/.476, unexplained).
+  The mouth named food on 15 of 17 imprints (obj0/1/2), yoked mostly walls.
+  Live form built: `MouthEye` + `YokedMouthEye` (tables online from empty,
+  carried across death, `state()` for a chain; test ALL PASS, unnamed-imprint
+  mutant caught). Cannot say: that B USES it — random policy, probe only.
+  → INBOX: an arm H (+ yoked twin) beside J53's Z/N/NB/S. Philosophy 2–4, 7.
