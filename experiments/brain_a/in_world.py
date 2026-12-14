@@ -90,7 +90,9 @@ NUM_ENVS = 4
 
 
 KEYS = ("flat", "per_sense")
-WORLDS = ("pilot", "s2")          # "s2" = stage 2's race world (J37 timing cell); default unchanged
+WORLDS = ("pilot", "s2", "e2")    # "s2" = stage 2's race world (J37 timing cell); default unchanged
+# "e2" (J54, ruling 210) = E2's world: S2-B with ONE change, the eye is row128 on the name paint
+# (pilot_b2.PILOT_E2_ARMS["E2-B"]; E2's deviation 2 — no dark eye, jack_env's blackout is bins16-only)
 PRESETS = ("rows", "a2off")       # "a2off" = A2-off's preset (replay_ratio 1.0, ruling 154); default rows
 
 
@@ -134,8 +136,8 @@ def make(seed: int = 0, motor_frame: str = "body", render_mode=None, keys: str =
         raise ValueError(f"keys must be one of {KEYS}, got {keys!r}")
     if world not in WORLDS:
         raise ValueError(f"world must be one of {WORLDS}, got {world!r}")
-    if world == "s2":
-        env = _s2_world(seed)
+    if world in ("s2", "e2"):
+        env = _s2_world(seed, "E2-B" if world == "e2" else "S2-B")
         if life_log:                  # J37 pilot: one JSON line per life, the world's own meal count
             env = LifeLog(env, life_log)
         return _per_sense(env) if keys == "per_sense" else env
@@ -148,14 +150,16 @@ def make(seed: int = 0, motor_frame: str = "body", render_mode=None, keys: str =
     return _per_sense(env) if keys == "per_sense" else env
 
 
-def _s2_world(seed: int):
+def _s2_world(seed: int, arm: str = "S2-B"):
     """J37's in-band branch (old J33 (1)): stage 2's race world exactly as B's chains build it —
     `pilot_world("S2-B", PILOT_RULE frames)` (bins16 eye, kind paint, terminal_obs dying, J34's dark
     eye, arm-K reward and drain, body frames, native substep). Not wrapped in B's life logger, so a
     life is NOT capped at B's LIFE_CAP: sheeprl ends an episode at death only (a timing cell reads no
     behaviour, so the cap moves no number it reports). `motor_frame` is PILOT_RULE's, not the arg."""
     from experiments.pilot_b2 import PILOT_RULE, pilot_world
-    return pilot_world("S2-B", PILOT_RULE["food_floor_only"], PILOT_RULE["eye_frame"],
+    if arm not in ("S2-B", "E2-B"):
+        raise ValueError(f"A's stage-2 worlds are S2-B and E2-B only, got {arm!r}")
+    return pilot_world(arm, PILOT_RULE["food_floor_only"], PILOT_RULE["eye_frame"],
                        PILOT_RULE["motor_frame"], PILOT_RULE["native_substep"])(seed)
 
 
@@ -298,8 +302,8 @@ def overrides(total: int = SMOKE_DECISIONS, seed: int = 0, motor: str = "body",
     if resume_from:
         out.append(f"checkpoint.resume_from={resume_from}")
     if life_log:
-        if world != "s2":
-            raise ValueError("life_log is the J37 pilot's, world s2 only")
+        if world not in ("s2", "e2"):
+            raise ValueError("life_log is the stage-2 pilots' (J37 s2, J54 e2), worlds s2/e2 only")
         out.append(f"+env.wrapper.life_log={life_log}")
     if lr0:
         # a_pilot_s2.md twin: EVERY optimiser's lr = 0 — same decisions, same gradient cost, no change.
@@ -533,11 +537,13 @@ PAIRED_SEEDS = (4201, 4202)
 PAIRED_DECISIONS = 20_000
 PAIRED_DEADLINE_S = 40 * 60
 PAIRED_NAME = "a_timing_s2_paired"
+PAIRED_E2_NAME = "a_timing_e2_paired"   # J54 (1): the same cell, E2's eye (row128, name paint)
 _PAIRED_TAIL = r"""
 import subprocess as _sp2, sys as _sys2
 import experiments.brain_a.in_world as _iw   # `experiments` is a namespace package: no __file__
 _REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(_iw.__file__))))
 from experiments.brain_a.in_world import PAIRED_SEEDS, PAIRED_DECISIONS, PAIRED_DEADLINE_S, PAIRED_NAME
+_PNAME, _PWORLD = PAIRED_NAME, "s2"
 try:
     _L = _sp2.run(["nvidia-smi", "-L"], capture_output=True, text=True, timeout=30).stdout.strip().splitlines()
 except Exception as _e:
@@ -550,19 +556,19 @@ for _i, _s in enumerate(PAIRED_SEEDS):
         _env["CUDA_VISIBLE_DEVICES"] = str(_i)
     _src = ("import json; from experiments.brain_a.in_world import run; "
             f"r = run({WORK!r}, total={PAIRED_DECISIONS}, seed={_s}, device='cuda', "
-            f"deadline_s={PAIRED_DEADLINE_S}, name='{PAIRED_NAME}_s{_s}', preset='a2off', world='s2'); "
+            f"deadline_s={PAIRED_DEADLINE_S}, name='{_PNAME}_s{_s}', preset='a2off', world={_PWORLD!r}); "
             "print('LIFE ' + json.dumps({k: r.get(k) for k in ('rc','cut','wall_s','last_step',"
             "'reached_decisions_per_s')}, default=str), flush=True)")
     _procs.append((_s, _sp2.Popen([_sys2.executable, "-c", _src], env=_env, cwd=_REPO,
                                   stdout=_sp2.PIPE, stderr=_sp2.STDOUT, text=True)))
-_out = {"cell": "J50 paired timing", "timing_only": True, "gpus": _L, "n_gpus": _NG,
+_out = {"cell": "J50 paired timing", "timing_only": True, "world": _PWORLD, "gpus": _L, "n_gpus": _NG,
         "placement": "one GPU each" if _NG >= 2 else "shared GPU 0", "lives": {}}
 for _s, _p in _procs:
     _txt = _p.communicate()[0]
     _life = [json.loads(_x[5:]) for _x in _txt.splitlines() if _x.startswith("LIFE ")]
     _out["lives"][str(_s)] = {"proc_rc": _p.returncode, "life": _life[-1] if _life else None,
                               "tail": _txt[-1500:]}
-json.dump(_out, open(os.path.join(WORK, PAIRED_NAME + ".json"), "w"), default=str)
+json.dump(_out, open(os.path.join(WORK, _PNAME + ".json"), "w"), default=str)
 print("PAIRED " + json.dumps({k: _out[k] for k in ("n_gpus", "placement")}) + " " + json.dumps(
       {s: v["life"] for s, v in _out["lives"].items()}, default=str), flush=True)
 print("DONE", flush=True)
@@ -623,10 +629,16 @@ def timing_kernel_body() -> str:
     return flat[: flat.index(_KERNEL_TAIL)] + _TIMING_TAIL
 
 
-def paired_timing_kernel_body() -> str:
-    """kernel_body()'s preamble, byte-equal up to its tail, + J50's paired-lives timing tail."""
+def paired_timing_kernel_body(world: str = "s2") -> str:
+    """kernel_body()'s preamble, byte-equal up to its tail, + J50's paired-lives timing tail.
+    world="e2" (J54 step 1): the same cell on E2's eye; only the world and the json name move."""
+    if world not in ("s2", "e2"):
+        raise ValueError(f"the paired cell times worlds s2/e2 only, got {world!r}")
     flat = kernel_body("flat")
-    return flat[: flat.index(_KERNEL_TAIL)] + _PAIRED_TAIL
+    tail = _PAIRED_TAIL if world == "s2" else _PAIRED_TAIL.replace(
+        '_PNAME, _PWORLD = PAIRED_NAME, "s2"', '_PNAME, _PWORLD = PAIRED_E2_NAME, "e2"').replace(
+        "PAIRED_DEADLINE_S, PAIRED_NAME\n", "PAIRED_DEADLINE_S, PAIRED_NAME, PAIRED_E2_NAME\n")
+    return flat[: flat.index(_KERNEL_TAIL)] + tail
 
 
 def kernel_out_name(keys: str = "flat") -> str:
@@ -711,9 +723,11 @@ def main(argv) -> int:
         return 0
     if cmd == "kernel" and "--paired-timing" in argv:
         # J50 (1): two A lives in one session, 20k decisions each -> OUT/a_timing_s2_paired.json
+        # `--e2` (J54 (1)): the same cell on E2's eye -> OUT/a_timing_e2_paired.json
         from experiments.gpu import build_job, result_json, submit
-        fname = PAIRED_NAME + ".json"
-        sub = submit(build_job(paired_timing_kernel_body()), prefer="kaggle", est_hours=0.9,
+        e2 = "--e2" in argv
+        fname = (PAIRED_E2_NAME if e2 else PAIRED_NAME) + ".json"
+        sub = submit(build_job(paired_timing_kernel_body("e2" if e2 else "s2")), prefer="kaggle", est_hours=0.9,
                      timeout_s=2 * 3600, fetch=[fname])
         print("SUBMIT", sub.backend, sub.ok, sub.job_id, sub.message, flush=True)
         if not sub.ok:
