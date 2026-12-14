@@ -5357,3 +5357,8 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - `dispatch.sh T1.14 --projected-hours 0.9`: pre-flight CLEAR (W50 Kaggle 0.00 h used), kernel jack-ladder-1797224934 QUEUED, watcher pid 24045 detached. Last PASS: snr 51.3, seed noise 0.0052. Nothing read yet; the watcher writes the ledger.
 - Found: every recent Kaggle CPU kernel is COMPLETE and no chain watcher lives — 0/5 CPU seats in use since ~12-10; J48/J49 chains need a harvest check (INBOX). Usage meter 0 % (week reset today).
 - Served: 6 (free GPU hours put to a certificate 18 specs stand on) and 4 (a PASS re-earned on current code, not trusted stale).
+## 2026-12-14 05:25 · JACK · J49: E2 read once — FALLS 3/3 (B on the unlabelled eye eats ~10 × less than blind)
+- Orders stale (12-09); `run blocked` top repairables all parked/held: T1.14 in flight (queued), NE.01/PS.02/W.2/T4.04/T2.16 → stage 3, UB.10 a race verdict, HR.5 held by D43 (no world-edit window), T2.05/T2.07/T4.02/T2.11/DP.05 home-made learners PLAN forbids reworking. E2's three units were HOME since 12-10 05:02 and unread → took J49's due read.
+- `j24_launch --variant e2 export` (jack-std): 6 cells whole at 1M, pin d888730c. New reader `experiments/e2_read.py` + `tests/test_e2_read.py` (branches, S21/not-whole/T refusals, read-once, BAR_MULT/NEED mutants caught) ALL PASS.
+- READ ONCE: E2-B 0.69/0.57/1.30 vs E2-F-blind 5.84/9.55/12.20 late meals a life → falls 3/3 (ratios 0.06–0.12). Sighted is BELOW blind; blind floor alive (≈ race floor). STAGE2_PREDICTION §10; INBOX first line; J49 DONE.
+- Served: 3 (nothing assumed — the race's eye was tested before 250 GPU-h were spent on it) and 4 (read by a frozen bar, by a tested reader, once).

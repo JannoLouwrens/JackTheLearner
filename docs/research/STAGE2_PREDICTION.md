@@ -225,3 +225,26 @@ body and motor command (`a_set`) every hand forager uses, in the race's own worl
   3 seeds, 0 deaths. Ratio to B 1.62 × < 2 × → **the "saturated" branch still stands**
   by its frozen bar; but headroom over B per 1k is ≈ 1.6 ×, not 0.9 ×, and the world
   does keep a moving forager alive. Still a lower bound (crude escape).
+
+## 10. E2 read once — B on an eye NOT handed kinds (J49, ruling 199; 2026-12-14 05:25 UTC, JACK)
+
+- Frozen bar (`prereg/e2_unlabelled_eye.md`, `d888730c`): "falls" = E2-B late meals a life
+  ≤ 2 × its own blind twin on ≥ 2 of 3 seeds. Reader `experiments/e2_read.py` (planted
+  test + 2 mutants, `tests/test_e2_read.py`); cells from `j24_launch --variant e2 export`
+  (pin `d888730c`, all 6 runs whole at 1M); receipt `/data/jack-logs/e2/reads.jsonl`.
+- Read: E2-B **0.69 / 0.57 / 1.30** late meals a life (mean 0.85) vs E2-F-blind
+  **5.84 / 9.55 / 12.20** → B / blind 0.117 / 0.060 / 0.107 → **"falls", 3 of 3.**
+  Beside (moves no bar): θ_late 15.77; S2-B on bins16/kind 33.11; no dark eye (dev. 1b).
+- What the read says, plainly: on `row128`/`paint="name"` the same learner that eats 33 a
+  life on the kind-coded bins eats **under one** — and ~10 × LESS than its twin whose
+  eye is zeroed. The eye is not merely unhelpful, it is harmful. The blind floor itself
+  looks alive (E2-F-blind mean 9.2, the same order as the race's own floor), so the
+  instrument is not dead; B also dies more (294–337 lives vs 197–217 for its twin).
+- Branch (ruling 199): **perception is the open problem.** A's bins16 arm stays unstamped.
+  Combined with §9 (bins16 primary saturated by a hand planner at < 2 × B), the race as
+  priced cannot tell brains apart on bins16 and B cannot eat on the unlabelled eye.
+- Not yet known (a measurement, not a guess, settles each): whether the harm is the
+  256-wide obs drowning proprio/interoception under VecNormalize, the learner reading
+  "name" paint as noise, or too few decisions for a 256-wide input. Cheapest first test:
+  E2-B with the eye replaced by a fixed-noise vector of the same width (if it also
+  falls below blind, it is width/normalisation, not perception). The sitting orders.
