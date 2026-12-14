@@ -42,14 +42,39 @@ VISION_DIMS = N_RAYS * N_CH    # vision is first in jack_env's SENSES order
 WIDTH, KERNEL = 16, 5          # e2_diagnosis._conv
 
 
+class CircConv1D(nn.Module):
+    """`nn.Conv(features, (k,), padding="CIRCULAR")` as unfold + ONE matmul.
+
+    Same function (outputs equal to float rounding, ~1e-6) and the SAME params:
+    names `kernel` (k, in, out) / `bias` (out,), nn.Conv's own initialisers, so
+    init under a given key is bit-equal to nn.Conv's (test_conv_eye_s.py).
+    Why (12-14, J53, measured pinned on the box): sbx runs its gradient steps
+    inside `lax.fori_loop`, and XLA:CPU's conv inside a loop body cost 442.7 ms
+    a gradient at batch 256 vs 20.8 ms outside it; this form costs 24.3 ms in
+    the loop. With nn.Conv an E2B-S decision ran at 0.92 dec/s (NB 10.19)."""
+    features: int
+    kernel_size: int
+
+    @nn.compact
+    def __call__(self, x: jnp.ndarray) -> jnp.ndarray:
+        cin = x.shape[-1]
+        k = self.param("kernel", nn.initializers.lecun_normal(),
+                       (self.kernel_size, cin, self.features), jnp.float32)
+        b = self.param("bias", nn.initializers.zeros_init(), (self.features,), jnp.float32)
+        lo = (self.kernel_size - 1) // 2           # nn.Conv 'CIRCULAR' = SAME + wrap
+        cols = jnp.concatenate([jnp.roll(x, lo - i, axis=-2)
+                                for i in range(self.kernel_size)], -1)   # (..., R, k*cin)
+        return cols @ k.reshape(-1, self.features) + b
+
+
 class CircRayEncoder(nn.Module):
     """(..., 1152) -> (..., 128 * 16): two circular convs, shared across azimuths."""
 
     @nn.compact
     def __call__(self, v: jnp.ndarray) -> jnp.ndarray:
         x = v.reshape(v.shape[:-1] + (N_RAYS, N_CH))
-        x = nn.relu(nn.Conv(WIDTH, (KERNEL,), padding="CIRCULAR", name="conv0")(x))
-        x = nn.relu(nn.Conv(WIDTH, (KERNEL,), padding="CIRCULAR", name="conv1")(x))
+        x = nn.relu(CircConv1D(WIDTH, KERNEL, name="conv0")(x))
+        x = nn.relu(CircConv1D(WIDTH, KERNEL, name="conv1")(x))
         return x.reshape(x.shape[:-2] + (-1,))
 
 

@@ -75,6 +75,15 @@ between the order and the draft. Without NB, an S win cannot tell "the eye was t
   match, an S cell needs ≥ 32 h for 300k: `max_segments` 2 cannot hold it, and a unit is priced
   by its S cell, not by NB/Z/N. The timing cell decides; this only says it must time S pinned
   beside the others (four cells on nproc 4) and that the freeze must name max_segments from it.
+- **Cost fault found and fixed 12-14 18:40 (JACK, box, pinned core 3, NOT the timing cell):** the
+  "< 2.6" above was a code fault, not the arm. Pinned probe with `nn.Conv`: S **0.92 dec/s** (one
+  `train(32)` = 34.6 s vs NB 2.94 s; acting/env equal). Cause: sbx runs its gradient steps in
+  `lax.fori_loop`, and XLA:CPU's conv inside a loop body costs **442.7 ms** a gradient (batch 256)
+  vs **20.8 ms** outside it. `conv_eye_s.CircConv1D` = the same conv as unfold + one matmul (24.3
+  ms in the loop; same params, init bit-equal, outputs within 6e-7; test (4b), mutant caught).
+  Re-probe, same seed/pin, 1024 decisions: **S 3.95 dec/s = 2.6 × NB's cost** → a 300k S cell
+  ≈ 21 h on one box core. Still > one session: the timing cell must still name max_segments.
+  Probe JSONs + benches: `/data/jack-logs/e2b/cost_probe/`.
 
 ## The bar (written before any seed)
 

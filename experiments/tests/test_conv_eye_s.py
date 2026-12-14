@@ -58,6 +58,21 @@ def main():
     assert set(PILOT_E2B_ARMS) == {"E2B-Z", "E2B-N", "E2B-NB", "E2B-S"}
     print("(4) arm dicts OK")
 
+    # (4b) 12-14: CircConv1D (unfold + matmul, fast inside sbx's fori_loop) IS
+    # nn.Conv(padding="CIRCULAR"): same param tree, bit-equal init, same output.
+    import flax.linen as nn
+    from experiments.conv_eye_s import CircConv1D
+    xr = jax.random.normal(jax.random.PRNGKey(3), (4, 128, 9))
+    for k in (5, 3, 4):
+        ref, new = nn.Conv(16, (k,), padding="CIRCULAR"), CircConv1D(16, k)
+        pr, pn = ref.init(jax.random.PRNGKey(9), xr), new.init(jax.random.PRNGKey(9), xr)
+        assert jax.tree_util.tree_structure(pr) == jax.tree_util.tree_structure(pn)
+        assert all(bool((a == b).all()) for a, b in
+                   zip(jax.tree_util.tree_leaves(pr), jax.tree_util.tree_leaves(pn))), k
+        d = float(jnp.abs(ref.apply(pr, xr) - new.apply(pr, xr)).max())
+        assert d < 1e-5, (k, d)
+    print("(4b) CircConv1D == nn.Conv CIRCULAR (k 5/3/4): init bit-equal, out < 1e-5")
+
     from stable_baselines3.common.vec_env import DummyVecEnv, VecNormalize
     from experiments.pilot_b import make_b
     from experiments.pilot_b2 import PILOT_RULE, pilot_world
