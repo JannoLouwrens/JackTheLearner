@@ -142,15 +142,16 @@ def _tmp():
 
 class FakeKaggle:
     """submit/build/result stand-ins. `bad` maps segment -> a fault to plant in that segment."""
-    def __init__(self, bad=None, seed=3001, eye="e2nb"):
+    def __init__(self, bad=None, seed=3001, eye="e2nb", seg_t=None):
         self.bad, self.seed, self.eye, self.calls = dict(bad or {}), seed, eye, []
+        self.seg_t = seg_t or L.SEG_T
 
     def kw(self, out):
         return {"submit_fn": self.submit, "build_fn": lambda body: body, "result_fn": self.result, "out_dir": out}
 
     def submit(self, body, prefer, est_hours, timeout_s, fetch, kernel_sources):
         g = len(self.calls)
-        self.calls.append({"body": body, "prefer": prefer, "fetch": fetch, "sources": kernel_sources,
+        self.calls.append({"body": body, "prefer": prefer, "est": est_hours, "fetch": fetch, "sources": kernel_sources,
                            "nofail": os.environ.get("JACK_NO_FAILOVER")})
         fault = self.bad.get(g)
         return SimpleNamespace(backend="colab" if fault == "colab" else "kaggle", ok=fault != "error",
@@ -163,8 +164,8 @@ class FakeKaggle:
             raise ValueError("no receipt artifact and no RESULT line")
         return {"seed": self.seed + (1 if fault == "wrongseed" else 0), "segment": g, "eye": self.eye,
                 "ok": fault != "rc1", "rc": 1 if fault == "rc1" else 0, "cut": False,
-                "ckpt": f"ckpt_{(g + 1) * L.SEG_T}_0.ckpt",
-                "ckpt_step": (g + 1) * L.SEG_T - (7 if fault == "cutckpt" else 0)}
+                "ckpt": f"ckpt_{(g + 1) * self.seg_t}_0.ckpt",
+                "ckpt_step": (g + 1) * self.seg_t - (7 if fault == "cutckpt" else 0)}
 
 
 def test_chain_happy_path_carries_seg0_into_seg1_on_kaggle_only():
@@ -179,6 +180,8 @@ def test_chain_happy_path_carries_seg0_into_seg1_on_kaggle_only():
     assert "/kaggle/input/jack-fake-g0/carry_s3001_g0/checkpoint/ckpt_500000_0.ckpt" in fk.calls[1]["body"]
     assert "'e2nb'" in fk.calls[0]["body"]                           # the prereg's eye reached the kernel
     assert fk.calls[0]["fetch"] == ["receipt_s3001_g0.json"]
+    assert "seg_t=500000, total=1000000" in fk.calls[0]["body"]      # the race's shape, explicit in the kernel
+    assert fk.calls[0]["est"] == L.SEG_EST_H
     assert os.path.isfile(os.path.join(out, "receipt_s3001_g1.json"))
     assert os.path.isfile(os.path.join(out, L.chain_record_name(3001)))
 
@@ -215,6 +218,36 @@ def test_chain_resumes_from_home_receipts_and_refuses_a_bad_one():
     fk4 = FakeKaggle()
     c = L.launch(3001, "HEAD", text=STAMPED, **fk4.kw(out))
     assert c["verdict"] == "FAILED" and c["failed_at"] == 0 and fk4.calls == [], c
+
+
+# ---- J50's real-Kaggle smoke entry (12-14): timing seeds only, tiny, its own directory -------------
+def test_smoke_refuses_race_seeds_big_segments_and_the_race_dir():
+    fk = FakeKaggle(seed=4201, seg_t=2000)
+    for seed in (3001, 3021, 4103, 1):
+        with refused("timing seed"):
+            L.smoke(seed, "e2nb", **fk.kw(_tmp()))
+    with refused("seg_t"):
+        L.smoke(4201, "e2nb", seg_t=L.SMOKE_MAX_SEG_T + 1, **fk.kw(_tmp()))
+    with refused("name its eye"):
+        L.smoke(4201, "", **fk.kw(_tmp()))
+    with refused("race's chain directory"):
+        L.smoke(4201, "e2nb", **fk.kw(L.CHAIN_OUT))
+    assert fk.calls == []                                            # nothing submitted by any refusal
+
+
+def test_smoke_runs_the_real_chain_loop_at_its_tiny_shape():
+    out, fk = _tmp(), FakeKaggle(seed=4201, seg_t=2000)
+    c = L.smoke(4201, "e2nb", seg_t=2000, **fk.kw(out))
+    assert c["verdict"] == "DONE" and len(fk.calls) == 2, c
+    assert all(x["nofail"] == "1" and x["prefer"] == "kaggle" for x in fk.calls)
+    assert all(x["est"] == L.SMOKE_EST_H for x in fk.calls)
+    assert "seg_t=2000, total=4000" in fk.calls[0]["body"]           # NOT the race's 500k reaching the kernel
+    assert "/carry_s4201_g0/checkpoint/ckpt_2000_0.ckpt" in fk.calls[1]["body"]
+    compile(fk.calls[1]["body"], "smoke1", "exec")
+    # a planted fault fails the smoke too (the same loop, not a copy)
+    out3, fk3 = _tmp(), FakeKaggle(bad={0: "rc1"}, seed=4201, seg_t=2000)
+    c3 = L.smoke(4201, "e2nb", seg_t=2000, **fk3.kw(out3))
+    assert c3["verdict"] == "FAILED" and c3["failed_at"] == 0 and len(fk3.calls) == 1, c3
 
 
 if __name__ == "__main__":

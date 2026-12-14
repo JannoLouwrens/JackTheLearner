@@ -16,6 +16,7 @@ bad segment; planted test with a fake submit in `tests/test_stage2_launch_a.py`.
 """
 from __future__ import annotations
 
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -230,8 +231,8 @@ def receipt_name(seed: int, segment: int) -> str:
 
 _SEG_TAIL = r'''
 from experiments.brain_a.stage2_launch import segment_job, receipt_name, SEG_DEADLINE_S
-_rec = segment_job(WORK, __SEED__, __SEGMENT__, __EYE__, __RESUME__, device="cuda",
-                   deadline_s=SEG_DEADLINE_S)
+_rec = segment_job(WORK, __SEED__, __SEGMENT__, __EYE__, __RESUME__, seg_t=__SEGT__, total=__TOTAL__,
+                   device="cuda", deadline_s=SEG_DEADLINE_S)
 json.dump(_rec, open(os.path.join(WORK, receipt_name(__SEED__, __SEGMENT__)), "w"), default=str, indent=1)
 print("SEGMENT " + json.dumps({k: _rec.get(k) for k in ("seed", "segment", "ok", "rc", "cut", "ckpt_step", "error")},
       default=str), flush=True)
@@ -239,13 +240,15 @@ print("DONE", flush=True)
 '''
 
 
-def segment_kernel_body(seed: int, segment: int, eye: str, resume_from: str | None) -> str:
+def segment_kernel_body(seed: int, segment: int, eye: str, resume_from: str | None,
+                        seg_t: int = SEG_T, total: int = T) -> str:
     """in_world.kernel_body()'s tested preamble, byte-equal up to its tail, + one segment of one life."""
     from experiments.brain_a.in_world import kernel_body, _KERNEL_TAIL
-    segment_overrides(seed, segment, eye, resume_from)          # refuses a bad shape before any text
+    segment_overrides(seed, segment, eye, resume_from, seg_t, total)   # refuses a bad shape before any text
     flat = kernel_body("flat")
     tail = (_SEG_TAIL.replace("__SEED__", str(int(seed))).replace("__SEGMENT__", str(int(segment)))
-            .replace("__EYE__", repr(eye)).replace("__RESUME__", repr(resume_from)))
+            .replace("__EYE__", repr(eye)).replace("__RESUME__", repr(resume_from))
+            .replace("__SEGT__", str(int(seg_t))).replace("__TOTAL__", str(int(total))))
     return flat[: flat.index(_KERNEL_TAIL)] + tail
 
 
@@ -264,7 +267,8 @@ def chain_record_name(seed: int) -> str:
 
 
 def run_chain(seed: int, eye: str, submit_fn, build_fn, result_fn, out_dir: str = CHAIN_OUT,
-              n_segs: int = N_SEGS, seg_t: int = SEG_T) -> dict:
+              n_segs: int = N_SEGS, seg_t: int = SEG_T, est_hours: float | None = None,
+              timeout_s: int | None = None) -> dict:
     """The chain loop (J50 (3), 12-14): segment g is submitted on Kaggle ONLY, its receipt harvested,
     stamped with the kernel and Kaggle's own terminal status, and handed to `carry_source` for g+1.
     A home segment's receipt is written to `out_dir` the moment it lands, and a re-run of the chain
@@ -290,13 +294,14 @@ def run_chain(seed: int, eye: str, submit_fn, build_fn, result_fn, out_dir: str 
                 rec["from"] = "home"
             else:
                 sources, resume = carry_source(seed, g, prev, seg_t)
-                body = segment_kernel_body(seed, g, eye, resume)
+                body = segment_kernel_body(seed, g, eye, resume, seg_t, n_segs * seg_t)
                 fname = receipt_name(seed, g)
                 old = os.environ.get("JACK_NO_FAILOVER")
                 os.environ["JACK_NO_FAILOVER"] = "1"      # a life is never re-venued (ruling 190, J54 10:16)
                 try:
-                    sub = submit_fn(build_fn(body), prefer="kaggle", est_hours=SEG_EST_H,
-                                    timeout_s=SEG_TIMEOUT_S, fetch=[fname], kernel_sources=sources)
+                    sub = submit_fn(build_fn(body), prefer="kaggle",
+                                    est_hours=SEG_EST_H if est_hours is None else est_hours,
+                                    timeout_s=SEG_TIMEOUT_S if timeout_s is None else timeout_s, fetch=[fname], kernel_sources=sources)
                 finally:
                     if old is None:
                         os.environ.pop("JACK_NO_FAILOVER", None)
@@ -344,6 +349,32 @@ def launch(seed: int, pin: str, text: bytes | None = None, submit_fn=None, build
     return run_chain(seed, eye, submit_fn, build_fn, result_fn, out_dir)
 
 
+SMOKE_SEG_T = 2_000                       # J50's real-Kaggle smoke: 2 × 2k decisions, a timing seed
+SMOKE_MAX_SEG_T = 20_000
+SMOKE_EST_H = 0.15
+SMOKE_OUT = CHAIN_OUT + "/smoke"
+
+
+def smoke(seed: int, eye: str, seg_t: int = SMOKE_SEG_T, submit_fn=None, build_fn=None,
+          result_fn=None, out_dir: str = SMOKE_OUT) -> dict:
+    """The last piece of J50's "done when": the REAL chain loop on real Kaggle, two tiny segments of a
+    TIMING seed. It bypasses the stamp guard only because it refuses every race seed by name, caps
+    seg_t, and writes to its own out_dir (a smoke receipt can never be mistaken for a race segment)."""
+    if seed not in TIMING_SEEDS:
+        raise Refused(f"stage2_launch: smoke takes a timing seed {TIMING_SEEDS}, not {seed}")
+    if not (0 < seg_t <= SMOKE_MAX_SEG_T):
+        raise Refused(f"stage2_launch: smoke seg_t {seg_t} outside 1..{SMOKE_MAX_SEG_T}")
+    if not eye or eye == "pilot":
+        raise Refused("stage2_launch: smoke must name its eye")
+    if os.path.realpath(out_dir) == os.path.realpath(CHAIN_OUT):
+        raise Refused("stage2_launch: smoke never writes into the race's chain directory")
+    if submit_fn is None:
+        from experiments.gpu import build_job, result_json, submit
+        submit_fn, build_fn, result_fn = submit, build_job, result_json
+    return run_chain(seed, eye, submit_fn, build_fn, result_fn, out_dir, n_segs=2, seg_t=seg_t,
+                     est_hours=SMOKE_EST_H, timeout_s=SMOKE_EST_H * 3600 + 8 * 3600)
+
+
 def main(argv) -> int:
     import argparse
     p = argparse.ArgumentParser(prog="stage2_launch")
@@ -351,7 +382,18 @@ def main(argv) -> int:
     p.add_argument("--look", type=int, default=1, choices=(1, 2))
     p.add_argument("--pin", default="HEAD")
     p.add_argument("--seed", type=int)
+    p.add_argument("--smoke", action="store_true", help="2 tiny segments of a timing seed on real Kaggle")
+    p.add_argument("--eye")
+    p.add_argument("--seg-t", type=int, default=SMOKE_SEG_T)
     a = p.parse_args(argv)
+    if a.smoke:
+        try:
+            chain = smoke(a.seed, a.eye, a.seg_t)
+        except Refused as e:
+            print("REFUSED", e)
+            return 2
+        print("SMOKE", chain["verdict"], chain.get("failed_at", ""), chain["segments"], flush=True)
+        return 0 if chain["verdict"] == "DONE" else 1
     text = prereg_at(a.pin)
     print("STAMP", "FROZEN" if stamped(text) else "ABSENT", "at", a.pin)
     if a.plan:
