@@ -116,3 +116,24 @@ class ShuffledBins(ShuffledEye):
         b = o[:self.n_vision].reshape(-1, BINS)            # (kinds, 16)
         o[:self.n_vision] = b[:, self.rng.permutation(BINS)].reshape(-1)
         return o
+
+
+class NoiseEye(BlindEye):
+    """J53 / prereg e2b_why_blind arm N: the eye's WIDTH and SCALE with no
+    information. Every observation's vision block is replaced by i.i.d.
+    N(0, 1) numbers from the wrapper's OWN stream (seeded from the cell seed,
+    offset), never the world's: the world underneath is NB's, byte for byte
+    after the eye. VecNormalize then sees a unit-scale block of the same
+    width as NB's, so N separates "a 1152-wide input poisons B" from "what
+    the eye carries". Nothing outside the vision block moves (tested)."""
+
+    SEED_OFFSET = 7_927
+
+    def __init__(self, env, seed: int):
+        super().__init__(env)
+        self.rng = np.random.default_rng(int(seed) + self.SEED_OFFSET)
+
+    def _blind(self, o):
+        o = super()._blind(o)                      # width check + copy + zero
+        o[:self.n_vision] = self.rng.standard_normal(self.n_vision).astype(np.float32)
+        return o

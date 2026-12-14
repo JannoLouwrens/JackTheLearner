@@ -3368,12 +3368,12 @@
         "detached:chain_s2m_2_r208.log": 138.97,
         "detached:chain_s2m_3_r208.log": 139.5,
         "detached:chain_s2m_4_r208.log": 139.02,
-        "detached:chain_s2m_5_r208.log": 117.67,
+        "detached:chain_s2m_5_r208.log": 128.51,
         "detached:launch_j54_paired_e2.log": 102.33,
         "detached:namebits.log": 362.73,
         "detached:namebits_conv.log": 289.3
       },
-      "used_s": 2544.53
+      "used_s": 2555.37
     }
   },
   "last_child_s": {

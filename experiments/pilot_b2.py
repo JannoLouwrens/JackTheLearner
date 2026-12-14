@@ -686,6 +686,13 @@ PILOT_E2_ARMS = {"E2-" + a[3:]: {**{k: v for k, v in PILOT_S2_ARMS[a].items()
 # J53 eye fix (separate dict; E2's untouched): E2-B with paint "namebits".
 PILOT_E2NB_ARMS = {"E2NB-B": {**PILOT_E2_ARMS["E2-B"], "paint": "namebits"}}
 
+# J53 step 3 (prereg e2b_why_blind, DRAFT): the namebits eye's floor (Z) and its
+# width-and-scale-without-information twin (N, blind_eye.NoiseEye). SEPARATE
+# dict; every dict above byte-identical. Arm S (conv encoder) is not built yet.
+PILOT_E2B_ARMS = {"E2B-Z": {**PILOT_E2NB_ARMS["E2NB-B"], "blind": True},
+                  "E2B-N": {**PILOT_E2NB_ARMS["E2NB-B"], "eye_noise": True},
+                  "E2B-NB": dict(PILOT_E2NB_ARMS["E2NB-B"])}
+
 # ---- J43 forge r2 DRAFT (experiments/forge/drafts/r2_spec.json, NOT frozen) --
 # Rung S: J32's sighted cell (B20-bins16: bins16 eye, kind paint, ent_coef auto,
 # terminal_obs "dying"; ruling 171) cut to 300k, with K1's resets 50k..250k as
@@ -724,7 +731,8 @@ def r2_cells() -> list:
 def arm_cfg(arm: str) -> dict:
     for d in (PILOT_ARMS, E2C_ARMS, E2C_AUTO_ARMS, J17_ARMS, J17_HUNT_ARMS, J24_ARMS,
               J24K1_ARMS, PILOT_B20_ARMS, PILOT_MF_ARMS, PILOT_ER_ARMS,
-              PILOT_S2_ARMS, PILOT_R2_ARMS, PILOT_E2_ARMS, PILOT_E2NB_ARMS):
+              PILOT_S2_ARMS, PILOT_R2_ARMS, PILOT_E2_ARMS, PILOT_E2NB_ARMS,
+              PILOT_E2B_ARMS):
         if arm in d:
             return d[arm]
     raise KeyError(arm)
@@ -755,6 +763,9 @@ def pilot_world(arm: str, food_floor_only: bool, eye_frame: str = "world",
         if c.get("shuffled"):
             from experiments.blind_eye import ShuffledEye    # J22's width-matched twin
             return ShuffledEye(env, seed)
+        if c.get("eye_noise"):
+            from experiments.blind_eye import NoiseEye       # J53 e2b arm N only
+            return NoiseEye(env, seed)
         if c.get("blind"):
             from experiments.blind_eye import BlindEye       # J17's must-fail arm only
             return BlindEye(env)
@@ -795,6 +806,8 @@ def run_pilot_cell(arm: str, seed: int, food_floor_only: bool,
     rec["eye_frame"], rec["motor_frame"] = eye_frame, motor_frame
     if "eye" in c:                       # J17 arms only; older records carry no key
         rec["eye"], rec["blind"] = c["eye"], bool(c.get("blind"))
+        if c.get("eye_noise"):           # J53 e2b arm N only; other records unchanged
+            rec["eye_noise"] = True
         if c.get("shuffled"):            # J22 / J24 only; other records unchanged
             rec["shuffled"] = True if c["shuffled"] is True else c["shuffled"]
         if "paint" in c:                 # J24 only

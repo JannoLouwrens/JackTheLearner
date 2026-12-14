@@ -5400,3 +5400,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - J53 conv probe on namebits 0.247 vs E2 0.213 (chance 0.160, control 0.115): above chance, not "well above"; ridge 0.308 is the best reader.
 - J53 (3) DRAFT `e2b_why_blind.md`: Z / N / NB / S on seeds 3101–3103 at 300k. NB (the fixed eye, no encoder) was added so an S win can be told apart from "the eye was the fault". S = conv encoder, because B already has running-stat norm. Not frozen: eye_noise and the conv extractor are not built yet.
 - Served: 4 (the failure is being taken apart with arms that can each fail), 6 (expiring free GPU hours priced for the pair, saving up to 48 %).
+
+## 2026-12-14 09:05 · JACK · J53 (3): arm N (noise eye) built and tested
+- First act: meters committed by name (`e86ca340`, ruling 167). J48: all five B-mem slugs RUNNING (Kaggle), no seat free; nothing read.
+- Built `blind_eye.NoiseEye` (vision block → i.i.d. N(0,1) from its own stream; world untouched) + arms `E2B-Z/N/NB`. Test ALL PASS: after-the-eye numbers equal NB's for 300 decisions; noise mean/sd 0/1; ridge probe N 0.119 ≤ chance 0.187, planted NB 0.491 on the same 3k decisions.
+- Deviation in the prereg: a wrapper, not a `jack_env` option (byte-equal by construction).
+- Next: arm S (SB3 conv extractor, planted shift test), timing kernel, freeze.
+- Served: 4 (a control that must fail, proven unable to see food before it runs).

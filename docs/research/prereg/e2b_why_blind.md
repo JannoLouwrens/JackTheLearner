@@ -34,8 +34,12 @@ All four: S2-B exactly as E2-B was raced (K1, ruling 185's settings, `ent_coef="
   the floor.** This is E2's twin on the new width.
 - **N**: the vision block replaced by i.i.d. N(0, 1) noise drawn from a fixed-seed RNG each
   decision, 1152 wide. Same width and same scale after the normaliser, but no information.
-  **TO BUILD:** `jack_env` option `eye_noise=True` (byte-equal by default), with a test that the
-  noise is uncorrelated with food bearing (the probe reads ≤ chance + 0.02).
+  **BUILT 12-14 (JACK):** as a wrapper `blind_eye.NoiseEye` beside `BlindEye`/`ShuffledEye`
+  (deviation from "a `jack_env` option": a wrapper leaves the world byte-equal by construction,
+  and its noise stream is its own, seed + 7927). Arms `E2B-Z` / `E2B-N` / `E2B-NB` in
+  `pilot_b2.PILOT_E2B_ARMS`. `tests/test_noise_eye.py` ALL PASS: 300 decisions of N and Z equal
+  to NB after the eye; N's block mean/sd ≈ 0/1; ridge probe on 3k decisions (seed 7311): N 0.119
+  ≤ chance 0.187 + 0.02, planted control NB 0.491 on the same decisions.
 - **NB**: `paint="namebits"` as B sees it. No other change. This is the eye fix alone.
 - **S**: NB through a shared circular 1-D conv encoder over the 128 azimuths (2 × Conv1d(16, k5),
   the probe's `_conv` shape), concatenated with the body/needs numbers before B's MLPs. Actor and
