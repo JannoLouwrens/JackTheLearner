@@ -200,6 +200,19 @@ ER_RELAUNCH = {110: (10, (("H-bins16", 3210), ("T-randlit", 3204)))}
 # by name". Empty until a cell lands not whole; its entry names the cells.
 S2_RELAUNCH = {}
 RELAUNCH = {}        # the variant's ER_RELAUNCH / S2_RELAUNCH; never in SEEDS (no default chain runs one)
+# Ruling 208 (12-14): B-mem units 1-3 ran segment 0 at RESUME_FROM_PIN, then every
+# segment-1 cell died LOADING its carry (KeyError 'obj2': drives.RESPAWN_S is module
+# state, not pickled; fixed RESUME_MIN_PIN). Each unit resumes segment 1 from its
+# OWN seg-0 carry on a pushed pin holding the fix — the one place a run's pin may
+# move, checked against the seg-0 receipt (seed, decisions) before any cell runs.
+# The dead segment-1 records were moved unread to segments/dead_seg1_61c69a41/.
+# {unit: provisional}: units 1/2 are PROVISIONAL — flown, never exported or read
+# until a sitting rules them counted or void (ruling 207(d)); unit 3 is its one
+# relaunch (ruling 197) and counts as usual.
+S2M_RESUME = {1: True, 2: True, 3: False}
+RESUME_FROM_PIN = "61c69a4145f7d63a938ad30474eae766f2bae706"
+RESUME_MIN_PIN = "104b14825a0a63e57f8c2f5bfdf126a786ec4156"
+RESUME = {}          # the variant's S2M_RESUME (stage2mem only)
 RUN_T = None         # the variant's decisions a cell; None = pilot_b2.J24_T
 # Kernels a run may take, per variant (J31 12-06 QUESTION): a variant's
 # `max_segments` key, else r1_run's 3. Controller-side only — the kernel body
@@ -209,6 +222,7 @@ MAX_SEGS = rr.MAX_SEGMENTS
 
 def set_variant(name: str) -> None:
     global PREREG, ARMS, OUT, SEGS, TAG, TIMING_FILE, SEEDS, PACK, RUN_T, RELAUNCH, TIMING_CELLS, STAMP, MAX_SEGS
+    global RESUME
     if name not in VARIANTS:
         raise rr.Refused(f"j24_launch: no variant {name!r} (have {sorted(VARIANTS)})")
     v = VARIANTS[name]
@@ -220,6 +234,7 @@ def set_variant(name: str) -> None:
     TIMING_CELLS = v.get("timing_cells")       # None = every arm on TIMING_SEED
     RELAUNCH = (dict(ER_RELAUNCH) if name == "race"
                 else dict(S2_RELAUNCH) if name == "stage2" else {})
+    RESUME = dict(S2M_RESUME) if name == "stage2mem" else {}
     if name == "b20":
         from experiments.pilot_b2 import B20_T
         PACK, RUN_T = b20_pack(), B20_T
@@ -307,7 +322,10 @@ def check_receipt(carry, arm: str, seed: int, decisions: int) -> None:
     receipt names — same run (arm, seed) at exactly the receipt's decision count.
     A stale carry (an earlier save of the same run) or a foreign one refuses."""
     meta = json.loads((Path(carry) / "carry.json").read_text())
-    got = (meta.get("j24_arm"), meta.get("seed"), meta.get("decisions"))
+    # s2_mem._save writes no "j24_arm" (its runner has one arm): the dir name
+    # find_carry matched is that arm's, so only S2-Bmem may lack the field
+    got = (meta.get("j24_arm", "S2-Bmem" if arm == "S2-Bmem" else None),
+           meta.get("seed"), meta.get("decisions"))
     if got != (arm, int(seed), int(decisions)):
         raise rr.Refused(f"j24_launch: the carry at {carry} is (arm, seed, decisions) {got}; "
                          f"the base receipt says {(arm, int(seed), int(decisions))} — "
@@ -413,8 +431,11 @@ def job_body(seed: int, pin: str, segment: int = 0, T: int | None = None,
         raise rr.Refused(f"j24_launch: {PREREG} at {pin[:10]} is not FROZEN — "
                          "no learner seed runs on a draft")
     if expect is not None:   # ruling 197: a carry relaunch is segment 0 of its own unit,
-        if segment or int(seed) not in RELAUNCH:    # resuming the base's mounted carry
-            raise rr.Refused("j24_launch: a carry relaunch is segment 0 of a relaunch unit")
+        ok = ((not segment and int(seed) in RELAUNCH)        # resuming the base's mounted carry;
+              or (int(segment) == 1 and int(seed) in RESUME))  # ruling 208: seg 1 on a moved pin
+        if not ok:
+            raise rr.Refused("j24_launch: a carry receipt is checked only at segment 0 of a "
+                             "relaunch unit or segment 1 of a ruling-208 resume")
         expect = [(str(a), int(sd), int(n)) for a, sd, n in expect]
         if sorted((a, sd) for a, sd, _ in expect) != sorted(map(tuple, cl)):
             raise rr.Refused(f"j24_launch: relaunch receipts {expect} are not the cells {cl}")
@@ -462,18 +483,23 @@ def kernel(seed: int, pin: str, segment: int = 0) -> dict:
     sources = None
     if rl and rl["mode"] == "carry":
         sources = [rl["mount"]]
+    moved = None
     if segment:
         if prior[-1].get("pin") != pin:
-            raise rr.Refused("j24_launch: a continuation runs the pin its run started on")
+            moved = pin_move(seed, segment, prior, pin)
         cl = rr.resumable(prior[-1])
         if not cl:
             raise rr.Refused(f"j24_launch: segment {segment - 1} of s{seed} carried nothing")
+        if moved:
+            moved["expect"] = [(a, sd, int(prior[-1]["cells"][f"{a}_s{sd}"]["decisions"]))
+                               for a, sd in cl]
         job = (prior[-1].get("kernel") or {}).get("job_id")
         if not job or "/" not in str(job):
             raise rr.Refused(f"j24_launch: segment {segment - 1} names no kernel to mount")
         sources = [job]
     body = job_body(seed, pin, segment, cl=cl if segment else None,
-                    expect=rl["expect"] if rl and rl["mode"] == "carry" else None)
+                    expect=(moved["expect"] if moved
+                            else rl["expect"] if rl and rl["mode"] == "carry" else None))
     fetch = [SUMMARY] + [n for a, sd in cl
                          for n in (cell_file(a, sd), partial_file(Path(cell_file(a, sd))).name)]
     sub = submit(build_job(body), prefer="kaggle-cpu", est_hours=EST_HOURS,
@@ -491,6 +517,8 @@ def kernel(seed: int, pin: str, segment: int = 0) -> dict:
                  spec_sha256=hashlib.sha256(prereg_at(pin)).hexdigest())
     r["kernel"] = {"job_id": sub.job_id, "duration_s": sub.duration_s,
                    "charge_seconds": sub.charge_seconds, "name": f"{TAG}_s{seed}", "pin": pin}
+    if moved:
+        r["resumed"] = moved
     for k, rec in r["cells"].items():
         print(f"{k}: {len(rec.get('lives') or [])} lives" + (" (cut)" if rec.get("cut") else "")
               + (" (carried on)" if rec.get("resumable") else "")
@@ -500,8 +528,44 @@ def kernel(seed: int, pin: str, segment: int = 0) -> dict:
     if rr.resumable(r) and segment + 1 < MAX_SEGS and not (rl and rl["mode"] == "carry"):
         r["next_segment"] = segment + 1
         return r
-    raw = rr.assemble(prior + [r])
+    raw = assemble_segs(seed, prior + [r])
     raw_file(seed).write_text(json.dumps(raw, indent=1) + "\n")
+    return raw
+
+
+def _is_ancestor(old: str, new: str) -> bool:
+    return subprocess.run(["git", "-C", str(REPO), "merge-base", "--is-ancestor", old, new],
+                          capture_output=True).returncode == 0
+
+
+def pin_move(seed: int, segment: int, prior: list, pin: str) -> dict:
+    """Ruling 208: the ONE pin move a run may make — segment 1 of a RESUME unit
+    whose segment 0 ran at RESUME_FROM_PIN, onto a pin holding RESUME_MIN_PIN.
+    Anything else refuses as before ("a continuation runs the pin its run
+    started on")."""
+    if (int(seed) not in RESUME or int(segment) != 1
+            or prior[0].get("pin") != RESUME_FROM_PIN):
+        raise rr.Refused("j24_launch: a continuation runs the pin its run started on")
+    if not _is_ancestor(RESUME_MIN_PIN, pin):
+        raise rr.Refused(f"j24_launch: ruling 208 resumes on a pin holding {RESUME_MIN_PIN[:8]} "
+                         f"(the carry-load fix); {pin[:10]} does not")
+    return {"ruling": 208, "from_pin": RESUME_FROM_PIN, "pin": pin,
+            "provisional": bool(RESUME[int(seed)])}
+
+
+def assemble_segs(seed: int, segs: list) -> dict:
+    """`rr.assemble`, except a ruling-208 resume: segment 0 at RESUME_FROM_PIN,
+    segments 1.. on ONE later pin whose segment 1 carries the `resumed` record.
+    The raw names every segment's pin and the resume; its `pin` is the resumed one."""
+    rs = segs[1].get("resumed") if len(segs) > 1 else None
+    if not rs or int(seed) not in RESUME:
+        return rr.assemble(segs)
+    tail = segs[1:]
+    if segs[0].get("pin") != RESUME_FROM_PIN or any(p.get("pin") != rs["pin"] for p in tail):
+        raise rr.Refused(f"j24_launch: s{seed}'s resumed segments do not run one pin after "
+                         f"{RESUME_FROM_PIN[:8]}: {[p.get('pin') for p in segs]}")
+    raw = rr.assemble([dict(segs[0], pin=rs["pin"])] + tail)
+    raw.update(pins=[p.get("pin") for p in segs], resumed=rs)
     return raw
 
 
@@ -723,12 +787,13 @@ def assemble_home(seed: int, pin: str) -> dict:
     if not n:
         raise rr.Refused(f"j24_launch: s{seed} has no segment home")
     segs = [json.loads(seg_file(seed, i).read_text()) for i in range(n)]
-    if any(p.get("pin") != pin for p in segs):
+    mine = segs[1:] if n > 1 and segs[1].get("resumed") else segs   # ruling 208
+    if any(p.get("pin") != pin for p in mine):
         raise rr.Refused("j24_launch: assembling a run on a pin it did not run on")
     if rr.resumable(segs[-1]) and n < MAX_SEGS:
         raise rr.Refused(f"j24_launch: s{seed} segment {n - 1} still carries "
                          f"{rr.resumable(segs[-1])} on — run segment {n}")
-    raw = rr.assemble(segs)
+    raw = assemble_segs(seed, segs)
     raw_file(seed).write_text(json.dumps(raw, indent=1) + "\n")
     return raw
 
@@ -783,6 +848,10 @@ def export_s2(units=None) -> list:
         if not raw_file(u).exists():
             continue
         raw = json.loads(raw_file(u).read_text())
+        if (raw.get("resumed") or {}).get("provisional") or RESUME.get(int(u)):
+            print(f"unit {u}: PROVISIONAL (ruling 208) — held for the sitting, not exported",
+                  flush=True)
+            continue
         want = {f"{a}_s{sd}" for a, sd in cells(u)}
         if set(raw["cells"]) != want:
             raise rr.Refused(f"j24_launch: unit {u} holds {sorted(raw['cells'])}, not {sorted(want)}")

@@ -1074,6 +1074,91 @@ def test_stage2mem_errored_kernel_is_reattached_once_and_its_cut_cells_carried_o
         jl.set_variant("j24")
 
 
+def test_ruling_208_resumes_bmem_seg1_on_a_moved_pin_and_holds_provisional_units():
+    """Ruling 208 (12-14): B-mem units 1-3 ran seg 0 at 61c69a41; every seg-1 cell
+    died loading its carry (fixed 104b1482). Segment 1 may run on a LATER pin only
+    for units 1-3, only from a seg 0 at 61c69a41, only on a pin holding the fix,
+    and the kernel checks each mounted carry against seg 0's (seed, decisions)
+    receipt. Units 1/2 are PROVISIONAL: assembled but never exported. Every other
+    unit, segment or pin still refuses "one pin a run"."""
+    import json
+    from experiments import gpu
+    from experiments.gpu import JobResult
+    bm = b"# s2\n\n**STATUS: FROZEN (B only)**\n**STATUS-BMEM: FROZEN (planted)**\n"
+    OLD, FIX = jl.RESUME_FROM_PIN, jl.RESUME_MIN_PIN
+    PRE_FIX = subprocess.run(["git", "-C", str(REPO), "rev-parse", FIX + "^"],
+                             capture_output=True, text=True).stdout.strip()
+    real = (gpu.submit, gpu.build_job)
+    try:
+        jl.set_variant("stage2mem")
+        assert jl.RESUME == {1: True, 2: True, 3: False}
+        with tempfile.TemporaryDirectory() as t:
+            _dirs(t)
+            jl.SEGS.mkdir()
+            seen = []
+
+            def seg0(u, pin=OLD, dec=205000):
+                return {"cells": {f"{a}_s{sd}": {"arm": "b-mem", "pilot_arm": a, "seed": sd,
+                                                  "decisions": dec, "cut": True,
+                                                  "resumable": True} for a, sd in jl.cells(u)},
+                        "round": "s2m", "rung": "J24", "pin": pin, "spec_sha256": "x",
+                        "segment": 0, "kernel": {"job_id": f"u/seg0-{u}", "duration_s": 1.0}}
+
+            def fake_submit(body, **kw):
+                seen.append((body, kw.get("kernel_sources")))
+                out = Path(t) / jl.SUMMARY
+                cl = ast.literal_eval(body.split("r = run_parallel(")[1].split(", os.environ")[0])
+                out.write_text(json.dumps({
+                    "cells": {f"{a}_s{sd}": {"arm": "b-mem", "pilot_arm": a, "seed": sd,
+                                             "decisions": 1_000_000} for a, sd in cl},
+                    "round": "s2m", "rung": "J24", "pin": HEAD, "spec_sha256": "x",
+                    "segment": 1}))
+                return JobResult("kaggle-cpu", True, artifacts={jl.SUMMARY: str(out)},
+                                 job_id="u/seg1", duration_s=2.0)
+            gpu.submit, gpu.build_job = fake_submit, (lambda body: body)
+            # unit 4 (not ruled) at OLD -> HEAD: refused, nothing submitted
+            jl.seg_file(4, 0).write_text(json.dumps(seg0(4)))
+            assert refused(lambda: with_prereg(bm, lambda: jl.kernel(4, HEAD, 1))), "unit 4"
+            # unit 3 whose seg 0 ran on another pin: refused
+            jl.seg_file(3, 0).write_text(json.dumps(seg0(3, pin="e" * 40)))
+            assert refused(lambda: with_prereg(bm, lambda: jl.kernel(3, HEAD, 1))), "seg0 pin"
+            # unit 3 onto a pin WITHOUT the fix: refused
+            jl.seg_file(3, 0).write_text(json.dumps(seg0(3)))
+            assert refused(lambda: with_prereg(bm, lambda: jl.kernel(3, PRE_FIX, 1))), "no fix"
+            assert not seen, "a refusal submits nothing"
+            # the receipt is not checkable at any other segment
+            assert refused(lambda: with_prereg(bm, lambda: jl.job_body(
+                3, HEAD, 2, cl=jl.cells(3), expect=[(a, sd, 1) for a, sd in jl.cells(3)])))
+            # unit 3 at HEAD: one submit, mounts seg 0's kernel, receipts = seg-0 decisions
+            r = with_prereg(bm, lambda: jl.kernel(3, HEAD, 1))
+            body, src = seen[-1]
+            assert src == ["u/seg0-3"], src
+            want = [(a, sd, 205000) for a, sd in jl.cells(3)]
+            assert repr(want) in body and "resume_root='/kaggle/input'" in body, body[-600:]
+            seg1 = json.loads(jl.seg_file(3, 1).read_text())
+            assert seg1["resumed"] == {"ruling": 208, "from_pin": OLD, "pin": HEAD,
+                                       "provisional": False, "expect": [list(w) for w in want]}
+            raw = json.loads(jl.raw_file(3).read_text())
+            assert raw["pin"] == HEAD and raw["pins"] == [OLD, HEAD] == r["pins"]
+            assert all(c["decisions"] == 1_000_000 for c in raw["cells"].values())
+            # a mixed tail (seg 2 on yet another pin) refuses at assembly
+            assert refused(lambda: jl.assemble_segs(3, [seg0(3), seg1, dict(seg1, pin="d" * 40,
+                                                                           segment=2)]))
+            # without the resume record assembly refuses the pin change as before
+            assert refused(lambda: jl.assemble_segs(3, [seg0(3), {k: v for k, v in seg1.items()
+                                                                  if k != "resumed"}]))
+            # unit 1: PROVISIONAL — resumed and assembled, never exported
+            jl.seg_file(1, 0).write_text(json.dumps(seg0(1, dec=243000)))
+            with_prereg(bm, lambda: jl.kernel(1, HEAD, 1))
+            assert json.loads(jl.raw_file(1).read_text())["resumed"]["provisional"] is True
+            wrote = jl.export_s2([1])
+            assert wrote == [] and not list((jl.OUT / "cells").glob("*s300[1-3]*")), wrote
+    finally:
+        gpu.submit, gpu.build_job = real
+        jl.set_variant("j24")
+    assert jl.RESUME == {}
+
+
 if __name__ == "__main__":
     for k, v in list(globals().items()):
         if k.startswith("test_"):
