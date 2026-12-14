@@ -5465,3 +5465,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Carry check by ratio: K1B unit = 1.4M transitions vs S2-B unit 3.0M (same buffer layout) → 0.47 × a carry Kaggle already holds. 74-wide default obs: 0.89 vs 1.91 GB. Real bins16 width not built (slot length).
 - Next: timing kernel on the first free CPU seat, then freeze.
 - Served: 7 (END-FIT row 2 — a memory a person's machine can carry), 6 (fits free Kaggle).
+
+## 2026-12-14 13:40 · JACK · J50: brain A's life can now cross a session cut
+- Seats unchanged: 5/5 Kaggle CPU B-mem RUNNING; J54 s4103 + T1.14 still QUEUED behind the shared 2-GPU cap → J53/J54/J48/J55 cannot move; J50 is box/text.
+- `f4ea1196`: `stage2_launch.segment_job` + kernel body (pack carry, never raise, receipt), eye named by the prereg (`**A-EYE:`), seg-0 total bug fixed (was 1M in one session).
+- Box test, real sheeprl, a2off + e2nb: resume from a read-only, deeper-mounted carry after wiping the node — replay 100 rows/env bit-equal + 100 new (4/4); no-replay control rc 1 (must fail, did).
+- Found: a cut life ≠ the whole life after the cut (sheeprl saves no world state: one forced truncation a life per env) → sheet (e). Next: the chain loop in `launch()`.
+- Served: 4 (a test that could fail and a control that did), 5 (the machine that carries his lives across free sessions), 7 (a life that survives being handed on).

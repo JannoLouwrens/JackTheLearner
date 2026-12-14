@@ -178,6 +178,8 @@ branches: > 2 slots → say what is left, take the next order. · sheeprl's resu
 serves: M3 · philosophy 5.
 **done when:** `launch()` runs a smoke life cut == whole and refuses by name without the stamp.
 state: 12-09 22:38 (JACK) guard `be60a286` (7/7, mutant caught) + `carry_source()` `36f68d95` (seg k mounts only seg k−1's COMPLETE kernel, same seed, 500k ckpt; planted test ALL PASS). Paired timing on ONE Colab T4 read: 0.25–0.30 × single — "halves" did not fire; 2×T4 is J54 step 1.
+state: 12-14 13:40 (JACK) segment job BUILT `f4ea1196`: `segment_job`/`segment_kernel_body` (run to boundary, pack `carry_s<seed>_g<seg>/`, never raise → COMPLETE + receipt); eye from a `**A-EYE: <world>` prereg line, no default; fixed seg 0 being given total 1M. Box test real shape ALL PASS: resume from read-only moved carry, replay 100/env bit-equal + 100 new; no-replay control rc 1. Cut ≠ whole: every row after the cut differs (world not saved) → sheet (e).
+state: NEXT: the chain loop in `launch()` — submit seg 0 (`gpu.submit`, kaggle only), harvest receipt + Kaggle status into `carry_source`, submit seg 1 with the source; exit non-zero FAILED on any receipt ok=False; planted test with a fake submit.
 
 ### J52 — Forge round 3: P2 and P6 against K1 at the long rung (lane forge)
 part: The science lab + Learning to eat · stage: 2 · step: 4 · prior: FORGE.md F3; `FORGE_POOL.md` (P2, P6 entered); round 2 read 12-06 by its frozen ruler (P2 0.335 · P6 0.330 · B+K1 0.239 · lr-0 twin 0.020); §5; rulings 189, 201, 205
