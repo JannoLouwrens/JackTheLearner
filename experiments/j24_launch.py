@@ -117,6 +117,15 @@ VARIANTS = {
            "timing": Path("/data/jack-logs/e2/timing_kernel.json"),
            "timing_cells": (("E2-B", 971), ("E2-F-blind", 971)),
            "max_segments": 4},
+    # J53 DRAFT (prereg/e2b_why_blind.md, NOT frozen): Z / N / NB / S on seeds
+    # 3101-3103, one seed's four cells a unit, 300k. Timing first (the shape is
+    # new: 4 cells, 1194 wide, a conv critic): the four arms on timing seed 972
+    # (no prereg seed), into its OWN file. Every job refuses until STATUS: FROZEN.
+    "e2b": {"prereg": "docs/research/prereg/e2b_why_blind.md", "arms": jc.E2B_ONLY,
+            "out": Path("/data/jack-logs/e2b/chains"), "tag": "e2b",
+            "timing": Path("/data/jack-logs/e2b/timing_kernel.json"),
+            "timing_cells": tuple((a, 972) for a in jc.E2B_ONLY),
+            "max_segments": 2},
     "r2": {"prereg": "experiments/forge/rounds/r2/spec.json", "arms": jc.R2_ONLY,
            "out": Path("/data/jack-logs/forge/r2/chains"), "tag": "r2",
            "timing": Path("/data/jack-logs/pilot_b20/timing_kernel.json")},
@@ -176,6 +185,16 @@ def e2_pack() -> dict:
     """{unit: [(arm, seed), ...]} — J49 E2: seed 3101+i and its blind twin, a unit -> 3 units."""
     from experiments.pilot_b2 import E2_SEEDS
     return {i + 1: [("E2-B", s), ("E2-F-blind", s)] for i, s in enumerate(E2_SEEDS)}
+
+
+def e2b_pack() -> dict:
+    """{unit: [(arm, seed), ...]} — J53 e2b (DRAFT): seed 3101+i's Z / N / NB / S, a unit -> 3
+    units, paired with E2's lives by seed. T 300k is the draft's (E2B_T below)."""
+    from experiments.pilot_b2 import E2_SEEDS
+    return {i + 1: [(a, s) for a in jc.E2B_ONLY] for i, s in enumerate(E2_SEEDS)}
+
+
+E2B_T = 300_000   # prereg/e2b_why_blind.md "Seeds, size" (DRAFT)
 
 
 def s2m_pack() -> dict:
@@ -262,6 +281,9 @@ def set_variant(name: str) -> None:
     elif name == "e2":
         from experiments.pilot_b2 import E2_T
         PACK, RUN_T = e2_pack(), E2_T
+        SEEDS = tuple(sorted(PACK))
+    elif name == "e2b":
+        PACK, RUN_T = e2b_pack(), E2B_T
         SEEDS = tuple(sorted(PACK))
     elif name == "memfloor":
         from experiments.pilot_b2 import MF_SEEDS, MF_T

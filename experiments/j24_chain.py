@@ -66,8 +66,13 @@ E2_ONLY = ("E2-B", "E2-F-blind")
 # (tests/test_k1b_chain.py).
 K1B_ONLY = ("K1B-W", "K1B-F", "K1B-R", "K1B-W-lr0")
 K1B_KEYS = ("buffer_size", "replay_buffer", "reservoir_size")
+# J53 DRAFT (prereg/e2b_why_blind.md, NOT frozen): E2-B's world on the namebits
+# eye, four arms (pilot_b2.PILOT_E2B_ARMS): Z eye zeroed, N NoiseEye (its own
+# stream rides the pickled world in the carry), NB the eye, S NB + the conv_s
+# critic (the ONLY arms whose `critic` key is carried; tests/test_e2b_chain.py).
+E2B_ONLY = ("E2B-Z", "E2B-N", "E2B-NB", "E2B-S")
 CARRIED_ARMS = (J24_ONLY + J24K1_ONLY + B20_ONLY + MF_ONLY + ER_ONLY + S2_ONLY + R2_ONLY
-                + E2_ONLY + K1B_ONLY)
+                + E2_ONLY + K1B_ONLY + E2B_ONLY)
 MF_FILE = "memfloor.pkl"
 ER_FILE = "racecount.json"
 ER_WINDOW = 50_000                # beside-table window (prereg "Beside")
@@ -351,6 +356,9 @@ def run_cell_carried(arm: str, seed: int, T: int, *, carry_dir, resume_from=None
         raise rr.Refused(f"j24_chain: {arm} carries a bounded replay but is not a K1B arm")
     pb.assert_buffer_args(buf["replay_buffer"], buf["reservoir_size"])
     life_every = kw.pop("life_reset_every", None)
+    critic = kw.pop("critic", None) if arm in E2B_ONLY else None
+    if critic not in (None, "conv_s"):
+        raise rr.Refused(f"j24_chain: critic {critic!r} is not carried")
     if life_every is not None and param_resets is not None:
         raise rr.Refused("j24_chain: life_reset_every and param_resets are two reset arms")
     if set(kw):                                  # J24 arms set none of these
@@ -374,6 +382,7 @@ def run_cell_carried(arm: str, seed: int, T: int, *, carry_dir, resume_from=None
         venv.seed(seed)
         model = pb.make_b(venv, seed, T, lr, use_sde=True, gamma=c["gamma"],
                           ent_coef=ent_coef, param_resets=param_resets, **c5,
+                          **({} if critic is None else {"critic": critic}),
                           buffer_size=buf["buffer_size"],
                           **pb._replay_kw(buf["replay_buffer"], buf["reservoir_size"], seed))
         tr, meta = [], dict(want, wall_s=0.0, cpu_s=0.0, segments=[])
@@ -399,6 +408,12 @@ def run_cell_carried(arm: str, seed: int, T: int, *, carry_dir, resume_from=None
                 rb.reservoir.observations[:] = 0
                 rb.reservoir.rewards[:] = 0
             _check_buffer(model, buf, meta["decisions"], src)
+        if "reseed_noise" in plant:          # tests only: a carry that lost N's own stream
+            import numpy as np
+            e = model.env.envs[0]
+            while not hasattr(e, "SEED_OFFSET"):
+                e = e.env
+            e.rng = np.random.default_rng(int(seed) + e.SEED_OFFSET)
         mst = None
         if mf:
             import pickle
@@ -498,12 +513,16 @@ def run_cell_carried(arm: str, seed: int, T: int, *, carry_dir, resume_from=None
     rec["food_floor_only"] = bool(PILOT_RULE["food_floor_only"])
     rec["eye_frame"], rec["motor_frame"] = PILOT_RULE["eye_frame"], PILOT_RULE["motor_frame"]
     rec["eye"], rec["blind"] = c["eye"], bool(c.get("blind"))
+    if c.get("eye_noise"):               # J53 e2b arm N only, as run_pilot_cell adds it
+        rec["eye_noise"] = True
     if c.get("shuffled"):
         rec["shuffled"] = True if c["shuffled"] is True else c["shuffled"]
     rec["paint"] = c["paint"]
     rec["segments"] = segs
-    if arm in R2_ONLY:                   # as run_pilot_cell adds it
+    if arm in R2_ONLY + E2B_ONLY:        # as run_pilot_cell adds it
         rec["terminal_obs"] = c.get("terminal_obs")
+    if critic is not None:               # E2B-S only, as run_b records it
+        rec["critic"] = critic
     if arm in K1B_ONLY:                  # as run_b + run_pilot_cell add them
         rec["terminal_obs"] = c.get("terminal_obs")
         if buf["buffer_size"] is not None:
