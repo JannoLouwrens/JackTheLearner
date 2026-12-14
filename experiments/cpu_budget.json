@@ -3380,14 +3380,14 @@
         "T1.05": 53.89,
         "T1.13": 2.73,
         "T2.12": 39.3,
-        "detached:chain_s2m_1_r208.log": 670.52,
-        "detached:chain_s2m_2_r208.log": 675.08,
-        "detached:chain_s2m_3_r208.log": 672.3,
-        "detached:chain_s2m_4_r208.log": 674.63,
-        "detached:chain_s2m_5_r208.log": 663.4,
-        "detached:launch.log": 1202.92,
+        "detached:chain_s2m_1_r208.log": 679.18,
+        "detached:chain_s2m_2_r208.log": 683.73,
+        "detached:chain_s2m_3_r208.log": 680.22,
+        "detached:chain_s2m_4_r208.log": 682.96,
+        "detached:chain_s2m_5_r208.log": 672.07,
+        "detached:launch.log": 1802.94,
         "detached:launch_j54_paired_e2.log": 102.33,
-        "detached:launch_j54_pilot_e2_s4103.log": 415.14,
+        "detached:launch_j54_pilot_e2_s4103.log": 423.52,
         "detached:launch_j54_pilot_e2_s4103_lr0.log": 2.02,
         "detached:namebits.log": 362.73,
         "detached:namebits_conv.log": 289.3,
@@ -3398,7 +3398,7 @@
         "detached:test_e2cm_chain_HY.log": 99.54,
         "detached:test_e2cm_chain_HY2.log": 99.23
       },
-      "used_s": 10344.32
+      "used_s": 10994.95
     }
   },
   "last_child_s": {

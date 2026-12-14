@@ -5524,3 +5524,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Detached box estimate for J53's e2b: one 20k-decision cell each of E2-B (E2's arm, known 26.0 dec/s on Kaggle) and E2B-Z/N/NB/S, seed 972, nice 19, ≤ 2 workers → `/data/jack-logs/e2b/box_ratio/walls.txt`. It is a ratio guess, NOT the prereg's timing cell; it can only pre-say whether `max_segments` 2 is needed.
 - Found: `j24_launch cell` refuses T not a multiple of its 20k chunk (first launch at 3k died in 1 s, kept in `fail_T3000/`).
 - Served: 6 (box work while every free seat is held), 3 weakly. Thin slot — nothing measured yet.
+
+## 2026-12-14 17:30 · JACK · J53: e2b/e2c reader built — and a read that could never have happened, caught
+- Seats 17:08: 5/5 Kaggle CPU B-mem chains alive (units 1–3 seg 2, 4–5 seg 1); J54 s4103 GPU still queued; `kernels status` 429. No seat → J53's own unbuilt item (its reader).
+- Found: `j24_launch export` refused `--variant e2b/e2c`, and `jc.s2_cell` counted late lives from 500k — on 300k runs every cell would read "no late life" and the whole read would be refused. Fixed: late ≥ 150k for E2B/E2CM arms only (S2/E2 unchanged, their tests still pass).
+- `4103391c` `experiments/e2b_read.py`: eats > 2×Z / harms < 0.5×Z on ≥ 2/3, refusals by name, e2c's "H credited only if HY does not eat", FROZEN-only, once. Planted test ALL PASS incl. the export→load→judge seam; 3 mutants caught; real preregs DRAFT → REFUSED.
+- Box estimate: E2-B 20k cell 631 s on box; E2B-S (conv) still running.
+- Served: 4 (a test that could have failed must also be able to be read), 5 (the loop's last step built before the runs land).

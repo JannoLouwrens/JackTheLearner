@@ -77,7 +77,7 @@ half, as E2's ≥ 500k was of 1M).
 - An arm **"harms"**: late meals a life < 0.5 × Z's, on ≥ 2 of 3 seeds (the "worse than blind"
   E2 showed, made into a ruler).
 - A run with no late life is refused by name (S21); its seed counts as neither.
-- Read ONCE by `e2_read` extended with a planted test (four arms, the two rulers above).
+- Read ONCE by `e2_read` extended with a planted test (four arms, the two rulers above). BUILT 12-14 `4103391c`: `experiments/e2b_read.py` (`tests/test_e2b_read.py` ALL PASS).
 
 ## What each reading means (J53's branches, mapped)
 
