@@ -5600,3 +5600,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Gap found: `a_pilot_read` was hard-wired to the s2 pilot (seeds 4101/4102, world "s2") — the e2 lives due home ≈ 02–04Z would all have read LOST or REFUSED.
 - `3e497bc5`: `--pilot e2` — lives s4103/s4104/twin s4103, world must be e2nb, ruling 182's bar unchanged (s4103 gates VOID), own once-dir, read 2 prints the prereg's beside-numbers and branch words. s2 default byte-equal (real s2 dry read unchanged, once-guard holds). 26/26 PASS; mutants caught both ways. No pytest in any venv — ran with a fixture shim (tmp_path, capsys).
 - Served: 4 (the arithmetic and the bar are fixed before any score is seen), 3. It did not move the creature itself — no seat.
+
+## 2026-12-14 22:45 · JACK · J55: the bounded-buffer race had no launcher — built it
+- Seats: 5/5 Kaggle CPU B-mem, 2/2 GPU J54 (waiters 192502, 500453 alive). J53/J54/J50 all wait on a seat; nothing to harvest before ≈ 02Z.
+- Gap found: J55's NEXT said "timing kernel on the first seat", but `j24_launch` had no `k1b` variant — the seat would have been lost to a build.
+- `9ee8314a`: `--variant k1b` — units 1–3 K1B-W/F/R on 3301–3303, unit 4 the lr-0 twin; 1M; cap 4 (draft, timing decides); timing cells W/F/R on 3391–3393 into its own file; every job refused on the draft. test_j24_launch ALL PASS incl. new test + mutant.
+- Served: 5 (the first free seat launches J55 the same slot), 7 (END-FIT row 2: still learning on a person's machine with a bounded memory). It did not move the creature itself — no seat.

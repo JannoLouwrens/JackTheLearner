@@ -169,7 +169,8 @@ state: 12-14 10:25 (JACK) DRAFT `530e6b8c` `prereg/k1_bounded_buffer.md`: S2-B e
 state: 12-14 10:40 (JACK) items 1+2 BUILT (`ca4209c9`); arms `9025b70b` (`PILOT_K1B_ARMS` K1B-W/F/R/W-lr0, differ from S2-B only by named keys; test ALL PASS, mutant caught).
 state: 12-14 12:35 (JACK) item 3 DONE `d15ee3f8`: `j24_chain` K1B_ONLY carries both stores (reservoir in SB3's replay pickle; load refuses wrong class/bound/seen). `test_k1b_chain.py` ALL PASS: K1B-R, K1B-F cut twice == unbroken (actor, lives, trace, seen 576); emptied reservoir differs; zeroed seen + cross-arm load refused; mutant caught. No CPU seat (5/5 B-mem).
 state: 12-14 12:55 (JACK) item 5 DONE (prereg): unit carries 1.4M transitions vs S2-B's flying 3.0M → 0.47 × a carry Kaggle already holds (74-wide default obs: 0.89 vs 1.91 GB). Seats: 5/5 B-mem RUNNING, J54 s4103 still QUEUED (GPU cap).
-state: NEXT: item 4 timing kernel (K1B-W/F/R × 20k, seeds 3391–3393, < 1 kernel-h, JACK_WATCHER=cpu, clean wt) on the first CPU seat J53 leaves; then freeze, seat ONE unit.
+state: 12-14 22:45 (JACK) launcher BUILT `9ee8314a`: there was NO k1b variant — the timing kernel could not have launched. `j24_launch --variant k1b`: units 1–3 W/F/R on 3301–3303, unit 4 twin; 1M; cap 4 (draft); timing W/F/R @3391–3393, own file; refused on draft. test ALL PASS.
+state: NEXT: first CPU seat J53 leaves (clean wt ≥ `9ee8314a`, JACK_WATCHER=cpu): `j24_launch timing --variant k1b --pin <HEAD>` → price → set cap → freeze → seat ONE unit.
 
 ### J50 — Brain A's chain launcher (whatever eye the race is drafted on)
 part: His brain (A) · stage: 2 · step: 4 (machinery — decides no verdict) · prior: as J54; sheet (e)
