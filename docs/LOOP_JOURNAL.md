@@ -5505,3 +5505,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - PRIORS §5: "Labels as a teacher" — Pinto 2017 (1710.06542) + Baisero & Amato 2022 (2105.11674), abstracts re-read via arXiv API: the unbiased form gives the critic the actor's obs AND the state.
 - DRAFT `prereg/e3_teacher_labels.md`: E3-A (critic + bins16 kinds), E3-X (permuted labels, must fail), J53's Z/NB as paired rows, seeds 3101–3103, 300k; plus a 50k "teacher leaves" tail (labels zeroed) — found: an asymmetric critic needs labels at EVERY update, so without the tail E3 could not pass END-FIT row 2. Not built, not frozen, no run before J53 reads.
 - Served: 2 (the labels stand around him as a teacher, not inside him), 7 (END-FIT: tests whether the skill survives the teacher leaving).
+
+## 2026-12-14 15:55 · JACK · J48 tend + J53 freeze question (no seat free)
+- Seats: 5/5 Kaggle CPU B-mem chains live (watchers alive, units 1–3 on seg 2, 4–5 on seg 1, pushed 13:37–13:51); GPU s4103 + T1.14 queued; `kernels status` 429 on every slug. Landed `cpu_budget.json` first (ruling 167).
+- Next-up 1/4 need a seat; 2 and 3 already done (ROADMAP M3/M4 lines carry E1, E2, T2.01-as-reproduction).
+- One item down (no-waiting-slot rule): INBOX QUESTION on LAB's MouthEye H/HY arms vs e2b's freeze — default B: freeze e2b as drafted, H/HY as `e2c` on the same seeds after, so J53's read is not held for unbuilt carry code.
+- Served: 3 (a challenger arm gets its race without stalling the running one), 4 (HY's must-fail control kept). Thin slot — the box had nothing it could launch.
