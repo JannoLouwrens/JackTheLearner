@@ -1410,3 +1410,7 @@ Long form: `/data/jack-research/sec33_{A,B,C,D,E}/notes.md` (files, sha256, Natu
 4. sheeprl / NM512 / r2dreamer / openrlbenchmark files: unchecked.
 
 **Not verified:** "replay ratio" = `train_ratio`; std sample vs population, and binning vs smoothing; the 16-env timing; that the 2024 pixel file used the 12m/512 preset; whether TD-MPC2's ×repeat post-processing was applied to the DreamerV3 file itself; SimBa's unit; the papers agent C named from memory (SimbaV2, BRO, MAD-TD, TWISTER, STORM…; not read).
+
+## 34. AdamW weight decay on a SAC learner's actor and critics, with NO resets: the published value, and what it does alone (2026-12-14; serves J52 Scout N1 / `P7` (ruling 215), `FORGE_POOL.md` "No prior … weight decay on the critic", M3; plan part "Learning to eat")
+
+**Question.** Which decoupled (AdamW) weight-decay value has a published SAC-class learner used on actor and critics, at what learning rate and in which library's convention; and with no resets, does it hold plasticity in a long single-task run, or (as §22 read Nauman 2024) do little alone? *(Skeleton — research in progress; long form `/data/jack-research/p7_adamw_sac/`.)*
