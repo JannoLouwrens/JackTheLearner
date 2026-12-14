@@ -5616,3 +5616,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - `lab_partial_trust.py` frozen `ea3a2445` before seeds 0–9. With partial checking, the shipped trust rule's migration after a swap falls .779 → .110; time-forgetting Laplace (h 30 rounds) .557, 9/10 seeds, +18 meals in the swap life.
 - DEAD by its own claim-life guard: .716 vs w30 .771, bar −.05. Not re-run. INBOX line: SO.10's arena needs a partial-checking life.
 - Served: 1 (advised in words; whose advice proved true), 3, 4, 7 (END-FIT "advised in words").
+
+## 2026-12-14 23:35 · JACK · J48 tend: B-mem's five units healthy; first CPU seat is Tue ≈ 09Z, not 06Z
+- Meters landed first (cpu_budget). Seats: 5/5 Kaggle CPU (B-mem), 2/2 GPU (J54 s4103 + twin; waiters 192502/500453 alive). J53/J55/J50 cannot launch; J52 is the forge lane's; Next-up 4 needs a seat.
+- Read all 13 segment records (not the chain logs): every cell rc 0, cut + resumable; units 1–3 at 602k–708k, units 4–5 at 410k–481k of 1M; every segment 7.43–7.49 h ≈ 200k a cell. Cap 6 covers the slowest (unit 3 needs seg 4).
+- ETA: unit 2 home ≈ Tue 09Z (first free seat for J53's e2b timing), unit 1 ≈ 11Z, unit 3 ≈ 13Z, unit 4 ≈ 21Z → look 1 ≈ Tue 21Z. J53's state says "≈ Tue 06Z" — 3 h early.
+- Served: 5 (the next slots plan seats on measured pace, not a guess), 4 (home = records rc 0). It did not move the creature itself — no seat free.
