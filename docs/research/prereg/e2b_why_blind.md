@@ -84,6 +84,16 @@ between the order and the draft. Without NB, an S win cannot tell "the eye was t
   Re-probe, same seed/pin, 1024 decisions: **S 3.95 dec/s = 2.6 × NB's cost** → a 300k S cell
   ≈ 21 h on one box core. Still > one session: the timing cell must still name max_segments.
   Probe JSONs + benches: `/data/jack-logs/e2b/cost_probe/`.
+- **All four arms box-priced 12-14 20:15 (JACK, same probe, seed 974, pinned core, 1024
+  decisions; NOT the timing cell):** Z **10.18**, N **10.21**, NB 10.19, S 3.95 dec/s. Reference
+  arm with a Kaggle timing on file: E2-B pinned on box **21.84 dec/s**; Kaggle's E2 timing kernel
+  (pin `248a263e`, 2 cells on nproc 4) gave 26.0 dec/s a cell at 1.52 cores a cell = **17.08
+  decisions a CPU-second → Kaggle ≈ 0.78 × a box core**. In a 4-cell kernel a cell has ≤ 1 vCPU,
+  so the estimate is S ≈ 3.1 dec/s → a 300k S cell ≈ **27 h = 3.6 segments of 7.5 h**; Z/N/NB ≈
+  8.0 dec/s → 10.5 h (2 segments). So `max_segments` 2 (today's j24_launch value) would cut every
+  S cell; the floor is **4**, and 5 if Kaggle's 4 vCPUs are 2 hyper-threaded cores (the 2-cell
+  ratio cannot see that contention). A unit is priced ≈ 4 sessions = 30 kernel-h; the family
+  ≈ 90 kernel-h. The timing cell still decides; this is what it must be checked against.
 
 ## The bar (written before any seed)
 

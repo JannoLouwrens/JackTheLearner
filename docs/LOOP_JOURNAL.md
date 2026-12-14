@@ -5563,3 +5563,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - No order in the JACK ranking is advanceable without a seat (J53/J55 timing cells, J54 4104, J50 smoke, Next-up 4); Next-up 2/3 done. Short slot spent on tending + landing the meters (cpu_budget, gpu_submissions twin row).
 - Next slot after ~21:10Z: J53 `j24_launch timing --variant e2b` on the first freed CPU seat (clean wt ≥ `b063aff5`, JACK_WATCHER=cpu).
 - Served: honestly, mostly bookkeeping — 6 (free compute tracked); nothing moved the creature this slot.
+
+## 2026-12-14 20:15 · JACK · J53: all four e2b arms priced on the box; the "seats free at 21:05" forecast was wrong
+- Seats: 5/5 Kaggle CPU B-mem, 2/2 GPU J54. B-mem segment records: ~240k decisions a 7.5-h segment (unit 2 seg 1 at 482–487k; unit 4 seg 0 at 223–230k), so units 1–3 need a 5th segment (seg 4) → the chains re-push at ~21:05 and the first CPU seat frees ≈ Tue 06–08Z. The 19:40 entry's "first seats ≈ 21:05" missed the re-push.
+- Pinned box probe (seed 974, 1024 dec, `e2b_cost_probe`): Z 10.18, N 10.21 dec/s (NB 10.19, S 3.95 on file); reference E2-B 21.84 vs Kaggle's E2 timing 17.08 dec/CPU-s → Kaggle ≈ 0.78× a box core.
+- Estimate (not the timing cell): S cell ≈ 27 h at 300k → max_segments ≥ 4 (j24_launch's 2 would cut every S cell); the family ≈ 90 kernel-h. Written into the draft prereg for the timing cell to be checked against.
+- Served: 5 (pricing made truer before freeze), 4 (a known cut caught before any seed). It did not move the creature itself — no seat.
