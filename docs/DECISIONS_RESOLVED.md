@@ -5499,3 +5499,21 @@ metric: `match_both`  ·  null 0.192 ± 0.014  ·  gate mode: `screen`
 **214 — A chain log is not a receipt.** Every JACK slot's first act reads each flying chain's cell records (rc=0), not its "home" line; chains exit non-zero and flag a failed segment (S36); A's launcher is built that way from the start (J50). Cost of not having it: B-mem's dead segment sat unseen 12-10 → 12-14, behind a usage stop of 101 hours.
 
 **215 — Scout nomination N1 (weight decay in place of the wipe): entered, short rung only.** The paper is supervised continual ImageNet under SGD; its transfer to replay SAC under Adam is weak and its value (1e-5) is SGD-coupled. But it is the pool's only zero-event guard and END-FIT row 2 wants one. So: `P7` enters `FORGE_POOL.md` with that prior; it runs at round 3's rung S if a published AdamW value for SAC is in hand before the round freezes, else it waits for round 4. It is not added to the long rung (ruling 205's 310 kernel-h line stands). Nothing is adopted.
+
+## LG.13 — WINNER — meaning-mass
+meaning-mass beats topk-softmax by 4.13 sigma and clears the null by 56.00 sigma.
+
+metric: `match_both`  ·  null 0.192 ± 0.014  ·  gate mode: `screen`
+
+> **screen rationale** (why these arms are observables, not learners): The arms are OBSERVABLES, not learners, and the rig makes that structural rather than asserted: every arm is a deterministic function of ONE already-cached verdict table (1588 frozen log-probabilities, content-hash keyed) that no arm can perturb, and no arm has a parameter fitted to anything. A low score is therefore a property of the RULE and not evidence that its run broke, which is exactly the case `validity` mode would mis-VOID. The gate is unmoved at 3 sigma and MIN_FINISHERS still applies. Declared in advance and not expected to bind: LG.10's published incumbent reads match 0.60-0.78 against a 0.18 null, so the mode is on the record before any arm number exists rather than switched on after a VOID.
+
+| arm | mean | sigma over null | gate | admitted | cost |
+|---|---|---|---|---|---|
+| meaning-mass | 1.000 | 56.00 | pass | — | 1.0 |
+| topk-softmax | 0.850 | 18.13 | pass | — | 2.0 |
+| softmax-full | 0.694 | 8.59 | pass | — | 1.0 |
+| topk-uniform | 0.661 | 32.52 | pass | — | 1.0 |
+| control:state-free-prompt | 0.064 | -5.02 | FAIL | — | 1.0 |
+
+*admitted `—` = no admissibility predicate was supplied; nothing was checked and nothing is asserted.*
+
