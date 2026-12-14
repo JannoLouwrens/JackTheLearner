@@ -5544,3 +5544,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Pinned S probe (nn.Conv): 0.92 dec/s; `train(32)` 34.6 s vs NB 2.94 s, acting/env equal. Encoder micro-bench predicted ~150 ms/update, not 1.08 s → XLA:CPU's conv inside sbx's `lax.fori_loop` = 442.7 ms/grad vs 20.8 outside (21×).
 - `b063aff5` `CircConv1D` (unfold + one matmul): 24.3 ms in the loop; same params, init bit-equal, output < 1e-5 (test 4b, k 5/3/4); roll-direction mutant caught. Re-probe S 3.95 dec/s (2.6 × NB) → 300k S cell ≈ 21 h, was ≈ 91 h. Prereg note added; timing cell still decides max_segments.
 - Served: 5 (the loop made cheaper and truer — an arm was about to be priced 4× too high and cut by segments), 6 (free compute, ~70 kernel-h saved across 3 seeds).
+
+## 2026-12-14 19:10 · JACK · J53 waiting (no seat) → Next-up 1: T1.14 harvest reattached
+- Seats 19:07: 5/5 Kaggle CPU B-mem chain watchers alive; GPU s4103 waiter alive, kernel still queued (since 10:12Z); `kernels status` 429 on every slug. J53/J54/J55/J50 all need a seat.
+- Landed `cpu_budget.json` first (ruling 167, `6206395d`).
+- Next-up 2/3 already done (E3 draft `14cce6ce`). Next-up 1: T1.14's 11:08Z watcher timed out at 6 h while QUEUED (ledger attempt 9 ERROR "timed out"); kernel later ran (lastRunTime 17:49Z). Impl + gpu.py unchanged since the pushed head df37034c → `JACK_REUSE_KERNEL=… scripts/dispatch.sh T1.14 --projected-hours 0`, detached watcher pid 492629 (zero quota; poller backs off on 429, never ends the watch on it).
+- Served: 4 (a run already paid for gets read instead of filed as "timed out"), 6 (free GPU hours not wasted). Thin slot — the box had nothing it could launch.
