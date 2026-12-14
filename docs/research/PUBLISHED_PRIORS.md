@@ -226,6 +226,21 @@ Long form: `/data/jack-research/s5_recheck_1204/` (notes, papers; 11-15 body: `s
 2. Does B-mem stay in its band at 0.25 updates with a GRU/linear encoder? ≤ 5 core-h on Pendulum-V. Predict: GRU in band; linear unknown.
 3. Learned vs fixed temperature in his world under K1 — §19's 300k arm, never run with resets.
 
+**Raw sight under a replay learner (added 2026-12-14, J53 step 2; serves `prereg/e2b_why_blind.md`, M3, M5).** The record: plain SAC on raw high-dimensional input fails or collapses unless a LEARNED encoder and/or augmentation is added — SAC-AE ([1910.01741](https://arxiv.org/abs/1910.01741)), RAD ([2004.14990](https://arxiv.org/abs/2004.14990)), DrQ ([2004.13649](https://arxiv.org/abs/2004.13649); walker 42 → 921 with a 4-px shift, §12), DrQ-v2 ([2107.09645](https://arxiv.org/abs/2107.09645)); wide unscaled inputs destabilise the critic and SimBa ([2410.09754](https://arxiv.org/abs/2410.09754)) makes running-statistics input norm (RSNorm) a necessary part. That predicts "no better than blind" on a raw eye — NOT E2's "ten times worse" (E2-B 0.69 / 0.57 / 1.30 late meals a life vs eye-zeroed twin 5.84 / 9.55 / 12.20). J53 step 1 found the cause was the eye, not the learner: E2's `paint="name"` row128 carries food bearing at chance (ridge 0.180 vs chance 0.160; `e2_diagnosis.md`); `namebits` lifts it to 0.308 (bins16 0.566).
+
+| setting the authors call necessary | published | ours, arm `E2B-S` (`conv_eye_s.py`) | gap |
+|---|---|---|---|
+| encoder | conv, 4 layers × 32 ch, 3×3, on 84×84 pixels, critic-trained (DrQ-v2; SAC-AE: actor's gradient detached) | circular 2×Conv1d(16, k5) over 128 azimuths × 9 ch; actor and critic each own an encoder, both trained | 1-D ring, not 2-D image; smaller; actor encoder not detached |
+| augmentation | random shift ±4 px (DrQ, DrQ-v2); random crop (RAD) | none (a ring is roll-equivariant by construction; a shift aug is not raced) | the record's main repair is absent — said in the prereg |
+| returns | n-step 3 (DrQ-v2) | 1-step (sbx SAC) | not matched |
+| learner | DDPG + scheduled exploration noise (DrQ-v2); SAC (DrQ, RAD, SAC-AE) | sbx SAC, learned temperature (`ent_coef` auto), K1 full resets every 50k, terminal obs "dying" (as E2-B; `pilot_b2.arm_cfg('E2B-S')`) | DrQ/RAD class, not DrQ-v2; resets are ours, not theirs |
+| input norm | RSNorm on inputs (SimBa) | VecNormalize running mean/var, clip 10 (= RSNorm in kind) | none of substance |
+| replay / ratio | 1M, 1 update a step (DrQ-v2 action repeat 2) | whole life, 1 update a decision | — |
+
+So arm S is "DrQ-class encoder without its augmentation" — if S falls, the missing shift (and n-step 3) are the first published settings to add, before any verdict that raw sight needs a world model.
+
+**Not verified (this paragraph):** the DrQ-v2 encoder shape, n-step and DDPG settings and SAC-AE's actor-detach are from the papers as previously read, not re-read this slot (arXiv API returned nothing at 12-14 ~09:50Z); SimBa's "necessary" is the 11-22 reading (§24), its ablation table not re-read.
+
 **Not verified:** SimbaV2's reset sentence (my grep missed it); ReDo and continual-backprop magnitudes (figures only); D'Oro 2023, BBF shrink-and-perturb factors, R2D2 burn-in ablations, AMAGO, C-CHAIN, Plasticine, CrossQ+WN, FFM's Pendulum-V numbers (abstracts or not read); all box timings (one run each); M1's cost (scaled, not run); the source of §5's 853.0 / 776.5 / 968.0 (from SimBa `results/sac.csv` at 100K/300K frames per `brain_b_dmc.py:24`; paper Tab. 12 at 500K frames: 863.24 / 779.99 / 951.80).
 
 ## 6. Memory, sleep and learning for a lifetime (re-checked 2026-12-05 vs 2024–26 work and our B-7c, N1-dyna, LAB sleep_burst; written 11-15; serves M7, stage 2's memory condition (J31, `stage2_a_vs_b.md` rows 12–14, S4, S17); plan part "Memory and sleep")
