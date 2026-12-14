@@ -5407,3 +5407,11 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Deviation in the prereg: a wrapper, not a `jack_env` option (byte-equal by construction).
 - Next: arm S (SB3 conv extractor, planted shift test), timing kernel, freeze.
 - Served: 4 (a control that must fail, proven unable to see food before it runs).
+
+## 2026-12-14 09:30 · JACK · J53 (3): arm S (conv encoder on the fixed eye) built and tested
+- `09f67c78`: `experiments/conv_eye_s.py` — the probe's circular 2×Conv1d(16,k5) over 128 azimuths × 9 ch, flattened into B's own MLPs; actor and critic own encoders; no shift aug. Arm `E2B-S` = E2NB-B + `critic="conv_s"`, one key.
+- Test ALL PASS: 1- and 5-ray roll of the eye rolls the map exactly (err < 1e-5; zero-padding mutant caught, 0.91); body numbers reach the heads; real sbx SAC on E2B-S's world learns 600 decisions, finite, critic encoder moved.
+- Prereg deviation said: B is sbx, so no SB3 features_extractor — encoder lives in sbx actor/critic classes.
+- J48: all five B-mem slugs RUNNING on Kaggle; nothing read.
+- Next: 4-cell timing kernel, freeze, seat ≤ 2.
+- Served: 3 (the encoder holds its seat only if it beats NB in the race), 4 (built with a test that could fail and a mutant that did).
