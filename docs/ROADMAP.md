@@ -43,12 +43,10 @@ against B, 1,000,000 decisions, rule written first. Then every other seat in
 needs: M1; research review 2. · stage: 1 now, then 2.
 done when: stage 2's rule names a brain; `D1.1`, `LC.07`, `UB.10`/`BO.01`,
 `DP.01`–`DP.03` and a size test are held by evidence; END-FIT's gates pass.
-status (12-06): **stage 1 done for B; stage 2 STARTED.** Both brains reproduce
-a published number (B rows 1b, 3, 6b, 6c-2, B-7c, B-7d; A1, A3, A2-off 851.8).
-In his world B + resets eats at 1M on 20/20 from his own eye. The race's
-rule is FROZEN for B (ruling 185), 21 lives launching; A stamped after its
-pilot; B-mem and the battery being priced.
-B's keep K1 and eye bins16 BY VERDICT. Verdict Jan–Feb 2027.
+status (12-14): **stage 2, race being re-drafted.** B's half on the labelled eye is read: 10/10 over the bar
+(33.11 late meals a life) — but that eye is at its ceiling (E1), and on an
+unlabelled eye B eats less than blind (E2, 3/3). A's labelled-eye arm is
+withdrawn (ruling 210); J53, J54 open; B-mem flies. K1 and bins16 BY VERDICT. Verdict not before Feb 2027.
 Fusion UNDECIDED; control VACANT.
 
 **M4 — One body that moves.** He moves well in the same body he survives in;
