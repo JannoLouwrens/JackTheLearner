@@ -695,6 +695,19 @@ PILOT_E2B_ARMS = {"E2B-Z": {**PILOT_E2NB_ARMS["E2NB-B"], "blind": True},
                   # arm S (12-14): NB through experiments/conv_eye_s.py, ONE key changed
                   "E2B-S": {**PILOT_E2NB_ARMS["E2NB-B"], "critic": "conv_s"}}
 
+# J55 (prereg/k1_bounded_buffer.md, DRAFT): S2-B + K1 exactly, ONE thing varied —
+# the replay memory. W = whole life (S2-B's own buffer, no key); F = 100k FIFO;
+# R = 100k FIFO + 200k Algorithm-R reservoir (reservoir_buffer.py, 50/50 batches);
+# lr-0 twin = W with lr 0. SEPARATE dict; every dict above byte-identical.
+K1B_T = 1_000_000
+K1B_SEEDS = (3301, 3302, 3303)
+K1B_TWIN_SEEDS = (3301,)
+PILOT_K1B_ARMS = {"K1B-W": dict(PILOT_S2_ARMS["S2-B"]),
+                  "K1B-F": dict(PILOT_S2_ARMS["S2-B"], buffer_size=100_000),
+                  "K1B-R": dict(PILOT_S2_ARMS["S2-B"], buffer_size=100_000,
+                                replay_buffer="fifo_reservoir", reservoir_size=200_000)}
+PILOT_K1B_ARMS["K1B-W-lr0"] = dict(PILOT_K1B_ARMS["K1B-W"], lr=0.0)
+
 # ---- J43 forge r2 DRAFT (experiments/forge/drafts/r2_spec.json, NOT frozen) --
 # Rung S: J32's sighted cell (B20-bins16: bins16 eye, kind paint, ent_coef auto,
 # terminal_obs "dying"; ruling 171) cut to 300k, with K1's resets 50k..250k as
@@ -734,7 +747,7 @@ def arm_cfg(arm: str) -> dict:
     for d in (PILOT_ARMS, E2C_ARMS, E2C_AUTO_ARMS, J17_ARMS, J17_HUNT_ARMS, J24_ARMS,
               J24K1_ARMS, PILOT_B20_ARMS, PILOT_MF_ARMS, PILOT_ER_ARMS,
               PILOT_S2_ARMS, PILOT_R2_ARMS, PILOT_E2_ARMS, PILOT_E2NB_ARMS,
-              PILOT_E2B_ARMS):
+              PILOT_E2B_ARMS, PILOT_K1B_ARMS):
         if arm in d:
             return d[arm]
     raise KeyError(arm)
@@ -796,7 +809,8 @@ def run_pilot_cell(arm: str, seed: int, food_floor_only: bool,
         for k in ("policy", "policy_kwargs", "use_sde", "optimizer", "critic",
                   "param_resets",   # J17_HUNT_ARMS / J24K1_ARMS only
                   "batch_size", "tau", "learning_starts",  # forge r2 C5 only
-                  "life_reset_every"):                     # forge r2 P2 only
+                  "life_reset_every",                      # forge r2 P2 only
+                  "buffer_size", "replay_buffer", "reservoir_size"):  # J55 K1B only
             if k in c:
                 kw[k] = c[k]
         rec = run_b(seed, T, world=world, gamma=c["gamma"],

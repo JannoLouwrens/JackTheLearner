@@ -528,6 +528,29 @@ def life_resets_callback(every: int):
     return _LifeResets()
 
 
+REPLAY_BUFFERS = ("fifo_reservoir",)   # J55: names an arm cfg may carry (JSON-safe)
+
+
+def assert_buffer_args(replay_buffer, reservoir_size) -> None:
+    if replay_buffer is None:
+        if reservoir_size is not None:
+            raise ValueError("reservoir_size without replay_buffer")
+        return
+    if replay_buffer not in REPLAY_BUFFERS:
+        raise ValueError(f"unknown replay_buffer {replay_buffer!r}")
+    if reservoir_size is None:
+        raise ValueError("replay_buffer needs reservoir_size")
+
+
+def _replay_kw(replay_buffer, reservoir_size, seed) -> dict:
+    """make_b kwargs for a named replay buffer; {} = SB3's own (unchanged)."""
+    if replay_buffer is None:
+        return {}
+    from experiments.reservoir_buffer import FifoReservoirBuffer
+    return {"replay_buffer_class": FifoReservoirBuffer,
+            "replay_buffer_kwargs": {"reservoir_size": int(reservoir_size), "seed": int(seed)}}
+
+
 def run_b(seed: int, T: int, lr: float = 3e-4, arm: str = "b",
           world=None, gamma: float | None = None, partial_path=None,
           trace: bool = False, ent_coef=0.1, policy: str = "MlpPolicy",
@@ -535,8 +558,14 @@ def run_b(seed: int, T: int, lr: float = 3e-4, arm: str = "b",
           optimizer: str | None = None, critic: str | None = None,
           param_resets: list | None = None, batch_size: int | None = None,
           tau: float | None = None, learning_starts: int | None = None,
-          life_reset_every: int | None = None) -> dict:
+          life_reset_every: int | None = None, buffer_size: int | None = None,
+          replay_buffer: str | None = None, reservoir_size: int | None = None) -> dict:
     """One learning run of T decisions; returns the per-life log + timing.
+    buffer_size / replay_buffer / reservoir_size (12-14, J55 item 3): None =
+    unchanged (make_b's whole-life buffer, no record key); a size bounds the
+    FIFO; replay_buffer "fifo_reservoir" = reservoir_buffer.FifoReservoirBuffer
+    with `reservoir_size` slots, its insertion rng seeded by the run seed.
+    Recorded as rec["buffer_size"] / rec["replay_buffer"] / rec["reservoir_size"].
     arm "bwhite"/"bpink" = the item-6 exploration arms (block above).
 
     Two knobs for J11's pilot arms, added 11-17 BEFORE its rule exists (no
@@ -557,6 +586,7 @@ def run_b(seed: int, T: int, lr: float = 3e-4, arm: str = "b",
     `life_resets_callback(N)` (refused beside `param_resets`); recorded as
     rec["life_reset_every"] and rec["life_resets_at"]."""
     _single_thread()
+    assert_buffer_args(replay_buffer, reservoir_size)
     from stable_baselines3.common.vec_env import DummyVecEnv, VecNormalize
     holder = {}
 
@@ -573,7 +603,8 @@ def run_b(seed: int, T: int, lr: float = 3e-4, arm: str = "b",
     model = make_b(venv, seed, T, lr, use_sde=sde, gamma=gamma,
                    ent_coef=ent_coef, policy=policy, policy_kwargs=policy_kwargs,
                    optimizer=optimizer, critic=critic, param_resets=param_resets,
-                   batch_size=batch_size, tau=tau, learning_starts=learning_starts)
+                   batch_size=batch_size, tau=tau, learning_starts=learning_starts,
+                   buffer_size=buffer_size, **_replay_kw(replay_buffer, reservoir_size, seed))
     if arm == "bpink":
         _pink_selection(model, seed)
     t_wall, t_cpu = time.time(), time.process_time()
@@ -606,6 +637,10 @@ def run_b(seed: int, T: int, lr: float = 3e-4, arm: str = "b",
                else {"policy": policy, "policy_kwargs": policy_kwargs, "use_sde": sde}),
             **({} if optimizer is None else {"optimizer": optimizer}),
             **({} if critic is None else {"critic": critic}),
+            **({} if buffer_size is None else {"buffer_size": int(buffer_size)}),
+            **({} if replay_buffer is None else
+               {"replay_buffer": replay_buffer, "reservoir_size": int(reservoir_size),
+                "reservoir_seen": int(model.replay_buffer.n_seen)}),
             **({} if param_resets is None else
                {"param_resets": [int(x) for x in param_resets],
                 "param_resets_done": int(getattr(model, "reset_idx", 0))}),
