@@ -71,8 +71,13 @@ K1B_KEYS = ("buffer_size", "replay_buffer", "reservoir_size")
 # stream rides the pickled world in the carry), NB the eye, S NB + the conv_s
 # critic (the ONLY arms whose `critic` key is carried; tests/test_e2b_chain.py).
 E2B_ONLY = ("E2B-Z", "E2B-N", "E2B-NB", "E2B-S")
+# J53 ruling 216 (prereg/e2c_mouth_eye.md, DRAFT): LAB's MouthEye family (pilot_b2.
+# PILOT_E2CM_ARMS) — H, its yoked must-fail twin HY, its own Z. The eye's meal/base
+# tables, recent ring and yoke rng ride the pickled world in the carry
+# (tests/test_e2cm_chain.py: cut == whole; a carry that forgets them differs).
+E2CM_ONLY = ("E2CM-Z", "E2CM-H", "E2CM-HY")
 CARRIED_ARMS = (J24_ONLY + J24K1_ONLY + B20_ONLY + MF_ONLY + ER_ONLY + S2_ONLY + R2_ONLY
-                + E2_ONLY + K1B_ONLY + E2B_ONLY)
+                + E2_ONLY + K1B_ONLY + E2B_ONLY + E2CM_ONLY)
 MF_FILE = "memfloor.pkl"
 ER_FILE = "racecount.json"
 ER_WINDOW = 50_000                # beside-table window (prereg "Beside")
@@ -414,6 +419,12 @@ def run_cell_carried(arm: str, seed: int, T: int, *, carry_dir, resume_from=None
             while not hasattr(e, "SEED_OFFSET"):
                 e = e.env
             e.rng = np.random.default_rng(int(seed) + e.SEED_OFFSET)
+        if "forget_mouth" in plant:          # tests only: a carry that lost the mouth's tables
+            e = model.env.envs[0]
+            while not hasattr(e, "YOKED"):
+                e = e.env
+            e.meal[:] = 0
+            e.base[:] = 0
         mst = None
         if mf:
             import pickle
@@ -515,11 +526,13 @@ def run_cell_carried(arm: str, seed: int, T: int, *, carry_dir, resume_from=None
     rec["eye"], rec["blind"] = c["eye"], bool(c.get("blind"))
     if c.get("eye_noise"):               # J53 e2b arm N only, as run_pilot_cell adds it
         rec["eye_noise"] = True
+    if c.get("mouth_eye"):               # J53 e2c arms H / HY only, as run_pilot_cell adds it
+        rec["mouth_eye"] = c["mouth_eye"]
     if c.get("shuffled"):
         rec["shuffled"] = True if c["shuffled"] is True else c["shuffled"]
     rec["paint"] = c["paint"]
     rec["segments"] = segs
-    if arm in R2_ONLY + E2B_ONLY:        # as run_pilot_cell adds it
+    if arm in R2_ONLY + E2B_ONLY + E2CM_ONLY:   # as run_pilot_cell adds it
         rec["terminal_obs"] = c.get("terminal_obs")
     if critic is not None:               # E2B-S only, as run_b records it
         rec["critic"] = critic

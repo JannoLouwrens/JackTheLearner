@@ -695,6 +695,15 @@ PILOT_E2B_ARMS = {"E2B-Z": {**PILOT_E2NB_ARMS["E2NB-B"], "blind": True},
                   # arm S (12-14): NB through experiments/conv_eye_s.py, ONE key changed
                   "E2B-S": {**PILOT_E2NB_ARMS["E2NB-B"], "critic": "conv_s"}}
 
+# J53 ruling 216 (prereg e2c_mouth_eye, DRAFT): LAB's MouthEye as its own family on
+# e2b's seeds, its OWN floor in the same kernel. H = the namebits eye re-read through
+# what his mouth named (experiments/mouth_eye.MouthEye, tables learned from empty,
+# carried across death); HY = YokedMouthEye (MUST NOT eat: a random recent look is
+# imprinted at each meal); Z = E2B-Z's settings exactly. ONE key each.
+PILOT_E2CM_ARMS = {"E2CM-Z": {**PILOT_E2NB_ARMS["E2NB-B"], "blind": True},
+                   "E2CM-H": {**PILOT_E2NB_ARMS["E2NB-B"], "mouth_eye": "H"},
+                   "E2CM-HY": {**PILOT_E2NB_ARMS["E2NB-B"], "mouth_eye": "HY"}}
+
 # J55 (prereg/k1_bounded_buffer.md, DRAFT): S2-B + K1 exactly, ONE thing varied —
 # the replay memory. W = whole life (S2-B's own buffer, no key); F = 100k FIFO;
 # R = 100k FIFO + 200k Algorithm-R reservoir (reservoir_buffer.py, 50/50 batches);
@@ -780,7 +789,7 @@ def arm_cfg(arm: str) -> dict:
     for d in (PILOT_ARMS, E2C_ARMS, E2C_AUTO_ARMS, J17_ARMS, J17_HUNT_ARMS, J24_ARMS,
               J24K1_ARMS, PILOT_B20_ARMS, PILOT_MF_ARMS, PILOT_ER_ARMS,
               PILOT_S2_ARMS, PILOT_R2_ARMS, PILOT_R3_ARMS, PILOT_E2_ARMS, PILOT_E2NB_ARMS,
-              PILOT_E2B_ARMS, PILOT_K1B_ARMS):
+              PILOT_E2B_ARMS, PILOT_K1B_ARMS, PILOT_E2CM_ARMS):
         if arm in d:
             return d[arm]
     raise KeyError(arm)
@@ -814,6 +823,11 @@ def pilot_world(arm: str, food_floor_only: bool, eye_frame: str = "world",
         if c.get("eye_noise"):
             from experiments.blind_eye import NoiseEye       # J53 e2b arm N only
             return NoiseEye(env, seed)
+        if c.get("mouth_eye"):                               # J53 e2c arms H / HY only
+            from experiments.mouth_eye import MouthEye, YokedMouthEye
+            if c["mouth_eye"] not in ("H", "HY"):
+                raise ValueError(f"mouth_eye {c['mouth_eye']!r}")
+            return (MouthEye if c["mouth_eye"] == "H" else YokedMouthEye)(env, seed)
         if c.get("blind"):
             from experiments.blind_eye import BlindEye       # J17's must-fail arm only
             return BlindEye(env)
@@ -857,6 +871,8 @@ def run_pilot_cell(arm: str, seed: int, food_floor_only: bool,
         rec["eye"], rec["blind"] = c["eye"], bool(c.get("blind"))
         if c.get("eye_noise"):           # J53 e2b arm N only; other records unchanged
             rec["eye_noise"] = True
+        if c.get("mouth_eye"):           # J53 e2c arms H / HY only; other records unchanged
+            rec["mouth_eye"] = c["mouth_eye"]
         if c.get("shuffled"):            # J22 / J24 only; other records unchanged
             rec["shuffled"] = True if c["shuffled"] is True else c["shuffled"]
         if "paint" in c:                 # J24 only

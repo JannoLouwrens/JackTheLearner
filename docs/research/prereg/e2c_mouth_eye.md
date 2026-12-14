@@ -1,0 +1,80 @@
+# Pre-registration — E2c: does an eye re-read through what his mouth named let B eat? (ORDERS J53, ruling 216)
+
+**STATUS: DRAFT 2026-12-14 16:35 UTC (JACK worker). NOT frozen. Freeze is the worker's own
+(rulings 127(c), 135, 216) once the chain identity test passes and a timing cell prices it, and
+it MUST be frozen before e2b (`e2b_why_blind.md`) is read. No seed of any arm has run.
+Seated only after e2b's units are seated, at most 2 seats at once (ruling 216).**
+
+## The question
+
+E2's eye failed brain B (J53). e2b asks whether the fault is width, content or encoder. LAB built
+a different repair (`experiments/mouth_eye.py`, `441a7f39`, LAB.md): re-read each ray's look
+through what HIS OWN MOUTH named — per hashed look, LIFT = P(nearest at a meal) / P(nearest at
+any decision), counted online from empty, carried across death. Nothing is told what food is: he
+learns it by eating. LAB's probe (judge seeds 7341–7343, rule frozen before the seeds): lift
+.420 / .710 / .733 vs the raw namebits eye .334 / .206 / .398 and the yoked twin .145 / .258 /
+.208 — ALIVE 2/3. A probe is not a learner. This prereg asks whether B, given this eye, eats.
+
+## Prior
+
+Not in the published record as such. Closest: count-based / hindsight relabelling of observations
+by outcome (HER, Andrychowicz 2017, relabels goals not percepts); food-cue conditioning is the
+biological oracle (Pavlovian incentive salience: a cue paired with a meal gains value). The record
+does not say whether an online meal-lift table, fed to SAC as input, lets it forage; that is the
+untested 10%. This is a pilot of 3 seeds at 300k: a direction, never a race verdict.
+
+## Arms (one Kaggle CPU kernel a seed, all three in it — 3 cells ≤ nproc 4)
+
+All three: S2-B exactly as E2-B / e2b were raced (K1, `ent_coef="auto"`, `terminal_obs="dying"`,
+world `s2`, VecNormalize clip 10, no dark eye), `eye="row128"`, `paint="namebits"`,
+`eye_frame="body"`. Arms in `pilot_b2.PILOT_E2CM_ARMS`, ONE key each beside E2NB-B.
+- **E2CM-Z**: `blind=True` (vision zeroed, width 1152 kept) — E2B-Z's settings byte-for-byte, its
+  own cell in this kernel. **MUST be the floor.**
+- **E2CM-H**: `mouth_eye="H"` — `MouthEye`: vision 1152 → 256 ([closeness, lift] a ray); the rest
+  of the observation untouched. Tables, recent ring and rng ride the pickled world in the carry.
+- **E2CM-HY**: `mouth_eye="HY"` — `YokedMouthEye`: identical, but each meal imprints the nearest
+  look of a uniformly random recent decision (last 2,000; own rng seed + 6007). Same width, same
+  imprint count and timing; the mouth did not name it. **MUST NOT eat.**
+
+Width: H and HY see 256 vision numbers, Z 1152 zeros. The width difference is between H and Z
+only; HY is H's width-matched control and the one that decides credit.
+
+## Seeds, size
+
+- Seeds **3101–3103** (E2's and e2b's, paired by seed). T **300,000** decisions a cell.
+- Timing cell first (new shape: 3 cells, a 256-wide eye): seed 973, `j24_launch timing --variant
+  e2c`, its own file `/data/jack-logs/e2c/timing_kernel.json`. Rate and `max_segments` stated
+  here before the freeze.
+
+## The bar (e2b's, written before any seed)
+
+Per run: late meals a life, a late life starting at ≥ 150,000 decisions.
+- An arm **"eats"**: late meals a life > 2 × Z's (this kernel's Z), on ≥ 2 of 3 seeds.
+- An arm **"harms"**: late meals a life < 0.5 × Z's, on ≥ 2 of 3 seeds.
+- A run with no late life is refused by name (S21); its seed counts as neither.
+- **H is credited only if H eats AND HY does not eat.** HY eats → H is not credited, whatever H
+  does (ruling 216).
+- Read ONCE by `e2_read` extended to this family with a planted test.
+
+## What each reading means
+
+- **H eats, HY does not** → a self-taught meal lift is a repair for B on raw sight; INBOX first
+  line, H enters the race's eye question beside e2b's winner.
+- **H and HY both eat** → the lift's gain is not the mouth's naming (imprint timing or width); H not
+  credited.
+- **H does not eat** → the probe's signal does not reach SAC at 300k; said so, not extended
+  without a sitting.
+- **H or HY harms** → the 256-wide lift input poisons B; said so.
+
+## Settings that differ from S2-B as raced
+
+1. Eye `bins16`/`kind` → `row128`/`namebits`; H/HY re-read through the mouth's lift (1152 → 256).
+2. No `eye_blackout` (E2's 1b).
+3. Seeds 3101–3103; n = 3; T 300k, not 1M.
+
+## Build record
+
+- 12-14 16:35 (JACK): `pilot_b2.PILOT_E2CM_ARMS` + `pilot_world` key `mouth_eye`; `j24_chain.
+  E2CM_ONLY` (record key, planted `forget_mouth`); `j24_launch --variant e2c` (3 units × 3 arms,
+  timing on seed 973). `tests/test_e2cm_chain.py`: H cut == whole + planted forgotten tables
+  differ; HY cut == whole.

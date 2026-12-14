@@ -126,6 +126,14 @@ VARIANTS = {
             "timing": Path("/data/jack-logs/e2b/timing_kernel.json"),
             "timing_cells": tuple((a, 972) for a in jc.E2B_ONLY),
             "max_segments": 2},
+    # J53 ruling 216 DRAFT (prereg/e2c_mouth_eye.md, NOT frozen): LAB's MouthEye family —
+    # H / HY / its own Z on e2b's seeds 3101-3103, one seed's three cells a unit, 300k.
+    # Timing on seed 973 (no prereg seed), its OWN file. Seated only after e2b's units.
+    "e2c": {"prereg": "docs/research/prereg/e2c_mouth_eye.md", "arms": jc.E2CM_ONLY,
+            "out": Path("/data/jack-logs/e2c/chains"), "tag": "e2c",
+            "timing": Path("/data/jack-logs/e2c/timing_kernel.json"),
+            "timing_cells": tuple((a, 973) for a in jc.E2CM_ONLY),
+            "max_segments": 2},
     "r2": {"prereg": "experiments/forge/rounds/r2/spec.json", "arms": jc.R2_ONLY,
            "out": Path("/data/jack-logs/forge/r2/chains"), "tag": "r2",
            "timing": Path("/data/jack-logs/pilot_b20/timing_kernel.json")},
@@ -195,6 +203,13 @@ def e2b_pack() -> dict:
 
 
 E2B_T = 300_000   # prereg/e2b_why_blind.md "Seeds, size" (DRAFT)
+
+
+def e2c_pack() -> dict:
+    """{unit: [(arm, seed), ...]} — J53 e2c (DRAFT, ruling 216): seed 3101+i's Z / H / HY, a
+    unit -> 3 units, paired with E2's and e2b's lives by seed. T 300k = e2b's."""
+    from experiments.pilot_b2 import E2_SEEDS
+    return {i + 1: [(a, s) for a in jc.E2CM_ONLY] for i, s in enumerate(E2_SEEDS)}
 
 
 def s2m_pack() -> dict:
@@ -284,6 +299,9 @@ def set_variant(name: str) -> None:
         SEEDS = tuple(sorted(PACK))
     elif name == "e2b":
         PACK, RUN_T = e2b_pack(), E2B_T
+        SEEDS = tuple(sorted(PACK))
+    elif name == "e2c":
+        PACK, RUN_T = e2c_pack(), E2B_T
         SEEDS = tuple(sorted(PACK))
     elif name == "memfloor":
         from experiments.pilot_b2 import MF_SEEDS, MF_T
