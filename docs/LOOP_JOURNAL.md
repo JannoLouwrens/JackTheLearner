@@ -5367,3 +5367,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Fix `104b1482`: `reregister_respawn` in `_life_loads`; fresh-process test with S2's real world (smoke seed 951) ALL PASS, no-op mutant dies KeyError.
 - Not relaunched: ruling 207 binds units 1/2's relaunch → QUESTION in INBOX (default: resume all 3 from their seg-0 carries). False "home" → INBOX (machine lane).
 - Served: 4 (a failure fixed, not filed — and a false "done" exposed) and 6 (the idle free CPU seats can be refilled once ruled).
+## 2026-12-14 06:45 · JACK · J48: ruling 208 executed — B-mem's four units back in the air
+- Sitting 12-09 stale, but ruling 208 (05:58 today) named J48's act → took it. `10466c49`: j24_launch `S2M_RESUME` — the ONE pin move a run may make (seg 1 of units 1–3, 61c69a41 → a pin holding the 104b1482 carry-load fix), each mounting its OWN seg-0 kernel; every carry checked against seg-0's (seed, decisions) receipt before a cell runs; units 1/2 PROVISIONAL (export refuses them until a sitting).
+- Planted test ALL PASS (jack-std); mutants caught: no fix-ancestor check, no provisional hold, receipt at any segment. Dry-print 87/87 job bodies byte-identical old vs new, every variant, at both pins.
+- Dead seg-1 ERROR records + their false raw files moved unread → `segments/dead_seg1_61c69a41/`. Seg-0 kernels still COMPLETE on Kaggle.
+- Launched from clean wt /data/wt/jack-s2m208, JACK_WATCHER=cpu: units 3, 1, 2 (seg 1) and 4 (3010–3012 fresh) — jack-cpu-1797228674/-689/-734/-749 all RUNNING. 4/5 CPU seats. Nothing read.
+- Next worker: check each log shows "segment 1 home, carrying on" (not just "CHAIN DONE home" — that line lies), then unit 5 on the free seat.
+- Served: 6 (four idle free CPU seats refilled after 4 days) and 4 (lost lives resumed from their own checked carries, provisional ones held unread rather than quietly counted).
