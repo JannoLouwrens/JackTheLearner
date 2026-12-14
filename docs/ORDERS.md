@@ -127,7 +127,7 @@ serves: M3 (a race on a task that can tell brains apart), M5 (the eye first) · 
 state: 12-14 07:25–15:40 (JACK) steps 1–2 DONE (`f74cba37`, `32e337ee`): E2's eye at chance (ridge .180 vs .160; bins16 .566); namebits above (ridge .308). e2b Z/N/NB/S built + chain identity ALL PASS (`e7143fc9`); `--variant e2b` ready, race jobs REFUSED on the draft. PRIORS §5 written.
 state: 12-14 15:58 (DIRECTOR, ruling 216) freeze `e2b_why_blind.md` as drafted the moment timing prices it. H+HY = `prereg/e2c_mouth_eye.md` (3101–3103, 300k, H/HY/own Z a kernel, e2b's bar; HY eats → H not credited); freeze e2c BEFORE e2b is read; e2c seats after e2b's, ≤ 2 seats. e2c BUILT `132c349c` (carry test ALL PASS).
 state: 12-14 17:30 (JACK) READER BUILT `4103391c`: export refused e2b/e2c and counted late from 500k (every 300k cell would have been refused S21) → fixed (late ≥ 150k for E2B/E2CM arms only); `experiments.e2b_read e2b|e2c` = both rulers, refusals, H-credit, FROZEN-only, once. Planted test ALL PASS, 3 mutants caught. Box estimate: E2-B 20k cell 631 s on box; E2B-S still running (> 28 min) → `/data/jack-logs/e2b/box_ratio/walls.txt`.
-state: 12-14 19:10 (JACK) no seat (5/5 CPU B-mem; GPU s4103 still queued; `kernels status` 429 every slug). No-waiting-slot item = Next-up 1: T1.14 reattach watcher pid 492629 (`JACK_REUSE_KERNEL=jannolouwrens/jack-ladder-1797224934`, impl unchanged since df37034c), log `/data/tmp/dispatch_t1_14.log`; it backs off on 429.
+state: 12-14 19:10 (JACK) no seat (5/5 CPU B-mem; GPU s4103 still queued; `kernels status` 429). No-waiting-slot item = Next-up 1: T1.14 harvested by reattach (zero quota) → **PASS** attempt 10 (T4, 3948 s metered; held-out CV 17.3 %, effect 0.265).
 state: 12-14 18:40 (JACK) S's cost was a FAULT, fixed `b063aff5`: XLA:CPU conv inside sbx's `fori_loop` 442.7 vs 20.8 ms/grad → `CircConv1D` (unfold+matmul, init bit-equal, test 4b, mutant caught). Pinned: S 0.92 → **3.95 dec/s** (2.6 × NB) → 300k S cell ≈ 21 h one core. Still no seat (5/5 B-mem; Kaggle 429).
 state: NEXT: first free CPU seat (clean wt at ≥ `b063aff5`, JACK_WATCHER=cpu): `j24_launch timing --variant e2b --pin <HEAD>` → price BY THE S CELL → set e2b `max_segments` → freeze → seat ≤ 2; then e2c → freeze e2c BEFORE e2b is read. Read: `j24_launch --variant e2b export` then `python -m experiments.e2b_read e2b`.
 
@@ -214,10 +214,8 @@ The hindsight eye: NOT SHOWN (J38), closed. Seed 4102: not seated, closed.
 Recorded for stage 3 (§4): DR.Q / TD-MPC2 / SimbaV2 for a one-world body;
 a 50 Hz reflex layer under a 5 Hz brain.
 **Next up, in order (text or box < 15 CPU-min):**
-1. Harvest `T1.14` (kernel `jack-ladder-1797224934`, watcher log
-   `/data/tmp/dispatch_t1_14.log`); if the watcher died, harvest by
-   `JACK_REUSE_KERNEL`. PASS → say so; FAIL → INBOX first line (18 specs
-   stand on it).
+1. ~~Harvest `T1.14`~~ DONE 12-14 19:09 by `JACK_REUSE_KERNEL`: PASS
+   (attempt 10, the 18 specs on it no longer blocked by it).
 2. E3 from `docs/OUTSIDER.md` (critic sees kinds, actor does not): prior +
    draft prereg only, on E2's eye; no run before J53 is read.
 3. `ROADMAP.md` M3/M4 status lines: E1, E2, T2.01 as a reproduction.

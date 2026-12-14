@@ -4,7 +4,7 @@
 Every line here is backed by an experiment that could have failed;
 `experiments/ledger.json` holds the evidence.
 
-## 112 / 270 demonstrated
+## 113 / 270 demonstrated
 
 `[x]` proved · `[!]` failed, needs a fix · `[-]` blocked by a dependency · `[ ]` not run
 
@@ -107,7 +107,7 @@ Every line here is backed by an experiment that could have failed;
       - _asserts:_ Every language-action pair fed to training is a genuine observation, and the language is correlated with the motion it is attached to.
       - _dies if:_ Shuffling the language labels across the dataset leaves the training loss statistically unchanged. If the words can be permuted for free, they were never carrying signal.
       - _then delete:_ Every downstream grounding claim. T2.06 and T2.07 measure whether the MODEL learned the mapping; this measures whether a mapping was present to learn. Passing those on fabricated data would be the original disease in a new place.
-- [!] **T1.14** Seed noise is measured and published
+- [x] **T1.14** Seed noise is measured and published
       - _asserts:_ Across 3 seeds of the shared recipe, seeds change the outcome, the effect is >= 3x the seed spread, and the noise floor (min_detectable_effect) is recorded.
       - _dies if:_ std >= effect/3 — or no finite, positive min_detectable_effect is produced for downstream specs to compare against.
       - _then delete:_ Any multi-seed comparison that has no published noise floor to beat.
@@ -1189,7 +1189,7 @@ Every line here is backed by an experiment that could have failed;
 
 ### Tier 0 — HARNESS — can we measure anything?
 
-- [!] **T0.32** The real-time factor is measured, recorded, and gates long runs  — achieved_s=1.212; ceiling_admitted=False
+- [!] **T0.32** The real-time factor is measured, recorded, and gates long runs  — achieved_s=1.197; ceiling_admitted=False
       - _asserts:_ For any declared control path, the harness measures sim-seconds per real second before a long run starts, and REFUSES a run whose projected duration exceeds the spec's timeout or the box's tenant-safety budget.
       - _dies if:_ A long run launching with a projected duration past its own timeout, OR a projection that differs from the achieved duration by >25%.
       - _then delete:_ Nothing directly; it prevents burning a Sunday quota on a run that could never have finished.

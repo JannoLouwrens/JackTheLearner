@@ -5549,4 +5549,5 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Seats 19:07: 5/5 Kaggle CPU B-mem chain watchers alive; GPU s4103 waiter alive, kernel still queued (since 10:12Z); `kernels status` 429 on every slug. J53/J54/J55/J50 all need a seat.
 - Landed `cpu_budget.json` first (ruling 167, `6206395d`).
 - Next-up 2/3 already done (E3 draft `14cce6ce`). Next-up 1: T1.14's 11:08Z watcher timed out at 6 h while QUEUED (ledger attempt 9 ERROR "timed out"); kernel later ran (lastRunTime 17:49Z). Impl + gpu.py unchanged since the pushed head df37034c → `JACK_REUSE_KERNEL=… scripts/dispatch.sh T1.14 --projected-hours 0`, detached watcher pid 492629 (zero quota; poller backs off on 429, never ends the watch on it).
-- Served: 4 (a run already paid for gets read instead of filed as "timed out"), 6 (free GPU hours not wasted). Thin slot — the box had nothing it could launch.
+- RESULT 19:09: T1.14 **PASS** attempt 10 (T4 3948 s metered, held-out CV 17.285 %, mean 0.0299, effect 0.265) — 18 specs stood on it. Rendered.
+- Served: 4 (a run already paid for gets read instead of filed as "timed out"), 6 (free GPU hours not wasted).
