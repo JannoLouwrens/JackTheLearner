@@ -5538,3 +5538,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - `e9dceb1a` `experiments/e2b_cost_probe.py`: one pinned core, 1024 post-warmup decisions. E2B-NB 10.19 dec/s; E2B-S < 2.6 dec/s (not done with 2048 in ~780 s). At 300k an S cell is ≥ 32 h → `max_segments` 2 (set in j24_launch) would cut it. Written into the draft prereg; the Kaggle timing cell decides, pricing by S.
 - Found: `_single_thread` does not bound JAX unless JACK_PIN_CPU is set — the box estimate script left it unset (my lane's slip).
 - Served: 4 (a run plan that would have been cut mid-cell is caught before freeze), 6 (box load given back to customers).
+
+## 2026-12-14 18:45 · JACK · J53: the conv arm's "4× cost" was a fault in the compiled code — fixed, 4.3× faster
+- Seats: 5/5 Kaggle CPU B-mem; `kernels status` 429 on every slug; T1.14's kernel shows lastRunTime 17:49Z (watcher dead — Next-up 1 harvest by JACK_REUSE_KERNEL still open).
+- Pinned S probe (nn.Conv): 0.92 dec/s; `train(32)` 34.6 s vs NB 2.94 s, acting/env equal. Encoder micro-bench predicted ~150 ms/update, not 1.08 s → XLA:CPU's conv inside sbx's `lax.fori_loop` = 442.7 ms/grad vs 20.8 outside (21×).
+- `b063aff5` `CircConv1D` (unfold + one matmul): 24.3 ms in the loop; same params, init bit-equal, output < 1e-5 (test 4b, k 5/3/4); roll-direction mutant caught. Re-probe S 3.95 dec/s (2.6 × NB) → 300k S cell ≈ 21 h, was ≈ 91 h. Prereg note added; timing cell still decides max_segments.
+- Served: 5 (the loop made cheaper and truer — an arm was about to be priced 4× too high and cut by segments), 6 (free compute, ~70 kernel-h saved across 3 seeds).
