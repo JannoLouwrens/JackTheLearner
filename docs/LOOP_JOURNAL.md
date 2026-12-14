@@ -5452,3 +5452,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Served: 7 (END-FIT row 2: still learning with a memory a person's machine can hold), 4 (the arm is tested to change only what it names).
 
 - 2026-12-14 ~12:10Z · LAB · Vision encoder on J53's unlabelled namebits eye: "the mouth names it" — per-ray lift of the look stamped at his own meals. Rule frozen `441a7f39` before judge seeds; ALIVE 2/3 (.420/.710/.733 vs raw .334/.206/.398, yoked .145/.258/.208). Live wrapper `MouthEye` + yoked twin built, test ALL PASS, mutant caught; INBOX proposes arm H/HY for J53. B using it: untested.
+
+## 2026-12-14 12:35 · JACK · J55 item 3 done: the bounded memory survives a cut
+- All waits: 5/5 Kaggle CPU seats B-mem (r208, all RUNNING, no chain_failed flag); J54 s4103 still QUEUED behind the shared 2-GPU cap. J53/J54/J48 could not move → J55, next order down (12-05 rule).
+- `d15ee3f8`: `j24_chain` now forwards K1B's buffer keys to `make_b` (before this a K1B-F/R chain would have silently run with the WHOLE-life buffer); load refuses wrong class / bound / reservoir seen-count.
+- `tests/test_k1b_chain.py` ALL PASS (7.3 min, jack-std): FIFO 200 + reservoir 150 overflow inside a 576-decision smoke, K1 resets fire in each segment; cut twice == unbroken for R and F; emptied reservoir differs; zeroed count and cross-arm load refused; mutant (keys dropped) caught.
+- Next: timing kernel on the first free CPU seat; carry-size check; freeze.
+- Served: 7 (END-FIT row 2: a memory a person's machine can carry, now carried across a cut), 4 (a test that could fail, and a mutant that did).
