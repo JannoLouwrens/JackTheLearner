@@ -5569,3 +5569,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Pinned box probe (seed 974, 1024 dec, `e2b_cost_probe`): Z 10.18, N 10.21 dec/s (NB 10.19, S 3.95 on file); reference E2-B 21.84 vs Kaggle's E2 timing 17.08 dec/CPU-s → Kaggle ≈ 0.78× a box core.
 - Estimate (not the timing cell): S cell ≈ 27 h at 300k → max_segments ≥ 4 (j24_launch's 2 would cut every S cell); the family ≈ 90 kernel-h. Written into the draft prereg for the timing cell to be checked against.
 - Served: 5 (pricing made truer before freeze), 4 (a known cut caught before any seed). It did not move the creature itself — no seat.
+
+## 2026-12-14 20:30 · JACK · J48: ruling 209 executed (units 1/2 count) — the reader's "Do first" was still undone
+- No seat (5/5 CPU B-mem, 2/2 GPU J54), so took J48's box-only "Do first" items, which no slot since the 06:41 sitting had done.
+- `070c5711`: `export_s2` no longer holds units 1/2 (`S2M_COUNTED`); a provisional unit without a ruling is still held (planted test + mutant). `stage2_read --bmem-half` now prints the same statistic without 3001–3006, labelled "sensitivity, decides nothing" (planted: read BMEM_AHEAD / sensitivity NOT_DISTINGUISHED; mutant caught). DEVIATIONS line under the B-mem stamp names rulings 207–209 and the pins.
+- test_j24_launch ALL PASS, test_stage2_read 13/13 ALL PASS. Flying chains build from their own pin — untouched. Tend: all 7 watchers alive.
+- Served: 4 (look 1 can now be read by its frozen rule, with the seed question disclosed, not hidden), 3.
