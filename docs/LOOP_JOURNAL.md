@@ -5442,3 +5442,4 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Owed item 1 built: `make_b(buffer_size, replay_buffer_class)` — default call byte-equal; real sbx with a 1k bound keeps exactly the newest 1,000 of 1,250 (FIFO); a mutant ignoring the bound is caught.
 - Next: reservoir buffer + uniformity test, arms + carry, timing cell, freeze.
 - Served: 7 (END-FIT: still learning on a person's machine with a memory it can carry), 4 (the rule fixed before the run, a must-fail twin).
+- 10:29 addendum: owed item 2 built `ca4209c9` — FIFO + reservoir replay; the reservoir is uniform over the whole life (χ² p 0.878, 40 buffers) and a rigged always-replace mutant is caught; brain B learns through it.
