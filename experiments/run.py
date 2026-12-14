@@ -3798,17 +3798,9 @@ def cmd_next(ledger: Ledger) -> int:
               f"{AWAITING_PATH} in the same breath, and say so in the "
               "journal. This check refuses; it never harvests for you.")
         if any(spec not in BY_ID for spec, _s, _k, _w in unresolved):
-            print("\nNOTE on the rows marked NOT A REGISTERED SPEC: those were "
-                  "armed with a JACK_AWAITING_SPEC that is not a spec id — a "
-                  "probe, a sweep, a label. `proc_await` accepts any string "
-                  "and the RESOLVED branch here keys on `ledger.results`, so "
-                  "such a row is unresolvable BY CONSTRUCTION and will block "
-                  "`next` until hand-cleared however completely the work was "
-                  "harvested. That is not a fault in the run and it is not a "
-                  "lost result — verify the harvest landed, then delete the "
-                  "line. Arming this row for a probe buys a hand-clear, not a "
-                  "receipt; prefer leaving JACK_AWAITING_SPEC unset for work "
-                  "that writes no ledger row.")
+            print("\nNOT A REGISTERED SPEC rows can never resolve: grep the "
+                  "harvest (ledger/journal), then delete the line. Leave "
+                  "JACK_AWAITING_SPEC unset for work with no ledger row.")
         return 3
     avail = ready(ledger)
     if not avail:
@@ -5181,6 +5173,9 @@ def cmd_blocked(ledger: Ledger) -> int:
     """
     _check_ranker(ledger)
     _check_blocked_holds()
+    from .registry import STAGE3_HOLD
+    print(f"STAGE-3 HOLD (ruling 213; runnable, not offered by `next`): "
+          f"{' '.join(sorted(STAGE3_HOLD))}\n")
     terminal = _terminal_blockers(ledger)
     mentions, frees, groups = _rank_blockers(terminal, ledger)
 

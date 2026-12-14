@@ -1148,8 +1148,17 @@ def tier(n: int) -> list[Spec]:
     return [s for s in LADDER if s.tier == n]
 
 
-def ready(ledger) -> list[Spec]:
-    """Specs whose dependencies all pass — the legitimate next moves."""
+#: Held to stage 3 (ruling 213, 2026-12-14): T2.01's direct dependents, freed
+#: when T2.01 was booked as a reproduction, not his body (J51). PLAN.md stage 2
+#: is "choose the brain"; these wait for its winner. Not hashed, not PARKED
+#: (still coverage) — only `ready()`/`next` skip them and `blocked` names them.
+STAGE3_HOLD: frozenset = frozenset(
+    "T2.16 T2.17 T2.18 T3.02 T3.04 T3.05 T4.04 T5.01 T5.07".split())
+
+
+def ready(ledger, hold=None) -> list[Spec]:
+    """Specs whose dependencies all pass, minus the stage-3 hold."""
     from .protocol import Status
-    return [s for s in LADDER
-            if ledger.status(s.id) is not Status.PASS and not ledger.blocked_by(s)]
+    hold = STAGE3_HOLD if hold is None else hold
+    return [s for s in LADDER if s.id not in hold
+            and ledger.status(s.id) is not Status.PASS and not ledger.blocked_by(s)]
