@@ -10,8 +10,9 @@ Every race job is refused until the prereg AT THE PIN carries a line beginning
 `**A-EYE: <world>` (no default eye). Built 12-14: the segment job (`segment_job`, its kernel
 body `segment_kernel_body`) — run to the boundary, pack a read-only-mountable carry, end
 COMPLETE with a receipt; box-tested from a read-only moved carry by
-`tests/test_stage2_chain_a_box.py`. NOT built: the chain loop (submit seg 0, wait, harvest
-the receipt, submit seg 1 with the source) — `launch()` still refuses by name after the guard.
+`tests/test_stage2_chain_a_box.py`. Built 12-14 (later): the chain loop `run_chain` — Kaggle only,
+receipt harvested + stamped with Kaggle's status, carried by `carry_source`, FAILED (rc 1) on any
+bad segment; planted test with a fake submit in `tests/test_stage2_launch_a.py`.
 """
 from __future__ import annotations
 
@@ -253,12 +254,94 @@ def plan(look: int = 1) -> list:
             for s in LOOKS[look] for g in range(N_SEGS)]
 
 
-def launch(seed: int, pin: str, text: bytes | None = None) -> dict:
+SEG_EST_H = 10.5                          # sheet (e): 5.9–10.1 T4-h a 500k session; the budget gate's estimate
+SEG_TIMEOUT_S = SEG_DEADLINE_S + 8 * 3600 # Kaggle's queue can hold a GPU push for hours (12-14: 3 h+) before it runs
+CHAIN_OUT = "/data/jack-logs/brain_a/stage2"
+
+
+def chain_record_name(seed: int) -> str:
+    return f"chain_a_s{int(seed)}.json"
+
+
+def run_chain(seed: int, eye: str, submit_fn, build_fn, result_fn, out_dir: str = CHAIN_OUT,
+              n_segs: int = N_SEGS, seg_t: int = SEG_T) -> dict:
+    """The chain loop (J50 (3), 12-14): segment g is submitted on Kaggle ONLY, its receipt harvested,
+    stamped with the kernel and Kaggle's own terminal status, and handed to `carry_source` for g+1.
+    A home segment's receipt is written to `out_dir` the moment it lands, and a re-run of the chain
+    starts from the first segment NOT home (a dead watcher costs no session). Never a silent pass:
+    any submit not ok, any non-Kaggle venue, any receipt ok=False, any refused carry -> verdict
+    FAILED with the segment and reason (S36's rule). `submit_fn/build_fn/result_fn` are gpu.submit /
+    gpu.build_job / gpu.result_json in production and fakes in the planted test."""
+    import json
+    import os
+    os.makedirs(out_dir, exist_ok=True)
+    rec_path = os.path.join(out_dir, chain_record_name(seed))
+    chain = {"seed": seed, "eye": eye, "seg_t": seg_t, "n_segs": n_segs, "segments": [], "verdict": None}
+    prev = None
+    for g in range(n_segs):
+        home = os.path.join(out_dir, receipt_name(seed, g))
+        try:
+            if os.path.isfile(home):
+                rec = json.load(open(home))
+                if not (rec.get("ok") and str(rec.get("status", "")).lower() == "complete"
+                        and rec.get("kernel") and rec.get("eye") == eye):
+                    raise Refused(f"stage2_launch: stored receipt {home} is not a COMPLETE ok segment "
+                                  f"on eye {eye} — move it aside by hand, never overwrite evidence")
+                rec["from"] = "home"
+            else:
+                sources, resume = carry_source(seed, g, prev, seg_t)
+                body = segment_kernel_body(seed, g, eye, resume)
+                fname = receipt_name(seed, g)
+                old = os.environ.get("JACK_NO_FAILOVER")
+                os.environ["JACK_NO_FAILOVER"] = "1"      # a life is never re-venued (ruling 190, J54 10:16)
+                try:
+                    sub = submit_fn(build_fn(body), prefer="kaggle", est_hours=SEG_EST_H,
+                                    timeout_s=SEG_TIMEOUT_S, fetch=[fname], kernel_sources=sources)
+                finally:
+                    if old is None:
+                        os.environ.pop("JACK_NO_FAILOVER", None)
+                    else:
+                        os.environ["JACK_NO_FAILOVER"] = old
+                if getattr(sub, "backend", None) != "kaggle":
+                    raise Refused(f"stage2_launch: segment {g} ran on {getattr(sub, 'backend', None)!r}, "
+                                  f"not Kaggle — a life is never re-venued")
+                if not sub.ok:
+                    raise Refused(f"stage2_launch: segment {g} kernel {sub.job_id} not ok: {sub.message}")
+                rec = dict(result_fn(sub, fname))
+                rec.update({"kernel": sub.job_id, "status": "complete", "from": "kaggle"})
+                if rec.get("seed") != seed or rec.get("segment") != g or rec.get("eye") != eye:
+                    raise Refused(f"stage2_launch: receipt from {sub.job_id} is seed {rec.get('seed')} "
+                                  f"segment {rec.get('segment')} eye {rec.get('eye')}, not {seed}/{g}/{eye}")
+                if not rec.get("ok"):
+                    json.dump(rec, open(home + ".failed", "w"), default=str, indent=1)
+                    raise Refused(f"stage2_launch: segment {g} receipt ok=False (rc={rec.get('rc')}, "
+                                  f"cut={rec.get('cut')}, error={str(rec.get('error'))[:200]})")
+                json.dump(rec, open(home, "w"), default=str, indent=1)
+        except Exception as e:   # noqa: BLE001 — Refused, or a harvest that found no receipt: both FAIL the chain
+            chain["segments"].append({"segment": g, "ok": False, "reason": f"{type(e).__name__}: {e}"[:600]})
+            chain["verdict"] = "FAILED"
+            chain["failed_at"] = g
+            json.dump(chain, open(rec_path, "w"), default=str, indent=1)
+            return chain
+        chain["segments"].append({k: rec.get(k) for k in ("segment", "ok", "kernel", "ckpt", "ckpt_step",
+                                                          "wall_s", "from")})
+        prev = rec
+    chain["verdict"] = "DONE"
+    json.dump(chain, open(rec_path, "w"), default=str, indent=1)
+    return chain
+
+
+def launch(seed: int, pin: str, text: bytes | None = None, submit_fn=None, build_fn=None,
+           result_fn=None, out_dir: str = CHAIN_OUT) -> dict:
+    """Guard (stamp + race seed) -> the eye the prereg names -> the chain. Production uses gpu's
+    submit/build_job/result_json; a test passes fakes and never reaches Kaggle."""
     text = prereg_at(pin) if text is None else text
     guard(seed, text)
-    prereg_eye(text)
-    raise Refused("stage2_launch: the segment job is built (12-14) but the chain loop that submits "
-                  "and harvests it is not yet — nothing submitted")
+    eye = prereg_eye(text)
+    if submit_fn is None:
+        from experiments.gpu import build_job, result_json, submit
+        submit_fn, build_fn, result_fn = submit, build_job, result_json
+    return run_chain(seed, eye, submit_fn, build_fn, result_fn, out_dir)
 
 
 def main(argv) -> int:
@@ -276,11 +359,12 @@ def main(argv) -> int:
             print("PLAN", row)
         return 0
     try:
-        launch(a.seed, a.pin, text)
+        chain = launch(a.seed, a.pin, text)
     except Refused as e:
         print("REFUSED", e)
         return 2
-    return 0
+    print("CHAIN", chain["verdict"], chain.get("failed_at", ""), chain["segments"][-1:], flush=True)
+    return 0 if chain["verdict"] == "DONE" else 1
 
 
 if __name__ == "__main__":
