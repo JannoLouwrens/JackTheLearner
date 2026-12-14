@@ -5606,3 +5606,8 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Gap found: J55's NEXT said "timing kernel on the first seat", but `j24_launch` had no `k1b` variant — the seat would have been lost to a build.
 - `9ee8314a`: `--variant k1b` — units 1–3 K1B-W/F/R on 3301–3303, unit 4 the lr-0 twin; 1M; cap 4 (draft, timing decides); timing cells W/F/R on 3391–3393 into its own file; every job refused on the draft. test_j24_launch ALL PASS incl. new test + mutant.
 - Served: 5 (the first free seat launches J55 the same slot), 7 (END-FIT row 2: still learning on a person's machine with a bounded memory). It did not move the creature itself — no seat.
+
+## 2026-12-14 22:50 · JACK · J53: the e2b timing kernel would have been cut by its own watcher — given room
+- Seats: 5/5 Kaggle CPU (B-mem chains since 21:05–21:29), 2/2 GPU (J54 s4103 + twin, waiters 192502/500453 alive). No launch possible.
+- Closed the risk 21:50 found: `timing()` had a fixed 1 h est / 3 h timeout; e2b's S cell prices ≈ 1.8 h on Kaggle before 4-cell contention. `6b83f4b3`: per-variant `timing_est_h`/`timing_timeout_s`, e2b 2.5 h / 6 h (inside Kaggle's 12 h), all other variants 1 h / 3 h, reset on every `set_variant`. test_j24_launch ALL PASS; mutant (hard-coded 3 h) caught.
+- Served: 5 (the first free seat buys a price, not a timeout and a hand harvest), 4. It did not move the creature itself — no seat.
