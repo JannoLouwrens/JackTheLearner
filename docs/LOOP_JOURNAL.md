@@ -5588,3 +5588,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - (e) an errored kernel's job_id + fetched files survive "all backends failed". (d) walk film pinned in the dashboard film list, labelled not-Jack.
 - gpu.py edit stales T0.12/T0.22 → regate re-buys. Governance +23/−30 lines. All touched suites pass; each fix has a mutant that fails.
 - Served: 5 (harvests and reads stop needing hand work), 4 (a spec that claims read-only cannot spend).
+
+## 2026-12-14 21:50 · JACK · J53: no seat; e2b/e2c timing kernels dry-rendered so the first seat launches clean
+- Seats: J54 waiters (s4103 pid 192502, twin pid 500453) alive; Kaggle status 429. 5/5 CPU B-mem → no J53/J55/J50 launch possible.
+- Next-up 2 (E3 prior + draft, `14cce6ce`) and 3 (ROADMAP M3/M4, `59d84d00`/`eb20acb7`) were already done today but not struck — for the Director.
+- `set_variant(e2b|e2c)` + `timing_body`: cells Z/N/NB/S @972 and Z/H/HY @973, no prereg seed, own timing files absent, bodies build. Risk found: `timing()` has timeout_s 3 h; S alone prices ≈ 1.8 h at 0.78× before 4-way contention → if the watcher times out, harvest by slug, never re-push. Written into J53's NEXT.
+- Served: 5 (the first free seat is not lost to a launch fault). It did not move the creature itself — no seat.
