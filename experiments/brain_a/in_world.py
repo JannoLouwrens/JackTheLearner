@@ -90,7 +90,8 @@ NUM_ENVS = 4
 
 
 KEYS = ("flat", "per_sense")
-WORLDS = ("pilot", "s2", "e2")    # "s2" = stage 2's race world (J37 timing cell); default unchanged
+WORLDS = ("pilot", "s2", "e2", "e2nb")  # "s2" = stage 2's race world (J37 timing cell); default unchanged
+# "e2nb" (J54 (2), a_pilot_e2.md) = E2-B with J53's eye fix, paint "namebits" (pilot_b2.PILOT_E2NB_ARMS)
 # "e2" (J54, ruling 210) = E2's world: S2-B with ONE change, the eye is row128 on the name paint
 # (pilot_b2.PILOT_E2_ARMS["E2-B"]; E2's deviation 2 — no dark eye, jack_env's blackout is bins16-only)
 PRESETS = ("rows", "a2off")       # "a2off" = A2-off's preset (replay_ratio 1.0, ruling 154); default rows
@@ -136,8 +137,8 @@ def make(seed: int = 0, motor_frame: str = "body", render_mode=None, keys: str =
         raise ValueError(f"keys must be one of {KEYS}, got {keys!r}")
     if world not in WORLDS:
         raise ValueError(f"world must be one of {WORLDS}, got {world!r}")
-    if world in ("s2", "e2"):
-        env = _s2_world(seed, "E2-B" if world == "e2" else "S2-B")
+    if world in ("s2", "e2", "e2nb"):
+        env = _s2_world(seed, {"s2": "S2-B", "e2": "E2-B", "e2nb": "E2NB-B"}[world])
         if life_log:                  # J37 pilot: one JSON line per life, the world's own meal count
             env = LifeLog(env, life_log)
         return _per_sense(env) if keys == "per_sense" else env
@@ -157,8 +158,8 @@ def _s2_world(seed: int, arm: str = "S2-B"):
     life is NOT capped at B's LIFE_CAP: sheeprl ends an episode at death only (a timing cell reads no
     behaviour, so the cap moves no number it reports). `motor_frame` is PILOT_RULE's, not the arg."""
     from experiments.pilot_b2 import PILOT_RULE, pilot_world
-    if arm not in ("S2-B", "E2-B"):
-        raise ValueError(f"A's stage-2 worlds are S2-B and E2-B only, got {arm!r}")
+    if arm not in ("S2-B", "E2-B", "E2NB-B"):
+        raise ValueError(f"A's stage-2 worlds are S2-B, E2-B and E2NB-B only, got {arm!r}")
     return pilot_world(arm, PILOT_RULE["food_floor_only"], PILOT_RULE["eye_frame"],
                        PILOT_RULE["motor_frame"], PILOT_RULE["native_substep"])(seed)
 
@@ -302,8 +303,8 @@ def overrides(total: int = SMOKE_DECISIONS, seed: int = 0, motor: str = "body",
     if resume_from:
         out.append(f"checkpoint.resume_from={resume_from}")
     if life_log:
-        if world not in ("s2", "e2"):
-            raise ValueError("life_log is the stage-2 pilots' (J37 s2, J54 e2), worlds s2/e2 only")
+        if world not in ("s2", "e2", "e2nb"):
+            raise ValueError("life_log is the stage-2 pilots' (J37 s2, J54 e2/e2nb), worlds s2/e2/e2nb only")
         out.append(f"+env.wrapper.life_log={life_log}")
     if lr0:
         # a_pilot_s2.md twin: EVERY optimiser's lr = 0 — same decisions, same gradient cost, no change.
@@ -584,20 +585,29 @@ PILOT_N = 300_000
 PILOT_DEADLINE_S = int(8.2 * 3600)
 
 
-def pilot_name(seed: int, lr0: bool = False) -> str:
-    if seed not in PILOT_SEEDS:
-        raise ValueError(f"A's pilot runs seeds {PILOT_SEEDS} only; refused: {seed}")
-    if lr0 and seed != PILOT_TWIN_SEED:
-        raise ValueError(f"the pilot's lr-0 twin is seed {PILOT_TWIN_SEED} only")
-    return f"a_pilot_s2_s{seed}" + ("_lr0" if lr0 else "")
+# J54 (2) PILOT ON THE FIXED EYE (`docs/research/prereg/a_pilot_e2.md`): a_pilot_s2's shape and bar,
+# only the world differs (e2nb = E2-B + paint "namebits"); seeds 4103, 4104 + an lr-0 twin on 4103.
+PILOTS = {"s2": {"world": "s2", "seeds": (4101, 4102), "twin": 4101},
+          "e2": {"world": "e2nb", "seeds": (4103, 4104), "twin": 4103}}
+
+
+def pilot_name(seed: int, lr0: bool = False, pilot: str = "s2") -> str:
+    if pilot not in PILOTS:
+        raise ValueError(f"unknown pilot {pilot!r}; known {tuple(PILOTS)}")
+    P = PILOTS[pilot]
+    if seed not in P["seeds"]:
+        raise ValueError(f"A's {pilot} pilot runs seeds {P['seeds']} only; refused: {seed}")
+    if lr0 and seed != P["twin"]:
+        raise ValueError(f"the {pilot} pilot's lr-0 twin is seed {P['twin']} only")
+    return f"a_pilot_{pilot}_s{seed}" + ("_lr0" if lr0 else "")
 
 
 _PILOT_TAIL = r'''
 from experiments.brain_a.in_world import run, read_lives, PILOT_N, PILOT_DEADLINE_S
-_NAME, _SEED, _LR0 = __NAME__, __SEED__, __LR0__
+_NAME, _SEED, _LR0, _WORLD = __NAME__, __SEED__, __LR0__, "s2"
 _LIVES = os.path.join(WORK, "lives_" + _NAME)
 _r = run(WORK, total=PILOT_N, seed=_SEED, device="cuda", deadline_s=PILOT_DEADLINE_S, name=_NAME,
-         preset="a2off", world="s2", lr0=_LR0, life_log=_LIVES)
+         preset="a2off", world=_WORLD, lr0=_LR0, life_log=_LIVES)
 _rec = json.load(open(os.path.join(WORK, _NAME + ".json")))
 _raw = []
 for _f in sorted(os.listdir(_LIVES)) if os.path.isdir(_LIVES) else []:
@@ -614,12 +624,17 @@ print("DONE", flush=True)
 '''
 
 
-def pilot_kernel_body(seed: int, lr0: bool = False) -> str:
-    """kernel_body()'s preamble, byte-equal up to its tail, + the pilot tail for one life."""
-    name = pilot_name(seed, lr0)
+def pilot_kernel_body(seed: int, lr0: bool = False, pilot: str = "s2") -> str:
+    """kernel_body()'s preamble, byte-equal up to its tail, + the pilot tail for one life.
+    pilot="e2" (J54 (2)): the same tail, only the name and the world move."""
+    name = pilot_name(seed, lr0, pilot)
     flat = kernel_body("flat")
     tail = (_PILOT_TAIL.replace("__NAME__", repr(name)).replace("__SEED__", str(int(seed)))
             .replace("__LR0__", repr(bool(lr0))))
+    if pilot != "s2":
+        old = f'{bool(lr0)!r}, "s2"\n'
+        assert tail.count(old) == 1, old
+        tail = tail.replace(old, f'{bool(lr0)!r}, {PILOTS[pilot]["world"]!r}\n')
     return flat[: flat.index(_KERNEL_TAIL)] + tail
 
 
@@ -671,7 +686,8 @@ PROBE_PY = "/data/venvs/jack-a-probe/bin/python"   # the box's sheeprl==0.8.5
 def main(argv) -> int:
     """smoke [N] [--per-sense]   box, CPU, compile off, N decisions (default 600): the plumbing only
     kernel [--per-sense]  Kaggle GPU: the 20k-decision smoke (J14 b), harvested to OUT/inworld.json
-    kernel --pilot SEED [--lr0]  Kaggle GPU: J37's pilot life (a_pilot_s2.md; 4101, 4102, twin 4101)
+    kernel --pilot SEED [--lr0] [--e2]  Kaggle GPU: J37's pilot life (a_pilot_s2.md; 4101, 4102, twin 4101);
+                 --e2: J54's on the fixed eye (a_pilot_e2.md; 4103, 4104, twin 4103)
     kernel --timing       Kaggle GPU: J37's timing cell (A2-off preset, stage 2's world, seed 0,
                           <= 20k decisions / 35 min) -> OUT/a_timing_s2_a2off.json
                           (--per-sense: OUT/inworld_per_sense.json, Next-up 1 item (2))
@@ -709,10 +725,12 @@ def main(argv) -> int:
     if cmd == "kernel" and "--pilot" in argv:
         # J37 pilot: `kernel --pilot SEED [--lr0]`, one life a session -> OUT/a_pilot_s2_s<SEED>[_lr0].json
         from experiments.gpu import build_job, result_json, submit
+        # `--e2` (J54 (2), a_pilot_e2.md): the same life on the fixed eye -> OUT/a_pilot_e2_s<SEED>[_lr0].json
         seed, lr0 = int(argv[argv.index("--pilot") + 1]), "--lr0" in argv
-        name = pilot_name(seed, lr0)              # refuses a seed outside the prereg before any push
+        pilot = "e2" if "--e2" in argv else "s2"
+        name = pilot_name(seed, lr0, pilot)       # refuses a seed outside the prereg before any push
         fname = name + ".json"
-        sub = submit(build_job(pilot_kernel_body(seed, lr0)), prefer="kaggle", est_hours=6.5,
+        sub = submit(build_job(pilot_kernel_body(seed, lr0, pilot)), prefer="kaggle", est_hours=6.5,
                      timeout_s=10 * 3600, fetch=[fname])
         print("SUBMIT", sub.backend, sub.ok, sub.job_id, sub.message, flush=True)
         if not sub.ok:

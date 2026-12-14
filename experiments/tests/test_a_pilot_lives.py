@@ -98,8 +98,8 @@ def test_pilot_kernel_keeps_the_preamble_and_refuses_off_prereg_seeds():
     for seed, lr0 in ((4101, False), (4102, False), (4101, True)):
         t = W.pilot_kernel_body(seed, lr0)
         assert t.startswith(head)
-        assert f"_NAME, _SEED, _LR0 = {W.pilot_name(seed, lr0)!r}, {seed}, {lr0!r}" in t
-        assert 'preset="a2off", world="s2", lr0=_LR0, life_log=_LIVES' in t
+        assert f"_NAME, _SEED, _LR0, _WORLD = {W.pilot_name(seed, lr0)!r}, {seed}, {lr0!r}, \"s2\"\n" in t
+        assert 'preset="a2off", world=_WORLD, lr0=_LR0, life_log=_LIVES' in t
         compile(t, "job", "exec")
     assert W.PILOT_N == 300_000 and W.PILOT_DEADLINE_S <= 8.5 * 3600
     _refuses(lambda: W.pilot_name(3001))              # a race seed: never

@@ -65,6 +65,46 @@ def test_overrides_carry_e2_and_life_log():
         raise AssertionError("life_log accepted on the pilot world")
 
 
+def test_e2nb_world_is_the_fixed_eye_only():
+    """J54 (2): world e2nb = E2-B with J53's paint "namebits"; nothing else moves."""
+    e2, nb = iw.make(0, world="e2"), iw.make(0, world="e2nb")
+    oe, _ = e2.reset(seed=0)
+    on, _ = nb.reset(seed=0)
+    ue, un = e2.unwrapped, nb.unwrapped
+    assert (un.eye, un.paint) == ("row128", "namebits"), (un.eye, un.paint)
+    assert un.eye_blackout is None
+    assert on.shape[0] > oe.shape[0], (on.shape, oe.shape)
+    for k in ("terminal_obs", "eye_frame", "motor_frame", "food_floor_only", "native_substep", "eye"):
+        assert getattr(ue, k, None) == getattr(un, k, None), k
+
+
+def test_e2_pilot_body_moves_only_name_and_world():
+    """the e2 pilot tail = the s2 pilot tail with the name and world swapped; seeds are the prereg's."""
+    for (s_seed, e_seed, lr0) in ((4101, 4103, False), (4102, 4104, False), (4101, 4103, True)):
+        bs, be = iw.pilot_kernel_body(s_seed, lr0), iw.pilot_kernel_body(e_seed, lr0, "e2")
+        compile(be, "job", "exec")
+        want = f"_NAME, _SEED, _LR0, _WORLD = {iw.pilot_name(e_seed, lr0, 'e2')!r}, {e_seed}, {lr0!r}, 'e2nb'\n"
+        assert want in be, want
+        assert '"s2"' not in be.split("_NAME, _SEED")[1].splitlines()[0]
+        diff = [(a, b) for a, b in zip(bs.splitlines(), be.splitlines()) if a != b]
+        assert len(bs.splitlines()) == len(be.splitlines()) and len(diff) == 1, diff
+    assert iw.pilot_name(4103, True, "e2") == "a_pilot_e2_s4103_lr0"
+    for bad in ((4101, False, "e2"), (4104, True, "e2"), (3101, False, "e2"), (4103, False, "e3")):
+        try:
+            iw.pilot_name(*bad)
+        except ValueError:
+            continue
+        raise AssertionError(f"pilot_name accepted {bad}")
+    # mutant: an e2 body that forgot to move the world must be caught by the check above
+    mut = iw.pilot_kernel_body(4103, False, "e2").replace("'e2nb'\n", '"s2"\n', 1)
+    assert f"{False!r}, 'e2nb'\n" not in mut
+
+
+def test_overrides_carry_e2nb_life_log():
+    o = iw.overrides(300_000, 4103, world="e2nb", preset="a2off", life_log="/tmp/x")
+    assert "+env.wrapper.world=e2nb" in o and "+env.wrapper.life_log=/tmp/x" in o
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):
