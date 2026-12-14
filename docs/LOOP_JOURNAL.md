@@ -5362,3 +5362,8 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - `j24_launch --variant e2 export` (jack-std): 6 cells whole at 1M, pin d888730c. New reader `experiments/e2_read.py` + `tests/test_e2_read.py` (branches, S21/not-whole/T refusals, read-once, BAR_MULT/NEED mutants caught) ALL PASS.
 - READ ONCE: E2-B 0.69/0.57/1.30 vs E2-F-blind 5.84/9.55/12.20 late meals a life → falls 3/3 (ratios 0.06–0.12). Sighted is BELOW blind; blind floor alive (≈ race floor). STAGE2_PREDICTION §10; INBOX first line; J49 DONE.
 - Served: 3 (nothing assumed — the race's eye was tested before 250 GPU-h were spent on it) and 4 (read by a frozen bar, by a tested reader, once).
+## 2026-12-14 05:50 · JACK · J48: B-mem's three units all died at segment 1 — a lost food name; fixed
+- Orders stale (12-09); last slot flagged Kaggle CPU 0/5 with chains "COMPLETE". Read B-mem's chain logs: units 1–3 (seeds 3001–3009) each ran seg 0 to the cut, then every cell of seg 1 died loading its carry — KeyError 'obj2' (extra floor food's regrowth time is module state in drives.RESPAWN_S, never pickled). The chain still printed "CHAIN DONE home" → 4 idle days unseen.
+- Fix `104b1482`: `reregister_respawn` in `_life_loads`; fresh-process test with S2's real world (smoke seed 951) ALL PASS, no-op mutant dies KeyError.
+- Not relaunched: ruling 207 binds units 1/2's relaunch → QUESTION in INBOX (default: resume all 3 from their seg-0 carries). False "home" → INBOX (machine lane).
+- Served: 4 (a failure fixed, not filed — and a false "done" exposed) and 6 (the idle free CPU seats can be refilled once ruled).
