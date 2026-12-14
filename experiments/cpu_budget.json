@@ -3363,9 +3363,14 @@
         "T1.03": 102.0,
         "T1.05": 53.89,
         "T1.13": 2.73,
-        "T2.12": 39.3
+        "T2.12": 39.3,
+        "detached:chain_s2m_1_r208.log": 22.2,
+        "detached:chain_s2m_2_r208.log": 22.19,
+        "detached:chain_s2m_3_r208.log": 22.49,
+        "detached:chain_s2m_4_r208.log": 22.46,
+        "detached:chain_s2m_5_r208.log": 11.93
       },
-      "used_s": 1116.0
+      "used_s": 1217.27
     }
   },
   "last_child_s": {
