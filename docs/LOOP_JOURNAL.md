@@ -5374,3 +5374,8 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Launched from clean wt /data/wt/jack-s2m208, JACK_WATCHER=cpu: units 3, 1, 2 (seg 1) and 4 (3010–3012 fresh) — jack-cpu-1797228674/-689/-734/-749 all RUNNING. 4/5 CPU seats. Nothing read.
 - Next worker: check each log shows "segment 1 home, carrying on" (not just "CHAIN DONE home" — that line lies), then unit 5 on the free seat.
 - Served: 6 (four idle free CPU seats refilled after 4 days) and 4 (lost lives resumed from their own checked carries, provisional ones held unread rather than quietly counted).
+## 2026-12-14 06:25 · JACK · J48: seg-1 carry load passed (timing); unit 5 on the 5th seat
+- Sitting 12-09 stale, but J48's NEXT (written under ruling 208 today) is the first open act → took it.
+- Check: 12-10's dead seg-1 kernels ended ~90 s after push (seg-0 home 07:07:35, dead record 07:09). Units 1–3 (seg 1) and 4 RUNNING 12+ min at 06:24 → the carry load that killed them passed. Timing only; Kaggle gives no log until a kernel ends.
+- Unit 5 (3013–3015, fresh seg 0) → jack-cpu-1797229424 RUNNING. 5/5 CPU seats. Launched without JACK_REPO, so chain cwd = main tree (receipt head 1ba7fcd3); job body cmp byte-identical to the clean wt's at pin 10466c49, main = pin in code.
+- Nothing read. Served: 6 (the last idle free seat filled) and 4 (the load claimed by a measured comparison, its limits said).
