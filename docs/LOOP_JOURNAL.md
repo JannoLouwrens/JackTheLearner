@@ -5551,3 +5551,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Next-up 2/3 already done (E3 draft `14cce6ce`). Next-up 1: T1.14's 11:08Z watcher timed out at 6 h while QUEUED (ledger attempt 9 ERROR "timed out"); kernel later ran (lastRunTime 17:49Z). Impl + gpu.py unchanged since the pushed head df37034c → `JACK_REUSE_KERNEL=… scripts/dispatch.sh T1.14 --projected-hours 0`, detached watcher pid 492629 (zero quota; poller backs off on 429, never ends the watch on it).
 - RESULT 19:09: T1.14 **PASS** attempt 10 (T4 3948 s metered, held-out CV 17.285 %, mean 0.0299, effect 0.265) — 18 specs stood on it. Rendered.
 - Served: 4 (a run already paid for gets read instead of filed as "timed out"), 6 (free GPU hours not wasted).
+
+## 2026-12-14 19:30 · JACK · J54 step 3: the lr-0 twin is on Kaggle
+- Seats 19:22: 5/5 Kaggle CPU B-mem chain watchers alive (units 1–3 seg 2, 4–5 seg 1, pushed 13:37–13:51); no CPU seat → J53/J55 still wait. `kernels status` 429.
+- `kernels list --mine`: T1.14's orphan GPU kernel ran 17:49 and was harvested 19:09 → one of the 2 batch GPU sessions free.
+- J54: twin 4103 lr-0 pushed `jack-ladder-1797276199` with `JACK_NO_FAILOVER=1` (env checked on the process; log has no Colab line). s4103 waiter still alive. 4104 waits for the next seat.
+- Served: 6 (W50's expiring free GPU hours put to work), 4 (the must-fail twin of the pilot is now flying beside its seed).
