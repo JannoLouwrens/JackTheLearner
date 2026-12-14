@@ -5389,3 +5389,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - J53 (1) `f74cba37`: food-bearing probe on unseen lives: E2 eye ridge 0.180 / MLP 0.192 / conv 0.213 vs chance 0.160; bins16, same lives, 0.566 / 0.428; controls ≤ 0.136. The 1.5k smoke had read 0.78. That was one life memorised, caught by the held-out-lives split.
 - Branch taken: the eye is broken, not the brain → no learner seed on E2's eye; J54 step 3 held (saves ~11 T4-h on an eye that carries no food direction). Normalised eye = 90 % of B's input.
 - Served: 4 (a failure traced to a fault, with controls that could fail) and 3 (the race's eye tested before brains are raced on it).
+## 2026-12-14 07:46 · JACK · J53 eye fix: a "namebits" eye shows the food above chance (half of bins16)
+- J54 (1): Kaggle jack-ladder-1797232244 still RUNNING at 07:37 (27 min); nothing to harvest.
+- J53 `49c71e8e`: `paint="namebits"` — each row128 ray reads [distance, 8 bits hashed from the hit geom's name], no kind; obj0–2 unique looks; E2/name/kind paints byte-equal (tests ALL PASS).
+- Probe, same seed 7301 / 20k / split: namebits ridge 0.308, MLP 0.209 vs chance 0.160 (controls ≤ 0.158); E2 was 0.180 / 0.192; bins16 re-run 0.566 / 0.428 exactly. Above chance, half of bins16; the MLP overfits (1152 wide, ~4 lives).
+- conv1d probe on namebits launched detached 07:45Z (`namebits_conv.log`) — next worker harvests vs E2's 0.213.
+- Served: 4 (a failure fixed, not filed: the broken eye got a fix and the same could-fail probe) and 3 (the eye is measured before brains race on it).

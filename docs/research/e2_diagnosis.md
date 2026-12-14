@@ -82,3 +82,28 @@ arm ate less than its blind twin (WORLD_CARD § J17 hunt).
   Δ. Re-run this probe (20k, seed 7301, same split) on it beside bins16. Only an eye that reads
   above chance gets learner seeds. The record's encoders (DrQ-v2 conv with a ±4 px shift,
   SimBa RSNorm) come after that, as J53's S arm.
+
+## The eye fix, first try: `paint="namebits"` (J53, 2026-12-14, `49c71e8e`)
+
+Option in `jack_env` (row128 only; every existing paint byte-equal — `test_jack_env_namebits`
+ALL PASS, name/kind paint tests still pass): each ray reads [distance, 8 bits hashed from the hit
+geom's NAME], zero on a miss. No kind handed over; obj0/obj1/obj2 each have a look no other geom
+shares (38 distinct codes among 40 geoms). Vision 128 × 9 = 1152. Same probe, same seed 7301,
+same 20k random decisions (same lives: 6 deaths in each world), same held-out split; JSON
+`/data/jack-logs/e2_diagnosis/e2_diagnosis_namebits.json`:
+
+| eye (vision only) | ridge | MLP | permuted ridge / MLP | chance |
+|---|---|---|---|---|
+| E2 (name paint, 1 scalar a ray) | 0.180 | 0.192 | ≤ 0.136 | 0.160 |
+| **namebits** (8 bits a ray) | **0.308** | **0.209** | 0.111 / 0.158 | 0.160 |
+| bins16 (kind handed; re-run in the same job, reproduces exactly) | 0.566 | 0.428 | 0.120 / 0.136 | 0.160 |
+
+- **Reads above chance, but half of bins16.** Ridge gains 7× E2's margin over chance (+0.148
+  vs +0.020) and its control falls to chance; the MLP barely moves (1152 wide on 14k
+  decisions from ~4 lives — it overfits; a probe size limit, said, not a property of the eye).
+- Bit-hashed looks are *linearly* readable where one scalar was not. The rest of the gap to
+  bins16 is what a kind channel gives for free: 128 separate rays, each needing its own weights
+  to learn "this code = food". A shared per-ray encoder (1-D conv — DrQ-v2's idea on a row) is
+  the published answer to exactly that, and it is J53's S arm.
+- **Next:** the conv1d probe (`e2_diagnosis conv 20000 e2nb`, launched 07:45Z detached → `e2_diagnosis_conv_e2nb.json`, log `namebits_conv.log`) on namebits beside E2's 0.213; if it reads
+  well above E2's, namebits is the eye the N/S/Z prereg is drafted on (S = shared conv encoder).

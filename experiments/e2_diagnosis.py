@@ -178,8 +178,8 @@ def conv_probe(V: np.ndarray, Y: np.ndarray, seed: int = SEED) -> dict:
     Xtr, ytr, Xte, yte = V[:cut], Y[:cut], V[cut:], Y[cut:]
     yperm = np.random.default_rng(seed).permutation(ytr)
     return {"chance_majority": float(np.bincount(yte, minlength=BINS).max() / len(yte)),
-            "conv1d": float((_conv(Xtr, ytr, Xte) == yte).mean()),
-            "control_permuted_conv1d": float((_conv(Xtr, yperm, Xte) == yte).mean())}
+            "conv1d": float((_conv(Xtr, ytr, Xte, ch=V.shape[1] // 128) == yte).mean()),
+            "control_permuted_conv1d": float((_conv(Xtr, yperm, Xte, ch=V.shape[1] // 128) == yte).mean())}
 
 
 def probe(V: np.ndarray, Y: np.ndarray, seed: int = SEED) -> dict:
@@ -196,21 +196,24 @@ def probe(V: np.ndarray, Y: np.ndarray, seed: int = SEED) -> dict:
             "control_permuted_mlp": acc(_mlp(Xtr, yperm, Xte))}
 
 
-def main_conv(n: int) -> int:
-    """`conv [N]`: (b') on E2's eye only; same seed/policy/lives as main's e2 (collect is deterministic)."""
+def main_conv(n: int, world: str = "e2") -> int:
+    """`conv [N] [e2|e2nb]`: (b') on E2's eye (default) or the namebits eye; same seed/policy/lives as
+    main's e2 (collect is deterministic)."""
     t0 = time.process_time()
-    X, Y, vw, deaths = collect("e2", n)
+    X, Y, vw, deaths = collect(world, n)
     r = {"n_probe": n, "deaths": deaths, **conv_probe(X[:, :vw], Y),
          "cpu_s": round(time.process_time() - t0, 1)}
-    json.dump(r, open(os.path.join(OUT, "e2_diagnosis_conv.json"), "w"), indent=1)
-    print("e2-conv", json.dumps(r), flush=True)
+    tag = "" if world == "e2" else "_" + world
+    json.dump(r, open(os.path.join(OUT, f"e2_diagnosis_conv{tag}.json"), "w"), indent=1)
+    print(f"{world}-conv", json.dumps(r), flush=True)
     return 0
 
 
 def main(argv) -> int:
     if len(argv) > 1 and argv[1] == "conv":
         os.makedirs(OUT, exist_ok=True)
-        return main_conv(int(argv[2]) if len(argv) > 2 else N_PROBE)
+        return main_conv(int(argv[2]) if len(argv) > 2 else N_PROBE,
+                         argv[3] if len(argv) > 3 else "e2")
     worlds, name = ("e2", "s2"), "e2_diagnosis.json"
     if len(argv) > 1 and argv[1] == "namebits":     # J53 eye fix: the fixed eye beside bins16
         worlds, name, argv = ("e2nb", "s2"), "e2_diagnosis_namebits.json", argv[1:]
