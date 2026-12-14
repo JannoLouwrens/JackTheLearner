@@ -141,7 +141,9 @@ serves: M3 · standing objective 3 (expiring GPU) · philosophy 3, 6.
 **done when:** the paired rate is on sheet (e) and the pilot is read once in `a_pilot_e2.md`.
 state: 12-14 07:25 (JACK) step 1 IN FLIGHT: `a944442d` adds world "e2" (= E2-B: row128, name paint, no dark eye) + `kernel --paired-timing --e2` (seeds 4201/4202, 20k each, est 0.9 T4-h; test ALL PASS, mutant caught; box sheeprl smoke 400 dec rc 0, obs 298). Kaggle `jack-ladder-1797232244` RUNNING since 07:10Z; detached watcher writes `/data/jack-logs/brain_a/in_world/a_timing_e2_paired.json` (log `launch_j54_paired_e2.log`).
 state: 12-14 08:22 (JACK) step 1 DONE: 2×T4, one GPU a life, world e2: **13.20 / 13.13 dec/s a life, 26.3 the pair**, both rc 0; charged 0.51 h (est 0.9). vs single cell 13.69–15.21 → a life 0.86–0.96× alone, "price halves" FIRES vs the cell (only 1.12× vs the 300k pilot); world confound said. Sheet (e) updated: 300k life 6.3 h, 3 lives ≈ 12.7 h; all 21 at 1M ≈ 222 T4-h. Kaggle's own 2×T4 metering unverified.
-state: NEXT: step 2 draft `a_pilot_e2.md` with the eye = namebits (J53's fixed eye; step 3 waits on J53's freeze per the held branch).
+state: 12-14 10:30 (JACK) step 2 DONE `f8515b7c`: world `e2nb` (E2-B + namebits, obs 1194) + `kernel --pilot SEED [--lr0] --e2`; `a_pilot_e2.md` FROZEN (4103, 4104, twin 4103, 300k, s2 pilot's bar). Box smoke e2nb/e2 wall 1.11× → ≈6.8 T4-h a life, 3 ≈ 20 h < 24. Held branch read as the EYE fix (done), not J53's B prereg.
+state: 12-14 10:13 (JACK) step 3: s4103 pushed `jack-ladder-1797243161` (QUEUED; waiter log `launch_j54_pilot_e2_s4103.log`). Twin push refused "Maximum batch GPU session count of 2" (shared account's private notebook holds a seat) → `submit` fell back to COLAB; I killed my own 3-min-old process (order: lives never Colab). Nothing ran.
+state: NEXT: when a Kaggle GPU seat frees: `launch_detached.sh …/launch_j54_pilot_e2_s4103_lr0.log $PY -m experiments.brain_a.in_world kernel --pilot 4103 --lr0 --e2`, then 4104 the same way. CHECK the log for 'colab' within 1 min and kill by PID if it fell back. If s4103 is cut at 8.2 h, do not launch 4104 (prereg).
 
 ### J48 — B-mem, the race's memory control: five units flying — tend them, read look 1 once
 part: His brain (B-mem) + Memory · stage: 2 · step: 4 · prior: §6, §5 (b); B-7c, B-7d REPRODUCE (−171.69 in Ni 2023's −190.9…−154.5, twin −1490); freeze sheet S7, S12–S17, S22–S23, block (f); rulings 188, 198, 207–209, 211
@@ -258,6 +260,8 @@ Kaggle's shared 30 h → GPU line; T2.01's 9 READY dependents + `J1-chain`
 row → ruling 213, S37; `gpu.submit` drops artifacts → S35 (e); `S2M_RELAUNCH`
 code record → not needed, `S2M_RESUME` + the DEVIATIONS line are the record
 (ruling 209); orders stale + T1.14 re-buy → Next-up 1, PROGRESS.)
+
+- (JACK, J54) `gpu.submit(prefer="kaggle")` falls back to Colab on Kaggle's "Maximum batch GPU session count of 2 reached" — a capacity refusal, for a 6.5-h life; J54's order forbids lives on Colab. Proposal: a `kaggle_only=True` (or refuse-on-capacity) flag for `--pilot` kernels so a full seat waits instead of re-venuing. Caught by hand 10:16, PID killed.
 
 ## DONE (kept one day)
 

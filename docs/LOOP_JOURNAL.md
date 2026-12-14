@@ -5427,3 +5427,11 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - `32e337ee`: PRIORS §5 paragraph + table — SAC-AE / RAD / DrQ / DrQ-v2 / SimBa necessary settings vs `E2B-S`: ours has no shift augmentation, 1-step returns (DrQ-v2: n-step 3), learned α + K1 resets as E2, VecNormalize ≈ RSNorm. Said: if S falls, shift + n-step 3 are the first settings to add before any "needs a world model" verdict.
 - arXiv API returned nothing this slot; encoder/n-step details marked "not re-read".
 - Served: 3 (the encoder arm stated against its published recipe before it runs), 4 (the gap that could explain an S failure written down first).
+
+## 2026-12-14 10:30 · JACK · J54 (2)+(3): A's pilot on the fixed eye frozen; seed 4103 on Kaggle
+- J48 tended: all five B-mem chains (r208) RUNNING on Kaggle, no chain_failed flag; nothing read. J53's timing kernel still has no CPU seat.
+- `f8515b7c`: A's world `e2nb` (E2-B + J53's namebits eye, obs 1194) + `kernel --pilot SEED [--lr0] --e2`; tests ALL PASS, mutant (world left at s2) caught. Box smoke e2 58.7 s vs e2nb 64.9 s (1.11×) → ≈ 6.8 T4-h a life, 3 lives ≈ 20 h < order's 24 h line.
+- `a_pilot_e2.md` FROZEN: s2 pilot's shape and bar, seeds 4103/4104, twin lr-0 4103, 300k.
+- s4103 pushed `jack-ladder-1797243161` (QUEUED). Twin refused by Kaggle's 2-GPU-session cap (shared account's private notebook holds one) and `gpu.submit` silently re-venued it to Colab — killed my own 3-min process by PID (order: lives never on Colab). INBOX line for a kaggle-only flag.
+- Next: twin then 4104 when a GPU seat frees; watch for the Colab fallback.
+- Served: 3 (A is raced on the same eye B failed on, a seat earned by measurement), 6 (W50's expiring free hours put to work).
