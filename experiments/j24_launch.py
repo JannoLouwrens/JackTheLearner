@@ -135,6 +135,17 @@ VARIANTS = {
             "timing": Path("/data/jack-logs/e2c/timing_kernel.json"),
             "timing_cells": tuple((a, 973) for a in jc.E2CM_ONLY),
             "max_segments": 2},
+    # J55 DRAFT (prereg/k1_bounded_buffer.md, NOT frozen): K1B-W / F / R on seeds
+    # 3301-3303, one seed's three cells a unit, + the lr-0 twin (3301) its own unit, 1M.
+    # Timing (prereg item 4; the reservoir is a new shape): W / F / R on 3391 / 3392 /
+    # 3393 (no prereg seed), its OWN file. Cap 4: 1M at S10's 17.8 dec/s is ~15.6 h
+    # of a 3-cell kernel, which 3 segments hold only if none is cut short; the
+    # timing cell + the freeze set the final cap. Every job refuses until FROZEN.
+    "k1b": {"prereg": "docs/research/prereg/k1_bounded_buffer.md", "arms": jc.K1B_ONLY,
+            "out": Path("/data/jack-logs/k1b/chains"), "tag": "k1b",
+            "timing": Path("/data/jack-logs/k1b/timing_kernel.json"),
+            "timing_cells": (("K1B-W", 3391), ("K1B-F", 3392), ("K1B-R", 3393)),
+            "max_segments": 4},
     "r2": {"prereg": "experiments/forge/rounds/r2/spec.json", "arms": jc.R2_ONLY,
            "out": Path("/data/jack-logs/forge/r2/chains"), "tag": "r2",
            "timing": Path("/data/jack-logs/pilot_b20/timing_kernel.json")},
@@ -204,6 +215,15 @@ def e2b_pack() -> dict:
 
 
 E2B_T = 300_000   # prereg/e2b_why_blind.md "Seeds, size" (DRAFT)
+
+
+def k1b_pack() -> dict:
+    """{unit: [(arm, seed), ...]} — J55 k1b (DRAFT): seed 3301+i's W / F / R, a unit -> 3
+    units, then the lr-0 twin on 3301 alone (unit 4). T 1M (pilot_b2.K1B_T)."""
+    from experiments.pilot_b2 import K1B_SEEDS, K1B_TWIN_SEEDS
+    units = [[("K1B-W", s), ("K1B-F", s), ("K1B-R", s)] for s in K1B_SEEDS]
+    units += [[("K1B-W-lr0", s)] for s in K1B_TWIN_SEEDS]
+    return {i + 1: u for i, u in enumerate(units)}
 
 
 def e2c_pack() -> dict:
@@ -310,6 +330,10 @@ def set_variant(name: str) -> None:
         SEEDS = tuple(sorted(PACK))
     elif name == "e2c":
         PACK, RUN_T = e2c_pack(), E2B_T
+        SEEDS = tuple(sorted(PACK))
+    elif name == "k1b":
+        from experiments.pilot_b2 import K1B_T
+        PACK, RUN_T = k1b_pack(), K1B_T
         SEEDS = tuple(sorted(PACK))
     elif name == "memfloor":
         from experiments.pilot_b2 import MF_SEEDS, MF_T

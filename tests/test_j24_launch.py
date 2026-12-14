@@ -748,7 +748,8 @@ def test_segment_cap_is_per_variant_and_no_variant_moves_it_today():
     # narrowed to an exact map: every OTHER variant — every chain that has flown —
     # still sits at r1_run's 3, and a new key anywhere turns this red.
     MOVED = {"e2": 4, "stage2mem": 6,   # J48 12-09: B-mem units need 4-5 sessions (ruling 198)
-             "e2b": 2, "e2c": 2}       # J53 12-14: 300k pilots, one carry at most (never flown)
+             "e2b": 2, "e2c": 2,       # J53 12-14: 300k pilots, one carry at most (never flown)
+             "k1b": 4}                 # J55 12-14: 1M 3-cell units ~15.6 h (never flown)
     assert {k: v["max_segments"] for k, v in jl.VARIANTS.items()
             if "max_segments" in v} == MOVED, "only the named variants move the cap"
     A = "B20-bins16"
@@ -1236,6 +1237,45 @@ def test_s36_a_chain_whose_segment_died_says_failed_not_home():
             assert done == {1: "home"}, "the mutant is the 12-10 behaviour"
     finally:
         gpu.submit, gpu.build_job, rr.CHAIN_FAILED, rr.failed_cells = real
+        jl.set_variant("j24")
+
+
+def test_k1b_variant_packs_wfr_units_and_a_twin_and_refuses_the_draft():
+    """J55 (prereg/k1_bounded_buffer.md): --variant k1b = units 1-3 each seed
+    3301-3303's K1B-W / F / R, unit 4 the lr-0 twin on 3301 alone; 1M; cap 4; its
+    own folder and timing file; no job on the DRAFT commit 530e6b8c; the timing
+    kernel builds on seeds 3391-3393 with no prereg seed. Mutants: a timing cell
+    on race seed 3301 is refused; a pack with the twin on a sighted seed set
+    (twin arm missing) would leave the must-fail control unflown — caught."""
+    try:
+        jl.set_variant("k1b")
+        assert jl.PREREG == "docs/research/prereg/k1_bounded_buffer.md"
+        assert jl.TAG == "k1b" and jl.SEEDS == (1, 2, 3, 4) and jl.RUN_T == 1_000_000
+        assert jl.MAX_SEGS == 4 and jl.ARMS == jc.K1B_ONLY
+        assert jl.OUT == Path("/data/jack-logs/k1b/chains")
+        assert jl.TIMING_FILE == Path("/data/jack-logs/k1b/timing_kernel.json")
+        for u, sd in zip((1, 2, 3), (3301, 3302, 3303)):
+            assert jl.cells(u) == [("K1B-W", sd), ("K1B-F", sd), ("K1B-R", sd)], jl.cells(u)
+        assert jl.cells(4) == [("K1B-W-lr0", 3301)]
+        flat = [c for u in jl.SEEDS for c in jl.cells(u)]
+        assert {a for a, _ in flat} == set(jc.K1B_ONLY), "every arm flies, the twin included"
+        others = {str(v["out"]) for k, v in jl.VARIANTS.items() if k != "k1b"}
+        assert str(jl.OUT) not in others, "k1b writes its own folder"
+        others_t = {str(v["timing"]) for k, v in jl.VARIANTS.items() if k != "k1b"}
+        assert str(jl.TIMING_FILE) not in others_t, "k1b times into its own file"
+        assert refused(lambda: jl.job_body(1, "530e6b8c")), "no K1B job on the draft prereg"
+        assert jl.timing_cells() == [("K1B-W", 3391), ("K1B-F", 3392), ("K1B-R", 3393)]
+        ast.parse(jl.timing_body(HEAD))
+        assert "3391" in jl.timing_body(HEAD) and "3301" not in jl.timing_body(HEAD)
+        jl.TIMING_CELLS = (("K1B-R", 3301),)
+        assert refused(lambda: jl.timing_cells()), "mutant: timing on race seed 3301 taken"
+        real = jl.k1b_pack
+        jl.k1b_pack = lambda: {u: c for u, c in real().items() if u != 4}
+        jl.set_variant("k1b")
+        assert "K1B-W-lr0" not in {a for u in jl.SEEDS for a, _ in jl.cells(u)}, \
+            "mutant: a pack without the twin is visibly different"
+        jl.k1b_pack = real
+    finally:
         jl.set_variant("j24")
 
 
