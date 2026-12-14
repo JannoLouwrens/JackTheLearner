@@ -59,8 +59,15 @@ R2_ONLY = ("R2-BK1", "R2-BK1-lr0", "R2-P0", "R2-P2", "R2-P6", "R2-C5")
 # J49 E2 DRAFT (prereg/e2_unlabelled_eye.md, NOT frozen): S2-B and its blind
 # twin on row128/name paint (pilot_b2.PILOT_E2_ARMS); same MF carry path.
 E2_ONLY = ("E2-B", "E2-F-blind")
+# J55 DRAFT (prereg/k1_bounded_buffer.md, NOT frozen): S2-B + K1 with a bounded
+# replay (pilot_b2.PILOT_K1B_ARMS). The FIFO and the reservoir (its slots,
+# seen-count, fill and insertion rng) ride SB3's replay pickle in the carry;
+# the load checks the class, both bounds and seen == decisions
+# (tests/test_k1b_chain.py).
+K1B_ONLY = ("K1B-W", "K1B-F", "K1B-R", "K1B-W-lr0")
+K1B_KEYS = ("buffer_size", "replay_buffer", "reservoir_size")
 CARRIED_ARMS = (J24_ONLY + J24K1_ONLY + B20_ONLY + MF_ONLY + ER_ONLY + S2_ONLY + R2_ONLY
-                + E2_ONLY)
+                + E2_ONLY + K1B_ONLY)
 MF_FILE = "memfloor.pkl"
 ER_FILE = "racecount.json"
 ER_WINDOW = 50_000                # beside-table window (prereg "Beside")
@@ -288,10 +295,31 @@ def _learner_kw(c: dict) -> dict:
         kw["ent_coef"] = c["ent_coef"]
     for k in ("policy", "policy_kwargs", "use_sde", "optimizer", "critic",
               "param_resets", "batch_size", "tau", "learning_starts",
-              "life_reset_every"):
+              "life_reset_every") + K1B_KEYS:
         if k in c:
             kw[k] = c[k]
     return kw
+
+
+def _check_buffer(model, buf: dict, decisions: int, where) -> None:
+    """A loaded learner's replay is the arm's: class, FIFO bound, reservoir
+    bound, and every decision so far offered to the reservoir."""
+    rb = model.replay_buffer
+    want_cls = "FifoReservoirBuffer" if buf.get("replay_buffer") else "ReplayBuffer"
+    if type(rb).__name__ != want_cls:
+        raise rr.Refused(f"j24_chain: the carry at {where} holds a {type(rb).__name__}, "
+                         f"not the arm's {want_cls}")
+    if buf.get("buffer_size") is not None and int(rb.buffer_size) != int(buf["buffer_size"]):
+        raise rr.Refused(f"j24_chain: the carry at {where} has a {rb.buffer_size} FIFO, "
+                         f"not {buf['buffer_size']}")
+    if buf.get("replay_buffer"):
+        if int(rb.reservoir_size) != int(buf["reservoir_size"]) or \
+                int(rb.reservoir.buffer_size) != int(buf["reservoir_size"]):
+            raise rr.Refused(f"j24_chain: the carry at {where} has the wrong reservoir size")
+        if int(rb.n_seen) != int(decisions) or \
+                int(rb.res_filled) != min(int(decisions), int(rb.reservoir_size)):
+            raise rr.Refused(f"j24_chain: the carry at {where} lost its reservoir count "
+                             f"(seen {rb.n_seen}, filled {rb.res_filled}, decisions {decisions})")
 
 
 def run_cell_carried(arm: str, seed: int, T: int, *, carry_dir, resume_from=None,
@@ -318,6 +346,10 @@ def run_cell_carried(arm: str, seed: int, T: int, *, carry_dir, resume_from=None
     ent_coef = kw.pop("ent_coef", 0.1)
     param_resets = kw.pop("param_resets", None)
     c5 = {k: kw.pop(k) for k in ("batch_size", "tau", "learning_starts") if k in kw}
+    buf = {k: kw.pop(k, None) for k in K1B_KEYS}
+    if any(v is not None for v in buf.values()) and arm not in K1B_ONLY:
+        raise rr.Refused(f"j24_chain: {arm} carries a bounded replay but is not a K1B arm")
+    pb.assert_buffer_args(buf["replay_buffer"], buf["reservoir_size"])
     life_every = kw.pop("life_reset_every", None)
     if life_every is not None and param_resets is not None:
         raise rr.Refused("j24_chain: life_reset_every and param_resets are two reset arms")
@@ -341,7 +373,9 @@ def run_cell_carried(arm: str, seed: int, T: int, *, carry_dir, resume_from=None
     if src is None:
         venv.seed(seed)
         model = pb.make_b(venv, seed, T, lr, use_sde=True, gamma=c["gamma"],
-                          ent_coef=ent_coef, param_resets=param_resets, **c5)
+                          ent_coef=ent_coef, param_resets=param_resets, **c5,
+                          buffer_size=buf["buffer_size"],
+                          **pb._replay_kw(buf["replay_buffer"], buf["reservoir_size"], seed))
         tr, meta = [], dict(want, wall_s=0.0, cpu_s=0.0, segments=[])
         mst = _mf_fresh(world, seed) if mf else None
         est = _er_fresh(T) if er else None
@@ -355,6 +389,16 @@ def run_cell_carried(arm: str, seed: int, T: int, *, carry_dir, resume_from=None
         if (list(getattr(model, "param_resets", None) or []) != want_resets
                 or int(getattr(model, "reset_idx", 0)) != meta.get("param_resets_done", 0)):
             raise rr.Refused(f"j24_chain: the carry at {src} lost its reset schedule")
+        if arm in K1B_ONLY:
+            rb = model.replay_buffer
+            if "drop_seen" in plant:             # tests only: a carry that forgot its count
+                rb.n_seen = 0
+            if "fresh_reservoir" in plant:       # tests only: a carry that lost the reservoir
+                rb.reservoir.reset()
+                rb.reservoir.pos = 0
+                rb.reservoir.observations[:] = 0
+                rb.reservoir.rewards[:] = 0
+            _check_buffer(model, buf, meta["decisions"], src)
         mst = None
         if mf:
             import pickle
@@ -460,6 +504,14 @@ def run_cell_carried(arm: str, seed: int, T: int, *, carry_dir, resume_from=None
     rec["segments"] = segs
     if arm in R2_ONLY:                   # as run_pilot_cell adds it
         rec["terminal_obs"] = c.get("terminal_obs")
+    if arm in K1B_ONLY:                  # as run_b + run_pilot_cell add them
+        rec["terminal_obs"] = c.get("terminal_obs")
+        if buf["buffer_size"] is not None:
+            rec["buffer_size"] = int(buf["buffer_size"])
+        if buf["replay_buffer"] is not None:
+            rec["replay_buffer"] = buf["replay_buffer"]
+            rec["reservoir_size"] = int(buf["reservoir_size"])
+            rec["reservoir_seen"] = int(model.replay_buffer.n_seen)
     if mf:
         rec["eye_blackout"] = c["eye_blackout"]
         rec["memfloor"] = _mf_record(mst, int(T))

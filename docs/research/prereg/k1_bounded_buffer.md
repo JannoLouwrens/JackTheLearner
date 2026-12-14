@@ -108,7 +108,15 @@ Per seed s, r_X(s) = score(K1-X, s) / score(K1-W, s).
    transitions the reservoir's index histogram is uniform over [0, N)
    (χ² p > 0.01 over seeds) and a FIFO-only mutant (recent-biased) is caught;
    sbx learns 2k decisions finite through it.
-3. Arms `PILOT_K1B_ARMS` (K1-W, K1-F, K1-R, K1-W-lr0) as a SEPARATE dict,
+3. ~~Arms + chain carry~~ BUILT 12-14 (`9025b70b` arms; carry: `j24_chain`
+   K1B_ONLY forwards the three keys to `make_b`, the reservoir rides SB3's
+   replay pickle, the load refuses a wrong class / bound / seen-count).
+   `tests/test_k1b_chain.py` ALL PASS (jack-std, smoke seed 951, FIFO 200 +
+   reservoir 150, K1 resets 160/300/420): K1B-R and K1B-F cut twice == unbroken
+   (lives, trace, actor weights, seen 576); emptied reservoir differs; zeroed
+   seen refused; R carry read as F refused; mutant (carried path drops the
+   keys) caught. The carried record adds eye_blackout + memfloor as every
+   S2-B cell's does. As drafted: arms `PILOT_K1B_ARMS` (K1-W, K1-F, K1-R, K1-W-lr0) as a SEPARATE dict,
    S2-B byte-identical; chain carry must save and restore BOTH stores and the
    reservoir's seen-count + rng (cut == whole test, `j24_chain` shape).
 4. Timing cell (ruling 99; the reservoir is a new shape): one < 1 kernel-h
