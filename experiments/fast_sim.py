@@ -170,6 +170,14 @@ def _row_vision(self) -> np.ndarray:
         for k in np.flatnonzero((~miss) & (gid == self.panel_gid)):
             amp = min(1.0, 2.5 / max(float(dist[k]), 1e-6))
             t[k] = 0.5 + amp * (float(self._rng.uniform()) - 0.5)
+    if self.__dict__.get("_namebits") is not None:
+        # J53 (eye fix): [distance, NAMEBITS 0/1 hashed-name bits] per ray, all
+        # zero on a miss. Panel draws above are still taken (and thrown away).
+        out = np.zeros((n, 1 + NAMEBITS), dtype=np.float32)
+        out[:, 0] = d
+        hit = np.flatnonzero(~miss)
+        out[hit, 1:] = self._namebits[gid[hit]]
+        return out.reshape(-1)
     if self.__dict__.get("_paint_kind"):
         # J24 (0): [distance, K 0/1 kind channels] per ray. `_kind_of` is set
         # by set_kind_table; a look before that raises (unknown is not zero).
@@ -268,6 +276,33 @@ def name_texture(w) -> np.ndarray:
 def apply_name_paint(w) -> None:
     """Re-key this W0's texture table on geom names (any eye)."""
     w._tex = name_texture(w)
+
+
+# ── J53 (eye fix): paint="namebits" (row eye only). E2's name paint gives each
+# geom ONE scalar in [0.1, 0.9] — floor food obj0 0.784 sits between wall0
+# 0.763 and stair0 0.808, and a probe could not find the food (e2_diagnosis.md).
+# Here each ray reads [distance, NAMEBITS bits]; the bits are a hash of the
+# geom's NAME (unnamed geoms: of "#<id>"), the same in every world. No kind is
+# handed over: food, wall and water are just different looks he must learn.
+NAMEBITS = 8
+
+
+def name_bits(w) -> np.ndarray:
+    import hashlib
+    import mujoco
+    m = w.model
+    out = np.zeros((m.ngeom, NAMEBITS), dtype=np.float32)
+    for g in range(m.ngeom):
+        name = mujoco.mj_id2name(m, mujoco.mjtObj.mjOBJ_GEOM, g) or f"#{g}"
+        h = hashlib.sha256(name.encode()).digest()[0]
+        out[g] = [(h >> b) & 1 for b in range(NAMEBITS)]
+    return out
+
+
+def apply_namebits_paint(w) -> None:
+    """Row eye: each ray's look becomes NAMEBITS hashed-name bits (before any look)."""
+    w._tex = name_texture(w)
+    w._namebits = name_bits(w)
 
 
 # ── J24 (1): eye="bins16" — closeness bins per kind, from the kind-painted

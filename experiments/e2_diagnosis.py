@@ -49,7 +49,12 @@ def _bearing_bin(u) -> int:
 def collect(world: str, n: int, seed: int = SEED):
     from experiments.brain_a import in_world as iw
     from experiments.jack_env import SENSES
-    env = iw.make(seed, world=world)
+    if world == "e2nb":                  # J53 eye fix: E2-B with paint "namebits", built as iw builds e2
+        from experiments.pilot_b2 import PILOT_RULE, pilot_world
+        env = pilot_world("E2NB-B", PILOT_RULE["food_floor_only"], PILOT_RULE["eye_frame"],
+                          PILOT_RULE["motor_frame"], PILOT_RULE["native_substep"])(seed)
+    else:
+        env = iw.make(seed, world=world)
     u = env.unwrapped
     env.action_space.seed(seed)
     o, _ = env.reset(seed=seed)
@@ -206,10 +211,13 @@ def main(argv) -> int:
     if len(argv) > 1 and argv[1] == "conv":
         os.makedirs(OUT, exist_ok=True)
         return main_conv(int(argv[2]) if len(argv) > 2 else N_PROBE)
+    worlds, name = ("e2", "s2"), "e2_diagnosis.json"
+    if len(argv) > 1 and argv[1] == "namebits":     # J53 eye fix: the fixed eye beside bins16
+        worlds, name, argv = ("e2nb", "s2"), "e2_diagnosis_namebits.json", argv[1:]
     n = int(argv[1]) if len(argv) > 1 else N_PROBE
     os.makedirs(OUT, exist_ok=True)
     res = {"seed": SEED, "n_probe": n, "n_stats": N_STATS, "bins": BINS, "worlds": {}}
-    for world in ("e2", "s2"):
+    for world in worlds:
         t0 = time.process_time()
         X, Y, vw, deaths = collect(world, n)
         r = {"obs_width": int(X.shape[1]), "vision_width": vw, "deaths": deaths,
@@ -219,8 +227,8 @@ def main(argv) -> int:
         res["worlds"][world] = r
         print(world, json.dumps({k: r[k] for k in ("obs_width", "vision_width", "deaths", "cpu_s",
                                                   "probe_vision_only")}), flush=True)
-    json.dump(res, open(os.path.join(OUT, "e2_diagnosis.json"), "w"), indent=1)
-    print("WROTE", os.path.join(OUT, "e2_diagnosis.json"))
+    json.dump(res, open(os.path.join(OUT, name), "w"), indent=1)
+    print("WROTE", os.path.join(OUT, name))
     return 0
 
 

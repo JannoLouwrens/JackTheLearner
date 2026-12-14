@@ -300,6 +300,10 @@ experiments/tests/test_jack_env_options.py). Ours beside theirs:
                          obj1, walls, water look the same in every world;
                          no kind channel. Vision width as the geom paint's.
                          Proof: experiments/tests/test_jack_env_name_paint.py.
+                         "namebits" (J53 eye fix; row128 only): each ray
+                         reads [distance, 8 bits hashed from the hit geom's
+                         NAME] (fast_sim.name_bits), zero on a miss; no kind.
+                         Vision 128 x 9 = 1152 wide.
   eye_blackout=None     J34, ruling 144 (prereg/stage2_a_vs_b.md "The form").
                          None = today: nothing drawn, nothing touched.
                          (rho, (D, ...)): eye="bins16" only. At each step a
@@ -452,7 +456,7 @@ REWARDS = ("homeo-dr", "dr100-eat", "dr100-eat-pos")
 TERMINAL_OBS = ("reborn", "dying")
 INTEGRATORS = ("shipped", "implicitfast")  # J6(4); shipped = RK4
 EYES = ("rays16", "row128", "bins16")       # J12 (1); rays16 = today's eye
-PAINTS = ("geom", "kind", "name")           # J24 (0), ruling 111; J49 name; geom = today
+PAINTS = ("geom", "kind", "name", "namebits")           # J24 (0), ruling 111; J49 name; geom = today
 EYE_FRAMES = ("world", "body")              # J12 (0), ruling 38; world = today
 MOTOR_FRAMES = ("world", "body")            # J12 (2); world = today
 FLOOR_FOODS = ("obj0", "obj1")
@@ -602,6 +606,8 @@ class JackEnv(gym.Env):
             raise ValueError(f"paint must be one of {PAINTS}, got {paint!r}")
         if paint == "kind" and eye == "rays16":
             raise ValueError("paint='kind' needs eye='row128' or 'bins16'")
+        if paint == "namebits" and eye != "row128":
+            raise ValueError("paint='namebits' needs eye='row128'")
         if eye == "bins16" and paint != "kind":
             raise ValueError("eye='bins16' is computed from the kind paint: "
                              "pass paint='kind'")
@@ -726,6 +732,10 @@ class JackEnv(gym.Env):
             # J49 (E2): texture keyed on geom name, any eye; before any look
             from experiments.fast_sim import apply_name_paint
             apply_name_paint(self.w)
+        if self.paint == "namebits":
+            # J53 eye fix: hashed-name bits per ray (row eye), before any look
+            from experiments.fast_sim import apply_namebits_paint
+            apply_namebits_paint(self.w)
         if self.eye_frame == "body":
             from experiments.fast_sim import apply_body_frame_eye
             apply_body_frame_eye(self.w)

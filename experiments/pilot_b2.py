@@ -683,6 +683,9 @@ PILOT_E2_ARMS = {"E2-" + a[3:]: {**{k: v for k, v in PILOT_S2_ARMS[a].items()
                                  "eye": "row128", "paint": "name"}
                  for a in ("S2-B", "S2-F-blind")}
 
+# J53 eye fix (separate dict; E2's untouched): E2-B with paint "namebits".
+PILOT_E2NB_ARMS = {"E2NB-B": {**PILOT_E2_ARMS["E2-B"], "paint": "namebits"}}
+
 # ---- J43 forge r2 DRAFT (experiments/forge/drafts/r2_spec.json, NOT frozen) --
 # Rung S: J32's sighted cell (B20-bins16: bins16 eye, kind paint, ent_coef auto,
 # terminal_obs "dying"; ruling 171) cut to 300k, with K1's resets 50k..250k as
@@ -721,7 +724,7 @@ def r2_cells() -> list:
 def arm_cfg(arm: str) -> dict:
     for d in (PILOT_ARMS, E2C_ARMS, E2C_AUTO_ARMS, J17_ARMS, J17_HUNT_ARMS, J24_ARMS,
               J24K1_ARMS, PILOT_B20_ARMS, PILOT_MF_ARMS, PILOT_ER_ARMS,
-              PILOT_S2_ARMS, PILOT_R2_ARMS, PILOT_E2_ARMS):
+              PILOT_S2_ARMS, PILOT_R2_ARMS, PILOT_E2_ARMS, PILOT_E2NB_ARMS):
         if arm in d:
             return d[arm]
     raise KeyError(arm)
