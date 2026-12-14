@@ -68,6 +68,13 @@ between the order and the draft. Without NB, an S win cannot tell "the eye was t
   ran at 26.0 dec/s a cell. If 4 cells run at ≥ 10 dec/s, 300k ≈ 8.3 h a kernel, under one
   session's cap. Below 10 dec/s → `max_segments` 2 with a carry, stated before launch.
 - At most 2 seats at once (order); the third seed waits for a seat.
+- **Pre-freeze cost probe 12-14 17:42 (box, NOT the timing cell; `experiments/e2b_cost_probe.py`,
+  seed 974, ONE pinned core, 1024 post-warmup decisions):** E2B-NB **10.19 dec/s**; E2B-S had not
+  finished 2048 decisions in ~780 s → **S < 2.6 dec/s, ≥ 3.9 × NB's cost** (unpinned, the box's
+  20k S cell ran > 43.9 min on 2.75 cores vs E2-B's 10.5 min, and was killed). If Kaggle's cores
+  match, an S cell needs ≥ 32 h for 300k: `max_segments` 2 cannot hold it, and a unit is priced
+  by its S cell, not by NB/Z/N. The timing cell decides; this only says it must time S pinned
+  beside the others (four cells on nproc 4) and that the freeze must name max_segments from it.
 
 ## The bar (written before any seed)
 

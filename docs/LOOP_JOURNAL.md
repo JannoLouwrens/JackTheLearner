@@ -5531,3 +5531,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - `4103391c` `experiments/e2b_read.py`: eats > 2×Z / harms < 0.5×Z on ≥ 2/3, refusals by name, e2c's "H credited only if HY does not eat", FROZEN-only, once. Planted test ALL PASS incl. the export→load→judge seam; 3 mutants caught; real preregs DRAFT → REFUSED.
 - Box estimate: E2-B 20k cell 631 s on box; E2B-S (conv) still running.
 - Served: 4 (a test that could have failed must also be able to be read), 5 (the loop's last step built before the runs land).
+
+## 2026-12-14 17:45 · JACK · J53: the conv arm costs ≥ 4× — e2b's two-segment plan cannot hold it
+- Seats 17:23: 5/5 Kaggle CPU B-mem chains alive; GPU s4103 and T1.14 both still QUEUED. No seat.
+- My own detached box estimate's E2B-S cell was at 2.75 cores / 1.2 GB on a customer box (load 3.4) after 43.9 min, unfinished (E2-B's took 10.5) → killed by PID (418664/418666/418670), noted in `walls.txt`. Z/N/NB serial steps never ran.
+- `e9dceb1a` `experiments/e2b_cost_probe.py`: one pinned core, 1024 post-warmup decisions. E2B-NB 10.19 dec/s; E2B-S < 2.6 dec/s (not done with 2048 in ~780 s). At 300k an S cell is ≥ 32 h → `max_segments` 2 (set in j24_launch) would cut it. Written into the draft prereg; the Kaggle timing cell decides, pricing by S.
+- Found: `_single_thread` does not bound JAX unless JACK_PIN_CPU is set — the box estimate script left it unset (my lane's slip).
+- Served: 4 (a run plan that would have been cut mid-cell is caught before freeze), 6 (box load given back to customers).
