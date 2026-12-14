@@ -265,10 +265,27 @@ def _life_dumps(obj) -> bytes:
     return buf.getvalue()
 
 
+def reregister_respawn(world) -> list:
+    """jack_env._add_extra_foods registers the extra floor foods (obj2...) in the
+    MODULE dict drives.RESPAWN_S, which a pickle does not carry. A carry loaded in
+    a fresh process (a chain's next segment) therefore lacked them and the native
+    rebuild died with KeyError 'obj2' (J48 B-mem units 1-3, 12-10). Re-add them
+    from the loaded world's own drive layer, exactly as _add_extra_foods does
+    (setdefault: never overrides a registered name). Returns the names added."""
+    from experiments import drives
+    added = []
+    for name in getattr(getattr(world, "drives", None), "_food", {}) or {}:
+        if name not in drives.RESPAWN_S:
+            drives.RESPAWN_S[name] = drives.RESPAWN_FLOORFOOD_S
+            added.append(name)
+    return added
+
+
 def _life_loads(blob: bytes, native: bool):
     import pickle
     w = carried_lives_cls().__new__(carried_lives_cls())
     w.__dict__.update(pickle.loads(blob))
+    reregister_respawn(w.unwrapped.w)
     if native:                      # the C twins, rebuilt on the LOADED world
         from experiments.native_substep import apply_native_substep
         apply_native_substep(w.unwrapped.w)
