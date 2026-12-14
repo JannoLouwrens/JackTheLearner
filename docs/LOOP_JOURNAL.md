@@ -5518,3 +5518,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Found: first planted run FAILED honestly — 576 smoke decisions eat 0 meals, so the lift table is never read and identity said nothing about it. Test-only pre-imprint (both paths) → H identity + planted differ ALL PASS, HY identity ALL PASS. HY's yoke rng still unexercised (said in the test).
 - Found: `test_j24_launch` red since `e7143fc9` (e2b's max_segments unnamed in its exact map); named e2b + e2c → ALL PASS.
 - Served: 4 (a carry test that could not fail was made able to), 3 (a challenger eye gets its race without delaying e2b), 2 (he learns what food looks like by eating).
+
+## 2026-12-14 16:40 · JACK · J53/J54: no seat; e2b box speed estimate launched
+- Seats: 5/5 Kaggle CPU B-mem chains alive; J54 s4103 GPU kernel still QUEUED (since 10:12Z, 6.5 h). Pulled metadata for T1.14 / timing cell / s4103: identical (T4, internet on) — the 07:10 cell ran at once, so the hold is Kaggle-side, not our spec. `kernels status` then 429.
+- Detached box estimate for J53's e2b: one 20k-decision cell each of E2-B (E2's arm, known 26.0 dec/s on Kaggle) and E2B-Z/N/NB/S, seed 972, nice 19, ≤ 2 workers → `/data/jack-logs/e2b/box_ratio/walls.txt`. It is a ratio guess, NOT the prereg's timing cell; it can only pre-say whether `max_segments` 2 is needed.
+- Found: `j24_launch cell` refuses T not a multiple of its 20k chunk (first launch at 3k died in 1 s, kept in `fail_T3000/`).
+- Served: 6 (box work while every free seat is held), 3 weakly. Thin slot — nothing measured yet.
