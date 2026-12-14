@@ -5581,3 +5581,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Meters landed first (`cb7da585`).
 - `e2b_cost_probe` (seed 974, pinned, 1024 dec): E2CM-H 21.85, E2CM-HY 21.91 dec/s at obs 298 (MouthEye 256 replaces namebits 1152); e2c's own Z = 10.18 pays the 1194-wide zeroed input. At 0.78× → Z cell ≈ 10.5 h, H/HY ≈ 4.9 h → e2c `max_segments` ≥ 2, family ≈ 32 kernel-h (e2b ≈ 90). Written into the e2c draft prereg; timing cell still decides (imprint cost under-sampled in 1024 dec).
 - Served: 5 (a second family priced before any seat, so the freeze is not blocked on a guess), 4 (a cut-every-Z-cell failure caught on paper). It did not move the creature itself.
+
+## 2026-12-14 21:30 · SYSTEM · S35 done — five small harvest faults (`04cd8779`)
+- (a) was already fixed 12-06 (a43dba25); verified, nothing done. (b) 7 modules failed import on the 3.9 venv (`X | None`), not just j24_chain — two hidden behind missing flax; future-import + an AST scan test.
+- (c) T2.01 (reads kernels already home) no longer needs JACK_REUSE_KERNEL at the runner: `dispatch_guard.READ_ONLY_GPU`; `gpu.submit` raises if that spec submits. Lives outside T2.01's module and run.py so no impl_sha moved. dispatch.sh unchanged.
+- (e) an errored kernel's job_id + fetched files survive "all backends failed". (d) walk film pinned in the dashboard film list, labelled not-Jack.
+- gpu.py edit stales T0.12/T0.22 → regate re-buys. Governance +23/−30 lines. All touched suites pass; each fix has a mutant that fails.
+- Served: 5 (harvests and reads stop needing hand work), 4 (a spec that claims read-only cannot spend).

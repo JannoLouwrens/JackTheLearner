@@ -260,7 +260,10 @@ kernel returns its files (test with a planted errored job).
 branches: any of these > 1 slot → leave it, say so.
 serves: cheaper, truer slots · philosophy 4, 5.
 **done when:** each is fixed with a test or declined with a reason.
-state: 12-09 12:35 (DIRECTOR) opened; untouched (the stop). (e) added 12-14.
+state: 12-14 21:30 (SYSTEM) DONE `04cd8779`. (a) already fixed a43dba25 (verified). (b) 7 modules
+import on 3.9 (5 named + ofn_critic/split_critic), AST test. (c) `dispatch_guard.READ_ONLY_GPU`
+= {T2.01}; gpu.submit refuses a submit from it. Only the runner path — `dispatch.sh`'s own
+pre-flight still wants hours. (d) pinned walk film. (e) kept. Each: planted test + mutant.
 
 ## INBOX — one line each, workers add, the Director empties
 (emptied 2026-12-14 06:41 — ruling 208 kept, units 1/2 → ruling 209, J48;
