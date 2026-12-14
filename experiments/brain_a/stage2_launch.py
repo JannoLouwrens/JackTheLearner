@@ -6,10 +6,12 @@ look 2 = 3011–3021), T 1M a life, carried over TWO Kaggle sessions of 500k dec
 (`overrides(ckpt_every=..., resume_from=...)`; the checkpoint carries the replay, J14 (d)).
 
 Every race job is refused until the prereg AT THE PIN carries a line beginning
-`**STATUS-A: FROZEN` (mirrors `STATUS-BMEM`, j24_launch). Nothing here submits yet:
-the cross-session carry (segment 0's checkpoint mounted as segment 1's input) is
-box-tested only (`in_world resume-test`) and not built as a chain — `launch()` refuses
-by name after the guard, so a stamped prereg cannot fly an unbuilt chain either.
+`**STATUS-A: FROZEN` (mirrors `STATUS-BMEM`, j24_launch) AND names the eye on a line
+`**A-EYE: <world>` (no default eye). Built 12-14: the segment job (`segment_job`, its kernel
+body `segment_kernel_body`) — run to the boundary, pack a read-only-mountable carry, end
+COMPLETE with a receipt; box-tested from a read-only moved carry by
+`tests/test_stage2_chain_a_box.py`. NOT built: the chain loop (submit seg 0, wait, harvest
+the receipt, submit seg 1 with the source) — `launch()` still refuses by name after the guard.
 """
 from __future__ import annotations
 
@@ -26,6 +28,7 @@ T = 1_000_000
 SEG_T = 500_000                           # two sessions a life (sheet (e): 5.9–10.1 h each)
 N_SEGS = T // SEG_T
 TIMING_SEEDS = (0, 4101, 4102, 4201, 4202)   # never race seeds
+SEG_DEADLINE_S = 11 * 3600                # the runner's cut inside Kaggle's 12-h session (install ~10 min)
 
 
 class Refused(RuntimeError):
@@ -55,19 +58,45 @@ def guard(seed: int, text: bytes | None) -> None:
                       f"{PREREG} at the pin; refusing race seed {seed}")
 
 
-def segment_overrides(seed: int, segment: int, resume_from: str | None = None) -> list:
-    """sheeprl overrides for one 500k session of one life (segment 0 or 1)."""
+EYE_TAG = "**A-EYE:"
+
+
+def prereg_eye(text: bytes | None) -> str:
+    """The eye A's race runs on, as the prereg NAMES it: the first line starting `**A-EYE:` whose next
+    token is one of in_world's stage-2 worlds (s2, e2, e2nb). There is no default — J50's order: "the
+    eye is a parameter the frozen prereg names, never a default". Absent or unknown -> Refused."""
+    from experiments.brain_a.in_world import WORLDS
+    for line in (text or b"").decode(errors="replace").splitlines():
+        if line.startswith(EYE_TAG):
+            tok = line[len(EYE_TAG):].strip().strip("*").split()
+            eye = tok[0].strip("`*.,;") if tok else ""
+            if eye not in WORLDS or eye == "pilot":
+                raise Refused(f"stage2_launch: `{EYE_TAG}` names {eye!r}, not one of A's stage-2 worlds "
+                              f"{tuple(w for w in WORLDS if w != 'pilot')}")
+            return eye
+    raise Refused(f"stage2_launch: the prereg names no eye (no `{EYE_TAG} <world>` line) — A has no default eye")
+
+
+def segment_overrides(seed: int, segment: int, eye: str, resume_from: str | None = None,
+                      seg_t: int = SEG_T, total: int = T) -> list:
+    """sheeprl overrides for one session of one life. Segment g runs to (g+1)·seg_t decisions
+    (sheeprl's resume pops `total_steps` from the saved config, so each session's own total holds);
+    the replay is sized for the whole life (`total`) so it never wraps across a cut. Before 12-14 this
+    passed total=T to EVERY segment, so segment 0 would have run the whole 1M in one session."""
     from experiments.brain_a.in_world import overrides
-    if segment not in range(N_SEGS):
-        raise Refused(f"stage2_launch: segment {segment} outside 0..{N_SEGS - 1}")
+    n_segs = total // seg_t
+    if segment not in range(n_segs):
+        raise Refused(f"stage2_launch: segment {segment} outside 0..{n_segs - 1}")
     if segment > 0 and not resume_from:
         raise Refused("stage2_launch: a carried segment needs the previous segment's checkpoint")
-    return overrides(total=T, seed=seed, preset="a2off", world="s2", motor="body",
-                     ckpt_every=SEG_T, buffer_size=T,
+    if not eye or eye == "pilot":
+        raise Refused("stage2_launch: the eye must be named by the prereg (prereg_eye), never defaulted")
+    return overrides(total=(segment + 1) * seg_t, seed=seed, preset="a2off", world=eye, motor="body",
+                     ckpt_every=seg_t, buffer_size=total,
                      resume_from=resume_from if segment else None)
 
 
-def carry_source(seed: int, segment: int, prev: dict | None) -> tuple:
+def carry_source(seed: int, segment: int, prev: dict | None, seg_t: int = SEG_T) -> tuple:
     """Segment `segment`'s Kaggle source and resume path, from the PREVIOUS segment's receipt
     `prev` = {"seed", "segment", "kernel": "<user>/<slug>", "status", "ckpt": "<file name>",
     "ckpt_step"}. Returns (kernel_sources, resume_from); segment 0 -> (None, None).
@@ -92,11 +121,131 @@ def carry_source(seed: int, segment: int, prev: dict | None) -> tuple:
     if str(prev.get("status", "")).lower() != "complete":
         raise Refused(f"stage2_launch: source kernel {prev.get('kernel')} ended status="
                       f"{prev.get('status')} — Kaggle mounts only a COMPLETE kernel as a source")
-    if prev.get("ckpt_step") != segment * SEG_T or not prev.get("ckpt"):
+    if prev.get("ckpt_step") != segment * seg_t or not prev.get("ckpt"):
         raise Refused(f"stage2_launch: source checkpoint at step {prev.get('ckpt_step')}, not the "
-                      f"segment boundary {segment * SEG_T} — a cut segment is not a carry")
+                      f"segment boundary {segment * seg_t} — a cut segment is not a carry")
     slug = str(prev["kernel"]).split("/")[-1]
-    return [prev["kernel"]], f"/kaggle/input/{slug}/{prev['ckpt']}"
+    return [prev["kernel"]], f"/kaggle/input/{slug}/{carry_name(seed, segment - 1)}/checkpoint/{prev['ckpt']}"
+
+
+# ---- the segment job body (J50 (3) second half, 12-14) ------------------------------------------------
+# A carry is the three things sheeprl's resume reads, in the layout it reads them from:
+#   carry_s<seed>_g<segment>/config.yaml                                   (fs.run_config: parent(ckpt, 2))
+#   carry_s<seed>_g<segment>/checkpoint/ckpt_<step>_0.ckpt
+#   carry_s<seed>_g<segment>/checkpoint_buffers/ckpt_<step>_buffer_rank_0.pt   (BufferFiles' fallback)
+# It is copied out of sheeprl's timestamped log tree so the next session can mount it read-only.
+
+def carry_name(seed: int, segment: int) -> str:
+    return f"carry_s{int(seed)}_g{int(segment)}"
+
+
+def life_name(seed: int) -> str:
+    # ONE name for every segment of a life: a resume merges the SAVED config over the new one
+    # (sheeprl cli.resume_from_checkpoint), so log_root and life_log are seg 0's on every segment.
+    return f"a_race_s{int(seed)}"
+
+
+def pack_carry(logdirs, dest: str, seed: int, segment: int, want_step: int) -> dict:
+    """Copy the checkpoint at `want_step` (and its replay and config) into dest/carry_name(). Refuses
+    a checkpoint not AT the boundary or one without its replay: a cut life is not a carried life."""
+    import os
+    import shutil
+    from experiments.brain_a.in_world import last_checkpoint
+    found = [c for c in (last_checkpoint(d) for d in logdirs if d and os.path.isdir(d)) if c]
+    if not found:
+        raise Refused(f"stage2_launch: no checkpoint under {list(logdirs)}")
+    step, ckpt, buf = max(found)
+    if step != want_step:
+        raise Refused(f"stage2_launch: last checkpoint at step {step}, not the boundary {want_step}")
+    if not buf:
+        raise Refused(f"stage2_launch: checkpoint {ckpt} carries no replay file")
+    cfg = os.path.join(os.path.dirname(os.path.dirname(ckpt)), "config.yaml")
+    if not os.path.isfile(cfg):
+        raise Refused(f"stage2_launch: no config.yaml beside {ckpt}")
+    root = os.path.join(dest, carry_name(seed, segment))
+    shutil.rmtree(root, ignore_errors=True)
+    for sub, src in (("", cfg), ("checkpoint", ckpt), ("checkpoint_buffers", buf)):
+        os.makedirs(os.path.join(root, sub), exist_ok=True)
+        shutil.copy2(src, os.path.join(root, sub, os.path.basename(src)))
+    return {"seed": seed, "segment": segment, "ckpt": os.path.basename(ckpt), "ckpt_step": step,
+            "carry": carry_name(seed, segment),
+            "bytes": sum(os.path.getsize(os.path.join(d, f)) for d, _x, fs in os.walk(root) for f in fs)}
+
+
+def resolve_carry(expected: str, root: str = "/kaggle/input") -> str:
+    """Where the previous carry's checkpoint is actually mounted: `expected` if it is a file, else the
+    ONE file under `root` with the same carry dir + checkpoint name (Kaggle has mounted sources deeper
+    than /kaggle/input/<slug>, J10 11-19). Else raises with what IS mounted — never a fresh start."""
+    import os
+    if os.path.isfile(expected):
+        return expected
+    parts = expected.rstrip("/").split("/")
+    carry, ckpt = parts[-3], parts[-1]
+    hits, seen = [], []
+    for d, _x, files in os.walk(root):
+        seen.append(d)
+        if ckpt in files and os.path.basename(d) == "checkpoint" and os.path.basename(os.path.dirname(d)) == carry:
+            hits.append(os.path.join(d, ckpt))
+    if len(hits) != 1:
+        raise FileNotFoundError(f"carry {carry}/{ckpt}: {len(hits)} candidates {hits}; dirs seen {seen[:40]}")
+    return hits[0]
+
+
+def segment_job(work: str, seed: int, segment: int, eye: str, resume_from: str | None = None,
+                seg_t: int = SEG_T, total: int = T, run_fn=None, **run_kw) -> dict:
+    """One session of one life: run to the boundary, pack the carry, return the receipt. NEVER raises
+    (the kernel must end COMPLETE once its checkpoint is written, else Kaggle refuses it as the next
+    segment's source — J48 12-09). `ok` is True only if rc == 0, uncut, and the carry is packed."""
+    import os
+    import traceback
+    rec = {"seed": seed, "segment": segment, "eye": eye, "seg_t": seg_t, "total": total,
+           "resume_from": resume_from, "ok": False}
+    try:
+        from experiments.brain_a import in_world
+        run_fn = run_fn or in_world.run
+        if segment and resume_from:
+            resume_from = resolve_carry(resume_from, run_kw.pop("input_root", "/kaggle/input"))
+            rec["resume_resolved"] = resume_from
+        run_kw.pop("input_root", None)
+        segment_overrides(seed, segment, eye, resume_from, seg_t, total)   # refuses before any run
+        name = life_name(seed)
+        r = run_fn(work, total=(segment + 1) * seg_t, seed=seed, ckpt_every=seg_t, buffer_size=total,
+                   resume_from=resume_from if segment else None, name=name, preset="a2off", world=eye,
+                   life_log=os.path.join(work, "lives_" + name), **run_kw)
+        rec.update({k: r.get(k) for k in ("rc", "cut", "wall_s", "last_step", "log_tail")})
+        rec["run_record"] = os.path.join(work, name + ".json")
+        logdirs = [r.get("logdir"), os.path.join(work, "logs_" + name)]
+        rec.update(pack_carry(logdirs, work, seed, segment, (segment + 1) * seg_t))
+        rec["ok"] = rec.get("rc") == 0 and not rec.get("cut")
+    except BaseException as e:   # noqa: BLE001 — the receipt IS the error report
+        rec["error"] = repr(e)[:500]
+        rec["traceback"] = traceback.format_exc()[-2000:]
+    return rec
+
+
+def receipt_name(seed: int, segment: int) -> str:
+    return f"receipt_s{int(seed)}_g{int(segment)}.json"
+
+
+_SEG_TAIL = r'''
+from experiments.brain_a.stage2_launch import segment_job, receipt_name, SEG_DEADLINE_S
+_rec = segment_job(WORK, __SEED__, __SEGMENT__, __EYE__, __RESUME__, device="cuda",
+                   deadline_s=SEG_DEADLINE_S)
+json.dump(_rec, open(os.path.join(WORK, receipt_name(__SEED__, __SEGMENT__)), "w"), default=str, indent=1)
+print("SEGMENT " + json.dumps({k: _rec.get(k) for k in ("seed", "segment", "ok", "rc", "cut", "ckpt_step", "error")},
+      default=str), flush=True)
+print("DONE", flush=True)
+'''
+
+
+def segment_kernel_body(seed: int, segment: int, eye: str, resume_from: str | None) -> str:
+    """in_world.kernel_body()'s tested preamble, byte-equal up to its tail, + one segment of one life."""
+    from experiments.brain_a.in_world import kernel_body, _KERNEL_TAIL
+    segment_overrides(seed, segment, eye, resume_from)          # refuses a bad shape before any text
+    flat = kernel_body("flat")
+    tail = (_SEG_TAIL.replace("__SEED__", str(int(seed))).replace("__SEGMENT__", str(int(segment)))
+            .replace("__EYE__", repr(eye)).replace("__RESUME__", repr(resume_from)))
+    return flat[: flat.index(_KERNEL_TAIL)] + tail
 
 
 def plan(look: int = 1) -> list:
@@ -105,9 +254,11 @@ def plan(look: int = 1) -> list:
 
 
 def launch(seed: int, pin: str, text: bytes | None = None) -> dict:
-    guard(seed, prereg_at(pin) if text is None else text)
-    raise Refused("stage2_launch: the cross-session carry chain is not built yet "
-                  "(J50 (3) second half) — nothing submitted")
+    text = prereg_at(pin) if text is None else text
+    guard(seed, text)
+    prereg_eye(text)
+    raise Refused("stage2_launch: the segment job is built (12-14) but the chain loop that submits "
+                  "and harvests it is not yet — nothing submitted")
 
 
 def main(argv) -> int:

@@ -19,7 +19,7 @@ def refused(match):
 
 DRAFT = (b"# prereg\n\n**STATUS: FROZEN \xe2\x80\x94 B's ARMS ONLY**\n\n"
          b"**STATUS-BMEM: FROZEN \xe2\x80\x94 ruling 198.**\n")
-STAMPED = DRAFT + b"\n**STATUS-A: FROZEN \xe2\x80\x94 Director sitting (planted).**\n"
+STAMPED = DRAFT + b"\n**STATUS-A: FROZEN \xe2\x80\x94 Director sitting (planted).**\n**A-EYE: e2nb** (planted)\n"
 A_DRAFT = DRAFT + b"\n**STATUS-A: DRAFT \xe2\x80\x94 waits on J49.**\n"
 
 
@@ -40,8 +40,24 @@ def test_other_stamps_do_not_open_A():
 def test_stamped_passes_guard_but_launch_still_refuses_unbuilt_chain():
     assert L.stamped(STAMPED)
     L.guard(3001, STAMPED)
-    with refused("not built"):
+    with refused("chain loop"):
         L.launch(3001, "HEAD", text=STAMPED)
+    with refused("names no eye"):          # stamped but no eye named: refused, no default
+        L.launch(3001, "HEAD", text=STAMPED.replace(b"**A-EYE: e2nb** (planted)\n", b""))
+
+
+def test_eye_is_named_never_defaulted():
+    assert L.prereg_eye(b"x\n**A-EYE: e2nb** - J53 fix\n") == "e2nb"
+    assert L.prereg_eye(b"**A-EYE: `s2`**\n**A-EYE: e2**\n") == "s2"     # the first line wins
+    for bad in (b"**A-EYE: pilot**\n", b"**A-EYE: bins16**\n", b"**A-EYE:**\n"):
+        with refused("not one of"):
+            L.prereg_eye(bad)
+    for none in (None, b"", DRAFT):
+        with refused("names no eye"):
+            L.prereg_eye(none)
+    for bad in (None, "", "pilot"):
+        with refused("named by the prereg"):
+            L.segment_overrides(3001, 0, bad)
 
 
 def test_non_race_seeds_refused_even_stamped():
@@ -58,13 +74,14 @@ def test_plan_look_order_and_two_500k_sessions():
 
 
 def test_segment_overrides_carry():
-    o0 = L.segment_overrides(3001, 0)
-    assert "algo.total_steps=1000000" in o0 and "checkpoint.every=500000" in o0
-    assert "+env.wrapper.world=s2" in o0 and not any(x.startswith("checkpoint.resume_from") for x in o0)
+    o0 = L.segment_overrides(3001, 0, "e2nb")
+    # seg 0 runs to its boundary, not the whole life (12-14: it passed total=T before); replay = the life
+    assert "algo.total_steps=500000" in o0 and "checkpoint.every=500000" in o0 and "buffer.size=1000000" in o0
+    assert "+env.wrapper.world=e2nb" in o0 and not any(x.startswith("checkpoint.resume_from") for x in o0)
     with refused("checkpoint"):
-        L.segment_overrides(3001, 1)
-    o1 = L.segment_overrides(3001, 1, resume_from="/kaggle/input/x/ckpt.ckpt")
-    assert "checkpoint.resume_from=/kaggle/input/x/ckpt.ckpt" in o1
+        L.segment_overrides(3001, 1, "e2nb")
+    o1 = L.segment_overrides(3001, 1, "e2nb", resume_from="/kaggle/input/x/ckpt.ckpt")
+    assert "checkpoint.resume_from=/kaggle/input/x/ckpt.ckpt" in o1 and "algo.total_steps=1000000" in o1
 
 
 def test_carry_source_refuses_what_kaggle_or_the_race_would_not_honour():
@@ -72,7 +89,7 @@ def test_carry_source_refuses_what_kaggle_or_the_race_would_not_honour():
           "ckpt": "ckpt_500000_0.ckpt", "ckpt_step": 500_000}
     assert L.carry_source(3001, 0, None) == (None, None)
     assert L.carry_source(3001, 1, ok) == (["u/a-s2-3001-seg0"],
-                                           "/kaggle/input/a-s2-3001-seg0/ckpt_500000_0.ckpt")
+                                           "/kaggle/input/a-s2-3001-seg0/carry_s3001_g0/checkpoint/ckpt_500000_0.ckpt")
     with refused("COMPLETE"):          # J48 12-09: an ERROR kernel cannot be a source
         L.carry_source(3001, 1, dict(ok, status="error"))
     with refused("receipt"):
@@ -83,6 +100,26 @@ def test_carry_source_refuses_what_kaggle_or_the_race_would_not_honour():
         L.carry_source(3001, 1, dict(ok, ckpt_step=214_000))
     with refused("takes no source"):
         L.carry_source(3001, 0, ok)
+
+
+def test_segment_job_never_raises_and_says_why():
+    def boom(*a, **k):
+        raise RuntimeError("planted runner crash")
+    r = L.segment_job("/tmp/nonexistent_j50", 3001, 0, "e2nb", run_fn=boom)
+    assert r["ok"] is False and "planted runner crash" in r["error"]
+    r = L.segment_job("/tmp/nonexistent_j50", 3001, 1, "e2nb", resume_from=None, run_fn=boom)
+    assert r["ok"] is False and "previous segment" in r["error"]       # refused before any run
+
+
+def test_segment_kernel_body_shape():
+    b0 = L.segment_kernel_body(3001, 0, "e2nb", None)
+    compile(b0, "seg0", "exec")
+    assert "segment_job(WORK, 3001, 0, 'e2nb', None" in b0 and "SEG_DEADLINE_S" in b0
+    from experiments.brain_a.in_world import kernel_body, _KERNEL_TAIL
+    head = kernel_body("flat")
+    assert b0.startswith(head[: head.index(_KERNEL_TAIL)])            # the tested preamble, byte-equal
+    with refused("named by the prereg"):
+        L.segment_kernel_body(3001, 0, "pilot", None)
 
 
 def test_real_prereg_at_head_is_unstamped_for_A():
