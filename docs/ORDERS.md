@@ -126,7 +126,8 @@ serves: M3 (a race on a task that can tell brains apart), M5 (the eye first) · 
 **done when:** the probe numbers are in `e2_diagnosis.md` and the three-arm read is written in `STAGE2_PREDICTION.md` §11.
 state: 12-14 07:25 (JACK) step 1 DONE `f74cba37`: E2's eye at chance (ridge 0.180 / MLP 0.192 / conv 0.213 vs 0.160; bins16 0.566 / 0.428) → branch "the eye is broken".
 state: 12-14 07:46 (JACK) eye fix `49c71e8e`: `paint="namebits"` (row128; [d, 8 hashed-name bits] a ray, no kind; every other paint byte-equal, test ALL PASS). Same probe, seed 7301, 20k: ridge 0.308 / MLP 0.209 vs chance 0.160, controls ≤ 0.158; bins16 re-run 0.566 / 0.428 exactly. Above chance on ridge, half of bins16; the MLP overfits 1152 wide on ~4 lives.
-state: NEXT: harvest the conv1d probe on namebits (detached 07:45Z → `/data/jack-logs/e2_diagnosis/e2_diagnosis_conv_e2nb.json`) vs E2's 0.213; write it in `e2_diagnosis.md`. Well above 0.213 → draft the N/S/Z prereg (3) on the namebits eye, S = shared 1-D conv encoder; then step (2) PRIORS §5.
+state: 12-14 08:22 (JACK) conv probe on namebits 0.247 vs E2's 0.213 (control 0.115, chance 0.160): above chance, NOT "well above"; ridge 0.308 stays the best reader → `e2_diagnosis.md`. S = conv encoder (B already has VecNormalize = RSNorm). DRAFT `prereg/e2b_why_blind.md`: arms Z / N / **NB (added: eye fix alone)** / S, seeds 3101–3103, 300k, late = lives ≥ 150k, eats > 2×Z, harms < 0.5×Z on ≥ 2/3.
+state: NEXT: build `eye_noise` (jack_env, byte-equal off, probe ≤ chance) + the SB3 conv features extractor (planted shift test); a 4-cell timing kernel; then freeze and seat ≤ 2. Step (2) PRIORS §5 still open.
 
 ### J54 — Brain A on the unlabelled eye: this week's 30 free GPU-hours (W50 expires Fri 24:00Z)
 part: His brain (A) · stage: 2 · step: 4 (a pilot — decides no race verdict) · prior: §2, §33; `a2_official.md` (A2-off REPRODUCES 851.8); `a_pilot_s2.md` (s4101 on `bins16`: 8.0 late meals a life vs lr-0 twin 1.26); sheet (e); rulings 187, 210
@@ -136,7 +137,8 @@ branches: Kaggle refuses → Colab, one try for the timing cell only; the lives 
 serves: M3 · standing objective 3 (expiring GPU) · philosophy 3, 6.
 **done when:** the paired rate is on sheet (e) and the pilot is read once in `a_pilot_e2.md`.
 state: 12-14 07:25 (JACK) step 1 IN FLIGHT: `a944442d` adds world "e2" (= E2-B: row128, name paint, no dark eye) + `kernel --paired-timing --e2` (seeds 4201/4202, 20k each, est 0.9 T4-h; test ALL PASS, mutant caught; box sheeprl smoke 400 dec rc 0, obs 298). Kaggle `jack-ladder-1797232244` RUNNING since 07:10Z; detached watcher writes `/data/jack-logs/brain_a/in_world/a_timing_e2_paired.json` (log `launch_j54_paired_e2.log`).
-state: 12-14 07:46 (JACK) kernel still RUNNING (36 min), nothing to harvest. HELD by J53's probe on E2's eye; J53's fixed eye `namebits` reads above chance on ridge (0.308 vs 0.160) — step 3's lives go on whichever eye J53's conv probe + N/S/Z settle, not E2's. Next: harvest the timing json (n_gpus, dec/s a life) → sheet (e); draft `a_pilot_e2.md` (step 2) with the eye left as a parameter for the fixed eye.
+state: 12-14 08:22 (JACK) step 1 DONE: 2×T4, one GPU a life, world e2: **13.20 / 13.13 dec/s a life, 26.3 the pair**, both rc 0; charged 0.51 h (est 0.9). vs single cell 13.69–15.21 → a life 0.86–0.96× alone, "price halves" FIRES vs the cell (only 1.12× vs the 300k pilot); world confound said. Sheet (e) updated: 300k life 6.3 h, 3 lives ≈ 12.7 h; all 21 at 1M ≈ 222 T4-h. Kaggle's own 2×T4 metering unverified.
+state: NEXT: step 2 draft `a_pilot_e2.md` with the eye = namebits (J53's fixed eye; step 3 waits on J53's freeze per the held branch).
 
 ### J48 — B-mem, the race's memory control: five units flying — tend them, read look 1 once
 part: His brain (B-mem) + Memory · stage: 2 · step: 4 · prior: §6, §5 (b); B-7c, B-7d REPRODUCE (−171.69 in Ni 2023's −190.9…−154.5, twin −1490); freeze sheet S7, S12–S17, S22–S23, block (f); rulings 188, 198, 207–209, 211

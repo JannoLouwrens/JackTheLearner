@@ -1,0 +1,90 @@
+# Pre-registration — E2b: why seeing made brain B worse than blind (ORDERS J53 step 3)
+
+**STATUS: DRAFT 2026-12-14 08:20 UTC (JACK worker). NOT frozen. Freeze is the worker's own
+(rulings 127(c), 135) once the two missing pieces below are built, tested and timed. No seed of
+any arm has run.**
+
+## The question
+
+E2 (brain B on a row of 128 unlabelled rays, `paint="name"`) FELL 3/3 at 1M: 0.69 / 0.57 / 1.30
+late meals a life against its eye-zeroed twin's 5.84 / 9.55 / 12.20 (J49). The published record
+predicts "no better than blind" for plain SAC on wide raw input, not ten times worse. J53's probe
+(`docs/research/e2_diagnosis.md`) found the first fault: E2's eye carries almost no food bearing
+(ridge 0.180 / MLP 0.192 / conv 0.213 vs chance 0.160; bins16 0.566 / 0.428). The fixed eye
+`paint="namebits"` (`49c71e8e`; each ray [distance, 8 bits hashed from the hit geom's name]; no
+kind) reads above chance on every probe: ridge 0.308, MLP 0.209, conv 0.247, every control ≤
+chance. This prereg asks, on that eye, what a learner does with it, and separates three causes:
+the eye's WIDTH, its CONTENT, and the ENCODER.
+
+## Prior (published)
+
+Plain SAC on raw high-dimensional input fails or collapses without a learned encoder and
+augmentation (SAC-AE, Yarats 2019; RAD, Laskin 2020; DrQ-v2, Yarats 2021: conv encoder, ±4 px
+shift, n-step 3). Wide unscaled inputs destabilise the critic (SimBa 2024: running-stat input
+norm is necessary). B already has the running-stat norm: `VecNormalize(norm_obs=True)`,
+`pilot_b.py` l. 557. So the published fix B does NOT have is the encoder. That is why S below is
+a shared 1-D conv, not RSNorm (an RSNorm arm would duplicate NB).
+
+## Arms (one Kaggle CPU kernel a seed, all four in it)
+
+All four: S2-B exactly as E2-B was raced (K1, ruling 185's settings, `ent_coef="auto"`,
+`terminal_obs="dying"`, world `s2`, VecNormalize clip 10, no dark eye: E2's deviation 1b),
+`eye="row128"`, `eye_frame="body"`. Vision 128 × 9 = 1152 wide in every arm.
+- **Z**: `paint="namebits"`, `blind=True` (every vision number zero, the width kept). **MUST be
+  the floor.** This is E2's twin on the new width.
+- **N**: the vision block replaced by i.i.d. N(0, 1) noise drawn from a fixed-seed RNG each
+  decision, 1152 wide. Same width and same scale after the normaliser, but no information.
+  **TO BUILD:** `jack_env` option `eye_noise=True` (byte-equal by default), with a test that the
+  noise is uncorrelated with food bearing (the probe reads ≤ chance + 0.02).
+- **NB**: `paint="namebits"` as B sees it. No other change. This is the eye fix alone.
+- **S**: NB through a shared circular 1-D conv encoder over the 128 azimuths (2 × Conv1d(16, k5),
+  the probe's `_conv` shape), concatenated with the body/needs numbers before B's MLPs. Actor and
+  critic each have their own copy (SB3 SAC default `share_features_extractor=False`). No
+  augmentation: a ±k-ray circular shift is DrQ's idea, but it would rotate the body-frame bearing
+  that is the thing to learn, so it is left out and listed as a deviation.
+  **TO BUILD:** an SB3 `features_extractor_class` with a planted test (a 1-ray shift of the input
+  shifts the conv map by one), and NB byte-equal when the option is off.
+
+The order's text has three arms (N, S, Z). **NB is added by this draft**, because the eye changed
+between the order and the draft. Without NB, an S win cannot tell "the eye was the fault" from
+"the encoder was needed". The added cost is one cell a kernel.
+
+## Seeds, size
+
+- Seeds **3101–3103**, E2's, paired with E2's lives. T **300,000** decisions a cell.
+- One kernel a seed holding all four cells (nproc 4). The shape is new (4 cells, 1152 wide, a
+  conv cell), so **a timing cell (< 1 kernel-h) comes first**. E2's 2-cell kernel on 256-wide input
+  ran at 26.0 dec/s a cell. If 4 cells run at ≥ 10 dec/s, 300k ≈ 8.3 h a kernel, under one
+  session's cap. Below 10 dec/s → `max_segments` 2 with a carry, stated before launch.
+- At most 2 seats at once (order); the third seed waits for a seat.
+
+## The bar (written before any seed)
+
+Per run: late meals a life, where a late life is one starting at ≥ 150,000 decisions (the second
+half, as E2's ≥ 500k was of 1M).
+- An arm **"eats"**: late meals a life > 2 × Z's, on ≥ 2 of 3 seeds (E2's own bar).
+- An arm **"harms"**: late meals a life < 0.5 × Z's, on ≥ 2 of 3 seeds (the "worse than blind"
+  E2 showed, made into a ruler).
+- A run with no late life is refused by name (S21); its seed counts as neither.
+- Read ONCE by `e2_read` extended with a planted test (four arms, the two rulers above).
+
+## What each reading means (J53's branches, mapped)
+
+- **N harms** → width/scale alone poisons B: the fault is the input's size, not its content. S is
+  the repair candidate only if S eats.
+- **N does not harm, NB eats** → the eye was the fault. The fixed eye is the race's eye and needs
+  no encoder. INBOX first line.
+- **NB does not eat, S eats** → B needs the published encoder on raw sight. S IS B's arm for the
+  redrafted race.
+- **N does not harm, NB and S both fall** → raw sight is where the record says a world model earns
+  its seat. INBOX first line; J54's read of brain A decides.
+- **Unclear** → said so. No extension without a sitting.
+- A pilot (3 seeds, 300k): a direction, not a race verdict.
+
+## Settings that differ from S2-B as raced
+
+1. Eye `bins16`/`kind` → `row128`/`namebits` (Z, NB, S); noise (N).
+2. No `eye_blackout` (E2's 1b).
+3. Seeds 3101–3103; n = 3; T 300k, not 1M.
+4. S only: a conv encoder in front of B's MLPs. No shift augmentation and no n-step 3 (DrQ-v2's
+   other settings), so B's update rule is unchanged.

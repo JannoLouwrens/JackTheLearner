@@ -107,3 +107,27 @@ same 20k random decisions (same lives: 6 deaths in each world), same held-out sp
   the published answer to exactly that, and it is J53's S arm.
 - **Next:** the conv1d probe (`e2_diagnosis conv 20000 e2nb`, launched 07:45Z detached → `e2_diagnosis_conv_e2nb.json`, log `namebits_conv.log`) on namebits beside E2's 0.213; if it reads
   well above E2's, namebits is the eye the N/S/Z prereg is drafted on (S = shared conv encoder).
+
+## The conv1d probe on namebits (J53, 2026-12-14 07:49Z, harvested 08:10Z)
+
+Same seed 7301, same 20k decisions and split, same circular 1-D conv (2 × Conv1d(16, k5), shared
+over the 128 azimuths, linear readout), `ch = 9` per ray. JSON
+`/data/jack-logs/e2_diagnosis/e2_diagnosis_conv_e2nb.json`, cpu 410 s:
+
+| eye | conv1d | permuted-label control | chance |
+|---|---|---|---|
+| E2 | 0.213 | 0.123 | 0.160 |
+| **namebits** | **0.247** | 0.115 | 0.160 |
+
+- **Above chance and above its control, but NOT "well above" E2's 0.213** (+0.034). The
+  previous worker's informal bar does not fire; said plainly. On namebits the conv reads *below*
+  the ridge (0.247 vs 0.308): at ~4 lives / 14k decisions a 2-layer conv with a 2048-wide
+  readout is sample-starved, the same way the MLP was. All three probes are lower bounds.
+- **What this settles for the N/S/Z draft.** (i) J53's branch rule — "no learner seed until it
+  reads above chance" — is met by namebits on all three probes (ridge +0.148, MLP +0.049, conv
+  +0.087 over chance; every control ≤ chance). (ii) S cannot be RSNorm: B already standardises
+  its input with running stats (`pilot_b.py` l. 557, `VecNormalize(norm_obs=True)`), and the
+  ridge's 0.308 is read on exactly such standardised input — RSNorm would be a no-op arm. So S is
+  the **shared 1-D conv encoder** (DrQ-v2's idea cut to a row), the only published fix B does not
+  already have. (iii) Because the eye itself changed, an arm with the namebits eye and NO encoder
+  is needed to tell "the eye was the fault" from "the encoder was" — see the draft.

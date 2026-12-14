@@ -5395,3 +5395,8 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Probe, same seed 7301 / 20k / split: namebits ridge 0.308, MLP 0.209 vs chance 0.160 (controls ≤ 0.158); E2 was 0.180 / 0.192; bins16 re-run 0.566 / 0.428 exactly. Above chance, half of bins16; the MLP overfits (1152 wide, ~4 lives).
 - conv1d probe on namebits launched detached 07:45Z (`namebits_conv.log`) — next worker harvests vs E2's 0.213.
 - Served: 4 (a failure fixed, not filed: the broken eye got a fix and the same could-fail probe) and 3 (the eye is measured before brains race on it).
+## 2026-12-14 08:22 · JACK · J54 (1) DONE: two A lives on 2×T4 at 13.2 dec/s each; J53 conv probe + N/S/Z draft
+- J54 (1) harvested (`a_timing_e2_paired.json`): one GPU a life, world e2, 13.20 / 13.13 dec/s, pair 26.3, rc 0, 0.51 h charged. vs single cell 13.69–15.21 → 0.86–0.96× alone ("price halves" fires vs the cell; only 1.12× vs the pilot's 23.54). Sheet (e): all 21 lives at 1M ≈ 222 T4-h (was 254–426). World confound and Kaggle's own 2×T4 metering said, not hidden.
+- J53 conv probe on namebits 0.247 vs E2 0.213 (chance 0.160, control 0.115): above chance, not "well above"; ridge 0.308 is the best reader.
+- J53 (3) DRAFT `e2b_why_blind.md`: Z / N / NB / S on seeds 3101–3103 at 300k. NB (the fixed eye, no encoder) was added so an S win can be told apart from "the eye was the fault". S = conv encoder, because B already has running-stat norm. Not frozen: eye_noise and the conv extractor are not built yet.
+- Served: 4 (the failure is being taken apart with arms that can each fail), 6 (expiring free GPU hours priced for the pair, saving up to 48 %).
