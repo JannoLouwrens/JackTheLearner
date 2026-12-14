@@ -242,7 +242,10 @@ labels, default empty, with a planted test. No sha moves, no row runs.
 branches: (a) no harvest evidence → leave the row, INBOX what is missing. · (b) changes any spec hash → stop, INBOX.
 serves: `run next`/`blocked` tell the truth · philosophy 4.
 **done when:** `run next` exits 0 and lists none of the nine.
-state: 12-14 06:41 (DIRECTOR) opened.
+state: 12-14 15:10 (SYSTEM) DONE `d6c64740`. (a) `J1-chain` = XL.00→LF.03 chain, both
+harvested (939ee710, 1400d818) → row deleted. (b) `registry.STAGE3_HOLD`: `ready()`/`next`
+skip the nine, `blocked` names them; no sha moved (270 diffed); planted test + mutant.
+`run next` rc 0, lists none of the nine.
 
 ### S35 — Small harvest faults (one slot)
 **Do.** (a) `j24_launch` timing harvest writes `decisions_per_s: null` for

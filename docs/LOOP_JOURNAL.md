@@ -5492,3 +5492,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Box test: E2B-N cut twice == unbroken PASS (first run caught the carried record missing `terminal_obs`, fixed). planted noise-reseed differs (ALL PASS N, 14:43); E2B-S identity running detached (`/data/jack-logs/e2b/`); S's conv critic is slow on one core (8 CPU-min a 576-decision smoke) — a hint for the timing cell.
 - Next: harvest both test logs (ALL PASS) → timing kernel on first free CPU seat → price → freeze.
 - Served: 4 (a cut life must equal a whole one, and a planted lost stream must differ), 5 (the machine that lets the eye's repair be raced the moment a seat frees).
+
+## 2026-12-14 15:10 · SYSTEM · S37 DONE: `run next` works again and no longer offers stage-3 work
+- `d6c64740`: awaiting row `J1-chain` (11-14, pid 3668262) was the XL.00→LF.03 chain, both PASS in the ledger (939ee710, 1400d818) → row deleted; `next` rc 3 → 0.
+- `registry.STAGE3_HOLD` (ruling 213): `ready()` skips T2.01's 9 dependents (67 → 58 ready), `blocked` names them; coverage no longer lists T2.17/T5.07/T4.04 as "fillable today". 270 spec shas unchanged; planted test ALL PASS, mutant caught. Offset: `next`'s long note shrunk (run.py net −5 lines).
+- Guards: coverage rc 2 identical before/after apart from the nine (pre-existing reds); decisions/champions rc 0.
+- Served: 4 (the tool that picks work tells the truth), 5 (no slot can be spent on a stage-3 spec by accident).
