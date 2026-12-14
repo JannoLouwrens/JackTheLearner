@@ -743,10 +743,43 @@ def r2_cells() -> list:
     return cells
 
 
+# ---- J52 forge r3 DRAFT (experiments/forge/drafts/r3_spec.json, NOT frozen) --
+# Rung M: J32's sighted cell EXACTLY (B20-bins16 at 1M, K1's resets 50k..950k,
+# ent_coef auto, terminal_obs "dying") as the base, and ONLY each arm's named
+# change, the same changes as r2's rung S. SEPARATE dict; every dict above
+# byte-identical. Nothing launches these until the spec is moved to rounds/.
+R3_T = B20_T                                              # 1,000,000
+R3_SEEDS = tuple(range(1461, 1471))
+R3_TWIN_SEEDS = R3_SEEDS   # forge.climb() reads a twin complete only on every rung seed
+_R3_BASE = dict(PILOT_B20_ARMS["B20-bins16"])
+_R3_P2 = {k: v for k, v in _R3_BASE.items() if k != "param_resets"}
+PILOT_R3_ARMS = {
+    "R3-BK1": dict(_R3_BASE),                                   # base = B+K1
+    "R3-BK1-lr0": dict(_R3_BASE, lr=0.0),                       # never-trains twin
+    "R3-P2": dict(_R3_P2, life_reset_every=50_000),             # wipe at a life end
+    "R3-P6": dict(_R3_BASE, ent_coef=0.1),                      # fixed temperature
+    "R3-C5": dict(_R3_BASE, lr=0.000426691, batch_size=256,     # plain variation
+                  tau=0.00367271, learning_starts=2500),        #   (the yardstick)
+}
+R3_ARMS = ("R3-BK1", "R3-P2", "R3-P6", "R3-C5")
+
+
+def r3_cells() -> list:
+    """Rung M's 50 cells, seed-major; each twin sits right after its own seed's
+    four arms, so every 3-cell unit mixes arms (5 a seed > 3 a unit) and the
+    17th unit holds the last 2."""
+    cells = []
+    for s in R3_SEEDS:
+        cells += [(a, s) for a in R3_ARMS]
+        if s in R3_TWIN_SEEDS:
+            cells.append(("R3-BK1-lr0", s))
+    return cells
+
+
 def arm_cfg(arm: str) -> dict:
     for d in (PILOT_ARMS, E2C_ARMS, E2C_AUTO_ARMS, J17_ARMS, J17_HUNT_ARMS, J24_ARMS,
               J24K1_ARMS, PILOT_B20_ARMS, PILOT_MF_ARMS, PILOT_ER_ARMS,
-              PILOT_S2_ARMS, PILOT_R2_ARMS, PILOT_E2_ARMS, PILOT_E2NB_ARMS,
+              PILOT_S2_ARMS, PILOT_R2_ARMS, PILOT_R3_ARMS, PILOT_E2_ARMS, PILOT_E2NB_ARMS,
               PILOT_E2B_ARMS, PILOT_K1B_ARMS):
         if arm in d:
             return d[arm]
