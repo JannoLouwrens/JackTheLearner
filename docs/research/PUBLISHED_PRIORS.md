@@ -1413,4 +1413,43 @@ Long form: `/data/jack-research/sec33_{A,B,C,D,E}/notes.md` (files, sha256, Natu
 
 ## 34. AdamW weight decay on a SAC learner's actor and critics, with NO resets: the published value, and what it does alone (2026-12-14; serves J52 Scout N1 / `P7` (ruling 215), `FORGE_POOL.md` "No prior … weight decay on the critic", M3; plan part "Learning to eat")
 
-**Question.** Which decoupled (AdamW) weight-decay value has a published SAC-class learner used on actor and critics, at what learning rate and in which library's convention; and with no resets, does it hold plasticity in a long single-task run, or (as §22 read Nauman 2024) do little alone? *(Skeleton — research in progress; long form `/data/jack-research/p7_adamw_sac/`.)*
+**Question.** What AdamW weight-decay value have published SAC-class learners used, at what lr and in which convention? With no resets, does decay alone keep plasticity on a long single-task run? Long form: `/data/jack-research/p7_adamw_sac/` (A, B, C notes).
+
+**Already known**
+- **Convention:** optax `adamw` and PyTorch `AdamW` both multiply decay by the lr, so each step shrinks the weights by lr·wd. `mask=None` decays every parameter, including LayerNorm and biases (installed `optax/_src/alias.py`).
+- **SimBa** ([2410.09754](https://arxiv.org/abs/2410.09754), code `sac_simba.yaml`, Table 7): wd **1e-2** on actor and critic at lr 1e-4, so lr·wd = **1e-6**. No mask, update-to-data ratio 2, no resets.
+- **Li 2023** ([2304.10466](https://arxiv.org/abs/2304.10466), App.): wd **0.01** on the critic only, on weight matrices only (no biases, no LayerNorm, no last layer). Good on DMC, "poor" on Gym.
+- **SimbaV2** ([2502.15280](https://arxiv.org/abs/2502.15280), code): **dropped** decay (plain Adam) in favour of l2-normalised weights.
+- **1e-4 is the library default, never a tested setting.** BRO (code `bro_learner.py:184`), MR.Q (`MRQ.py:55`) and SBX `SimbaSACPolicy` (`sac/policies.py:180`) all inherit 1e-4 at lr 3e-4, so lr·wd = 3e-8. BRO runs it *beside* resets. BBF: 0.1, LN/biases masked, with resets.
+- **Decay alone is weak on SAC.** Nauman 2024 ([2403.00514](https://arxiv.org/abs/2403.00514); 2×256, lr 3e-4, DMC + MetaWorld, replay ratio 2/16, 10 seeds, 1M steps): "generally low performance when used alone", "high synergy with full-parameter resets". Value not printed.
+- **In value RL with LayerNorm, L2 did nothing.** Lyle 2024 ([2402.18762](https://arxiv.org/abs/2402.18762)), C51 on Atari, L2 {1e-3, 1e-5, 1e-7}: "does not benefit"; "only adding L2 … insufficient". Lyle 2024b ([2407.01800](https://arxiv.org/abs/2407.01800)): on LayerNorm nets decay is an effective-lr change ("dramatic performance degradations often induced by weight decay").
+- **Where decay alone works, it is SGD or on-policy.** Dohare ([2306.13812](https://arxiv.org/abs/2306.13812)), PPO on slippery Ant over 100M steps: PPO+L2 "substantially better". 2612.17786 is supervised with **SGD**: 1e-5 held 10/10 runs over 2,000 tasks, but **1e-4 with the head never reset collapsed 10/10** (median delayed 107 → 528); the authors say decay "may only delay".
+
+**Candidates** (P7's value; one is raced, chosen before the freeze)
+1. **`weight_decay=1e-2`, no mask, actor and critics (SimBa's printed value, copied).** At our lr 3e-4, lr·wd = 3e-6: weights shrink ×0.86 per 50k updates and ×0.05 over 1M. That is 3× SimBa's per-step rate and the same as Li's. The only deliberate published SAC value. **Recommended.**
+2. **`weight_decay=3.3e-3`**: SimBa's per-step shrink (1e-6) matched at our lr. ×0.86 over a 150k S rung: likely reads as the base.
+3. **`weight_decay=1e-4` (what `pilot_b.py:348` hands today: optax's default):** lr·wd = 3e-8, so ×0.97 over a whole 1M life. That is **token decay; not a candidate**. Note: J17's h1 (`WORLD_CARD.md:730`) ran exactly this, so its loss says nothing about weight decay. (N1 might-lose 3 cleared.)
+
+**Expect at our budget:** P7 **below K1** at rung S, near the B base (the no-reset collapse) or a partial delay. Nauman's "weak alone" is the closest setting on record. Our critic already has LayerNorm, the case where Lyle found L2 inert. No source predicts the 0.9 vs 0.0 rescue without wipes.
+
+**Ours beside theirs**
+
+| Setting | Published | Ours | Same? |
+|---|---|---|---|
+| decay value | 1e-2 (SimBa, Li); 1e-4 only as default | 1e-4 if unchanged (`pilot_b.py:345-369`) | **differs ×100**: set `optimizer_kwargs` |
+| lr | 1e-4 SimBa; 3e-4 Nauman | 3e-4 (`make_b`) | lr·wd is what to match |
+| nets decayed | SimBa both; Li, Nauman critic only | both (sbx uses one `optimizer_class`, `sac/policies.py:101,117`) | actor decay untested alone |
+| LayerNorm | SimBa all nets; Nauman tested | critic only: **sbx's SAC actor has no LayerNorm** (`common/policies.py:147` critic path) | actor decay = plain shrink, no scale-invariance |
+| masked params | Li, BBF mask LN and biases; SimBa none | none (optax `mask=None`) | the critic's LN gains shrink toward 0 |
+| resets | BRO, BBF, Nauman's best: with resets | P7: none | the whole bet |
+| replay ratio | 2 (SimBa), 2/16 (Nauman) | 1 (32 updates every 32 steps) | less over-fitting to regularise |
+| task | DMC episodic | one continual life, 1M | off the map |
+
+**Known-answer check.** **No decay-only known answer exists.** SimBa's DMC gain (Table 12, 500k, 10 seeds: Pendulum Swingup 824.5 vs SAC 476.6; Cheetah Run 815.0 vs 716.4) mixes decay with residual blocks and RSNorm, so it cannot price decay. What a worker can check in minutes: build the AdamW optimizer with lr 3e-4, wd 1e-2 and feed it a zero gradient. After N updates the parameter norm should be exactly exp(-3e-6·N) of its start (×0.9970 at 1k), and a run with the kwarg dropped should read ×0.99997. Catches a silent fall-back to 1e-4.
+
+**What the record does NOT answer** (the only things worth our compute)
+1. **Is decay alone a reset-free rescue on replay SAC at ratio 1?** That is P7 at rung S, one line, S seeds, one P-line's price. Prediction: below K1, within the noise of base B.
+2. **Is our collapse a weight-norm runaway at all?** Log the actor and critic norms on base B and on K1 (free if checkpoints exist). If the norms are flat, decay has nothing to fix (Lyle C51), and P7 can be dropped without running it.
+3. **Decay + K1** (Nauman's synergy): two changes, round 4's if P7 fails.
+
+**Not verified:** Nauman's and Dohare's decay values; Li 2023's lr; whether SimBa's code masks LayerNorm, Nauman's scores (figures only); Elsayed 2024 unread; any CPU timing of SBX SAC on DMC. The shrink factors and the "×100" are our arithmetic from the convention, not printed numbers.
