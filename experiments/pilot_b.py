@@ -332,7 +332,8 @@ def make_b(venv, seed: int, T: int, lr: float = 3e-4, use_sde: bool = True,
            policy_kwargs: dict | None = None, optimizer: str | None = None,
            critic: str | None = None, param_resets: list | None = None,
            batch_size: int | None = None, tau: float | None = None,
-           learning_starts: int | None = None):
+           learning_starts: int | None = None, buffer_size: int | None = None,
+           replay_buffer_class=None, replay_buffer_kwargs: dict | None = None):
     """Brain B with §1/§5's settings (table above). lr=0 is the floor arm;
     use_sde=False is the item-6 exploration arms' plain SAC sampling.
     gamma=None is GAMMA (J8's 0.995); J11's arm G passes another discount.
@@ -355,7 +356,11 @@ def make_b(venv, seed: int, T: int, lr: float = 3e-4, use_sde: bool = True,
     kept) -- the same path forge K1 uses (`forge/r1_run.py`).
     batch_size / tau / learning_starts (12-05, J43 forge r2's control C5):
     None = 256 / 0.005 / WARMUP, unchanged; a value replaces that one
-    setting only (tests/test_make_b_c5_knobs.py)."""
+    setting only (tests/test_make_b_c5_knobs.py).
+    buffer_size / replay_buffer_class / replay_buffer_kwargs (12-14, J55 draft
+    `prereg/k1_bounded_buffer.md`): None = max(T, 50k), SB3's own buffer, no
+    class/kwargs key handed -- unchanged; a size bounds the FIFO, a class (and
+    its kwargs) is handed to sbx as-is (tests/test_make_b_buffer_knobs.py)."""
     from sbx import SAC
     if policy_kwargs is None:
         policy_kwargs = dict(layer_norm=True, net_arch=[256, 256])
@@ -372,7 +377,8 @@ def make_b(venv, seed: int, T: int, lr: float = 3e-4, use_sde: bool = True,
     elif critic is not None:
         from experiments.ofn_critic import CRITICS
         policy_kwargs = dict(policy_kwargs, vector_critic_class=CRITICS[critic])
-    return algo(policy, venv, learning_rate=lr, buffer_size=max(int(T), 50_000),
+    return algo(policy, venv, learning_rate=lr, buffer_size=(max(int(T), 50_000) if buffer_size is None
+                                                 else int(buffer_size)),
                batch_size=256 if batch_size is None else int(batch_size),
                tau=0.005 if tau is None else float(tau),
                gamma=GAMMA if gamma is None else float(gamma),
@@ -381,7 +387,10 @@ def make_b(venv, seed: int, T: int, lr: float = 3e-4, use_sde: bool = True,
                use_sde=use_sde, seed=seed, verbose=0,
                policy_kwargs=policy_kwargs,
                **({} if param_resets is None
-                  else {"param_resets": [int(x) for x in param_resets]}))
+                  else {"param_resets": [int(x) for x in param_resets]}),
+               **({} if replay_buffer_class is None
+                  else {"replay_buffer_class": replay_buffer_class,
+                        "replay_buffer_kwargs": dict(replay_buffer_kwargs or {})}))
 
 
 # ---- J8 item 6: two REPORTED-ONLY exploration arms (ruling 28) -------------

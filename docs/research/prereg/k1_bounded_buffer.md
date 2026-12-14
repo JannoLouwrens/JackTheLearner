@@ -1,0 +1,119 @@
+# k1_bounded_buffer — does K1 keep him eating when his replay cannot hold his whole life? (J55)
+
+**STATUS: DRAFT 2026-12-14 (JACK, J55). Not frozen; no seed has run. Freezes by
+the worker itself (rulings 127(c), 212) once the "Owed before a freeze" list is
+struck through — terms below move only before that line is stamped.**
+
+## Question
+B's learning rule K1 (full network resets every 50k decisions, replay and
+temperature kept) holds its seat BY VERDICT (J18, ruling 153: late sustained
+rate 0.86–0.97 vs plain SAC 0.00, forge rung L, 1M). Every one of those runs
+kept the WHOLE life in replay (`pilot_b.make_b`: `buffer_size = max(T, 50k)`,
+never evicts). A person's machine cannot: at ≈ 1 KB a decision a month-long
+life is tens of GB. **With a bounded replay, does S2-B still eat late at 1M?**
+This is PUBLISHED_PRIORS §10 "What the record does NOT answer" (a), and END-FIT
+row 2 ("still learning on their machines").
+
+## Prior — why it could lose either way (PUBLISHED_PRIORS §10, re-checked 12-09)
+- Against the FIFO arm: Nikishin 2022 (2205.07802) — emptying the buffer at a
+  reset "nullifies" progress; their working bounded recipe resets only the last
+  3 layers on a 100k FIFO, not the whole net. AltNet 2025 — SAC with resets,
+  buffer 1M → 400k FIFO: "noticeable decline" (no number extractable). Fedus 2020
+  (2007.06700): 100k vs 1M −31.9 % at fixed replay ratio (Rainbow). Wang & Ross
+  2019 (1906.04009): SAC 0.1M learns fastest then plateaus below 1M. Full resets
+  on a cut buffer are the record's failing combination; ours is exactly that.
+- For the reservoir arm: CLEAR (1811.11682) — a reservoir of 5M in 900M frames
+  matches 50M (50/50 new/replay); Isele & Cosgun 2018 — 1k FIFO forgets, a
+  reservoir does not. Never shown with SAC + full resets.
+- For "all hold": K1 rescues a COLLAPSE here, not primacy bias (§1 l.195); the
+  world is one continuing, stationary world, so the last 100k decisions may
+  already cover what he needs to relearn after a reset.
+- §10's stated guess (written 12-09, before this draft): FIFO −15…−30 % late,
+  deeper post-reset dips; reservoir within 10 % of whole-life.
+
+## Learner and world — S2-B exactly, one thing changes: the replay
+`pilot_b2.PILOT_S2_ARMS["S2-B"]` byte-identical in every other key: B20-bins16
+(bins16 eye, kind paint, body frames, terminal_obs "dying", ent_coef auto, gSDE,
+LN 2×256, lr 3e-4, batch 256, tau 0.005, γ 0.995, warmup 5,000, 32 updates
+every 32 decisions), K1 resets 50k…950k (19), the race world's dark eye
+(eye_blackout, ρ 1/500). T = **1,000,000** decisions a cell.
+
+| arm | replay | memory held |
+|---|---|---|
+| **K1-W** (whole life, today's) | `buffer_size = T` (never evicts) | up to 1M |
+| **K1-F** (FIFO) | `buffer_size = 100,000`, SB3's circular buffer (oldest evicted) | 100k |
+| **K1-R** (FIFO + reservoir) | 100k FIFO **plus** a 200k reservoir filled by Vitter's Algorithm R over EVERY transition seen (transition n kept with probability 200k/n, replacing a uniform slot); each batch of 256 = 128 from the FIFO + 128 from the reservoir (CLEAR's 50/50) | 300k |
+| **K1-W-lr0** (twin, seed 3301 only) | as K1-W, lr 0 | the must-fail control |
+
+Resets keep BOTH stores in K1-R (K1's rule: replay kept). A reset never empties
+anything in any arm.
+
+**Confound, said now:** K1-R holds 3× K1-F's memory. If R holds and F falls,
+"composition" and "size" are not separated; a 300k FIFO arm would separate them
+(open for the freeze: a 4th cell a unit if the timing cell shows 4 cells fit a
+Kaggle CPU kernel at ≤ 1.25× the 3-cell wall; default: not added, the reading
+says "R holds — size or composition, not separated").
+
+## Seeds, units, size
+- Seeds **3301, 3302, 3303** (fresh: no pilot, race, forge or prereg names them,
+  grep 12-14). Paired: every arm on every seed.
+- ONE Kaggle CPU unit a seed, three cells (W, F, R) — S10's shape (3 cells a
+  kernel, 15.6 kernel-h a 1M unit at 17.8 dec/s, two 12-h sessions with one
+  carry). The twin is its own 1-cell unit on seed 3301 (≈ 12–15 kernel-h).
+- Price: 4 units ≈ 60 kernel-h, 0 GPU. Seated by rank (J55 = rank 3 in ruling
+  211's seat order), ONE unit first (order's "seat ONE unit").
+
+## Score — the forge's frozen ruler, unchanged
+`experiments/forge/metric.sustained_rate(lives, 1_000_000, late_frac=0.5)` —
+share of late-half lives sustained by the harness mark (reached the cap AND
+intake ≥ basal drain), metric hash as frozen in r2 (`ff3b4635…`); a crashed,
+NaN or cut cell scores 0 and counts against its arm. Tie-break / beside: late
+meals a life over the same lives; the post-reset dip (meals in the 5k decisions
+after each reset vs the 5k before), deciding nothing.
+
+## Rule (proposed)
+Per seed s, r_X(s) = score(K1-X, s) / score(K1-W, s).
+- **NOT JUDGED** unless (a) K1-W scores ≥ 0.176 on ≥ 2/3 seeds (r2's ruler line:
+  half of J32's 0.352) AND (b) the lr-0 twin scores < 0.10 and below K1-W on
+  3301. Either missing → no arm is read; INBOX line, nothing re-drafted on the
+  same seeds.
+- For each bounded arm X ∈ {F, R}:
+  **HOLDS** = r_X ≥ 0.80 on ≥ 2 of 3 seeds ·
+  **FALLS** = r_X < 0.50 on ≥ 2 of 3 seeds ·
+  else **DEGRADES** (its own row: "eats late, at a cost", the mean r said).
+  A seed with K1-W = 0 is read as r = 1 if X = 0 too, r = ∞ (counts ≥ 0.80)
+  if X > 0.
+- Branches (the order's): F FALLS, R HOLDS → K1's verdict carries "with a
+  reservoir", END-FIT row 2 names the buffer, R enters `FORGE_POOL.md`. · both
+  HOLD → K1 stands bounded; CHAMPIONS says so. · both FALL → INBOX first line:
+  "keeps learning" is unproven on a person's machine; the forge's next round is
+  drawn from §10 (candidate 3, partial resets on 100k). · any DEGRADES → said as
+  measured; no extension without a sitting.
+- Read ONCE, by a reader with a planted test; a cell not home whole is re-run
+  from its last whole carry, never read short.
+
+## Owed before a freeze (build, not judge)
+1. ~~`pilot_b.make_b(buffer_size=None, replay_buffer_class=None)`~~ BUILT
+   12-14: None = today's `max(T, 50k)`, no class key (call byte-equal to the
+   pre-12-05 literal); `tests/test_make_b_buffer_knobs.py` ALL PASS (jack-std:
+   real sbx, a 1k bound holds 250..1249 after 1,250 adds = FIFO); mutant that
+   ignores `buffer_size` caught. Arms do not forward it yet (item 3).
+2. `experiments/reservoir_buffer.py`: SB3 `ReplayBuffer` subclass, FIFO 100k +
+   Algorithm-R reservoir 200k, 50/50 batches; planted test: after N ≫ cap
+   transitions the reservoir's index histogram is uniform over [0, N)
+   (χ² p > 0.01 over seeds) and a FIFO-only mutant (recent-biased) is caught;
+   sbx learns 2k decisions finite through it.
+3. Arms `PILOT_K1B_ARMS` (K1-W, K1-F, K1-R, K1-W-lr0) as a SEPARATE dict,
+   S2-B byte-identical; chain carry must save and restore BOTH stores and the
+   reservoir's seen-count + rng (cut == whole test, `j24_chain` shape).
+4. Timing cell (ruling 99; the reservoir is a new shape): one < 1 kernel-h
+   Kaggle CPU kernel, 3 cells × 20k on seeds 3391–3393 (not race seeds), dec/s
+   beside S10's 17.8; also the 4-cell wall for the open 300k-FIFO line.
+5. Carry size: K1-W's 1M buffer ≈ 1 GB a cell in the carry; check the Kaggle
+   output limit holds three cells' carries (S2-B units already do this).
+
+## Settings that differ from the published recipes
+Full resets (Nikishin's bounded recipe: last 3 layers); SAC + gSDE + learned α,
+not DrQ / Rainbow / IMPALA; one stationary world, not Atari / DMC / task
+sequences; 1M life (CLEAR 900M, streaming 20M); 3 seeds; reservoir 50/50 batch
+split from CLEAR, its capacity (200k) and FIFO (100k) from the order, not tuned.
