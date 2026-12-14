@@ -126,6 +126,9 @@ VARIANTS = {
             "out": Path("/data/jack-logs/e2b/chains"), "tag": "e2b",
             "timing": Path("/data/jack-logs/e2b/timing_kernel.json"),
             "timing_cells": tuple((a, 972) for a in jc.E2B_ONLY),
+            # S is the slow cell: box 3.95 dec/s (b063aff5) x Kaggle 0.78 -> 20k in
+            # ~1.8 h before 4-cell contention; the default 1 h / 3 h would cut it.
+            "timing_est_h": 2.5, "timing_timeout_s": 6 * 3600,
             "max_segments": 2},
     # J53 ruling 216 DRAFT (prereg/e2c_mouth_eye.md, NOT frozen): LAB's MouthEye family —
     # H / HY / its own Z on e2b's seeds 3101-3103, one seed's three cells a unit, 300k.
@@ -283,7 +286,7 @@ MAX_SEGS = rr.MAX_SEGMENTS
 
 def set_variant(name: str) -> None:
     global PREREG, ARMS, OUT, SEGS, TAG, TIMING_FILE, SEEDS, PACK, RUN_T, RELAUNCH, TIMING_CELLS, STAMP, MAX_SEGS
-    global RESUME, COUNTED
+    global RESUME, COUNTED, TIMING_EST_H, TIMING_TIMEOUT_S
     if name not in VARIANTS:
         raise rr.Refused(f"j24_launch: no variant {name!r} (have {sorted(VARIANTS)})")
     v = VARIANTS[name]
@@ -293,6 +296,8 @@ def set_variant(name: str) -> None:
     STAMP = v.get("stamp", "**STATUS:")
     MAX_SEGS = int(v.get("max_segments", rr.MAX_SEGMENTS))
     TIMING_CELLS = v.get("timing_cells")       # None = every arm on TIMING_SEED
+    TIMING_EST_H = float(v.get("timing_est_h", 1.0))
+    TIMING_TIMEOUT_S = int(v.get("timing_timeout_s", 3 * 3600))
     RELAUNCH = (dict(ER_RELAUNCH) if name == "race"
                 else dict(S2_RELAUNCH) if name == "stage2" else {})
     RESUME = dict(S2M_RESUME) if name == "stage2mem" else {}
@@ -651,6 +656,8 @@ TIMING_T = 20000   # ONE whole carry chunk (jc.CHUNK). 5k failed on Kaggle 11-26
                    # chunk_rule refuses T < a chunk, and 5k = WARMUP would time no training.
 TIMING_FILE = Path("/data/jack-logs/j24/timing_kernel.json")
 TIMING_CELLS = None   # the variant's; None = [(arm, TIMING_SEED) for arm in ARMS]
+TIMING_EST_H = 1.0          # the variant's; a slow cell (e2b's S) needs more
+TIMING_TIMEOUT_S = 3 * 3600  # Kaggle CPU sessions allow 12 h; the watcher waits this long
 
 
 def timing_cells() -> list:
@@ -703,8 +710,8 @@ def timing(pin: str, T: int = TIMING_T) -> dict:
     from experiments.gpu import build_job, result_json, submit
     if TIMING_FILE.exists():
         raise rr.Refused(f"j24_launch: {TIMING_FILE} is already home")
-    sub = submit(build_job(timing_body(pin, T)), prefer="kaggle-cpu", est_hours=1.0,
-                 timeout_s=3 * 3600, fetch=[SUMMARY], fetch_only=True)
+    sub = submit(build_job(timing_body(pin, T)), prefer="kaggle-cpu", est_hours=TIMING_EST_H,
+                 timeout_s=TIMING_TIMEOUT_S, fetch=[SUMMARY], fetch_only=True)
     if not (sub.ok and SUMMARY in sub.artifacts):
         raise RuntimeError(f"j24 timing kernel: {sub.message}")
     r = result_json(sub, SUMMARY)

@@ -1279,6 +1279,45 @@ def test_k1b_variant_packs_wfr_units_and_a_twin_and_refuses_the_draft():
         jl.set_variant("j24")
 
 
+def test_timing_kernel_timeout_is_the_variants_and_e2b_holds_its_slow_s_cell():
+    """J53 risk 12-14 21:50: e2b's S cell prices ~1.8 h on Kaggle (box 3.95 dec/s x 0.78)
+    before 4-cell contention; the fixed 3 h watcher would have cut its timing kernel.
+    The variant now names est/timeout; every other variant is byte-equal (1 h / 3 h)."""
+    import experiments.gpu as g
+    from types import SimpleNamespace
+    seen = {}
+
+    def fake_submit(job, **kw):
+        seen.update(kw)
+        return SimpleNamespace(ok=False, artifacts={}, message="fake")
+    real, real_build = g.submit, g.build_job
+    g.submit, g.build_job = fake_submit, (lambda body, **kw: body)   # build_job refuses a dirty tree
+    pin = "0" * 40
+    try:
+        for name, est, to in (("e2b", 2.5, 6 * 3600), ("e2c", 1.0, 3 * 3600),
+                              ("k1b", 1.0, 3 * 3600), ("j24", 1.0, 3 * 3600)):
+            jl.set_variant(name)
+            if jl.TIMING_FILE.exists():
+                continue
+            seen.clear()
+            try:
+                jl.timing(pin)
+            except (RuntimeError, rr.Refused):
+                pass
+            assert seen.get("est_hours") == est and seen.get("timeout_s") == to, (name, seen)
+        jl.set_variant("e2b")
+        need_s = 20000 / (3.95 * 0.78)
+        assert jl.TIMING_TIMEOUT_S >= 2 * need_s, "timeout must hold S twice over (contention)"
+        assert jl.TIMING_TIMEOUT_S < 12 * 3600, "inside Kaggle's 12 h session"
+        # mutant: a variant switch that forgot to reset leaves e2b's 6 h on j24
+        jl.TIMING_TIMEOUT_S = 6 * 3600
+        jl.set_variant("j24")
+        assert jl.TIMING_TIMEOUT_S == 3 * 3600, "mutant: e2b's timeout leaked into j24"
+    finally:
+        g.submit, g.build_job = real, real_build
+        jl.set_variant("j24")
+
+
 if __name__ == "__main__":
     for k, v in list(globals().items()):
         if k.startswith("test_"):
