@@ -1,0 +1,150 @@
+{
+ "seed": 7301,
+ "n_probe": 20000,
+ "n_stats": 5000,
+ "bins": 8,
+ "worlds": {
+  "e2": {
+   "obs_width": 298,
+   "vision_width": 256,
+   "deaths": 6,
+   "label_missing": 0,
+   "stats": {
+    "raw": {
+     "vision": {
+      "n": 256,
+      "min": 0.0,
+      "max": 1.0,
+      "mean_of_means": 0.41714394092559814,
+      "median_sd": 0.24394622445106506,
+      "max_sd": 0.34511393308639526,
+      "n_const(sd<1e-6)": 0,
+      "n_near_const(sd<1e-2)": 0,
+      "frac_|x|>=9.9": 0.0,
+      "sum_var": 17.446657180786133
+     },
+     "rest": {
+      "n": 42,
+      "min": -3.9017937183380127,
+      "max": 13.37778377532959,
+      "mean_of_means": 0.2605828642845154,
+      "median_sd": 0.1647615134716034,
+      "max_sd": 2.320992946624756,
+      "n_const(sd<1e-6)": 8,
+      "n_near_const(sd<1e-2)": 12,
+      "frac_|x|>=9.9": 0.0001619047619047619,
+      "sum_var": 13.30130672454834
+     }
+    },
+    "normalised": {
+     "vision": {
+      "n": 256,
+      "min": -1.8700971603393555,
+      "max": 3.202317476272583,
+      "mean_of_means": -2.3871039957157336e-05,
+      "median_sd": 0.9999989867210388,
+      "max_sd": 1.00002920627594,
+      "n_const(sd<1e-6)": 0,
+      "n_near_const(sd<1e-2)": 0,
+      "frac_|x|>=9.9": 0.0,
+      "sum_var": 255.999267578125
+     },
+     "rest": {
+      "n": 42,
+      "min": -10.0,
+      "max": 10.0,
+      "mean_of_means": -0.002253445563837886,
+      "median_sd": 0.9999873638153076,
+      "max_sd": 1.0000174045562744,
+      "n_const(sd<1e-6)": 8,
+      "n_near_const(sd<1e-2)": 8,
+      "frac_|x|>=9.9": 0.000419047619047619,
+      "sum_var": 27.96910858154297
+     },
+     "share_of_input_variance_from_vision": 0.901506245136261
+    }
+   },
+   "probe_vision_only": {
+    "n_train": 14000,
+    "n_test": 6000,
+    "chance_majority": 0.16016666666666668,
+    "ridge": 0.18,
+    "mlp": 0.19233333333333333,
+    "control_permuted_ridge": 0.117,
+    "control_permuted_mlp": 0.1235
+   },
+   "cpu_s": 188.4
+  },
+  "s2": {
+   "obs_width": 122,
+   "vision_width": 80,
+   "deaths": 6,
+   "label_missing": 0,
+   "stats": {
+    "raw": {
+     "vision": {
+      "n": 80,
+      "min": 0.0,
+      "max": 0.9959391355514526,
+      "mean_of_means": 0.11498843133449554,
+      "median_sd": 0.11609011888504028,
+      "max_sd": 0.3564980924129486,
+      "n_const(sd<1e-6)": 29,
+      "n_near_const(sd<1e-2)": 32,
+      "frac_|x|>=9.9": 0.0,
+      "sum_var": 3.241570234298706
+     },
+     "rest": {
+      "n": 42,
+      "min": -3.9017937183380127,
+      "max": 13.37778377532959,
+      "mean_of_means": 0.2605828642845154,
+      "median_sd": 0.1647615134716034,
+      "max_sd": 2.320992946624756,
+      "n_const(sd<1e-6)": 8,
+      "n_near_const(sd<1e-2)": 12,
+      "frac_|x|>=9.9": 0.0001619047619047619,
+      "sum_var": 13.30130672454834
+     }
+    },
+    "normalised": {
+     "vision": {
+      "n": 80,
+      "min": -1.263630986213684,
+      "max": 10.0,
+      "mean_of_means": -0.0005023569683544338,
+      "median_sd": 0.9999890327453613,
+      "max_sd": 1.0000501871109009,
+      "n_const(sd<1e-6)": 29,
+      "n_near_const(sd<1e-2)": 29,
+      "frac_|x|>=9.9": 1e-05,
+      "sum_var": 48.08050537109375
+     },
+     "rest": {
+      "n": 42,
+      "min": -10.0,
+      "max": 10.0,
+      "mean_of_means": -0.002253445563837886,
+      "median_sd": 0.9999873638153076,
+      "max_sd": 1.0000174045562744,
+      "n_const(sd<1e-6)": 8,
+      "n_near_const(sd<1e-2)": 8,
+      "frac_|x|>=9.9": 0.000419047619047619,
+      "sum_var": 27.96910858154297
+     },
+     "share_of_input_variance_from_vision": 0.632225513458252
+    }
+   },
+   "probe_vision_only": {
+    "n_train": 14000,
+    "n_test": 6000,
+    "chance_majority": 0.16016666666666668,
+    "ridge": 0.566,
+    "mlp": 0.42766666666666664,
+    "control_permuted_ridge": 0.11966666666666667,
+    "control_permuted_mlp": 0.1355
+   },
+   "cpu_s": 182.0
+  }
+ }
+}

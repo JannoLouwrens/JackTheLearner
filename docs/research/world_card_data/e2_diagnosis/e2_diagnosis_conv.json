@@ -1,0 +1,8 @@
+{
+ "n_probe": 20000,
+ "deaths": 6,
+ "chance_majority": 0.16016666666666668,
+ "conv1d": 0.213,
+ "control_permuted_conv1d": 0.12316666666666666,
+ "cpu_s": 365.6
+}
