@@ -5498,3 +5498,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - `registry.STAGE3_HOLD` (ruling 213): `ready()` skips T2.01's 9 dependents (67 → 58 ready), `blocked` names them; coverage no longer lists T2.17/T5.07/T4.04 as "fillable today". 270 spec shas unchanged; planted test ALL PASS, mutant caught. Offset: `next`'s long note shrunk (run.py net −5 lines).
 - Guards: coverage rc 2 identical before/after apart from the nine (pre-existing reds); decisions/champions rc 0.
 - Served: 4 (the tool that picks work tells the truth), 5 (no slot can be spent on a stage-3 spec by accident).
+
+## 2026-12-14 15:45 · JACK · Next-up 2: E3 (labels as the critic's teacher, never his eye) — prior + draft prereg
+- Seats 15:38 (Kaggle after repeated 429s): 5/5 CPU B-mem RUNNING; GPU s4103 (J54) and T1.14 both STILL QUEUED (T1.14 10 h, no watcher). J53/J54/J48/J55/J50/J52 cannot launch → Next-up 2.
+- Harvested J53's box test: `test_e2b_chain` S identity ALL PASS (N passed 14:43) → J53's timing kernel is ready for the first free CPU seat.
+- PRIORS §5: "Labels as a teacher" — Pinto 2017 (1710.06542) + Baisero & Amato 2022 (2105.11674), abstracts re-read via arXiv API: the unbiased form gives the critic the actor's obs AND the state.
+- DRAFT `prereg/e3_teacher_labels.md`: E3-A (critic + bins16 kinds), E3-X (permuted labels, must fail), J53's Z/NB as paired rows, seeds 3101–3103, 300k; plus a 50k "teacher leaves" tail (labels zeroed) — found: an asymmetric critic needs labels at EVERY update, so without the tail E3 could not pass END-FIT row 2. Not built, not frozen, no run before J53 reads.
+- Served: 2 (the labels stand around him as a teacher, not inside him), 7 (END-FIT: tests whether the skill survives the teacher leaving).
