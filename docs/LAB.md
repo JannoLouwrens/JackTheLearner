@@ -137,3 +137,18 @@ Folded 2026-11-12 23:40 (was 20 KB): full text of every entry is in git
   at the race's ~8.6k-decision life it is ≈ 47 meals vs B's 33.11 (1.4 ×).
   Escape is crude, so 5.51 is still a lower bound; not re-run to pass a bar.
   → INBOX (correct §9's limits line). END-FIT 4–5. Philosophy 3, 4.
+
+- 12-14 · **The mouth names it, on the eye that hands nothing** (Vision
+  encoder; `hindsight_nb.py`; new reason to reopen the closed hindsight eye:
+  on J53's unlabelled `namebits` eye the kind is NOT handed — ridge reads
+  food's bearing .308 vs bins16 .566). **Bet:** at each meal he stamps the
+  8-bit look of his nearest ray; each ray gets a channel = LIFT of its look
+  (at-mouth-when-eating ÷ near-at-all), 1152 numbers become 256, and "this
+  look is food" comes from his own mouth in a few meals instead of 128 rays'
+  weights over 1M decisions. Could beat NB/S in J53's race: smaller, faster to
+  bind, carried across death. **Kill (frozen before judge seeds; dev 7301
+  only: NB .308, HL .428, yoked .328, told-shape .667):** judge seeds
+  7341–7343, 20k random decisions, J53's probe; ALIVE iff on ≥ 2/3 HL ≥ NB
+  + .10 and ≥ yoked + .10, and mean HL ≥ .45; VOID < 3 meals. **Prior:**
+  hindsight relabelling (Andrychowicz 2017), object-tracking labels (Pathak
+  2017) at 10⁴–10⁶ clips; conditioned taste preference; nothing at ~5 meals.
