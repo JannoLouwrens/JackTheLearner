@@ -749,7 +749,8 @@ def test_segment_cap_is_per_variant_and_no_variant_moves_it_today():
     # still sits at r1_run's 3, and a new key anywhere turns this red.
     MOVED = {"e2": 4, "stage2mem": 6,   # J48 12-09: B-mem units need 4-5 sessions (ruling 198)
              "e2b": 2, "e2c": 2,       # J53 12-14: 300k pilots, one carry at most (never flown)
-             "k1b": 4}                 # J55 12-14: 1M 3-cell units ~15.6 h (never flown)
+             "k1b": 4,                 # J55 12-14: 1M 3-cell units ~15.6 h (never flown)
+             "r3": 4}                  # J52 12-15: J32's 1M units took 2-3 of 3 (never flown)
     assert {k: v["max_segments"] for k, v in jl.VARIANTS.items()
             if "max_segments" in v} == MOVED, "only the named variants move the cap"
     A = "B20-bins16"

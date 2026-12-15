@@ -156,6 +156,18 @@ VARIANTS = {
     "r2": {"prereg": "experiments/forge/rounds/r2/spec.json", "arms": jc.R2_ONLY,
            "out": Path("/data/jack-logs/forge/r2/chains"), "tag": "r2",
            "timing": Path("/data/jack-logs/pilot_b20/timing_kernel.json")},
+    # J52 forge r3 DRAFT (experiments/forge/drafts/r3_spec.json): rung M's 50 cells
+    # (pilot_b2.r3_cells: 4 arms x 1461-1470 + the lr-0 twin on every seed, seed-
+    # major, every unit mixed) 3 a kernel -> 17 UNITS (the last holds 2), 1M. The
+    # "prereg" is rounds/r3/spec.json — absent until the freeze moves it there, and
+    # its status must begin "FROZEN", so every job refuses before then. Price source
+    # is J32's 1M units (no timing kernel owed); its own timing file all the same,
+    # never J32's. Cap 4: J32's 1M 3-cell units took 2-3 of r1_run's 3 kernels
+    # (8.45-14.88 h at SEG_WALL_S 7.5 h), so one slow host would lose a run at 3.
+    "r3": {"prereg": "experiments/forge/rounds/r3/spec.json", "arms": jc.R3_ONLY,
+           "out": Path("/data/jack-logs/forge/r3/chains"), "tag": "r3",
+           "timing": Path("/data/jack-logs/forge/r3/timing_kernel.json"),
+           "max_segments": 4},
 }
 
 
@@ -163,6 +175,13 @@ def r2_pack() -> dict:
     """{unit: [(arm, seed), ...]} — pilot_b2.r2_cells() three a unit -> 10 units."""
     from experiments.pilot_b2 import r2_cells
     flat = r2_cells()
+    return {i // 3 + 1: flat[i:i + 3] for i in range(0, len(flat), 3)}
+
+
+def r3_pack() -> dict:
+    """{unit: [(arm, seed), ...]} — pilot_b2.r3_cells() three a unit -> 17 units (16 x 3 + 1 x 2)."""
+    from experiments.pilot_b2 import r3_cells
+    flat = r3_cells()
     return {i // 3 + 1: flat[i:i + 3] for i in range(0, len(flat), 3)}
 
 
@@ -331,6 +350,10 @@ def set_variant(name: str) -> None:
     elif name == "r2":
         from experiments.pilot_b2 import R2_T
         PACK, RUN_T = r2_pack(), R2_T
+        SEEDS = tuple(sorted(PACK))
+    elif name == "r3":
+        from experiments.pilot_b2 import R3_T
+        PACK, RUN_T = r3_pack(), R3_T
         SEEDS = tuple(sorted(PACK))
     elif name == "e2":
         from experiments.pilot_b2 import E2_T

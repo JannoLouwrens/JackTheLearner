@@ -57,6 +57,11 @@ S2_ONLY = ("S2-B", "S2-F-blind")
 # save/load; P2's life-reset callback re-derives its next mark from the carried
 # model's param_resets, which the carry stores and checks (life_resets_at).
 R2_ONLY = ("R2-BK1", "R2-BK1-lr0", "R2-P0", "R2-P2", "R2-P6", "R2-C5")
+# J52 forge r3 DRAFT (experiments/forge/drafts/r3_spec.json, NOT frozen): rung M's
+# arms (pilot_b2.PILOT_R3_ARMS) at 1M — the SAME changes as r2's on J32's cell, so
+# the same carry path: K1's resets ride param_resets, P2's life_resets_at is stored
+# and checked, C5's batch/tau/warm-up ride make_b (tests/test_r3_chain.py).
+R3_ONLY = ("R3-BK1", "R3-BK1-lr0", "R3-P2", "R3-P6", "R3-C5")
 # J49 E2 DRAFT (prereg/e2_unlabelled_eye.md, NOT frozen): S2-B and its blind
 # twin on row128/name paint (pilot_b2.PILOT_E2_ARMS); same MF carry path.
 E2_ONLY = ("E2-B", "E2-F-blind")
@@ -78,7 +83,7 @@ E2B_ONLY = ("E2B-Z", "E2B-N", "E2B-NB", "E2B-S")
 # (tests/test_e2cm_chain.py: cut == whole; a carry that forgets them differs).
 E2CM_ONLY = ("E2CM-Z", "E2CM-H", "E2CM-HY")
 CARRIED_ARMS = (J24_ONLY + J24K1_ONLY + B20_ONLY + MF_ONLY + ER_ONLY + S2_ONLY + R2_ONLY
-                + E2_ONLY + K1B_ONLY + E2B_ONLY + E2CM_ONLY)
+                + R3_ONLY + E2_ONLY + K1B_ONLY + E2B_ONLY + E2CM_ONLY)
 MF_FILE = "memfloor.pkl"
 ER_FILE = "racecount.json"
 ER_WINDOW = 50_000                # beside-table window (prereg "Beside")
@@ -538,7 +543,7 @@ def run_cell_carried(arm: str, seed: int, T: int, *, carry_dir, resume_from=None
         rec["shuffled"] = True if c["shuffled"] is True else c["shuffled"]
     rec["paint"] = c["paint"]
     rec["segments"] = segs
-    if arm in R2_ONLY + E2B_ONLY + E2CM_ONLY:   # as run_pilot_cell adds it
+    if arm in R2_ONLY + R3_ONLY + E2B_ONLY + E2CM_ONLY:   # as run_pilot_cell adds it
         rec["terminal_obs"] = c.get("terminal_obs")
     if critic is not None:               # E2B-S only, as run_b records it
         rec["critic"] = critic

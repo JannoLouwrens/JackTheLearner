@@ -256,10 +256,10 @@
  },
  "machine": {
   "box": "no learner run on the box",
-  "launch": "as chains (j24_launch pack, 3 cells a unit, mixed arms, each twin on its own seed's unit), max_segments as J32's 1M units",
+  "launch": "as chains (j24_launch --variant r3: pack 3 cells a unit, mixed arms, each twin on its own seed's unit -> 17 units), max_segments 4: J32's 1M 3-cell units took 2-3 of r1_run's 3 kernels (8.45-14.88 h at 7.5 h a segment), so one slow host would lose a run at 3; the cap is controller-side only and moves no arm, seed, metric or budget line",
   "builds_owed_before_freeze": [
    "pilot_b2.PILOT_R3_ARMS (R3-BK1 / -lr0 / P2 / P6 / C5 at 1M, resets 50k..950k; every dict above byte-identical) + r3_cells() (50 cells, 17 units)",
-   "j24_chain R3 support (P2 callback per chunk, life_resets_at carried) + j24_launch --variant r3 refusing unless rounds/r3/spec.json status begins FROZEN",
+   "BUILT 12-15 (FORGE): j24_chain.R3_ONLY carried (K1 param_resets / P2 life_resets_at / C5 batch-tau-warm-up checked on load) + j24_launch --variant r3 (17 units at 1M, own folder /data/jack-logs/forge/r3, refuses unless rounds/r3/spec.json status begins FROZEN); tests/test_r3_chain.py (cut == whole for R3-BK1 / P2 / C5, two planted carries refused), tests/test_r3_launch.py",
    "r3_read: rung-S rows from r2's raw (r2_read.rows_from_units), rung-M rows from r3's raw at T 1M; ruler 0.398 FIRST; then climb(spec, rows, 'M'); prints, writes nothing",
    "judge lock for r3 over the round's judge files only (experiments/forge/__init__.py, metric.py, r3_read.py), never experiments/registry.py (ruling 201)"
   ],
