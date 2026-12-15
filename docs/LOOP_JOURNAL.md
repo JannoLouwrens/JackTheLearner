@@ -5730,3 +5730,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Pushed `jack-ladder-1797314934` from clean wt `/data/wt/jack-e2cg` @25b35639, JACK_NO_FAILOVER=1 (log `/data/jack-logs/e2c/launch_j53_e2c_gpu_timing.log`; first try refused only because `/data/jack-logs/e2c/` did not exist). GPU seats 2/2 (e2b s3101 RUNNING on seat 1). NO retry on any miss.
 - Next: harvest; price 3 kernels at the 3-cell rate against Kaggle's own W50 meter − e2b's unflown seeds at 11.3 − 1 T4-h, home by Fri 18Z; the 08:30Z CPU timing proceeds regardless.
 - Served: 6 (Kaggle's free GPU hours that expire Friday, used instead of the CPU seats his queue waits on) and 3 (the venue is priced, not argued). Did not move the creature itself.
+
+## 2026-12-15 06:25 · JACK · J53: e2c GPU probe harvested and priced — stays on CPU
+- Landed the dirty meters first (`a6231d95`, ruling 167).
+- Probe `jack-ladder-1797314934` home rc 0 ×3, `jax_backend` gpu: Z 45.46, H 66.14, HY 63.73 dec/s (20k, 0.15 T4-h). Z binds → ≈ 1.9 T4-h a 300k kernel, family ≈ 5.7.
+- Ruling 220 (b) budget from Kaggle's OWN `kaggle quota` (12.81 h left, 17.19 used vs our 14.25 charged + s3101 in flight): 12.81 − e2b worst (s3101 ≤ 0.8 left + 2 × 3.77) − 1 ≈ 3.5 < 5.7 → switch did NOT fire; no retry. Written into `e2c_mouth_eye.md` before any stamp and into sheet (e).
+- e2b s3101 is at 2.95 h on Kaggle, past its 1.93-h probe price — the worst case (contention) is the live one; watch s3102's time.
+- Served: 6 (free GPU spent only where it fits; e2b's claim protected) and 3 (venue decided by a price, not argued). Did not move the creature itself.

@@ -59,6 +59,13 @@ only; HY is H's width-matched control and the one that decides credit.
   if Kaggle's 4 vCPUs are real cores: H/HY ≈ 22.7, Z ≈ 10.6 dec/s → Z 300k ≈ 7.9 h (still >
   one 7.5-h segment: `max_segments` 2 stands), family ≈ 25 kernel-h, not 32. Hyper-threads would
   put it back near the 10.5 h line. The timing cell (20k, Z ≈ 0.6 h + setup, est 1.0 h) decides.
+- **GPU venue: priced 12-15 06:25, switch did NOT fire → venue stays CPU as drafted (ruling 220).**
+  Probe `jack-ladder-1797314934` (Kaggle T4, Z/H/HY @973 one kernel, 20k, rc 0 ×3, `jax_backend`
+  gpu; `/data/jack-logs/e2c/timing_kernel_gpu.json`): Z **45.46**, H **66.14**, HY **63.73** dec/s,
+  setup 58 s, kernel 614 s, billed 0.15 h. Z binds: 300k ≈ 1.9 T4-h a kernel → family ≈ **5.7 T4-h**.
+  Budget per 220 (b): Kaggle's own `kaggle quota` 12.81 h left − e2b unflown at 3.77 a seed (s3102,
+  s3103 = 7.53, plus s3101's ≤ 0.8 h still to run at worst) − 1 reserve ≈ **3.5 T4-h < 5.7**
+  (4.3 even ignoring s3101). No retry, no re-venue; the 08:30Z CPU timing prices the family.
 
 ## The bar (e2b's, written before any seed)
 

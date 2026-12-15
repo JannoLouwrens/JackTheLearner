@@ -3445,14 +3445,14 @@
         "detached:chain_s2m_2_r208.log": 360.09,
         "detached:chain_s2m_3_r208.log": 353.63,
         "detached:chain_s2m_4_r208.log": 362.34,
-        "detached:chain_s2m_5_r208.log": 353.95,
+        "detached:chain_s2m_5_r208.log": 361.81,
         "detached:launch_j50_smoke.log": 209.0,
         "detached:launch_j53_e2c_gpu_timing.log": 27.58,
         "detached:launch_j53_gpu_timing.log": 28.63,
         "detached:launch_j54_pilot_e2_s4103_lr0.log": 563.19,
         "detached:launch_j54_pilot_e2_s4104.log": 507.35
       },
-      "used_s": 3829.33
+      "used_s": 3837.19
     }
   },
   "last_child_s": {
