@@ -121,6 +121,10 @@ def read(variant: str, cells_dir: Path = None, prereg: Path = None, reads: Path 
     if reads and reads.exists() and reads.read_text().strip():
         raise R.Refused(f"{variant} was already read once ({reads}); a second read is a sitting's line")
     out = judge(R.load(cells_dir), variant)
+    gone = [r for r in out.get("refused", []) if str(r).endswith(": missing")]
+    if gone:   # 12-15: a cell not home is not yet run, not a refused run — never burn the once
+        raise R.Refused(f"{variant} is not home ({len(gone)} cells missing, e.g. {gone[0]}): "
+                        "nothing is judged and the read-once is untouched")
     out.update(read_at=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), cells=str(cells_dir))
     if reads:
         reads.parent.mkdir(parents=True, exist_ok=True)

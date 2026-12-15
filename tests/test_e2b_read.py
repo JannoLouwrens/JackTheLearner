@@ -124,9 +124,16 @@ def test_read_once_and_frozen_only():
         assert out["arms"]["NB"]["verdict"] == "eats" and reads.exists()
         _raises(lambda: E.read("e2b", cd, pre, reads), "already read once")
         _raises(lambda: E.read("e2x", cd, pre, reads), "unknown variant")
-    # the real preregs are DRAFTs today: the real read refuses
+    # the real preregs: e2c is a DRAFT (refused "not FROZEN"); e2b FROZE 12-15 with no
+    # cell home -> refused "not home", and nothing written (a once-read never burned early)
     for v in E.VARIANTS:
-        _raises(lambda: E.read(v, reads=False), "not FROZEN")
+        _raises(lambda: E.read(v, reads=False), "not FROZEN" if v != "e2b" else "not home")
+    with tempfile.TemporaryDirectory() as td:
+        reads = Path(td) / "reads.jsonl"
+        pre = Path(td) / "pre.md"
+        pre.write_text("# x\n**STATUS: FROZEN 2026-12-15 (`abc`)**\n")
+        _raises(lambda: E.read("e2b", Path(td) / "empty", pre, reads), "not home")
+        assert not reads.exists(), "a read of an absent family wrote the once-file"
 
 
 def _rec(arm, seed, lives):

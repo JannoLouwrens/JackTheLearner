@@ -1,8 +1,9 @@
 # Pre-registration — E2b: why seeing made brain B worse than blind (ORDERS J53 step 3)
 
-**STATUS: DRAFT 2026-12-14 08:20 UTC (JACK worker). NOT frozen. Freeze is the worker's own
-(rulings 127(c), 135) once the two missing pieces below are built, tested and timed. No seed of
-any arm has run.**
+**STATUS: FROZEN 2026-12-15 03:30 UTC (JACK worker, rulings 127(c), 135, 216, 217). Venue Kaggle T4
+(section "Venue"), priced by probe `jack-ladder-1797302291`; launcher venue `c41c8b0e`. Arms, seeds 3101–3103,
+T 300k and the bar are as drafted. No seed of any arm had run at the stamp. Read ONCE by `e2b_read e2b`.**
+(drafted: DRAFT 2026-12-14 08:20 UTC (JACK worker). NOT frozen. Freeze is the worker's own (rulings 127(c), 135) once the two missing pieces below are built, tested and timed. No seed of any arm has run.)
 
 ## The question
 
@@ -112,8 +113,8 @@ fixed before the price was seen (ruling 217 (d)); it fired on all three clauses:
 Consequence for size: a cell's 300k fits ONE Kaggle session (12 h cap) even at the halved rate;
 no carry is needed (the CPU section's `max_segments` 4–5 does not apply on this venue). Each
 cell must print jax's backend and exit FAILED unless it is the GPU (as the probe's did).
-Not yet built (12-15): the GPU path of the race launcher (`j24_launch chain` has no `--venue`);
-the stamp waits for it, because a stamp unlocks every launch path on this file, including CPU.
+Built `c41c8b0e`: the venue is the `e2b` variant's own key (no flag can send a race kernel to CPU);
+every race kernel refuses without JACK_NO_FAILOVER=1 (Kaggle only, never Colab).
 
 ## The bar (written before any seed)
 
