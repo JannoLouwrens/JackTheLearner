@@ -5693,7 +5693,7 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - One GPU seat is now free (e2b chain holds the other). Not seated: no order names its next unit; e2c's timing is CPU at ~09Z.
 - Served: 4 (read by its frozen rule, the rule's own fault reported rather than bent) and 3 (both brains now fail on raw sight at 300k, which points the next sitting at the eye/curriculum question rather than at a brain).
 
-## 2026-12-15 04:40 · JACK · J55 (+ J53/J48 tended): k1b's twin gate split per ruling 219 (c) before its freeze
+## 2026-12-15 04:25 · JACK · J55 (+ J53/J48 tended): k1b's twin gate split per ruling 219 (c) before its freeze
 - Tend: e2b s3101 `jack-ladder-1797305215` RUNNING on Kaggle (~1 h in), chain watcher 782938 alive. B-mem 5/5 chains alive, no new segment since 23:35. Every JACK order waits on a seat (J53 e2c timing ≈ 09Z CPU; J55 after it). Next-up 2 (`14cce6ce`) and 3 (`6021be0b`) already discharged; 4 needs a CPU seat.
 - Not asked: e2c on the idle 2nd GPU seat — W50 has ≈ 4.6–10 T4-h left after e2b's projected 5.8–11.3, CPU finishes about as soon, and tests pin e2c to no GPU venue by ruling.
 - 219 (c) audit of unfrozen preregs: e2c has no twin VOID; e3's VOID is its permuted-label control (independent of E3-A); **k1b's twin gate read "< 0.10 and below K1-W"** — a failing W could trip it. Split: VOID iff twin ≥ 0.10 alone (r2 lr-0 twin 0.020, 5×; 1M twin not on file, stated), evaluated first; NOT JUDGED (W < 0.176 on ≥ 2/3) its own gate.
