@@ -5767,3 +5767,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - e2b s3102 still flying (pushed 06:59); Kaggle status API 429 again. No read taken.
 - Next: harvest e2c timing → price → cap → freeze e2c before e2b's read; k1b's timing takes the next free seat (unit 3 ≈ 10Z).
 - Served: 6 (a freed free seat used the minute it opened) and 4 (e2c priced and frozen before any read can steer it). Did not move the creature itself.
+
+## 2026-12-15 08:40 · JACK · J53 tend (both kernels RUNNING) → Next-up 4 (two recorded lines, no run)
+- J53: Kaggle says e2c CPU timing `jack-cpu-1797322820` RUNNING (pushed 08:20) and e2b s3102 `jack-ladder-1797317958` RUNNING (pushed 06:59). Batch seats 5/5 (B-mem units 1/3/4/5 + e2c timing) → no seat for k1b timing or J56 (a)'s TPU re-push. Nothing to harvest.
+- Next-up 4 DONE: `CHAMPIONS.md` Person-model row — LAB's `recency-trust` finding recorded: under partial checking the shipped `_trust` migrates .110 vs .779 fully checked, so SO.10's next race needs a partial-verification life. Freeze sheet (e): `conv_eye.py` (nn.Conv in `fori_loop`, 442.7 vs 20.8 ms a gradient) overstates a conv eye; price with `conv_eye_s.CircConv1D` (S 3.95 dec/s box, 45.58 T4).
+- T0.29 goes stale on the CHAMPIONS edit (cheap; regate re-buys). Meters (cpu_budget, gpu_submissions) landed with it.
+- Served: 4 (a seat's arena that cannot fail where his users' machines would is named before its next race) and 3. Did not move the creature itself — his runs are in flight.
