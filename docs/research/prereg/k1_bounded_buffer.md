@@ -1,8 +1,13 @@
 # k1_bounded_buffer — does K1 keep him eating when his replay cannot hold his whole life? (J55)
 
-**STATUS: DRAFT 2026-12-14 (JACK, J55). Not frozen; no seed has run. Freezes by
+**STATUS: FROZEN 2026-12-15 10:20 UTC (JACK worker, rulings 127(c), 212, 224). Venue Kaggle CPU,
+priced by timing kernel `jack-cpu-1797326588` @`afe3b0da` (item 4 below); `max_segments` 4.
+Arms W/F/R + lr-0 twin, seeds 3301–3303 (twin 3301), T 1M, the forge's ruler and the rule below
+are as drafted; the 300k-FIFO 4th cell is NOT added (no 4-cell wall was measured → the draft's
+default). No seed of any arm had run at the stamp. Read ONCE by `k1b_read` when all four units are home.**
+(drafted: STATUS: DRAFT 2026-12-14 (JACK, J55). Not frozen; no seed has run. Freezes by
 the worker itself (rulings 127(c), 212) once the "Owed before a freeze" list is
-struck through — terms below move only before that line is stamped.**
+struck through — terms below move only before that line is stamped.)
 
 ## Question
 B's learning rule K1 (full network resets every 50k decisions, replay and
@@ -71,7 +76,7 @@ NaN or cut cell scores 0 and counts against its arm. Tie-break / beside: late
 meals a life over the same lives; the post-reset dip (meals in the 5k decisions
 after each reset vs the 5k before), deciding nothing.
 
-## Rule (proposed)
+## Rule (frozen 12-15 10:20)
 Per seed s, r_X(s) = score(K1-X, s) / score(K1-W, s).
 Two gates, evaluated in this order, each BEFORE and independently of any arm's
 branch (ruling 219 (c), amended 12-15 before any freeze or seed: the draft's
@@ -133,9 +138,14 @@ failed on 3301 could trip the world-leak gate — the overlap 219 forbids):
    S2-B cell's does. As drafted: arms `PILOT_K1B_ARMS` (K1-W, K1-F, K1-R, K1-W-lr0) as a SEPARATE dict,
    S2-B byte-identical; chain carry must save and restore BOTH stores and the
    reservoir's seen-count + rng (cut == whole test, `j24_chain` shape).
-4. Timing cell (ruling 99; the reservoir is a new shape): one < 1 kernel-h
-   Kaggle CPU kernel, 3 cells × 20k on seeds 3391–3393 (not race seeds), dec/s
-   beside S10's 17.8; also the 4-cell wall for the open 300k-FIFO line.
+4. ~~Timing cell~~ HOME 12-15 09:41 (`jack-cpu-1797326588`, Kaggle CPU, nproc 4, 3 cells × 20k
+   on 3391–3393, pin `afe3b0da`, run 1072 s, setup 19 s; `/data/jack-logs/k1b/timing_kernel.json`):
+   W **19.69**, F **21.63**, R **20.52** dec/s (S10 17.8). W binds: 1M ≈ **14.1 h** a unit → two
+   7.5-h segments with ≈ 6 % headroom; **`max_segments` 4** kept (2× slack for a slow host or a
+   cut segment). The twin (one W-shaped cell, lr 0) priced at W's rate. Family 4 × 14.1 ≈ **56
+   kernel-h**, 0 GPU (draft 60). The 4-cell wall was NOT measured (the kernel ran 3 cells) → the
+   300k-FIFO line stays out by the draft's default; the reading says "R holds — size or
+   composition, not separated" if R holds and F falls. Rule "(proposed)" above is frozen as written.
 5. ~~Carry size~~ CHECKED 12-14 (box, by ratio): a unit's three buffers hold
    1M + 100k + 300k = 1.4M transitions vs an S2-B unit's 3 × 1M = 3.0M, same
    layout (obs+next_obs+act float32, `optimize_memory_usage` off in both), so a
