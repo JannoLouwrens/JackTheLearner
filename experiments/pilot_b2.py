@@ -771,6 +771,13 @@ PILOT_R3_ARMS = {
                   tau=0.00367271, learning_starts=2500),        #   (the yardstick)
 }
 R3_ARMS = ("R3-BK1", "R3-P2", "R3-P6", "R3-C5")
+# P7 (FORGE_POOL; PUBLISHED_PRIORS §34; Director 12-15): rung S ONLY, beside
+# r2's home rows on the same seeds 1451-1455 at 300k. Base = r2's B+K1 with
+# its wipes REMOVED (P7 is "decay, no wipes") and optax.adamw at weight_decay
+# 1e-2 (SimBa / Li 2023), actor and critics. Not in R3_ARMS (rung M never).
+PILOT_R3S_ARMS = {
+    "R3S-P7": dict(_R2_P2, optimizer="adamw", weight_decay=1e-2),
+}
 
 
 def r3_cells() -> list:
@@ -788,7 +795,7 @@ def r3_cells() -> list:
 def arm_cfg(arm: str) -> dict:
     for d in (PILOT_ARMS, E2C_ARMS, E2C_AUTO_ARMS, J17_ARMS, J17_HUNT_ARMS, J24_ARMS,
               J24K1_ARMS, PILOT_B20_ARMS, PILOT_MF_ARMS, PILOT_ER_ARMS,
-              PILOT_S2_ARMS, PILOT_R2_ARMS, PILOT_R3_ARMS, PILOT_E2_ARMS, PILOT_E2NB_ARMS,
+              PILOT_S2_ARMS, PILOT_R2_ARMS, PILOT_R3_ARMS, PILOT_R3S_ARMS, PILOT_E2_ARMS, PILOT_E2NB_ARMS,
               PILOT_E2B_ARMS, PILOT_K1B_ARMS, PILOT_E2CM_ARMS):
         if arm in d:
             return d[arm]
@@ -857,7 +864,8 @@ def run_pilot_cell(arm: str, seed: int, food_floor_only: bool,
                   "param_resets",   # J17_HUNT_ARMS / J24K1_ARMS only
                   "batch_size", "tau", "learning_starts",  # forge r2 C5 only
                   "life_reset_every",                      # forge r2 P2 only
-                  "buffer_size", "replay_buffer", "reservoir_size"):  # J55 K1B only
+                  "buffer_size", "replay_buffer", "reservoir_size",  # J55 K1B only
+                  "weight_decay"):                         # forge r3 rung-S P7 only
             if k in c:
                 kw[k] = c[k]
         rec = run_b(seed, T, world=world, gamma=c["gamma"],

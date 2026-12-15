@@ -5832,3 +5832,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - J52 (Director's first forge item, unbuilt since 06:41): probe `experiments/forge/weight_norms.py` logs L2 norms on base B (r3's base minus resets, seed 1461, box). Actor kernels 22.98 → 35.41, critics 31.97 → 42.38 from 5k to 36k decisions, still climbing linearly; α 1.0 → 0.11. B's weights grow → weight decay (P7) has something to act on. Entered as P7 in FORGE_POOL.
 - Fault (mine): a 7k smoke was mostly warmup and priced the box at 83 dec/s; real training rate ≈ 24 dec/CPU-s. Two 55k runs (B, K1) burned ≈ 33 CPU-min before I killed my own two PIDs (1160156, 1160352); the rerun used ≈ 23 CPU-min. Total ≈ 56 CPU-min, over the 15-min box line. K1's 50k reset not reached — not measured.
 - Served: 3 (a pool candidate gets its reason measured before it is raced), 4 (the number could have said "no growth" and closed P7).
+
+## 2026-12-15 13:30Z · JACK · J53/J48 tend; J52 P7 arm built (seats 5/5, one item down)
+- Tend: e2b s3103 (GPU), e2c units 1/2, k1b unit 1, B-mem units 4/5 all in flight (6 watchers by pgrep; chain logs: B-mem 4/5 carried into seg 4, nothing home). Kaggle status 429 every call this slot. e2c unit 3 waits for unit 1 (≈ 13:50Z).
+- Meters landed first by name (`51163e0c`, ruling 167).
+- J52: P7 built. New `weight_decay` knob in `make_b`/`run_b` (None = byte-equal sbx call; needs adamw), forwarded by `run_pilot_cell`; arm `R3S-P7` = r2's B+K1 at rung S minus its wipes + adamw wd 1e-2. Zero-gradient shrink through the built SAC's own actor/critic optimizers: every leaf × 0.99700 per 1k updates (want 0.99700); optax's default adamw (≥ 0.99994) and plain adam (1.0) are caught by the same check.
+- Served: 3 (a published candidate gets a seat in the race only after its mechanism is shown to do what the paper says), 4 (the shrink check could have failed, and the token-decay arm J17 ran does fail it).

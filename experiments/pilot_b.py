@@ -333,7 +333,8 @@ def make_b(venv, seed: int, T: int, lr: float = 3e-4, use_sde: bool = True,
            critic: str | None = None, param_resets: list | None = None,
            batch_size: int | None = None, tau: float | None = None,
            learning_starts: int | None = None, buffer_size: int | None = None,
-           replay_buffer_class=None, replay_buffer_kwargs: dict | None = None):
+           replay_buffer_class=None, replay_buffer_kwargs: dict | None = None,
+           weight_decay: float | None = None):
     """Brain B with §1/§5's settings (table above). lr=0 is the floor arm;
     use_sde=False is the item-6 exploration arms' plain SAC sampling.
     gamma=None is GAMMA (J8's 0.995); J11's arm G passes another discount.
@@ -360,13 +361,22 @@ def make_b(venv, seed: int, T: int, lr: float = 3e-4, use_sde: bool = True,
     buffer_size / replay_buffer_class / replay_buffer_kwargs (12-14, J55 draft
     `prereg/k1_bounded_buffer.md`): None = max(T, 50k), SB3's own buffer, no
     class/kwargs key handed -- unchanged; a size bounds the FIFO, a class (and
-    its kwargs) is handed to sbx as-is (tests/test_make_b_buffer_knobs.py)."""
+    its kwargs) is handed to sbx as-is (tests/test_make_b_buffer_knobs.py).
+    weight_decay (12-15, J52 forge P7): None = unchanged (no optimizer_kwargs
+    key handed); a value needs optimizer="adamw" and is handed to sbx as
+    policy_kwargs["optimizer_kwargs"] = {"weight_decay": value} -- actor AND
+    critics, no mask (sbx builds both from one optimizer_class/kwargs pair;
+    tests/test_make_b_weight_decay.py checks the shrink on zero gradients)."""
     from sbx import SAC
     if policy_kwargs is None:
         policy_kwargs = dict(layer_norm=True, net_arch=[256, 256])
     if optimizer is not None:
         import optax
         policy_kwargs = dict(policy_kwargs, optimizer_class=getattr(optax, optimizer))
+    if weight_decay is not None:
+        if optimizer != "adamw":
+            raise ValueError("weight_decay needs optimizer='adamw' (decoupled decay)")
+        policy_kwargs = dict(policy_kwargs, optimizer_kwargs={"weight_decay": float(weight_decay)})
     algo = SAC
     if critic == "conv":      # J22 h4: conv encoder + random shift (experiments/conv_eye.py)
         from experiments.conv_eye import POLICY_KWARGS, ConvEyeSAC
@@ -559,7 +569,8 @@ def run_b(seed: int, T: int, lr: float = 3e-4, arm: str = "b",
           param_resets: list | None = None, batch_size: int | None = None,
           tau: float | None = None, learning_starts: int | None = None,
           life_reset_every: int | None = None, buffer_size: int | None = None,
-          replay_buffer: str | None = None, reservoir_size: int | None = None) -> dict:
+          replay_buffer: str | None = None, reservoir_size: int | None = None,
+          weight_decay: float | None = None) -> dict:
     """One learning run of T decisions; returns the per-life log + timing.
     buffer_size / replay_buffer / reservoir_size (12-14, J55 item 3): None =
     unchanged (make_b's whole-life buffer, no record key); a size bounds the
@@ -604,7 +615,8 @@ def run_b(seed: int, T: int, lr: float = 3e-4, arm: str = "b",
                    ent_coef=ent_coef, policy=policy, policy_kwargs=policy_kwargs,
                    optimizer=optimizer, critic=critic, param_resets=param_resets,
                    batch_size=batch_size, tau=tau, learning_starts=learning_starts,
-                   buffer_size=buffer_size, **_replay_kw(replay_buffer, reservoir_size, seed))
+                   buffer_size=buffer_size, **_replay_kw(replay_buffer, reservoir_size, seed),
+                   **({} if weight_decay is None else {"weight_decay": weight_decay}))
     if arm == "bpink":
         _pink_selection(model, seed)
     t_wall, t_cpu = time.time(), time.process_time()
@@ -636,6 +648,7 @@ def run_b(seed: int, T: int, lr: float = 3e-4, arm: str = "b",
             **({} if policy == "MlpPolicy" and policy_kwargs is None and use_sde is None
                else {"policy": policy, "policy_kwargs": policy_kwargs, "use_sde": sde}),
             **({} if optimizer is None else {"optimizer": optimizer}),
+            **({} if weight_decay is None else {"weight_decay": float(weight_decay)}),
             **({} if critic is None else {"critic": critic}),
             **({} if buffer_size is None else {"buffer_size": int(buffer_size)}),
             **({} if replay_buffer is None else
