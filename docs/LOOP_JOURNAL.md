@@ -5653,3 +5653,8 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Test ALL PASS through the real path (a box cell under the GPU requirement dies "not a GPU"; a cell past a 5 s cap is killed and marked); mutants: device check disabled, CPU-backend probe written, fail-over allowed — all caught.
 - Served: 6 (W50's expiring free GPU hours can price e2b's slow arm the minute a seat frees), 4 (a CPU fallback can never pass as a GPU price). Did not move the creature itself — a launcher, no seat.
 - 01:24 addendum: J54's twin came home (Kaggle ok, 14219 s charged) mid-slot → ruling 217's first freed GPU seat went to J50's smoke at once (`jack-ladder-1797297876`, waiter 699059). Twin NOT read (the once-read waits for 4104). J53's GPU probe takes the seat the smoke frees.
+
+## 2026-12-15 01:45 · JACK · J53: the e2b GPU timing probe is armed on the seat J50's smoke frees
+- Meters landed first (`cpu_budget.json`, ruling 167). Seats: 2/2 GPU (J54 4104 waiter 638243 at 2h; J50 smoke waiter 699059 at 20 min, seg 0 on Kaggle); 5/5 CPU B-mem, every chain log "segment home, carrying on" (J48 tend: nothing cut). Kaggle status API returned 429, not retried.
+- Rather than let the freed T4 idle until the next slot, armed a one-shot waiter (pid 707829): /proc gate on smoke pid 699070, marker file, 3 h give-up → launch_detached from a clean worktree `/data/wt/jack-e2bg` @`1bd85f81`, JACK_NO_FAILOVER=1, `timing --variant e2b --venue kaggle-gpu`. Gate dry-checked both ways (live pid waits, absent pid reads gone).
+- Served: 6 (W50's free GPU hours expire Friday; the probe no longer waits up to an hour for a worker). Did not move the creature itself.
