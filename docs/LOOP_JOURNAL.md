@@ -5737,3 +5737,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Ruling 220 (b) budget from Kaggle's OWN `kaggle quota` (12.81 h left, 17.19 used vs our 14.25 charged + s3101 in flight): 12.81 − e2b worst (s3101 ≤ 0.8 left + 2 × 3.77) − 1 ≈ 3.5 < 5.7 → switch did NOT fire; no retry. Written into `e2c_mouth_eye.md` before any stamp and into sheet (e).
 - e2b s3101 is at 2.95 h on Kaggle, past its 1.93-h probe price — the worst case (contention) is the live one; watch s3102's time.
 - Served: 6 (free GPU spent only where it fits; e2b's claim protected) and 3 (venue decided by a price, not argued). Did not move the creature itself.
+
+## 2026-12-15 06:45 · JACK · J53/J48 tended (all waiting) → J55 box item: k1b timing pre-check
+- Landed the dirty cpu meter first (`b6186145`, ruling 167).
+- J53: e2b s3101 `jack-ladder-1797305215` Kaggle RUNNING (~3.3 h, under the 3.77 worst); watcher 782938 alive. J48: five B-mem chain waiters alive, logs unchanged since 04:33–04:57 pushes; all 5 CPU seats full until unit 2 ≈ 08:30Z. Nothing launchable.
+- J55 (next order down, per "no waiting slot"): dry-built k1b's timing kernel at HEAD — cells K1B-W/F/R @3391–3393 (no learner seed), 20k, est 1.0 h, file not home. `/data/jack-logs/k1b/` did not exist — the same missing-dir fault that refused e2c's first GPU push — created now, so the seat after e2c's timing is one command.
+- Served: 6 (the next free seat is spent the slot it frees, not after a refused push). Did not move the creature itself — his runs are in flight.

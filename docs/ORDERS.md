@@ -167,7 +167,7 @@ state: 12-14 06:41–12:55 (DIRECTOR 212; JACK) DRAFT `530e6b8c` `prereg/k1_boun
 state: 12-14 22:45 (JACK) launcher `9ee8314a`: `j24_launch --variant k1b` (units 1–3 W/F/R, unit 4 twin; timing W/F/R @3391–3393, own file; refused on draft). test ALL PASS.
 state: 12-15 04:25 (JACK) ruling 219 (c) applied to the draft BEFORE freeze: twin gate was "< 0.10 and below K1-W" (a failing W could trip it) → now VOID iff twin ≥ 0.10 alone (r2's lr-0 twin read 0.020; 5×), evaluated first; NOT JUDGED (W < 0.176 on ≥ 2/3) a separate gate. No reader yet; it must code both gates apart.
 state: 12-15 04:39 (JACK) READER BUILT: `experiments/k1b_read.py` — VOID (twin ≥ 0.10 alone) and NOT JUDGED (W < 0.176 on ≥ 2/3) coded apart, then HOLDS/FALLS/DEGRADES on r = X/W; reads the unit files `k1b_s<u>.json`, refuses draft / moved metric hash / cut / missing / second read. `tests/test_k1b_read` ALL PASS, pre-219 mutant caught.
-state: NEXT: first CPU seat J53's e2c timing leaves (clean wt at HEAD, JACK_WATCHER=cpu): `j24_launch timing --variant k1b --pin <HEAD>` → price → set cap → freeze → seat ONE unit. All 5 CPU seats B-mem at 04:25.
+state: 12-15 06:45 (JACK) k1b timing PRE-CHECKED at `b6186145` (dry, no submit): cells W/F/R @3391–3393, 20k, est 1.0 h, file not home; `/data/jack-logs/k1b/` was MISSING (the fault that refused e2c's first push) → created. NEXT: first CPU seat J53's e2c timing leaves (clean wt at HEAD, JACK_WATCHER=cpu): `j24_launch timing --variant k1b --pin <full HEAD sha>` → price → set cap → freeze → seat ONE unit.
 
 ### J50 — Brain A's chain launcher (whatever eye the race is drafted on)
 part: His brain (A) · stage: 2 · step: 4 (machinery — decides no verdict) · prior: as J54; sheet (e)
