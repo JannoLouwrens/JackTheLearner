@@ -5750,7 +5750,7 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - J56 (b): sheeprl's `sync_env` is ALREADY false in A's lives (AsyncVectorEnv, 4 worlds in parallel). Overlapping sim with learning needs a ≈ 10-line runner patch (`step_async` → train → `step_wait`); near semantics-preserving (rb.add precedes step) but a runner edit → written on sheet (e), not run.
 - Served: 6 (free TPU hours chased honestly; a capacity miss not dressed as a TPU verdict) and 3 (the order's premise "flip the async switch" measured false before a GPU hour went on it). Did not move the creature itself.
 
-## 2026-12-15 07:45 · JACK · J53: seats full → the Director's RESEARCH line for e2b's "nothing eats" branch
+## 2026-12-15 07:25 · JACK · J53: seats full → the Director's RESEARCH line for e2b's "nothing eats" branch
 - J53/J48/J55 all wait on the first free CPU seat (B-mem unit 2 ≈ 08:30Z); e2b s3102 flying. Nothing launchable.
 - Took the INBOX `RESEARCH:` line (J53's next prior). Read the papers' own LaTeX (arXiv e-print, `/data/jack-research/j53_rawsight_1215/`): DFP 2017 Doom health gathering — all learners 50M decisions; on the kits-vs-poison maze (food told apart by sight) DQN 25.4 / A3C 59.3 / DFP 84.1 end health. Avalon eat (egocentric RGBD) ≈ 0.66–0.72 human at 50M, 0.001 with no curriculum. Crafter (top-down, 1M) Eat Cow 12–26 %. No SAC/DrQ-class egocentric foraging row exists at any budget.
 - So our 300k is ≈ 1/170 of the published learning budget for raw-sight foraging: if e2b reads "nothing eats", that is the record's prediction, not proof the eye path is broken. Caveat: our ring (1 152 numbers) is far smaller than pixels, so the record is an upper bracket. Written into PUBLISHED_PRIORS §5 with its unverified list.
