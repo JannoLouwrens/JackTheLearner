@@ -5873,3 +5873,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - J52: draft `r3_spec.json` @b02b83ec copied to `rounds/r3/spec.json`, only status changed (`8a9a340e`); judge lock committed alone (`6022e2ac`) over forge __init__/metric, r2_read, r3_read, spec — registry.py left out per ruling 201 (via JUDGE override at write time, no judge code edited, r1L_late's lock untouched). check_lock passes; 7 r3 test files ALL PASS. No seed had run.
 - NEXT: first free seat at rank 4 → r3s (P7, 2 units) / r3 units from a clean wt at 6022e2ac.
 - Served: 3 (K1's seat is raced by P2/P6/P7 under a rule fixed before any seed), 4 (the judge is locked before the first byte).
+
+## 2026-12-15 17:10Z · JACK · J53 tend; J48 unit 5 home (print only); J55 k1b unit 3 seated
+- Meters landed first by name. Tend: e2c units 2 (6h30 elapsed) and 3, k1b units 1/2 RUNNING (`kernels status`); chain logs show no segment home. Nothing to read.
+- B-mem unit 5 home whole 16:35 (3013–3015, 1M, rc 0, uncut). Exported print-only per ruling 211: late meals/life 20.86/21.27/23.97 — same range as look 1's B-mem, decides nothing.
+- J55: the freed seat → k1b unit 3 (3303, W/F/R) `jack-cpu-1797354502`, clean wt jack-k1b1 @837b11c7, dry body checked. Seats 5/5 (e2c 2, k1b 3). Unit 4 (twin) next free seat.
+- Next-up 1–4: 1 waits (no run before e2b), 2 needs a seat (none), 3 is Director text, 4 already recorded (CHAMPIONS + sheet l.180). Nothing else runnable this slot.
+- Served: 7 (END-FIT row 2: does "keeps learning" survive a buffer a person's machine can hold), 6 (a free seat filled the hour it freed).
