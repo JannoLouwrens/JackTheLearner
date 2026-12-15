@@ -264,5 +264,38 @@
    "judge lock for r3 over the round's judge files only (experiments/forge/__init__.py, metric.py, r3_read.py), never experiments/registry.py (ruling 201)"
   ],
   "judgeable": "tests/test_r3_spec_judgeable.py: validate_spec passes; climb at S on r2's REAL rows names P2, P6 and yardstick C5; planted M rows name one climber; MUTANT J52's arm list without C5 names nobody"
+ },
+ "side_S": {
+  "P7": {
+   "why_outside_candidates": "Director 12-15: P7 joins rung S ONLY, never M. Inside 'candidates' it would enter climb(spec, S rows, 'S') beside P0/P2/P6/C5 and could change M's entrants by rule (k climbers) and break r2's read (no P7 rows in r2's chains). So P7 is a SIDE line: it never enters climb() for r3 and never changes M's entrants or yardstick.",
+   "source": "published",
+   "prior": "FORGE_POOL P7; PUBLISHED_PRIORS \u00a734 \u2014 AdamW weight decay 1e-2 on actor and critics, no mask (SimBa 2410.09754 code/Table 7; Li 2023 critic 0.01); expected BELOW K1 at S (Nauman 2403.00514: decay alone 'generally low performance' on SAC; Lyle 2402.18762: L2 with LayerNorm does not benefit). Base B's weights grow with no plateau (weight_norms.py, s1461: actor 22.98->35.41, critics 31.97->42.38 over 5k-36k).",
+   "arm": "pilot_b2.PILOT_R3S_ARMS['R3S-P7'] = r2's B+K1 at rung S minus its wipes + optax.adamw weight_decay 1e-2 (make_b/run_b weight_decay knob; tests/test_make_b_weight_decay.py: x0.99700 per 1k zero-gradient updates)",
+   "change": "no parameter wipes; optax.adamw weight_decay 1e-2 in place of adam",
+   "decisions": 300000,
+   "seeds": [
+    1451,
+    1452,
+    1453,
+    1454,
+    1455
+   ],
+   "cells": 5,
+   "units": "2 (3 + 2 cells), Kaggle CPU, same venue as r2",
+   "compared_with": "r2's HOME rung-S rows on the same seeds, rebuilt by r2_read.rows_from_units (NOT re-run): B+K1, its lr-0 twin, C5",
+   "read": "by the SAME climb inequality, applied to P7 alone: strictly above r2's B+K1 mean AND the lr-0 twin mean AND C5's mean on the frozen metric (ff3b4635...); equal never passes",
+   "outcome_branches": "passes -> P7 is entered for round 4's rung M (never r3's); fails -> P7 closed with its number in FORGE_POOL. Either way r3's M entrants (P2, P6) and its verdict do not move.",
+   "authors_vs_ours": {
+    "authors": "SimBa: AdamW wd 1e-2 with LayerNorm + residual MLP + running-stat obs norm, SAC, DMC/MyoSuite/HumanoidBench at replay ratio 2; Li 2023: critic L2 0.01",
+    "ours": "plain sbx SAC MLP (no LayerNorm, no residual blocks, no obs running-stat), replay ratio ~1, lr 3e-4, ent_coef auto, bins16 eye; decay on every leaf (no bias/LN mask)",
+    "necessary_and_missing": "SimBa's architecture (LayerNorm, residual, running-stat norm) is NOT reproduced; this arm asks only whether decay alone keeps a growing-weight SAC eating late in OUR world"
+   },
+   "budget": "5 cells x 300k at r2's measured 2.66-4.56 h a 3-cell unit -> <= 9.2 kernel-h, inside the round's 310 line (its derivation priced S as r2's ACTUAL 40.23 kernel-h; P7 adds <= 9.2 -> 302.4 of 310)",
+   "builds_owed_before_launch": [
+    "j24_launch variant for rung S side cells (r2's chain shape, own folder /data/jack-logs/forge/r3/side_S)",
+    "a cut-and-carried identity test that a carry keeps optimizer adamw + weight_decay 1e-2",
+    "r3_read prints P7's side read beside M's, writes nothing"
+   ]
+  }
  }
 }
