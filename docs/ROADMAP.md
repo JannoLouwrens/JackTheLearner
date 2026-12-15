@@ -43,21 +43,15 @@ against B, 1,000,000 decisions, rule written first. Then every other seat in
 needs: M1; research review 2. · stage: 1 now, then 2.
 done when: stage 2's rule names a brain; `D1.1`, `LC.07`, `UB.10`/`BO.01`,
 `DP.01`–`DP.03` and a size test are held by evidence; END-FIT's gates pass.
-status (12-14): **stage 2, race being re-drafted.** B's half on the labelled eye is read: 10/10 over the bar
-(33.11 late meals a life) — but that eye is at its ceiling (E1), and on an
-unlabelled eye B eats less than blind (E2, 3/3). A's labelled-eye arm is
-withdrawn (ruling 210); J53, J54 open; B-mem flies. K1 and bins16 BY VERDICT. Verdict not before Feb 2027.
-Fusion UNDECIDED; control VACANT.
-status (12-15): E2's fall is located at the EYE first — a probe reads the food's bearing from E2's
-eye at chance (ridge .180 vs .160; `bins16` .566), so "B worse than blind" is not yet a brain
-result (`e2_diagnosis.md`). The `namebits` fix reads above chance (.308), half of `bins16`. Three-arm
-e2b + e2c (`MouthEye`) built, timing waits a CPU seat (≈ 12-15 09Z); A's e2 pilot: 1 of 3 lives
-home (s4103, 300k uncut), unread.
-status (12-15 06Z): A's e2 pilot READ ONCE — frozen reader says **VOID** (its lr-0 twin 1.42 late meals
-a life ≥ s4103's 0.93; s4104 1.49); ruling 219: VOID as printed, decides nothing; neither seed ate late
-(bins16 was 8.0) — description only. e2b (B on the eye: noise / namebits / conv / zeroed) **FROZEN**
-`83de251f`, seeds flying serially on ONE free GPU seat; e2c (mouth-eye) waits its CPU timing.
-B-mem look 1 ≈ 12-15 16Z. No brain is chosen; still not before Feb 2027.
+status (12-15 07Z): **stage 2, race being re-drafted; no brain chosen, not before Feb 2027.**
+B's half on the labelled eye is read (10/10 over the bar, 33.11 late meals a life) but that eye is
+at its ceiling (E1); on an unlabelled eye B eats less than blind (E2, 3/3), and a probe reads the
+food's bearing from E2's eye at chance (ridge .180 vs .160; `bins16` .566) — so that is not yet a
+brain result. `namebits` reads above chance (.308). e2b (B on noise / namebits / conv / zeroed)
+FROZEN `83de251f` on one GPU seat: seed 1 of 3 home, unread. e2c (mouth-eye) stays CPU, waits its
+timing. Published egocentric foraging from raw sight takes ~5e7 decisions; 300k is ~1/170 (PRIORS
+§5). A's e2 pilot read VOID (twin 1.42 ≥ 0.93; ruling 219). A's labelled-eye arm withdrawn (210).
+B-mem look 1 ≈ 12-15 16Z. K1 and bins16 BY VERDICT; fusion UNDECIDED; control VACANT.
 
 **M4 — One body that moves.** He moves well in the same body he survives in;
 hands that hold, carry and strike.
