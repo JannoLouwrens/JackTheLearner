@@ -1474,3 +1474,7 @@ Long form: `/data/jack-research/sec33_{A,B,C,D,E}/notes.md` (files, sha256, Natu
 3. **Decay + K1** (Nauman's synergy): two changes, round 4's if P7 fails.
 
 **Not verified:** Nauman's and Dohare's decay values; Li 2023's lr; whether SimBa's code masks LayerNorm, Nauman's scores (figures only); Elsayed 2024 unread; any CPU timing of SBX SAC on DMC. The shrink factors and the "×100" are our arithmetic from the convention, not printed numbers.
+
+## 35. A wide sight block beside a few body numbers: the SAC-AE/DrQ trunk, inputs that carry only noise, and the smallest published egocentric foragers (2026-12-15; serves J53's "width/scale is the fault" branch and the sitting's "order the trunk arm or not", the race re-draft, M3, M5; continues INBOX `RESEARCH:` Director 12-15 — its gaps after §5 "How many decisions raw egocentric sight costs")
+
+*Skeleton committed 16:10Z; sub-agents researching. Long form: `/data/jack-research/j53_trunk_1215/`.*
