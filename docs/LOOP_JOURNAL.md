@@ -5665,3 +5665,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Fix `b9550cf2`: the GPU probe body rewrites the constraint and installs CPU torch 2.11.0 before the pins (cells compute in JAX; no nvidia libs to fight jax[cuda12]). CPU bodies byte-equal; test PASS, no-re-pin mutant caught.
 - Ruling 217's one re-push was for a jax-cuda miss only → QUESTION in INBOX (default: re-push once next slot). SYSTEM line filed: the Pascal prefix breaks every SB3 Kaggle GPU kernel now.
 - Served: 4 (a failure fixed, not filed) and 6 (W50's free GPU hours). Did not move the creature itself — the probe still has to price his eye arm.
+
+## 2026-12-15 02:38 · JACK · J53: the e2b GPU timing probe re-pushed once, on the install fix
+- INBOX QUESTION (may the install miss take ruling 217's one re-push?) still unanswered at slot start → its stated default A taken: ONE re-push, the last; ≤ 2 T4-h total (probe 1 spent ~0.05).
+- Clean wt `/data/wt/jack-e2bg` moved 1bd85f81 → `85c0c048` (holds fix `b9550cf2`, pushed); JACK_NO_FAILOVER=1 launch_detached `timing --variant e2b --venue kaggle-gpu` → `jack-ladder-1797302291`, Kaggle RUNNING at 02:42 (4.4 min, past probe 1's ~3-min install death). GPU seats 2/2 (J54 4104 waiter 638243 + this). CPU 5/5 B-mem chains alive (pids 59317–66652).
+- Note: launch_detached TRUNCATED the reused log — probe 1's traceback is gone from it (the cause stays in the 02:26 journal entry and commit `b9550cf2`).
+- J53 state lines compacted to 5. Another error from this kernel ends the GPU track (CPU timing ≈ 09Z as drafted).
+- Served: 6 (W50's free GPU hours, expiring Friday) and 4 (the failure fixed and re-run, not filed). Did not move the creature itself yet; the probe prices his eye arm.
