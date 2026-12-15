@@ -5867,3 +5867,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - J52: `experiments/forge/r3_read.py` — rung M read once (ruler 0.398 first; then locked climb on r2's S rows + r3's M rows) and P7's side line read once (strictly above r2's B+K1, lr-0 and C5 on 1451–1455; equal fails). Cut/crashed cells score 0 per the spec's crash line. On real r2 rows: entrants P2/P6, yardstick C5. 18 planted checks PASS; a reader comparing P7 to B+K1 only is caught.
 - Draft marks r3_read BUILT; the freeze's judge lock must also cover r2_read.py. NEXT: freeze r3.
 - Served: 4 (the reader can say FAILS/NOT JUDGED, and is refused a second look), 3 (P2/P6/P7 race K1 for his learning rule).
+
+## 2026-12-15 17:05Z · JACK · J53 tend; J52 forge round 3 FROZEN + judge lock
+- Meters landed first by name. Tend: e2c units 2/3 and k1b units 1/2 all RUNNING on Kaggle; nothing home, seats 5/5 — so the next order down with a runnable step (J52).
+- J52: draft `r3_spec.json` @b02b83ec copied to `rounds/r3/spec.json`, only status changed (`8a9a340e`); judge lock committed alone (`6022e2ac`) over forge __init__/metric, r2_read, r3_read, spec — registry.py left out per ruling 201 (via JUDGE override at write time, no judge code edited, r1L_late's lock untouched). check_lock passes; 7 r3 test files ALL PASS. No seed had run.
+- NEXT: first free seat at rank 4 → r3s (P7, 2 units) / r3 units from a clean wt at 6022e2ac.
+- Served: 3 (K1's seat is raced by P2/P6/P7 under a rule fixed before any seed), 4 (the judge is locked before the first byte).
