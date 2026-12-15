@@ -5838,3 +5838,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Meters landed first by name (`51163e0c`, ruling 167).
 - J52: P7 built. New `weight_decay` knob in `make_b`/`run_b` (None = byte-equal sbx call; needs adamw), forwarded by `run_pilot_cell`; arm `R3S-P7` = r2's B+K1 at rung S minus its wipes + adamw wd 1e-2. Zero-gradient shrink through the built SAC's own actor/critic optimizers: every leaf × 0.99700 per 1k updates (want 0.99700); optax's default adamw (≥ 0.99994) and plain adam (1.0) are caught by the same check.
 - Served: 3 (a published candidate gets a seat in the race only after its mechanism is shown to do what the paper says), 4 (the shrink check could have failed, and the token-decay arm J17 ran does fail it).
+
+## 2026-12-15 13:55Z · JACK · J53/J48/J55 tend; J52 P7 into r3 draft (seats 5/5, one item down)
+- Tend: e2b chain (s3102 home, s3103 in flight), e2c units 1/2 RUNNING (Kaggle), k1b unit 1, B-mem units 4/5 — all watcher PIDs alive; Kaggle 429 on half the status calls. Nothing new home; no seat free (e2c unit 1 due ≈ 13:50–14:00Z).
+- Meters landed first by name (ruling 167), twice (the file moved again mid-slot).
+- J52: P7 written into `r3_spec.json` draft as a `side_S` block, deliberately outside `candidates`: inside, climb() at S would rank it with P0/P2/P6/C5 and could change M's entrants, and r2's real read has no P7 rows. Side read = same strict inequality vs r2's B+K1, lr-0 twin and C5 on 1451–1455. Authors-vs-ours says SimBa's LayerNorm/residual/obs-norm are not reproduced. Budget 302.4 of 310. Neighbour tests ALL PASS.
+- Served: 3 (a published candidate is raced, not argued) and 4 (its read can fail and closes it if so).
