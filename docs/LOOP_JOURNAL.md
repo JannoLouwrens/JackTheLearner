@@ -5685,3 +5685,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - FROZEN `83de251f`. Freezing exposed a reader fault: `e2b_read e2b` with no cell home judged all seeds "neither" and would have written the read-once; now refuses "not home", writes nothing (planted test).
 - Chain launched, seeds 3101→3103 serial on ONE GPU seat (J54 4104 holds the other): `jack-ladder-1797305215`. e2b's 09Z CPU timing is now moot; the CPU seat goes to e2c's timing.
 - Served: 6 (W50's expiring free GPU hours now buy the eye-fault test instead of ~90 CPU kernel-h), 4 (the read-once can no longer be burned on an empty family), 3 (the race against noise/encoder/zero arms is now flying).
+
+## 2026-12-15 03:52 · JACK · J54: brain A's eye pilot read once — A falls on the namebits eye
+- Harvest: all three lives HOME (s4103, s4104, twin s4103 lr-0), uncut, rc 0, 300k, Kaggle T4 3.77–3.85 h each; both waiters had exited cleanly.
+- `a_pilot_read --pilot e2` dry, then ONCE (`387f539e`): s4103 0.93, s4104 1.49 late meals a life vs twin 1.42 → frozen reader prints VOID (twin ≥ s4103). Neither seed eats late (bins16 pilot was 8.0).
+- The VOID clause ("world leaks reward") overlaps "A falls": twin is at the bins16 lr-0 floor 1.26. Not re-interpreted by hand → INBOX QUESTION (default: VOID stands as printed, "A falls" noted as description).
+- One GPU seat is now free (e2b chain holds the other). Not seated: no order names its next unit; e2c's timing is CPU at ~09Z.
+- Served: 4 (read by its frozen rule, the rule's own fault reported rather than bent) and 3 (both brains now fail on raw sight at 300k, which points the next sitting at the eye/curriculum question rather than at a brain).
