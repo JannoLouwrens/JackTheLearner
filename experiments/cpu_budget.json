@@ -3475,7 +3475,7 @@
         "detached:b2.log": 785.05,
         "detached:chain_e2b_gpu.log": 1138.17,
         "detached:chain_e2c_1.log": 413.13,
-        "detached:chain_e2c_2.log": 356.42,
+        "detached:chain_e2c_2.log": 366.84,
         "detached:chain_e2c_3.log": 74.62,
         "detached:chain_k1b_1.log": 314.75,
         "detached:chain_k1b_2.log": 75.17,
@@ -3493,7 +3493,7 @@
         "detached:launch_j54_pilot_e2_s4104.log": 507.35,
         "detached:launch_j55_k1b_cpu_timing.log": 33.87
       },
-      "used_s": 12993.63
+      "used_s": 13004.05
     }
   },
   "last_child_s": {
