@@ -5658,3 +5658,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Meters landed first (`cpu_budget.json`, ruling 167). Seats: 2/2 GPU (J54 4104 waiter 638243 at 2h; J50 smoke waiter 699059 at 20 min, seg 0 on Kaggle); 5/5 CPU B-mem, every chain log "segment home, carrying on" (J48 tend: nothing cut). Kaggle status API returned 429, not retried.
 - Rather than let the freed T4 idle until the next slot, armed a one-shot waiter (pid 707829): /proc gate on smoke pid 699070, marker file, 3 h give-up → launch_detached from a clean worktree `/data/wt/jack-e2bg` @`1bd85f81`, JACK_NO_FAILOVER=1, `timing --variant e2b --venue kaggle-gpu`. Gate dry-checked both ways (live pid waits, absent pid reads gone).
 - Served: 6 (W50's free GPU hours expire Friday; the probe no longer waits up to an hour for a worker). Did not move the creature itself.
+
+## 2026-12-15 02:50 · JACK · J53: the e2b GPU timing probe died at install — cause found, fixed, re-push asked
+- Harvest: J50's smoke HOME (SMOKE DONE, 2 segments ok from Kaggle, 0.26 h billed a segment vs 0.15 declared) → J50's done-when met. J53 probe `jack-ladder-1797299887` fired 01:58 by waiter, status=error ~3 min in, no cell ran.
+- Cause (kernel log): Kaggle GPU image now py3.13 + torch 2.11/torchvision 0.26; gpu.py's Pascal fix pins torch 2.5.1 via PIP_CONSTRAINT; SB3 2.9.2 requires torch ≥ 2.8 → ResolutionImpossible. Reproduced on the box with a py3.13 pip dry-run; torch==2.11.0+cpu resolves the full pin set.
+- Fix `b9550cf2`: the GPU probe body rewrites the constraint and installs CPU torch 2.11.0 before the pins (cells compute in JAX; no nvidia libs to fight jax[cuda12]). CPU bodies byte-equal; test PASS, no-re-pin mutant caught.
+- Ruling 217's one re-push was for a jax-cuda miss only → QUESTION in INBOX (default: re-push once next slot). SYSTEM line filed: the Pascal prefix breaks every SB3 Kaggle GPU kernel now.
+- Served: 4 (a failure fixed, not filed) and 6 (W50's free GPU hours). Did not move the creature itself — the probe still has to price his eye arm.
