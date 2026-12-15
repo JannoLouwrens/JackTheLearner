@@ -1475,6 +1475,40 @@ Long form: `/data/jack-research/sec33_{A,B,C,D,E}/notes.md` (files, sha256, Natu
 
 **Not verified:** Nauman's and Dohare's decay values; Li 2023's lr; whether SimBa's code masks LayerNorm, Nauman's scores (figures only); Elsayed 2024 unread; any CPU timing of SBX SAC on DMC. The shrink factors and the "×100" are our arithmetic from the convention, not printed numbers.
 
-## 35. A wide sight block beside a few body numbers: the SAC-AE/DrQ trunk, inputs that carry only noise, and the smallest published egocentric foragers (2026-12-15; serves J53's "width/scale is the fault" branch and the sitting's "order the trunk arm or not", the race re-draft, M3, M5; continues INBOX `RESEARCH:` Director 12-15 — its gaps after §5 "How many decisions raw egocentric sight costs")
+## 35. A wide sight block beside a few body numbers: the SAC-AE/DrQ trunk, inputs that carry only noise, and the smallest published egocentric foragers (2026-12-15; serves J53's "width/scale is the fault" branch, the sitting's trunk-arm ruling, M3, M5; closes the gaps of INBOX `RESEARCH:` Director 12-15 after §5)
 
-*Skeleton committed 16:10Z; sub-agents researching. Long form: `/data/jack-research/j53_trunk_1215/`.*
+Long form: `/data/jack-research/j53_trunk_1215/` (`A_trunk.md`, `B_noise.md`, `C_small_foragers.md`).
+
+**Already known**
+- **ANF, Grooten 2023 ([2302.06548](https://arxiv.org/abs/2302.06548), LaTeX tables):** MuJoCo, SAC/TD3 [256,256], 1M steps, 5 seeds, i.i.d. N(0,1) dims appended to the state at noise fraction 0.8–0.99 (HalfCheetah 17 → 1700 inputs at 0.99). Dense SAC/TD3 "unable to learn a decent policy" at 0.98; TD3 at 0.9: Humanoid 817 vs ANF 4968, Walker 3555 vs 4622. SAC HalfCheetah at 0.98: 6124 vs ANF 9250 (dense ×0.66 of ANF). N(−2,1) noise: SAC 419 vs ANF 5048. Dense arms had weight decay 2e-4.
+- **2506.00563 (2025, tables):** state DMC, 20 tasks, SAC with a 50-d MLP encoder, ~2M steps, 12 seeds: mean 701 (2 noise dims) → 568 (128 dims); hard tasks ×0.40 (finger/turn_hard 689 → 278). Louder noise hurts more (m=32: σ 0.2 683, σ 1 653, σ 8 502). A self-predictive/metric loss (SimSR) is flat (821 → 847). **A 50-d bottleneck is already in this SAC and it still drops.**
+- **Senapati & Hanna, RLJ 2026 #113:** DMC + 40 distractor inputs, SAC/TD3, 1M; a learned sigmoid input mask "closes the gap" to the oracle (figures).
+- **The trunk itself** (official code, read): SAC-AE `encoder.py:31-32`, CURL, RAD, DrQ `drq.py:32-33`, DrQ-v2 `drqv2.py:74-75`: flatten conv → Linear(→50) → LayerNorm → tanh; the actor's loss is detached from the convs (SAC-AE `sac_ae.py:341-343`, DrQ-v2 `:256`). SAC-AE: detaching the actor "improves results considerably" (Fig. 4b, curves). **No ablation of the LayerNorm, the tanh or feature_dim exists on record.** All five are pixel-only agents trained WITH random shift; A-LIX ([2207.00986](https://arxiv.org/abs/2207.00986)): DrQ-v2 without shift "fails to make consistent progress" (Cheetah Run).
+- **Wide-beside-narrow fusion:** raw concat (Rudin 2021, 2109.11978) or MLP/GRU compression first (Agarwal 2022, 2211.07638) — never measured against each other.
+- **Smallest egocentric foragers:** ML-Agents FoodCollector, ray sensor, PPO and SAC configs `max_steps 2e6`, nets 128×2 (official yaml); Animal-AI 3 ([2312.11414](https://arxiv.org/abs/2312.11414)) foraging from 64×64 pixels, PPO and DreamerV3-XL **1M steps**, both above random (one food kind; scores in a figure). **Every published ray forager hands the kind over as a one-hot per ray** (ML-Agents `RayPerception.cs`; Animal-AI raycasts; Udacity Banana 37-d state, inferred). Its camera variant "does not train" on the default settings (docs).
+
+**Candidates (for the sitting's arm)**
+1. **Sparse input layer, ANF** — first layer 80 % sparse, every 1000 steps drop the 5 % smallest weights, regrow as many at random. Proven: MuJoCo SAC/TD3 1M at up to 0.99 noise, beats dense "by a large margin". Weakness: never on rays/pixels, nor at 300k. Expect: N back near Z; NB unknown.
+2. **Learned input gate** (RLJ 2026) — one sigmoid per input. Closes the distractor gap at 1M (figures only). Cheapest: 1152 parameters.
+3. **SAC-AE/DrQ-v2 trunk (the named fix)** — Linear(1152→50)→LN→tanh before concat with body numbers, actor detached. Cuts the eye's input share ~99 % → ~80 % and bounds its scale, but stays dense: it must learn to ignore noise through the same failing TD gradient; 2506.00563's SAC has such a 50-d bottleneck and still loses ×0.81 (×0.40 hard tasks). Never validated without shift augmentation (ours has none).
+4. **Self-predictive loss** (SimSR-type) — flat under noise (2506.00563); a bigger build.
+
+**Ours beside theirs**
+| Setting | published | ours | cost |
+|---|---|---|---|
+| noise fraction | 0.8–0.99 (ANF) | ≈ 0.99 (1152 of ~1164; `e2b_why_blind.md:33`) | same regime as ANF's failures |
+| steps | 1M (ANF, RLJ), 2M (DMC) | 300k a life | 3–7× fewer: the drop should be at least as large |
+| drop | SAC ×0.66 of ANF at 0.98; ×0.40–0.81 DMC | N ×0.31–0.48 of Z (§11) | **the size the record predicts — not a pipeline fault** |
+| input norm | none / raw | VecNormalize per input: noise = signal loudness | σ sweeps say louder noise hurts more; untested per input |
+| trunk | 50-d LN+tanh, pixels, with shift | none (`conv_eye_s.py:1-10` "no extra projection") | named fix is unvalidated in our regime |
+| kinds | one-hot per ray, every ray forager | 8 hashed name bits (`jack_env.py:303`) | no published learner tells kinds from a hashed code |
+| net | [256,256] ReLU | [256,256] + LayerNorm | LN mixed (2506.00563) |
+
+**Known-answer check:** ANF's HalfCheetah SAC at noise 0.98 (6124 dense vs 9250 ANF, appendix table), 1M steps — wall-clock on a free CPU kernel NOT measured (a timing cell first); a 300k cut shows only the direction (no published 300k number). Our own cheaper anchor: the kind eye `bins16` (80 wide) eats 20/20 (J32) — any width fix must leave it eating.
+
+**What the record does NOT answer (worth our compute)**
+- E-T: on the N arm, which of {trunk, gate, ANF} brings late meals back to ≥ 0.8 × Z at 300k? Run each on N FIRST (it has nothing to learn, so it isolates filtering from seeing): 3 seeds × 3 arms ≈ 9 CPU-cells at ~10 dec/s ≈ 8 h each. Prediction: gate and ANF ≥ 0.8 × Z; trunk ×0.5–0.7.
+- E-K: the winner on NB vs the `kind` row128 eye (768 wide, one-hot) — whether hashed bits or width is the remaining fault. Prediction: kind-row eats, NB does not at 300k.
+- VecNormalize makes each noise input as loud as a body number: an eye scaled ×0.2 is one cheap arm.
+
+**Not verified:** ANF's no-noise baselines and static-sparse curves, RLJ 2026, R2N, MaDi numbers (figures); the condition under 2506.00563's LayerNorm table; Udacity Banana's episode length and one-hot layout (inferred); Animal-AI scores (figure); ML-Agents step semantics (multi-agent); not read: Sample Factory, Crosby 2019/20; not found: MiniWorld/MiniGrid-pixels steps-to-solve, health gathering at 1–5M.
