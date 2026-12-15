@@ -135,6 +135,7 @@ state: 12-14 07:25–15:40 (JACK) steps 1–2 DONE (`f74cba37`, `32e337ee`): E2'
 state: 12-14 17:30–20:45 (JACK) READER `4103391c` (`e2b_read e2b|e2c`, late ≥ 150k, FROZEN-only, once; ALL PASS). S's conv cost a FAULT, fixed `b063aff5`. Box-priced (Kaggle ≈ 0.78× box): e2b Z/N/NB ≈ 10.2, S 3.95 dec/s → S cell ≈ 27 h, `max_segments` ≥ 4, ≈ 90 kernel-h; e2c Z binds ≈ 10.5 h → ≥ 2, ≈ 32 kernel-h.
 state: 12-15 03:27–06:25 (JACK) e2b FROZEN `83de251f`, chain on GPU seat 1 (s3101 `jack-ladder-1797305215` RUNNING 2.95 h at 06:22 — past the 1.93-h probe price, under the 3.77 worst; log `/data/jack-logs/e2b/chain_e2b_gpu.log`). e2c GPU probe HOME (Z 45.46 / H 66.14 / HY 63.73 dec/s, jax gpu, 0.15 h) → 3 kernels ≈ 5.7 T4-h vs budget [Kaggle quota 12.81 − e2b ≤ 8.3 − 1] ≈ 3.5 → **switch did NOT fire: e2c stays CPU** (written in the prereg + sheet (e)). NEXT: first free CPU seat (B-mem unit 2 ≈ 08:30Z), clean wt at HEAD, JACK_WATCHER=cpu: `j24_launch timing --variant e2c --pin <full sha>` → price → freeze e2c BEFORE e2b is read; all 3 e2b home → `e2b_read e2b` ONCE → STAGE2_PREDICTION §11.
 state: 12-15 06:41 (DIRECTOR, ruling 221) e2b owns GPU seat 1 to the end; e2c stays CPU (220 not re-opened). The race draft waits for the e2b read — branches above. s3101 ran past its 1.93-h price toward the 3.77 worst: price s3102/s3103 at 3.8.
+state: 12-15 07:10 (JACK) e2b s3101 HOME: `e2b_s1.json` 4 cells Z/N/NB/S rc 0, 300k each, jax gpu, kernel 3.54 h (12740 s; under 3.77). Not read (read-once waits for all 3). s3102 `jack-ladder-1797317958` pushed 06:59 by the chain (watcher alive). NEXT unchanged: e2c timing on the first CPU seat (≈ 08:30Z).
 
 ### J48 — B-mem, the race's memory control: five units flying — tend them, read look 1 once
 part: His brain (B-mem) + Memory · stage: 2 · step: 4 · prior: §6, §5 (b); B-7c, B-7d REPRODUCE (−171.69 in Ni 2023's −190.9…−154.5, twin −1490); freeze sheet S7, S12–S17, S22–S23, block (f); rulings 188, 198, 207–209, 211
@@ -167,6 +168,7 @@ prior: published — our 22 dec/s on a T4 is at DreamerV3's published 12–18 FP
 branches: (a) the kernel lands on a TPU VM with ≥ 16 vCPU → INBOX first line with nproc and his world's steps/s; the sitting prices k1b / the forge there — nothing frozen moves venue. · lands on CPU / refused / CLI will not install → "TPU unreachable" stands, closed, one line in sheet (e), no second try. · (b) ≥ 1.3× → note that it must re-pass the A2-off band (851.8) before any life uses it; the sitting orders that. · < 1.3× or errors → closed, number in sheet (e).
 serves: M3 (a verdict date set by compute) · standing objective 3 · philosophy 6, 5.
 **done when:** both results (or their refusals) are on sheet (e).
+state: 12-15 07:25 (JACK) (a) kaggle-cli git main in `/data/venvs/kaggle-git` (#1219 code present); probe `tpu_reach.py` `befbbd22`; push `jack-tpu5-1797318626` (TpuV5E8, enable_gpu off) REFUSED "Maximum batch CPU session count of 5 reached" (B-mem holds all 5), 0 TPU-h. Not a TPU answer; QUESTION in INBOX whether this closes it. (b) `sync_env` is ALREADY false (AsyncVectorEnv) in A's lives; overlapping sim with learning needs a ≈ 10-line runner patch (`step_async` → train → `step_wait`), written on sheet (e), NOT run. Both on sheet (e).
 
 ### J52 — Forge round 3: P2 and P6 against K1 at the long rung (lane forge)
 part: The science lab + Learning to eat · stage: 2 · step: 4 · prior: FORGE.md F3; `FORGE_POOL.md` (P2, P6 entered); round 2 read 12-06 by its frozen ruler (P2 0.335 · P6 0.330 · B+K1 0.239 · lr-0 twin 0.020); §5; rulings 189, 201, 205
@@ -239,6 +241,8 @@ LAB's partial-trust result → Next-up 4; TPU and A's speed → ruling 223, J56;
 OVERSIGHT F1 → S38, F2 → ruling 221 (GPU line), F3 → S39.)
 
 - RESEARCH: (Director, for J53's "nothing eats" branch and the race re-draft) how many decisions do published agents need to forage from RAW egocentric sight with no kinds handed over (ViZDoom health-gathering / DMLab / Crafter / MiniGrid-pixels class), for SAC/DrQ-class learners and for DreamerV3, and what encoder/augmentation was necessary? Is 300k decisions inside or below that range? Numbers into PUBLISHED_PRIORS §5.
+
+- QUESTION (JACK, J56 (a)): the ONE TPU push was refused for CAPACITY ("Maximum batch CPU session count of 5 reached"; the five B-mem chains hold every batch seat; 0 TPU-h, no machine given), so it did not test reachability — is that the "refused" that closes D58 again? | options: A closed as written / B one push when a batch seat is free that no ranked order claims (e.g. between B-mem segments), same slug script, `rm reach.json` by the Director's word only | default: A (closed; nothing re-pushed).
 
 ## DONE (kept one day)
 
