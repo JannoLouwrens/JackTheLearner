@@ -705,13 +705,26 @@ GPU_TIMING_EST_H = 1.0
 GPU_CAP_S = 45 * 60
 GPU_TIMING_TIMEOUT_S = 70 * 60
 VENUES = ("kaggle-cpu", "kaggle-gpu")
+# 12-15 probe jack-ladder-1797299887 died at install, 3 min in: gpu.py's Pascal fix
+# (prepended to every Kaggle GPU kernel) pins torch==2.5.1 via PIP_CONSTRAINT, and
+# KERNEL_PINS' stable-baselines3==2.9.2 needs torch>=2.8 -> ResolutionImpossible (the
+# image is now py3.13, torch 2.11.0 + torchvision 0.26.0 which needs torch==2.11.0).
+# The cells compute in JAX; SB3 only imports torch. So the probe re-pins torch to the
+# image's own 2.11.0 as a CPU wheel (no nvidia libs to fight jax[cuda12]'s), constraint
+# rewritten FIRST (the old one would refuse the install), before the clone/pins.
+_GPU_TORCH = ('import subprocess as _ts, sys as _tsy\n'
+              'open("/tmp/jack_torch_pin.txt", "w").write("torch==2.11.0\\n")\n'
+              '_o.environ["PIP_CONSTRAINT"] = "/tmp/jack_torch_pin.txt"\n'
+              '_ts.run([_tsy.executable, "-m", "pip", "install", "-q", "--no-deps", '
+              '"torch==2.11.0", "--index-url", "https://download.pytorch.org/whl/cpu"], '
+              'check=True)\n')
 # JAX on cuda before anything imports it (pilot_b's thread hygiene only SETDEFAULTs
 # cpu); no XLA preallocation (cells share one GPU); every `cell` child refuses to
 # run unless jax's backend is the GPU. jax trio = the box venv's (j17_h0_gpu scar:
 # Kaggle's preinstalled jax 0.11.1 broke sbx's flax).
 _GPU_ENV = ('import os as _o; _o.environ["JAX_PLATFORMS"] = "cuda"; '
             '_o.environ["XLA_PYTHON_CLIENT_PREALLOCATE"] = "false"; '
-            '_o.environ["JACK_REQUIRE_GPU"] = "1"\n')
+            '_o.environ["JACK_REQUIRE_GPU"] = "1"\n' + _GPU_TORCH)
 _GPU_TRIO = ('_s.run([_y.executable, "-m", "pip", "install", "-q", "jax[cuda12]==0.11.2", '
              '"flax==0.12.12", "optax==0.2.9"], check=True)\n')
 

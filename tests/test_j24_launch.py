@@ -1355,6 +1355,19 @@ def test_ruling_217_gpu_timing_venue_e2b_only_kaggle_only_and_cpu_byte_equal():
         assert b.index('"JAX_PLATFORMS"] = "cuda"') < b.index("git"), "cuda set after the clone"
         assert b.index("+ __PINS__".replace("__PINS__", "[")) < b.index("jax[cuda12]==0.11.2")
         assert b.index("jax[cuda12]==0.11.2") < b.index("run_parallel(")
+        # 12-15 install fault: the pushed kernel (Pascal fix + body) must leave the
+        # constraint at a torch SB3 2.9.2 (>=2.8) accepts BEFORE the pins install, and
+        # rewrite it before its own torch install. Mutant: the pre-fix body.
+        def constraint_ok(body):
+            k = g._kernel_body(body)
+            pins = k.index("+ [")
+            last = k.rfind('write("torch==', 0, pins)
+            inst = k.find('"torch==2.11.0", "--index-url"', 0, pins)
+            return (last >= 0 and k[last:].startswith('write("torch==2.11.0\\n")')
+                    and 0 <= last < inst and "whl/cpu" in k[inst:pins])
+        assert constraint_ok(b), "torch constraint left at the Pascal pin before SB3's install"
+        assert not constraint_ok(b.replace(jl._GPU_TORCH, "")), "mutant (no re-pin) not caught"
+        assert jl._GPU_TORCH not in jl.timing_body(pin), "CPU body got the GPU torch re-pin"
         assert 'JACK_REQUIRE_GPU"] = "1"' in b and f"cap_s={float(jl.GPU_CAP_S)!r}" in b
         assert jl.GPU_TIMING_FILE != jl.TIMING_FILE
         assert jl.GPU_TIMING_EST_H <= 1.0 and jl.GPU_CAP_S < jl.GPU_TIMING_TIMEOUT_S <= 75 * 60
