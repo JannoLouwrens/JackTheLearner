@@ -5678,3 +5678,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Fix `0dc8ffd9`: pin only when nvidia-smi compute_cap < 7.0 (or unknown); constraint only if 2.5.1 actually installed. `tests/test_kaggle_torch_fix` executes the prefix 4 ways; pre-fix prefix caught as mutant. S12 byte-identity test normalises the prefix. T0.12 stale (regate re-buys).
 - Found pre-existing: `tests.test_j24_launch` red at HEAD (cell child on system py3.9, no jax) → INBOX.
 - Served: 5 (every future GPU job stops paying a ~780 MB doomed install and a guaranteed resolution death), 6 (free T4 hours not burned on install errors).
+
+## 2026-12-15 03:27 · JACK · J53: e2b priced on a T4, venue written, frozen, launched on GPU
+- Harvest: GPU probe `jack-ladder-1797302291` COMPLETE, jax backend gpu in both cells: S 45.58, Z 50.35 dec/s (2 cells at once), 0.21 h billed. Ruling 217's switch fired: 3 seed-kernels ≈ 5.8 T4-h measured, ≈ 11.3 if 4-cell contention halves every rate (≤ 12); home by Fri; no CPU unit seated.
+- Venue written into the prereg before the stamp (`8c4246fc`); race venue built as the e2b VARIANT's key, not a flag (`c41c8b0e`; every other variant's job body byte-equal, read from git; NO_FAILOVER refusal + venue-dropped mutant caught).
+- FROZEN `83de251f`. Freezing exposed a reader fault: `e2b_read e2b` with no cell home judged all seeds "neither" and would have written the read-once; now refuses "not home", writes nothing (planted test).
+- Chain launched, seeds 3101→3103 serial on ONE GPU seat (J54 4104 holds the other): `jack-ladder-1797305215`. e2b's 09Z CPU timing is now moot; the CPU seat goes to e2c's timing.
+- Served: 6 (W50's expiring free GPU hours now buy the eye-fault test instead of ~90 CPU kernel-h), 4 (the read-once can no longer be burned on an empty family), 3 (the race against noise/encoder/zero arms is now flying).
