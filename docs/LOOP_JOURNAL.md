@@ -5935,3 +5935,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - `f206ae5c`: `kernel_T` passes {E3-A 360k, E3-X 300k} into the e3 kernel, refuses non-whole per-arm T before submit; `run_parallel` refuses a T dict missing an arm before any cell. Draft job refuses, FROZEN builds. test_j24_launch ALL PASS (both venvs; mutants 350k + missing arm caught; other CPU bodies byte-equal).
 - Left for E3: timing cell (seed 974) on a free seat, price, freeze (12-16 sitting).
 - Served: 4 (a cell that would have died silently on Kaggle caught on the box, by a test that fires), 7 (the teacher-leaves tail can now actually run).
+
+## 2026-12-15 23:05Z · JACK · J55 tend (waiting); Next-up 3/4 checked
+- Tend (`kernels status`): k1b units 1–4 + r3 unit 1 all RUNNING; nothing home; seats 5/5 (E3 timing + Next-up 2 still need a seat).
+- `k1b_read` dry-checked at HEAD for tomorrow's single read: test_k1b_read ALL PASS; frozen-prereg + metric-hash guards pass; refuses only "not home" (all 10 cells missing).
+- Next-up 3 (ROADMAP fold) and 4 (CHAMPIONS SO.10 line, sheet conv-eye line) were already done by earlier slots; ROADMAP M3 status refreshed to 23Z (e2c H candidate eye, r3 flying, TPU closed), 6141 B under cap.
+- Served: 4 (the reader that judges k1b is proven to refuse before it is fed). A thin slot: the machine is full and the work is waiting on Kaggle.
