@@ -241,52 +241,71 @@ def colab_reap_orphans() -> list:
 # raises "no kernel image is available for execution on the device".
 # cu121 wheels are the last line carrying Pascal, so jobs prepend this.
 # Verified 2026-08-04: torch 2.5.1+cu121, arch_list sm_50..sm_90, matmul OK.
+# By 2026-12 Kaggle hands a real T4 (sm_75) — so the fix now gates on the GPU.
 KAGGLE_TORCH_FIX = """
 import subprocess as _sp, sys as _sys, os as _os
-_sp.run([_sys.executable, "-m", "pip", "install", "-q", "torch==2.5.1",
-         "--index-url", "https://download.pytorch.org/whl/cu121"], check=False)
-# 2026-08-13: the exact-pin install above started failing UPSTREAM — torch
-# 2.5.1's metadata pins nvidia-cudnn-cu12==9.1.0.70 and the package index no
-# longer serves that version (nearest survivor 9.1.1.17), so pip resolution
-# fails after downloading the 780 MB wheel, check=False swallows it, and the
-# AMBIENT torch (sm_70+, no Pascal kernels) silently stays: the P100 warns
-# "sm_60 is not compatible" and every CUDA op is doomed. Detect the miss and
-# fall back to --no-deps plus the nearest available cudnn 9.1.x — CUDA 12.x
-# runtime libraries are minor-version compatible, and what the P100 needs is
-# torch's own sm_60 fatbins, not exact dependency pins. The kernel prints
-# TORCH_PIN so the console log says which torch actually ran.
 import importlib.metadata as _md
 def _torch_v():
     try:
         return _md.version("torch")
     except _md.PackageNotFoundError:
         return ""
-if not _torch_v().startswith("2.5.1"):
-    _sp.run([_sys.executable, "-m", "pip", "install", "-q", "--no-deps",
-             "torch==2.5.1", "--index-url",
-             "https://download.pytorch.org/whl/cu121"], check=False)
-    _sp.run([_sys.executable, "-m", "pip", "install", "-q",
-             "nvidia-cudnn-cu12==9.1.1.17"], check=False)
-# torchvision must move WITH torch: the ambient 0.25.0+cu128 was built
-# against torch 2.10, and under 2.5.1 its C++ ops fail to register
-# ("operator torchvision::nms does not exist") — which surfaces two
-# imports away, inside transformers' image_utils, as Dinov2Model refusing
-# to import (kernel jack-ladder-1786598450, 2026-08-13, 251 s in). 0.20.1
-# is torch 2.5.1's published pair. This pin is keyed on the INSTALLED
-# torchvision, never on which torch install path ran: it first lived inside
-# the fallback branch above, and when the upstream cudnn index healed
-# (2026-08-19, kernel jack-ladder-1787166872) the primary install succeeded,
-# the branch stopped firing, and the ambient torchvision came back — the fix
-# had repaired the failure that motivated it, not the invariant.
 def _tv_v():
     try:
         return _md.version("torchvision")
     except _md.PackageNotFoundError:
         return ""
-if _torch_v().startswith("2.5.1") and not _tv_v().startswith("0.20.1"):
-    _sp.run([_sys.executable, "-m", "pip", "install", "-q", "--no-deps",
-             "torchvision==0.20.1", "--index-url",
-             "https://download.pytorch.org/whl/cu121"], check=False)
+# 2026-12-15: Kaggle's GPU image is now py3.13 + torch 2.11 on a T4 (sm_75).
+# torch 2.5.1 has no cp313 wheel, so the pin below failed, the ambient torch
+# stayed — and the constraint still said torch==2.5.1, so every later install
+# of SB3 2.9.2 (torch>=2.8) died at ResolutionImpossible (J53 probe
+# jack-ladder-1797299887). The fix is for Pascal: it runs only when the GPU
+# reports compute capability < 7.0 (or none — the old behaviour), and the
+# constraint is written only when torch 2.5.1 actually got installed.
+def _jack_cc():
+    try:
+        _r = _sp.run(["nvidia-smi", "--query-gpu=compute_cap",
+                      "--format=csv,noheader"], capture_output=True,
+                     text=True, timeout=60)
+        return float(_r.stdout.split()[0])
+    except Exception:
+        return 0.0
+_JACK_CC = _jack_cc()
+print("GPU_CC", _JACK_CC or "UNKNOWN", flush=True)
+if _JACK_CC < 7.0:
+    _sp.run([_sys.executable, "-m", "pip", "install", "-q", "torch==2.5.1",
+             "--index-url", "https://download.pytorch.org/whl/cu121"], check=False)
+    # 2026-08-13: the exact-pin install above started failing UPSTREAM — torch
+    # 2.5.1's metadata pins nvidia-cudnn-cu12==9.1.0.70 and the package index no
+    # longer serves that version (nearest survivor 9.1.1.17), so pip resolution
+    # fails after downloading the 780 MB wheel, check=False swallows it, and the
+    # AMBIENT torch (sm_70+, no Pascal kernels) silently stays: the P100 warns
+    # "sm_60 is not compatible" and every CUDA op is doomed. Detect the miss and
+    # fall back to --no-deps plus the nearest available cudnn 9.1.x — CUDA 12.x
+    # runtime libraries are minor-version compatible, and what the P100 needs is
+    # torch's own sm_60 fatbins, not exact dependency pins. The kernel prints
+    # TORCH_PIN so the console log says which torch actually ran.
+    if not _torch_v().startswith("2.5.1"):
+        _sp.run([_sys.executable, "-m", "pip", "install", "-q", "--no-deps",
+                 "torch==2.5.1", "--index-url",
+                 "https://download.pytorch.org/whl/cu121"], check=False)
+        _sp.run([_sys.executable, "-m", "pip", "install", "-q",
+                 "nvidia-cudnn-cu12==9.1.1.17"], check=False)
+    # torchvision must move WITH torch: the ambient 0.25.0+cu128 was built
+    # against torch 2.10, and under 2.5.1 its C++ ops fail to register
+    # ("operator torchvision::nms does not exist") — which surfaces two
+    # imports away, inside transformers' image_utils, as Dinov2Model refusing
+    # to import (kernel jack-ladder-1786598450, 2026-08-13, 251 s in). 0.20.1
+    # is torch 2.5.1's published pair. This pin is keyed on the INSTALLED
+    # torchvision, never on which torch install path ran: it first lived inside
+    # the fallback branch above, and when the upstream cudnn index healed
+    # (2026-08-19, kernel jack-ladder-1787166872) the primary install succeeded,
+    # the branch stopped firing, and the ambient torchvision came back — the fix
+    # had repaired the failure that motivated it, not the invariant.
+    if _torch_v().startswith("2.5.1") and not _tv_v().startswith("0.20.1"):
+        _sp.run([_sys.executable, "-m", "pip", "install", "-q", "--no-deps",
+                 "torchvision==0.20.1", "--index-url",
+                 "https://download.pytorch.org/whl/cu121"], check=False)
 print("TORCH_PIN", _torch_v() or "MISSING", "TV_PIN", _tv_v() or "MISSING",
       flush=True)
 # Pin torch for every later pip install in this job. On 2026-08-09 T2.02's own
@@ -296,10 +315,11 @@ print("TORCH_PIN", _torch_v() or "MISSING", "TV_PIN", _tv_v() or "MISSING",
 # by the installed 2.5.1+cu121, so constrained installs leave it alone, and a
 # dependency that genuinely cannot live with 2.5.1 now fails resolution loudly
 # instead of silently un-fixing Pascal.
-open("/tmp/jack_torch_pin.txt", "w").write("torch==2.5.1\\ntorchvision==0.20.1\\n")
-_os.environ["PIP_CONSTRAINT"] = "/tmp/jack_torch_pin.txt"
-for _m in [m for m in list(_sys.modules) if m.startswith("torch")]:
-    del _sys.modules[_m]
+if _torch_v().startswith("2.5.1"):
+    open("/tmp/jack_torch_pin.txt", "w").write("torch==2.5.1\\ntorchvision==0.20.1\\n")
+    _os.environ["PIP_CONSTRAINT"] = "/tmp/jack_torch_pin.txt"
+    for _m in [m for m in list(_sys.modules) if m.startswith("torch")]:
+        del _sys.modules[_m]
 """
 
 

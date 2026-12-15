@@ -107,6 +107,10 @@ def main() -> int:
     for name, call in calls.items():
         _, new_p, _, _ = _drive(gpu, call)
         _, old_p, _, _ = _drive(old, call)
+        # 12-15: the Pascal prefix itself was changed on purpose (T4 no longer
+        # pinned, test_kaggle_torch_fix); S12's claim is about everything else.
+        fix = (old.KAGGLE_TORCH_FIX.encode(), gpu.KAGGLE_TORCH_FIX.encode())
+        old_p = [(c, b.replace(*fix), m) for c, b, m in old_p]
         checks[f"default_{name}_byte_identical"] = bool(new_p) and new_p == old_p
 
     tpu = lambda m, s, b, j: m.submit(s, prefer="kaggle-tpu", est_hours=0.5,
