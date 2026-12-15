@@ -5795,3 +5795,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Freeze stamp first written as 10:20 (ahead of the clock); corrected to the commit's 10:09 in a follow-up text commit.
 - Next: e2c units 2–3 then k1b units 1–4 as B-mem seats free (unit 3 ≈ any time, unit 1 ≈ 12Z); s3103 home → `e2b_read e2b` ONCE.
 - Served: 4 (k1b's bar and cap fixed before any seed), 7 (END-FIT row 2: still learning on a bounded machine), 6 (a freed free seat used the slot it opened).
+
+## 2026-12-15 10:40 · JACK · J53 e2c unit 2 seated; J48 unit 3 home whole
+- Meters landed first by name (ruling 167).
+- J48: B-mem unit 3 home — `s2m_s3.json` cells 3007/3008/3009 at 1M decisions, rc 0, uncut (148/162/148 lives). Units 1/4/5 still running; look 1 waits on units 1 and 4 (≈ 16Z).
+- J53: the freed seat → e2c unit 2 (s3102 Z/H/HY) `jack-cpu-1797331085` from clean wt `/data/wt/jack-e2c1` @837b11c7, JACK_WATCHER=cpu. e2c now 2/2 at its cap; e2b s3103 still on GPU.
+- Next: e2c unit 3 when unit 1 is home (≈ 13:45Z), then k1b units; s3103 home → `e2b_read e2b` ONCE.
+- Served: 6 (a free seat used the hour it opened), 3 (the eye race's second candidate kept moving). Did not move the creature itself.
