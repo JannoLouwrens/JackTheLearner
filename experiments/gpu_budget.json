@@ -2068,6 +2068,24 @@
       "ok": true,
       "week": "2026-W50"
     },
+    "jannolouwrens/jack-ladder-1797297876": {
+      "backend": "kaggle",
+      "hours": 0.259,
+      "ok": true,
+      "week": "2026-W50"
+    },
+    "jannolouwrens/jack-ladder-1797298857": {
+      "backend": "kaggle",
+      "hours": 0.2654,
+      "ok": true,
+      "week": "2026-W50"
+    },
+    "jannolouwrens/jack-ladder-1797299887": {
+      "backend": "kaggle",
+      "hours": 0.0478,
+      "ok": false,
+      "week": "2026-W50"
+    },
     "jannolouwrens/jack-tpu-1795187561": {
       "backend": "kaggle-tpu",
       "hours": 0.0,
@@ -2878,6 +2896,24 @@
       "job_id": "ladder-1796563813",
       "kind": "per_job",
       "week": "2026-W49"
+    },
+    {
+      "at": "2026-12-15T01:40:54",
+      "backend": "kaggle",
+      "billed_hours": 0.259,
+      "est_hours": 0.15,
+      "job_id": "jannolouwrens/jack-ladder-1797297876",
+      "kind": "per_job",
+      "week": "2026-W50"
+    },
+    {
+      "at": "2026-12-15T01:57:32",
+      "backend": "kaggle",
+      "billed_hours": 0.2654,
+      "est_hours": 0.15,
+      "job_id": "jannolouwrens/jack-ladder-1797298857",
+      "kind": "per_job",
+      "week": "2026-W50"
     }
   ],
   "projections": [
@@ -3165,8 +3201,8 @@
       "kaggle_failed": 0.0
     },
     "2026-W50": {
-      "kaggle": 9.4063,
-      "kaggle_failed": 0.0
+      "kaggle": 9.9307,
+      "kaggle_failed": 0.0478
     }
   }
 }
