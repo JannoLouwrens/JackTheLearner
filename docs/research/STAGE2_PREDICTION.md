@@ -272,3 +272,25 @@ body and motor command (`a_set`) every hand forager uses, in the race's own worl
   such trunk: it concatenates 2,048 conv features straight with ~12 body/needs numbers
   (`conv_eye_s.py` docstring, "no extra projection") — the same drowning N shows. A sitting orders
   whether that trunk is the next arm.
+
+### 11 (b). e2c read once — the mouth-named eye (J53; 2026-12-15 20:22 UTC, JACK)
+
+- Frozen bar (`prereg/e2c_mouth_eye.md`, FROZEN `08af3686`, e2b's bar): same "eats"/"harms" as
+  above against this kernel's Z; **H credited only if H eats AND HY does not.** Reader
+  `e2b_read e2c` (`4103391c`); 9 runs whole at 300k, rc 0, pin `837b11c7`, Kaggle CPU; receipt
+  `/data/jack-logs/e2c/reads.jsonl`, stdout `/data/jack-logs/e2c/e2b_read_once.txt`.
+- Z (floor) 2.91 / 1.21 / 1.65 late meals a life (3101–3103).
+  **H** (vision 1152 → 256, each ray's look re-named by what his mouth found when he ate it)
+  9.54 / 1.24 / 10.92 → ×3.28 / 1.02 / 6.62 → **EATS 2/3** (s3102 neither).
+  **HY** (same width, same imprint count/timing, label from a random recent look) 0.48 / 0.58 /
+  0.79 → ×0.16 / 0.48 / 0.48 → **HARMS 3/3.** → **H credited: True.**
+- What it says, plainly: the same 256-wide input, filled by his own meals, lifts late eating
+  3–7× on two seeds; filled with wrong names it poisons him like e2b's noise did. So the width is
+  not what kills a 256-wide eye — what the numbers MEAN is; and a meaning he learned himself from
+  his mouth reaches his eating at 300k where the raw `namebits` eye (NB, ×0.10–0.29) did not.
+  Inside him, learned from his own meals (philosophy 2). A pilot (3 seeds, one seed flat): a
+  direction, not a verdict. HY harming 3/3 also fires the prereg's "H or HY harms" line for HY:
+  a mis-named lift poisons B.
+- Branch fired (J53 e2c): "H eats and HY does not" → the mouth-named eye is a candidate eye for
+  the race's eye question; e2b gave no winner to stand beside, so H is the only one. Whether to
+  draft `stage2_race_e2.md` with H as B's eye (e2b's branch said "no race draft") is the sitting's.
