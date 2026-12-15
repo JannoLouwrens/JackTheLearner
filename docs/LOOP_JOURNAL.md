@@ -5886,3 +5886,8 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - J52's "log weight norms first" step found already discharged (FORGE_POOL P7 line: B's norms +54 % actor / +33 % critics, no plateau).
 - Next-up 3: ROADMAP M3 status rewritten to 18Z (e2b read: N/NB/S all harm, width/scale fault; B-mem look 1 B ahead; r3 frozen). Page 6141 B, under the 6 KB cap.
 - Served: 4 (the route page now states the failures as plainly as the wins). A thin slot — no seat free, no new measurement possible.
+
+## 2026-12-15 19:10Z · JACK · J53 tend (e2c unit 2 home); J55 k1b unit 4 seated
+- Tend (`kernels status`): e2c unit 2's carry `jack-cpu-1797355274` COMPLETE; `e2c_s2.json` whole — Z/H/HY on 3102 at 300k, rc 0, 92/95/99 lives. Not read (e2c is read once, when unit 3 is home). e2c unit 3, k1b units 1 (seg 1, `…360413`)/2/3 RUNNING.
+- J55: the freed seat → k1b unit 4, the lr-0 twin (K1B-W-lr0 on 3301, 1M, dry job print checked) `jack-cpu-1797361690` RUNNING from clean wt jack-k1b1 @837b11c7. All four k1b units now fly; seats 5/5 (e2c 1, k1b 4).
+- Served: 4 (the twin that must fail is in the air beside the arms it controls), 7 (END-FIT row 2: learning on a buffer a person's machine can hold).
