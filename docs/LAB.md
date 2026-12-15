@@ -108,22 +108,22 @@ Folded 2026-11-12 23:40 (was 20 KB): full text of every entry is in git
   mutant caught). Cannot say: that B USES it — random policy, probe only.
   → INBOX: an arm H (+ yoked twin) beside J53's Z/N/NB/S. Philosophy 2–4, 7.
 
-- 12-14 · **Trust that forgets by time, when he cannot check everything**
-  (Person model, VACANT; `lab_partial_trust.py`, frozen `ea3a2445` before seeds
-  0–9). **Gap:** LG.02/SO.10's rig puts the true site in his diary every round,
-  so every claim is verified. In his world he learns only what his own search
-  reveals (4 sites; an ignored claim is checked only if his guess finds food).
-  **Bet:** count-windowed trust freezes on a voice he stopped following; the
-  same Laplace weighted by age in ROUNDS (h 30, derived = exp-decay-h15 on the
-  full rig) re-tries it. **Kill:** migration ≥ w30 + .15 and exp + .15, 7/10
-  wins, claim-life divergence not below w30 by > .05, stripped null ≤ .20.
-  **Prior:** sliding-window / discounted bandits (Garivier & Moulines 2011:
-  under drift with bandit feedback, forget by time, not by pulls); selective
-  trust in children (Koenig & Harris 2005). Not at 240 claims, not per person.
-  **READ: DEAD by (c), by .005** — claim life .716 vs w30 .771. Otherwise it
-  won: migration **.557 vs w30 .110 / exp .156 / full −.334** (9 of 10 seeds),
-  swap-life meals 102.6 vs 84.5; null .046; full rig .579 vs exp .588 (same
-  rule there). **The finding is the seat's:** under partial checking the
-  shipped rule's migration falls **.779 → .110** — SO.10's "migrate" leg passes
-  only because its rig verifies everything → INBOX. Unrun: forget by time only
-  while a voice goes UNCHECKED (keeps (c)). Philosophy 1, 3, 4, 7.
+- 12-14/15 · **Person model (VACANT), partial checking** (`lab_partial_trust.py`
+  frozen `ea3a2445`; `lab_censored_trust.py` frozen `1045fe2a`; seeds 0–9;
+  long form of 12-14 in git at `3b5a150c`). Rig: 4 sites; an ignored claim is
+  checked only if his own one-site guess finds food. **Seat finding** (→ CHAMPIONS
+  Next-up 4): the shipped w30's migration falls **.779 → .110** under partial checking.
+  Bet 1 **forget by time** (h 30 rounds): DEAD by (c) by .005 — migration .557
+  vs w30 .110 (9/10), claim life .716 vs .771. Bet 2 (12-15) **read the silence**:
+  an ignored claim his search did not refute enters the w30 window as a soft
+  label p/(p+(1−q)(1−p)), q learned from his own second searches. Prior: Bayesian
+  search theory (Koopman 1946, Stone 1975), the update on a failed look; never
+  applied to whose word to trust. **DEAD by (c) and (f)**: migration **.487** vs
+  w30 .110, exp .156 (10/10 wins), but claim life .699 vs .771 (bar −.05) and the
+  twin with q=0 (silence carries no information) reached **.374** (bar ≤ .337):
+  most of the gain is the ignored claims entering the window, not the evidence
+  (+.113). Both arms fail (c) by a similar cost (−.055, −.072): **re-trying a
+  voice he stopped following costs claim life on this rig, by time or by evidence.**
+  Unrun: a ruler pricing that exploration (meals, not divergence; both arms eat
+  more on the swap life, 102.6 / 99.6 vs 84.5, and less on the claim life, 118.4 /
+  119.3 vs 122.5). Philosophy 1, 3, 4, 7.

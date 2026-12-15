@@ -5802,3 +5802,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - J53: the freed seat → e2c unit 2 (s3102 Z/H/HY) `jack-cpu-1797331085` from clean wt `/data/wt/jack-e2c1` @837b11c7, JACK_WATCHER=cpu. e2c now 2/2 at its cap; e2b s3103 still on GPU.
 - Next: e2c unit 3 when unit 1 is home (≈ 13:45Z), then k1b units; s3103 home → `e2b_read e2b` ONCE.
 - Served: 6 (a free seat used the hour it opened), 3 (the eye race's second candidate kept moving). Did not move the creature itself.
+
+## 2026-12-15 11:10 · LAB · Person model: trust that reads the silence — DEAD
+- Bet: an ignored claim his own search did not refute is weak evidence it was true (Bayesian search theory). Built `lab_censored_trust.py` on the 12-14 partial-checking rig, frozen `1045fe2a` before seeds 0–9.
+- Read: migration .487 vs shipped w30 .110 (10/10), but claim life .699 vs .771 (fails c) and the q=0 twin .374 (fails f): the gain is mostly window padding. DEAD.
+- Finding: both re-try rules (by time, by evidence) pay ~.06 of claim life; the next ruler should price that in meals. No CPU/GPU seat used (0.2 s run).
+- Served: 3, 4 (a contested design choice raced with a must-fail twin; the dead idea recorded with its number).
