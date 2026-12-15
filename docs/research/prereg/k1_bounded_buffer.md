@@ -73,10 +73,21 @@ after each reset vs the 5k before), deciding nothing.
 
 ## Rule (proposed)
 Per seed s, r_X(s) = score(K1-X, s) / score(K1-W, s).
-- **NOT JUDGED** unless (a) K1-W scores ≥ 0.176 on ≥ 2/3 seeds (r2's ruler line:
-  half of J32's 0.352) AND (b) the lr-0 twin scores < 0.10 and below K1-W on
-  3301. Either missing → no arm is read; INBOX line, nothing re-drafted on the
-  same seeds.
+Two gates, evaluated in this order, each BEFORE and independently of any arm's
+branch (ruling 219 (c), amended 12-15 before any freeze or seed: the draft's
+twin clause read "< 0.10 **and below K1-W** on 3301", so a K1-W that simply
+failed on 3301 could trip the world-leak gate — the overlap 219 forbids):
+- **VOID (the world leaks)** iff the lr-0 twin's own score on 3301 ≥ **0.10**.
+  Floor fixed here, before launch: r2's never-trains twin `B+K1-lr0` on this
+  world family (`bins16`, S2-B, same ruler) read mean **0.020** over its rung
+  seeds (`experiments/forge/rounds/r2/reads.jsonl`, look 1); 0.10 = 5 × that.
+  r2 ran 300k, this runs 1M; an lr-0 policy never changes, so its late-half
+  share has no reason to grow with T — the 1M twin is not on file, and that is
+  the assumption this floor carries. The twin is compared to the floor only,
+  never to K1-W. VOID → no arm is read; INBOX line.
+- **NOT JUDGED (the reference did not eat)** iff K1-W scores < 0.176 on ≥ 2/3
+  seeds (r2's ruler line: half of J32's 0.352). → no arm is read; INBOX line,
+  nothing re-drafted on the same seeds. Both may print; each is its own fact.
 - For each bounded arm X ∈ {F, R}:
   **HOLDS** = r_X ≥ 0.80 on ≥ 2 of 3 seeds ·
   **FALLS** = r_X < 0.50 on ≥ 2 of 3 seeds ·
