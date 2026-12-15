@@ -145,6 +145,11 @@ VARIANTS = {
             "out": Path("/data/jack-logs/e2c/chains"), "tag": "e2c",
             "timing": Path("/data/jack-logs/e2c/timing_kernel.json"),
             "timing_cells": tuple((a, 973) for a in jc.E2CM_ONLY),
+            # Ruling 220: ONE Kaggle-T4 probe (<= 1 T4-h, NO retry) of Z / H / HY as the
+            # three cells of one kernel, timing seed 973, its OWN file. The race venue
+            # stays CPU (no "venue" key) unless the switch rule in ORDERS J53 fires.
+            "gpu_timing_cells": tuple((a, 973) for a in jc.E2CM_ONLY),
+            "gpu_timing": Path("/data/jack-logs/e2c/timing_kernel_gpu.json"),
             "max_segments": 2},
     # J55 DRAFT (prereg/k1_bounded_buffer.md, NOT frozen): K1B-W / F / R on seeds
     # 3301-3303, one seed's three cells a unit, + the lr-0 twin (3301) its own unit, 1M.
@@ -755,7 +760,7 @@ def timing_cells(venue: str = "kaggle-cpu") -> list:
     if venue == "kaggle-gpu":
         if GPU_TIMING_CELLS is None or GPU_TIMING_FILE is None:
             raise rr.Refused(f"j24_launch: variant {TAG!r} has no GPU timing venue "
-                             "(ruling 217 opened one for e2b only)")
+                             "(rulings 217/220 opened one for e2b and e2c only)")
         cl = [tuple(c) for c in GPU_TIMING_CELLS]
     elif venue != "kaggle-cpu":
         raise rr.Refused(f"j24_launch: venue {venue!r}; have {VENUES}")

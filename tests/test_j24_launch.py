@@ -1343,9 +1343,20 @@ def test_ruling_217_gpu_timing_venue_e2b_only_kaggle_only_and_cpu_byte_equal():
             jl.set_variant(name)
             old.set_variant(name)
             assert jl.timing_body(pin) == old.timing_body(pin), f"CPU body moved on {name}"
-        for name in ("j24", "e2c", "k1b", "stage2mem"):
+        for name in ("j24", "k1b", "stage2mem"):
             jl.set_variant(name)
             assert refused(lambda: jl.timing_body(pin, venue="kaggle-gpu")), f"{name} got a GPU venue"
+        # ruling 220: e2c's ONE probe — Z / H / HY on timing seed 973, its own file, no
+        # prereg seed, same splice as e2b's; its RACE venue stays CPU (no switch yet).
+        jl.set_variant("e2c")
+        bc = jl.timing_body(pin, venue="kaggle-gpu")
+        compile(bc, "gpu_timing_e2c", "exec")
+        assert jl.timing_cells("kaggle-gpu") == [("E2CM-Z", 973), ("E2CM-H", 973),
+                                                 ("E2CM-HY", 973)]
+        assert all(str(sd) not in bc for sd in (3101, 3102, 3103)), "a prereg seed in e2c's probe"
+        assert jl._GPU_ENV in bc and jl._GPU_TRIO in bc and 'JACK_REQUIRE_GPU"] = "1"' in bc
+        assert jl.GPU_TIMING_FILE.name == "timing_kernel_gpu.json" and "e2c" in str(jl.GPU_TIMING_FILE)
+        assert jl.GPU_TIMING_FILE != jl.TIMING_FILE and jl.VENUE == "kaggle-cpu"
         jl.set_variant("e2b")
         assert refused(lambda: jl.timing_body(pin, venue="colab")), "unknown venue taken"
         b = jl.timing_body(pin, venue="kaggle-gpu")
