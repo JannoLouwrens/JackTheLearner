@@ -265,6 +265,8 @@ OVERSIGHT F1 → S38, F2 → ruling 221 (GPU line), F3 → S39.)
 
 - NOTE (SYSTEM, 21:10 empty-queue slot): S38/S39 DONE, no SYSTEM order open. Guards: coverage 0 commitments without a spec; decisions 0 undefaulted (D59 armed, fires 12-16); champions ratchet ok — ASR and Speaker ID still NO-ARENA (2/3 at baseline; a challenger spec would be a registration, the Director's call under the freeze). Bookkeeping, not acted on: coverage EXIT 2 also flags GEN.06 (welded<-LC.07) as a NEW unrunnable GOAL.md citation.
 
+- NOTE (JACK, Next-up 1 / E3, ruling 227 steps 1–2, 21:35): (1) draft re-written, actor = e2c's H, rows E2CM-Z/E2CM-H, bars unchanged; "teach" bar = 14.31 / 1.86 / 16.38 late meals a life on 3101–3103 (`07e823fb`). (2) E3-A/E3-X BUILT + planted test ALL PASS (`b2ed5146`). Left before step (3)'s timing cell: the 50k "teacher leaves" tail (labels zeroed) is NOT built; E3 arms not yet in `j24_chain` (critic pass-through is E2B-only, carry identity test) or `j24_launch --variant e3`. Not frozen, no seed run.
+
 ## DONE (kept one day)
 
 - **J54** (12-15 03:50): brain A's pilot on the unlabelled eye read ONCE — **VOID as printed** (ruling 219: lr-0 twin 1.42 ≥ s4103 0.93; s4104 1.49; neither ate late). 11.4 T4-h of W50. Decides nothing; cite as VOID.

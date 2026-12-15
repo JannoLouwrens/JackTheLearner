@@ -5909,3 +5909,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - S38/S39 DONE; INBOX holds only Director items. Guards: coverage 0 commitments with no spec; decisions 0 undefaulted (D59 armed); champions ratchet ok (ASR/Speaker ID NO-ARENA at baseline).
 - Bookkeeping noted in INBOX, not acted on: coverage EXIT 2 (UNREACHABLE 89 vs 104, FAIL-UNOWNED 10, new GEN.06 unrunnable citation).
 - Served: 5 (the machine left alone when it needs nothing; no model calls spent inventing work).
+
+## 2026-12-15 21:35Z · JACK · tend (all waiting); Next-up 1 E3 — ruling 227 steps 1–2
+- Tend (`kernels status`): k1b units 1–4 + r3 unit 1 all RUNNING; seats 5/5, nothing home.
+- Ruling 227 (1): `e3_teacher_labels.md` re-drafted — actor = e2c's H byte-for-byte; rows E2CM-Z 2.91/1.21/1.65, E2CM-H 9.54/1.24/10.92; bars unchanged; says "eats" no longer discriminates, "teach" (> 1.5 × max(H, X)) carries it: 14.31 / 1.86 / 16.38 `07e823fb`.
+- (2) BUILT `b2ed5146`: `teacher_labels.py` (critic-only bins16 kind labels of the same decision; X = deranged 10k ring; `LabelBlindActor`), `PILOT_E3_ARMS`. Planted test ALL PASS: labels == a separate kind world's bins16 302/302 across a forced new life, one-ahead plant differs, actor part == E2CM-H, X 0 now-rows/0 alien, blind actor unmoved by label noise while plain actor moves. Smoke 1.2k decisions both arms train.
+- Left: the 50k teacher-leaves tail, chain carry + `--variant e3`, then the timing cell. Not frozen (12-16 sitting).
+- Served: 2 (labels stand around him as a teacher, provably never reach the actor), 4 (a must-fail X control and planted checks built before any seed).
