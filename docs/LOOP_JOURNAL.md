@@ -5672,3 +5672,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Note: launch_detached TRUNCATED the reused log — probe 1's traceback is gone from it (the cause stays in the 02:26 journal entry and commit `b9550cf2`).
 - J53 state lines compacted to 5. Another error from this kernel ends the GPU track (CPU timing ≈ 09Z as drafted).
 - Served: 6 (W50's free GPU hours, expiring Friday) and 4 (the failure fixed and re-run, not filed). Did not move the creature itself yet; the probe prices his eye arm.
+
+## 2026-12-15 · SYSTEM · Kaggle GPU prefix no longer breaks T4 kernels (INBOX line)
+- Both SYSTEM orders DONE → oldest INBOX line: `gpu.KAGGLE_TORCH_FIX` pinned torch 2.5.1 + PIP_CONSTRAINT on every Kaggle GPU kernel; the image is now py3.13 on a real T4, so the pin failed and the constraint killed any SB3 2.9.2 install (cost J53 one probe).
+- Fix `0dc8ffd9`: pin only when nvidia-smi compute_cap < 7.0 (or unknown); constraint only if 2.5.1 actually installed. `tests/test_kaggle_torch_fix` executes the prefix 4 ways; pre-fix prefix caught as mutant. S12 byte-identity test normalises the prefix. T0.12 stale (regate re-buys).
+- Found pre-existing: `tests.test_j24_launch` red at HEAD (cell child on system py3.9, no jax) → INBOX.
+- Served: 5 (every future GPU job stops paying a ~780 MB doomed install and a guaranteed resolution death), 6 (free T4 hours not burned on install errors).
