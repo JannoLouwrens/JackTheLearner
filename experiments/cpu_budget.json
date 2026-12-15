@@ -3475,13 +3475,15 @@
         "detached:b2.log": 785.05,
         "detached:chain_e2b_gpu.log": 1138.17,
         "detached:chain_e2c_1.log": 413.13,
-        "detached:chain_e2c_2.log": 283.06,
-        "detached:chain_k1b_1.log": 241.42,
+        "detached:chain_e2c_2.log": 293.47,
+        "detached:chain_e2c_3.log": 11.72,
+        "detached:chain_k1b_1.log": 252.16,
+        "detached:chain_k1b_2.log": 11.86,
         "detached:chain_s2m_1_r208.log": 716.97,
         "detached:chain_s2m_2_r208.log": 943.64,
         "detached:chain_s2m_3_r208.log": 862.82,
         "detached:chain_s2m_4_r208.log": 891.51,
-        "detached:chain_s2m_5_r208.log": 912.28,
+        "detached:chain_s2m_5_r208.log": 922.59,
         "detached:k1.log": 674.04,
         "detached:launch_j50_smoke.log": 209.0,
         "detached:launch_j53_e2c_cpu_timing.log": 29.71,
@@ -3491,7 +3493,7 @@
         "detached:launch_j54_pilot_e2_s4104.log": 507.35,
         "detached:launch_j55_k1b_cpu_timing.log": 33.87
       },
-      "used_s": 12498.76
+      "used_s": 12553.8
     }
   },
   "last_child_s": {
