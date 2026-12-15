@@ -452,35 +452,46 @@ Long form: `/data/jack-research/sec10r_{A,B,C}/notes.md` (real-time SAC; bounded
 
 **Not verified:** D'Oro 2023 small-buffer ablation; AltNet's number; streaming App. E.9; Reset & Distill sweep; DayDreamer's learner; any Apple-silicon SAC/Dreamer timing (none found); laptop core speed and per-update ms (assumed); DreamerV3 replay bytes/step.
 
-## 11. Porting Dreamer to MLX, and renting a GPU for the large runs (RE-CHECK IN PROGRESS 2026-12-15 as "brain A's large runs on free compute only"; 11-15 text saved whole at `/data/jack-research/sec11_as_of_2026-11-15.md`; written 2026-11-15; serves order J5, the decisive test in PLAN, and the move to the Mac)
+## 11. Brain A's large runs on free compute only: cost, free accelerators, what makes Dreamer cheaper (re-checked 2026-12-15; written 11-15 as "Porting Dreamer to MLX, and renting a GPU"; serves stage 2's A arm (ruling 187), J50, M3, END-FIT row 3)
 
-Long form: `/data/jack-research/reports/Porting Dreamer to Apple MLX.md` (62-item contract with line links: `research_notes/Porting Dreamer to Apple MLX/dreamer_port_spec.md` §2).
+Long form: `/data/jack-research/sec11r_{A,B,C}/notes.md` (free compute; Dreamer wall-clock; MLX/on-device). The 11-15 text (port contract, rental prices, 14-rung ladder) is kept whole at `/data/jack-research/sec11_as_of_2026-11-15.md`: renting is out (philosophy 6), the Mac port PARKED (ruling 113).
 
 **Already known**
-- **Reference:** `danijar/dreamerv3` at `e01491f`; agent unchanged since Dec 2024; ~1,130 of 10,360 lines are algorithm. Port for 74 inputs, 8 continuous actions: ~1,170 lines translated, 430 fresh plumbing, 700 test (~2,300). Faithful PyTorch ports: 2,300–2,800 lines plus tests.
-- **Sizes for Jack:** `size1m` 647,705 trainable parameters, `size12m` 9,765,209 (slow critic 66,111 / 853,503). Rule matches r2dreamer's and TorchRL's counts exactly.
-- **Corrections:** latents are 32 variables × **4 classes (1M) / 16 (12M)**, not 32 × 32. 12M recurrent width 2,048, not 1,024. Optimiser constant 0.999 (paper 0.99). 1,000-update warm-up; first update uses learning rate 0. Two-hot computed in raw space on exponential bins (paper says otherwise). Actor samples not squashed. Return scale not debiased.
-- **MLX 0.32.4** (14 Oct 2026): has grad, compile, stop_gradient, JAX-style keys, sort, gather/scatter. **Lacks** scan, percentile, LaProp. GRU is the PyTorch cell; norm eps default 1e-5 (Dreamer 1e-4). Compile freezes any state not passed in. Gradient fixes landed in 0.32.0–0.32.1. No MLX Dreamer or RL agent exists.
-- **Where it runs:** Linux wheels need glibc ≥ 2.35; on our server only in a Debian 12 container (checked). CUDA needs SM ≥ 7.5: T4 is at the floor.
-- **Earlier ports:** ~20 bookkeeping vs ~18 maths bugs; bookkeeping lived longest (~8 months). Fidelity came only from same-weights, same-batch loss & gradient comparison (sheeprl PR #377).
-- **Rent, $/h (RunPod / Vast median, 11-12 / 11-15):** 3090 0.22–0.50 / 0.26; A5000 0.16–0.27 / 0.23; 4090 0.34–0.89 / 0.54; 5090 0.69–1.39 / 0.87; A100 1.39–2.19 / 0.80. Per-second, prepaid. **(inf)** job costs: Job 1, reproduction at 9.7M, $5–18; Job 2, decisive test, $4–34 at 0.64M, $72–409 at 9.7M; Job 3, month-long lifetime, $115–266 (3090) to $338–511 (4090).
+- **DreamerV3's bill** (2301.04104 Table 2, one A100): Proprio 500K steps, repeat 2, 16 envs, ratio 512, **12M** (its smallest size) → 0.3 A100-days ≈ 7.2 h.
+- **Published Dreamer speed is ~12–18 env-steps/s on big GPUs**: official JAX DreamerV3 6.6 h / 1M steps walker_walk on an RTX 3080 Ti, PyTorch repro 7.0 h (R2-Dreamer 2603.18202 Table 1); DreamerV3 (9.7M) 18 FPS vs MR.Q 49 FPS, TD-MPC2 14 (MR.Q 2501.16142 Fig. 1); DreamerV3 11.9 FPS on V100 Atari100k (STORM 2310.09615 Table 12). **Ours, 22 dec/s on a T4 at `size1m`, is not slow**: sequential updates + overhead set the cost, not FLOPs.
+- **Our preset trains 4× more per frame than the paper's**: repo `dmc_proprio` (`size1m`, ratio 1024, repeat 1) = 1 update/step; paper 12M, 512, repeat 2 ≈ 0.25 **(inf, ratio ÷ 1024 ÷ repeat)**.
+- **Less training per decision costs score**: Fig. 6d, monotone in ratio (Crafter, DMLab; no DMC sweep); ours: ratio 64 → 282/276/316 vs ~932 (J28).
+- **Successors buy little on vectors**: R2-Dreamer's 1.59× is dropping the image decoder; STORM is not faster per frame. Nothing published on packing world-model runs on one GPU, or DreamerV3 on TPU.
+- **Kaggle, live on our account** (`kaggle quota`, 12-15): 30 GPU-h + **20 TPU-h** a week; 2 batch GPU sessions at once. CLI 2.2.4 has `--accelerator` (PR #907); ids (Sep 2026) incl. `NvidiaTeslaT4`, `NvidiaL4`, `TpuV5E8` (default TPU), `TpuV6E8`; `Tpu1VmV38`, P100 retired and SILENTLY substituted (kaggle-cli source).
+- **Our two TPU pushes that ran on CPU (D58, closed "stop trying") match a known bug**: kaggle-cli #1197 (09-2026), `enable_tpu` pushes ran `torch+cpu` while the editor got a v5e-8; fix PR #1219 (10-26) is unreleased (not 2.2.4/2.2.5). Our metadata pins no docker image (`experiments/gpu.py:1373`), so #1197's cause is not proven ours.
+- **Colab free forbids how we use it**: the FAQ bars free runtimes from "remote control such as SSH shells" and "bypassing the notebook UI"; `gpu.submit`'s Colab fallback is on that path.
+- **Other pools**: TPU Research Cloud gives individuals free TPU quota but "other GCP services are not" free (billing account + card: the owner's call); Modal $30/month ≈ 55 T4-h; Studio Lab closed to new users; ZeroGPU minutes a day.
+- **MLX re-check** (11-15 claims): 0.32.5 (11-25) still lacks scan, percentile, LaProp; now ships Windows wheels; Linux glibc floor 2.35–2.39. **Correction: MLX world-model agents now exist** — m1mic-mlx / macmimic (SuperMimic-style, robot-state, imagined-rollout policy) hit a published target in 79 min on an M1 Pro / 21.6 min on an M4 Pro (authors' own, 1 machine); no MLX DreamerV3 reproduces anything. jax-metal is dead (maintainer, 2026-01-20): a JAX agent on a Mac runs on CPU unless the community `jax-mps` works (UNVERIFIED).
 
-**Take as-is**
-- Reference commit `e01491f`. Pin `mlx==0.32.4`; re-run rungs 1–11 on any upgrade. Port config values, never class defaults. Import official weights by name (MLX kernels are transposed; decoder input is [stoch, deter]); never re-seed.
-- **Build order** (each step 1–2 slots; none before the rung below it passes): stage 0 spike (container; Kaggle install; compile time and memory at both sizes; golden v0 reproducible) → config → maths → returns/normaliser → optimiser → layers → names → golden v1 → RSSM step → 64-step pass → heads and world-model loss → imagination and actor-critic → gradients → train step → acting step → compiled re-run → replay → driver → ratio loop → checkpoint → smoke. ~60–110 slots **(inf)**. Policy-only slice for owners' devices: ~15–25 slots.
-- **Minimal plumbing:** in-memory replay of 65-step samples with stored latents, write-back, online queue; one-world driver; Ratio loop starting at 1,024 items; full-state checkpoint. Omit images, discrete actions, multi-device, logger, prioritised replay.
-- **Staging:** official JAX only on paid cards; the port never on the paid path. Order: free proving → 1–2 h test on a 4090 with ≥ 24 cores (≈ $1–2) → Job 1 → Job 2 (only after reproduction, resume on a rented host, watchdog fired once, run sheet frozen) → Job 3. Self-destruct on exit or after 20–30 min stalled; small prepaid balance; delete, never stop. No spend authorised.
+**Candidates** (ways to buy A's 21 × 1M lives on free compute)
+1. **Unlock Kaggle's TPU** (+20 accelerator-h/week, +67% hours). Official JAX runs on TPU by `--jax.platform tpu`; one single-stream life uses 1 of a v5e-8's 8 chips, so its worth rests on packing 4–8 lives **(inf)**. Our runner is sheeprl (torch → torch_xla): untested anywhere we read.
+2. **Overlap his simulator with learning.** J5: ≈ 19 ms learn + 28 ms sim a decision ≈ 47 ms = the 22 dec/s lives; an actor/learner split → ≤ max(sim, learn), ≈ 1.6× **(inf)**. Changes when an update sees a step; published runs are synchronous.
+3. **Pack 2–4 lives on one GPU** (separate processes, `jax.prealloc` off / torch caching). Nothing published for world models; ours on 2 Colab vCPUs bought 1.11× (CPU-bound). J54's timing cell: 13.2 dec/s a life paired on T4×2 vs ~22 in its lives — vCPUs bind **(inf)**.
+4. **The paper's proprio protocol** (12M, ratio 512, repeat 2): ≈ 4× fewer updates, but 12M updates cost ~4× more (ours 5 vs 1.27 GPU-h/100k) and repeat 2 changes his decision rate: ≈ cost-neutral **(inf)**; not a lever.
 
-**Reproduce first** (fourteen rungs against G, a golden file from the official code: Kaggle CPU, float32, compiler off, noise from file; per-rung detail in long form, "A fourteen-rung ladder"): names, shapes, counts exact → maths 1e-6 (decode exactly 0, also under `mx.compile`) → λ-returns and normaliser 1e-6 → optimiser over 5 steps 1e-6, warm-up exact → initialisers within 2%, zero heads exact → layers and one RSSM step 1e-5 → 64-step pass 1e-4, no flips → world-model losses 1e-5 → imagination and actor-critic losses 1e-4 → gradients: norm 1e-4 (1e-3 for RSSM leaves), cosine ≥ 0.9999 → five optimiser steps, step 1 changes nothing → bookkeeping exact (action alignment, reset flags, queue, write-back, death vs time-out, ratio count, bit-identical resume) → step-0 answers ln 255 = 5.541263, std 0.8927, scale 1 → curves: ≥ 5 seeds × 2–3 tasks, port vs official, intervals overlap (official runs shared with §2's `size1m` test).
+**Ours beside theirs**
+| Setting | Published | Ours | Same? |
+|---|---|---|---|
+| size | 12M (paper), `size1m` (repo) | `size1m`, sheeprl `dreamer_v3_5_1M` (`experiments/brain_a/README.md`) | repo-same |
+| updates / decision | ~0.25 (paper), 1 (repo) | 1 (replay ratio 1.0, 4 envs; `a_pilot_s2.md`) | repo-same |
+| precision | bf16 (repo) | fp32 (T4: bf16 0.8×) | differs, correctly |
+| envs | 16 | 4 | differs: more serial sim |
+| card | A100 / 3080 Ti | T4, ~22 dec/s, 1M ≈ 12.7 h | similar FPS |
+| sim | DMC ~1,150 steps/s | his world ~28 ms/decision (J6) | sim ≈ 60% of our wall-clock **(inf)** |
 
-**The last 10%** (first anywhere)
-- MLX trace & compile time and peak memory for the full unrolled step (64-step pass + 15-step imagination from 1,024 starts, with gradients) at both sizes. Gate G0: proceed if `size12m` compiles in < 10 min and peaks < 8 GB **(threshold is ours)**.
-- MLX speed on CUDA (T4, rented cards) and the M6. Projected 6–25 / 1.5–5 steps/s on the Mac **(inf)**.
-- Agreement between chip types (CPU, Metal, CUDA) over a 64-step unroll.
-- Dreamer of any kind on Apple silicon.
-- Real T4 and 4090 Dreamer steps/s; gain from packing several runs on one card.
+**Known-answer check**: A2-off already REPRODUCES (cartpole_swingup 851.8 at 200K, band 752.6–870.2) on T4. Any new venue (TPU, packed, async) re-runs that row (3 seeds × ~2 h) inside the band before a life moves to it; a TPU probe must print `jax.devices()` AND move Kaggle's TPU meter.
 
-**Not verified:** Kaggle's glibc and driver for MLX; optax first-step-LR semantics (rung 3 settles it); dependency versions of the published runs (unrecorded); rental speeds (scaled from one 3080 Ti figure); the 1e-4 unroll tolerance; whether owners' devices other than Macs can use MLX.
+**What the record does NOT answer** (worth our compute)
+- Does Kaggle's TPU reach us? Fresh slug, `machine_shape` `TpuV5E8`, `enable_tpu` on, `enable_gpu` off, CLI from git main (#1219), maybe a notebook kernel; print devices. ≈ 0.1 TPU-h. Predict: yes.
+- Lives per TPU-hour: official JAX `size1m`, 1/4/8 lives on a v5e-8, ≈ 1 TPU-h; predict 1 life ≤ a T4, 4–8 packed ≥ 3× **(inf)**.
+- Async sim/learn: ≈ 1 T4-h timing cell; predict 1.3–1.6× dec/s, then the A2-off band.
+
+**Not verified**: Kaggle's 12 h GPU / 9 h TPU caps and phone rule; MR.Q's GPU; the 2025 Nature text; TRC's term/chips; Modal's card rule; our CPU-fallback's cause; third-party Dreamer timings (snippets); jax-mps; on-device training via IREE/ONNX/TFLite (no primary source found).
 
 ## 12. His eye, and a sense added later (2026-11-16; serves PLAN's decisive test, stage 3)
 
