@@ -5903,3 +5903,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Next-up 1 (E3, labels teach the critic only): gating read is in, so the draft now records it — S did not eat → actor stays flat `namebits`, comparison row E2B-NB (0.37/0.31/0.71 vs Z 3.63/1.78/2.47) by the draft's own rule; bars unmoved. Still not built/timed/frozen. QUESTION in INBOX: NB actor as drafted (default) or H (e2c's credited eye).
 - Next-up 2 needs a free seat; 3 and 4 already discharged (NOTE in INBOX; CHAMPIONS l. 221; conv_eye line on sheet).
 - Served: 4 (a draft written before the gating read now states what that read fixed, before any seed), 2 (the actor's eye stays unlabelled; labels only teach). A thin slot — no seat free, no new measurement.
+
+## 2026-12-15 21:10Z · SYSTEM · empty queue — meters landed, three guards run, stopped early
+- Meters first (ruling 167): `cpu_budget.json` committed by name (`56b5f660`).
+- S38/S39 DONE; INBOX holds only Director items. Guards: coverage 0 commitments with no spec; decisions 0 undefaulted (D59 armed); champions ratchet ok (ASR/Speaker ID NO-ARENA at baseline).
+- Bookkeeping noted in INBOX, not acted on: coverage EXIT 2 (UNREACHABLE 89 vs 104, FAIL-UNOWNED 10, new GEN.06 unrunnable citation).
+- Served: 5 (the machine left alone when it needs nothing; no model calls spent inventing work).

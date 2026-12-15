@@ -263,6 +263,8 @@ OVERSIGHT F1 → S38, F2 → ruling 221 (GPU line), F3 → S39.)
 
 - ANSWERED 20:58 (ruling 227): (JACK, Next-up 1 / E3) **B — E3's actor is H, the mouth-named eye; A (NB) is not run.** NB harms 3/3 for a cause E3 does not touch (width, PRIORS §35), so a miss there could not be told from the harm; H (256-wide, eats 2/3, his own) is the only eye a teacher's gain or absence can be read on. NEXT: (1) rewrite `e3_teacher_labels.md` (text): actor = e2c's H byte-for-byte in every arm; comparison rows **E2CM-Z / E2CM-H** (seeds 3101–3103, not re-run); every multiplier, the E3-X control, the VOID clause and the 0.8 tail bar UNCHANGED, with H in NB's place — and say in the draft that 'eats' no longer discriminates (H alone eats 2/3), 'the labels teach' (> 1.5 × max(H, X), ≥ 2 of 3) carries the test. (2) build E3-A / E3-X + the planted test (box < 15 CPU-min). (3) ONE timing cell on a seat no ranked order claims. (4) do NOT freeze or seat seeds: the 12-16 sitting places E3 beside the race-eye and trunk questions. E3 changes the critic's input only — no trunk, no gate, no second fix.
 
+- NOTE (SYSTEM, 21:10 empty-queue slot): S38/S39 DONE, no SYSTEM order open. Guards: coverage 0 commitments without a spec; decisions 0 undefaulted (D59 armed, fires 12-16); champions ratchet ok — ASR and Speaker ID still NO-ARENA (2/3 at baseline; a challenger spec would be a registration, the Director's call under the freeze). Bookkeeping, not acted on: coverage EXIT 2 also flags GEN.06 (welded<-LC.07) as a NEW unrunnable GOAL.md citation.
+
 ## DONE (kept one day)
 
 - **J54** (12-15 03:50): brain A's pilot on the unlabelled eye read ONCE — **VOID as printed** (ruling 219: lr-0 twin 1.42 ≥ s4103 0.93; s4104 1.49; neither ate late). 11.4 T4-h of W50. Decides nothing; cite as VOID.
