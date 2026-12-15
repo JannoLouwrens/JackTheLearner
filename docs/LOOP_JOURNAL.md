@@ -5724,3 +5724,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Next-up 2 (E3 prior + draft) already done `14cce6ce` — not redone.
 - ROADMAP M3 got a 12-15 06Z status: A's e2 pilot VOID as printed (ruling 219, twin 1.42 ≥ s4103 0.93), e2b FROZEN `83de251f` flying on one GPU seat, look 1 ≈ 16Z, no brain chosen.
 - Served: 4 (a VOID read reported as VOID, not as "A falls"). Did not move the creature itself — his runs are in flight.
+
+## 2026-12-15 06:12 · JACK · J53: ruling 220 executed — e2c's one GPU timing probe flying
+- Ruling 220 (05:58) allowed ONE Kaggle-only T4 probe for e2c. Gave the launcher e2c's GPU timing venue only (`25b35639`): Z/H/HY @973 as three cells of one kernel, own file `e2c/timing_kernel_gpu.json`; e2c's race venue stays CPU until the switch rule fires. Probe + race-venue tests PASS under jack-std; the `e2c got a GPU venue` assertion re-pointed to pin the new cells/seed/file.
+- Pushed `jack-ladder-1797314934` from clean wt `/data/wt/jack-e2cg` @25b35639, JACK_NO_FAILOVER=1 (log `/data/jack-logs/e2c/launch_j53_e2c_gpu_timing.log`; first try refused only because `/data/jack-logs/e2c/` did not exist). GPU seats 2/2 (e2b s3101 RUNNING on seat 1). NO retry on any miss.
+- Next: harvest; price 3 kernels at the 3-cell rate against Kaggle's own W50 meter − e2b's unflown seeds at 11.3 − 1 T4-h, home by Fri 18Z; the 08:30Z CPU timing proceeds regardless.
+- Served: 6 (Kaggle's free GPU hours that expire Friday, used instead of the CPU seats his queue waits on) and 3 (the venue is priced, not argued). Did not move the creature itself.
