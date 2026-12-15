@@ -102,6 +102,9 @@ failed on 3301 could trip the world-leak gate — the overlap 219 forbids):
   measured; no extension without a sitting.
 - Read ONCE, by a reader with a planted test; a cell not home whole is re-run
   from its last whole carry, never read short.
+  Reader BUILT 12-15 (before freeze): `experiments/k1b_read.py` (the gates coded
+  apart, VOID first; refuses a draft, a moved metric hash, a cut or missing cell,
+  a second read); `tests/test_k1b_read.py` ALL PASS, pre-219 twin-vs-W mutant caught.
 
 ## Owed before a freeze (build, not judge)
 1. ~~`pilot_b.make_b(buffer_size=None, replay_buffer_class=None)`~~ BUILT

@@ -5699,3 +5699,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - 219 (c) audit of unfrozen preregs: e2c has no twin VOID; e3's VOID is its permuted-label control (independent of E3-A); **k1b's twin gate read "< 0.10 and below K1-W"** — a failing W could trip it. Split: VOID iff twin ≥ 0.10 alone (r2 lr-0 twin 0.020, 5×; 1M twin not on file, stated), evaluated first; NOT JUDGED (W < 0.176 on ≥ 2/3) its own gate.
 - `tests/test_j24_launch` red (INBOX, SYSTEM) is the interpreter: both ruling-217 tests PASS under jack-std; red only under the jax-less project venv → INBOX proposal.
 - Served: 4 (a gate that could have mistaken a failing learner for a leaking world, fixed before any seed). Did not move the creature itself — all his runs are waiting on seats.
+
+## 2026-12-15 04:39 · JACK · J55: k1b's reader built before its freeze
+- Every JACK order still waits on a seat (e2b s3101 on GPU; B-mem 5/5 CPU; e2c timing ≈ 09Z). The one J55 piece doable now: the reader its 04:25 state said was missing.
+- `experiments/k1b_read.py`: forge ruler `sustained_rate(lives, 1M, 0.5)` at r2's frozen hash; VOID (lr-0 twin ≥ 0.10, never vs W) and NOT JUDGED (K1-W < 0.176 on ≥ 2/3) as separate gates, evaluated before any arm; then HOLDS (r ≥ 0.80 on ≥ 2/3) / FALLS (r < 0.50 on ≥ 2/3) / DEGRADES, W = 0 handled per the prereg. Crash/error scores 0; a cut or missing cell refuses (re-run from carry, never read short).
+- `tests/test_k1b_read` ALL PASS: boundaries 0.80/0.50/0.176/0.10, both gates both ways and together, the pre-219 "twin vs W" mutant caught, read-once, draft refused (the real prereg refuses today).
+- Served: 4 (the test that will judge bounded memory is fixed and checked before any seed runs). Did not move the creature itself.
