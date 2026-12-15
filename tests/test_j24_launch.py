@@ -1318,6 +1318,123 @@ def test_timing_kernel_timeout_is_the_variants_and_e2b_holds_its_slow_s_cell():
         jl.set_variant("j24")
 
 
+def test_ruling_217_gpu_timing_venue_e2b_only_kaggle_only_and_cpu_byte_equal():
+    """J53 ruling 217: `timing --venue kaggle-gpu` = ONE Kaggle T4 probe of e2b's S and
+    Z on timing seed 972, <= 1 T4-h, its own file; the CPU default body is byte-equal
+    to the pre-217 code (read from git); every cell child refuses unless jax's backend
+    is the GPU. Known-positives through the real path: a box cell under
+    JACK_REQUIRE_GPU=1 dies 'not a GPU'; a cell past the cap is killed and marked.
+    Mutants: a CPU-backend probe written as a price; a GPU run allowed to fail over."""
+    import importlib.util
+    import json as _json
+    import os
+    import experiments.gpu as g
+    from types import SimpleNamespace
+    pin = "0" * 40
+    old_src = subprocess.run(["git", "-C", str(REPO), "show", "6b83f4b3:experiments/j24_launch.py"],
+                             capture_output=True, text=True, check=True).stdout
+    spec = importlib.util.spec_from_loader("j24_launch_pre217", loader=None)
+    old = importlib.util.module_from_spec(spec)
+    old.__file__ = jl.__file__
+    exec(compile(old_src, "j24_launch_pre217", "exec"), old.__dict__)
+    try:
+        for name in ("j24", "e2b", "e2c", "k1b", "stage2mem"):
+            jl.set_variant(name)
+            old.set_variant(name)
+            assert jl.timing_body(pin) == old.timing_body(pin), f"CPU body moved on {name}"
+        for name in ("j24", "e2c", "k1b", "stage2mem"):
+            jl.set_variant(name)
+            assert refused(lambda: jl.timing_body(pin, venue="kaggle-gpu")), f"{name} got a GPU venue"
+        jl.set_variant("e2b")
+        assert refused(lambda: jl.timing_body(pin, venue="colab")), "unknown venue taken"
+        b = jl.timing_body(pin, venue="kaggle-gpu")
+        compile(b, "gpu_timing", "exec")
+        assert jl.timing_cells("kaggle-gpu") == [("E2B-S", 972), ("E2B-Z", 972)]
+        assert all(str(sd) not in b for sd in (3101, 3102, 3103)), "a prereg seed in the probe"
+        assert b.index('"JAX_PLATFORMS"] = "cuda"') < b.index("git"), "cuda set after the clone"
+        assert b.index("+ __PINS__".replace("__PINS__", "[")) < b.index("jax[cuda12]==0.11.2")
+        assert b.index("jax[cuda12]==0.11.2") < b.index("run_parallel(")
+        assert 'JACK_REQUIRE_GPU"] = "1"' in b and f"cap_s={float(jl.GPU_CAP_S)!r}" in b
+        assert jl.GPU_TIMING_FILE != jl.TIMING_FILE
+        assert jl.GPU_TIMING_EST_H <= 1.0 and jl.GPU_CAP_S < jl.GPU_TIMING_TIMEOUT_S <= 75 * 60
+        # submit: Kaggle T4 only, under JACK_NO_FAILOVER; CPU kwargs unchanged
+        seen = {}
+
+        def fake_submit(job, **kw):
+            seen.update(kw)
+            return SimpleNamespace(ok=False, artifacts={}, message="fake")
+        real, real_build = g.submit, g.build_job
+        g.submit, g.build_job = fake_submit, (lambda body, **kw: body)
+        env0 = os.environ.pop("JACK_NO_FAILOVER", None)
+        try:
+            if not jl.GPU_TIMING_FILE.exists():
+                assert refused(lambda: jl.timing(pin, venue="kaggle-gpu")), \
+                    "mutant: a GPU probe allowed to fail over onto Colab"
+                assert not seen, "refused AFTER submitting"
+                os.environ["JACK_NO_FAILOVER"] = "1"
+                try:
+                    jl.timing(pin, venue="kaggle-gpu")
+                except RuntimeError:
+                    pass
+                assert (seen["prefer"], seen["gpu"], seen["est_hours"], seen["timeout_s"]) == \
+                    ("kaggle", "T4", 1.0, 70 * 60), seen
+            if not jl.TIMING_FILE.exists():
+                seen.clear()
+                try:
+                    jl.timing(pin)
+                except RuntimeError:
+                    pass
+                assert (seen["prefer"], seen["est_hours"], seen["timeout_s"]) == \
+                    ("kaggle-cpu", 2.5, 6 * 3600) and "gpu" not in seen, seen
+        finally:
+            g.submit, g.build_job = real, real_build
+            os.environ.pop("JACK_NO_FAILOVER", None)
+            if env0 is not None:
+                os.environ["JACK_NO_FAILOVER"] = env0
+        # the read: planted summaries
+        with tempfile.TemporaryDirectory() as td:
+            dest = Path(td) / "timing_kernel_gpu.json"
+            sub = SimpleNamespace(job_id="planted", duration_s=1.0)
+            cl = jl.timing_cells("kaggle-gpu")
+            ok = {"cells": {"E2B-S_s972": {"jax_backend": "gpu", "jax_devices": ["cuda:0"],
+                                           "decisions_per_s": 30.0},
+                            "E2B-Z_s972": {"jax_backend": "gpu", "jax_devices": ["cuda:0"],
+                                           "capped_at_s": 2700.0, "decisions_per_s": 99.0}}}
+            out = jl._gpu_timing_out(ok, pin, 20000, cl, sub, dest)
+            assert dest.exists() and out["decisions_per_s"]["E2B-S_s972"] == 30.0
+            assert out["decisions_per_s"]["E2B-Z_s972"] is None, "a capped cell's rate invented"
+            assert abs(out["rate_below"]["E2B-Z_s972"] - 20000 / 2700) < 1e-9
+            dest.unlink()
+            cpu = _json.loads(_json.dumps(ok))
+            cpu["cells"]["E2B-Z_s972"]["jax_backend"] = "cpu"   # mutant: jax fell back to CPU
+            try:
+                jl._gpu_timing_out(cpu, pin, 20000, cl, sub, dest)
+                raise AssertionError("mutant: a CPU-backend probe was written as a GPU price")
+            except RuntimeError:
+                pass
+            assert not dest.exists() and (Path(td) / "timing_kernel_gpu.failed_planted.json").exists()
+            try:
+                jl._gpu_timing_out({"cells": {}}, pin, 20000, cl, sub, dest)
+                raise AssertionError("an empty probe was written as a price")
+            except RuntimeError:
+                assert not dest.exists()
+            # real path: a cell under JACK_REQUIRE_GPU=1 on this CPU-only box refuses;
+            # without it, a cell past a 5 s cap is killed and marked capped.
+            os.environ["JACK_REQUIRE_GPU"] = "1"
+            try:
+                r = jl.run_parallel([("E2B-Z", 972)], Path(td) / "a", 20000, Path(td) / "ca",
+                                    cap_s=120)
+            finally:
+                os.environ.pop("JACK_REQUIRE_GPU", None)
+            c = r["E2B-Z_s972"]
+            assert c["rc"] != 0 and "not a GPU" in c.get("error", ""), c
+            r = jl.run_parallel([("E2B-Z", 972)], Path(td) / "b", 20000, Path(td) / "cb", cap_s=5)
+            c = r["E2B-Z_s972"]
+            assert c.get("capped_at_s") == 5.0 and c["rc"] != 0, c
+    finally:
+        jl.set_variant("j24")
+
+
 if __name__ == "__main__":
     for k, v in list(globals().items()):
         if k.startswith("test_"):

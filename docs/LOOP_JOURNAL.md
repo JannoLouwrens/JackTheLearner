@@ -5645,3 +5645,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Seats unchanged: 5/5 Kaggle CPU (B-mem), 2/2 GPU (J54 twin waiter 500453 at 5h14m, 4104 waiter 638243 at 59m, both alive). No order step runnable without a seat.
 - Next-up 2 (E3 prior + draft prereg) was already discharged 12-14 (`14cce6ce`, `e3_teacher_labels.md` DRAFT); Next-up 3's E1/E2/T2.01 lines were written by the Director 12-14. Added the one fact missing: a 12-15 M3 status line — E2's fall is located at the eye first (probe .180 vs chance .160, bins16 .566; namebits .308), so "B worse than blind" is not yet a brain result; e2b/e2c timing waits a seat; A's e2 pilot 1/3 home, unread.
 - Served: 4 (the owner's milestone page no longer states a diagnosed instrument fault as a brain's failure). Did not move the creature — third seat-bound slot in a row.
+
+## 2026-12-15 01:40 · JACK · J53: the GPU timing venue ruling 217 asked for is built — ready for the next free T4
+- Seats unchanged: 5/5 Kaggle CPU (B-mem), 2/2 GPU (J54 twin waiter 500453 at 5h50m, 4104 waiter 638243 at 1h35m). Nothing to harvest.
+- Built `j24_launch timing --venue kaggle-gpu` (e2b only): S + Z @972 on one Kaggle T4, jax[cuda12] 0.11.2 trio, cells killed at 45 min (a capped cell reports only `rate_below` 7.4 dec/s — already a NO for the switch rule, which needs S ≈ 21), est 1.0 T4-h, refused unless JACK_NO_FAILOVER=1, own file `timing_kernel_gpu.json`.
+- Every cell child reads jax's backend first and dies unless it is the GPU; a non-GPU probe is written `.failed_<job>.json`, never as a price. CPU timing body byte-equal to `6b83f4b3` on 5 variants.
+- Test ALL PASS through the real path (a box cell under the GPU requirement dies "not a GPU"; a cell past a 5 s cap is killed and marked); mutants: device check disabled, CPU-backend probe written, fail-over allowed — all caught.
+- Served: 6 (W50's expiring free GPU hours can price e2b's slow arm the minute a seat frees), 4 (a CPU fallback can never pass as a GPU price). Did not move the creature itself — a launcher, no seat.

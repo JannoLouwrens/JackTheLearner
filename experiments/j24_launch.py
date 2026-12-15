@@ -129,6 +129,10 @@ VARIANTS = {
             # S is the slow cell: box 3.95 dec/s (b063aff5) x Kaggle 0.78 -> 20k in
             # ~1.8 h before 4-cell contention; the default 1 h / 3 h would cut it.
             "timing_est_h": 2.5, "timing_timeout_s": 6 * 3600,
+            # Ruling 217: ONE Kaggle-T4 probe (<= 1 T4-h) of S and Z on the same timing
+            # seed, its OWN file; e2b goes to GPU only by the switch rule in ORDERS J53.
+            "gpu_timing_cells": (("E2B-S", 972), ("E2B-Z", 972)),
+            "gpu_timing": Path("/data/jack-logs/e2b/timing_kernel_gpu.json"),
             "max_segments": 2},
     # J53 ruling 216 DRAFT (prereg/e2c_mouth_eye.md, NOT frozen): LAB's MouthEye family —
     # H / HY / its own Z on e2b's seeds 3101-3103, one seed's three cells a unit, 300k.
@@ -286,7 +290,7 @@ MAX_SEGS = rr.MAX_SEGMENTS
 
 def set_variant(name: str) -> None:
     global PREREG, ARMS, OUT, SEGS, TAG, TIMING_FILE, SEEDS, PACK, RUN_T, RELAUNCH, TIMING_CELLS, STAMP, MAX_SEGS
-    global RESUME, COUNTED, TIMING_EST_H, TIMING_TIMEOUT_S
+    global RESUME, COUNTED, TIMING_EST_H, TIMING_TIMEOUT_S, GPU_TIMING_CELLS, GPU_TIMING_FILE
     if name not in VARIANTS:
         raise rr.Refused(f"j24_launch: no variant {name!r} (have {sorted(VARIANTS)})")
     v = VARIANTS[name]
@@ -298,6 +302,8 @@ def set_variant(name: str) -> None:
     TIMING_CELLS = v.get("timing_cells")       # None = every arm on TIMING_SEED
     TIMING_EST_H = float(v.get("timing_est_h", 1.0))
     TIMING_TIMEOUT_S = int(v.get("timing_timeout_s", 3 * 3600))
+    GPU_TIMING_CELLS = v.get("gpu_timing_cells")   # None = this variant has no GPU venue
+    GPU_TIMING_FILE = v.get("gpu_timing")
     RELAUNCH = (dict(ER_RELAUNCH) if name == "race"
                 else dict(S2_RELAUNCH) if name == "stage2" else {})
     RESUME = dict(S2M_RESUME) if name == "stage2mem" else {}
@@ -410,12 +416,17 @@ def check_receipt(carry, arm: str, seed: int, decisions: int) -> None:
 
 
 def run_parallel(cell_list: list, outdir, T: int, carry_root, resume_root=None,
-                 deadline: float | None = None, expect=None) -> dict:
+                 deadline: float | None = None, expect=None,
+                 cap_s: float | None = None) -> dict:
     """The seed's cells at once as child processes; one missing carry in a
     continuation refuses the whole kernel before any cell runs. `expect`
     [(arm, seed, decisions), ...] = a carry relaunch (ruling 197): every cell's
-    mounted carry must match its base receipt, checked before any cell runs."""
+    mounted carry must match its base receipt, checked before any cell runs.
+    `cap_s` (the GPU timing probe only) replaces CHILD_TIMEOUT_S: a cell still
+    running at the cap is killed and marked `capped_at_s` — its rate is then
+    BELOW T / cap, which is itself a reading."""
     from experiments.pilot_b import CHILD_TIMEOUT_S, from_partial, partial_file
+    limit = CHILD_TIMEOUT_S if cap_s is None else float(cap_s)
     outdir = Path(outdir)
     outdir.mkdir(parents=True, exist_ok=True)
     src = ({c: find_carry(resume_root, *c) for c in map(tuple, cell_list)}
@@ -442,13 +453,17 @@ def run_parallel(cell_list: list, outdir, T: int, carry_root, resume_root=None,
             argv, cwd=REPO, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)))
     res, t0 = {}, time.time()
     for arm, seed, f, p in procs:
+        capped = False
         try:
-            _, err = p.communicate(timeout=max(1, CHILD_TIMEOUT_S - (time.time() - t0)))
+            _, err = p.communicate(timeout=max(1, limit - (time.time() - t0)))
         except subprocess.TimeoutExpired:
             p.kill()
             _, err = p.communicate()
+            capped = True
         rec = (json.loads(f.read_text()) if f.exists()
                else from_partial(arm, seed, partial_file(f)))
+        if capped and cap_s is not None:
+            rec["capped_at_s"] = float(cap_s)
         rec["rc"] = p.returncode
         if p.returncode != 0:
             rec["error"] = f"rc={p.returncode}: {err.decode()[-800:]}"
@@ -658,11 +673,37 @@ TIMING_FILE = Path("/data/jack-logs/j24/timing_kernel.json")
 TIMING_CELLS = None   # the variant's; None = [(arm, TIMING_SEED) for arm in ARMS]
 TIMING_EST_H = 1.0          # the variant's; a slow cell (e2b's S) needs more
 TIMING_TIMEOUT_S = 3 * 3600  # Kaggle CPU sessions allow 12 h; the watcher waits this long
+# Ruling 217 (J53): the GPU timing venue — ONE Kaggle T4 probe, <= 1 T4-h. Cells are
+# killed at GPU_CAP_S (a capped cell's rate is < T / cap: a NO for the switch rule,
+# which needs S >= ~21 dec/s); setup (clone, pins, jax-cuda) fits the remainder.
+GPU_TIMING_CELLS = None      # the variant's; None = no GPU venue
+GPU_TIMING_FILE = None
+GPU_TIMING_EST_H = 1.0
+GPU_CAP_S = 45 * 60
+GPU_TIMING_TIMEOUT_S = 70 * 60
+VENUES = ("kaggle-cpu", "kaggle-gpu")
+# JAX on cuda before anything imports it (pilot_b's thread hygiene only SETDEFAULTs
+# cpu); no XLA preallocation (cells share one GPU); every `cell` child refuses to
+# run unless jax's backend is the GPU. jax trio = the box venv's (j17_h0_gpu scar:
+# Kaggle's preinstalled jax 0.11.1 broke sbx's flax).
+_GPU_ENV = ('import os as _o; _o.environ["JAX_PLATFORMS"] = "cuda"; '
+            '_o.environ["XLA_PYTHON_CLIENT_PREALLOCATE"] = "false"; '
+            '_o.environ["JACK_REQUIRE_GPU"] = "1"\n')
+_GPU_TRIO = ('_s.run([_y.executable, "-m", "pip", "install", "-q", "jax[cuda12]==0.11.2", '
+             '"flax==0.12.12", "optax==0.2.9"], check=True)\n')
 
 
-def timing_cells() -> list:
-    cl = ([tuple(c) for c in TIMING_CELLS] if TIMING_CELLS is not None
-          else [(a, TIMING_SEED) for a in ARMS])
+def timing_cells(venue: str = "kaggle-cpu") -> list:
+    if venue == "kaggle-gpu":
+        if GPU_TIMING_CELLS is None or GPU_TIMING_FILE is None:
+            raise rr.Refused(f"j24_launch: variant {TAG!r} has no GPU timing venue "
+                             "(ruling 217 opened one for e2b only)")
+        cl = [tuple(c) for c in GPU_TIMING_CELLS]
+    elif venue != "kaggle-cpu":
+        raise rr.Refused(f"j24_launch: venue {venue!r}; have {VENUES}")
+    else:
+        cl = ([tuple(c) for c in TIMING_CELLS] if TIMING_CELLS is not None
+              else [(a, TIMING_SEED) for a in ARMS])
     learner = ({int(sd) for unit in PACK.values() for _, sd in unit} if PACK is not None
                else {int(sd) for sd in SEEDS})          # a packed variant's SEEDS are unit ids
     learner |= {int(sd) for _, cl_ in RELAUNCH.values() for _, sd in cl_}
@@ -672,7 +713,7 @@ def timing_cells() -> list:
     return cl
 
 
-def timing_body(pin: str, T: int = TIMING_T) -> str:
+def timing_body(pin: str, T: int = TIMING_T, venue: str = "kaggle-cpu") -> str:
     """J24 (4)'s kernel half (ruling 99: "one kernel 5k a cell"): the three J24
     cells of the SMOKE seed only, T decisions each, fresh, no carry resumed.
     Needs no frozen prereg because no learner seed (941-943) can run in it —
@@ -698,23 +739,43 @@ def timing_body(pin: str, T: int = TIMING_T) -> str:
         "          open(os.path.join(os.environ['JACK_OUT'], __SUMMARY__), 'w'))\n"
         "print('DONE', flush=True)\n")
     body = body.replace("import hashlib, json, os", "import json, os")
-    return (body.replace("__CELLS__", repr(timing_cells()))
+    cl = timing_cells(venue)
+    if venue == "kaggle-gpu":   # ruling 217; the CPU body above stays byte-equal
+        first = body.index("\n", body.index("+ __PINS__, check=True)")) + 1
+        body = _GPU_ENV + body[:first] + _GPU_TRIO + body[first:]
+        body = body.replace(
+            "carry_root=os.path.join(os.environ['JACK_OUT'], 'carry'))\n",
+            "carry_root=os.path.join(os.environ['JACK_OUT'], 'carry'), cap_s=__CAP__)\n")
+        body = body.replace("'round': 'j24-timing'", "'round': 'j24-timing-gpu'")
+        body = body.replace("__CAP__", repr(float(GPU_CAP_S)))
+    return (body.replace("__CELLS__", repr(cl))
             .replace("__T__", repr(int(T)))
             .replace("__PINS__", repr(list(KERNEL_PINS)))
             .replace("__SUMMARY__", repr(SUMMARY))
             .replace("__PIN__", repr(pin)))
 
 
-def timing(pin: str, T: int = TIMING_T) -> dict:
-    """Submit the timing kernel (Kaggle CPU) and write TIMING_FILE."""
-    from experiments.gpu import build_job, result_json, submit
-    if TIMING_FILE.exists():
-        raise rr.Refused(f"j24_launch: {TIMING_FILE} is already home")
-    sub = submit(build_job(timing_body(pin, T)), prefer="kaggle-cpu", est_hours=TIMING_EST_H,
-                 timeout_s=TIMING_TIMEOUT_S, fetch=[SUMMARY], fetch_only=True)
+def timing(pin: str, T: int = TIMING_T, venue: str = "kaggle-cpu") -> dict:
+    """Submit the timing kernel (Kaggle CPU; `kaggle-gpu` = ruling 217's one T4
+    probe, Kaggle only, its own file) and write the variant's timing file."""
+    from experiments.gpu import build_job, no_failover, result_json, submit
+    gpu = venue == "kaggle-gpu"
+    cl = timing_cells(venue)                 # refuses a variant with no GPU venue
+    dest = GPU_TIMING_FILE if gpu else TIMING_FILE
+    if dest.exists():
+        raise rr.Refused(f"j24_launch: {dest} is already home")
+    if gpu and not no_failover():
+        raise rr.Refused("j24_launch: the GPU timing probe is Kaggle-only (ruling 217): "
+                         "set JACK_NO_FAILOVER=1 so submit never tries Colab")
+    kw = (dict(prefer="kaggle", gpu="T4", est_hours=GPU_TIMING_EST_H,
+               timeout_s=GPU_TIMING_TIMEOUT_S) if gpu else
+          dict(prefer="kaggle-cpu", est_hours=TIMING_EST_H, timeout_s=TIMING_TIMEOUT_S))
+    sub = submit(build_job(timing_body(pin, T, venue)), fetch=[SUMMARY], fetch_only=True, **kw)
     if not (sub.ok and SUMMARY in sub.artifacts):
         raise RuntimeError(f"j24 timing kernel: {sub.message}")
     r = result_json(sub, SUMMARY)
+    if gpu:
+        return _gpu_timing_out(r, pin, T, cl, sub, dest)
     rates = {k: c.get("decisions_per_s") for k, c in r["cells"].items()}
     out = {"what": f"J24 (4) kernel half: 3 cells in parallel on one Kaggle CPU kernel, "
                    f"cells {timing_cells()}, {T} decisions each",
@@ -727,6 +788,46 @@ def timing(pin: str, T: int = TIMING_T) -> dict:
     TIMING_FILE.write_text(json.dumps(out, indent=1) + "\n")
     print(json.dumps({k: out[k] for k in ("decisions_per_s", "slowest_decisions_per_s", "setup_s")}), flush=True)
     return out
+
+
+def _gpu_timing_out(r: dict, pin: str, T: int, cl: list, sub, dest: Path) -> dict:
+    """Ruling 217's read of the T4 probe. A cell whose jax backend is not the GPU
+    (or that never said) makes the probe NOT a GPU price: written beside the file as
+    `.failed_<job>.json` (so the one jax-cuda re-push stays possible) and raised.
+    A capped cell is a bound, rate < T / cap, never a number it did not reach."""
+    cells = r.get("cells") or {}
+    bad = {k: (c.get("jax_backend"), str(c.get("error", ""))[-300:]) for k, c in cells.items()
+           if c.get("jax_backend") != "gpu"}
+    out = {"what": f"J53 ruling 217 GPU timing probe: cells {cl} at once on one Kaggle T4, "
+                   f"{T} decisions each, cell cap {GPU_CAP_S} s",
+           "venue": "kaggle-gpu", "pin": pin,
+           "kernel": {"job_id": sub.job_id, "duration_s": sub.duration_s},
+           "setup_s": r.get("setup_s"), "run_wall_s": r.get("run_wall_s"), "nproc": r.get("nproc"),
+           "devices": {k: c.get("jax_devices") for k, c in cells.items()},
+           "decisions_per_s": {k: (None if c.get("capped_at_s") else c.get("decisions_per_s"))
+                               for k, c in cells.items()},
+           "rate_below": {k: T / c["capped_at_s"] for k, c in cells.items() if c.get("capped_at_s")},
+           "cells": cells}
+    if bad or not cells:
+        fail = dest.with_name(f"{dest.stem}.failed_{sub.job_id}.json")
+        fail.write_text(json.dumps(dict(out, not_gpu=bad), indent=1) + "\n")
+        raise RuntimeError(f"j24 GPU timing: not a GPU price {bad or 'no cells'} -> {fail}")
+    dest.write_text(json.dumps(out, indent=1) + "\n")
+    print(json.dumps({k: out[k] for k in ("decisions_per_s", "rate_below", "setup_s")}), flush=True)
+    return out
+
+
+def device_check() -> dict:
+    """`JACK_REQUIRE_GPU=1` (the GPU timing body): jax's backend, read BEFORE the cell
+    runs; anything but the GPU refuses the cell (ruling 217: FAILS if not GPU)."""
+    if os.environ.get("JACK_REQUIRE_GPU", "") != "1":
+        return {}
+    import jax
+    got = {"jax_backend": jax.default_backend(), "jax_devices": [str(d) for d in jax.devices()]}
+    print("JAX_DEVICE", got, flush=True)
+    if got["jax_backend"] != "gpu":
+        raise SystemExit(f"j24_launch: GPU timing cell on {got} — not a GPU, refused")
+    return got
 
 
 def errored_job(log=None, pid=None) -> str | None:
@@ -1026,14 +1127,19 @@ def main(argv):
     p.add_argument("--segment", type=int, default=0)
     p.add_argument("--seeds", type=int, nargs="+", default=None)  # None = the variant's
     p.add_argument("--variant", default="j24", choices=sorted(VARIANTS))
+    p.add_argument("--venue", default="kaggle-cpu", choices=VENUES)   # timing only (ruling 217)
     a = p.parse_args(argv)
     set_variant(a.variant)
+    if a.venue != "kaggle-cpu" and a.cmd != "timing":
+        raise rr.Refused("j24_launch: --venue is the timing kernel's only")
     if a.cmd == "cell":
         if a.carry_dir is None:
             raise rr.Refused("j24_launch: a J24 cell always carries: --carry-dir")
+        dev = device_check()
         rec = jc.run_cell_carried(a.arm, a.seed, a.T, carry_dir=a.carry_dir,
                                   resume_from=a.resume_from, deadline=a.deadline,
                                   partial_path=a.partial)
+        rec.update(dev)
         Path(a.out).write_text(json.dumps(rec) + "\n")
     elif a.cmd == "job":
         print(job_body(a.seed, a.pin, a.segment))
@@ -1051,7 +1157,7 @@ def main(argv):
     elif a.cmd == "export":
         print("wrote", (export_s2 if TAG in S2_TAGS else export_race)(a.seeds), flush=True)
     elif a.cmd == "timing":
-        timing(a.pin, a.T or TIMING_T)
+        timing(a.pin, a.T or TIMING_T, a.venue)
 
 
 if __name__ == "__main__":
