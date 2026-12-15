@@ -5760,3 +5760,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Tend: e2b chain log s3101 home, s3102 (`jack-ladder-1797317958`) pushed, Kaggle status 429 (rate limit) — unchanged; B-mem 5 chains each mid-segment (units 1–3 seg 3 home → seg 4 pushed; 4–5 seg 2 home), no new records. No CPU seat free (≈ 08:30Z) → e2c timing not startable.
 - Next-up 3 DONE: ROADMAP M3's three dated status paragraphs (12-14, 12-15, 12-15 06Z) folded into ONE current paragraph (12-15 07Z; adds e2b 1/3 home and PRIORS §5's ~1/170). Page 7070 → 6629 B, still 485 B over its 6 KB cap — the rest is in other milestones (Director's).
 - Served: philosophy 5 (the system's own map kept true and readable); no creature work moved this slot — seats full.
+
+## 2026-12-15 08:20 · JACK · J53: B-mem unit 2 home → e2c's CPU timing kernel pushed into its seat
+- Landed the dirty cpu meter (`ff8b9698`, ruling 167). Watched the five B-mem chain logs: unit 2 CHAIN DONE 08:20 (s3004/3005/3006: 140/157/143 lives, all three home); units 1, 3, 4, 5 mid-segment.
+- Same minute: `j24_launch timing --variant e2c --pin ff8b9698…` from clean wt `/data/wt/jack-e2ct`, JACK_WATCHER=cpu → `jack-cpu-1797322820` pushed (cells Z/H/HY @973, 20k, est 1 h). Dry check first: body compiles, no learner seed in the cells.
+- e2b s3102 still flying (pushed 06:59); Kaggle status API 429 again. No read taken.
+- Next: harvest e2c timing → price → cap → freeze e2c before e2b's read; k1b's timing takes the next free seat (unit 3 ≈ 10Z).
+- Served: 6 (a freed free seat used the minute it opened) and 4 (e2c priced and frozen before any read can steer it). Did not move the creature itself.
