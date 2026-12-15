@@ -5897,3 +5897,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - J56 (a): the freed seat took the ONE admitted TPU push (`jack-tpu5-1797366227`, HEAD 87091cb7): nproc 4, 31.3 GB, jax CpuDevice only, e2nb 75/160 steps/s (1/4 procs); TPU meter 0.00 h before and after → "TPU unreachable" stands, closed, sheet (e). It counted as a batch-CPU seat. reach.json of the 07:10 refusal kept as reach_refused_0710.json (moved, not rm'd).
 - J52: seat → r3 unit 1 (BK1/P2/P6 on 1461, 1M) `jack-cpu-1797366474`, clean wt jack-r3 @6022e2ac. Seats 5/5 (k1b 4, r3 1).
 - Served: 2 (an eye whose names he learned from his own mouth beats one handed raw bits — inside him, nothing borrowed), 4 (a yoked control that had to fail, failed), 3 (the forge round racing his learning rule is finally in the air), 6 (free TPU question closed by measurement).
+
+## 2026-12-15 20:45Z · JACK · J55 tend (waiting); Next-up 1 E3 draft updated to e2b's read
+- Meters landed first (ruling 167). Tend (`kernels status`): k1b units 1–4 and r3 unit 1 all RUNNING; nothing home, seats 5/5 — J55/J52 wait on Kaggle.
+- Next-up 1 (E3, labels teach the critic only): gating read is in, so the draft now records it — S did not eat → actor stays flat `namebits`, comparison row E2B-NB (0.37/0.31/0.71 vs Z 3.63/1.78/2.47) by the draft's own rule; bars unmoved. Still not built/timed/frozen. QUESTION in INBOX: NB actor as drafted (default) or H (e2c's credited eye).
+- Next-up 2 needs a free seat; 3 and 4 already discharged (NOTE in INBOX; CHAMPIONS l. 221; conv_eye line on sheet).
+- Served: 4 (a draft written before the gating read now states what that read fixed, before any seed), 2 (the actor's eye stays unlabelled; labels only teach). A thin slot — no seat free, no new measurement.

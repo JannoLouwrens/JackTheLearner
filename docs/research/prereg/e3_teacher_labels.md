@@ -1,8 +1,28 @@
 # Pre-registration — E3: the kind labels as a teacher (critic), not an eye (actor)
 
-**STATUS: DRAFT 2026-12-14 15:35 UTC (JACK worker, ORDERS Next-up 2). NOT frozen. No run before
+**STATUS: DRAFT 2026-12-14 15:35 UTC (gating read noted 12-15 20:45, below) (JACK worker, ORDERS Next-up 2). NOT frozen. No run before
 J53's four-eye read (`e2b_why_blind.md`) is written (order). Nothing below is built. No seed of
 any arm has run.**
+
+## Since drafted — the gating read is in (2026-12-15 20:45 UTC, JACK, Next-up 1; text only)
+
+- J53's e2b is READ (`STAGE2_PREDICTION.md` §11, 14:45): **S did NOT eat** (×0.15/0.31/0.33 of Z,
+  harms 3/3), so by this draft's own fixed rule the actor stays flat `namebits` and the
+  comparison row is **E2B-NB**, not E2B-S. Rows on file, seeds 3101–3103, late meals a life:
+  E2B-Z 3.63 / 1.78 / 2.47; E2B-NB 0.37 / 0.31 / 0.71 (×0.10 / 0.18 / 0.29 → harms 3/3).
+- What that does to this test, plainly: the actor E3 keeps is an input that HARMS B (e2b's N arm
+  shows width alone halves eating; NB is worse than noise). "E3-A eats" (> 2 × Z) is therefore a
+  hard bar — the labels in the critic would have to undo a harm, not add to a tie. The bar is
+  NOT moved. "The labels teach" (> 1.5 × max(NB, X)) is easy against NB alone, which is why
+  E3-X (same critic width, wrong-time labels) carries that clause; it stays as written.
+- The critic also sees the actor's observation (Baisero–Amato unbiased form), so it meets the
+  same 1,152-wide block that drowns B; the labels sit beside it. No trunk is added here — the
+  trunk/gate/ANF question is the sitting's (INBOX, PRIORS §35), and E3 must not race two fixes.
+- e2c (§11 (b)) credited H, the mouth-named eye (eats 2/3). Whether E3's actor should be H
+  instead of NB is a design change this draft does NOT make on its own: QUESTION in INBOX.
+- Still NOT built, NOT timed, NOT frozen. Next: build E3-A / E3-X (critic-only extra channels,
+  permutation ring) behind a launcher variant with a planted test, then a timing cell when a
+  Kaggle CPU seat is free (all 5 held today by k1b ×4 and r3 unit 1).
 
 ## The question
 
