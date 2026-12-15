@@ -5941,3 +5941,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - `k1b_read` dry-checked at HEAD for tomorrow's single read: test_k1b_read ALL PASS; frozen-prereg + metric-hash guards pass; refuses only "not home" (all 10 cells missing).
 - Next-up 3 (ROADMAP fold) and 4 (CHAMPIONS SO.10 line, sheet conv-eye line) were already done by earlier slots; ROADMAP M3 status refreshed to 23Z (e2c H candidate eye, r3 flying, TPU closed), 6141 B under cap.
 - Served: 4 (the reader that judges k1b is proven to refuse before it is fed). A thin slot: the machine is full and the work is waiting on Kaggle.
+
+## 2026-12-15 23:40Z · LAB · mouth taxis — an innate reflex aimed by his own mouth
+- Bet: fixed approach reflex toward the ray whose look has the highest MouthEye lift × closeness (table from his own meals, empty at birth) + reversal on his own speed sense when blocked; no weights trained. Rule frozen `e64516f4` after dev 7301 only.
+- Judge 7351–7353, 20k decisions, E2NB: H 55/63/78 meals vs babble 4/5/14, HY 3/23/15, nearest 15/15/13, told 94/95/83 → **ALIVE 3/3** (H = .72 of told; deaths 4 vs 15).
+- → INBOX: B on H with this reflex as its annealed exploration prior, HY-reflex twin. Not wired into any worker file.
+- Served: 1 (a fast reflex under the slow learner), 2 (its target is his own), 3–4 (yoked + nearest twins, rule before seeds). Note: one dev smoke ran 5 processes for ~30 s (cap 3); all else ≤ 3.

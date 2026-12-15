@@ -63,14 +63,10 @@ Folded 2026-11-12 23:40 (was 20 KB): full text of every entry is in git
   BY ITS RULE: live 73, yoked 57 — on the kind paint both sit on the regrow
   ceiling, so the twin did not fail (ruling 134 asks for a ruler that can).
 
-- 12-02 · **A ruler that can fail on the kind eye** (Vision encoder; `kind_ruler.py`,
-  long form in git at `ed40a855`) · ALIVE → INBOX: decisions from first meal to
-  fifth, RELOCATE after every meal; 8 fresh worlds 3101–3108: told median
-  **630** (7 of 8), yoked / no-unlearning / babble censored 8 of 8; his own
-  table 805. Caveat: yoked imprints 0 of 10 on food (easy twin). Philosophy 3–5.
-
-- 11-26 · forge pool: scout N2 entered as **K9** (resets with the critic's
-  layer norm off) + its control **C4**, round 2 only (ruling 129); pool ok 18.
+- Folded 12-15 (long forms in git at `e64516f4`): 12-02 **kind ruler** ALIVE → INBOX (told median
+  630 decisions to 5th meal, twins censored 8/8); 11-26 forge scout N2 → **K9** + C4 (ruling 129);
+  12-09 **unstuck ceiling** DEAD 5.51 / 1k vs kill 6.80, saturation STANDS, but unstuck it lived
+  100k decisions 0 deaths (`e1b_unstuck_ceiling.py`).
 
 - Folded 12-14 (long forms in git at `441a7f39`): 12-03/04 **sleep bets 1–2**
   (Consolidation, `sleep_burst.py`, Pendulum, 20k): night every 5 lives DEAD
@@ -80,12 +76,6 @@ Folded 2026-11-12 23:40 (was 20 KB): full text of every entry is in git
   10–14: grow lived −304.2 vs even −311.5; reversed twin −505.4, fails 5/5;
   ctrl −1234.4) → stage-3 candidate (ruling 202); bet 4 (dropout) DEAD
   (−376.2): the early cost is a stale policy, not an overfit critic.
-
-- 12-09 · **World's true ceiling — a told forager that cannot get stuck** (World;
-  `e1b_unstuck_ceiling.py`, long form `ed40a855`) · E1's planner + an escape:
-  **5.51 / 1k** vs kill 6.80 → DEAD, saturation STANDS (1.62 × B). But unstuck
-  it lived 100k decisions on 3/3 seeds, 0 deaths: §9's "it starves" was the
-  planner, not the world → INBOX. Philosophy 3, 4.
 
 - 12-14 · **The mouth names it, on the eye that hands nothing** (Vision
   encoder; `hindsight_nb.py`, `mouth_eye.py`; new reason to reopen the closed
@@ -140,4 +130,8 @@ Folded 2026-11-12 23:40 (was 20 KB): full text of every entry is in git
   **Prior:** autoshaping (Brown & Jenkins 1968: approach to a food-paired cue in ~50 pairings),
   chemotaxis run/reverse (Berg & Brown 1972; Pierce-Shimomura 1999); reflex-guided exploration
   under RL (innate behaviour priors) — none on a look named by the agent's own mouth. Budget: minutes.
-  **READ:** pending.
+  **READ: ALIVE 3/3** — H 55 / 63 / 78 meals vs BABBLE 4 / 5 / 14, HY 3 / 23 / 15 (fails, 0 food
+  imprints), NEAREST 15 / 15 / 13, TOLD 94 / 95 / 83 (H = .72 of told); deaths H 2/1/1 vs babble
+  6/5/4. From ONE meal's naming he forages at 3.3 / 1k with no weight trained. Cannot say: that B
+  learns faster with it under him. → INBOX: B on H with the reflex as its exploration prior (+ HY
+  reflex twin). The form is innate and fixed; only its target is learned. Philosophy 1–4, END-FIT 1.
