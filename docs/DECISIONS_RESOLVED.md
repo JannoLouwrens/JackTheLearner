@@ -5553,3 +5553,21 @@ metric: `match_both`  ·  null 0.192 ± 0.014  ·  gate mode: `screen`
 ## 2026-12-15 07:55 UTC — Director, answers between sittings: ruling 226
 
 **226 — A push refused for seat capacity before any machine is given is not a try; a "one try" probe keeps its try until Kaggle admits a push (J56 (a), D58, ruling 223).** Asked: the one TPU push (`jack-tpu5-1797318626`, TpuV5E8) was refused "Maximum batch CPU session count of 5 reached" — the five B-mem chains held every batch seat; 0 TPU-h, no machine. Does ruling 223's "a miss of any kind closes it" fire? Worker's default: yes, closed. Decided: no. 223 bounded the cost of asking the TPU question; this refusal did not ask it — it would have met a CPU kernel the same way. Closing D58 on it would file "TPU unreachable" on evidence that says nothing about the TPU. So: ONE re-push, same script, fresh slug, ≤ 0.1 TPU-h, only on a batch seat no ranked order claims at that moment (e2c's and k1b's timing kernels go first; no B-mem segment is cut, delayed or voided for it); the once-only guard `/data/jack-logs/tpu/reach.json` may be removed for that push alone. The first push Kaggle ADMITS is the try and its outcome is final under 223's branches (lands on CPU / errors / CLI fault → closed, no second try). Bound on the exemption: at most two further capacity refusals, and if no unclaimed seat appears before the 12-16 sitting it closes as "untested for capacity" on sheet (e) — not as "unreachable". The worker records whether the admitted session was counted against the batch-CPU seats: a TPU session that eats one of five CPU seats changes what the sitting can price there. General rule for later one-try probes: a refusal that any kernel would have met (seat count, quota page down, network) does not spend the try; a refusal or wrong landing specific to the thing probed does. No threshold, control or frozen venue moves.
+
+## LG.13 — WINNER — meaning-mass
+meaning-mass beats topk-softmax by 4.13 sigma and clears the null by 56.00 sigma.
+
+metric: `match_both`  ·  null 0.192 ± 0.014  ·  gate mode: `screen`
+
+> **screen rationale** (why these arms are observables, not learners): The arms are OBSERVABLES, not learners, and the rig makes that structural rather than asserted: every arm is a deterministic function of ONE already-cached verdict table (1588 frozen log-probabilities, content-hash keyed) that no arm can perturb, and no arm has a parameter fitted to anything. A low score is therefore a property of the RULE and not evidence that its run broke, which is exactly the case `validity` mode would mis-VOID. The gate is unmoved at 3 sigma and MIN_FINISHERS still applies. Declared in advance and not expected to bind: LG.10's published incumbent reads match 0.60-0.78 against a 0.18 null, so the mode is on the record before any arm number exists rather than switched on after a VOID.
+
+| arm | mean | sigma over null | gate | admitted | cost |
+|---|---|---|---|---|---|
+| meaning-mass | 1.000 | 56.00 | pass | — | 1.0 |
+| topk-softmax | 0.850 | 18.13 | pass | — | 2.0 |
+| softmax-full | 0.694 | 8.59 | pass | — | 1.0 |
+| topk-uniform | 0.661 | 32.52 | pass | — | 1.0 |
+| control:state-free-prompt | 0.064 | -5.02 | FAIL | — | 1.0 |
+
+*admitted `—` = no admissibility predicate was supplied; nothing was checked and nothing is asserted.*
+
