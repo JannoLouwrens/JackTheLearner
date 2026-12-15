@@ -25,7 +25,7 @@ norm is necessary). B already has the running-stat norm: `VecNormalize(norm_obs=
 `pilot_b.py` l. 557. So the published fix B does NOT have is the encoder. That is why S below is
 a shared 1-D conv, not RSNorm (an RSNorm arm would duplicate NB).
 
-## Arms (one Kaggle CPU kernel a seed, all four in it)
+## Arms (one Kaggle kernel a seed, all four in it — venue: see "Venue")
 
 All four: S2-B exactly as E2-B was raced (K1, ruling 185's settings, `ent_coef="auto"`,
 `terminal_obs="dying"`, world `s2`, VecNormalize clip 10, no dark eye: E2's deviation 1b),
@@ -94,6 +94,26 @@ between the order and the draft. Without NB, an S win cannot tell "the eye was t
   S cell; the floor is **4**, and 5 if Kaggle's 4 vCPUs are 2 hyper-threaded cores (the 2-cell
   ratio cannot see that contention). A unit is priced ≈ 4 sessions = 30 kernel-h; the family
   ≈ 90 kernel-h. The timing cell still decides; this is what it must be checked against.
+
+## Venue (ruling 217 (d)–(e); written 12-15 03:25 UTC, BEFORE the stamp, by the JACK worker)
+
+**Kaggle GPU (T4), all arms of all three seeds. Not CPU; never mixed.** The switch rule was
+fixed before the price was seen (ruling 217 (d)); it fired on all three clauses:
+- **Price.** Probe `jack-ladder-1797302291` (pin `85c0c048`, timing seed 972, 20k a cell, S and Z
+  at once; `/data/jack-logs/e2b/timing_kernel_gpu.json`): jax backend `gpu` in both cells
+  (devices cuda:0, cuda:1), both rc 0, **S 45.58, Z 50.35 dec/s a cell**; setup 80 s; billed
+  0.208 h. Each cell was CPU-bound (cpu_s/wall 0.88 S, 1.00 Z). S binds: 300k / 45.58 = 1.83 h
+  + ≈ 0.1 h boot/setup ≈ **1.9 h a seed-kernel → ≈ 5.8 T4-h for 3**. The probe ran 2 cells, a
+  race kernel runs 4 on nproc 4 (possibly 2 hyper-threaded cores): the unmeasured contention is
+  bounded by assuming every cell's rate HALVES → S 22.8 dec/s, 3.66 h + 0.1 ≈ 3.8 h a kernel →
+  **≈ 11.3 T4-h for 3 ≤ 12**. Both the measured and the halved price pass.
+- **Home by Fri 12-18 18:00Z.** ≤ 2 seats; even serial at the halved rate, 3 × 3.8 h ≈ 11.3 h.
+- **Before e2b's first CPU unit seats.** None has: the CPU seats are 5/5 B-mem (J48).
+Consequence for size: a cell's 300k fits ONE Kaggle session (12 h cap) even at the halved rate;
+no carry is needed (the CPU section's `max_segments` 4–5 does not apply on this venue). Each
+cell must print jax's backend and exit FAILED unless it is the GPU (as the probe's did).
+Not yet built (12-15): the GPU path of the race launcher (`j24_launch chain` has no `--venue`);
+the stamp waits for it, because a stamp unlocks every launch path on this file, including CPU.
 
 ## The bar (written before any seed)
 
