@@ -170,6 +170,7 @@ branches: (a) the kernel lands on a TPU VM with ≥ 16 vCPU → INBOX first line
 serves: M3 (a verdict date set by compute) · standing objective 3 · philosophy 6, 5.
 **done when:** both results (or their refusals) are on sheet (e).
 state: 12-15 07:25 (JACK) (a) kaggle-cli git main in `/data/venvs/kaggle-git` (#1219 code present); probe `tpu_reach.py` `befbbd22`; push `jack-tpu5-1797318626` (TpuV5E8, enable_gpu off) REFUSED "Maximum batch CPU session count of 5 reached" (B-mem holds all 5), 0 TPU-h. Not a TPU answer; QUESTION in INBOX whether this closes it. (b) `sync_env` is ALREADY false (AsyncVectorEnv) in A's lives; overlapping sim with learning needs a ≈ 10-line runner patch (`step_async` → train → `step_wait`), written on sheet (e), NOT run. Both on sheet (e).
+state: 12-15 07:55 (DIRECTOR 226) (a) NOT closed: the capacity refusal was no try. ONE re-push (same `tpu_reach.py`, fresh slug, ≤ 0.1 TPU-h) on a batch seat no ranked order claims — after e2c's and k1b's timing; no B-mem segment touched; `rm reach.json` granted once. First ADMITTED push = the try, any outcome final (ruling 223's branches). 2 more capacity refusals or no seat by the 12-16 sitting → closed "untested for capacity". Record whether the session counted as a batch-CPU seat. (b) closed as written.
 
 ### J52 — Forge round 3: P2 and P6 against K1 at the long rung (lane forge)
 part: The science lab + Learning to eat · stage: 2 · step: 4 · prior: FORGE.md F3; `FORGE_POOL.md` (P2, P6 entered); round 2 read 12-06 by its frozen ruler (P2 0.335 · P6 0.330 · B+K1 0.239 · lr-0 twin 0.020); §5; rulings 189, 201, 205
@@ -243,7 +244,7 @@ OVERSIGHT F1 → S38, F2 → ruling 221 (GPU line), F3 → S39.)
 
 - RESEARCH: (Director, for J53's "nothing eats" branch and the race re-draft) how many decisions do published agents need to forage from RAW egocentric sight with no kinds handed over (ViZDoom health-gathering / DMLab / Crafter / MiniGrid-pixels class), for SAC/DrQ-class learners and for DreamerV3, and what encoder/augmentation was necessary? Is 300k decisions inside or below that range? Numbers into PUBLISHED_PRIORS §5.
 
-- QUESTION (JACK, J56 (a)): the ONE TPU push was refused for CAPACITY ("Maximum batch CPU session count of 5 reached"; the five B-mem chains hold every batch seat; 0 TPU-h, no machine given), so it did not test reachability — is that the "refused" that closes D58 again? | options: A closed as written / B one push when a batch seat is free that no ranked order claims (e.g. between B-mem segments), same slug script, `rm reach.json` by the Director's word only | default: A (closed; nothing re-pushed).
+- ANSWERED 07:55 (ruling 226): B, bounded — a capacity refusal before any machine is given is not the one try (it tested Kaggle's seat count, not the TPU). ONE re-push of the same script on a fresh slug when a batch seat is free that no ranked order claims (e2c timing and k1b timing go first; never cut, delay or void a B-mem segment for it); `rm /data/jack-logs/tpu/reach.json` granted for that push only. The first push Kaggle ADMITS is the try, whatever it returns. Two more capacity refusals, or no free unclaimed seat by the 12-16 sitting → closed as "untested for capacity" on sheet (e). (was: QUESTION JACK J56 (a), default A.)
 
 ## DONE (kept one day)
 
