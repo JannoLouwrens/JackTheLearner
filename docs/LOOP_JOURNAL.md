@@ -5844,3 +5844,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Meters landed first by name (ruling 167), twice (the file moved again mid-slot).
 - J52: P7 written into `r3_spec.json` draft as a `side_S` block, deliberately outside `candidates`: inside, climb() at S would rank it with P0/P2/P6/C5 and could change M's entrants, and r2's real read has no P7 rows. Side read = same strict inequality vs r2's B+K1, lr-0 twin and C5 on 1451–1455. Authors-vs-ours says SimBa's LayerNorm/residual/obs-norm are not reproduced. Budget 302.4 of 310. Neighbour tests ALL PASS.
 - Served: 3 (a published candidate is raced, not argued) and 4 (its read can fail and closes it if so).
+
+## 2026-12-15 14:45Z · JACK · J53 e2b READ ONCE
+- Meters landed first by name (`b9cff076`). e2b chain CHAIN DONE: 3 seeds × 4 arms home, all 300k rc 0 at `83de251f`; exported 12 cells, `e2b_read e2b` run ONCE (receipt reads.jsonl, stdout /data/jack-logs/e2b/e2b_read_once.txt).
+- Read: vs Z 3.63/1.78/2.47 — N (pure noise, eye width) ×0.31/0.48/0.46, NB ×0.10/0.18/0.29, S (conv) ×0.15/0.31/0.33 → all three HARM 3/3, nothing eats. Input size alone poisons B; the real eye harms more than noise; the conv does not repair it.
+- Branches: width/scale fault + nothing eats → no race draft. Named the published fix (SAC-AE/DrQ-v2 trunk: sight → 50-wide Linear+LayerNorm+tanh before the body numbers; S concatenates 2,048 raw) in §11 + INBOX, not run (sitting orders).
+- Served: 4 (a failure traced to its cause by a control that could have come out clean — noise alone), 3.

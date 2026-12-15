@@ -248,3 +248,27 @@ body and motor command (`a_set`) every hand forager uses, in the race's own worl
   "name" paint as noise, or too few decisions for a 256-wide input. Cheapest first test:
   E2-B with the eye replaced by a fixed-noise vector of the same width (if it also
   falls below blind, it is width/normalisation, not perception). The sitting orders.
+
+## 11. e2b read once — why seeing made B worse than blind (J53; 2026-12-15 14:45 UTC, JACK)
+
+- Frozen bar (`prereg/e2b_why_blind.md`, FROZEN `83de251f`): an arm "eats" = late (≥ 150k) meals
+  a life > 2 × its seed's Z (eye zeroed, width kept); "harms" = < 0.5 × Z; ≥ 2 of 3 seeds.
+  Reader `experiments/e2b_read.py` (`4103391c`); cells `j24_launch --variant e2b export` (all 12
+  runs whole at 300k, rc 0, pin `83de251f`, Kaggle T4); receipt `/data/jack-logs/e2b/reads.jsonl`.
+- Z (floor) 3.63 / 1.78 / 2.47 late meals a life (seeds 3101–3103).
+  **N** (1152-wide i.i.d. noise, no information) 1.12 / 0.84 / 1.14 → ×0.31 / 0.48 / 0.46 → **HARMS 3/3.**
+  **NB** (`namebits` eye, flat) 0.37 / 0.31 / 0.71 → ×0.10 / 0.18 / 0.29 → **HARMS 3/3.**
+  **S** (circular conv encoder on `namebits`) 0.53 / 0.55 / 0.80 → ×0.15 / 0.31 / 0.33 → **HARMS 3/3.**
+- What it says, plainly: noise of the eye's width alone, with nothing to see, halves what B eats
+  late — so the input's SIZE poisons B before its content can help (prereg branch "N harms").
+  The real eye harms MORE than noise (NB below N on 3/3): the information is not reaching his
+  eating, and a conv in front does not fix it (S harms, S is not the repair). Nothing eats.
+- Branches fired (J53): "N well below Z" → **width/scale is the fault**; "nothing eats" → **no race
+  draft**; e2c's read is the next evidence. A pilot (3 seeds, 300k): a direction, not a verdict.
+- The one published fix, named, NOT run: VecNormalize (running-stat norm) is ALREADY on, so plain
+  obs-norm is not it. The record's answer to a wide sight block beside a few body numbers is the
+  SAC-AE / DrQ-v2 trunk: the sight features are projected to a SMALL code (50) through
+  Linear → LayerNorm → tanh before they meet the body numbers (Yarats 2019, 2021). Our S has NO
+  such trunk: it concatenates 2,048 conv features straight with ~12 body/needs numbers
+  (`conv_eye_s.py` docstring, "no extra projection") — the same drowning N shows. A sitting orders
+  whether that trunk is the next arm.
