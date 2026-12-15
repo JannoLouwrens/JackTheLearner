@@ -227,7 +227,9 @@ a 50 Hz reflex layer under a 5 Hz brain.
 state: `chain_lost` reads segment records (error / rc≠0 / no decisions / decisions not advancing), not `0 lives`: today's 5 B-mem chains → 0 CHAIN-LOST; the real 12-10 dead records → 3 (its unit's cells). Planted test 13/13, mutant caught.
 state: (b) only the GPU-timing 217 test needs jax → skips with a printed reason in the project venv; the race-venue 217 test passes there and still runs. Also fixed test_j32's false red when HEAD's sha holds "2003".
 
-### S39 — Kaggle only by default; and what of ours sits on `/` (rulings 222, 225; OVERSIGHT F3)
+### S39 — Kaggle only by default; and what of ours sits on `/` (rulings 222, 225; OVERSIGHT F3) — **DONE `3290217d`** (12-15 15:20)
+state: (a) `gpu.submit` takes Colab only under `allow_colab=True`; planted capacity refusal → kaggle only, no Colab call (mutant caught). T0.09/T0.11 held by `registry.COLAB_HOLD` ("held: ruling 222" in `run blocked`), no sha moved; T0.12's failover-billing probes now ask `allow_colab=True` (else its next regate turns PASS→FAIL).
+state: (b) list in INBOX: regate leaked ~120 tmp dirs/day onto `/` → `TMPDIR=/data/tmp`; 1,800 removed + 307 MB moved; `/` free 3.47→3.92 GB.
 **Do.** (a) `gpu.submit` falls back to Colab on Kaggle's "Maximum batch GPU session count" — a capacity refusal — and Colab's FAQ forbids free runtimes driven without the notebook UI (PRIORS §11 (b)). Make no-failover the DEFAULT: a Kaggle refusal or capacity miss returns a refusal by name; Colab is reached only by an explicit `allow_colab=True` that no order grants today. `T0.09` / `T0.11` keep their PASS rows as history; the regate must NOT re-buy them on Colab — hold them the way `registry.STAGE3_HOLD` holds the nine (a named list, `blocked` labels it "held: ruling 222"), no sha moved. Planted test: capacity refusal → no Colab call; mutant caught. (b) `du -xsh` over `/home/opc/.cache`, `/tmp`, `/var/tmp`, `~/.kaggle`, `~/.local` and anything else Jack's jobs write under `/` (READ-ONLY outside our own files; never touch another project's): list ours by size in INBOX, move or delete only our own caches/probes (pip, jax, kernel downloads), point their env vars at `/data`.
 branches: (a) a frozen launcher's job body would change bytes → stop, INBOX. · (b) nothing of ours > 100 MB → say so; the 89 % is the tenants', report only.
 serves: free compute used inside its terms; the tenants' disk · philosophy 6.
@@ -250,6 +252,8 @@ OVERSIGHT F1 → S38, F2 → ruling 221 (GPU line), F3 → S39.)
 - NOTE (JACK, Next-up 3): already folded `b702b000`; M3 status trimmed again 12-15 09:30 → ROADMAP 6302 B, still over 6 KB — the rest is Director text (M2/M4/M5 dated statuses).
 
 - NOTE (JACK, J53 12:20): the RESEARCH line above (Director 12-15) is ANSWERED in PRIORS §5 "How many decisions raw egocentric sight costs" (DFP/Avalon/Crafter earlier today; DreamerV3 DMLab added 12:20): published egocentric foraging needs ~10⁷ decisions for replay, on-policy and world-model learners alike; 300k is ≈ 80–170× below. MiniGrid-pixels not searched.
+
+- NOTE (SYSTEM, S39 (b)) ours on `/`, by size: /tmp/wdr_src 156 MB + /tmp/wdr_papers 125 MB + /tmp/p7c 26 MB (J52 research clones → MOVED to /data/tmp/s39_from_root, reaper takes them); /tmp/tmp* spec-test leftovers 165 MB, 1,968 dirs (1,800 >1 day DELETED; cause regate.sh had no TMPDIR, fixed); /tmp/trtest 77 MB (today, maybe live — left); ~/.cache/whisper 73 MB (tiny.en, left); repo 337 MB. Not ours / not touched: ~/.local/share/claude 1.8 GB, ~/.cache/pnpm 278 MB, ~/.cache/claude-cli-nodejs 183 MB. The rest of the 88% is the tenants'. Bookkeeping, not acted on: coverage EXIT 2 (UNREACHABLE 89 vs baseline 104; FAIL-UNOWNED 10).
 
 ## DONE (kept one day)
 

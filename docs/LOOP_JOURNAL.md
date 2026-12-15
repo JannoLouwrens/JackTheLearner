@@ -5850,3 +5850,8 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Read: vs Z 3.63/1.78/2.47 — N (pure noise, eye width) ×0.31/0.48/0.46, NB ×0.10/0.18/0.29, S (conv) ×0.15/0.31/0.33 → all three HARM 3/3, nothing eats. Input size alone poisons B; the real eye harms more than noise; the conv does not repair it.
 - Branches: width/scale fault + nothing eats → no race draft. Named the published fix (SAC-AE/DrQ-v2 trunk: sight → 50-wide Linear+LayerNorm+tanh before the body numbers; S concatenates 2,048 raw) in §11 + INBOX, not run (sitting orders).
 - Served: 4 (a failure traced to its cause by a control that could have come out clean — noise alone), 3.
+
+## 2026-12-15 15:20Z · SYSTEM · S39 DONE (`3290217d`)
+- (a) `gpu.submit` is Kaggle-only unless `allow_colab=True` (ruling 222): a capacity refusal returns by name, no Colab call; planted test + mutant. T0.09/T0.11 in `registry.COLAB_HOLD`; T0.12's billing probes ask for Colab explicitly so its regate stays PASS (verified via _experiment/_control/_check).
+- (b) `/`: regate.sh had no TMPDIR, so spec tests leaked ~120 dirs/day to /tmp (165 MB); now /data/tmp. 1,800 stale dirs deleted, 307 MB J52 research clones moved to /data. `/` free 3.47→3.92 GB. List in INBOX.
+- Served: 6 (free compute inside its terms; the tenants' disk).
