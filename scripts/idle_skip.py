@@ -159,24 +159,29 @@ def unharvested(slugs=our_slugs, status=kaggle_status, rows=receipts,
     return out
 
 
-CELL = re.compile(r"^(\S+): (\d+) (?:lives|decisions)(.*)$", re.M)
+SEG = re.compile(r"_seg(\d+)\.json$")
 
 
 def chain_lost(logs: Path = LOGS, hours: float = 24) -> list[str]:
-    """S29: `CHAIN-LOST <log> <cell>` for a cell a chain logged at 0 lives/decisions
-    or `ERROR rc` (chains carry on past it) with no good line for the same cell in
-    any chain log of its race since — J38 lost two cells unseen for ~8 h."""
-    out = []
-    for race in {f.parent.parent for f in logs.glob("**/chains/chain_*.log")}:
-        good, bad = set(), []
-        for f in sorted(race.glob("chains/chain_*.log")):
-            fresh = time.time() - f.stat().st_mtime < hours * 3600
-            for cell, n, rest in CELL.findall(f.read_text(errors="replace")):
-                if n == "0" or "ERROR rc" in rest:
-                    bad += [(f, cell)] if fresh else []
-                else:
-                    good.add(cell)
-        out += [f"CHAIN-LOST {f} {c}" for f, c in bad if c not in good]
+    """S38: `CHAIN-LOST <segment file> <cell>` when a cell's latest segment record
+    (fresh within `hours`) says error / rc != 0 / no decisions, or its decisions did
+    not advance over the record before. A cut carried on logs `0 lives` and is alive
+    (522 false alarms by 12-15); the 12-10 state-load death still alarms."""
+    cells, out = {}, []                        # (segments dir, cell) -> [(seg, file, rec)]
+    for f in logs.glob("**/chains/segments/*_seg*.json"):
+        try:
+            for c, rec in (json.loads(f.read_text()).get("cells") or {}).items():
+                cells.setdefault((f.parent, c), []).append((int(SEG.search(f.name)[1]), f, rec))
+        except (OSError, ValueError):
+            continue
+    for (_, c), recs in cells.items():
+        (_, f, last), prev = max(recs, key=lambda r: r[0]), sorted(r[0] for r in recs)
+        n = last.get("decisions")
+        before = [r[2].get("decisions") for r in recs if len(prev) > 1 and r[0] == prev[-2]]
+        if time.time() - f.stat().st_mtime < hours * 3600 and (
+                "error" in last or last.get("rc") or n is None
+                or (before and before[0] is not None and n <= before[0])):
+            out.append(f"CHAIN-LOST {f} {c}")
     return sorted(out)
 
 
@@ -326,22 +331,29 @@ def test() -> int:
     bad += not ok
     print(f"{'ok  ' if ok else 'FAIL'} unharvested: a waiter-saved receipt silences its kernel, "
           f"the unreceipted one still alarms — {got}; without the file both alarm — {mut}")
-    with tempfile.TemporaryDirectory() as d:   # S29: a lost cell alarms until relaunched
-        c = Path(d, "j", "race", "chains"); c.mkdir(parents=True)
-        c.joinpath("chain_a.log").write_text("A_s1: 80 lives\nB_s1: 0 lives ERROR rc=1: \n"
-                                             "C_s1: 0 decisions\nD_s1: 0 lives ERROR rc=1: \n")
-        c.joinpath("chain_b.log").write_text("D_s1: 77 lives\n")    # D's relaunch came home
-        Path(d, "j", "clean", "chains").mkdir(parents=True)
-        Path(d, "j", "clean", "chains", "chain_c.log").write_text("A_s1: 70 lives (cut)\n")
+    with tempfile.TemporaryDirectory() as d:   # S38: the 12-10 death vs a cut carried on
+        g = Path(d, "j", "race", "chains", "segments"); g.mkdir(parents=True)
+        w = lambda n, cells: g.joinpath(n).write_text(json.dumps({"cells": cells}))
+        cut = {"cut": True, "resumable": True, "rc": 0, "lives": []}
+        w("x_s1_seg0.json", {"A_s1": {**cut, "decisions": 243000},
+                             "B_s1": {**cut, "decisions": 241000}})
+        w("x_s1_seg1.json", {"A_s1": {**cut, "decisions": 440000},       # alive, 0 lives
+                             "B_s1": {"lives": [], "error": "rc=1: s2_mem.py line 138"}})
+        w("x_s2_seg0.json", {"C_s2": {**cut, "decisions": 9000}})        # one segment so far
         got = [l.rsplit(" ", 1)[1] for l in chain_lost(Path(d))]
-        global CELL
-        real, CELL = CELL, re.compile(r"(?!)")                       # mutant: grep removed
-        mut = chain_lost(Path(d))
-        CELL = real
-    ok = got == ["B_s1", "C_s1"] and mut == []
+        global SEG
+        real, SEG = SEG, re.compile(r"(?!)")                              # mutant: no records read
+        try:
+            mut = chain_lost(Path(d))
+        except TypeError:
+            mut = "crash"
+        SEG = real
+        w("x_s1_seg1.json", {"A_s1": {**cut, "decisions": 243000}})       # stalled: no advance
+        stall = [l.rsplit(" ", 1)[1] for l in chain_lost(Path(d))]
+    ok = got == ["B_s1"] and mut != got and stall == ["A_s1"]
     bad += not ok
-    print(f"{'ok  ' if ok else 'FAIL'} chain-lost: lost cells alarm, relaunched and clean "
-          f"are silent — {got}; mutant without the grep sees {mut}")
+    print(f"{'ok  ' if ok else 'FAIL'} chain-lost: the 12-10 death alarms, a cut carried on with "
+          f"decisions growing is silent — {got}; stalled decisions alarm — {stall}; mutant {mut}")
     print(f"{len(cases) + 3 - bad}/{len(cases) + 3} planted cases")
     return 1 if bad else 0
 

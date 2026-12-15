@@ -396,7 +396,8 @@ def test_j32_segments_carry_by_cell_key_and_assemble():
         jl.set_variant("b20")
         cont = with_prereg(FROZEN, lambda: jl.job_body(1, HEAD, 2, cl=rr.resumable(s1)))
         ast.parse(cont)
-        assert repr([(A, 2002)]) in cont and "2001" not in cont and "2003" not in cont
+        nopin = cont.replace(HEAD, "")   # a pin sha can hold "2003" (d92003ca did)
+        assert repr([(A, 2002)]) in cont and "2001" not in nopin and "2003" not in nopin
         assert refused(lambda: with_prereg(FROZEN, lambda: jl.job_body(1, HEAD, 2,
                                                                           cl=[(A, 2004)]))), \
             "a continuation cannot run another unit's cell"
@@ -1319,6 +1320,15 @@ def test_timing_kernel_timeout_is_the_variants_and_e2b_holds_its_slow_s_cell():
         jl.set_variant("j24")
 
 
+def _need_jax():
+    """S38 (b): a cell child imports jax; the project venv has none, so these skip
+    WITH A PRINTED REASON there rather than read as a red (they run under jack-std)."""
+    import importlib.util
+    import unittest
+    if importlib.util.find_spec("jax") is None:
+        raise unittest.SkipTest(f"jax absent in {sys.executable} - run under jack-std")
+
+
 def test_ruling_217_gpu_timing_venue_e2b_only_kaggle_only_and_cpu_byte_equal():
     """J53 ruling 217: `timing --venue kaggle-gpu` = ONE Kaggle T4 probe of e2b's S and
     Z on timing seed 972, <= 1 T4-h, its own file; the CPU default body is byte-equal
@@ -1326,6 +1336,7 @@ def test_ruling_217_gpu_timing_venue_e2b_only_kaggle_only_and_cpu_byte_equal():
     is the GPU. Known-positives through the real path: a box cell under
     JACK_REQUIRE_GPU=1 dies 'not a GPU'; a cell past the cap is killed and marked.
     Mutants: a CPU-backend probe written as a price; a GPU run allowed to fail over."""
+    _need_jax()
     import importlib.util
     import json as _json
     import os
@@ -1551,8 +1562,12 @@ def test_ruling_217_e2b_race_venue_is_the_variants_kaggle_t4_and_cpu_bodies_byte
 
 
 if __name__ == "__main__":
+    import unittest
     for k, v in list(globals().items()):
         if k.startswith("test_"):
-            v()
-            print("ok", k)
+            try:
+                v()
+                print("ok", k)
+            except unittest.SkipTest as e:
+                print("SKIP", k, "-", e)
     print("ALL PASS")
