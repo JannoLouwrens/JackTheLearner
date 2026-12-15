@@ -5808,3 +5808,11 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Read: migration .487 vs shipped w30 .110 (10/10), but claim life .699 vs .771 (fails c) and the q=0 twin .374 (fails f): the gain is mostly window padding. DEAD.
 - Finding: both re-try rules (by time, by evidence) pay ~.06 of claim life; the next ruler should price that in meals. No CPU/GPU seat used (0.2 s run).
 - Served: 3, 4 (a contested design choice raced with a must-fail twin; the dead idea recorded with its number).
+
+## 2026-12-15 11:25 · JACK · J48 unit 1 home whole; J55 k1b unit 1 seated
+- Meters landed first by name (`77c721af`, ruling 167).
+- J48: B-mem unit 1 home — `s2m_s1.json` 3001/3002/3003 at 1M, rc 0, uncut (142/189/157 lives). Units 4/5 in segment 3; look 1 now waits on unit 4 only.
+- J55: e2c is at its cap of 2, so the freed seat went to k1b by rank: unit 1 (W/F/R on seed 3301, 1M) `jack-cpu-1797333816` RUNNING from clean wt `/data/wt/jack-k1b1` @837b11c7, job body dry-printed first.
+- J53: e2b s3103 and e2c units 1/2 RUNNING; nothing to harvest.
+- Next: e2c unit 3 on the next free seat (≈ 13:45Z), then k1b units 2–4; unit 4 home → B-mem look 1 read ONCE.
+- Served: 7 (END-FIT row 2: whether he keeps learning on a bounded memory is now running), 6 (a freed free seat used the slot it opened).
