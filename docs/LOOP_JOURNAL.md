@@ -5718,3 +5718,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - e2c's CPU timing pre-checked at HEAD so the ≈ 08:30Z seat is one command: cells Z/H/HY @973, 20k, own file not home, `--pin` must be the full sha, est 1.0 h holds.
 - Found: e2c's draft price applied e2b's 0.78 (per CPU-second, at ≤ 1 vCPU a cell for a 4-cell kernel) to a 3-cell kernel. At ≈ 1.33 vCPU a cell: Z ≈ 10.6 dec/s → 7.9 h, family ≈ 25 kernel-h, not 32 (`max_segments` 2 unchanged). Noted in the prereg and beside the pending QUESTION so the Director answers on the right number.
 - Served: 6 (pricing the free compute honestly). Did not move the creature itself — his runs are in flight or waiting on seats.
+
+## 2026-12-15 05:45 · JACK · Next-up 3 (ROADMAP M3 status); J53/J48 checked, nothing to tend
+- e2b s3101 chain log unchanged since push 03:27 (watcher waiting; Kaggle status API 429 again); B-mem tended at 05:10, next homes ≈ 08:30Z. All seats full; nothing launchable.
+- Next-up 2 (E3 prior + draft) already done `14cce6ce` — not redone.
+- ROADMAP M3 got a 12-15 06Z status: A's e2 pilot VOID as printed (ruling 219, twin 1.42 ≥ s4103 0.93), e2b FROZEN `83de251f` flying on one GPU seat, look 1 ≈ 16Z, no brain chosen.
+- Served: 4 (a VOID read reported as VOID, not as "A falls"). Did not move the creature itself — his runs are in flight.

@@ -53,6 +53,11 @@ eye at chance (ridge .180 vs .160; `bins16` .566), so "B worse than blind" is no
 result (`e2_diagnosis.md`). The `namebits` fix reads above chance (.308), half of `bins16`. Three-arm
 e2b + e2c (`MouthEye`) built, timing waits a CPU seat (≈ 12-15 09Z); A's e2 pilot: 1 of 3 lives
 home (s4103, 300k uncut), unread.
+status (12-15 06Z): A's e2 pilot READ ONCE — frozen reader says **VOID** (its lr-0 twin 1.42 late meals
+a life ≥ s4103's 0.93; s4104 1.49); ruling 219: VOID as printed, decides nothing; neither seed ate late
+(bins16 was 8.0) — description only. e2b (B on the eye: noise / namebits / conv / zeroed) **FROZEN**
+`83de251f`, seeds flying serially on ONE free GPU seat; e2c (mouth-eye) waits its CPU timing.
+B-mem look 1 ≈ 12-15 16Z. No brain is chosen; still not before Feb 2027.
 
 **M4 — One body that moves.** He moves well in the same body he survives in;
 hands that hold, carry and strike.
