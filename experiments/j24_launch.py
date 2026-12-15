@@ -138,7 +138,7 @@ VARIANTS = {
             # VARIANT's, never a flag — one venue for every arm of every seed (217 (e)).
             "venue": "kaggle-gpu", "est_hours": 3.8,
             "max_segments": 2},
-    # J53 ruling 216 DRAFT (prereg/e2c_mouth_eye.md, NOT frozen): LAB's MouthEye family —
+    # J53 ruling 216, FROZEN 12-15 08:45 (prereg/e2c_mouth_eye.md): LAB's MouthEye family —
     # H / HY / its own Z on e2b's seeds 3101-3103, one seed's three cells a unit, 300k.
     # Timing on seed 973 (no prereg seed), its OWN file. Seated only after e2b's units.
     "e2c": {"prereg": "docs/research/prereg/e2c_mouth_eye.md", "arms": jc.E2CM_ONLY,
@@ -150,6 +150,8 @@ VARIANTS = {
             # stays CPU (no "venue" key) unless the switch rule in ORDERS J53 fires.
             "gpu_timing_cells": tuple((a, 973) for a in jc.E2CM_ONLY),
             "gpu_timing": Path("/data/jack-logs/e2c/timing_kernel_gpu.json"),
+            # CPU timing 12-15 (jack-cpu-1797322820): Z binds at 22.82 dec/s -> 300k ~3.65 h,
+            # one segment with 2x headroom; cap 2 = one carry for a slow host.
             "max_segments": 2},
     # J55 DRAFT (prereg/k1_bounded_buffer.md, NOT frozen): K1B-W / F / R on seeds
     # 3301-3303, one seed's three cells a unit, + the lr-0 twin (3301) its own unit, 1M.

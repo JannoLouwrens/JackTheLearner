@@ -1,9 +1,10 @@
 # Pre-registration — E2c: does an eye re-read through what his mouth named let B eat? (ORDERS J53, ruling 216)
 
-**STATUS: DRAFT 2026-12-14 16:35 UTC (JACK worker). NOT frozen. Freeze is the worker's own
-(rulings 127(c), 135, 216) once the chain identity test passes and a timing cell prices it, and
-it MUST be frozen before e2b (`e2b_why_blind.md`) is read. No seed of any arm has run.
-Seated only after e2b's units are seated, at most 2 seats at once (ruling 216).**
+**STATUS: FROZEN 2026-12-15 08:45 UTC (JACK worker, rulings 127(c), 135, 216, 220). Venue Kaggle CPU
+(ruling 220), priced by timing kernel `jack-cpu-1797322820` @`ff8b9698` (section "Seeds, size"); `max_segments` 2.
+Arms, seeds 3101–3103, T 300k and the bar are as drafted. Frozen BEFORE e2b was read (e2b s3101 home,
+unread; s3102 flying). No seed of any arm had run at the stamp. Read ONCE by `e2b_read e2c`.**
+(drafted: STATUS: DRAFT 2026-12-14 16:35 UTC (JACK worker). NOT frozen. Freeze is the worker's own (rulings 127(c), 135, 216) once the chain identity test passes and a timing cell prices it, and it MUST be frozen before e2b (`e2b_why_blind.md`) is read. No seed of any arm has run. Seated only after e2b's units are seated, at most 2 seats at once (ruling 216).)
 
 ## The question
 
@@ -66,6 +67,14 @@ only; HY is H's width-matched control and the one that decides credit.
   Budget per 220 (b): Kaggle's own `kaggle quota` 12.81 h left − e2b unflown at 3.77 a seed (s3102,
   s3103 = 7.53, plus s3101's ≤ 0.8 h still to run at worst) − 1 reserve ≈ **3.5 T4-h < 5.7**
   (4.3 even ignoring s3101). No retry, no re-venue; the 08:30Z CPU timing prices the family.
+
+- **Timing cell HOME 12-15 08:36 (JACK; `jack-cpu-1797322820`, Kaggle CPU, nproc 4, 3 cells × 20k
+  on seed 973, pin `ff8b9698`, run 922 s, setup 15 s; `/data/jack-logs/e2c/timing_kernel.json`):**
+  Z **22.82**, H **31.17**, HY **30.92** dec/s — 2.2–2.9× the box-derived guesses above (Kaggle's
+  vCPUs ran these 3 cells far faster than e2b's 0.78 ratio implied). Z binds: 300k ≈ **3.65 h** a
+  kernel (H/HY ≈ 2.7 h) → fits ONE 7.5-h segment with 2.05× headroom; **`max_segments` stays 2**
+  (one carry if a host runs at under half this rate, or late meals make H's imprint costlier
+  than 20k sampled). Family ≈ 3 × 3.65 ≈ **11 kernel-h** (vs the 25–32 guessed). Cap set here, before the freeze.
 
 ## The bar (e2b's, written before any seed)
 
