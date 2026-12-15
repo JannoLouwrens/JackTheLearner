@@ -778,6 +778,15 @@ R3_ARMS = ("R3-BK1", "R3-P2", "R3-P6", "R3-C5")
 PILOT_R3S_ARMS = {
     "R3S-P7": dict(_R2_P2, optimizer="adamw", weight_decay=1e-2),
 }
+R3S_T = R2_T                                             # 300,000 (rung S)
+R3S_SEEDS = R2_SEEDS                                     # 1451-1455: r2's home rows' seeds
+
+
+def r3s_cells() -> list:
+    """r3's rung-S side line: P7 on r2's five seeds, read against r2's HOME rows
+    (draft side_S.P7) -- no base, twin or control cell is re-run."""
+    return [("R3S-P7", s) for s in R3S_SEEDS]
+
 
 
 def r3_cells() -> list:

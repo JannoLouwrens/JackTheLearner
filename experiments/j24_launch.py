@@ -181,6 +181,13 @@ VARIANTS = {
            "out": Path("/data/jack-logs/forge/r3/chains"), "tag": "r3",
            "timing": Path("/data/jack-logs/forge/r3/timing_kernel.json"),
            "max_segments": 4},
+    # J52 r3's rung-S SIDE line (draft side_S.P7): R3S-P7 on 1451-1455 at 300k, 3 + 2
+    # cells -> 2 UNITS, r2's chain shape (r2's units took 2.66-4.56 h: one 7.5-h
+    # segment each, r1_run's default cap). Same freeze guard as r3 (the side line is
+    # frozen WITH the round); its OWN folder, never r3's M chains nor r2's rows.
+    "r3s": {"prereg": "experiments/forge/rounds/r3/spec.json", "arms": jc.R3S_ONLY,
+            "out": Path("/data/jack-logs/forge/r3/side_S/chains"), "tag": "r3s",
+            "timing": Path("/data/jack-logs/forge/r3/side_S/timing_kernel.json")},
 }
 
 
@@ -195,6 +202,13 @@ def r3_pack() -> dict:
     """{unit: [(arm, seed), ...]} — pilot_b2.r3_cells() three a unit -> 17 units (16 x 3 + 1 x 2)."""
     from experiments.pilot_b2 import r3_cells
     flat = r3_cells()
+    return {i // 3 + 1: flat[i:i + 3] for i in range(0, len(flat), 3)}
+
+
+def r3s_pack() -> dict:
+    """{unit: [(arm, seed), ...]} — pilot_b2.r3s_cells() three a unit -> 2 units (3 + 2)."""
+    from experiments.pilot_b2 import r3s_cells
+    flat = r3s_cells()
     return {i // 3 + 1: flat[i:i + 3] for i in range(0, len(flat), 3)}
 
 
@@ -372,6 +386,10 @@ def set_variant(name: str) -> None:
     elif name == "r3":
         from experiments.pilot_b2 import R3_T
         PACK, RUN_T = r3_pack(), R3_T
+        SEEDS = tuple(sorted(PACK))
+    elif name == "r3s":
+        from experiments.pilot_b2 import R3S_T
+        PACK, RUN_T = r3s_pack(), R3S_T
         SEEDS = tuple(sorted(PACK))
     elif name == "e2":
         from experiments.pilot_b2 import E2_T

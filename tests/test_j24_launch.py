@@ -1501,9 +1501,13 @@ def test_ruling_217_e2b_race_venue_is_the_variants_kaggle_t4_and_cpu_bodies_byte
         finally:
             mod.prereg_at = real
     saved = dict(jl.VARIANTS["e2b"])
+    # variants born after the snapshot have no pre-change body; named, so a new one is
+    # a visible edit here and never a silent skip (r3s: J52's P7 side line, 12-15)
+    AFTER = {"r3s"}
+    assert set(jl.VARIANTS) - set(old.VARIANTS) == AFTER, set(jl.VARIANTS) - set(old.VARIANTS)
     try:
         for name in sorted(jl.VARIANTS):
-            if name == "e2b":
+            if name == "e2b" or name in AFTER:
                 continue
             assert body(jl, name) == body(old, name), f"CPU job body moved on {name}"
             assert jl.VENUE == "kaggle-cpu" and jl.EST_HOURS == 7.5, name

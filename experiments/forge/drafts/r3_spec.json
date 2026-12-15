@@ -292,9 +292,9 @@
    },
    "budget": "5 cells x 300k at r2's measured 2.66-4.56 h a 3-cell unit -> <= 9.2 kernel-h, inside the round's 310 line (its derivation priced S as r2's ACTUAL 40.23 kernel-h; P7 adds <= 9.2 -> 302.4 of 310)",
    "builds_owed_before_launch": [
-    "j24_launch variant for rung S side cells (r2's chain shape, own folder /data/jack-logs/forge/r3/side_S)",
-    "a cut-and-carried identity test that a carry keeps optimizer adamw + weight_decay 1e-2",
-    "r3_read prints P7's side read beside M's, writes nothing"
+    "BUILT 12-15 (FORGE): j24_launch --variant r3s \u2014 2 units (3 + 2) of R3S-P7 on 1451-1455 at 300k, own folder /data/jack-logs/forge/r3/side_S, r1_run's cap 3, refuses every job until rounds/r3/spec.json status begins FROZEN (tests/test_r3s_launch.py)",
+    "BUILT 12-15 (FORGE): cut-and-carried == unbroken for R3S-P7 (lives, trace, actor AND critic weights) and the carried learner decays at 1e-2 (x0.99700 per 1k zero-gradient updates, actor + critics); a carry whose opt_state holds the token 1e-4 is REFUSED at load by j24_chain._check_optimizer and, unguarded, fails the shrink (tests/test_r3s_chain.py)",
+    "OWED: r3_read prints P7's side read beside M's, writes nothing"
    ]
   }
  }

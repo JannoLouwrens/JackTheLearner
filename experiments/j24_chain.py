@@ -62,6 +62,11 @@ R2_ONLY = ("R2-BK1", "R2-BK1-lr0", "R2-P0", "R2-P2", "R2-P6", "R2-C5")
 # the same carry path: K1's resets ride param_resets, P2's life_resets_at is stored
 # and checked, C5's batch/tau/warm-up ride make_b (tests/test_r3_chain.py).
 R3_ONLY = ("R3-BK1", "R3-BK1-lr0", "R3-P2", "R3-P6", "R3-C5")
+# J52 r3's rung-S SIDE line (draft side_S.P7): r2's B+K1 minus wipes + optax.adamw
+# weight_decay 1e-2 (pilot_b2.PILOT_R3S_ARMS). The ONLY carried arms that take
+# `optimizer` / `weight_decay`: both ride make_b, SB3's saved policy_kwargs carry
+# them, and a load whose policy_kwargs lost either is REFUSED (tests/test_r3s_chain.py).
+R3S_ONLY = ("R3S-P7",)
 # J49 E2 DRAFT (prereg/e2_unlabelled_eye.md, NOT frozen): S2-B and its blind
 # twin on row128/name paint (pilot_b2.PILOT_E2_ARMS); same MF carry path.
 E2_ONLY = ("E2-B", "E2-F-blind")
@@ -83,7 +88,7 @@ E2B_ONLY = ("E2B-Z", "E2B-N", "E2B-NB", "E2B-S")
 # (tests/test_e2cm_chain.py: cut == whole; a carry that forgets them differs).
 E2CM_ONLY = ("E2CM-Z", "E2CM-H", "E2CM-HY")
 CARRIED_ARMS = (J24_ONLY + J24K1_ONLY + B20_ONLY + MF_ONLY + ER_ONLY + S2_ONLY + R2_ONLY
-                + R3_ONLY + E2_ONLY + K1B_ONLY + E2B_ONLY + E2CM_ONLY)
+                + R3_ONLY + R3S_ONLY + E2_ONLY + K1B_ONLY + E2B_ONLY + E2CM_ONLY)
 MF_FILE = "memfloor.pkl"
 ER_FILE = "racecount.json"
 ER_WINDOW = 50_000                # beside-table window (prereg "Beside")
@@ -316,7 +321,7 @@ def _learner_kw(c: dict) -> dict:
         kw["ent_coef"] = c["ent_coef"]
     for k in ("policy", "policy_kwargs", "use_sde", "optimizer", "critic",
               "param_resets", "batch_size", "tau", "learning_starts",
-              "life_reset_every") + K1B_KEYS:
+              "life_reset_every", "weight_decay") + K1B_KEYS:
         if k in c:
             kw[k] = c[k]
     return kw
@@ -341,6 +346,57 @@ def _check_buffer(model, buf: dict, decisions: int, where) -> None:
                 int(rb.res_filled) != min(int(decisions), int(rb.reservoir_size)):
             raise rr.Refused(f"j24_chain: the carry at {where} lost its reservoir count "
                              f"(seen {rb.n_seen}, filled {rb.res_filled}, decisions {decisions})")
+
+
+GUARD_STEPS = 100     # zero-gradient updates the load guard measures (~1 s)
+
+
+def decay_shrink(model, n: int = GUARD_STEPS) -> dict:
+    """{net: (min, max) |new|/|old| over leaves} after n all-zero-gradient updates
+    of the model's OWN tx, from a fresh moment state carrying the LOADED state's
+    injected hyperparameters (sbx wraps the optimizer in optax.inject_hyperparams,
+    so the weight decay an update uses is the one in opt_state, not the closure).
+    Decoupled decay alone moves the weights: each leaf x (1 - lr*wd)^n."""
+    import jax
+    import numpy as np
+    out = {}
+    for name, st in (("actor", model.policy.actor_state), ("qf", model.policy.qf_state)):
+        params = p0 = st.params
+        opt = st.tx.init(params)
+        if hasattr(st.opt_state, "hyperparams"):
+            opt = opt._replace(hyperparams=st.opt_state.hyperparams)
+        for _ in range(int(n)):
+            g = jax.tree_util.tree_map(lambda x: x * 0.0, params)
+            upd, opt = st.tx.update(g, opt, params)
+            params = jax.tree_util.tree_map(lambda p, u: p + u, params, upd)
+        r = [float(np.linalg.norm(np.asarray(b)) / np.linalg.norm(np.asarray(a)))
+             for a, b in zip(jax.tree_util.tree_leaves(p0), jax.tree_util.tree_leaves(params))
+             if float(np.linalg.norm(np.asarray(a))) > 0]
+        out[name] = (min(r), max(r))
+    return out
+
+
+def _check_optimizer(model, opt: dict, where) -> None:
+    """A loaded R3S learner still DECAYS at the arm's rate, actor and critics:
+    the carried opt_state's injected weight_decay equals the arm's, and n zero-
+    gradient updates through the loaded tx shrink every leaf by (1 - lr*wd)^n.
+    A carry that fell back to adam (no decay) or optax's token 1e-4 would run P7
+    without its one change and still finish 'whole'. (12-15: SB3's saved
+    policy_kwargs are NOT the evidence -- sbx pickles the whole train state, so
+    a rebuilt policy_kwargs without the decay still decays at 1e-2.)"""
+    import numpy as np
+    wd = float(opt["weight_decay"])
+    for name, st in (("actor", model.policy.actor_state), ("qf", model.policy.qf_state)):
+        hp = dict(getattr(st.opt_state, "hyperparams", None) or {})
+        got = float(np.asarray(hp["weight_decay"])) if "weight_decay" in hp else None
+        if got is None or abs(got - wd) > 1e-6 * wd:
+            raise rr.Refused(f"j24_chain: the carry at {where} lost its optimizer: {name} "
+                             f"weight_decay {got!r}, not {wd}")
+    want = (1 - float(model.learning_rate) * wd) ** GUARD_STEPS
+    for name, (lo, hi) in decay_shrink(model).items():
+        if abs(lo - want) > 2e-5 or abs(hi - want) > 2e-5:
+            raise rr.Refused(f"j24_chain: the carry at {where} lost its optimizer: {name} "
+                             f"shrinks {lo:.6f}..{hi:.6f} per {GUARD_STEPS}, want {want:.6f}")
 
 
 def run_cell_carried(arm: str, seed: int, T: int, *, carry_dir, resume_from=None,
@@ -373,6 +429,8 @@ def run_cell_carried(arm: str, seed: int, T: int, *, carry_dir, resume_from=None
     pb.assert_buffer_args(buf["replay_buffer"], buf["reservoir_size"])
     life_every = kw.pop("life_reset_every", None)
     critic = kw.pop("critic", None) if arm in E2B_ONLY else None
+    opt = ({k: kw.pop(k) for k in ("optimizer", "weight_decay") if k in kw}
+           if arm in R3S_ONLY else {})
     if critic not in (None, "conv_s"):
         raise rr.Refused(f"j24_chain: critic {critic!r} is not carried")
     if life_every is not None and param_resets is not None:
@@ -398,7 +456,7 @@ def run_cell_carried(arm: str, seed: int, T: int, *, carry_dir, resume_from=None
         venv.seed(seed)
         model = pb.make_b(venv, seed, T, lr, use_sde=True, gamma=c["gamma"],
                           ent_coef=ent_coef, param_resets=param_resets, **c5,
-                          **({} if critic is None else {"critic": critic}),
+                          **({} if critic is None else {"critic": critic}), **opt,
                           buffer_size=buf["buffer_size"],
                           **pb._replay_kw(buf["replay_buffer"], buf["reservoir_size"], seed))
         tr, meta = [], dict(want, wall_s=0.0, cpu_s=0.0, segments=[])
@@ -406,6 +464,8 @@ def run_cell_carried(arm: str, seed: int, T: int, *, carry_dir, resume_from=None
         est = _er_fresh(T) if er else None
     else:
         model, tr, meta = rr._carry_load(src, venv, SAC, want, plant=plant)
+        if opt:
+            _check_optimizer(model, opt, src)
         if int(model.num_timesteps) != meta["decisions"] or meta["decisions"] % chunk:
             raise rr.Refused(f"j24_chain: the carry at {src} does not sit on a chunk boundary")
         # P2's schedule grows as lives end: the carry's own record is the reference.
@@ -543,8 +603,11 @@ def run_cell_carried(arm: str, seed: int, T: int, *, carry_dir, resume_from=None
         rec["shuffled"] = True if c["shuffled"] is True else c["shuffled"]
     rec["paint"] = c["paint"]
     rec["segments"] = segs
-    if arm in R2_ONLY + R3_ONLY + E2B_ONLY + E2CM_ONLY:   # as run_pilot_cell adds it
+    if arm in R2_ONLY + R3_ONLY + R3S_ONLY + E2B_ONLY + E2CM_ONLY:   # as run_pilot_cell adds it
         rec["terminal_obs"] = c.get("terminal_obs")
+    if opt:                              # R3S-P7 only, as run_b records them
+        rec["optimizer"] = opt["optimizer"]
+        rec["weight_decay"] = float(opt["weight_decay"])
     if critic is not None:               # E2B-S only, as run_b records it
         rec["critic"] = critic
     if arm in K1B_ONLY:                  # as run_b + run_pilot_cell add them
