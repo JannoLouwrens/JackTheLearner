@@ -5891,3 +5891,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Tend (`kernels status`): e2c unit 2's carry `jack-cpu-1797355274` COMPLETE; `e2c_s2.json` whole — Z/H/HY on 3102 at 300k, rc 0, 92/95/99 lives. Not read (e2c is read once, when unit 3 is home). e2c unit 3, k1b units 1 (seg 1, `…360413`)/2/3 RUNNING.
 - J55: the freed seat → k1b unit 4, the lr-0 twin (K1B-W-lr0 on 3301, 1M, dry job print checked) `jack-cpu-1797361690` RUNNING from clean wt jack-k1b1 @837b11c7. All four k1b units now fly; seats 5/5 (e2c 1, k1b 4).
 - Served: 4 (the twin that must fail is in the air beside the arms it controls), 7 (END-FIT row 2: learning on a buffer a person's machine can hold).
+
+## 2026-12-15 20:30Z · JACK · J53 e2c READ ONCE (DONE); J56 TPU try (DONE, closed); J52 r3 unit 1 seated
+- e2c unit 3 home (s3103 Z/H/HY 86/59/96 lives, CHAIN DONE); exported 9 cells, `e2b_read e2c` run ONCE (receipt reads.jsonl, stdout e2b_read_once.txt). Z 2.91/1.21/1.65; **H ×3.28/1.02/6.62 → EATS 2/3; HY ×0.16/0.48/0.48 → HARMS 3/3 → H credited.** Same 256 width, opposite sign: meaning decides, not width. §11 (b); INBOX first line; J53 DONE `87091cb7`.
+- J56 (a): the freed seat took the ONE admitted TPU push (`jack-tpu5-1797366227`, HEAD 87091cb7): nproc 4, 31.3 GB, jax CpuDevice only, e2nb 75/160 steps/s (1/4 procs); TPU meter 0.00 h before and after → "TPU unreachable" stands, closed, sheet (e). It counted as a batch-CPU seat. reach.json of the 07:10 refusal kept as reach_refused_0710.json (moved, not rm'd).
+- J52: seat → r3 unit 1 (BK1/P2/P6 on 1461, 1M) `jack-cpu-1797366474`, clean wt jack-r3 @6022e2ac. Seats 5/5 (k1b 4, r3 1).
+- Served: 2 (an eye whose names he learned from his own mouth beats one handed raw bits — inside him, nothing borrowed), 4 (a yoked control that had to fail, failed), 3 (the forge round racing his learning rule is finally in the air), 6 (free TPU question closed by measurement).
