@@ -708,8 +708,10 @@ PILOT_E2CM_ARMS = {"E2CM-Z": {**PILOT_E2NB_ARMS["E2NB-B"], "blind": True},
 # CRITIC also sees bins16 kind labels (A: this decision's; X: a deranged ring's), the actor
 # never does (experiments/teacher_labels.py). SEPARATE dict; every dict above byte-identical.
 # E3-A's tail (draft "The teacher leaves"): labels emitted as zeros from decision 300k on; the
-# cell runs T = 300k + 50k (E3_TAIL), set by the launcher. E3-X has no tail.
-E3_LEAVES_AT, E3_TAIL = 300_000, 50_000
+# cell runs T = 300k + 60k (E3_TAIL), set by the launcher. E3-X has no tail. 12-15 22:40: the
+# draft's 50k is NOT whole 20k chunks (350k % CHUNK = 10k: chunk_rule refuses the cell), so the
+# tail is 60k, the smallest whole tail >= the drafted 50k (DRAFT; the sitting freezes it).
+E3_LEAVES_AT, E3_TAIL = 300_000, 60_000
 PILOT_E3_ARMS = {"E3-A": {**PILOT_E2CM_ARMS["E2CM-H"], "teacher": "A", "critic": "teacher",
                           "teacher_leaves_at": E3_LEAVES_AT},
                  "E3-X": {**PILOT_E2CM_ARMS["E2CM-H"], "teacher": "X", "critic": "teacher"}}

@@ -155,9 +155,9 @@ VARIANTS = {
             "max_segments": 2},
     # E3 DRAFT (prereg/e3_teacher_labels.md, ruling 227, NOT frozen): E3-A / E3-X on e2c's
     # seeds 3101-3103, one seed's two cells a unit. Timing (ruling 227 (3)): both arms on
-    # timing seed 974 (no prereg seed), its OWN file. E3-A's cell is 300k + the 50k tail and
-    # E3-X's 300k: the chain kernel passes ONE T, so `job` refuses e3 until per-arm T is
-    # wired (a timing cell is 20k for both, unaffected). Every job refuses until FROZEN.
+    # timing seed 974 (no prereg seed), its OWN file. E3-A's cell is 300k + the 60k tail and
+    # E3-X's 300k: per-arm T (ARM_T, 12-15 22:40) reaches the kernel as {arm: T} (a timing
+    # cell is 20k for both, unaffected). Every job refuses until FROZEN.
     "e3": {"prereg": "docs/research/prereg/e3_teacher_labels.md", "arms": jc.E3_ONLY,
            "out": Path("/data/jack-logs/e3/chains"), "tag": "e3",
            "timing": Path("/data/jack-logs/e3/timing_kernel.json"),
@@ -345,6 +345,7 @@ RESUME_FROM_PIN = "61c69a4145f7d63a938ad30474eae766f2bae706"
 RESUME_MIN_PIN = "104b14825a0a63e57f8c2f5bfdf126a786ec4156"
 RESUME = {}          # the variant's S2M_RESUME (stage2mem only)
 RUN_T = None         # the variant's decisions a cell; None = pilot_b2.J24_T
+ARM_T = {}           # per-arm T overriding RUN_T (e3: E3-A's 300k + tail); {} = one T a kernel
 # Kernels a run may take, per variant (J31 12-06 QUESTION): a variant's
 # `max_segments` key, else r1_run's 3. Controller-side only — the kernel body
 # never reads it. Set today: e2 (4), stage2mem (6) — neither has flown a race job.
@@ -354,7 +355,7 @@ MAX_SEGS = rr.MAX_SEGMENTS
 def set_variant(name: str) -> None:
     global PREREG, ARMS, OUT, SEGS, TAG, TIMING_FILE, SEEDS, PACK, RUN_T, RELAUNCH, TIMING_CELLS, STAMP, MAX_SEGS
     global RESUME, COUNTED, TIMING_EST_H, TIMING_TIMEOUT_S, GPU_TIMING_CELLS, GPU_TIMING_FILE
-    global VENUE, EST_HOURS
+    global VENUE, EST_HOURS, ARM_T
     if name not in VARIANTS:
         raise rr.Refused(f"j24_launch: no variant {name!r} (have {sorted(VARIANTS)})")
     v = VARIANTS[name]
@@ -419,6 +420,7 @@ def set_variant(name: str) -> None:
         PACK, RUN_T = e2c_pack(), E2B_T
         SEEDS = tuple(sorted(PACK))
     elif name == "e3":
+        from experiments.pilot_b2 import E3_LEAVES_AT, E3_TAIL
         PACK, RUN_T = e3_pack(), E2B_T
         SEEDS = tuple(sorted(PACK))
     elif name == "k1b":
@@ -430,6 +432,8 @@ def set_variant(name: str) -> None:
         PACK, RUN_T, SEEDS = None, MF_T, MF_SEEDS
     else:
         PACK, RUN_T, SEEDS = None, None, (941, 942, 943)
+    # E3-A runs past the teacher's leaving (prereg "The teacher leaves"); E3-X stops at RUN_T
+    ARM_T = {"E3-A": E3_LEAVES_AT + E3_TAIL} if name == "e3" else {}
 
 
 def cells(seed: int) -> list:
@@ -494,7 +498,7 @@ def check_receipt(carry, arm: str, seed: int, decisions: int) -> None:
                          "a stale or foreign carry is never relaunched")
 
 
-def run_parallel(cell_list: list, outdir, T: int, carry_root, resume_root=None,
+def run_parallel(cell_list: list, outdir, T, carry_root, resume_root=None,
                  deadline: float | None = None, expect=None,
                  cap_s: float | None = None) -> dict:
     """The seed's cells at once as child processes; one missing carry in a
@@ -503,7 +507,8 @@ def run_parallel(cell_list: list, outdir, T: int, carry_root, resume_root=None,
     mounted carry must match its base receipt, checked before any cell runs.
     `cap_s` (the GPU timing probe only) replaces CHILD_TIMEOUT_S: a cell still
     running at the cap is killed and marked `capped_at_s` — its rate is then
-    BELOW T / cap, which is itself a reading."""
+    BELOW T / cap, which is itself a reading. `T` is one int, or {arm: T} (e3's per-arm
+    T): a dict that does not name a cell's arm raises before any cell starts."""
     from experiments.pilot_b import CHILD_TIMEOUT_S, from_partial, partial_file
     limit = CHILD_TIMEOUT_S if cap_s is None else float(cap_s)
     outdir = Path(outdir)
@@ -517,11 +522,14 @@ def run_parallel(cell_list: list, outdir, T: int, carry_root, resume_root=None,
                              f"the kernel runs {sorted(src)}")
         for c, d in src.items():
             check_receipt(d, c[0], c[1], exp[c])
+    if isinstance(T, dict) and any(a not in T for a, _ in cell_list):
+        raise rr.Refused(f"j24_launch: per-arm T {T} does not name every cell {cell_list}")
     procs = []
     for arm, seed in cell_list:
         f = outdir / cell_file(arm, seed)
         argv = [sys.executable, "-m", "experiments.j24_launch", "cell", "--arm", arm,
-                "--seed", str(seed), "--T", str(int(T)), "--out", str(f),
+                "--seed", str(seed), "--out", str(f),
+                "--T", str(int(T[arm] if isinstance(T, dict) else T)),
                 "--partial", str(partial_file(f)),
                 "--carry-dir", str(Path(carry_root) / jc.carry_name(arm, seed))]
         if deadline is not None:
@@ -578,6 +586,19 @@ print("DONE", flush=True)
 """
 
 
+def kernel_T(cl: list, base: int):
+    """The kernel's T: one int (every variant but e3 — its CPU body stays byte-equal), or,
+    when the variant names per-arm T (ARM_T), {arm: T} over the kernel's cells. Every T
+    must be whole carry chunks: a carried cell refuses anything else, AFTER the seat is paid."""
+    if not ARM_T:
+        return int(base)
+    t = {a: int(ARM_T.get(a, base)) for a, _ in cl}
+    bad = {a: v for a, v in t.items() if v <= 0 or v % jc.CHUNK}
+    if bad:
+        raise rr.Refused(f"j24_launch: per-arm T {bad} is not whole {jc.CHUNK}-decision chunks")
+    return t
+
+
 def job_body(seed: int, pin: str, segment: int = 0, T: int | None = None,
              cl: list | None = None, expect: list | None = None) -> str:
     """One seed's kernel, segment `segment` (0 = fresh, n > 0 = resume from the
@@ -597,9 +618,6 @@ def job_body(seed: int, pin: str, segment: int = 0, T: int | None = None,
         cl = [tuple(c) for c in cl]
         if not cl or any(c not in full for c in cl):
             raise rr.Refused(f"j24_launch: cells {cl} are not a part of seed {seed}'s {full}")
-    if TAG == "e3":   # the kernel template passes ONE T; E3-A needs 350k, E3-X 300k
-        raise rr.Refused("j24_launch: e3's per-arm T (E3-A 300k + 50k tail) is not wired "
-                         "into a chain kernel yet — timing only")
     text = prereg_at(pin)
     if not frozen(text):
         raise rr.Refused(f"j24_launch: {PREREG} at {pin[:10]} is not FROZEN — "
@@ -621,7 +639,7 @@ def job_body(seed: int, pin: str, segment: int = 0, T: int | None = None,
             .replace("__EXPECT__", repr(expect))
             .replace("__SEGMENT__", repr(int(segment)))
             .replace("__CELLS__", repr([tuple(c) for c in cl]))
-            .replace("__T__", repr(int(T or RUN_T or J24_T)))
+            .replace("__T__", repr(kernel_T(cl, T or RUN_T or J24_T)))
             .replace("__PINS__", repr(list(KERNEL_PINS)))
             .replace("__PREREG__", repr(PREREG))
             .replace("__PREREG_SHA__", repr(hashlib.sha256(text).hexdigest()))

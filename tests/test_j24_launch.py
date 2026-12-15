@@ -10,6 +10,7 @@
     /data/venvs/jack-std/bin/python tests/test_j24_launch.py
 """
 import ast
+import os
 import hashlib
 import subprocess
 import sys
@@ -1567,12 +1568,12 @@ def test_ruling_217_e2b_race_venue_is_the_variants_kaggle_t4_and_cpu_bodies_byte
         jl.set_variant("j24")
 
 
-def test_e3_variant_packs_a_x_units_times_on_974_and_refuses_every_job():
+def test_e3_variant_packs_a_x_units_times_on_974_and_carries_per_arm_T():
     """E3 (prereg/e3_teacher_labels.md, DRAFT, ruling 227): --variant e3 = units 1-3 each seed
     3101-3103's E3-A / E3-X (e2c's seeds, paired); cap 2; its own folder and timing file; the
-    timing kernel builds on seed 974 with no prereg seed. EVERY job refuses — the kernel
-    template passes one T and E3-A needs 300k + 50k tail — even on a FROZEN prereg. Mutant: a
-    timing cell on race seed 3101 is refused."""
+    timing kernel builds on seed 974 with no prereg seed. A draft job refuses; a FROZEN one
+    carries per-arm T {E3-A 360k (300k + 60k tail), E3-X 300k} (12-15 22:40). Mutants: a
+    350k cell (not whole chunks), a T dict missing an arm, a timing cell on race seed 3101."""
     try:
         jl.set_variant("e3")
         assert jl.PREREG == "docs/research/prereg/e3_teacher_labels.md"
@@ -1585,8 +1586,20 @@ def test_e3_variant_packs_a_x_units_times_on_974_and_refuses_every_job():
         others_t = {str(v["timing"]) for k, v in jl.VARIANTS.items() if k != "e3"}
         assert str(jl.TIMING_FILE) not in others_t, "e3 times into its own file"
         assert refused(lambda: jl.job_body(1, HEAD)), "no E3 job on the draft"
+        # per-arm T (12-15 22:40): a FROZEN prereg builds unit 1 with E3-A 360k / E3-X 300k
+        b = with_prereg(FROZEN, lambda: jl.job_body(1, HEAD))
+        ast.parse(b)
+        assert "{'E3-A': 360000, 'E3-X': 300000}" in b, "per-arm T not in the e3 body"
+        assert jl.kernel_T([("E3-X", 3101)], 300_000) == {"E3-X": 300_000}
+        real = dict(jl.ARM_T)
+        jl.ARM_T["E3-A"] = 350_000            # mutant: the draft's old 50k tail (not whole)
         assert refused(lambda: with_prereg(FROZEN, lambda: jl.job_body(1, HEAD))), \
-            "no E3 job even when frozen until per-arm T is wired"
+            "mutant: a 350k cell (not whole 20k chunks) built a kernel"
+        jl.ARM_T.clear(); jl.ARM_T.update(real)
+        with tempfile.TemporaryDirectory() as td:   # a dict missing an arm refuses first
+            assert refused(lambda: jl.run_parallel([("E3-X", 3101)], td, {"E3-A": 360_000},
+                                                   carry_root=td)), "arm missing from T ran"
+            assert not os.listdir(td), "a refused kernel started a cell"
         assert jl.timing_cells() == [("E3-A", 974), ("E3-X", 974)]
         body = jl.timing_body(HEAD)
         ast.parse(body)

@@ -72,22 +72,25 @@ All arms: S2-B exactly as e2c's arms (K1, ruling 185's settings, `ent_coef="auto
 
 ## The teacher leaves (END-FIT row 2)
 
-At 300k, each E3-A life continues 50k decisions with the critic's label channels ZEROED (the
+At 300k, each E3-A life continues 60k decisions with the critic's label channels ZEROED (the
 critic keeps its weights and keeps learning; the actor unchanged). This is what "still learning
 on a person's machine with no labels" looks like.
 Built (12-15 21:50): the 80 label numbers are emitted as RAW zeros before VecNormalize (which keeps
 its stats and keeps updating) from the 300,000th decision, counted over decisions across lives
 (`TeacherLabels(leaves_at=)`, `E3_LEAVES_AT`); E3-X has no tail. Where to zero is not said above;
 raw zeros is the literal reading — the sitting may rule post-normalisation zeros instead.
+Tail 50k → **60k** (12-15 22:40, DRAFT, before any seed): a carried cell is cut only on whole
+20k chunks (`chunk_rule`: T % 20,000 == 0); 350k is not whole and the cell refuses. 60k is the
+smallest whole tail ≥ the drafted 50k; the 0.8 bar and every other clause unchanged.
 
 ## Seeds, size
 
-Seeds 3101–3103 (e2c's, paired). T 300k + 50k (E3-A only). Two cells a kernel + the tail.
+Seeds 3101–3103 (e2c's, paired). T 300k + 60k (E3-A only). Two cells a kernel + the tail.
 Timing cell first (new shape: a critic wider than the actor). Price to be written after it.
 
 ## The bar (written before any seed)
 
-Late = lives starting ≥ 150k; tail = lives starting in 300k–350k.
+Late = lives starting ≥ 150k; tail = lives starting in 300k–360k.
 - **E3-A eats**: late meals a life > 2 × E2CM-Z's, on ≥ 2 of 3 seeds (does NOT discriminate: H alone eats 2/3).
 - **The labels teach**: E3-A late meals a life > 1.5 × max(E2CM-H, E3-X), on ≥ 2 of 3 seeds. **This clause carries the test.**
 - **Control fails**: E3-X ≤ 1.5 × E2CM-H on ≥ 2 of 3. If E3-X fails to fail, the read is VOID.
@@ -107,5 +110,5 @@ Late = lives starting ≥ 150k; tail = lives starting in 300k–350k.
 
 1. Actor eye `bins16` → `row128`/`namebits` re-read through `mouth_eye="H"` (as e2c's E2CM-H).
 2. Critic input widened by the `bins16` kind channels (E3-A) or permuted ones (E3-X).
-3. Seeds 3101–3103; n = 3; T 300k (+50k tail on E3-A).
+3. Seeds 3101–3103; n = 3; T 300k (+60k tail on E3-A).
 4. No eye blackout (E2's 1b).
