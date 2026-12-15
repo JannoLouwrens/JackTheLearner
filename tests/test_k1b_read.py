@@ -102,7 +102,7 @@ def main():
         (td / "rec" / "k1b_s3.json").unlink()
         _raises(lambda: K.read(td / "rec", frozen, td / "r2.jsonl"), "not home")
         assert not (td / "r2.jsonl").exists()
-    # the real prereg FROZE 12-15 10:20 with no unit home: the real read refuses
+    # the real prereg FROZE 12-15 10:09 with no unit home: the real read refuses
     # "not home" and burns nothing (a once-read never spent early)
     _raises(lambda: K.read(Path("/nonexistent"), K.PREREG, None), "not home")
     print("test_k1b_read: ALL PASS")

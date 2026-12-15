@@ -153,7 +153,7 @@ VARIANTS = {
             # CPU timing 12-15 (jack-cpu-1797322820): Z binds at 22.82 dec/s -> 300k ~3.65 h,
             # one segment with 2x headroom; cap 2 = one carry for a slow host.
             "max_segments": 2},
-    # J55 FROZEN 12-15 10:20 (prereg/k1_bounded_buffer.md): K1B-W / F / R on seeds
+    # J55 FROZEN 12-15 10:09 (prereg/k1_bounded_buffer.md): K1B-W / F / R on seeds
     # 3301-3303, one seed's three cells a unit, + the lr-0 twin (3301) its own unit, 1M.
     # Timing (prereg item 4; the reservoir is a new shape): W / F / R on 3391 / 3392 /
     # 3393 (no prereg seed), its OWN file. Cap 4: 1M at S10's 17.8 dec/s is ~15.6 h

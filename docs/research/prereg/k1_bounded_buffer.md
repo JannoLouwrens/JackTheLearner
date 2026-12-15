@@ -1,6 +1,6 @@
 # k1_bounded_buffer — does K1 keep him eating when his replay cannot hold his whole life? (J55)
 
-**STATUS: FROZEN 2026-12-15 10:20 UTC (JACK worker, rulings 127(c), 212, 224). Venue Kaggle CPU,
+**STATUS: FROZEN 2026-12-15 10:09 UTC (JACK worker, rulings 127(c), 212, 224). Venue Kaggle CPU,
 priced by timing kernel `jack-cpu-1797326588` @`afe3b0da` (item 4 below); `max_segments` 4.
 Arms W/F/R + lr-0 twin, seeds 3301–3303 (twin 3301), T 1M, the forge's ruler and the rule below
 are as drafted; the 300k-FIFO 4th cell is NOT added (no 4-cell wall was measured → the draft's
@@ -76,7 +76,7 @@ NaN or cut cell scores 0 and counts against its arm. Tie-break / beside: late
 meals a life over the same lives; the post-reset dip (meals in the 5k decisions
 after each reset vs the 5k before), deciding nothing.
 
-## Rule (frozen 12-15 10:20)
+## Rule (frozen 12-15 10:09)
 Per seed s, r_X(s) = score(K1-X, s) / score(K1-W, s).
 Two gates, evaluated in this order, each BEFORE and independently of any arm's
 branch (ruling 219 (c), amended 12-15 before any freeze or seed: the draft's
