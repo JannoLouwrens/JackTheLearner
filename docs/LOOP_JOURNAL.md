@@ -5916,3 +5916,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - (2) BUILT `b2ed5146`: `teacher_labels.py` (critic-only bins16 kind labels of the same decision; X = deranged 10k ring; `LabelBlindActor`), `PILOT_E3_ARMS`. Planted test ALL PASS: labels == a separate kind world's bins16 302/302 across a forced new life, one-ahead plant differs, actor part == E2CM-H, X 0 now-rows/0 alien, blind actor unmoved by label noise while plain actor moves. Smoke 1.2k decisions both arms train.
 - Left: the 50k teacher-leaves tail, chain carry + `--variant e3`, then the timing cell. Not frozen (12-16 sitting).
 - Served: 2 (labels stand around him as a teacher, provably never reach the actor), 4 (a must-fail X control and planted checks built before any seed).
+
+## 2026-12-15 21:50Z · JACK · tend (all waiting); Next-up 1 E3 — the teacher-leaves tail built
+- Tend: k1b units 1–4 + r3 unit 1 chain logs show no segment home since last slot; seats 5/5.
+- E3 tail BUILT `d4c178cd`: `TeacherLabels(leaves_at)` zeroes the critic's 80 label numbers (raw, before VecNormalize) from decision 300k, counted across lives; E3-A only (`E3_LEAVES_AT`, `E3_TAIL` 50k). Planted test ALL PASS: before the cut == kind world's bins16, after it all zero across a forced new life while the kind world still sees kinds, actor part == E2CM-H, a cut-one-late mutant caught.
+- Left: chain carry (ring/perm + tail counter) and `--variant e3`, then the timing cell. Not frozen.
+- Served: 7 (END-FIT row 2 — the test that his learning survives the teacher leaving now exists in code), 4 (planted mutant before any seed).
