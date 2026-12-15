@@ -5628,3 +5628,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - The freed seat went to 4104 at once: `jack-ladder-1797291512`, JACK_NO_FAILOVER=1, pushed to Kaggle (not Colab), waiter 638243. Twin (500453) still flying.
 - `a_pilot_read --dry --pilot e2` parses the home life cleanly; twin/4104 LOST as expected. A dry print only, not the read; the once-guard is untouched, and 4104's config was frozen before anything was printed.
 - Served: 3 (the race on the eye where B fell gets A's evidence), 6 (W50's expiring free GPU hours used, not lost). Next-up 2 and 3 were already done; nothing else was runnable.
+
+## 2026-12-15 00:15 · JACK · J53: no seat; the 09Z launch path rehearsed, nothing moved
+- Seats: 5/5 Kaggle CPU (B-mem chain watchers 59317/59526/59824/60044/66652 alive, no `chain_failed`), 2/2 GPU (J54 twin waiter 500453, 4104 waiter 638243 alive; Kaggle status 429 rate-limited). Twin home ≈ 01Z frees the GPU seat → J50 smoke by order of work.
+- Dry-built at HEAD without submitting: e2b/e2c/k1b timing bodies, timing seeds only, own timing files absent, e2b 2.5 h/6 h; meter files are not code dirt for the submit guard.
+- Committed the waiters' meter writes (cpu/gpu budget, submissions).
+- Served: 5 only marginally (the 09Z seat starts without a build). It did not move the creature — every runnable order waits on a seat; nothing else in JACK or Next-up is open without one. Finding for the Director: one hour of a worker bought a rehearsal.
