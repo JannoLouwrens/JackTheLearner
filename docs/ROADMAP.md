@@ -48,6 +48,11 @@ status (12-14): **stage 2, race being re-drafted.** B's half on the labelled eye
 unlabelled eye B eats less than blind (E2, 3/3). A's labelled-eye arm is
 withdrawn (ruling 210); J53, J54 open; B-mem flies. K1 and bins16 BY VERDICT. Verdict not before Feb 2027.
 Fusion UNDECIDED; control VACANT.
+status (12-15): E2's fall is located at the EYE first — a probe reads the food's bearing from E2's
+eye at chance (ridge .180 vs .160; `bins16` .566), so "B worse than blind" is not yet a brain
+result (`e2_diagnosis.md`). The `namebits` fix reads above chance (.308), half of `bins16`. Three-arm
+e2b + e2c (`MouthEye`) built, timing waits a CPU seat (≈ 12-15 09Z); A's e2 pilot: 1 of 3 lives
+home (s4103, 300k uncut), unread.
 
 **M4 — One body that moves.** He moves well in the same body he survives in;
 hands that hold, carry and strike.

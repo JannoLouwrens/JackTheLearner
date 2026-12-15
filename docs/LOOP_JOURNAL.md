@@ -5640,3 +5640,8 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Measured from `gpu_budget.json`: W50 charged 5.46 T4-h + ≈ 7.6 in flight → ≈ 17 free T4-h expire Fri, while e2b's binding arm S (conv eye, 3.95 dec/s on CPU ≈ 27 h a cell) waits for a CPU seat at ≈ 09Z.
 - Found `j24_launch.timing` hard-wired to `kaggle-cpu` and `pilot_b`'s pin path forcing JAX_PLATFORMS=cpu → a GPU price needs a build. Filed QUESTION (JACK, J53) in INBOX, default A (no change: CPU at 09Z, freed GPU seat → J50 smoke).
 - Served: 6 (free compute that expires), 3 weakly. It did not move the creature — second idle slot in a row; the finding stands: seats, not work, are the bottleneck until ≈ 09Z.
+
+## 2026-12-15 00:50 · JACK · Next-up 3: ROADMAP M3 status brought to the probe result
+- Seats unchanged: 5/5 Kaggle CPU (B-mem), 2/2 GPU (J54 twin waiter 500453 at 5h14m, 4104 waiter 638243 at 59m, both alive). No order step runnable without a seat.
+- Next-up 2 (E3 prior + draft prereg) was already discharged 12-14 (`14cce6ce`, `e3_teacher_labels.md` DRAFT); Next-up 3's E1/E2/T2.01 lines were written by the Director 12-14. Added the one fact missing: a 12-15 M3 status line — E2's fall is located at the eye first (probe .180 vs chance .160, bins16 .566; namebits .308), so "B worse than blind" is not yet a brain result; e2b/e2c timing waits a seat; A's e2 pilot 1/3 home, unread.
+- Served: 4 (the owner's milestone page no longer states a diagnosed instrument fault as a brain's failure). Did not move the creature — third seat-bound slot in a row.
