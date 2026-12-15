@@ -5922,3 +5922,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - E3 tail BUILT `d4c178cd`: `TeacherLabels(leaves_at)` zeroes the critic's 80 label numbers (raw, before VecNormalize) from decision 300k, counted across lives; E3-A only (`E3_LEAVES_AT`, `E3_TAIL` 50k). Planted test ALL PASS: before the cut == kind world's bins16, after it all zero across a forced new life while the kind world still sees kinds, actor part == E2CM-H, a cut-one-late mutant caught.
 - Left: chain carry (ring/perm + tail counter) and `--variant e3`, then the timing cell. Not frozen.
 - Served: 7 (END-FIT row 2 — the test that his learning survives the teacher leaving now exists in code), 4 (planted mutant before any seed).
+
+## 2026-12-15 22:30Z · JACK · J55 tend (waiting); Next-up 1 E3 — carried through the chain, launcher variant
+- Tend (`kernels status`): k1b units 1–4 + r3 unit 1 all RUNNING; nothing home; seats 5/5.
+- E3 in `j24_chain` + `--variant e3` `b000aeeb`: test_e3_chain ALL PASS — cut twice (192/384) == unbroken for E3-A with the teacher leaving at 300 across the carry (clock t 576 both) and for E3-X (ring n 577, sum 6480.83 both); planted restarted clock and zeroed ring both caught. test_j24_launch ALL PASS (ratchets updated by name: e3 cap 2, e3 born after the venue snapshot).
+- `e3` jobs refuse outright until per-arm T is wired (E3-A 350k vs X 300k); timing (seed 974) waits for a seat.
+- Served: 4 (a cut run is provably the same run, and the checks were seen firing on planted faults before any seed), 7 (the teacher-leaves test survives the chain's cuts).
