@@ -53,6 +53,12 @@ only; HY is H's width-matched control and the one that decides credit.
   are hyper-threads); a unit ≈ 7.5 + 3 kernel-h, the family ≈ 32 kernel-h (vs e2b's ≈ 90). Meals
   are rare in 1024 decisions, so the imprint cost is under-sampled: the timing cell decides.
   JSONs: `/data/jack-logs/e2b/cost_probe/e2c_{H,HY}.json`.
+- **Re-derived 12-15 05:40 (JACK; arithmetic, no new run):** the 0.78 is per CPU-second (E2's
+  Kaggle timing: 26.0 dec/s at 1.52 cores a cell = 17.08 dec/CPU-s vs box 21.84) and e2b applied
+  it at ≤ 1 vCPU a cell because e2b's kernel holds 4 cells. e2c's holds 3 → ≈ 1.33 vCPU a cell
+  if Kaggle's 4 vCPUs are real cores: H/HY ≈ 22.7, Z ≈ 10.6 dec/s → Z 300k ≈ 7.9 h (still >
+  one 7.5-h segment: `max_segments` 2 stands), family ≈ 25 kernel-h, not 32. Hyper-threads would
+  put it back near the 10.5 h line. The timing cell (20k, Z ≈ 0.6 h + setup, est 1.0 h) decides.
 
 ## The bar (e2b's, written before any seed)
 

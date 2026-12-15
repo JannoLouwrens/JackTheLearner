@@ -5712,3 +5712,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Checked `stage2_read --bmem-half` for e2b's reader fault (read-once burned on an empty family): it refuses missing / not-whole cells before writing. No fault.
 - INBOX QUESTION: e2c on the idle GPU seat under ruling 217's shape (default B: CPU as drafted). Audited the 04:25 reason for not asking ("CPU finishes about as soon"): CPU seats are the bottleneck (k1b ≈ 60, forge ≈ 310 kernel-h queued behind them), so moving e2c's ≈ 32 kernel-h onto expiring GPU hours frees them.
 - Served: 6 (free GPU hours that expire Friday) and 5 (shortening the queue his next runs wait in). Did not move the creature itself — every run of his is in flight or waiting on a seat.
+
+## 2026-12-15 05:40 · JACK · J53 tend + e2c price re-derived
+- e2b s3101 `jack-ladder-1797305215` still flying (~2 h; watcher 782938 alive; Kaggle status API 429). B-mem chain logs unchanged since the 05:10 tend. All CPU seats full; nothing launchable; the 05:10 QUESTION (e2c on the idle GPU seat) is unanswered.
+- e2c's CPU timing pre-checked at HEAD so the ≈ 08:30Z seat is one command: cells Z/H/HY @973, 20k, own file not home, `--pin` must be the full sha, est 1.0 h holds.
+- Found: e2c's draft price applied e2b's 0.78 (per CPU-second, at ≤ 1 vCPU a cell for a 4-cell kernel) to a 3-cell kernel. At ≈ 1.33 vCPU a cell: Z ≈ 10.6 dec/s → 7.9 h, family ≈ 25 kernel-h, not 32 (`max_segments` 2 unchanged). Noted in the prereg and beside the pending QUESTION so the Director answers on the right number.
+- Served: 6 (pricing the free compute honestly). Did not move the creature itself — his runs are in flight or waiting on seats.
