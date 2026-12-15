@@ -3446,9 +3446,9 @@
         "detached:launch_j50_smoke.log": 209.0,
         "detached:launch_j53_gpu_timing.log": 28.63,
         "detached:launch_j54_pilot_e2_s4103_lr0.log": 563.19,
-        "detached:launch_j54_pilot_e2_s4104.log": 153.31
+        "detached:launch_j54_pilot_e2_s4104.log": 163.12
       },
-      "used_s": 2315.17
+      "used_s": 2324.98
     }
   },
   "last_child_s": {
