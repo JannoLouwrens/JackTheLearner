@@ -452,7 +452,7 @@ Long form: `/data/jack-research/sec10r_{A,B,C}/notes.md` (real-time SAC; bounded
 
 **Not verified:** D'Oro 2023 small-buffer ablation; AltNet's number; streaming App. E.9; Reset & Distill sweep; DayDreamer's learner; any Apple-silicon SAC/Dreamer timing (none found); laptop core speed and per-update ms (assumed); DreamerV3 replay bytes/step.
 
-## 11. Porting Dreamer to MLX, and renting a GPU for the large runs (2026-11-15; serves order J5, the decisive test in PLAN, and the move to the Mac)
+## 11. Porting Dreamer to MLX, and renting a GPU for the large runs (RE-CHECK IN PROGRESS 2026-12-15 as "brain A's large runs on free compute only"; 11-15 text saved whole at `/data/jack-research/sec11_as_of_2026-11-15.md`; written 2026-11-15; serves order J5, the decisive test in PLAN, and the move to the Mac)
 
 Long form: `/data/jack-research/reports/Porting Dreamer to Apple MLX.md` (62-item contract with line links: `research_notes/Porting Dreamer to Apple MLX/dreamer_port_spec.md` §2).
 
