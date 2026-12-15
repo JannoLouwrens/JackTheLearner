@@ -153,6 +153,16 @@ VARIANTS = {
             # CPU timing 12-15 (jack-cpu-1797322820): Z binds at 22.82 dec/s -> 300k ~3.65 h,
             # one segment with 2x headroom; cap 2 = one carry for a slow host.
             "max_segments": 2},
+    # E3 DRAFT (prereg/e3_teacher_labels.md, ruling 227, NOT frozen): E3-A / E3-X on e2c's
+    # seeds 3101-3103, one seed's two cells a unit. Timing (ruling 227 (3)): both arms on
+    # timing seed 974 (no prereg seed), its OWN file. E3-A's cell is 300k + the 50k tail and
+    # E3-X's 300k: the chain kernel passes ONE T, so `job` refuses e3 until per-arm T is
+    # wired (a timing cell is 20k for both, unaffected). Every job refuses until FROZEN.
+    "e3": {"prereg": "docs/research/prereg/e3_teacher_labels.md", "arms": jc.E3_ONLY,
+           "out": Path("/data/jack-logs/e3/chains"), "tag": "e3",
+           "timing": Path("/data/jack-logs/e3/timing_kernel.json"),
+           "timing_cells": tuple((a, 974) for a in jc.E3_ONLY),
+           "max_segments": 2},
     # J55 FROZEN 12-15 10:09 (prereg/k1_bounded_buffer.md): K1B-W / F / R on seeds
     # 3301-3303, one seed's three cells a unit, + the lr-0 twin (3301) its own unit, 1M.
     # Timing (prereg item 4; the reservoir is a new shape): W / F / R on 3391 / 3392 /
@@ -286,6 +296,13 @@ def e2c_pack() -> dict:
     return {i + 1: [(a, s) for a in jc.E2CM_ONLY] for i, s in enumerate(E2_SEEDS)}
 
 
+def e3_pack() -> dict:
+    """{unit: [(arm, seed), ...]} — E3 (DRAFT, ruling 227): seed 3101+i's E3-A / E3-X, a unit
+    -> 3 units, paired with e2c's E2CM-Z / E2CM-H rows by seed (not re-run)."""
+    from experiments.pilot_b2 import E2_SEEDS
+    return {i + 1: [(a, s) for a in jc.E3_ONLY] for i, s in enumerate(E2_SEEDS)}
+
+
 def s2m_pack() -> dict:
     """{unit: [(arm, seed), ...]} — B-mem on S2-B's seeds 3001-3021 in order, 3 a
     unit -> 7 units. Same seeds as B, so B vs B-mem is paired by world seed."""
@@ -400,6 +417,9 @@ def set_variant(name: str) -> None:
         SEEDS = tuple(sorted(PACK))
     elif name == "e2c":
         PACK, RUN_T = e2c_pack(), E2B_T
+        SEEDS = tuple(sorted(PACK))
+    elif name == "e3":
+        PACK, RUN_T = e3_pack(), E2B_T
         SEEDS = tuple(sorted(PACK))
     elif name == "k1b":
         from experiments.pilot_b2 import K1B_T
@@ -577,6 +597,9 @@ def job_body(seed: int, pin: str, segment: int = 0, T: int | None = None,
         cl = [tuple(c) for c in cl]
         if not cl or any(c not in full for c in cl):
             raise rr.Refused(f"j24_launch: cells {cl} are not a part of seed {seed}'s {full}")
+    if TAG == "e3":   # the kernel template passes ONE T; E3-A needs 350k, E3-X 300k
+        raise rr.Refused("j24_launch: e3's per-arm T (E3-A 300k + 50k tail) is not wired "
+                         "into a chain kernel yet — timing only")
     text = prereg_at(pin)
     if not frozen(text):
         raise rr.Refused(f"j24_launch: {PREREG} at {pin[:10]} is not FROZEN — "

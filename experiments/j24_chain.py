@@ -87,8 +87,15 @@ E2B_ONLY = ("E2B-Z", "E2B-N", "E2B-NB", "E2B-S")
 # tables, recent ring and yoke rng ride the pickled world in the carry
 # (tests/test_e2cm_chain.py: cut == whole; a carry that forgets them differs).
 E2CM_ONLY = ("E2CM-Z", "E2CM-H", "E2CM-HY")
+# E3 DRAFT (prereg/e3_teacher_labels.md, ruling 227, NOT frozen): e2c's H actor + a critic
+# that also sees kind labels (pilot_b2.PILOT_E3_ARMS, experiments/teacher_labels.py). The
+# label wrapper's ring, derangement, ring count and teacher clock `t` ride the pickled world
+# like the mouth's tables; `critic: "teacher"` is the ONLY other carried critic
+# (tests/test_e3_chain.py: cut == whole for A across the teacher leaving and for X; a carry
+# that forgets the ring or the clock differs).
+E3_ONLY = ("E3-A", "E3-X")
 CARRIED_ARMS = (J24_ONLY + J24K1_ONLY + B20_ONLY + MF_ONLY + ER_ONLY + S2_ONLY + R2_ONLY
-                + R3_ONLY + R3S_ONLY + E2_ONLY + K1B_ONLY + E2B_ONLY + E2CM_ONLY)
+                + R3_ONLY + R3S_ONLY + E2_ONLY + K1B_ONLY + E2B_ONLY + E2CM_ONLY + E3_ONLY)
 MF_FILE = "memfloor.pkl"
 ER_FILE = "racecount.json"
 ER_WINDOW = 50_000                # beside-table window (prereg "Beside")
@@ -428,10 +435,10 @@ def run_cell_carried(arm: str, seed: int, T: int, *, carry_dir, resume_from=None
         raise rr.Refused(f"j24_chain: {arm} carries a bounded replay but is not a K1B arm")
     pb.assert_buffer_args(buf["replay_buffer"], buf["reservoir_size"])
     life_every = kw.pop("life_reset_every", None)
-    critic = kw.pop("critic", None) if arm in E2B_ONLY else None
+    critic = kw.pop("critic", None) if arm in E2B_ONLY + E3_ONLY else None
     opt = ({k: kw.pop(k) for k in ("optimizer", "weight_decay") if k in kw}
            if arm in R3S_ONLY else {})
-    if critic not in (None, "conv_s"):
+    if critic not in (None, "conv_s", "teacher") or (critic == "teacher") != (arm in E3_ONLY):
         raise rr.Refused(f"j24_chain: critic {critic!r} is not carried")
     if life_every is not None and param_resets is not None:
         raise rr.Refused("j24_chain: life_reset_every and param_resets are two reset arms")
@@ -496,6 +503,14 @@ def run_cell_carried(arm: str, seed: int, T: int, *, carry_dir, resume_from=None
                 e = e.env
             e.meal[:] = 0
             e.base[:] = 0
+        if {"forget_ring", "reset_teacher_clock"} & set(plant):   # tests only: E3 carries
+            e = model.env.envs[0]
+            while not hasattr(e, "leaves_at"):
+                e = e.env
+            if "forget_ring" in plant:       # a carry that lost X's ring of past labels
+                e.ring[:] = 0
+            if "reset_teacher_clock" in plant:   # a carry whose teacher clock restarted
+                e.t = 0
         mst = None
         if mf:
             import pickle
@@ -599,16 +614,20 @@ def run_cell_carried(arm: str, seed: int, T: int, *, carry_dir, resume_from=None
         rec["eye_noise"] = True
     if c.get("mouth_eye"):               # J53 e2c arms H / HY only, as run_pilot_cell adds it
         rec["mouth_eye"] = c["mouth_eye"]
+    if c.get("teacher"):                 # E3 arms A / X only, as run_pilot_cell adds it
+        rec["teacher"] = c["teacher"]
+        if c.get("teacher_leaves_at") is not None:
+            rec["teacher_leaves_at"] = c["teacher_leaves_at"]
     if c.get("shuffled"):
         rec["shuffled"] = True if c["shuffled"] is True else c["shuffled"]
     rec["paint"] = c["paint"]
     rec["segments"] = segs
-    if arm in R2_ONLY + R3_ONLY + R3S_ONLY + E2B_ONLY + E2CM_ONLY:   # as run_pilot_cell adds it
+    if arm in R2_ONLY + R3_ONLY + R3S_ONLY + E2B_ONLY + E2CM_ONLY + E3_ONLY:   # as run_pilot_cell adds it
         rec["terminal_obs"] = c.get("terminal_obs")
     if opt:                              # R3S-P7 only, as run_b records them
         rec["optimizer"] = opt["optimizer"]
         rec["weight_decay"] = float(opt["weight_decay"])
-    if critic is not None:               # E2B-S only, as run_b records it
+    if critic is not None:               # E2B-S / E3 only, as run_b records it
         rec["critic"] = critic
     if arm in K1B_ONLY:                  # as run_b + run_pilot_cell add them
         rec["terminal_obs"] = c.get("terminal_obs")

@@ -28,8 +28,9 @@ Differences from the published recipe (stated, not cured):
     ZEROS — before VecNormalize, which keeps its running stats and keeps updating (ours: the
     draft says "zeroed" and does not say where; raw zeros is the literal reading, stated here).
     The actor is untouched (it never saw them); the critic keeps its weights and keeps learning.
-  * Carry: the ring/perm are NOT yet in a chain carry (`j24_chain`) — a cut E3-X cell is not
-    yet identical to an uncut one. Needed before a timing cell runs through the chain.
+  * Carry: the ring, its count, the derangement and the teacher clock `t` ride the pickled
+    world in a `j24_chain` carry (tests/test_e3_chain.py: cut == whole for A across the
+    teacher leaving and for X; a restarted clock / a zeroed ring is caught).
 """
 from __future__ import annotations
 from typing import Callable, Sequence

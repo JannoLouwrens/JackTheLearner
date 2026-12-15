@@ -751,7 +751,8 @@ def test_segment_cap_is_per_variant_and_no_variant_moves_it_today():
     MOVED = {"e2": 4, "stage2mem": 6,   # J48 12-09: B-mem units need 4-5 sessions (ruling 198)
              "e2b": 2, "e2c": 2,       # J53 12-14: 300k pilots, one carry at most (never flown)
              "k1b": 4,                 # J55 12-14: 1M 3-cell units ~15.6 h (never flown)
-             "r3": 4}                  # J52 12-15: J32's 1M units took 2-3 of 3 (never flown)
+             "r3": 4,                  # J52 12-15: J32's 1M units took 2-3 of 3 (never flown)
+             "e3": 2}                  # E3 12-15: 300k(+50k) pilot = e2c's shape (never flown)
     assert {k: v["max_segments"] for k, v in jl.VARIANTS.items()
             if "max_segments" in v} == MOVED, "only the named variants move the cap"
     A = "B20-bins16"
@@ -1502,8 +1503,9 @@ def test_ruling_217_e2b_race_venue_is_the_variants_kaggle_t4_and_cpu_bodies_byte
             mod.prereg_at = real
     saved = dict(jl.VARIANTS["e2b"])
     # variants born after the snapshot have no pre-change body; named, so a new one is
-    # a visible edit here and never a silent skip (r3s: J52's P7 side line, 12-15)
-    AFTER = {"r3s"}
+    # a visible edit here and never a silent skip (r3s: J52's P7 side line, 12-15;
+    # e3: E3's draft variant, 12-15 — its job_body refuses outright, so no body to compare)
+    AFTER = {"r3s", "e3"}
     assert set(jl.VARIANTS) - set(old.VARIANTS) == AFTER, set(jl.VARIANTS) - set(old.VARIANTS)
     try:
         for name in sorted(jl.VARIANTS):
@@ -1562,6 +1564,36 @@ def test_ruling_217_e2b_race_venue_is_the_variants_kaggle_t4_and_cpu_bodies_byte
     finally:
         jl.VARIANTS["e2b"].clear()
         jl.VARIANTS["e2b"].update(saved)
+        jl.set_variant("j24")
+
+
+def test_e3_variant_packs_a_x_units_times_on_974_and_refuses_every_job():
+    """E3 (prereg/e3_teacher_labels.md, DRAFT, ruling 227): --variant e3 = units 1-3 each seed
+    3101-3103's E3-A / E3-X (e2c's seeds, paired); cap 2; its own folder and timing file; the
+    timing kernel builds on seed 974 with no prereg seed. EVERY job refuses — the kernel
+    template passes one T and E3-A needs 300k + 50k tail — even on a FROZEN prereg. Mutant: a
+    timing cell on race seed 3101 is refused."""
+    try:
+        jl.set_variant("e3")
+        assert jl.PREREG == "docs/research/prereg/e3_teacher_labels.md"
+        assert jl.TAG == "e3" and jl.SEEDS == (1, 2, 3) and jl.MAX_SEGS == 2
+        assert jl.ARMS == jc.E3_ONLY == ("E3-A", "E3-X")
+        for u, sd in zip((1, 2, 3), (3101, 3102, 3103)):
+            assert jl.cells(u) == [("E3-A", sd), ("E3-X", sd)], jl.cells(u)
+        others = {str(v["out"]) for k, v in jl.VARIANTS.items() if k != "e3"}
+        assert str(jl.OUT) not in others, "e3 writes its own folder"
+        others_t = {str(v["timing"]) for k, v in jl.VARIANTS.items() if k != "e3"}
+        assert str(jl.TIMING_FILE) not in others_t, "e3 times into its own file"
+        assert refused(lambda: jl.job_body(1, HEAD)), "no E3 job on the draft"
+        assert refused(lambda: with_prereg(FROZEN, lambda: jl.job_body(1, HEAD))), \
+            "no E3 job even when frozen until per-arm T is wired"
+        assert jl.timing_cells() == [("E3-A", 974), ("E3-X", 974)]
+        body = jl.timing_body(HEAD)
+        ast.parse(body)
+        assert "974" in body and "3101" not in body
+        jl.TIMING_CELLS = (("E3-X", 3101),)
+        assert refused(lambda: jl.timing_cells()), "mutant: timing on race seed 3101 taken"
+    finally:
         jl.set_variant("j24")
 
 
