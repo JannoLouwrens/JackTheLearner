@@ -5928,3 +5928,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - E3 in `j24_chain` + `--variant e3` `b000aeeb`: test_e3_chain ALL PASS — cut twice (192/384) == unbroken for E3-A with the teacher leaving at 300 across the carry (clock t 576 both) and for E3-X (ring n 577, sum 6480.83 both); planted restarted clock and zeroed ring both caught. test_j24_launch ALL PASS (ratchets updated by name: e3 cap 2, e3 born after the venue snapshot).
 - `e3` jobs refuse outright until per-arm T is wired (E3-A 350k vs X 300k); timing (seed 974) waits for a seat.
 - Served: 4 (a cut run is provably the same run, and the checks were seen firing on planted faults before any seed), 7 (the teacher-leaves test survives the chain's cuts).
+
+## 2026-12-15 22:45Z · JACK · J55 tend (waiting); Next-up 1 E3 — per-arm T wired
+- Tend (`kernels status`): k1b units 1–4 + r3 unit 1 all RUNNING; nothing home; seats 5/5.
+- Found: the draft's 300k + 50k E3-A cell (350k) would be refused by `chunk_rule` (T % 20k ≠ 0) — inside the kernel, after the seat is paid. Draft tail → 60k (smallest whole ≥ 50k), dated note in the prereg; bars unchanged.
+- `f206ae5c`: `kernel_T` passes {E3-A 360k, E3-X 300k} into the e3 kernel, refuses non-whole per-arm T before submit; `run_parallel` refuses a T dict missing an arm before any cell. Draft job refuses, FROZEN builds. test_j24_launch ALL PASS (both venvs; mutants 350k + missing arm caught; other CPU bodies byte-equal).
+- Left for E3: timing cell (seed 974) on a free seat, price, freeze (12-16 sitting).
+- Served: 4 (a cell that would have died silently on Kaggle caught on the box, by a test that fires), 7 (the teacher-leaves tail can now actually run).
