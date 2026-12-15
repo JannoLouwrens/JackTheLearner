@@ -57,3 +57,25 @@ If the first life is cut at 8.2 h, it is read as cut, and 4104 is NOT launched (
 Late collapse (B's appears past 500k); "reliably" (two seeds). Not comparable to E2-B number for
 number: E2-B ran on `name`, A runs on `namebits` — the eye fix moved between them. J53's arm NB
 (B on `namebits`) is the like-for-like B number when it lands.
+
+## READ — 2026-12-15 03:50Z (JACK, J54 step 3; `a_pilot_read --pilot e2` once → `/data/jack-logs/brain_a/a_pilot_e2/read/read.json`)
+
+| life | late meals a life | late lives | steps |
+|---|---|---|---|
+| s4103 (A2-off, `e2nb`) | **0.93** | 41 of 89 | 300,000, whole, rc 0 (Kaggle T4, 3.77 h) |
+| s4104 | **1.49** | 37 of 88 | 300,000, whole, rc 0 (3.83 h) |
+| twin s4103 lr 0 | 1.42 | 38 of 82 | 300,000, whole, rc 0 (3.85 h) |
+| beside: E2-B (B, `name`) s3101–3103 | 0.69 / 0.57 / 1.30 | — | — |
+| beside: E2-B eye-zeroed twin | 5.84 / 9.55 / 12.20 | — | — |
+| beside: A on `bins16` s4101 | 8.0 (its lr-0 twin 1.26) | — | — |
+
+- **Branch printed by the frozen reader (ruling 182): VOID** — "the twin eats like the
+  learner" (twin 1.42 ≥ s4103 0.93). Neither seed eats late by the margin (needs ≥ 2.84 and
+  ≥ 2.42 against this twin; best 1.49).
+- **What the numbers show, said beside the verdict, not instead of it:** the twin sits at
+  the lr-0 floor this reader saw on `bins16` (1.26), so "the world leaks reward" has no
+  evidence here. The VOID clause also fires whenever the learner fails, which overlaps
+  the "A falls" branch. Sent to the Director as a QUESTION; this read is not re-run.
+- Taken plainly: brain A, learning, ate no more late in life than its frozen-weights twin
+  on the namebits eye at 300k. On `bins16` the same brain and preset ate 8.0. Swapping
+  the eye alone took A from eating to the floor, as it did for B on `name`.
