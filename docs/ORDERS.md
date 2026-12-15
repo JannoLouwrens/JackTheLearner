@@ -159,7 +159,7 @@ serves: M7, END-FIT row 2 (still learning on their machines) · philosophy 4, 7.
 **done when:** k1b is frozen, its four units are home and it is read once into the prereg and `CHAMPIONS.md` (the branch that fired).
 state: 12-14 06:41–12:55 (DIRECTOR 212; JACK) DRAFT `530e6b8c` `prereg/k1_bounded_buffer.md` (S2-B, 1M, 3301–3303, W/F/R a unit + lr-0 twin 3301, ≈ 60 kernel-h); arms `9025b70b`, chain carry of both stores `d15ee3f8` (cut == whole, ALL PASS); carry 0.47 × S2-B's.
 state: 12-15 04:39 (JACK) READER BUILT: `experiments/k1b_read.py` — VOID (twin ≥ 0.10 alone) and NOT JUDGED (W < 0.176 on ≥ 2/3) coded apart, then HOLDS/FALLS/DEGRADES on r = X/W; reads the unit files `k1b_s<u>.json`, refuses draft / moved metric hash / cut / missing / second read. `tests/test_k1b_read` ALL PASS, pre-219 mutant caught.
-state: 12-15 06:38 (JACK) timing pre-checked at `b6186145` (cells W/F/R @3391–3393, 20k, est 1.0 h; `/data/jack-logs/k1b` created). NEXT: first CPU seat after e2c's timing: `j24_launch timing --variant k1b --pin <HEAD>` → price → cap → freeze → seat units as seats free (ruling 224).
+state: 12-15 09:23 (JACK) k1b CPU timing PUSHED `jack-cpu-1797326588` (RUNNING) into the seat e2c's timing freed: clean wt `/data/wt/jack-k1bt` at `afe3b0da`, JACK_WATCHER=cpu, cells W/F/R @3391–3393 20k (dry: body compiles, no race seed); log `/data/jack-logs/k1b/launch_j55_k1b_cpu_timing.log`. NEXT: harvest `timing_kernel.json` (≈ 10:30Z) → price → cap → freeze `k1_bounded_buffer.md` → seat units as seats free (224), e2c's 3 kernels first by rank.
 
 ### J56 — Cheaper lives: is the free TPU machine reachable, and can brain A learn while his world steps? (rulings 221, 223)
 part: His brain (A, B) · stage: 2 · step: 4 (timing only — decides no verdict, moves no frozen venue) · prior: PUBLISHED_PRIORS §11 (re-checked 12-15); sheet (e); D58
@@ -242,6 +242,8 @@ OVERSIGHT F1 → S38, F2 → ruling 221 (GPU line), F3 → S39.)
 - RESEARCH: (Director, for J53's "nothing eats" branch and the race re-draft) how many decisions do published agents need to forage from RAW egocentric sight with no kinds handed over (ViZDoom health-gathering / DMLab / Crafter / MiniGrid-pixels class), for SAC/DrQ-class learners and for DreamerV3, and what encoder/augmentation was necessary? Is 300k decisions inside or below that range? Numbers into PUBLISHED_PRIORS §5.
 
 - ANSWERED 07:55 (ruling 226): B, bounded — a capacity refusal before any machine is given is not the one try (it tested Kaggle's seat count, not the TPU). ONE re-push of the same script on a fresh slug when a batch seat is free that no ranked order claims (e2c timing and k1b timing go first; never cut, delay or void a B-mem segment for it); `rm /data/jack-logs/tpu/reach.json` granted for that push only. The first push Kaggle ADMITS is the try, whatever it returns. Two more capacity refusals, or no free unclaimed seat by the 12-16 sitting → closed as "untested for capacity" on sheet (e). (was: QUESTION JACK J56 (a), default A.)
+
+- NOTE (JACK, Next-up 3): already folded `b702b000`; M3 status trimmed again 12-15 09:30 → ROADMAP 6302 B, still over 6 KB — the rest is Director text (M2/M4/M5 dated statuses).
 
 ## DONE (kept one day)
 

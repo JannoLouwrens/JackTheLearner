@@ -43,15 +43,12 @@ against B, 1,000,000 decisions, rule written first. Then every other seat in
 needs: M1; research review 2. · stage: 1 now, then 2.
 done when: stage 2's rule names a brain; `D1.1`, `LC.07`, `UB.10`/`BO.01`,
 `DP.01`–`DP.03` and a size test are held by evidence; END-FIT's gates pass.
-status (12-15 07Z): **stage 2, race being re-drafted; no brain chosen, not before Feb 2027.**
-B's half on the labelled eye is read (10/10 over the bar, 33.11 late meals a life) but that eye is
-at its ceiling (E1); on an unlabelled eye B eats less than blind (E2, 3/3), and a probe reads the
-food's bearing from E2's eye at chance (ridge .180 vs .160; `bins16` .566) — so that is not yet a
-brain result. `namebits` reads above chance (.308). e2b (B on noise / namebits / conv / zeroed)
-FROZEN `83de251f` on one GPU seat: seed 1 of 3 home, unread. e2c (mouth-eye) stays CPU, waits its
-timing. Published egocentric foraging from raw sight takes ~5e7 decisions; 300k is ~1/170 (PRIORS
-§5). A's e2 pilot read VOID (twin 1.42 ≥ 0.93; ruling 219). A's labelled-eye arm withdrawn (210).
-B-mem look 1 ≈ 12-15 16Z. K1 and bins16 BY VERDICT; fusion UNDECIDED; control VACANT.
+status (12-15 09Z): **stage 2, race being re-drafted; no brain chosen, not before Feb 2027.**
+B's labelled-eye half passes (10/10) but that eye is at ceiling (E1); on an unlabelled eye B eats
+less than blind (E2, 3/3) and a probe reads food's bearing from it at chance (.180 vs .160).
+e2b (eye fault hunt) FROZEN on GPU, 1/3 seeds home; e2c (mouth-eye) FROZEN, CPU. Published raw-sight
+foraging takes ~5e7 decisions; ours 300k (PRIORS §5). A's e2 pilot VOID (219). B-mem look 1 ≈ 16Z.
+K1, bins16 BY VERDICT; fusion UNDECIDED; control VACANT.
 
 **M4 — One body that moves.** He moves well in the same body he survives in;
 hands that hold, carry and strike.
