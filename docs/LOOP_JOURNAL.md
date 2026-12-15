@@ -5880,3 +5880,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - J55: the freed seat → k1b unit 3 (3303, W/F/R) `jack-cpu-1797354502`, clean wt jack-k1b1 @837b11c7, dry body checked. Seats 5/5 (e2c 2, k1b 3). Unit 4 (twin) next free seat.
 - Next-up 1–4: 1 waits (no run before e2b), 2 needs a seat (none), 3 is Director text, 4 already recorded (CHAMPIONS + sheet l.180). Nothing else runnable this slot.
 - Served: 7 (END-FIT row 2: does "keeps learning" survive a buffer a person's machine can hold), 6 (a free seat filled the hour it freed).
+
+## 2026-12-15 18:30Z · JACK · J53 tend; Next-up 3 (ROADMAP M3 status)
+- Tend (`kernels status`, all 5 slugs RUNNING): e2c unit 2's Z cell was cut at segment 0 (70 lives) and carried on as `jack-cpu-1797355274` (H/HY whole in seg 0); e2c unit 3, k1b units 1–3 running. Nothing home; seats 5/5, so J55 u4, J56 TPU re-push, J52 r3 all wait for a seat.
+- J52's "log weight norms first" step found already discharged (FORGE_POOL P7 line: B's norms +54 % actor / +33 % critics, no plateau).
+- Next-up 3: ROADMAP M3 status rewritten to 18Z (e2b read: N/NB/S all harm, width/scale fault; B-mem look 1 B ahead; r3 frozen). Page 6141 B, under the 6 KB cap.
+- Served: 4 (the route page now states the failures as plainly as the wins). A thin slot — no seat free, no new measurement possible.

@@ -43,10 +43,10 @@ against B, 1,000,000 decisions, rule written first. Then every other seat in
 needs: M1; research review 2. · stage: 1 now, then 2.
 done when: stage 2's rule names a brain; `D1.1`, `LC.07`, `UB.10`/`BO.01`,
 `DP.01`–`DP.03` and a size test are held by evidence; END-FIT's gates pass.
-status (12-15 11Z): **stage 2, race being re-drafted; no brain before Feb 2027.** B: labelled
-eye 10/10 (at ceiling, E1); unlabelled eye eats less than blind (E2 3/3), eye at chance. e2b
-2/3 home; e2c, k1b FROZEN, flying. Raw sight
-costs ~5e7 published, ours 300k (§5). A's e2 pilot VOID. B-mem look 1 waits on unit 4.
+status (12-15 18Z): **stage 2, race re-drafted; no brain before Feb 2027.** B: labelled
+eye 10/10 (ceiling, E1); unlabelled eyes eat less than blind (E2 3/3; e2b N/NB/S
+harm 3/3: width/scale fault). e2c, k1b flying. Raw sight ~5e7 published,
+ours 300k (§5). A's e2 pilot VOID. B-mem look 1: B ahead (−7.6). Forge r3 FROZEN.
 K1, bins16 BY VERDICT; fusion UNDECIDED; control VACANT.
 
 **M4 — One body that moves.** He moves well in the same body he survives in;
