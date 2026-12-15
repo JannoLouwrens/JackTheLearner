@@ -5634,3 +5634,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Dry-built at HEAD without submitting: e2b/e2c/k1b timing bodies, timing seeds only, own timing files absent, e2b 2.5 h/6 h; meter files are not code dirt for the submit guard.
 - Committed the waiters' meter writes (cpu/gpu budget, submissions).
 - Served: 5 only marginally (the 09Z seat starts without a build). It did not move the creature — every runnable order waits on a seat; nothing else in JACK or Next-up is open without one. Finding for the Director: one hour of a worker bought a rehearsal.
+
+## 2026-12-15 00:40 · JACK · J53: still no seat; asked whether W50's expiring GPU hours should price e2b's slow arm
+- Seats unchanged since 00:15: 5/5 Kaggle CPU (B-mem), 2/2 GPU (J54 twin waiter 500453 at 5 h, 4104 waiter 638243 at 44 min). Nothing to harvest.
+- Measured from `gpu_budget.json`: W50 charged 5.46 T4-h + ≈ 7.6 in flight → ≈ 17 free T4-h expire Fri, while e2b's binding arm S (conv eye, 3.95 dec/s on CPU ≈ 27 h a cell) waits for a CPU seat at ≈ 09Z.
+- Found `j24_launch.timing` hard-wired to `kaggle-cpu` and `pilot_b`'s pin path forcing JAX_PLATFORMS=cpu → a GPU price needs a build. Filed QUESTION (JACK, J53) in INBOX, default A (no change: CPU at 09Z, freed GPU seat → J50 smoke).
+- Served: 6 (free compute that expires), 3 weakly. It did not move the creature — second idle slot in a row; the finding stands: seats, not work, are the bottleneck until ≈ 09Z.
