@@ -3430,17 +3430,17 @@
         "T0.25": 9.77,
         "T0.27": 3.42,
         "T0.34": 30.9,
-        "detached:chain_s2m_1_r208.log": 111.97,
-        "detached:chain_s2m_2_r208.log": 111.06,
-        "detached:chain_s2m_3_r208.log": 108.67,
-        "detached:chain_s2m_4_r208.log": 110.15,
-        "detached:chain_s2m_5_r208.log": 109.96,
+        "detached:chain_s2m_1_r208.log": 122.58,
+        "detached:chain_s2m_2_r208.log": 121.65,
+        "detached:chain_s2m_3_r208.log": 119.31,
+        "detached:chain_s2m_4_r208.log": 120.71,
+        "detached:chain_s2m_5_r208.log": 119.86,
         "detached:launch_j50_smoke.log": 209.0,
         "detached:launch_j53_gpu_timing.log": 4.88,
         "detached:launch_j54_pilot_e2_s4103_lr0.log": 563.19,
-        "detached:launch_j54_pilot_e2_s4104.log": 96.79
+        "detached:launch_j54_pilot_e2_s4104.log": 106.07
       },
-      "used_s": 1583.69
+      "used_s": 1645.27
     }
   },
   "last_child_s": {
