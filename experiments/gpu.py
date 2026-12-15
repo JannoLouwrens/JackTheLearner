@@ -1562,18 +1562,21 @@ def no_failover() -> bool:
     return os.environ.get("JACK_NO_FAILOVER", "").strip() == "1"
 
 
-def submit(script: Path, prefer: str = "colab", est_hours: float = 0.1,
+def submit(script: Path, prefer: str = "kaggle", est_hours: float = 0.1,
            gpu: str = "T4", timeout_s: int = 900,
            fetch: Optional[list[str]] = None,
            budget: Optional["Budget"] = None,
            journal: Optional[Path] = None,
            kernel_sources: Optional[list[str]] = None,
-           fetch_only: bool = False) -> JobResult:
-    """Run a job on whichever backend can take it. The job does not know which.
+           fetch_only: bool = False, allow_colab: bool = False) -> JobResult:
+    """Run a job on Kaggle; the job does not know where it landed.
 
-    Order: try `prefer`, fall back to the other. Kaggle is checked against its
-    weekly budget first — the 30 free hours are the scarce resource, so short
-    jobs belong on Colab and Kaggle is spent on work that needs the session length.
+    KAGGLE ONLY BY DEFAULT (ruling 222, S39): Colab's FAQ forbids free runtimes
+    driven without the notebook UI, so a Kaggle refusal — capacity ("Maximum
+    batch GPU session count") or budget — comes back as a refusal by name, and
+    `prefer="colab"` lands on Kaggle. Colab is tried only under an explicit
+    `allow_colab=True`, which no order grants today; then the old order holds
+    (`prefer` first, the other second; Kaggle checked against its weekly budget).
 
     `budget` exists so a test can exercise this routing without writing to the
     real accounting file. A function that hard-codes the path to the record it
@@ -1602,6 +1605,10 @@ def submit(script: Path, prefer: str = "colab", est_hours: float = 0.1,
         # free one, and returning a DIFFERENT run's numbers if it succeeded.
         # Colab burned 0.99 h on exactly this shape of waste on 2026-08-11.
         order = ["kaggle"]
+    if not allow_colab:
+        if prefer == "colab":
+            attempts.append("colab: not tried — ruling 222 (allow_colab not granted)")
+        order = [b for b in order if b != "colab"]
     if no_failover():
         # S31 (3), ruling 190: a seat frozen to one venue (a_pilot_s2.md's
         # "Kaggle T4") was nearly filled by Colab; the waiter says so and we

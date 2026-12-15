@@ -6,7 +6,7 @@ so the test fails if `ready()` stops reading STAGE3_HOLD. Every held id must be
 a registered spec (a typo would hold nothing, silently).
 """
 from experiments.protocol import Status
-from experiments.registry import BY_ID, STAGE3_HOLD, ready
+from experiments.registry import BY_ID, COLAB_HOLD, STAGE3_HOLD, ready
 
 
 class _AllOpen:
@@ -18,14 +18,15 @@ class _AllOpen:
 
 
 def test_hold_ids_registered():
-    assert STAGE3_HOLD and STAGE3_HOLD <= set(BY_ID), STAGE3_HOLD - set(BY_ID)
+    for hold in (STAGE3_HOLD, COLAB_HOLD):   # COLAB_HOLD: ruling 222, S39
+        assert hold and hold <= set(BY_ID), hold - set(BY_ID)
 
 
 def test_ready_skips_hold_and_mutant_does_not():
-    held = {s.id for s in ready(_AllOpen())} & STAGE3_HOLD
+    held = {s.id for s in ready(_AllOpen())} & (STAGE3_HOLD | COLAB_HOLD)
     assert not held, held
     mutant = {s.id for s in ready(_AllOpen(), hold=frozenset())}
-    assert STAGE3_HOLD <= mutant  # the control: without the hold they ARE ready
+    assert STAGE3_HOLD | COLAB_HOLD <= mutant  # the control: without the hold they ARE ready
 
 
 if __name__ == "__main__":

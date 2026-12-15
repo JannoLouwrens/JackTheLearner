@@ -5173,9 +5173,11 @@ def cmd_blocked(ledger: Ledger) -> int:
     """
     _check_ranker(ledger)
     _check_blocked_holds()
-    from .registry import STAGE3_HOLD
+    from .registry import COLAB_HOLD, STAGE3_HOLD
     print(f"STAGE-3 HOLD (ruling 213; runnable, not offered by `next`): "
-          f"{' '.join(sorted(STAGE3_HOLD))}\n")
+          f"{' '.join(sorted(STAGE3_HOLD))}")
+    print(f"held: ruling 222 (Colab-only certificates, never re-bought): "
+          f"{' '.join(sorted(COLAB_HOLD))}\n")
     terminal = _terminal_blockers(ledger)
     mentions, frees, groups = _rank_blockers(terminal, ledger)
 

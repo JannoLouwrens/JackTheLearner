@@ -72,7 +72,8 @@ def through_submit(seq, timeout_s, artifacts=None):
         journal = Path(d) / "subs.jsonl"
         try:
             res = gpu.submit(Path(d) / "job.py", prefer="kaggle", est_hours=0.1,
-                             timeout_s=timeout_s, budget=gpu.Budget(b), journal=journal)
+                             timeout_s=timeout_s, budget=gpu.Budget(b), journal=journal,
+                             allow_colab=True)   # S23's no-failover must hold even where Colab is allowed
         finally:
             gpu.time, gpu._run, gpu.run_on_kaggle, gpu.run_on_colab, gpu.STDOUT_DIR = real
         phases = [json.loads(l)["phase"] for l in journal.read_text().splitlines()]

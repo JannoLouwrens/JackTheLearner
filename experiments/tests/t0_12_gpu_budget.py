@@ -889,14 +889,20 @@ def _probe_cpu_kernel(budget: Budget, journal: Path, prefix: bool = False) -> di
     }
 
 
+def _failover_submit(*a, **k):
+    return gpu.submit(*a, allow_colab=True, **k)
+
+
 def _experiment(seed: int) -> dict:
     with tempfile.TemporaryDirectory() as td:
         path = Path(td) / "budget.json"
         out = _probe(Budget(path), path)
         out.update(_probe_metering(Budget, Path(td)))
-        out.update(_probe_submit(gpu.submit, Budget(Path(td) / "submit.json"),
+        # These probes bill a Colab-then-Kaggle failover; since ruling 222 that
+        # path exists only under allow_colab=True, so they ask for it (S39).
+        out.update(_probe_submit(_failover_submit, Budget(Path(td) / "submit.json"),
                                  Path(td) / "submit_receipts.jsonl"))
-        out.update(_probe_receipt(gpu.submit, Budget, Path(td) / "receipt"))
+        out.update(_probe_receipt(_failover_submit, Budget, Path(td) / "receipt"))
         out.update(_probe_reattach())
         out.update(_probe_nosession())
         out.update(_probe_colab_delivery())

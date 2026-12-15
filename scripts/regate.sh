@@ -18,6 +18,9 @@ REPO=/home/opc/jackthelearner
 LOG=/data/jack-logs/regate.log
 LOCK=/tmp/jack-regate.lock          # its own lock; it YIELDS the runner's
 PY=/data/venvs/jackthelearner/bin/python
+# S39: spec tests mkdtemp() without cleanup — ~120 dirs/day had piled 165 MB on /;
+# on /data, tmp_reaper.sh reaps them after two idle days.
+export TMPDIR=/data/tmp
 
 mkdir -p "$(dirname "$LOG")"
 say() { echo "$(date -Iseconds) $*" >> "$LOG"; }

@@ -1156,9 +1156,14 @@ STAGE3_HOLD: frozenset = frozenset(
     "T2.16 T2.17 T2.18 T3.02 T3.04 T3.05 T4.04 T5.01 T5.07".split())
 
 
+#: Held by ruling 222 (S39): their certificates need Colab, which `gpu.submit`
+#: no longer reaches by default. PASS rows kept as history; never re-bought.
+COLAB_HOLD: frozenset = frozenset({"T0.09", "T0.11"})
+
+
 def ready(ledger, hold=None) -> list[Spec]:
-    """Specs whose dependencies all pass, minus the stage-3 hold."""
+    """Specs whose dependencies all pass, minus the stage-3 and Colab holds."""
     from .protocol import Status
-    hold = STAGE3_HOLD if hold is None else hold
+    hold = STAGE3_HOLD | COLAB_HOLD if hold is None else hold
     return [s for s in LADDER if s.id not in hold
             and ledger.status(s.id) is not Status.PASS and not ledger.blocked_by(s)]
