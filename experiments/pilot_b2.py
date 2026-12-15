@@ -704,6 +704,12 @@ PILOT_E2CM_ARMS = {"E2CM-Z": {**PILOT_E2NB_ARMS["E2NB-B"], "blind": True},
                    "E2CM-H": {**PILOT_E2NB_ARMS["E2NB-B"], "mouth_eye": "H"},
                    "E2CM-HY": {**PILOT_E2NB_ARMS["E2NB-B"], "mouth_eye": "HY"}}
 
+# E3 (prereg e3_teacher_labels.md, DRAFT, ruling 227): e2c's E2CM-H actor byte-for-byte; the
+# CRITIC also sees bins16 kind labels (A: this decision's; X: a deranged ring's), the actor
+# never does (experiments/teacher_labels.py). SEPARATE dict; every dict above byte-identical.
+PILOT_E3_ARMS = {"E3-A": {**PILOT_E2CM_ARMS["E2CM-H"], "teacher": "A", "critic": "teacher"},
+                 "E3-X": {**PILOT_E2CM_ARMS["E2CM-H"], "teacher": "X", "critic": "teacher"}}
+
 # J55 (prereg/k1_bounded_buffer.md, DRAFT): S2-B + K1 exactly, ONE thing varied —
 # the replay memory. W = whole life (S2-B's own buffer, no key); F = 100k FIFO;
 # R = 100k FIFO + 200k Algorithm-R reservoir (reservoir_buffer.py, 50/50 batches);
@@ -805,7 +811,7 @@ def arm_cfg(arm: str) -> dict:
     for d in (PILOT_ARMS, E2C_ARMS, E2C_AUTO_ARMS, J17_ARMS, J17_HUNT_ARMS, J24_ARMS,
               J24K1_ARMS, PILOT_B20_ARMS, PILOT_MF_ARMS, PILOT_ER_ARMS,
               PILOT_S2_ARMS, PILOT_R2_ARMS, PILOT_R3_ARMS, PILOT_R3S_ARMS, PILOT_E2_ARMS, PILOT_E2NB_ARMS,
-              PILOT_E2B_ARMS, PILOT_K1B_ARMS, PILOT_E2CM_ARMS):
+              PILOT_E2B_ARMS, PILOT_K1B_ARMS, PILOT_E2CM_ARMS, PILOT_E3_ARMS):
         if arm in d:
             return d[arm]
     raise KeyError(arm)
@@ -839,6 +845,12 @@ def pilot_world(arm: str, food_floor_only: bool, eye_frame: str = "world",
         if c.get("eye_noise"):
             from experiments.blind_eye import NoiseEye       # J53 e2b arm N only
             return NoiseEye(env, seed)
+        if c.get("teacher"):                                 # E3 arms A / X only
+            from experiments.mouth_eye import MouthEye
+            from experiments.teacher_labels import TeacherLabels
+            if c["teacher"] not in ("A", "X") or c.get("mouth_eye") != "H":
+                raise ValueError(f"teacher {c['teacher']!r} needs mouth_eye='H'")
+            return TeacherLabels(MouthEye(env, seed), seed, permuted=c["teacher"] == "X")
         if c.get("mouth_eye"):                               # J53 e2c arms H / HY only
             from experiments.mouth_eye import MouthEye, YokedMouthEye
             if c["mouth_eye"] not in ("H", "HY"):
@@ -890,6 +902,8 @@ def run_pilot_cell(arm: str, seed: int, food_floor_only: bool,
             rec["eye_noise"] = True
         if c.get("mouth_eye"):           # J53 e2c arms H / HY only; other records unchanged
             rec["mouth_eye"] = c["mouth_eye"]
+        if c.get("teacher"):             # E3 arms A / X only; other records unchanged
+            rec["teacher"] = c["teacher"]
         if c.get("shuffled"):            # J22 / J24 only; other records unchanged
             rec["shuffled"] = True if c["shuffled"] is True else c["shuffled"]
         if "paint" in c:                 # J24 only

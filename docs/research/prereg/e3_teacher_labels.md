@@ -26,6 +26,16 @@ any arm has run.**
 - Ruling 227's sequence: (1) this text; (2) build E3-A / E3-X + planted test (box < 15 CPU-min);
   (3) ONE timing cell on a seat no ranked order claims; (4) do NOT freeze or seat seeds — the
   12-16 sitting places E3 beside the race-eye and trunk questions.
+- **(2) BUILT 12-15 21:30 (JACK):** `experiments/teacher_labels.py` (`TeacherLabels` appends the
+  80 `bins16` kind numbers of the SAME decision, rebuilt from the namebits eye's own ray cast;
+  E3-X a 10k ring read through a fixed-seed derangement; `LabelBlindActor` = sbx's actor on
+  obs[:-80]; critic sbx's default on all of it), arms `pilot_b2.PILOT_E3_ARMS`, `critic="teacher"`
+  in `pilot_b.make_b`. `tests/test_e3_teacher_labels.py` ALL PASS: labels == a separate
+  kind-painted bins16 world's vision on 302/302 decisions incl. a forced new life (planted
+  one-ahead shift differs); actor part == E2CM-H obs byte-for-byte; E3-X 0 rows equal to now's,
+  0 alien rows; blind actor unmoved by label noise, plain actor moved (planted). Smoke 1,200
+  decisions both arms train end to end. NOT yet: the ring in a chain carry (`j24_chain`), a
+  `j24_launch --variant e3`, the timing cell (3).
 
 ## The question
 
