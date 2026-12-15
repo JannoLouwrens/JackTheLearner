@@ -150,6 +150,7 @@ the first claim on A's GPU hours. A round opening any A line is a sitting's act.
 
 - **P2** — the K1 wipe fired at the first death at or after each 50k mark, never inside a life. r2 rung S mean 0.335 vs B+K1 0.239 (5 seeds, 300k; read1.txt). Candidate for rung M: 1M, 10 seeds.
 - **P6** — K1's resets with ent_coef fixed at 0.1 instead of `auto` (α only). r2 rung S mean 0.330 vs 0.239. Candidate for rung M: 1M, 10 seeds.
+- **P7** — AdamW weight decay 1e-2 on actor and critics, NO wipes (PUBLISHED_PRIORS §34; arXiv 2612.17786; Lyle 2024); rung S only (Director 12-15). **Does base B need it? Measured 12-15 (box, 1 seed, decides nothing):** base B (R3-BK1 minus resets, seed 1461, `experiments/forge/weight_norms.py`, rows `/data/jack-logs/forge/wnorm/s1461_b2.json.rows.jsonl`) — dense-kernel L2 norm, actor 22.98 → 35.41 (+54 %) and critics 31.97 → 42.38 (+33 %; all params 45.2 → 62.8) from 5k to 36k decisions, rising ~0.8 per 3k with NO plateau; α 1.0 → 0.11. B's norms DO grow, so decay has something to act on. K1's 50k reset was not reached (box too slow) — not measured.
 - Not entered: P0 (0.079, below base), C5 (0.255, the control, not top third). K1 holds the seat until a rung-M round says otherwise; no round opened by this entry.
 
 ## What the forge would run first (a suggestion; the Director ranks)

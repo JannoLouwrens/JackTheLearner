@@ -182,6 +182,7 @@ branches: both climb → K1 loses the seat to the better by the frozen rule; sta
 serves: M3 (his learning rule, by race) · philosophy 3, 5.
 **done when:** round 3 is frozen and its first units are seated.
 state: 12-15 06:41 (DIRECTOR) no forge commit moved this order since 12-09 (draft `276e1876`). P7's value is in hand (1e-2, §34) → P7 joins rung S of r3. FIRST forge slot: box < 15 CPU-min — log weight norms of base B against K1 over one short life (RESEARCH: if B's norms do not grow, decay has nothing to fix; write the number in the pool entry). Then build arms → launcher variant → `r3_read` → freeze. If two forge slots pass with no commit on this order, write in INBOX what stops it.
+state: 12-15 12:50 (JACK, seats 5/5 so one item down) weight-norm item DONE: base B (R3-BK1 minus resets, s1461, box) dense-kernel norms grow with no plateau, actor 22.98 → 35.41, critics 31.97 → 42.38 over 5k–36k decisions (α 1.0 → 0.11) → decay has something to act on; written as P7 in `FORGE_POOL.md`. K1 past its 50k reset NOT measured (box ≈ 24 dec/CPU-s). Probe `experiments/forge/weight_norms.py`. NEXT (forge): build P7's arm (optax adamw 1e-2) + zero-gradient shrink test → `r3_read` → freeze.
 
 **Lane `lab`**: sleep bet 3 `grow` (nights that lengthen with age) read
 ALIVE, its reversed twin fails 5/5 — entered beside bet 2 as a stage-3

@@ -63,7 +63,10 @@ def main(argv=None):
                 rows.append({"t": int(n), "actor": _norms(p.actor_state.params),
                              "critic": _norms(p.qf_state.params),
                              "critic_target": _norms(p.qf_state.target_params),
-                             "alpha": alpha, "wall": round(time.time() - t0, 1)})
+                             "alpha": alpha, "wall": round(time.time() - t0, 1),
+                             "cpu": round(time.process_time() - c0, 1)})
+                with open(a.out + ".rows.jsonl", "a") as f:   # survives a cut run
+                    f.write(json.dumps(rows[-1]) + "\n")
             return True
 
     real_make_b = pb.make_b
@@ -84,7 +87,7 @@ def main(argv=None):
     pb2.PILOT_R3_ARMS["R3-BK1-noreset"] = {k: v for k, v in pb2.PILOT_R3_ARMS[arm].items()
                                            if k != "param_resets"}
     # arm_cfg searches a fixed tuple of dicts; register the probe arm in r3's.
-    t0 = time.time()
+    t0, c0 = time.time(), time.process_time()
     rec = pb2.run_pilot_cell(arm if a.k1 else "R3-BK1-noreset", a.seed, food_floor_only=True, T=a.T,
                              eye_frame="body", motor_frame="body", native_substep=True)
     out = {"probe": "J52 weight norms, " + ("K1 (R3-BK1 as is)" if a.k1 else
