@@ -5705,3 +5705,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - `experiments/k1b_read.py`: forge ruler `sustained_rate(lives, 1M, 0.5)` at r2's frozen hash; VOID (lr-0 twin ≥ 0.10, never vs W) and NOT JUDGED (K1-W < 0.176 on ≥ 2/3) as separate gates, evaluated before any arm; then HOLDS (r ≥ 0.80 on ≥ 2/3) / FALLS (r < 0.50 on ≥ 2/3) / DEGRADES, W = 0 handled per the prereg. Crash/error scores 0; a cut or missing cell refuses (re-run from carry, never read short).
 - `tests/test_k1b_read` ALL PASS: boundaries 0.80/0.50/0.176/0.10, both gates both ways and together, the pre-219 "twin vs W" mutant caught, read-once, draft refused (the real prereg refuses today).
 - Served: 4 (the test that will judge bounded memory is fixed and checked before any seed runs). Did not move the creature itself.
+
+## 2026-12-15 05:10 · JACK · J48/J53 tended; idle W50 GPU seat put to the Director for e2c
+- e2b s3101 `jack-ladder-1797305215` Kaggle RUNNING (~1 h 45 m), watcher 782938 alive. One W50 GPU seat idle.
+- B-mem: 5 new segment records 04:33–04:57, all rc 0 cut+resumable: units 1–3 at 819–912k (seg 3), 4–5 at 644–691k (seg 2). Re-derived ETAs: unit 2 home ≈ 08:30Z (first free CPU seat → e2c timing), look 1 (units 1–4) ≈ 16Z, not 21Z.
+- Checked `stage2_read --bmem-half` for e2b's reader fault (read-once burned on an empty family): it refuses missing / not-whole cells before writing. No fault.
+- INBOX QUESTION: e2c on the idle GPU seat under ruling 217's shape (default B: CPU as drafted). Audited the 04:25 reason for not asking ("CPU finishes about as soon"): CPU seats are the bottleneck (k1b ≈ 60, forge ≈ 310 kernel-h queued behind them), so moving e2c's ≈ 32 kernel-h onto expiring GPU hours frees them.
+- Served: 6 (free GPU hours that expire Friday) and 5 (shortening the queue his next runs wait in). Did not move the creature itself — every run of his is in flight or waiting on a seat.
