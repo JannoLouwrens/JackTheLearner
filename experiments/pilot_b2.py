@@ -707,7 +707,11 @@ PILOT_E2CM_ARMS = {"E2CM-Z": {**PILOT_E2NB_ARMS["E2NB-B"], "blind": True},
 # E3 (prereg e3_teacher_labels.md, DRAFT, ruling 227): e2c's E2CM-H actor byte-for-byte; the
 # CRITIC also sees bins16 kind labels (A: this decision's; X: a deranged ring's), the actor
 # never does (experiments/teacher_labels.py). SEPARATE dict; every dict above byte-identical.
-PILOT_E3_ARMS = {"E3-A": {**PILOT_E2CM_ARMS["E2CM-H"], "teacher": "A", "critic": "teacher"},
+# E3-A's tail (draft "The teacher leaves"): labels emitted as zeros from decision 300k on; the
+# cell runs T = 300k + 50k (E3_TAIL), set by the launcher. E3-X has no tail.
+E3_LEAVES_AT, E3_TAIL = 300_000, 50_000
+PILOT_E3_ARMS = {"E3-A": {**PILOT_E2CM_ARMS["E2CM-H"], "teacher": "A", "critic": "teacher",
+                          "teacher_leaves_at": E3_LEAVES_AT},
                  "E3-X": {**PILOT_E2CM_ARMS["E2CM-H"], "teacher": "X", "critic": "teacher"}}
 
 # J55 (prereg/k1_bounded_buffer.md, DRAFT): S2-B + K1 exactly, ONE thing varied —
@@ -850,7 +854,8 @@ def pilot_world(arm: str, food_floor_only: bool, eye_frame: str = "world",
             from experiments.teacher_labels import TeacherLabels
             if c["teacher"] not in ("A", "X") or c.get("mouth_eye") != "H":
                 raise ValueError(f"teacher {c['teacher']!r} needs mouth_eye='H'")
-            return TeacherLabels(MouthEye(env, seed), seed, permuted=c["teacher"] == "X")
+            return TeacherLabels(MouthEye(env, seed), seed, permuted=c["teacher"] == "X",
+                                 leaves_at=c.get("teacher_leaves_at"))
         if c.get("mouth_eye"):                               # J53 e2c arms H / HY only
             from experiments.mouth_eye import MouthEye, YokedMouthEye
             if c["mouth_eye"] not in ("H", "HY"):
@@ -904,6 +909,8 @@ def run_pilot_cell(arm: str, seed: int, food_floor_only: bool,
             rec["mouth_eye"] = c["mouth_eye"]
         if c.get("teacher"):             # E3 arms A / X only; other records unchanged
             rec["teacher"] = c["teacher"]
+            if c.get("teacher_leaves_at") is not None:
+                rec["teacher_leaves_at"] = c["teacher_leaves_at"]
         if c.get("shuffled"):            # J22 / J24 only; other records unchanged
             rec["shuffled"] = True if c["shuffled"] is True else c["shuffled"]
         if "paint" in c:                 # J24 only

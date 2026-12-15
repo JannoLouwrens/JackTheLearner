@@ -75,6 +75,10 @@ All arms: S2-B exactly as e2c's arms (K1, ruling 185's settings, `ent_coef="auto
 At 300k, each E3-A life continues 50k decisions with the critic's label channels ZEROED (the
 critic keeps its weights and keeps learning; the actor unchanged). This is what "still learning
 on a person's machine with no labels" looks like.
+Built (12-15 21:50): the 80 label numbers are emitted as RAW zeros before VecNormalize (which keeps
+its stats and keeps updating) from the 300,000th decision, counted over decisions across lives
+(`TeacherLabels(leaves_at=)`, `E3_LEAVES_AT`); E3-X has no tail. Where to zero is not said above;
+raw zeros is the literal reading — the sitting may rule post-normalisation zeros instead.
 
 ## Seeds, size
 

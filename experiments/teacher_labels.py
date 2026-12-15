@@ -23,6 +23,11 @@ Differences from the published recipe (stated, not cured):
     each ray hit (bins16, 80 numbers) — the labels E3 asks about, nothing else privileged;
   * the labels pass through the same VecNormalize as the rest of the observation;
   * E3-X's permuted ring is ours (no published control of this shape found).
+  * The teacher leaves (draft §"The teacher leaves"): `leaves_at=N` -> from the N-th
+    decision on (counted over steps, across lives) the 80 label numbers are emitted as raw
+    ZEROS — before VecNormalize, which keeps its running stats and keeps updating (ours: the
+    draft says "zeroed" and does not say where; raw zeros is the literal reading, stated here).
+    The actor is untouched (it never saw them); the critic keeps its weights and keeps learning.
   * Carry: the ring/perm are NOT yet in a chain carry (`j24_chain`) — a cut E3-X cell is not
     yet identical to an uncut one. Needed before a timing cell runs through the chain.
 """
@@ -69,10 +74,13 @@ from experiments.pilot_b import _Wrapper  # noqa: E402  (gym.Wrapper, as MouthEy
 class TeacherLabels(_Wrapper):
     """MouthEye(H) observation + 80 kind-label numbers LAST (critic-only, see module doc)."""
 
-    def __init__(self, env, seed: int = 0, permuted: bool = False, floor_foods=None):
+    def __init__(self, env, seed: int = 0, permuted: bool = False, floor_foods=None,
+                 leaves_at: int | None = None):
         import gymnasium as gym
         super().__init__(env)
         self.permuted = bool(permuted)
+        self.leaves_at = None if leaves_at is None else int(leaves_at)
+        self.t = 0                               # decisions stepped (across lives)
         self._floor_foods = floor_foods
         self.ring = np.zeros((RING, LABEL_DIMS), np.float32)
         self.n = 0
@@ -95,6 +103,8 @@ class TeacherLabels(_Wrapper):
         return e
 
     def _label(self) -> np.ndarray:
+        if self.leaves_at is not None and self.t >= self.leaves_at:
+            return np.zeros(LABEL_DIMS, np.float32)   # the teacher has left
         b = self._base()
         lab = labels_now(b.w, self._floor_foods if self._floor_foods is not None
                          else b.floor_foods)
@@ -111,6 +121,7 @@ class TeacherLabels(_Wrapper):
 
     def step(self, action):
         o, r, term, trunc, info = self.env.step(action)
+        self.t += 1
         return np.r_[o, self._label()].astype(np.float32), r, term, trunc, info
 
 

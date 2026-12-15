@@ -84,6 +84,35 @@ def main():
     t = x_env.perm
     fails += [] if not (t == np.arange(len(t))).any() else ["ring-fixed-point"]
 
+    # The teacher leaves: a TeacherLabels whose labels go to zeros from decision LEAVE on.
+    # Before LEAVE they must equal the kind world's; from LEAVE on all zeros (also across the
+    # forced new life at N/2 — the count is over decisions, not lives); actor part untouched.
+    from experiments.mouth_eye import MouthEye
+    from experiments.pilot_b2 import PILOT_E3_ARMS, E3_LEAVES_AT
+    LEAVE = 200                                   # > N/2: the cut falls in the second life
+    t_env = world_of("E3-A")
+    t_env.leaves_at = LEAVE
+    T_ = roll(t_env, acts)
+    tl = T_[:, -LABEL_DIMS:]
+    # roll's row index: row 0 = reset, row i+1 = step i, plus one extra reset row after
+    # step N//2 -> the label of step k (0-based) sits at row k+1 (k <= N//2) or k+2.
+    row_of = (lambda k: k + 1 if k <= N // 2 else k + 2)
+    cut = row_of(LEAVE - 1)                       # step LEAVE-1 is the first zeroed (t == LEAVE)
+    before_ok = np.array_equal(tl[:cut], kv[:cut])
+    after_zero = not tl[cut:].any()
+    after_had = bool(kv[cut:].any())              # the kind world still saw things: zeros are real
+    actor_ok = np.array_equal(T_[:, :-LABEL_DIMS], H)
+    print(f"teacher leaves at {LEAVE}: before == kind {before_ok}, after all zero {after_zero} "
+          f"(kind world nonzero after: {after_had}), actor part == E2CM-H {actor_ok}")
+    fails += [] if (before_ok and after_zero and after_had and actor_ok) else ["teacher-leaves"]
+    planted = np.array_equal(tl[:cut + 1], kv[:cut + 1])   # mutant: a cut one step late
+    print(f"planted (cut one decision late) caught: {not planted}")
+    fails += [] if not planted else ["teacher-leaves-planted"]
+    ok = (PILOT_E3_ARMS["E3-A"].get("teacher_leaves_at") == E3_LEAVES_AT == 300_000
+          and "teacher_leaves_at" not in PILOT_E3_ARMS["E3-X"])
+    print(f"E3-A leaves at 300k, E3-X never: {ok}")
+    fails += [] if ok else ["teacher-leaves-cfg"]
+
     import jax
     import jax.numpy as jnp
     from sbx.common.policies import SquashedGaussianActor
