@@ -5855,3 +5855,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - (a) `gpu.submit` is Kaggle-only unless `allow_colab=True` (ruling 222): a capacity refusal returns by name, no Colab call; planted test + mutant. T0.09/T0.11 in `registry.COLAB_HOLD`; T0.12's billing probes ask for Colab explicitly so its regate stays PASS (verified via _experiment/_control/_check).
 - (b) `/`: regate.sh had no TMPDIR, so spec tests leaked ~120 dirs/day to /tmp (165 MB); now /data/tmp. 1,800 stale dirs deleted, 307 MB J52 research clones moved to /data. `/` free 3.47→3.92 GB. List in INBOX.
 - Served: 6 (free compute inside its terms; the tenants' disk).
+
+## 2026-12-15 15:30Z · JACK · J53 e2c unit 3 seated; J48 look 1 READ ONCE → DONE; J55 k1b unit 2 seated
+- Meters landed first by name (`9d23802d`). e2c unit 1 home whole 14:51; its seat → e2c unit 3 (s3103) `jack-cpu-1797348191`, clean wt jack-e2c1 @837b11c7.
+- J48: B-mem unit 4 home 14:52 (3010–3012 1M rc 0). Exported 3001–3012, `stage2_read --bmem-half` ONCE: B-mem 10/10 eat, mean 25.54 vs B 33.11 → −7.57, p 0.00014 → B_AHEAD (below B on every paired seed). Prior said "expect a tie"; it was not one. Look 1 stops → written under "B-mem's HALF"; J48 DONE `d4776a76`.
+- J55: the stop's seat → k1b unit 2 (3302) `jack-cpu-1797348293`, clean wt jack-k1b1 @837b11c7. Seats 5/5.
+- Served: 4 (a pre-registered read that could have said "tie" said "memory costs eating here"), 3 (the memory arm keeps no seat it did not win).
