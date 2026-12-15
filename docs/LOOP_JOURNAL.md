@@ -5861,3 +5861,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - J48: B-mem unit 4 home 14:52 (3010–3012 1M rc 0). Exported 3001–3012, `stage2_read --bmem-half` ONCE: B-mem 10/10 eat, mean 25.54 vs B 33.11 → −7.57, p 0.00014 → B_AHEAD (below B on every paired seed). Prior said "expect a tie"; it was not one. Look 1 stops → written under "B-mem's HALF"; J48 DONE `d4776a76`.
 - J55: the stop's seat → k1b unit 2 (3302) `jack-cpu-1797348293`, clean wt jack-k1b1 @837b11c7. Seats 5/5.
 - Served: 4 (a pre-registered read that could have said "tie" said "memory costs eating here"), 3 (the memory arm keeps no seat it did not win).
+
+## 2026-12-15 16:45Z · JACK · J53 tend; J52 r3_read BUILT (`b02b83ec`)
+- Tend: e2c units 2 (5h44 elapsed, unit 1 took 4h42) and 3 RUNNING on Kaggle; k1b units 1/2 RUNNING; B-mem unit 5 watcher alive. Nothing home, seats 5/5.
+- J52: `experiments/forge/r3_read.py` — rung M read once (ruler 0.398 first; then locked climb on r2's S rows + r3's M rows) and P7's side line read once (strictly above r2's B+K1, lr-0 and C5 on 1451–1455; equal fails). Cut/crashed cells score 0 per the spec's crash line. On real r2 rows: entrants P2/P6, yardstick C5. 18 planted checks PASS; a reader comparing P7 to B+K1 only is caught.
+- Draft marks r3_read BUILT; the freeze's judge lock must also cover r2_read.py. NEXT: freeze r3.
+- Served: 4 (the reader can say FAILS/NOT JUDGED, and is refused a second look), 3 (P2/P6/P7 race K1 for his learning rule).
