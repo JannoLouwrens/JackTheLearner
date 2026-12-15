@@ -576,3 +576,27 @@ Read record: `/data/jack-logs/stage2/reads_b_half.jsonl` (look 1, once).
 - Exported beside, NOT read (look 2 is the A-vs-B look's): B 3011–3021
   20.18–40.96 (export prints only).
 - Names no brain: the A-vs-B verdict needs A's arm (J37, unstamped).
+
+## B-mem's HALF — READ ONCE, look 1, 2026-12-15 15:30 UTC (J48; `stage2_read --bmem-half … 1`)
+
+Units 1–4 home whole (seeds 3001–3012, every cell 1,000,000 decisions, rc 0,
+uncut, pin `10466c49`; units 1/2 counted by ruling 209); exported by
+`j24_launch export --variant stage2mem` into `/data/jack-logs/stage2mem/chains/cells/`.
+Read record: `/data/jack-logs/stage2mem/reads_bmem_half.jsonl` (look 1, once);
+stdout `/data/jack-logs/stage2mem/bmem_half_look1_once.txt`. No void.
+- Same floor bar as B's half: θ_late 15.77, floor eats 0. **B-mem 10/10 runs
+  over θ_late, mean 25.54** (per run 28.15 17.08 27.85 29.85 24.52 29.17 28.25
+  25.66 25.52 19.33); none reached-and-lost. B on the same seeds 10/10, mean 33.11.
+- **Primary test (perm, α 0.025 at look 1): B-mem − B = −7.57 late meals a
+  life, p 0.00014 → B_AHEAD.** B-mem is below B on all 10 paired seeds.
+  Boschloo on eating counts (beside, decides nothing): 1.0 (both 10/10).
+- Sensitivity (ruling 209; decides nothing): without 3001–3006, n 4,
+  −8.95, p 0.029, eats 4/4 vs 4/4.
+- **Look 1 stops** (a decision at α 0.025): no look 2, no units 6–7
+  (J48 branch "look 1 stops → the seats go to k1b"). Unit 5 (3013–3015),
+  already flying under ruling 211, is exported when home and printed only.
+- What it says, and does not: on visible food, the GRU memory at the frozen
+  S7 settings costs B ≈ 23 % of its late eating; it does not stop it from
+  eating. Seats nothing (ruling 137). Not "memory is useless": this task
+  needs none (E1: near ceiling), so the cost of carrying it is what was
+  measured. The prior said "expect a tie"; it was not a tie.
