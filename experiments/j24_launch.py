@@ -133,6 +133,10 @@ VARIANTS = {
             # seed, its OWN file; e2b goes to GPU only by the switch rule in ORDERS J53.
             "gpu_timing_cells": (("E2B-S", 972), ("E2B-Z", 972)),
             "gpu_timing": Path("/data/jack-logs/e2b/timing_kernel_gpu.json"),
+            # 12-15 the switch FIRED (probe jack-ladder-1797302291: S 45.58, Z 50.35 dec/s;
+            # 3 kernels 5.8 T4-h, 11.3 with every rate halved): the race venue is the
+            # VARIANT's, never a flag — one venue for every arm of every seed (217 (e)).
+            "venue": "kaggle-gpu", "est_hours": 3.8,
             "max_segments": 2},
     # J53 ruling 216 DRAFT (prereg/e2c_mouth_eye.md, NOT frozen): LAB's MouthEye family —
     # H / HY / its own Z on e2b's seeds 3101-3103, one seed's three cells a unit, 300k.
@@ -310,6 +314,7 @@ MAX_SEGS = rr.MAX_SEGMENTS
 def set_variant(name: str) -> None:
     global PREREG, ARMS, OUT, SEGS, TAG, TIMING_FILE, SEEDS, PACK, RUN_T, RELAUNCH, TIMING_CELLS, STAMP, MAX_SEGS
     global RESUME, COUNTED, TIMING_EST_H, TIMING_TIMEOUT_S, GPU_TIMING_CELLS, GPU_TIMING_FILE
+    global VENUE, EST_HOURS
     if name not in VARIANTS:
         raise rr.Refused(f"j24_launch: no variant {name!r} (have {sorted(VARIANTS)})")
     v = VARIANTS[name]
@@ -323,6 +328,10 @@ def set_variant(name: str) -> None:
     TIMING_TIMEOUT_S = int(v.get("timing_timeout_s", 3 * 3600))
     GPU_TIMING_CELLS = v.get("gpu_timing_cells")   # None = this variant has no GPU venue
     GPU_TIMING_FILE = v.get("gpu_timing")
+    VENUE = v.get("venue", "kaggle-cpu")       # the race kernels' venue (ruling 217 (e))
+    if VENUE not in VENUES:
+        raise rr.Refused(f"j24_launch: variant {name!r} venue {VENUE!r}; have {VENUES}")
+    EST_HOURS = float(v.get("est_hours", 7.5))
     RELAUNCH = (dict(ER_RELAUNCH) if name == "race"
                 else dict(S2_RELAUNCH) if name == "stage2" else {})
     RESUME = dict(S2M_RESUME) if name == "stage2mem" else {}
@@ -554,7 +563,11 @@ def job_body(seed: int, pin: str, segment: int = 0, T: int | None = None,
         expect = [(str(a), int(sd), int(n)) for a, sd, n in expect]
         if sorted((a, sd) for a, sd, _ in expect) != sorted(map(tuple, cl)):
             raise rr.Refused(f"j24_launch: relaunch receipts {expect} are not the cells {cl}")
-    return (_JOB.replace("__RESUME__", repr("/kaggle/input" if segment or expect else None))
+    job = _JOB
+    if VENUE == "kaggle-gpu":   # ruling 217 (e): the probe's splice; CPU bodies byte-equal
+        first = job.index("\n", job.index("+ __PINS__, check=True)")) + 1
+        job = _GPU_ENV + job[:first] + _GPU_TRIO + job[first:]
+    return (job.replace("__RESUME__", repr("/kaggle/input" if segment or expect else None))
             .replace("__EXPECT__", repr(expect))
             .replace("__SEGMENT__", repr(int(segment)))
             .replace("__CELLS__", repr([tuple(c) for c in cl]))
@@ -567,7 +580,8 @@ def job_body(seed: int, pin: str, segment: int = 0, T: int | None = None,
             .replace("__PIN__", repr(pin)))
 
 
-EST_HOURS = 7.5
+EST_HOURS = 7.5   # the variant's (`est_hours`); set_variant resets it
+VENUE = "kaggle-cpu"
 SEGS = OUT / "segments"
 
 
@@ -617,9 +631,17 @@ def kernel(seed: int, pin: str, segment: int = 0) -> dict:
                             else rl["expect"] if rl and rl["mode"] == "carry" else None))
     fetch = [SUMMARY] + [n for a, sd in cl
                          for n in (cell_file(a, sd), partial_file(Path(cell_file(a, sd))).name)]
-    sub = submit(build_job(body), prefer="kaggle-cpu", est_hours=EST_HOURS,
+    if VENUE == "kaggle-gpu":   # ruling 217: Kaggle T4 only, never Colab, never CPU
+        from experiments.gpu import no_failover
+        if not no_failover():
+            raise rr.Refused(f"j24_launch: {TAG}'s race venue is Kaggle T4 only (ruling 217): "
+                             "set JACK_NO_FAILOVER=1 so submit never tries Colab")
+        kw = dict(prefer="kaggle", gpu="T4")
+    else:
+        kw = dict(prefer="kaggle-cpu")
+    sub = submit(build_job(body), est_hours=EST_HOURS,
                  timeout_s=rr.REMOTE_TIMEOUT_S, fetch=fetch, kernel_sources=sources,
-                 fetch_only=True)
+                 fetch_only=True, **kw)
     if not sub.ok and not sub.artifacts:
         sub = reattach_errored(sub, body, fetch, sources) or sub
     if sub.ok and SUMMARY in sub.artifacts:

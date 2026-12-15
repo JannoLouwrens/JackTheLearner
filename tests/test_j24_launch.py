@@ -1449,6 +1449,96 @@ def test_ruling_217_gpu_timing_venue_e2b_only_kaggle_only_and_cpu_byte_equal():
         jl.set_variant("j24")
 
 
+def test_ruling_217_e2b_race_venue_is_the_variants_kaggle_t4_and_cpu_bodies_byte_equal():
+    """J53 12-15: the switch fired, so e2b's RACE kernels run on a Kaggle T4 — a variant
+    key, never a flag (one venue for every arm of every seed, ruling 217 (e)). Every
+    other variant's job body is byte-equal to the pre-change code (read from git);
+    e2b's body carries the probe's exact splice (cuda env + no prealloc + REQUIRE_GPU
+    first, the torch re-pin, jax[cuda12] trio after the pins, before run_parallel);
+    kernel() refuses without JACK_NO_FAILOVER and submits prefer kaggle / T4 / 3.8 h.
+    Mutants: e2b's venue key removed (CPU body, CPU submit) — caught."""
+    import importlib.util
+    import os
+    import experiments.gpu as g
+    from types import SimpleNamespace
+    pin = "0" * 40
+    old_src = subprocess.run(["git", "-C", str(REPO), "show", "8c4246fc:experiments/j24_launch.py"],
+                             capture_output=True, text=True, check=True).stdout
+    spec = importlib.util.spec_from_loader("j24_launch_pre_venue", loader=None)
+    old = importlib.util.module_from_spec(spec)
+    old.__file__ = jl.__file__
+    exec(compile(old_src, "j24_launch_pre_venue", "exec"), old.__dict__)
+
+    def body(mod, name, seed=None):
+        mod.set_variant(name)
+        text = (mod.STAMP + " FROZEN planted\n").encode()
+        real = mod.prereg_at
+        mod.prereg_at = lambda p: text
+        try:
+            return mod.job_body(seed if seed is not None else mod.SEEDS[0], pin)
+        finally:
+            mod.prereg_at = real
+    saved = dict(jl.VARIANTS["e2b"])
+    try:
+        for name in sorted(jl.VARIANTS):
+            if name == "e2b":
+                continue
+            assert body(jl, name) == body(old, name), f"CPU job body moved on {name}"
+            assert jl.VENUE == "kaggle-cpu" and jl.EST_HOURS == 7.5, name
+        b = body(jl, "e2b")
+        assert jl.VENUE == "kaggle-gpu" and jl.EST_HOURS == 3.8
+        compile(b, "e2b_gpu_job", "exec")
+        assert b.startswith(jl._GPU_ENV), "cuda env not first"
+        assert 'XLA_PYTHON_CLIENT_PREALLOCATE"] = "false"' in b and 'JACK_REQUIRE_GPU"] = "1"' in b
+        assert b.index(jl._GPU_TORCH) < b.index("git") < b.index("check=True)\n" + jl._GPU_TRIO) \
+            < b.index("run_parallel(") , "splice order"
+        assert b.replace(jl._GPU_ENV, "", 1).replace(jl._GPU_TRIO, "", 1) == body(old, "e2b"), \
+            "e2b's body differs from the CPU one by more than the probe's splice"
+        seen = {}
+
+        def fake_submit(job, **kw):
+            seen.update(kw)
+            return SimpleNamespace(ok=False, artifacts={}, message="fake")
+        real, real_build, real_pa = g.submit, g.build_job, jl.prereg_at
+        g.submit, g.build_job = fake_submit, (lambda body, **kw: body)
+        jl.prereg_at = lambda p: b"**STATUS: FROZEN planted\n"
+        env0 = os.environ.pop("JACK_NO_FAILOVER", None)
+        with tempfile.TemporaryDirectory() as td:
+            out0, segs0 = jl.OUT, jl.SEGS
+            try:
+                jl.set_variant("e2b")
+                jl.OUT, jl.SEGS = Path(td), Path(td) / "segments"
+                assert refused(lambda: jl.kernel(jl.SEEDS[0], pin)), \
+                    "mutant: a GPU race kernel allowed to fail over onto Colab"
+                assert not seen, "refused AFTER submitting"
+                os.environ["JACK_NO_FAILOVER"] = "1"
+                try:
+                    jl.kernel(jl.SEEDS[0], pin)
+                except RuntimeError:
+                    pass
+                assert (seen["prefer"], seen["gpu"], seen["est_hours"]) == ("kaggle", "T4", 3.8), seen
+                # mutant: the venue key dropped -> CPU submit, CPU body
+                seen.clear()
+                del jl.VARIANTS["e2b"]["venue"]
+                jl.set_variant("e2b")
+                jl.OUT, jl.SEGS = Path(td), Path(td) / "segments"
+                try:
+                    jl.kernel(jl.SEEDS[0], pin)
+                except RuntimeError:
+                    pass
+                assert seen["prefer"] == "kaggle-cpu", "mutant (no venue key) not caught"
+            finally:
+                jl.OUT, jl.SEGS = out0, segs0
+                g.submit, g.build_job, jl.prereg_at = real, real_build, real_pa
+                os.environ.pop("JACK_NO_FAILOVER", None)
+                if env0 is not None:
+                    os.environ["JACK_NO_FAILOVER"] = env0
+    finally:
+        jl.VARIANTS["e2b"].clear()
+        jl.VARIANTS["e2b"].update(saved)
+        jl.set_variant("j24")
+
+
 if __name__ == "__main__":
     for k, v in list(globals().items()):
         if k.startswith("test_"):
