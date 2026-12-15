@@ -127,3 +127,17 @@ Folded 2026-11-12 23:40 (was 20 KB): full text of every entry is in git
   Unrun: a ruler pricing that exploration (meals, not divergence; both arms eat
   more on the swap life, 102.6 / 99.6 vs 84.5, and less on the claim life, 118.4 /
   119.3 vs 122.5). Philosophy 1, 3, 4, 7.
+
+- 12-15 · **Mouth taxis — an innate approach reflex whose TARGET is his own** (Deliberation /
+  fast path, VACANT; `lab_mouth_taxis.py`; new reason to reopen run-and-tumble's "the gap is the
+  WANT": e2c credited the mouth-named eye H). **Bet:** fixed reflex form, learned content: push
+  along the body-frame ray whose look has the largest lift × closeness in MouthEye's table (empty at
+  birth, from his own meals), babble if no look has lift > 1; a reversal reflex on his own speed
+  sense when blocked (< 2.5 cm/s over 10, random push × 15; dev showed told pinned 1,800 decisions
+  without it). No weights trained. **Kill (frozen before judge seeds; dev 7301 at 20k: H 77 meals,
+  TOLD 87, BABBLE 9, HY 14, NEAREST 15):** seeds 7351–7353, 20k decisions from birth, E2NB world;
+  ALIVE iff on ≥ 2/3 H ≥ 2×(BABBLE+1), ≥ 2×(HY+1), ≥ 1.5×(NEAREST+1), and mean H ≥ .25 × mean TOLD.
+  **Prior:** autoshaping (Brown & Jenkins 1968: approach to a food-paired cue in ~50 pairings),
+  chemotaxis run/reverse (Berg & Brown 1972; Pierce-Shimomura 1999); reflex-guided exploration
+  under RL (innate behaviour priors) — none on a look named by the agent's own mouth. Budget: minutes.
+  **READ:** pending.
