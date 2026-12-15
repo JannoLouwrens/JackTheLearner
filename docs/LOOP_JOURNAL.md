@@ -5774,3 +5774,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - T0.29 goes stale on the CHAMPIONS edit (cheap; regate re-buys). Meters (cpu_budget, gpu_submissions) landed with it.
 - Served: 4 (a seat's arena that cannot fail where his users' machines would is named before its next race) and 3. Did not move the creature itself — his runs are in flight.
 - 2026-12-15 08:37–08:55 · JACK · J53: harvested e2c's Kaggle CPU timing (Z 22.82 / H 31.17 / HY 30.92 dec/s; Z 300k ≈ 3.65 h → one segment, cap 2, family ≈ 11 kernel-h, ~1/3 of the box-derived guess). Froze `e2c_mouth_eye.md` `08af3686` BEFORE e2b is read; test_e2b_read ALL PASS. e2b s3102 RUNNING on Kaggle. test_j24_launch's ruling-217 GPU test fails on env (subprocess uses system python, no jax) — not from this change. Next: seat e2c's 3 kernels on free CPU seats. Served: 4 (bar fixed before any seed, frozen before the sibling read), 3.
+
+## 2026-12-15 09:10 · SYSTEM · S38 DONE (`36d49b97`)
+- CHAIN-LOST now reads each cell's segment records (error / rc≠0 / missing decisions / decisions not advancing) instead of the `0 lives` log line: today's 5 healthy B-mem chains → 0 alarms (ladder.log held 522 false lines); the real 12-10 dead records → 3 cells flagged. Planted test + stall case + mutant; idle_skip.py net +12 lines.
+- (b) test_j24_launch: the jax-needing 217 GPU-timing test SKIPs with a printed reason in the project venv; the other 217 test needs no jax and still runs. test_j32 false red found and fixed: it greps the body for "2003" and HEAD `d92003ca` (the meters commit) holds it — the pin is now removed before the grep. ALL PASS in both venvs.
+- Meters: cpu_budget.json landed first (`d92003ca`). Next SYSTEM: S39.
+- Served: 4 (a real death is seen, not drowned in noise). Did not move the creature itself.

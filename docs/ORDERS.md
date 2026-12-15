@@ -220,11 +220,9 @@ a 50 Hz reflex layer under a 5 Hz brain.
 
 *Order of work: **S38** → **S39**.*
 
-### S38 — The chain-death alarm cries on every healthy chain (OVERSIGHT F1, ruling 225)
-**Do.** `scripts/idle_skip.py:166` (`chain_lost`) flags any cell logged `0 lives`; a B-mem segment that is cut and carried on logs exactly that, so `ladder.log` holds 522 false `CHAIN-LOST` lines and the 12-10 real death would look the same. A cell is lost only if its decision count has stopped across its last two segment records, or a record says `ERROR`/rc≠0/missing; `0 lives (cut) (carried on)` with decisions advancing is alive. Test plants BOTH the 12-10 state-load death and a healthy cut segment and must flag exactly one; mutant caught. Also (b): `tests/test_j24_launch`'s two ruling-217 tests skip WITH A PRINTED REASON when `jax` is absent, so the jax-less project venv cannot read as a red (they PASS under jack-std).
-branches: the decision count is not in the chain log → read the segment records the chain already writes; no new log format on flying chains.
-serves: a death seen, not filed under noise · philosophy 4.
-**done when:** a ladder slot over today's five healthy chains prints 0 `CHAIN-LOST`, and the planted death prints 1.
+### S38 — The chain-death alarm cries on every healthy chain — **DONE `36d49b97`** (12-15 09:10)
+state: `chain_lost` reads segment records (error / rc≠0 / no decisions / decisions not advancing), not `0 lives`: today's 5 B-mem chains → 0 CHAIN-LOST; the real 12-10 dead records → 3 (its unit's cells). Planted test 13/13, mutant caught.
+state: (b) only the GPU-timing 217 test needs jax → skips with a printed reason in the project venv; the race-venue 217 test passes there and still runs. Also fixed test_j32's false red when HEAD's sha holds "2003".
 
 ### S39 — Kaggle only by default; and what of ours sits on `/` (rulings 222, 225; OVERSIGHT F3)
 **Do.** (a) `gpu.submit` falls back to Colab on Kaggle's "Maximum batch GPU session count" — a capacity refusal — and Colab's FAQ forbids free runtimes driven without the notebook UI (PRIORS §11 (b)). Make no-failover the DEFAULT: a Kaggle refusal or capacity miss returns a refusal by name; Colab is reached only by an explicit `allow_colab=True` that no order grants today. `T0.09` / `T0.11` keep their PASS rows as history; the regate must NOT re-buy them on Colab — hold them the way `registry.STAGE3_HOLD` holds the nine (a named list, `blocked` labels it "held: ruling 222"), no sha moved. Planted test: capacity refusal → no Colab call; mutant caught. (b) `du -xsh` over `/home/opc/.cache`, `/tmp`, `/var/tmp`, `~/.kaggle`, `~/.local` and anything else Jack's jobs write under `/` (READ-ONLY outside our own files; never touch another project's): list ours by size in INBOX, move or delete only our own caches/probes (pip, jax, kernel downloads), point their env vars at `/data`.
