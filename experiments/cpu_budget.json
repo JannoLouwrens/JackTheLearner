@@ -3518,11 +3518,11 @@
       "by_spec": {
         "detached:chain_k1b_1.log": 41.52,
         "detached:chain_k1b_2.log": 41.62,
-        "detached:chain_k1b_3.log": 31.2,
-        "detached:chain_k1b_4.log": 30.75,
-        "detached:chain_r3_1.log": 31.21
+        "detached:chain_k1b_3.log": 42.41,
+        "detached:chain_k1b_4.log": 41.14,
+        "detached:chain_r3_1.log": 41.61
       },
-      "used_s": 176.3
+      "used_s": 208.3
     }
   },
   "last_child_s": {

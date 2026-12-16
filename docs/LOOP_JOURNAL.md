@@ -5960,3 +5960,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - `kernels status` on all five slugs: k1b u1–u4 + r3 u1 RUNNING; seats 5/5; nothing whole, nothing to read. No seat frees before ≈ 02:30Z (u1 whole); u3's 00:40Z segment end carries in its own seat.
 - E3 timing (rank 0 for the first free seat) dry-built at HEAD: `timing_cells` = E3-A/E3-X on 974, 20k, body builds — the next slot can launch it without a check.
 - Served: 4 (no cell read before it is whole). A thin slot again: every order waits on Kaggle.
+
+## 2026-12-16 00:45Z · JACK · J55 tend (waiting); meters landed
+- Meters dirty (`cpu_budget.json`, `gpu_submissions.jsonl`: u3's seg-0 result + seg-1 receipt) → committed by name (ruling 167).
+- `kernels status`: k1b u3 seg 0 COMPLETE, its cell records read rc=0 on W/F/R 3303 at 440k; chain carried it as seg 1 `…81032` RUNNING. u1, u2, u4, r3 u1 RUNNING. Seats 5/5.
+- Found: seg 0 reached only 400k (u2) / 440k (u3), not the 500k a 2-segment plan assumed → both need a third segment (cap 4 holds); home times corrected in J55's state (u2/u3 ≈ 10:30Z, not 06:35Z).
+- Next-up 1 (E3 per-arm T) already wired; Next-up 2 needs a seat; 3–4 done. Nothing else runnable without a seat.
+- Served: 4 (a segment counted home only on its records' rc=0; a wrong home time fixed before a slot read early). Thin slot: every order waits on Kaggle.
