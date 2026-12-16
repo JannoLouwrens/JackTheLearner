@@ -6122,3 +6122,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Next-up 3: ROADMAP M2/M4/M5 status folded to one current line each → 6141 → 5823 B.
 - Next-up 2 was struck by the 06:50 sitting (232) — not done.
 - Served: 3 (the race's reading of A is not assumed — a memory cost is not charged to the world model), 4 (the prior's missed "tie" written as a miss).
+
+## 2026-12-16 15:40Z · JACK · J57 — E3 unit 1 home whole; unit 4 seated on an idle seat
+- Unit 1 (seed 3101) home 15:33Z, both cells rc 0 (E3-A 360k, E3-X 300k, 4.74 h kernel); NOT read (read once when all 7 home).
+- Unit 3 was seated 15:31Z by its waiter. u1's freed seat had no taker: u4's waiter pool watched only k1b_2/3 + r3_1..3 and was still waiting on r3_3, so a Kaggle CPU seat sat empty (4 of 5 RUNNING, checked per kernel).
+- Stood u4's waiter down (PID 2041545, zero-CPU seat waiter, not a GPU watcher) and ran its exact launch line by hand: `…35517` pushed rc 0, 5/5 RUNNING. u5/u6/u7 `--need` re-checked 4/4/5 — u4's log counts as its claim, so no double seat.
+- Lesson for waiter-writers: a waiter whose pool predates later chains cannot see their seats; u5+ pools include e3 chains, u4's did not.
+- Served: 6 (free compute not left idle), 4 (the five-seed read stays whole, no number peeked).
