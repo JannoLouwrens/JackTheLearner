@@ -6171,3 +6171,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Queue seeded from J52's Do (r3 u6–17, r3s 1–2, all dry-printed @6022e2ac). First fire seated r3 u6 21:11Z; Kaggle 5/5. Planted test + 2 mutants. Removed 4 dead W48 launchers + tests: +94 / −458 lines.
 - Guards: decisions ok; coverage/champions red on the known stage-3-hold bookkeeping only — no act.
 - Served: 6 (free compute not left idle), 5 (a rote per-unit act moved off the model).
+
+## 2026-12-16 21:35Z · JACK · J57 — all five E3 seeds home and exported; two comparison units left
+- u3 (3103) home 20:40Z, u5 (3105) home 20:56Z, both CHAIN DONE whole. Exported → 10 E3 cells (E3-A/E3-X × 3101–3105).
+- Every E3 cell passes the reader's own refusal check (`e3_read._late`): late present, E3-A tail present; e2c's Z/H rows for 3101–3103 present too. No values printed — the read-once is untouched.
+- Outstanding: u6/u7 (E2CM-Z/H/HY for 3104/3105), Kaggle RUNNING, chains alive; ≈ 01–03Z. Then export 6 7 → `e3_read` ONCE.
+- Served: 4 (the five-seed read stays unpeeked and its inputs pre-checked before the once is spent), 2 (the teacher-labels question decides whether an adult may teach his critic).
