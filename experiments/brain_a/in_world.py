@@ -589,7 +589,9 @@ PILOT_DEADLINE_S = int(8.2 * 3600)
 # J54 (2) PILOT ON THE FIXED EYE (`docs/research/prereg/a_pilot_e2.md`): a_pilot_s2's shape and bar,
 # only the world differs (e2nb = E2-B + paint "namebits"); seeds 4103, 4104 + an lr-0 twin on 4103.
 PILOTS = {"s2": {"world": "s2", "seeds": (4101, 4102), "twin": 4101},
-          "e2": {"world": "e2nb", "seeds": (4103, 4104), "twin": 4103}}
+          "e2": {"world": "e2nb", "seeds": (4103, 4104), "twin": 4103},
+          # J58 (a_pilot_h.md, DRAFT): the e2 pilot with ONLY the eye moved to e2c's H (world e2h)
+          "h": {"world": "e2h", "seeds": (4103, 4104), "twin": 4103}}
 
 
 def pilot_name(seed: int, lr0: bool = False, pilot: str = "s2") -> str:
@@ -729,7 +731,7 @@ def main(argv) -> int:
         from experiments.gpu import build_job, result_json, submit
         # `--e2` (J54 (2), a_pilot_e2.md): the same life on the fixed eye -> OUT/a_pilot_e2_s<SEED>[_lr0].json
         seed, lr0 = int(argv[argv.index("--pilot") + 1]), "--lr0" in argv
-        pilot = "e2" if "--e2" in argv else "s2"
+        pilot = "h" if "--h" in argv else ("e2" if "--e2" in argv else "s2")   # --h: J58 a_pilot_h.md
         name = pilot_name(seed, lr0, pilot)       # refuses a seed outside the prereg before any push
         fname = name + ".json"
         sub = submit(build_job(pilot_kernel_body(seed, lr0, pilot)), prefer="kaggle", est_hours=6.5,

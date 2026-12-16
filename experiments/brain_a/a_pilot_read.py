@@ -57,6 +57,18 @@ PILOT_CFG = {
                       "A on bins16 s4101 (a_pilot_s2)": [8.0],
                       "B+K1 @300k on bins16": [B_BESIDE["late_meals_a_life"]]},
            "prereg": "docs/research/prereg/a_pilot_e2.md (FROZEN)"},
+    # J58 — `a_pilot_h.md` (DRAFT 12-16, built before any h life flew): the e2 pilot with ONLY the eye
+    # moved to e2c's H. Ruling 219 (c): VOID is read FIRST and ALONE against a twin floor fixed in the
+    # text (2.84 = 2 x the highest prior lr-0 A twin, 1.42 on namebits), never against a learner seed.
+    "h": {"lives": {"s4103": (4103, False), "s4104": (4104, False), "twin_s4103": (4103, True)},
+          "world": "e2h", "first": "s4103", "second": "s4104", "twin": "twin_s4103",
+          "void_floor": 2.84,
+          "read_dir": Path("/data/jack-logs/brain_a/a_pilot_h/read"),
+          "beside": {"B on H (E2CM-H) s3101-3103": [9.54, 1.24, 10.92],
+                     "B blind (E2CM-Z) s3101-3103": [2.91, 1.21, 1.65],
+                     "A on bins16 s4101 (a_pilot_s2)": [8.0],
+                     "A on namebits (a_pilot_e2, VOID) s4103/s4104/twin": [0.93, 1.49, 1.42]},
+          "prereg": "docs/research/prereg/a_pilot_h.md (DRAFT until stamped)"},
 }
 
 
@@ -119,6 +131,11 @@ _SAYS = {
            "falls": "A does not eat late on both seeds -> read beside J53's three-arm read "
                     "(e2b_why_blind); the pilot's reading, NOT a verdict on A",
            "unclear": "not readable — not answered"},
+    "h": {"one": "one seed — not answered (a_pilot_h.md; not re-bought)",
+          "both": "A eats late on both seeds -> INBOX first line 'A eats through H'; the sitting drafts "
+                  "stage2_race_e2.md on H",
+          "falls": "A below B's 2-of-3 on H at 300k (pilot) — no verdict; the sitting weighs 1M",
+          "unclear": "not readable — not answered"},
 }
 
 
@@ -135,6 +152,19 @@ def branches(got: dict, pilot: str = "s2") -> list:
     if tw is None:
         why = "not home" if got[kt]["state"] != "home" else "no complete late life"
         return [f"{RULING}: not readable — twin {why}: the VOID gate cannot be read; numbers printed only"]
+    if "void_floor" in C:             # ruling 219 (c): the twin alone, against a floor fixed before launch
+        if tw >= C["void_floor"]:
+            return [f"{RULING}: VOID — the twin's own late meals a life {tw} >= the fixed floor "
+                    f"{C['void_floor']}: the world leaks reward -> INBOX first line (no learner branch)"]
+        ls = {k: seed_label(late(k), tw) for k in (k1, k2) if got[k]["state"] == "home"}
+        each = ", ".join(f"{k} {v}" for k, v in ls.items())
+        if len(ls) < 2:
+            return [f"{RULING}: {say['one']}; {each or 'no learner seed home'}"]
+        if all(v == "eats late" for v in ls.values()):
+            return [f"{RULING}: {say['both']} ({each})"]
+        if "does not eat late" in ls.values():
+            return [f"{RULING}: {say['falls']} ({each})"]
+        return [f"{RULING}: {say['unclear']} ({each})"]
     if a1 is None:
         why = "not home" if got[k1]["state"] != "home" else "no complete late life"
         return [f"{RULING}: not readable — {k1} {why}: the VOID gate cannot be read; numbers printed only"]

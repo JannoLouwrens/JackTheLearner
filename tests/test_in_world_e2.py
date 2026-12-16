@@ -130,6 +130,24 @@ def test_e2h_paired_cell_moves_only_name_and_world():
     assert e2h.replace("PAIRED_E2H_NAME", "PAIRED_E2_NAME").replace('"e2h"', '"e2"') == e2
 
 
+def test_h_pilot_body_moves_only_name_and_world():
+    """J58 (a_pilot_h.md): the h pilot tail = the e2 pilot tail with the name and world swapped."""
+    for seed, lr0 in ((4103, False), (4104, False), (4103, True)):
+        be, bh = iw.pilot_kernel_body(seed, lr0, "e2"), iw.pilot_kernel_body(seed, lr0, "h")
+        compile(bh, "job", "exec")
+        want = f"_NAME, _SEED, _LR0, _WORLD = {iw.pilot_name(seed, lr0, 'h')!r}, {seed}, {lr0!r}, 'e2h'\n"
+        assert want in bh, want
+        diff = [(a, b) for a, b in zip(be.splitlines(), bh.splitlines()) if a != b]
+        assert len(be.splitlines()) == len(bh.splitlines()) and len(diff) == 1, diff
+    assert iw.pilot_name(4103, True, "h") == "a_pilot_h_s4103_lr0"
+    for bad in ((4101, False, "h"), (4104, True, "h")):
+        try:
+            iw.pilot_name(*bad)
+        except ValueError:
+            continue
+        raise AssertionError(f"accepted {bad}")
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

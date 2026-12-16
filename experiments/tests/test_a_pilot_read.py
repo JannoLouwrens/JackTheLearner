@@ -250,3 +250,47 @@ def test_s2_unchanged_by_e2(tmp_path):
     assert R.read(tmp_path)["branches"][0] == ("branch (ruling 182): A eats late on both seeds -> S2 "
                                                "answered 'A learns here' (s4101 eats late, s4102 eats late)")
     assert "pilot" not in R.read(tmp_path)
+
+
+# ---- J58: the h pilot (a_pilot_h.md, DRAFT 12-16) — ruling 219 (c): VOID is the twin ALONE against a
+# floor fixed in the text (2.84), read before and apart from the learner. Planted before any h life flew.
+
+def _all_h(d, a1=12, a2=10, tw=1):
+    for name, seed, lr0, v in (("a_pilot_h_s4103.json", 4103, False, a1),
+                               ("a_pilot_h_s4104.json", 4104, False, a2),
+                               ("a_pilot_h_s4103_lr0.json", 4103, True, tw)):
+        _plant(d, name, seed, lr0, v, world="e2h")
+
+
+def test_h_void_at_the_floor_even_when_the_learner_eats(tmp_path):
+    _all_h(tmp_path, 12, 10, 2.84)
+    b = R.read(tmp_path, "h")["branches"][0]
+    assert "VOID" in b and "2.84" in b and "eats late" not in b, b
+
+
+def test_h_just_under_the_floor_reads_the_learner(tmp_path):
+    _all_h(tmp_path, 12, 10, 2.83)
+    b = R.read(tmp_path, "h")["branches"][0]
+    assert "VOID" not in b and "A eats through H" in b, b
+
+
+def test_h_learner_fails_over_a_floor_twin_is_falls_not_void(tmp_path):
+    # the overlap ruling 219 removed: e2's rule calls this VOID (twin >= s4103), h's calls it a fall
+    _all_h(tmp_path, 1, 1, 1.42)
+    b = R.read(tmp_path, "h")["branches"][0]
+    assert "VOID" not in b and "A below B's 2-of-3 on H" in b, b
+    _all_e2(tmp_path, 1, 1, 1.42)
+    assert "VOID" in R.read(tmp_path, "e2")["branches"][0]
+
+
+def test_h_one_seed_and_wrong_world(tmp_path):
+    _all_h(tmp_path, 12, 10, 1)
+    (tmp_path / "a_pilot_h_s4104.json").unlink()
+    assert "one seed" in R.read(tmp_path, "h")["branches"][0]
+    _plant(tmp_path, "a_pilot_h_s4104.json", 4104, False, 10, world="e2nb")   # an e2 life under an h name
+    assert R.read(tmp_path, "h")["lives"]["s4104"]["state"] != "home"
+
+
+def test_h_default_dir_is_its_own():
+    dirs = [C["read_dir"] for C in R.PILOT_CFG.values()]
+    assert len(set(dirs)) == len(dirs)
