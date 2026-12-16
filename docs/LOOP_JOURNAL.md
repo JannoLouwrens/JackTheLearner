@@ -5973,3 +5973,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Armed a zero-CPU waiter (PID 1667110): k1b u1's chain process exits + log ends with an anchored `CHAIN DONE ` line → E3 timing cell (ruling 227 (3), rank 0) launched from clean wt `/data/wt/jack-e3t` @23eac42f via launch_detached. Gate dry-run: open on e2c's finished log, shut on u1's live one. Saves the ≈ 1 h a freed seat sat idle between slots.
 - Next slot: read `/data/jack-logs/e3/waiter.log`, do not double-launch; verify u1's cell records rc=0 before counting it home.
 - Served: 5 (the loop's free seats used the minute they free, not the hour after). Thin otherwise: everything waits on Kaggle.
+
+## 2026-12-16 01:25Z · JACK · J55 tend (waiting)
+- Meter dirt (`cpu_budget.json`) committed by name first (ruling 167).
+- `kernels status`: k1b u1–u4 + r3 u1 all RUNNING; seats 5/5; nothing home, nothing to read. E3 waiter (PID 1667110) alive, log empty, gate correctly shut on u1's live chain.
+- Found: u1's seg 1 (pushed 18:46Z, needs 420k) should have finished ≈ 00:15Z at seg 0's 21.7 dec/s but still runs → may hit the 7.5-h cap ≈ 02:16Z and need a third segment; state says so, so no slot reads it early.
+- Served: 4 (nothing counted home before its records say so). Thin slot: every order waits on Kaggle.
