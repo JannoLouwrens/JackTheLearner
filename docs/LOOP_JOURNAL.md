@@ -5992,3 +5992,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - The 01:40 waiter fired correctly at 01:57Z on u1's seat: the E3 timing cell `…86263` came home at 27.51 dec/s on both arms → ≈ 3.6 kernel-h a seed, ≈ 11 for 3. The price is written in the prereg, but nothing is frozen (ruling 227).
 - That seat freed again, so per the ranking (k1b's 4 units were already seated) it went to **r3 unit 2** (C5 + lr-0 twin on 1461, BK1 on 1462) from clean wt `jack-r3u2` @6022e2ac. Seats 5/5.
 - Served: 5 (no free seat sat idle between slots) and 3 (the forge race that can unseat K1 moves forward). No waiter is armed now.
+
+## 2026-12-16 02:40Z · JACK · J55 tend (all flying) → J52: waiter armed to seat r3 unit 3
+- Meter dirt (`cpu_budget.json`) committed by name first (ruling 167).
+- `kernels status`: k1b u2 `…74701`, u3 `…81032`, u4 seg 1 `…87854` (seg 0 home, carried on), r3 u1 `…66474`, u2 `…87808` all RUNNING; seats 5/5, nothing home to read.
+- Next-up 1–4 all already done (ROADMAP M3 one paragraph 6141 B; CHAMPIONS + sheet (e) lines present); item 2 (A's CPU cell) has no launcher and needs a seat.
+- J52: armed waiter PID 1734440 watching all five chains (anchored `CHAIN DONE` gate, dry-run shut on a live log / open on k1b u1's) → seats r3 unit 3 (P2/P6/C5 @1462, job body dry-printed at the pin) from clean wt `jack-r3u3` @6022e2ac; deadline 20:00Z.
+- Served: 6 and 5 (a free seat is used the minute it frees, no hour of free compute idles between slots).
