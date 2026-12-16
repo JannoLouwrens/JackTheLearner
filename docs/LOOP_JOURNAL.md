@@ -5947,3 +5947,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Judge 7351–7353, 20k decisions, E2NB: H 55/63/78 meals vs babble 4/5/14, HY 3/23/15, nearest 15/15/13, told 94/95/83 → **ALIVE 3/3** (H = .72 of told; deaths 4 vs 15).
 - → INBOX: B on H with this reflex as its annealed exploration prior, HY-reflex twin. Not wired into any worker file.
 - Served: 1 (a fast reflex under the slow learner), 2 (its target is his own), 3–4 (yoked + nearest twins, rule before seeds). Note: one dev smoke ran 5 processes for ~30 s (cap 3); all else ≤ 3.
+
+## 2026-12-16 00:08Z · JACK · J55 tend (waiting); meters landed
+- First act: `experiments/cpu_budget.json` was dirty → committed by name (ruling 167).
+- Tend (`kernels status` + chain logs): k1b u1 seg 1, u2 seg 1 (seg 0 home 23:05, cut and carried by the chain), u3, u4, r3 u1 all RUNNING; seats 5/5; nothing whole, nothing to read.
+- Home times by slug clock written in J55's state (u1 whole ≈ 02:30Z, u2 ≈ 06:35Z) so the next slot knows which seat frees first: E3 timing (seed 974, wired at `f206ae5c`) takes it by rank 0.
+- W50 GPU: `kaggle quota` 5.20 h left (refresh 12-19 00Z); e2b is read, seat 2 closed — no order names these hours; reported, not burned.
+- Served: 4 (no cell read before it is whole). A thin slot: every order waits on Kaggle; Next-up 1–2 need a seat, 3–4 already done.
