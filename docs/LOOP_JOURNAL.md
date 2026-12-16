@@ -6139,3 +6139,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - J57: u3/u4/u5 flying (u5 seated 16:34Z), u6/u7 waiters alive; nothing home until r3_3 (≈ 19:45Z). J58: tend (waiter 2062776 sleeps to W51). J59 done.
 - J52: the INBOX gap (e3_3..5 homes seen by no waiter) → armed r3 unit 5's waiter PID 2345450 on exactly that pool, launching only after both E3 waiters exit (E3 keeps rank). Clean wt jack-r3u5 @6022e2ac, job dry-printed (P6/C5/twin, seed 1463, 1M), gate dry-run open/shut.
 - Served: 6 (free Kaggle seats not left idle overnight), 3 (round 3 races P2/P6 against K1 — the learning rule is held by race, not assumed).
+
+## 2026-12-16 18:15Z · JACK · J57 — E3 units 1–2 exported and contract-checked, unread
+- Every order tend-only: Kaggle 5/5 RUNNING (checked per kernel 18:10Z), u6/u7/r3u5/J58 waiters alive, next home r3_3 seg 1 ≈ 19:45Z. J55/J59 done, Next-up done/struck.
+- J57 harvest step: `j24_launch export --variant e3 --seeds 1 2` wrote 4 cells (E3-A/E3-X × 3101/3102), all complete at the frozen pin.
+- Ran each through the reader's own `_late` gate printing only refusal + presence (no meal numbers seen): 0 refusals; E3-A has its tail lives on both seeds. A missing tail would have been found now, while a relaunch is still cheap, not at read time.
+- Served: 4 (the five-seed read stays whole and unpeeked; its refusals are tested before the once is spent), 6 (no idle seat — all five full).
