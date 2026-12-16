@@ -6039,3 +6039,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - k1b u2 seg 1 came home 06:02Z with all three cells (W/F/R 3302) cut at the cap and carried; its chain pushed seg 2 `…00920` itself (≈ 13:30Z). u3 seg 1 flying. The read (all four units) now waits on u2's third segment, not ≈ 10Z.
 - Seats 5/5; r3 unit 4 waiter PID 1884151 alive (74 min), log empty. Next-up 1–4 discharged or held (E3 by ruling 227 (4) for the 12-16 sitting); weight-norm check already in FORGE_POOL.
 - Served: 4 (the read waits for whole lives instead of reading three units early). Thin slot, every order on Kaggle — repeats the 03:40 finding for the Director.
+
+## 2026-12-16 07:50Z · JACK · J57 — E3 frozen at five seeds, first unit's waiter armed
+- Ruling 228 written into `e3_teacher_labels.md`: seeds 3101–3105, every clause ≥ 4 of 5 (old 2-of-3 struck, multipliers unchanged), E3's own E2CM-Z/H/HY on 3104/3105; late [150k, 300k) / tail [300k, 360k) made explicit. FROZEN `0ba8a7db`.
+- Bug caught before any seed: `e3` not in `S2_TAGS` → `_whole` used the eye-race contract (needs `race`), so every finished E3 cell read NOT whole and a chain would carry a home unit. Fixed + planted mutant test; `s2_cell` gives E3 late/tail. test_j24_launch, test_e3_teacher_labels, test_e2c_kernel ALL PASS (jack-std).
+- 7 jobs dry-printed at the pin. Seats 5/5: r3u4's waiter keeps the next seat (J52), E3 u1 waiter PID 1960465 the one after.
+- Pre-existing red found: test_e2b_read's "not home" clause is stale since the 12-15 reads → INBOX.
+- Served: 4 (a test that could fail, five seeds, nothing lowered; a launcher bug that would have mis-carried his lives fixed before it cost a seat) and 2 (the teacher stays outside him).

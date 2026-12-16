@@ -133,6 +133,8 @@ prior: published — a critic that sees more than the actor (asymmetric actor-cr
 branches: **teaches** (> 1.5 × max(H, E3-X) on ≥ 4 of 5, tail holds) → E3-A is B's training rig on H in the race draft; say so, the sitting drafts. · **eats but does not teach** → H stands alone as the race-eye; the teacher is closed for stage 2. · **control VOID / E3-X as good as E3-A** → the gain is width or the extra channels, not the labels: say so, closed. · **tail falls (< 0.8 × own late once the labels are zeroed)** → he leaned on the teacher: NOT credited (philosophy 2), number to LAB. · a cell cut → ruling 197's one relaunch from carry; a seed lost → read at n the frozen rule allows, never a swapped seed. · the reader refuses → fix it with a planted test; never read by hand.
 serves: M3 (a race-eye that can tell brains apart), M5 · philosophy 2 (adults teach, never his parts), 4, 7 (END-FIT: learned perception).
 **done when:** E3 is frozen, five units are home and it is read once into the prereg and §12.
+state: 12-16 07:50 (JACK) **E3 FROZEN `0ba8a7db`** (ruling 228 in: seeds 3101–3105, every clause ≥ 4 of 5; late = lives starting [150k, 300k), tail [300k, 360k) made explicit). 7 units: 1–5 E3-A/E3-X per seed, 6–7 E2CM-Z/H/HY on 3104/3105; ≈ 26–28 kernel-h. All 7 jobs dry-printed at the pin. Bug fixed before any seed: e3 was not in `S2_TAGS`, so a chain read every finished E3 cell NOT whole (planted test).
+state: Seats 5/5. r3u4 waiter (1884151) takes the next freed seat; **E3 u1 waiter PID 1960465** (`/data/jack-logs/e3/wait_then_e3u1.sh`, log `waiter_e3u1.log`, clean wt `/data/wt/jack-e3u1` @pin, gate dry-run open/shut, gives up 12-17 07:00Z) takes the one after. NEXT: arm u2's waiter (one a slot); write `e3_read` (bars in code, planted tests) before any unit lands.
 state: 12-16 06:50 (DIRECTOR) built `b2ed5146` / `d4c178cd` / `b000aeeb` / `f206ae5c`; timing home 27.51 dec/s; NOT frozen. Start at Do (1).
 
 ### J58 — Brain A's pilot on the eye that works: does the world-model brain eat through H? (ruling 229; the free GPU)
@@ -218,6 +220,7 @@ serves: the loop stays alive on a shared box · philosophy 6, 5.
 state: 12-16 06:50 (DIRECTOR) new.
 
 ## INBOX — one line each, workers add, the Director empties
+- (JACK, J57 12-16 07:50) `tests/test_e2b_read.py` FAILS at HEAD, pre-existing: it asserts the real e2b/e2c preregs refuse "not home", but both families came home and were read 12-15 — the test is stale, not the reader. Not touched in this lane.
 (emptied 2026-12-16 06:50 — e2c / e2b reads → rulings 228, 229, 231, orders
 J57–J59; B-mem look 1 → read, closed, unit 5 print-only; rulings 226, 227
 kept; §35 / §12 RESEARCH answers → J59's and J58's priors; LAB mouth taxis →
