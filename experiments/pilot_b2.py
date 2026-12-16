@@ -712,6 +712,9 @@ PILOT_E2CM_ARMS = {"E2CM-Z": {**PILOT_E2NB_ARMS["E2NB-B"], "blind": True},
 # draft's 50k is NOT whole 20k chunks (350k % CHUNK = 10k: chunk_rule refuses the cell), so the
 # tail is 60k, the smallest whole tail >= the drafted 50k (DRAFT; the sitting freezes it).
 E3_LEAVES_AT, E3_TAIL = 300_000, 60_000
+# Ruling 228 (12-16): FIVE seeds; 3104-3105 get E3's own E2CM-Z / H / HY comparison cells.
+E3_SEEDS = (3101, 3102, 3103, 3104, 3105)
+E3_CMP_SEEDS = (3104, 3105)
 PILOT_E3_ARMS = {"E3-A": {**PILOT_E2CM_ARMS["E2CM-H"], "teacher": "A", "critic": "teacher",
                           "teacher_leaves_at": E3_LEAVES_AT},
                  "E3-X": {**PILOT_E2CM_ARMS["E2CM-H"], "teacher": "X", "critic": "teacher"}}

@@ -262,8 +262,11 @@ S2_READER_ARM = {"S2-B": "B", "S2-F-blind": "F-blind",   # chain arm -> stage2_r
                  "E2-B": "B", "E2-F-blind": "F-blind",   # J49 E2: same reader contract
                  # J53 e2b / e2c (300k): read by experiments.e2b_read, files per variant dir
                  "E2B-Z": "Z", "E2B-N": "N", "E2B-NB": "NB", "E2B-S": "S",
-                 "E2CM-Z": "Z", "E2CM-H": "H", "E2CM-HY": "HY"}
+                 "E2CM-Z": "Z", "E2CM-H": "H", "E2CM-HY": "HY",
+                 # E3 (prereg e3_teacher_labels.md, ruling 228): its own reader, same contract
+                 "E3-A": "E3-A", "E3-X": "E3-X"}
 S2_LATE_FROM = 500_000
+E3_LATE_TO = 300_000      # prereg/e3_teacher_labels.md: E3's late ends where the teacher leaves
 E2B_LATE_FROM = 150_000   # prereg/e2b_why_blind.md + e2c_mouth_eye.md "The bar": late = lives >= 150k
 S2_WINDOW = 50_000
 
@@ -286,11 +289,17 @@ def s2_cell(rec: dict) -> dict:
            "seed": rec.get("seed"), "T": T, "complete": complete}
     if not complete:
         return out
-    late_from = E2B_LATE_FROM if rec.get("pilot_arm") in E2B_ONLY + E2CM_ONLY else S2_LATE_FROM
-    t, late, rows = 0, [], [[] for _ in range(max(T // S2_WINDOW, 1))]
+    arm = rec.get("pilot_arm")
+    late_from = E2B_LATE_FROM if arm in E2B_ONLY + E2CM_ONLY + E3_ONLY else S2_LATE_FROM
+    # E3 (prereg "The bar", ruling 228): late = lives STARTING in [150k, 300k) — the teacher
+    # present; tail = lives starting in [300k, 360k) (E3-A only, labels zeroed).
+    late_to = E3_LATE_TO if arm in E3_ONLY else None
+    t, late, tail, rows = 0, [], [], [[] for _ in range(max(T // S2_WINDOW, 1))]
     for life in lives:
-        if life["cause"] != "unfinished" and t >= late_from:
+        if life["cause"] != "unfinished" and t >= late_from and (late_to is None or t < late_to):
             late.append(R._meals(life))
+        elif life["cause"] != "unfinished" and late_to is not None and t >= late_to:
+            tail.append(R._meals(life))
         t += int(life["decisions"])
         rows[min((t - 1) // S2_WINDOW, len(rows) - 1)].append(R._meals(life))
     win = [sum(r) / len(r) for r in rows if r]
@@ -298,6 +307,9 @@ def s2_cell(rec: dict) -> dict:
                late_lives=len(late), late_from=late_from,
                best_window_meals_per_life=max(win) if win else float("nan"),
                windows=[round(sum(r) / len(r), 3) if r else None for r in rows])
+    if late_to is not None:                  # E3 only; every other variant's cell unchanged
+        out.update(late_to=late_to, tail_lives=len(tail),
+                   tail_meals_per_life=(sum(tail) / len(tail)) if tail else float("nan"))
     if rec.get("memfloor") is not None:
         out["memfloor"] = rec["memfloor"]
     return out

@@ -1,8 +1,30 @@
 # Pre-registration — E3: the kind labels as a teacher (critic), not an eye (actor)
 
-**STATUS: DRAFT 2026-12-14 15:35 UTC, re-drafted 12-15 21:30 under ruling 227 (actor = e2c's H)
-(JACK worker, ORDERS Next-up 1). NOT frozen — the 12-16 sitting places it. Not timed. No seed of
-any arm has run.**
+**STATUS: FROZEN 2026-12-16 07:40 UTC (JACK worker, J57; rulings 127(c), 135, 227, 228). Venue Kaggle
+CPU, `j24_launch --variant e3`, 7 units (5 E3 seeds + 2 comparison units), cap 2 segments; the pin is
+the commit that carries this line. No seed of any arm had run at the freeze.**
+
+(drafted: STATUS: DRAFT 2026-12-14 15:35 UTC, re-drafted 12-15 21:30 under ruling 227 (actor = e2c's
+H); ruling 228 written in 12-16 07:30 (JACK, J57) — five seeds, 4 of 5.)
+
+## Ruling 228 (2026-12-16 06:50 UTC): FIVE seeds, every clause ≥ 4 of 5 (written before any seed)
+
+- Seeds **3101–3105**. With n = 3 and one flat H seed (e2c s3102, ×1.02) "the labels teach" was
+  near a coin. Every clause below keeps its multiplier and now needs **≥ 4 of 5** (0.8 of the seeds
+  against 0.67 — stricter, nothing lowered).
+- Comparison rows: 3101–3103 are e2c's E2CM-Z / E2CM-H (FROZEN `08af3686`), NOT re-run. 3104–3105
+  have no e2c rows, so E3 runs its OWN **E2CM-Z, E2CM-H, E2CM-HY** on them at e2c's frozen settings
+  (`pilot_b2.PILOT_E2CM_ARMS`, byte-unchanged), 300k. They are E3's rows only: e2c's read is NOT
+  reopened and its "H credited" is not re-scored by them. HY is run (ruling 228 names it) but enters
+  no clause below.
+- Units (`j24_launch --variant e3`, cap 2 segments): units 1–5 = seed 3101+i's E3-A (360k) + E3-X
+  (300k); unit 6 = E2CM-Z/H/HY on 3104; unit 7 = the same on 3105.
+- Price: 5 × ≈ 3.6 (E3 units, 27.51 dec/s timed) + 2 × ≈ 3.7–5 (e2c's Z binds at 22.82 dec/s,
+  300k ≈ 3.65 h) ≈ **26–28 Kaggle-CPU kernel-h**.
+- Late / tail made explicit (it was implied by "≥ 0.8 × its own late"): **late = finished lives
+  STARTING in [150k, 300k)** (the teacher present; E3-X and the E2CM rows end at 300k so this is
+  their whole late half); **tail = finished lives starting in [300k, 360k)** (E3-A only). Cells by
+  `jc.s2_cell` (`late_to`, `tail_meals_per_life`; planted test in `tests/test_j24_launch.py`).
 
 ## Since drafted — ruling 227 (2026-12-15 20:58 UTC): the actor is H, not NB (text, JACK 21:30)
 
@@ -95,10 +117,14 @@ cap) → 3 seeds ≈ 11 Kaggle-CPU kernel-h. Price only; nothing frozen or seate
 ## The bar (written before any seed)
 
 Late = lives starting ≥ 150k; tail = lives starting in 300k–360k.
-- **E3-A eats**: late meals a life > 2 × E2CM-Z's, on ≥ 2 of 3 seeds (does NOT discriminate: H alone eats 2/3).
-- **The labels teach**: E3-A late meals a life > 1.5 × max(E2CM-H, E3-X), on ≥ 2 of 3 seeds. **This clause carries the test.**
-- **Control fails**: E3-X ≤ 1.5 × E2CM-H on ≥ 2 of 3. If E3-X fails to fail, the read is VOID.
-- **Survives the teacher leaving**: E3-A tail meals a life ≥ 0.8 × its own late, on ≥ 2 of 3.
+(Ruling 228: every "of 3" below is now **≥ 4 of 5**, seeds 3101–3105; the 2-of-3 text is kept
+struck so the change is visible.)
+- **E3-A eats**: late meals a life > 2 × E2CM-Z's, on ~~≥ 2 of 3~~ **≥ 4 of 5** seeds (does NOT discriminate: H alone eats 2/3).
+- **The labels teach**: E3-A late meals a life > 1.5 × max(E2CM-H, E3-X), on ~~≥ 2 of 3~~ **≥ 4 of 5** seeds. **This clause carries the test.**
+- **Control fails**: E3-X ≤ 1.5 × E2CM-H on ~~≥ 2 of 3~~ **≥ 4 of 5**. If E3-X fails to fail, the read is VOID.
+- **Survives the teacher leaving**: E3-A tail meals a life ≥ 0.8 × its own late, on ~~≥ 2 of 3~~ **≥ 4 of 5**.
+- A seed lost (a cell errors after ruling 197's one relaunch) is read at the n the clauses still
+  allow (4 of 4 left), never by a swapped seed.
 - A run with no late life is refused by name; its seed counts as neither.
 
 ## What each reading means
@@ -108,11 +134,11 @@ Late = lives starting ≥ 150k; tail = lives starting in 300k–360k.
 - Eats, teaches, does NOT survive → a teacher he cannot take home: fails END-FIT row 2; recorded,
   not seated; the forge looks at distilling the critic (LBC-style) next.
 - Does not teach → labels in the critic do not help B on this eye; the eye question goes to J53/J54.
-- A pilot (3 seeds, 300k): a direction, not a race verdict.
+- A pilot (5 seeds, 300k): a direction, not a race verdict.
 
 ## Settings that differ from S2-B as raced
 
 1. Actor eye `bins16` → `row128`/`namebits` re-read through `mouth_eye="H"` (as e2c's E2CM-H).
 2. Critic input widened by the `bins16` kind channels (E3-A) or permuted ones (E3-X).
-3. Seeds 3101–3103; n = 3; T 300k (+60k tail on E3-A).
+3. Seeds 3101–3105 (ruling 228); n = 5; T 300k (+60k tail on E3-A).
 4. No eye blackout (E2's 1b).

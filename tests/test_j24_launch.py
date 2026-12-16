@@ -1577,10 +1577,35 @@ def test_e3_variant_packs_a_x_units_times_on_974_and_carries_per_arm_T():
     try:
         jl.set_variant("e3")
         assert jl.PREREG == "docs/research/prereg/e3_teacher_labels.md"
-        assert jl.TAG == "e3" and jl.SEEDS == (1, 2, 3) and jl.MAX_SEGS == 2
+        assert jl.TAG == "e3" and jl.SEEDS == (1, 2, 3, 4, 5, 6, 7) and jl.MAX_SEGS == 2
         assert jl.ARMS == jc.E3_ONLY == ("E3-A", "E3-X")
-        for u, sd in zip((1, 2, 3), (3101, 3102, 3103)):
+        for u, sd in zip((1, 2, 3, 4, 5), (3101, 3102, 3103, 3104, 3105)):   # ruling 228
             assert jl.cells(u) == [("E3-A", sd), ("E3-X", sd)], jl.cells(u)
+        for u, sd in zip((6, 7), (3104, 3105)):     # E3's own comparison rows (ruling 228)
+            assert jl.cells(u) == [("E2CM-Z", sd), ("E2CM-H", sd), ("E2CM-HY", sd)], jl.cells(u)
+            assert jl.kernel_T(jl.cells(u), jl.RUN_T) == {a: 300_000 for a in jc.E2CM_ONLY}
+        # an E3 record carries `lives`, never `race`: _whole must read it by the s2 contract
+        # (planted 12-16: under er_cell every finished E3 cell read NOT whole)
+        T = 360_000
+        lives = [{"decisions": 100_000, "cause": "starved", "floor_meals": 3, "apples": 0},     # starts 0
+                 {"decisions": 100_000, "cause": "starved", "floor_meals": 5, "apples": 0},     # starts 100k
+                 {"decisions": 110_000, "cause": "starved", "floor_meals": 9, "apples": 0},     # 200k: late
+                 {"decisions": 40_000, "cause": "starved", "floor_meals": 4, "apples": 0},      # 310k: tail
+                 {"decisions": 10_000, "cause": "unfinished", "floor_meals": 0, "apples": 0}]   # never counted
+        rec = {"pilot_arm": "E3-A", "seed": 3101, "T": T, "decisions": T, "rc": 0, "lives": lives}
+        assert jl._whole(rec), "a finished E3 cell read not whole"
+        saved = jl.S2_TAGS
+        try:
+            jl.S2_TAGS = tuple(t for t in saved if t != "e3")
+            assert refused(lambda: jl._whole(rec)) or not jl._whole(rec), \
+                "mutant: e3 outside S2_TAGS still read whole"
+        finally:
+            jl.S2_TAGS = saved
+        c = jc.s2_cell(rec)
+        assert c["late_from"] == 150_000 and c["late_to"] == 300_000
+        assert c["complete"] and c["arm"] == "E3-A"
+        assert c["late_lives"] == 1 and c["late_meals_per_life"] == 9, c   # tail life NOT late
+        assert c["tail_lives"] == 1 and c["tail_meals_per_life"] == 4, c
         others = {str(v["out"]) for k, v in jl.VARIANTS.items() if k != "e3"}
         assert str(jl.OUT) not in others, "e3 writes its own folder"
         others_t = {str(v["timing"]) for k, v in jl.VARIANTS.items() if k != "e3"}

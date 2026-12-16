@@ -297,10 +297,13 @@ def e2c_pack() -> dict:
 
 
 def e3_pack() -> dict:
-    """{unit: [(arm, seed), ...]} — E3 (DRAFT, ruling 227): seed 3101+i's E3-A / E3-X, a unit
-    -> 3 units, paired with e2c's E2CM-Z / E2CM-H rows by seed (not re-run)."""
-    from experiments.pilot_b2 import E2_SEEDS
-    return {i + 1: [(a, s) for a in jc.E3_ONLY] for i, s in enumerate(E2_SEEDS)}
+    """{unit: [(arm, seed), ...]} — E3 (ruling 228): units 1-5 = seed 3101+i's E3-A / E3-X;
+    units 6-7 = E3's OWN comparison rows on 3104 / 3105 (E2CM-Z / H / HY at e2c's frozen
+    settings). 3101-3103 pair with e2c's rows by seed (not re-run)."""
+    from experiments.pilot_b2 import E3_SEEDS, E3_CMP_SEEDS
+    units = [[(a, s) for a in jc.E3_ONLY] for s in E3_SEEDS]
+    units += [[(a, s) for a in jc.E2CM_ONLY] for s in E3_CMP_SEEDS]
+    return {i + 1: u for i, u in enumerate(units)}
 
 
 def s2m_pack() -> dict:
@@ -313,7 +316,9 @@ def s2m_pack() -> dict:
 
 # Tags whose cells use stage2_read's contract (jc.s2_cell): stage 2's arms and
 # J49's E2 (same late-meals reader, seed + blind twin). Everything else: er_cell.
-S2_TAGS = ("s2", "s2m", "e2", "e2b", "e2c")   # e2b/e2c: s2 contract, late >= 150k (jc.E2B_LATE_FROM)
+S2_TAGS = ("s2", "s2m", "e2", "e2b", "e2c", "e3")   # e2b/e2c/e3: s2 contract, late >= 150k (jc.E2B_LATE_FROM)
+# e3 added 12-16 (J57, before its freeze): E3 records carry `lives`, not `race`, so under
+# er_cell `_whole` read EVERY E3 cell not whole and a chain would carry a finished unit.
 PACK = None          # {unit: cells} for a packed variant; None = one seed's ARMS a kernel
 # The eye race's rule line 1: a cell not home whole "after one relaunch from its
 # last whole carry" VOIDs the race. 12-05: unit 10 lost H-bins16_s3210 and
