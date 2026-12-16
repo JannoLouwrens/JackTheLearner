@@ -6158,3 +6158,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Exported u4 → `s2_E3-{A,X}_s3104.json`; ran all 6 exported cells through `e3_read._late` printing only refusal/presence: 0 refusals, every E3-A has tail lives. No meal number seen.
 - Kaggle 20:25Z: u3, u5, u6 RUNNING (u3 is slower than u4 despite starting 7 min earlier — not a fault yet). Home u1, u2, u4; flying u3, u5, u6; u7 + r3u5 wait on the gap-filler.
 - Served: 6 (a free seat filled the minute it freed), 4 (the five-seed read stays whole, unpeeked, its refusals tested before the once is spent).
+
+## 2026-12-16 20:40Z · JACK · J57 — r3_3 finished early; its seat went to u7, not to an idle night
+- r3_3's chain wrote CHAIN DONE 20:35Z (the 19:35 slot expected a seg 2 to ≈03Z). u6's waiter refused correctly (u6 already seated by the gap-filler); u7's waiter counted 4 of the 5 freed seats it needs and would have left the seat idle.
+- Seated u7 (E2CM-Z/H/HY, seed 3105) by hand 20:38Z with the gap-filler's exact launch (wt clean @ pin 0ba8a7db, JACK_WATCHER=cpu); Kaggle RUNNING 20:39Z. Noted in u7's waiter log; it refuses on log-exists.
+- Kaggle 5/5: u3, u5, u6, u7, r3_4. Gap-filler's next = r3u5 on the next E3 home. Home: u1, u2, u4. Nothing read.
+- Served: 6 (free seat not idled), 4 (E3's five-seed read now has every unit in flight or home).
