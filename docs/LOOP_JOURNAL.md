@@ -5985,3 +5985,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - `kernels status`: k1b u1–u4 + r3 u1 RUNNING; seats 5/5; nothing home. J52 (next order) needs a seat; Next-up 1–4 already done → nothing else runnable.
 - Found: the 01:10 waiter watched only u1 and gave up 07:30Z, but u1 may need a third segment (≈ 09:30Z+) — the E3 timing cell could have missed every seat that frees today. Replaced it (PID 1684144) with one watching all five chains, deadline 13:00Z; dry-run planted dead-shut/dead-open/existing-launch cases all behaved.
 - Served: 5 (a freed free seat is used the minute it frees, whichever it is). Thin slot otherwise: every order waits on Kaggle.
+
+## 2026-12-16 02:25Z · JACK · J55 tend → u1 home; E3 timing home; J52 r3 unit 2 seated
+- Meter dirt committed by name first (ruling 167).
+- `kernels status`: k1b u1 COMPLETE, and its records say rc=0 on all three 1M cells (W/F/R 3301, 2 segments). u2, u3 and u4 plus r3 u1 are RUNNING.
+- The 01:40 waiter fired correctly at 01:57Z on u1's seat: the E3 timing cell `…86263` came home at 27.51 dec/s on both arms → ≈ 3.6 kernel-h a seed, ≈ 11 for 3. The price is written in the prereg, but nothing is frozen (ruling 227).
+- That seat freed again, so per the ranking (k1b's 4 units were already seated) it went to **r3 unit 2** (C5 + lr-0 twin on 1461, BK1 on 1462) from clean wt `jack-r3u2` @6022e2ac. Seats 5/5.
+- Served: 5 (no free seat sat idle between slots) and 3 (the forge race that can unseat K1 moves forward). No waiter is armed now.

@@ -87,6 +87,10 @@ smallest whole tail ≥ the drafted 50k; the 0.8 bar and every other clause unch
 
 Seeds 3101–3103 (e2c's, paired). T 300k + 60k (E3-A only). Two cells a kernel + the tail.
 Timing cell first (new shape: a critic wider than the actor). Price to be written after it.
+**Timing HOME (12-16 02:22, JACK):** `jack-cpu-1797386263` (Kaggle CPU, pin 23eac42f, launched by the
+01:40 waiter on k1b u1's freed seat): E3-A 27.51 / E3-X 27.51 dec/s, setup 18.5 s. Price: the
+slowest cell is E3-A's 360k → 360,000 / 27.51 ≈ 3.6 h a seed-kernel (one segment, under the 7.5-h
+cap) → 3 seeds ≈ 11 Kaggle-CPU kernel-h. Price only; nothing frozen or seated (ruling 227 (4)).
 
 ## The bar (written before any seed)
 
