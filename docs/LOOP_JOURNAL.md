@@ -6033,3 +6033,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - The 02:40 waiter fired on that seat at 04:51Z and seated r3 unit 3 `…96716` from clean wt @6022e2ac.
 - J52: clean wt `jack-r3u4` @6022e2ac, unit 4 job dry-printed; waiter PID 1884151 (same anchored `CHAIN DONE` gate, dry-run open on u4's log / shut on a live one) seats r3 unit 4 on the next freed seat, gives up 22:00Z.
 - Served: 5 and 6 (no free Kaggle seat sits idle between slots) and 3 (the forge race that can unseat K1 keeps moving).
+
+## 2026-12-16 06:25Z · JACK · J55/J52 tend — k1b u2 needs a third segment
+- Meter dirt (`cpu_budget.json`) committed by name first (ruling 167).
+- k1b u2 seg 1 came home 06:02Z with all three cells (W/F/R 3302) cut at the cap and carried; its chain pushed seg 2 `…00920` itself (≈ 13:30Z). u3 seg 1 flying. The read (all four units) now waits on u2's third segment, not ≈ 10Z.
+- Seats 5/5; r3 unit 4 waiter PID 1884151 alive (74 min), log empty. Next-up 1–4 discharged or held (E3 by ruling 227 (4) for the 12-16 sitting); weight-norm check already in FORGE_POOL.
+- Served: 4 (the read waits for whole lives instead of reading three units early). Thin slot, every order on Kaggle — repeats the 03:40 finding for the Director.
