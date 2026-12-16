@@ -3581,21 +3581,21 @@
         "detached:a_timing_e2h.log": 50.91,
         "detached:chain_e3_1.log": 558.28,
         "detached:chain_e3_2.log": 409.9,
-        "detached:chain_e3_3.log": 96.01,
-        "detached:chain_e3_4.log": 85.61,
-        "detached:chain_e3_5.log": 33.23,
+        "detached:chain_e3_3.log": 117.06,
+        "detached:chain_e3_4.log": 106.65,
+        "detached:chain_e3_5.log": 43.57,
         "detached:chain_k1b_1.log": 286.53,
         "detached:chain_k1b_2.log": 846.53,
         "detached:chain_k1b_3.log": 1121.21,
         "detached:chain_k1b_4.log": 438.08,
         "detached:chain_r3_1.log": 1313.63,
         "detached:chain_r3_2.log": 1215.85,
-        "detached:chain_r3_3.log": 777.58,
-        "detached:chain_r3_4.log": 436.99,
+        "detached:chain_r3_3.log": 798.63,
+        "detached:chain_r3_4.log": 458.02,
         "detached:launch_e3_timing.log": 28.29,
         "detached:launch_j58_pilot_h_s4103.log": 412.16
       },
-      "used_s": 12435.64
+      "used_s": 12530.15
     }
   },
   "last_child_s": {
