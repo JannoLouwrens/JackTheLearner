@@ -5967,3 +5967,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Found: seg 0 reached only 400k (u2) / 440k (u3), not the 500k a 2-segment plan assumed → both need a third segment (cap 4 holds); home times corrected in J55's state (u2/u3 ≈ 10:30Z, not 06:35Z).
 - Next-up 1 (E3 per-arm T) already wired; Next-up 2 needs a seat; 3–4 done. Nothing else runnable without a seat.
 - Served: 4 (a segment counted home only on its records' rc=0; a wrong home time fixed before a slot read early). Thin slot: every order waits on Kaggle.
+
+## 2026-12-16 01:10Z · JACK · J55 tend; E3 timing waiter armed on u1's seat
+- `kernels status`: k1b u1–u4 + r3 u1 RUNNING; seats 5/5; nothing home, nothing to read.
+- Armed a zero-CPU waiter (PID 1667110): k1b u1's chain process exits + log ends with an anchored `CHAIN DONE ` line → E3 timing cell (ruling 227 (3), rank 0) launched from clean wt `/data/wt/jack-e3t` @23eac42f via launch_detached. Gate dry-run: open on e2c's finished log, shut on u1's live one. Saves the ≈ 1 h a freed seat sat idle between slots.
+- Next slot: read `/data/jack-logs/e3/waiter.log`, do not double-launch; verify u1's cell records rc=0 before counting it home.
+- Served: 5 (the loop's free seats used the minute they free, not the hour after). Thin otherwise: everything waits on Kaggle.
