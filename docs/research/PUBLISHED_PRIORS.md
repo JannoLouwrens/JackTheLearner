@@ -547,45 +547,42 @@ Long form: `/data/jack-research/sec12r_1216/` (A_small_vision, B_sense_added_lat
 
 **Not verified:** EDGE, IBRL (via a summariser); UNREAL's reward-prediction alone; RLDX-1; DASH, Pawlak 2025, greedy learner (abstracts); Hubel & Wiesel (memory); AAI foraging scores (plot); 11-16's list (R2-Dreamer/TD-MPC2 curves, Dreamer sizes, Mac render, Achille, AAI rays vs pixels).
 
-## 13. The lie-still trap: movement cost, and the reward that got agents eating (RE-CHECK IN PROGRESS 2026-12-16 16:10 UTC, rule 4 — oldest section; 2024–26 survival/homeostatic rewards + a learned meal-prediction head (OUTSIDER E-a); written 2026-11-16; serves J8; answers the INBOX `RESEARCH:` line of 11-16 16:04)
+## 13. The lie-still trap: movement cost, and the reward that got agents eating (re-checked 2026-12-16 vs 2024–26 work, our J8/J11/e2b rows, OUTSIDER E-a; written 11-16; serves stage 3's dial, OUTSIDER E-a)
 
-Long form: `/data/jack-research/research_notes/j8_lie_still/` (three parts).
+Long form: `/data/jack-research/` — `research_notes/j8_lie_still/`, 11-16 text verbatim `sec13_as_of_2026-11-16.md`, re-check `sec13r_A/` (rewards), `sec13r_B/` (meal head), `sec13r_ours.md`.
 
 **Already known**
-- **No published survival world charges the body for moving.** Drain is equal moving or still in the two-resource ant (0.00015/step, `two_resource_env.py` L386-388), EVAAA, Crafter, ForageWorld, Neural MMO, Animal-AI; Avalon's cost is 1e-8 vs a 1e-4 frame cost, and 0 at evaluation. A motionless body there lives as long as a random one (Crafter, run here, 40 seeds: no-op 172 steps, random 187). **Ours: 600 s still vs 302 s random. No from-scratch learner is on record eating reliably under a 2–3× movement drain.**
-- **The trap is well recorded in locomotion with an energy price.** Kwiatkowski 2023 (PPO; basal 2.23, movement 1.26·v²): "the global optimum for a typical discount factor around 0.99 is v=0"; pure energy reward failed even from a goal-seeking start. Hwangbo 2019, Solo12 2023, Yu 2018: standing still is the local optimum under a motion penalty. Hollenstein 2022 (SAC/TD3, MountainCarContinuous, +100 goal, force cost): agent settles on "not performing any action", return 0.
-- **Cures with evidence:** cost curriculum (Hwangbo: factor from 0.3, k ← k^0.997; Solo12: 0 → 1; Kwiatkowski: worked in 4 of 5 scenarios); γ = 1 or longer (Kwiatkowski); reward toward the goal (same); noise that holds its direction (Hollenstein: OU σ 0.5 solves, Gaussian σ 0.6 does not); more steps (Fu 2021: stands still to ~5×10^7 steps, then walks; ForageWorld: stationary ~1.3×10^9 steps with NO movement cost).
-- **Cures with negative evidence:** alive bonus (Reda 2020: bonus 5 "balances but never steps forward"); white-noise floor alone (Hollenstein).
-- **Rewards that worked:** two-resource ant, 100·(D_t − D_{t+1}), nothing on eating, PPO γ 0.99, 150M steps (best of five forms, abstract only); Crafter, health change/10, no hunger charge (eat cow 12–26% of episodes at 1M); Avalon, food − a near-zero frame cost. EVAAA's default: −0.01·Σdev² per step, −100 at death; **its +100-on-eating branch, which `dr100-eat` copies, is OFF by default.** Pure +1-per-food lost Yoshida's five-way and failed on rllab Ant Gather (Duan 2016).
+- **Movement is priced almost nowhere.** Not trp_env, EVAAA, Crafter (no-op 172 vs random 187 steps), ForageWorld, NMMO, Animal-AI; Avalon 1e-8. NEW: **Kanagawa & Doya 2024** (2406.15016, PPO, ~10M): drain e_basic 0.001 + 2e-5·|a| (≈1–2× basal; ours ≤ 3×, `drives.py:84-85`); Table 3: e_act 2e-5 → 0 % extinct, 3e-5 → 50 %, 4e-5 → 100 % — **a narrow viable band**; evolved rewards paid a *bonus* for moving in 2 of 5 seeds. Yoshida 2024 robot (bioRxiv 2024.06.03.597087, PPO): moving costs heat only; it rests and goes to food when low — adaptive, not a trap.
+- **Trap in locomotion with an energy price:** Kwiatkowski 2023 ("optimum at γ≈0.99 is v=0"); Hwangbo 2019, Solo12, Yu 2018; Hollenstein 2022 (SAC/TD3, MountainCarContinuous, return 0). No 2024–26 paper shows it under an off-policy learner in a survival world.
+- **Cures on record:** cost curriculum (Hwangbo k←k^0.997; Solo12; Kwiatkowski 4/5); γ = 1; goal shaping; OU noise σ 0.5 (Hollenstein); more steps (Fu 2021 ~5×10⁷; ForageWorld ~1.3×10⁹); slow movement free (zebrafish 2510.03699). Negative: alive bonus (Reda 2020), white noise.
+- **Rewards that worked:** trp_env 100·ΔD, PPO, 150M; Crafter health/10 (cow 12–26 % at 1M); Avalon; **EVAAA NeurIPS 2025**: Σβ·ΔD, no movement term; PPO/DQN survive only level 1-1; DreamerV3-S with **no vision fails to learn** (App. J.2) — the nearest published "perception-limited" failure. Its +100-on-eat branch is OFF by default. +1 per food lost Yoshida's five-way and Ant Gather (Duan 2016).
+- **OUR RECORD TESTED §13 (J11, `b4aa10f3`, 5 seeds × 300k, `pilot_b2.py:436-441`) and refuted it:** predicted K (movement free) SUSTAINED → SLIDES 5/5; P (`dr100-eat-pos`) NEAR RANDOM → SLIDES; B0 SLIDES → NEAR RANDOM; G (γ 0.999) SLIDES. K meals/life 1.08→.16, twin 1.36→.82. J8: white, pink and gSDE noise all slide (0 sustained in 544/602/2350 lives) — OU-style held noise did NOT cure it here. Movement fell 25–55 % (6/6) but freeing it did not stop the slide: the cause was the learner (entropy ≈ 15–18× task reward a decision, §19) and the eye. With auto entropy (ruling 64) the **blind** learner eats 5.84/9.55/12.20 late meals a life at 300k (`e2b_why_blind.md:11`); labelled eye + K1 33.11 at 1M.
+- **11-16 arithmetic (inf, `drives.py`, `jack_env.py`):** stillness delays the drive bill past the 40 s horizon (0.067 vs 0.133·(1 − e) a decision); random foraging does not pay in energy at d 0.75 (one 0.31 meal per ~238 s buys 186 s) — only the +100 eat pay makes moving worth it.
+- **A learned meal-prediction head (OUTSIDER E-a):** UNREAL (1611.05397, A3C, pixels): reward head on the shared conv, 3 frames → FC128 → 3-class, 50/50 sampling; Labyrinth top-3 Fig 3: A3C 54 %, +RP 72 %, +RP+VR 79 %, UNREAL 87 %, ~2.5×10⁷ steps; dense Atari: nothing. Lample 2016 (ViZDoom): aux on the shared CNN helped, a separate net did not. Li 2022 (2206.05266, SAC, DMC pixels, 100k, 10 seeds): no aux loss incl. reward prediction beat augmentation alone; 11 of 19 no gain. Ni 2024 (2401.08898): reward prediction adds nothing to next-latent on 20 sparse MiniGrid tasks. **Lyle 2021 (2102.13089): random-cumulant heads help on sparse Atari** — SAC-AE (1910.01741): aux gradient into the critic's encoder, actor gradient cut.
 
-**Our arithmetic (inf; `drives.py:66-68, 117-118, 192`, `jack_env.py:282, 606-613`)**
-- Drive is (1 − e)², so a life under `dr100-eat` returns ≈ −100·(1 − d_birth) + ~100–120 per meal however lived (pilot: +16 at 1.15 meals, −78 at 0.20: matches). **Lying still does not shrink the bill, it delays it past the 40 s horizon**: 0.067·(1 − e) per decision at rest, 0.133·(1 − e) random. Death step costs ~0 in all three rewards.
-- In ENERGY, random foraging does not pay at d 0.75: a 0.31 meal buys 186 s of movement; random finds one per ~238 s (needs 1.3× random skill; at d 1, 0.08 buys 48 s: 5×). **Stillness is the right answer to the body's own economy until he forages better than random**; only the +100 eat pay makes moving worth it in reward (+0.084 per decision vs 0.067·(1 − e) extra).
-
-**Candidates** (none proven in a survival world with a movement drain)
-- **A. Movement-cost dial tied to d** (KAPPA × d; a world change). Only cure proven on the same failure, 3 papers, 10^7–10^8 PPO steps. Weak: a badly scheduled ramp falls back to stillness (1 of 5 in Kwiatkowski).
-- **B. `dr100-eat-pos`** (exists): no pay for stillness, death ~0, so intake-only: Crafter's and Avalon's shape, but the form that lost Yoshida's five-way. Expect: stops the slide to stillness; eating then rests on exploration alone.
-- **C. Longer horizon**, γ 0.999 (200 s) or 3-step returns: γ = 1 held in Kwiatkowski; no n-step SAC number found.
-- Not candidates: alive bonus; plain `homeo-dr` (the ant's reward; with our drain it pays stillness most).
+**Candidates**
+- **A. Keep today's world** (dial: movement free at d 0.75, `jack_env.py:494`). The slide is gone for other reasons; open only for d > 0.75.
+- **B. Cost ramp with competence** (KAPPA × d; Hwangbo/Solo12/Kwiatkowski, 10⁷–10⁸ PPO steps). Stage 3; mis-scheduled → stillness (1/5).
+- **C. Meal-prediction head on B's critic trunk** (E-a). Shown only with shared conv features, ≥10⁷ steps, sparse reward. Expect at 300k on a flat unshared 128-ray eye: a small gain at most (inf).
+- Not: alive bonus; eat-only pay.
 
 **Ours beside theirs**
 
-| setting | published | ours | cost |
+| setting | published | ours (file:line) | cost |
 |---|---|---|---|
-| moving / resting drain | 1.0 everywhere | 2 random, 3 full (`drives.py:84`) | stillness doubles life |
-| pay on eating | none (ant); +1 (Crafter) | +100 (`jack_env.py:613`) | EVAAA's off branch |
-| step cost | none, or drive rise | drive rise ×100 | pays stillness |
-| horizon | 100–333 steps; γ 1 for energy | 200 (`pilot_b.py:39`) | bill hidden past 40 s |
-| steps | 1M–150M | 300k (`pilot_b`) | 3–500× short |
+| move drain | 0 (most); 1–2× basal, narrow band (Kanagawa) | ≤ 3× (`drives.py:85`); 0 at d 0.75 (`jack_env.py:494`) | none at the entry rung |
+| reward | drive change only | drive ×100 + 100/eat (`jack_env.py:1265`) | EVAAA's off branch |
+| horizon | γ 0.99–0.999 | 0.995 | G (0.999) did not help (J11) |
+| aux head trunk | shared conv (UNREAL, Lample) | flat MLP, 128 unshared rays (`w0.py:225`) | UNREAL's sharing absent |
+| steps | 10⁶–10⁹ | 3×10⁵–10⁶ | 3–3000× short |
 
-**Known-answer check:** Hollenstein's MountainCarContinuous is §5's row 3, which B passed (5/5 > 90). Closer: two-resource ant with drain × (1 + action cost): no published number.
+**Known-answer check:** movement trap — Hollenstein's MountainCarContinuous (§5 row 3; B passed 5/5 > 90). Reward-prediction head — **no published small row exists**; the nearest are OFENet (2003.01629, SAC state input, 1M: Walker 5237 vs 3402; dynamics target, dense reward; ≈ 9–10 Kaggle CPU-h a run, inf) and Hlynsson & Wiskott (2105.03172, MiniGrid, PPO, smoothed-reward horizon 64).
 
-**What the record does NOT answer** (5 seeds, 300k; 4 runs per Kaggle CPU kernel)
-- KAPPA 0 vs KAPPA × d vs today, `dr100-eat`: predicted meals/life late ≥ random's 1.15 only in the first two.
-- `dr100-eat-pos` vs `dr100-eat` at today's KAPPA: predicted no slide to stillness (unfed lives stay ~300 s), meals near random.
-- γ 0.999 vs 0.995: predicted smaller effect than either above.
+**What the record does NOT answer**
+- E-a itself: SAC + meal-soon head, vector eye, 300k (≈ 27 CPU-h). Predict (inf): B+aux above plain B on ≤ 1 of 3 seeds; well below H. **The yoked twin may NOT fail** (Lyle 2021): the test must be B+aux > yoked, not yoked < blind. Head on the critic trunk, actor gradient cut (SAC-AE), 50/50 sampling; better on E-b's shared conv eye (UNREAL's setting).
+- Movement cost above d 0.75 under SAC with auto entropy: never run; stage 3. Predict (inf): stillness returns once the cost leaves Kanagawa's band.
 
-**Not verified:** every paper row came through a fetch summariser (quotes second-hand); only `trp_env`, EVAAA, Crafter and Avalon code read directly. Yoshida's five-way numbers (abstract only). `trp_env`'s death charge: one reading found −10, another none. EVAAA's steps and published decay rates. n-step SAC, average-reward learners and pay-on-intake-only never tested against this trap.
+**Not verified:** Yoshida 2024 five-way (Neural Netw. 177:106379) and the claim trp_env adds an action cost (via 2401.08999); EVAAA steps, bars; UNREAL axis, RP-alone speed-up; Lample, Mirowski, Li 2022 per-task rows; SALE, Craftax (abstracts); zebrafish costs. 11-16's rows via a fetch summariser; trp_env's death charge. Not read: Lin 2019, SPR, Dreamer reward-head ablations.
 
 ## 14. Smell: what learned to follow an odour, with which nose, in how many steps (2026-11-17; serves stage 3 "Other senses", seat `SM.02`; INBOX `RESEARCH:` 11-16 06:44)
 
