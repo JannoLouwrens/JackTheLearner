@@ -3526,13 +3526,13 @@
         "T0.25": 9.69,
         "detached:chain_k1b_1.log": 286.53,
         "detached:chain_k1b_2.log": 166.62,
-        "detached:chain_k1b_3.log": 157.33,
-        "detached:chain_k1b_4.log": 156.12,
-        "detached:chain_r3_1.log": 155.7,
+        "detached:chain_k1b_3.log": 167.75,
+        "detached:chain_k1b_4.log": 166.6,
+        "detached:chain_r3_1.log": 166.18,
         "detached:chain_r3_2.log": 12.05,
         "detached:launch_e3_timing.log": 28.29
       },
-      "used_s": 1375.97
+      "used_s": 1407.35
     }
   },
   "last_child_s": {
