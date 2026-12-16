@@ -503,46 +503,49 @@ Long form: `/data/jack-research/sec11r_{A,B,C}/notes.md` (free compute; Dreamer 
 
 **Not verified**: Kaggle's 12 h GPU / 9 h TPU caps and phone rule; MR.Q's GPU; the 2025 Nature text; TRC's term/chips; Modal's card rule; our CPU-fallback's cause; third-party Dreamer timings (snippets); jax-mps; on-device training via IREE/ONNX/TFLite (no primary source found).
 
-## 12. His eye, and a sense added later (2026-11-16; serves PLAN's decisive test, stage 3)
+## 12. His eye, and a sense added later (re-checked 2026-12-16 against 2024–26 work and our E2 / e2b / e2c / LAB mouth-taxis rows; written 11-16; serves M5, PLAN "Eye", the 12-16 sitting's race-eye question, LAB's reflex arm)
 
-Long form: `/data/jack-research/reports/PRIORS section 12.md`.
-
-*Re-check IN PROGRESS 2026-12-16 04:15Z (RESEARCH slot, rule 4: oldest section): small-budget egocentric eyes 2024–26, a sense added later, an innate reflex as exploration prior (LAB mouth taxis). Notes: `/data/jack-research/sec12r_1216/`.*
+Long form: `/data/jack-research/sec12r_1216/` (A_small_vision, B_sense_added_later, C_reflex_prior; 11-16 text kept verbatim in `old_section12_as_of_2026-11-16.md`; first long form `reports/PRIORS section 12.md`).
 
 **Already known**
-- Dreamer's eye is 64x64x3 everywhere (V1-V3; Minecraft, Crafter). Vision runs use the 200M-class size, `size1m` only proprio; size ablation 12M-400M, bigger better. **No 1M-from-pixels, T4 or CPU pixel result exists.**
-- DreamerV3, DMC task mean (official score files): proprio 456/675/758 at 100k/250k/500k; pixels 381/522/675/787 at 100k/250k/500k/1M: ~2x the steps; small targets lose most (reacher_hard 339 vs 949 at 500k).
-- SAC on raw pixels fails (walker 42 vs 948 from state, 500k, CURL T1). Random shift alone repairs it (DrQ 921 vs 964); no auxiliary loss beats it (Li 2022).
-- Cost: DrQ-v2 96 fps, DreamerV2 24 fps on a V100: 3 / 12 GPU-h per 1M steps.
-- Dreamer with image gradients cut dies (V2 T2: 0.25 -> 0.01, worse on 51 of 55 games). Replacements that hold: R2-Dreamer (2026; Barlow Twins, no augmentation; Walker 4.4 h vs 7.0 h, curves only), MuDreamer (784.7 vs 739.6 on 20 DMC tasks; video backgrounds 517 vs 84), TD-MPC (Cup Catch 933 at 100k). Contrastive is worse (TPC 222 vs 737).
-- Depth beats colour for navigation: Habitat PointNav SPL blind 0.42, RGB 0.46, depth 0.79 at 75M steps; RGB caught up at 2.5B (0.92).
-- "What if Eye" (2025, MuJoCo, PPO): navigation evolved ~10 eyes of 4 receptors; detection needed two 15x15 eyes.
-- Measured here, one ARM core: `mj_multiRay` 16x16 0.10 ms, 32x32 0.34, 64x64 1.27 (distance, geom id, normal; 5-7x our `mj_ray` loop). GL 64x64: 14-16 ms tuned, ~20 ms floor even depth-only. MuJoCo >= 3.5.0 has a GL-free camera rangefinder (one ray per pixel). GPU batch renderers are CUDA-only: none on Mac, T4 untested.
-- **Nobody has compared a sense added at step N with the same sense from birth in RL.** Nearest: a pathway degraded early is never used later (Kleinman 2023, up to 20% lost) unless a cross-sense reconstruction loss exists; adding a modality lowered accuracy (Kinetics 72.6 -> 71.4); OpenAI Five added observations with zero outgoing weights, "without loss", never compared with from-birth; resets restore plasticity (SAC IQM 501 -> 656).
+- 11-16, kept: Dreamer's eye is 64×64×3, 12M–400M nets, no 1M-from-pixels result; pixels cost ~2× proprio steps (DMC 381/522/675 at 100k/250k/500k vs 456/675/758). Raw-pixel SAC fails (walker 42 vs 948, CURL); random shift repairs it (DrQ 921). Cutting image gradients kills Dreamer; MuDreamer/R2-Dreamer/TD-MPC replace the decoder. Depth beats RGB at 75M (Habitat SPL .79 vs .46). Ours: `mj_multiRay` 16×16 0.10 ms vs GL ≥ 14 ms.
+- MR.Q (2501.16142, T6): 28 DMC tasks pixels at 500k, ~4M params: MR.Q 602, DrQ-v2 510, TD-MPC2 492, DreamerV3 463, PPO 110; from state 835 → pixels cost ~28 %.
+- V-Simba (RLJ 2026): SAC + LN/residual/wd, 5.0M params, 1M steps; removing input normalisation is the biggest DMC loss (0.467 → 0.401, T1).
+- Senapati & Hanna (RLJ 2026): only 40 distractor inputs on 12 DMC tasks degrade SAC/TD3 at 1M; fix = learnable per-input sigmoid mask (= §35's gate).
+- Lossy proximity sensors (2610.31891, PPO, ~2e8 steps, T2): raw 4096-d ray grid NAUC 0.020 (never 25 % success); same rays min-pooled to 64-d 0.299; learned 512-d latent 0.140; oracle 0.508. "Low resolution beat high coverage."
+- Animal-AI 3 (2312.11414): PPO / DreamerV3-XL on 64×64 at 1M beat chance on foraging, Dreamer ≈ a 45-ray heuristic that is handed identity; PPO at 2M without curriculum never learns the button. Goals are coloured by kind (≈ our bins16, not namebits).
+- Craftax-Classic pixels 1M (2502.01591): model-free 55.5 % (55.6M), DreamerV3 53.2 % (201M); Craftax dropped pixels for one-hot cells.
+- **No 2024–26 off-policy learner foraging from an egocentric eye at ≤ 5M** was found; all such results are PPO/Dreamer/IMPALA.
+- Sense added later: **gap still stands** — no RL paper compares added-at-N vs from-birth. Nearest: MuSe (2606.30988, imitation, 479M): F/T added to a vision-pretrained model with zero-init beats scratch 11.5 vs 8/15; without replay of old data old tasks fall to 0.5/15. Warm start costs (Ash & Adams 1910.08475: CIFAR-10 74.4 vs 78.0), shrink-perturb closes it; modality competition: audio alone 52.5 beats naive fusion 51.7, OGM-GE 61.9 (2203.15332). Prakash: 5/11 late-sighted gain contrast in 6 months, deficits remain (PNAS 2014). 11-16 kept: Kleinman 2023 (≤ 20 % lost), Kinetics 72.6 → 71.4, OpenAI Five zero-init surgery, resets 501 → 656.
+- Guiding SAC with a prior controller (LAB's reflex arm): 1–10× fewer steps on record, never 100×. JSRL (2204.02372, T1): antmaze 32.8 → 86.7 with little data, equal at full data, door 50.2 → 28.5 worse; kickstarting ~10× (DMLab); RLPD 2.5× (50/50 prior/own batches + LN critic). Tandem (2110.14020, F7): a learner trained on another policy's data collapses; 10–20 % own data helps, 50/50 removes it. EDGE (2605.09109, SAC, 100 seeds): controller-to-learner handover suffers "warm-start buffer poisoning"; no method dominates.
 
 **Candidates**
-- **A. Ray retina, 16x16 to 32x32, [depth, material] in one `mj_multiRay` call.** 3,000-10,000 frames/s per core on every machine, no GL, no Mac login session. Support: depth-over-RGB, the 15x15 detection eye. Weak: no colour or shading; not a human eye. Expect: usable by both brains at today's budgets (inf).
-- **B. 64x64 RGB camera, random shift (B), decoder or Barlow loss (A).** The published default. 10-20 ms/frame on CPU; ~2x the steps at 200M size, unknown at 1M.
-- **C. Both: rays from birth, camera added later** (the decisive test's added sense).
+- **A. Few channels with identity (bins16, or min-pool per kind/sector).** Today's seat; how every published forager is fed. Weak: hands the kind.
+- **B. Ray-shared decoder + input LN or gate on namebits.** One small net on every ray's 9 numbers, shared over 128 rays, pooled; or §35's gate/ANF. Unproven; inference says it closes part of NB's gap.
+- **C. The mouth-named eye H (+ optional reflex prior).** One value a ray, learned from his own meals — the shape of the min-pool result. Eats 2/3 alone. Reflex prior: expect 2–10× fewer decisions to first steady eating, "2/3 → 3/3", not the 10⁷ gap; most likely failure = Q collapse as the reflex fades.
+- **D. Camera added later** (stage 3) — record silent.
 
 **Ours beside theirs**
 
 | setting | published | ours | cost |
 |---|---|---|---|
-| eye | 64x64 RGB, or depth | 16 rays, 1 row (`w0.py:96`) | no elevation |
-| ray call | one batched call | `mj_ray` loop (`w0.py:260`) | 5-7x slower |
-| pixel size | Dreamer >= 12M | `size1m` | below record |
-| SAC pixels | shift + CNN | none | must add |
-| new input | zero outgoing weights | not built | old skills at risk |
+| eye width | 64–512-d after pooling/encoder | 1152 raw (`conv_eye_s.py:40`, 128×9) | the distractor/raw-grid regime |
+| identity | handed (AAI colour, Craftax one-hot) | random 8-bit names (`fast_sim.py:281-305`) | a nonlinear code decoded 128× with no shared weights |
+| input norm | LN/running-stat, necessary (V-Simba) | VecNormalize (`pilot_b.py:24`) | same in kind |
+| learner on egocentric eye | PPO / Dreamer, 1M–1e7 | SAC 300k–1M (`pilot_b.py:330`) | no off-policy record |
+| prior-controller mix | JSRL horizon hand-off, IBRL Q-gate, RLPD 50/50 | proposed p-anneal coin-flip (`lab_mouth_taxis.py`) | untested shape; tandem risk |
+| new input | zero-init + replay of old data | not built | old skills at risk |
 
-**Known-answer check** (GPU only; nothing pixel-sized fits a CPU kernel): DrQ walker_walk 921 at 500k; TD-MPC Cup Catch 933 +- 24 at 100k; R2-Dreamer at 0.63x Dreamer's wall-clock.
+**Known-answer check**
+- Reflex prior: Tandem on CartPole (DQN, 400k frames, F8/App F12): learner on the other's data falls well below it; rerun with 0/10/20/50 % own data, < 2 h CPU. (10–20 % is Atari's.)
+- Eye: none CPU-sized; 11-16's GPU rows stand (DrQ walker 921 at 500k; TD-MPC Cup Catch 933 at 100k).
 
-**What the record does NOT answer**
-- Added later vs from birth: arms from-birth / zero-init at N / random-init / constant placeholder / reset at N / placebo noise sense; measure use (a task only that sense solves; ablate it), cost to old skills at N, catch-up. ~60 kernel-h (6 arms, 5 seeds, 200k decisions; inf) with the ray retina. Predicted: Dreamer catches up (it reconstructs the sense); SAC under-uses it, more so at late N.
-- Does 16x16 depth+material beat 16 rays at telling food from wall? 5 seeds, CPU.
-- `size1m` from 64x64 on T4: speed, and whether it learns.
+**What the record does NOT answer** (our compute)
+1. Shared per-ray decoder on namebits vs bins16 vs Z at 300k, 3 seeds, CPU (~9 cells × 8 h). Predict: NB-shared ≥ 2× Z on ≥ 2/3, below bins16.
+2. H + reflex prior, own-data floor ≥ 50 % (p ≤ 0.5, decay on success, not a clock), vs H alone and HY + reflex twin, 3101–3103. Predict: H+reflex 3/3 eat, ≤ 10× earlier; a dip at p → 0.
+3. Sense added at N (from-birth / zero-init at N / at N + K1 / C rays only), a low-dim new sense first (smell), 5 seeds. Predict: added-late ends at 80–95 % of from-birth and leans on it less (ablation drop smaller); K1 closes most of it (our estimate, no paper).
 
-**Not verified:** R2-Dreamer and TD-MPC2 pixel scores (curves); DreamerV3's size table; Mac render speed (unpublished); Achille's loss size (figures); Safety Gym / Animal-AI rays vs pixels (none found).
+**Not verified:** EDGE, IBRL (via a summariser); UNREAL's reward-prediction alone; RLDX-1; DASH, Pawlak 2025, greedy learner (abstracts); Hubel & Wiesel (memory); AAI foraging scores (plot); 11-16's list (R2-Dreamer/TD-MPC2 curves, Dreamer sizes, Mac render, Achille, AAI rays vs pixels).
 
 ## 13. The lie-still trap: movement cost, and the reward that got agents eating (2026-11-16; serves J8; answers the INBOX `RESEARCH:` line of 11-16 16:04)
 
