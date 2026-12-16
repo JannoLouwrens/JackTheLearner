@@ -159,3 +159,18 @@ Full resets (Nikishin's bounded recipe: last 3 layers); SAC + gSDE + learned α,
 not DrQ / Rainbow / IMPALA; one stationary world, not Atari / DMC / task
 sequences; 1M life (CLEAR 900M, streaming 20M); 3 seeds; reservoir 50/50 batch
 split from CLEAR, its capacity (200k) and FIFO (100k) from the order, not tuned.
+
+## RESULT — read ONCE 2026-12-16 14:23:14Z (JACK, J55)
+`PYTHONPATH=. jack-std python -m experiments.k1b_read` (tests/test_k1b_read.py ALL PASS just before);
+receipt `/data/jack-logs/k1b/reads.jsonl` (1 line), stdout `/data/jack-logs/k1b/read_once_stdout.txt`.
+All 10 cells home whole (`chains/k1b_s1..4.json`; rc 0, cut none, 1,000,000 decisions each; none zero-scored).
+- **VOID gate: ok** — lr-0 twin s3301 = **0.000** (floor 0.10).
+- **NOT JUDGED gate: ok** — K1-W (whole-life buffer) **0.750 / 0.831 / 0.831** (line 0.176).
+- **K1-F (FIFO 100k): FALLS** — r 0.249 / 0.336 / 0.287 (falls 3 of 3; scores 0.187 / 0.279 / 0.239).
+- **K1-R (FIFO 100k + reservoir 200k): HOLDS** — r 1.044 / 0.908 / 0.500 (holds 2 of 3; scores
+  0.783 / 0.754 / 0.416). Seed 3303 sits at r 0.5004, between the bars (not a fall, not a hold).
+- **Branch fired: F FALLS, R HOLDS** → K1's verdict carries "with a reservoir"; END-FIT row 2 names
+  the buffer; R enters `FORGE_POOL.md`. As written before the run (item 4): the 300k-FIFO line was
+  never run, so **"R holds — size or composition, not separated"**: R keeps 300k transitions, F 100k.
+  Matches the record's direction (Nikishin 2022 / AltNet 2025: resets on a small FIFO lose progress).
+  3 seeds, one world, 1M decisions; nothing here was tested on a person's machine.

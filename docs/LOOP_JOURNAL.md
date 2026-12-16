@@ -6102,3 +6102,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - MEASURED (box, one pinned core, sbx SAC, 850 inputs): 30.9 dec/s → 1M ≈ 9 h → 10 runs ≈ 23–30 Kaggle kernel-h, under the 40 branch.
 - (b) cook-off G gate (critic-trained) / A ANF / D shared ray decoder, each with a noise twin; e2c's seeds and bar; ≈ 72 CPU kernel-h or ≈ 17–20 T4-h. Not built/frozen/seated (sitting ranks vs H after E3).
 - Served: 2 (a filter learned inside him, not a handed table), 3 (the eye raced, not assumed), PLAN steps 1–3 before 4.
+
+## 2026-12-16 14:25Z · JACK · J55 — k1b read ONCE: a bounded memory needs a reservoir
+- J57 (all 7 E3 units seated/armed, waiters alive) and J58 (s4103 home whole 13:46Z; waiter holds twin+4104 for W51) are tend-only → J55: all 4 k1b units home whole (10 cells rc 0, 1M each).
+- tests/test_k1b_read.py ALL PASS → `k1b_read` ONCE 14:23:14Z: twin 0.000, K1-W 0.750/0.831/0.831 (both gates ok).
+- K1-F (FIFO 100k) FALLS r 0.25/0.34/0.29 (3/3); K1-R (FIFO 100k + reservoir 200k) HOLDS r 1.04/0.91/0.50 (2/3; 3303 on the edge).
+- Branch fired → prereg RESULT block, CHAMPIONS END-FIT row 2 "with a reservoir", FORGE_POOL K1-R line, INBOX first line. Size vs composition not separated (no 300k-FIFO arm), as pre-written.
+- Served: 7 (END-FIT: still learning on a person's machine — the buffer he can carry is now measured), 4 (read once by a planted-test reader, a twin that had to fail and did).
