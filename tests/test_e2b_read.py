@@ -124,10 +124,17 @@ def test_read_once_and_frozen_only():
         assert out["arms"]["NB"]["verdict"] == "eats" and reads.exists()
         _raises(lambda: E.read("e2b", cd, pre, reads), "already read once")
         _raises(lambda: E.read("e2x", cd, pre, reads), "unknown variant")
-    # the real preregs: e2b FROZE 12-15 03:30, e2c 12-15 08:45, neither family home ->
-    # each refused "not home", and nothing written (a once-read never burned early)
-    for v in E.VARIANTS:
-        _raises(lambda: E.read(v, reads=False), "not home")
+    # the real families: both came home and were read ONCE on 12-15 (e2b 14:38, e2c
+    # 20:22) -> a second real read refuses "already read once" and the once-file is
+    # untouched. (Before 12-15 this asserted "not home"; the state moved, not the rule.)
+    # Read against a COPY of the once-file, so a broken guard cannot append to the real one.
+    for v, spec in E.VARIANTS.items():
+        assert spec["reads"].exists() and spec["reads"].read_text().strip(), f"{v}: once-file gone"
+        with tempfile.TemporaryDirectory() as td:
+            once = Path(td) / "reads.jsonl"
+            once.write_bytes(spec["reads"].read_bytes())
+            _raises(lambda: E.read(v, reads=once), "already read once")
+            assert once.read_bytes() == spec["reads"].read_bytes(), f"{v}: refused read wrote"
     with tempfile.TemporaryDirectory() as td:
         reads = Path(td) / "reads.jsonl"
         pre = Path(td) / "pre.md"

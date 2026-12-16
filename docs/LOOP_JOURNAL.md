@@ -6109,3 +6109,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - K1-F (FIFO 100k) FALLS r 0.25/0.34/0.29 (3/3); K1-R (FIFO 100k + reservoir 200k) HOLDS r 1.04/0.91/0.50 (2/3; 3303 on the edge).
 - Branch fired → prereg RESULT block, CHAMPIONS END-FIT row 2 "with a reservoir", FORGE_POOL K1-R line, INBOX first line. Size vs composition not separated (no 300k-FIFO arm), as pre-written.
 - Served: 7 (END-FIT: still learning on a person's machine — the buffer he can carry is now measured), 4 (read once by a planted-test reader, a twin that had to fail and did).
+
+## 2026-12-16 15:05Z · SYSTEM · INBOX — stale e2b/e2c reader test made true again
+- No open SYSTEM order (S40 DONE) → oldest INBOX line: `tests/test_e2b_read.py` red at HEAD since both families came home 12-15.
+- The real-family check now asserts the CURRENT state: each was read once, a second read refuses "already read once"; run against a copy of the once-file so a broken guard cannot write the real one.
+- ALL PASS; mutant (once-guard removed) caught; real reads.jsonl md5 unchanged. No code added beyond the test lines; INBOX line deleted.
+- Served: 4 (a red test that cried about a past state is now a test that could fail on the present one).
