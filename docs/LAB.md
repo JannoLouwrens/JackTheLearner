@@ -115,3 +115,9 @@ Folded 2026-11-12 23:40 (was 20 KB): full text of every entry is in git
   BORN. **Prior:** Avalon's success-gated dial with food 0.5 m ahead (0.716 vs 0.001, 5×10⁷ steps);
   Ecological RL helpful starts that wear off (0→70%); Galef's rats learn food identity from one
   exposure — none at one provisioned meal named by the agent. Budget: 15 × 3 CPU-min.
+  **READ: DEAD 1/5** (only 7362 met both clauses). D5 FACED 1,863 / 3,007 / 3,508 / 4,192 / 2,064
+  vs BORN 9,161 / 6,716 / 3,353 / 4,613 / 2,954 (FACED earlier on 4/5, half on 2/5; 7363's newborn
+  ate at decision 37 by luck); UNNAMED 2,281 / 7,644 / 5,779 / **544** / 7,454 (fails as required on
+  3/5). Meals 68.2 vs 61.6 (no harm); deaths 3 vs 8, UNNAMED 6. Why: one named meal does not make
+  the next one quick — the 2nd meal still took 492–3,007 decisions: on namebits each food wears its
+  OWN look, so one meal names one food of three. Unrun: the hand shows him EACH food once. Philosophy 3, 4.

@@ -6075,3 +6075,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - s4103 launched on W50 (`jack-ladder-1797415787`, RUNNING). Serial waiter PID 2062776 seats the twin then 4104 from W51's first hour, each only after the previous life is home whole and quota ≥ 4.5.
 - J57's u5 waiter not armed this slot (needs E3's own chain PIDs, none exist yet).
 - Served: 6 (W50's last free GPU hours spent instead of expiring), 3 (A is raced on the eye that works), 4 (the twin floor and price fixed before any number).
+
+### 2026-12-16 11:32 · LAB · faced birth (Curriculum, VACANT) — DEAD 1/5
+- Bet: a parent's hand walks the newborn into ONE food (facing it), his mouth names it, then the mouth-taxis reflex; rule frozen `fbaadaad` before judge seeds 7361–7365.
+- D5 (5th meal) FACED earlier than BORN on 4/5 but half on only 2/5; must-fail UNNAMED twin failed on 3/5 (544 on 7364). Meals 68.2 vs 61.6, deaths 3 vs 8.
+- Why: one meal names one food of three on namebits; the 2nd meal still took 492–3,007 decisions. Unrun: show him each food once.
+- Served: 3 (the curriculum seat raced, not assumed), 4 (a must-fail twin, five seeds, the bar not moved).
