@@ -1,99 +1,115 @@
-# OUTSIDER — 2026-12-09 (cold read: code, PLAN, PRIORS, PROGRESS, results)
+# OUTSIDER — 2026-12-16 (cold read, 40 min; written without LESSONS/DECISIONS/OVERSIGHT)
 
 ## 1. The one thing most likely wrong
 
-**"He keeps learning" is credited on a replay buffer that never forgets.**
-`pilot_b.py:372` sets `buffer_size=max(int(T), 50_000)`: at T = 1M the buffer
-holds every decision of the run. K1 (`forge/r1.py:21`, resets every 50k; S2-B's
-`param_resets` stop at 950k, `pilot_b2.py:661`) wipes the network and relearns
-from that whole record. So the 10/10 and 20/20 "keeps eating late" results test
-*retraining on everything ever seen*, not learning that keeps going. The record
-is not in doubt: Continual-Dreamer (FIFO forgets by 2–4M) and AltNet ("a 400k
-FIFO worse") are already in PRIORS §6 and §31. END-FIT row 2 ("collapse guard
-has a verdict") and M7 lean on a regime that ends at 55 h of life. His life on
-an owner's machine runs past that, and with a pixel eye a whole-life buffer
-cannot be stored. Past 1M, either resets continue and each one erases whatever
-has scrolled out of the buffer, or they stop and the learn-then-lose that K1
-was seated to cure comes back. Neither case has been measured. Stage 3 and
-every later seat are being built on this keep.
+**The assumption is that his learner will find out *what food looks like* from the value
+error alone, and that the fix is a better eye.** Every time he has eaten from sight, something
+outside the learner had already made the link between what he sees and what he eats:
+- the labelled eye: the world gives him each object's kind (`teacher_labels.py`, bins16);
+- the mouth-named eye H: a hand-written count table, P(meal | code) / P(code)
+  (`mouth_eye.py:1-12`), sitting in front of SAC;
+- the mouth-taxis reflex: 55–78 meals against random's 4–14 (PROGRESS).
 
-A related point: `GAMMA = 0.995` (`pilot_b.py:148`) is a horizon of 200
-decisions, about 40 s. That works today only because `dr100-eat` pays +100 at
-the moment of eating. Basal drain alone empties him in 3,000 decisions
-(`drives.py:66`), and sleep and temperature (`needs.py`) run on hours. Nothing
-in the seated learner can value those needs.
+When nothing makes that link for him, he does worse than having no eye: unlabelled eyes give
+10–48 % of blind (PROGRESS). Over 60 lives, every learner in the forager race ate about half
+of random's floor meals, 13–17 against 22–27 (`FORAGER_RACE.md`).
+
+The eye gives him nothing to grip. Each ray's "material" is one number made from the geom's
+index, `(gid*0.37 % 0.8)+0.1` (`w0.py:225`). Food has no visual feature it shares with other
+food. Unlike the conv eye, the flat MLP shares no weights across the 128 rays, so it would
+have to learn a narrow "≈0.47 means food" bump on each ray separately. The only signal for
+that is a TD error from a meal about every 500 decisions, even for the hand forager. Your own
+priors put learning food from raw sight at about 5e7 decisions; you run 3e5 (ROADMAP M3). At
+~28 decisions/s, 5e7 is about 500 Kaggle CPU-hours per seed.
+
+So the eye races (E2, e2b, e2c, the learned-filter rival) mostly measure **which hand-made
+front end solves the association**. They do not measure a brain that solves it. That is
+months of work that cannot pick a brain. H's tables already work. That shows the link is
+learnable from his own meals, but **the thing that learns it belongs inside him, as a trained
+head**, not as a count table bolted onto his eye.
 
 ## 2. Is the first job the right job?
 
-Partly. Check 2 (B without handed kinds) is exactly right. The `bins16`/kind
-eye hands him "this is food", and a learner beating the hand forager (33.1 vs
-29.4) shows the ceiling was never a ceiling. But the race world itself is
-wrong for choosing a brain. It has one need (food_floor_only, energy), an
-immediate +100 meal reward, full visibility of labelled kinds, a rover with 8
-actions, and a buffer the size of the whole life. Model-free SAC is known to
-win in exactly that setting, and the prereg says so (B ≥ A predicted). A strong
-group would not spend 250–430 GPU-h, two to three months of quota, to confirm
-a predicted tie on a task Jack has already outgrown. They would (a) finish
-check 2, (b) add a bounded memory and a second need to the race world, and
-only then (c) price A, on a world where planning and memory could actually
-matter.
+Partly. E3 (the teacher's labels go only to the critic, à la Pinto/Baisero) is sound field
+practice. Its must-fail twin is good. But it still answers "how do we get kind information
+to him". A strong group would spend this week on two other things:
+- **(a)** A self-supervised "will I eat soon" predictor inside B, trained from scratch on his
+  own meals (§3, E-a).
+- **(b)** A world fast enough to reach the published budgets (E-c).
+
+Brain A on H is the right instinct: Dreamer's reward head *is* a learned meal predictor. But
+running it behind H hands A an answer its own reward head should have to earn.
 
 ## 3. Three experiments
 
-**E1 — bounded-buffer keep (stationary).** S2-B unchanged except
-`buffer_size` = 100k, 1M decisions, 3 seeds (3001–3003). The existing 1M-buffer
-runs serve as the arm it is compared with. Cost: 3 × 1M = 3M decisions ≈ 30
-kernel-h at 28/s (about 47 at the 15.6 h/unit price). Prediction: late meals
-stay near 30 but dip after each reset. In a stationary world, recent data from
-a competent forager is enough to relearn from. If it holds, K1 stands for
-stationary worlds only. If it falls, K1 is not a keep, and END-FIT row 2 is
-reopened.
+**E-a: meal prediction as an auxiliary head in B (UNREAL-style).**
+- *Setup:* a small head on the critic's input predicts "a meal within k=25 decisions".
+  Training batches are drawn half from windows before a meal and half from other windows
+  (Jaderberg 2016's balanced sampling). It reads the raw unlabelled row128 eye and nothing
+  else.
+- *Arms:* B+aux, plain B, and a yoked twin whose targets are the meal times of a random
+  decision. The twin reuses the `YokedMouthEye` logic and must fail.
+- *Cost:* 3 arms × 3 seeds × 300k = 2.7M decisions, about 27 Kaggle CPU-h, or 9 kernels of
+  about 3 h each.
+- *Prediction:* B+aux eats late on ≥2/3 seeds and gets within 2× of H; the twin and plain B
+  stay below blind.
+- *If it holds:* H's job moves inside him, the eye seat stops racing front ends, and A vs B is
+  raced on a raw eye.
+- *If it fails:* the association itself is out of reach at 3e5, and E-c is what decides.
 
-**E2 — the swap test (non-stationary, the real question).** Same world, but
-at 300k the kind paint swaps which kind is food, and at 600k it swaps back.
-Arms: K1 + 100k buffer; K1 + 1M buffer; no resets + 100k; continual backprop
-(Dohare 2024) or L2-init (Kumar 2023) + 100k, with no resets. Read meals in
-the first 20k decisions after the swap back (savings). Cost: 4 arms × 3
-seeds × 900k ≈ 107 kernel-h, about a third of A's GPU price, all on free CPU.
-Prediction: K1 + 100k shows no savings at the swap back (it relearns from
-nothing), the 1M arm does, and the unit-level methods sit between them. The
-winner becomes the keep for stage 3. This is T5.03 / LF.06 in miniature,
-run before they are built on top of the keep.
+**E-b: the shared-weight conv eye, re-run without the roll.**
+- *Why:* `conv_eye.py:50-53` was read NOT SHOWN on one seed at 100k. That run used a ±6-ray
+  roll, which turns the view while leaving the action unchanged. You found this yourselves,
+  and the arm was never re-run without it.
+- *Setup:* the conv1d encoder with no augmentation, or with the roll applied to the drive
+  vector too, against the flat MLP. Same raw eye.
+- *Cost:* 2 arms × 3 seeds × 300k = 1.8M decisions, about 18 CPU-h.
+- *Prediction:* the conv eye beats flat on ≥2/3 seeds, because sharing one detector across
+  128 rays divides what must be learned by about 128.
+- *If it holds:* the "wide eyes hurt" finding becomes "unshared wide eyes hurt", and the
+  learned-filter rival is the wrong rival.
 
-**E3 — a second need in the race world.** Add a drink event: a second floor
-kind that refills a second need (needs.py's `w` already exists as a
-substrate; `jack_env` says no drinking event exists). Run S2-B at γ 0.995 and
-γ 0.999, 3 seeds × 1M. Cost: one build day plus ≈ 60 kernel-h. Prediction: at
-0.995 B over-serves whichever need pays sooner and dies of the other more
-often than its single-need run. 0.999 does better but learns slower. If B
-handles two needs, the current race world is fair; if not, A's race should be
-run there, where a world model's longer horizon is what is being tested.
+**E-c: a known-answer JAX port of the forage task.**
+- *Setup:* port the forage task to JAX (point-mass rover, the row128 ray eye, `drives.py`'s
+  energy law, floor food, no arms or audio) and run PureJaxRL PPO with 1–4k parallel copies
+  on the free T4.
+- *Known answer first:* on seeds 241–250, the ported `HandForager2` must eat within ±15 % of
+  its meals per life in W0.
+- *Cost:* about 2 days of building. It uses 0 W0 decisions and about 1–2 T4-h.
+- *Prediction:* ≥1e5 decisions/s, so 5e7 takes under 10 minutes. I expect PPO from scratch
+  on the raw hashed eye to eat at 1e7–5e7.
+- *If it does:* every "unlabelled eye" result so far was a budget artefact. The MuJoCo body
+  becomes a transfer target, not the place where curriculum and brain questions are first
+  asked.
+- *If it does not:* encoding (`w0.py:225`) is the real defect, and the world should give
+  materials real visual features.
+- *END-FIT:* this does not close "still learning on a person's machine". The same weights
+  keep learning there, just slower.
 
 ## 4. What the field already knows that this code ignores
 
-- **Replay that keeps a lifetime within bounded memory:** reservoir and
-  distribution-matching replay (Isele & Cosgun 2018, AAAI); CLEAR (Rolnick et
-  al. 2019, NeurIPS), which mixes old replay with behaviour cloning of its own
-  past policy. Both are cited for A (§31 A-M1) but never applied to the seated
-  B.
-- **Plasticity without wiping:** continual backprop (Dohare et al., Nature
-  2024), Shrink & Perturb (Ash & Adams 2020), L2-init (Kumar et al. 2023).
-  Each keeps the skill in the weights instead of relearning from a replay
-  that must be kept forever. They are cited in PRIORS §6 but never raced
-  against K1.
-- **Homeostatic RL across many needs:** Keramati & Gutkin 2014 (eLife) and
-  Yoshida et al. 2024 (Neural Networks), whose agent integrates several
-  needs from a drive-reduction reward alone, with no eat bonus. Here the
-  `dr100-eat` +100 is a hand-shaped meal bonus that will not carry over to
-  sleep or warmth.
-- **Crafter (Hafner 2021):** food, water, sleep and health in one world, with
-  published DreamerV3 and model-free numbers. It is an outside known answer
-  for multi-need survival that would cost no GPU here.
+- **Auxiliary reward prediction:** UNREAL (Jaderberg et al. 2016, arXiv 1611.05397). With a
+  balanced replay of rewarding and non-rewarding histories it learned about 10× faster on 3D
+  Labyrinth. It is the learned, inside-him form of `MouthEye`.
+- **General value functions / Horde:** Sutton et al. 2011. Many small learned predictions of
+  the form "will I eat / be hurt / get warm if I go this way" are how a creature builds kind
+  knowledge from its own body. Each need gets its own prediction, all learned from scratch.
+- **Speed is what makes the record reachable:** Craftax (Matthews et al., ICML 2024, arXiv
+  2402.16801) runs 1e9 PPO steps in under an hour on one GPU; PureJaxRL and MJX do the same
+  for control. Your priors cite their scores but not their method: the record's results come
+  from 1e7–1e9 steps, not from smarter learners at 1e6.
+- **Weight sharing and equivariance on a retina:** DrQ's shift works only because it leaves
+  the best action unchanged (Kostrikov 2020). For a ring of rays, the right step is a circular
+  conv with no augmentation, or rotating the drive together with the view.
+- **Biology:** conditioned taste aversion (Garcia & Koelling 1966) attaches meaning to a
+  *cue* through a learned association inside the animal. It does not come from a
+  pre-labelled sensory front end.
 
 ## 5. What they are doing right
 
-Rules are frozen before any data, every claim has a twin that must fail, and
-a failure is diagnosed in numbers (LF_04_FAIL.md is exemplary). The Director
-caught the handed-kinds problem on their own and re-ordered the work before
-spending A's quota. That is the right reflex; this note asks the same
-question of the buffer.
+Rules are frozen before results, with must-fail twins (yoked mouth, deranged labels), and
+brain B had to reproduce published SAC numbers before it was trusted. That is stricter than
+most published RL.
+
+The team reports its own nulls plainly, e.g. "learners eat less than random". That honesty
+is why the finding above could be read off your own files.
