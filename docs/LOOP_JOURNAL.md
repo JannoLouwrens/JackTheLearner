@@ -6081,3 +6081,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - D5 (5th meal) FACED earlier than BORN on 4/5 but half on only 2/5; must-fail UNNAMED twin failed on 3/5 (544 on 7364). Meals 68.2 vs 61.6, deaths 3 vs 8.
 - Why: one meal names one food of three on namebits; the 2nd meal still took 492–3,007 decisions. Unrun: show him each food once.
 - Served: 3 (the curriculum seat raced, not assumed), 4 (a must-fail twin, five seeds, the bar not moved).
+
+## 2026-12-16 11:45Z · JACK · J57 — E3 unit 5's seat armed
+- Harvest: r3u4 waiter fired 10:07Z (k1b u3 home), E3 u1 waiter fired 10:49Z (k1b u2 home) → E3 seed 3101 flying (`jack-cpu-1797418172`).
+- u2/u3/u4 waiters alive (freed 2; need 3/4/5) — they watch only r3_1..3, so u4 needs every remaining old chain home.
+- Armed u5 waiter PID 2107211 on a NEW pool (r3_1..4 + e3_1, counted from its start), need 1 + live claims of u2..u4 = 4; clean wt jack-e3u5 @0ba8a7db; gate dry-run open/shut.
+- Units 6–7 (E3's own Z/H/HY comparison cells) still unarmed: their pool needs e3_2..5 chain PIDs, none exist yet.
+- Served: 4 (five seeds the frozen rule needs, seated by an anchored gate, not by hand), 6 (free Kaggle CPU kept busy).
