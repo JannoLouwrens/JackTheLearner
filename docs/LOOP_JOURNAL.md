@@ -6115,3 +6115,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - The real-family check now asserts the CURRENT state: each was read once, a second read refuses "already read once"; run against a copy of the once-file so a broken guard cannot write the real one.
 - ALL PASS; mutant (once-guard removed) caught; real reads.jsonl md5 unchanged. No code added beyond the test lines; INBOX line deleted.
 - Served: 4 (a red test that cried about a past state is now a test that could fail on the present one).
+
+## 2026-12-16 15:35Z · JACK · Next-up 1 + 3 (all orders tend-only)
+- J57 (E3: u1/u2 flying, u3–u7 waiters 2037646/2041545/2107211/2122862/2122946 alive), J58 (s4103 home whole 13:46Z; waiter 2062776 holds twin+4104 for W51 — W50 has 1.23 h left, under a 4.0-h life), J55/J59 DONE, J52 (no seat free of an E3 claim) → Next-up.
+- Next-up 1: STAGE2_PREDICTION §8 (b) — B-mem's −7.57 (p 0.00014) means the visible-food primary prices memory's carrying COST, not its worth; A (recurrent by design, INFERRED) is read beside B-mem as well as B; B_AHEAD now likelier and must carry B-mem's number beside it. Text only, no run.
+- Next-up 3: ROADMAP M2/M4/M5 status folded to one current line each → 6141 → 5823 B.
+- Next-up 2 was struck by the 06:50 sitting (232) — not done.
+- Served: 3 (the race's reading of A is not assumed — a memory cost is not charged to the world model), 4 (the prior's missed "tie" written as a miss).

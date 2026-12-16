@@ -30,9 +30,7 @@ stage 2); tree → wood → fire → shelter being USED — hands (M4).
 stage: mechanics repairs now; curriculum and W2 in stage 3, after research.
 done when: `W1.00`–`W1.04`, `W.1`–`W.8`, `NE.01` PASS; `DP.05`'s question
 passes in W1; the curriculum test has a winner; W2 exists as specs and PASSES.
-status (12-06): unchanged since 11-16 — `W.1`, `W1.02` pass; `W.2`, `NE.01`,
-`W1.00`, `W1.04`, `CR.01` FAIL, parked to stage 3. Entry rung d0 = 0.75; kind
-paint and taste exist as options.
+status (12-16): `W.1`, `W1.02` pass; `W.2`, `NE.01`, `W1.00`, `W1.04`, `CR.01` FAIL → stage 3.
 
 **M3 — His brain, by evidence.** First the instrument (stage 1): his world
 behind the standard interface; brain A (Dreamer-style world model) and B
@@ -55,10 +53,7 @@ hands that hold, carry and strike.
 needs: the chosen brain (M3); the body review (no published learner does a
 human-like body with hands that also survives). · stage: 3, last and hardest.
 done when: `T2.01` PASS under the seated controller; `LT.08`; a grip test.
-status (12-14): `T2.01` PASS (`6514a6fc`, 12-07) as a REPRODUCTION only —
-Playground's PPO on Playground's HumanoidWalk, not his body, brain or world
-(rulings 165, 200); it covers "human-like body" as a fixture, 0 claim passes;
-its 38 dependents stay unrun → stage 3 (`T201_FREED.md`). M4 is NOT met.
+status (12-16): NOT met — `T2.01` PASS is a reproduction only (rulings 165, 200); dependents → stage 3.
 
 **M5 — Every sense, in the one brain, each load-bearing.** Eye, learned ear,
 touch, balance, smell, taste, pain, temperature, hunger, thirst, voice — each
@@ -66,9 +61,8 @@ passing hide-it, fake-sense and combination tests; nothing ready-made inside.
 needs: the chosen brain (M3); the eye first (the record: words need sight).
 stage: 3. · done when: `coverage` shows a passing CLAIM per sense in the
 seated brain and the unison gates pass.
-status (12-06): of 22 passing claims, 1 runs in the living stack (`PS.03`).
-Eye bins16 BY VERDICT; published ear architecture reproduces (96.9), his
-own learned ear waits for stage 3.
+status (12-16): 1 of 22 passing claims lives in him (`PS.03`); eye bins16 BY VERDICT, H/E3 racing;
+published ear reproduces (96.9), his own ear → stage 3.
 
 **M6 — Words.** The parent voice teaches him; he ties words to his own life,
 says true things about himself, can be advised and is nobody's puppet.

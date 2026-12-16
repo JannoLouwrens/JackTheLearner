@@ -193,6 +193,24 @@ fresh seeds and the frozen apparatus — the B row of §2/§6 is now a race resu
 an inference. It names no brain: A's half is unrun (unstamped, ruling 199), and §9
 (E1) / J49's E2 ask whether this primary can tell brains apart at all.
 
+### 8 (b). B-mem's HALF — what look 1 means for the race (Next-up 1, JACK, 2026-12-16; no new run — from `stage2_a_vs_b.md` "B-mem's HALF", read once 12-15 15:30)
+
+**Read:** B-mem 10/10 over θ_late, mean 25.54 against B's 33.11 on the same
+seeds; −7.57 late meals a life, p 0.00014, below B on all 10 pairs → B_AHEAD,
+look 1 stops. The prior said "expect a tie"; it missed. **What it means for the
+race:** on visible food the task needs no memory (E1: near ceiling), so the
+primary measures what carrying a memory COSTS (≈ 23 % of late eating at the
+frozen S7 GRU settings), never what it is worth. A (Dreamer-style) carries a
+recurrent state by construction (INFERRED from its design, not measured here),
+so an A that lands below B on this primary may be paying the same carrying cost,
+not losing on world-modelling: A is read beside B-mem as well as beside B — §7's
+rule, now in both directions (a memory win is not credited to the world model,
+and a memory cost is not charged to it). It moves §7's expected outcome toward
+B_AHEAD, which must then be written with B-mem's −7.6 beside it. It closes
+nothing for memory: words and places need it (END-FIT), and the battery's
+memory and delayed-reward rows and the dark-eye probe are where its worth is
+read. Seats nothing (ruling 137).
+
 ## 9. E1 read once — the race task's ceiling with the food's positions handed over (J49, ruling 199; 2026-12-09 15:41 UTC, JACK)
 
 `experiments/e1_planner_ceiling.py` @ `57cd5633`, log `/data/jack-logs/e1/e1_run.log`.
