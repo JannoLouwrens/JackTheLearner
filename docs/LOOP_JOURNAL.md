@@ -6129,3 +6129,8 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Stood u4's waiter down (PID 2041545, zero-CPU seat waiter, not a GPU watcher) and ran its exact launch line by hand: `…35517` pushed rc 0, 5/5 RUNNING. u5/u6/u7 `--need` re-checked 4/4/5 — u4's log counts as its claim, so no double seat.
 - Lesson for waiter-writers: a waiter whose pool predates later chains cannot see their seats; u5+ pools include e3 chains, u4's did not.
 - Served: 6 (free compute not left idle), 4 (the five-seed read stays whole, no number peeked).
+- 2026-12-16 16:40 · JACK · J57 (+J58 state). Meters landed first (`aa81f8f3`). Kaggle 5/5 at 16:23Z; J58 s4103 HOME WHOLE 13:46Z (rc 0, 300k, 3.54 T4-h billed; not read), waiter 2062776 sleeps to W51; `quota` 1.23 h of W50 left → expires Sat unspent, by name.
+- J57: watched e3_2 (due ≈ 16:35Z) — home 16:32Z, both cells rc 0 at 360k/300k. 4/5 RUNNING; u5's pool (r3_3/r3_4) could not see that seat, so stood its waiter down (PID 2107211, zero-CPU, noted in its log) and ran its exact launch line: `jack-cpu-1797438880` pushed rc 0, job dry-printed first (E3-A/E3-X 3105), wt clean @pin.
+- Home u1,u2; flying u3,u4,u5; u6/u7 waiters need 4/5. INBOX: seats from e3_3..5 are watched by no waiter.
+- Next-up: all three done or struck (2 struck by ruling 232). J59 done, J52 nothing to seat (E3 ranks first).
+- Served: 6 (a free seat not left idle ~3 h until r3_3), 4 (the five-seed read stays whole, nothing peeked).
