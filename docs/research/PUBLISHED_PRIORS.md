@@ -547,7 +547,7 @@ Long form: `/data/jack-research/sec12r_1216/` (A_small_vision, B_sense_added_lat
 
 **Not verified:** EDGE, IBRL (via a summariser); UNREAL's reward-prediction alone; RLDX-1; DASH, Pawlak 2025, greedy learner (abstracts); Hubel & Wiesel (memory); AAI foraging scores (plot); 11-16's list (R2-Dreamer/TD-MPC2 curves, Dreamer sizes, Mac render, Achille, AAI rays vs pixels).
 
-## 13. The lie-still trap: movement cost, and the reward that got agents eating (2026-11-16; serves J8; answers the INBOX `RESEARCH:` line of 11-16 16:04)
+## 13. The lie-still trap: movement cost, and the reward that got agents eating (RE-CHECK IN PROGRESS 2026-12-16 16:10 UTC, rule 4 — oldest section; 2024–26 survival/homeostatic rewards + a learned meal-prediction head (OUTSIDER E-a); written 2026-11-16; serves J8; answers the INBOX `RESEARCH:` line of 11-16 16:04)
 
 Long form: `/data/jack-research/research_notes/j8_lie_still/` (three parts).
 
