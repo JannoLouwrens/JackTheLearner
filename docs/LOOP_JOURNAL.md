@@ -6164,3 +6164,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Seated u7 (E2CM-Z/H/HY, seed 3105) by hand 20:38Z with the gap-filler's exact launch (wt clean @ pin 0ba8a7db, JACK_WATCHER=cpu); Kaggle RUNNING 20:39Z. Noted in u7's waiter log; it refuses on log-exists.
 - Kaggle 5/5: u3, u5, u6, u7, r3_4. Gap-filler's next = r3u5 on the next E3 home. Home: u1, u2, u4. Nothing read.
 - Served: 6 (free seat not idled), 4 (E3's five-seed read now has every unit in flight or home).
+
+## 2026-12-16 21:15Z · SYSTEM · INBOX seat-waiter gap → `scripts/seat_queue.sh` (`b59406ba`)
+- No open SYSTEM order (S40 done); took the INBOX seat-waiter lines. Found one Kaggle CPU seat idle since 20:57Z (4/5 RUNNING, every waiter's pool spent).
+- seat_queue.sh counts live chains (not named PIDs), seats the first un-taken row of `/data/jack-logs/seat_queue.txt`, makes its clean wt at the pin; refuses on a dead chain without CHAIN DONE. Hooked into ladder_loop (:07) + gap_fill (:22/:37): no new cron line, no daemon, no model call.
+- Queue seeded from J52's Do (r3 u6–17, r3s 1–2, all dry-printed @6022e2ac). First fire seated r3 u6 21:11Z; Kaggle 5/5. Planted test + 2 mutants. Removed 4 dead W48 launchers + tests: +94 / −458 lines.
+- Guards: decisions ok; coverage/champions red on the known stage-3-hold bookkeeping only — no act.
+- Served: 6 (free compute not left idle), 5 (a rote per-unit act moved off the model).
