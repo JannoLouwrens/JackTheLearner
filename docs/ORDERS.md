@@ -166,6 +166,7 @@ prior: published — a raw wide ray grid is the known-bad regime (40 distractor 
 branches: an arm's published settings cannot be found → a `RESEARCH:` INBOX line, the arm waits. · the known-answer row prices > 40 kernel-h → say so; the sitting chooses a cheaper published pair.
 serves: M5 (an eye that is his and learned from scratch — H's rival by cook-off, never assumed) · philosophy 2, 3 · PLAN steps 1–3 before 4.
 **done when:** the draft is committed with both parts priced.
+state: 12-16 13:27 (JACK) **DONE (draft)** `docs/research/prereg/e4_learned_eye.md`: (a) ANF HalfCheetah SAC @0.98 band 6124/9250, reproduce rule fixed (≥ 4/5 paired, ±25 % ours); MEASURED 30.9 dec/s one box core at 850 inputs → 1M ≈ 9 h, 10 runs ≈ 23–30 kernel-h (< 40). (b) G gate / A ANF / D ray-decoder, each with a -N twin, e2c's seeds+bar, ≈ 72 Kaggle-CPU kernel-h or ≈ 17–20 T4-h. Not built, frozen or seated. NEXT: the sitting ranks it against H after E3's read.
 state: 12-16 06:50 (DIRECTOR) new.
 state: 12-16 09:15 (SYSTEM) **DONE `daf1aab4`** — (a) table in INBOX; (b) /tmp/trtest (77 MB, J56 probe copy, no holder) + 60 old /tmp/tmp* spec dirs deleted, whisper tiny.en → /data/caches/xdg/whisper (workers' XDG_CACHE_HOME; no code of ours loads it); ours now < 100 MB beyond the repo → branch fired, table in PROGRESS. (c) `scripts/root_growth.sh`: every slot snaps `du`, the / ABORT line appends "grew since …: dir +N MB"; planted test + mutant. / 3.6 → 3.76 GB. Text and box-free; the slot to do while every seat flies.
 

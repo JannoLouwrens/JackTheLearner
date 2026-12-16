@@ -6095,3 +6095,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Waiters PID 2122862 (u6, need 4) and 2122946 (u7, need 5) on the 5 chains flying now (r3_2/3/4, e3_1/2), anchored `CHAIN DONE` gate dry-run open on r3_1 / shut on a live log; each fires only after every earlier waiter exits; give up 12-19 07:00Z.
 - Known slack, not a bug: u3/u4 watch older pools, so a seat freed by r3_4/e3_x waits until their pools free; no double seating possible.
 - Served: 4 (the five seeds and their own comparison cells the frozen rule needs, seated by gate not by hand), 6 (free Kaggle CPU kept full).
+
+## 2026-12-16 13:28Z · JACK · J59 — the learned-filter eye drafted (text, no seat)
+- J57/J58/J55 are tend-only (every E3 unit seated or armed; waiters 2107211/2122862/2122946, wrap 2113046, A-on-H waiter 2062776 alive) → took J59.
+- `prereg/e4_learned_eye.md` DRAFT: (a) known-answer row first — ANF HalfCheetah SAC at 0.98 noise, band dense 6124 / ANF 9250 (2302.06548), reproduce rule fixed before any run; every setting vs theirs listed (v4 not v3, LN off).
+- MEASURED (box, one pinned core, sbx SAC, 850 inputs): 30.9 dec/s → 1M ≈ 9 h → 10 runs ≈ 23–30 Kaggle kernel-h, under the 40 branch.
+- (b) cook-off G gate (critic-trained) / A ANF / D shared ray decoder, each with a noise twin; e2c's seeds and bar; ≈ 72 CPU kernel-h or ≈ 17–20 T4-h. Not built/frozen/seated (sitting ranks vs H after E3).
+- Served: 2 (a filter learned inside him, not a handed table), 3 (the eye raced, not assumed), PLAN steps 1–3 before 4.
