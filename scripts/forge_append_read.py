@@ -59,6 +59,8 @@ def append(round_dir: Path, row: dict) -> None:
     new = old + json.dumps(row) + "\n"
     with tempfile.TemporaryDirectory(dir="/data/tmp" if Path("/data/tmp").is_dir() else None) as t:
         (Path(t) / "reads.jsonl").write_text(new)
+        if (round_dir / "spec.json").is_file():   # checks that need the rule (arms, seeds)
+            shutil.copy(round_dir / "spec.json", Path(t) / "spec.json")
         load_reads(Path(t))               # raises Refused on anything the board would refuse
     tmp = reads.with_suffix(".jsonl.tmp")
     tmp.write_text(new)

@@ -131,3 +131,14 @@ Note: THE read of record: r2_waiter ran the frozen r2_read ONCE at 15:35:50Z whe
 |---|---|---|---|---|
 | published | 3 | 2 | 0 | yes |
 | control | 1 | 0 | 0 | the yardstick |
+
+### r3 — KEEP, rung M: at 1,000,000 decisions on 10 fresh seeds, does the life-boundary wipe (P2) or the fixed temperature (P6) hold brain B's late-half eating strictly above B+K1, its never-trains twin and plain variation (C5, the yardstick) — round 2's rung-S climbers, read at the length Jack lives?
+
+Baseline `B+K1` · outcome `sustained_rate` (requires eating) · rung M 1,000,000 decisions × 10 seeds (entrants and yardstick named by rung S = round 2's read, not re-run) · side line `P7` 300,000 × 5 seeds, against round 2's rows · budget 1240 core-h, 310 kernel-h · read by its own reader, each part once, ruler first (base mean at M ≥ 0.398 or no arm is read).
+
+Rule frozen; no part read yet.
+
+| source | in at M | climbed M | side line | paying at M (an entrant beat the yardstick)? |
+|---|---|---|---|---|
+| control | — | — | — | the yardstick |
+| published | — | — | P7 not read yet | not read yet |

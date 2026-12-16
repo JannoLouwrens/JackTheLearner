@@ -18,6 +18,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import re
 import sys
 import tempfile
@@ -137,6 +138,147 @@ def ruler_read(text: str) -> dict:
     return d
 
 
+# Round 3's reader (`r3_read`, J52) prints TWO parts, always both, in this order:
+# "<part>: " + its JSON (indent 1, over several lines) or "<part>: REFUSED: why".
+# Each part is read once by the reader; a later run prints the part already read
+# as REFUSED, so one transcript can carry a read part beside a refused one.
+_PARTS = ("rung M", "side line P7")
+_PART = re.compile(r"^(rung M|side line P7):(?: (.*))?$")
+_M_JUDGED = {"part", "status", "baseline_mean", "ruler", "zero_scored", "read_at", "entrants",
+             "yardstick", "climbers", "means", "tiebreaks", "control_mean", "reasons", "spent"}
+_M_KEYS = {"NOT HOME": {"part", "status", "home", "of"},
+           "NOT JUDGED (ruler)": {"part", "status", "baseline_mean", "ruler", "zero_scored", "read_at"},
+           "OK": _M_JUDGED, "STOPPED": _M_JUDGED}
+_SIDE_READ = {"part", "status", "P7_mean", "against", "strictly_above", "P7_by_seed",
+              "zero_scored", "read_at"}
+_SIDE_KEYS = {"NOT HOME": {"part", "status", "home", "of"}, "PASSES": _SIDE_READ, "FAILS": _SIDE_READ}
+
+
+def is_parts_read(text: str) -> bool:
+    lines = reader_lines(text)
+    return bool(lines) and bool(_PART.match(lines[0]))
+
+
+def parts_read(text: str, spec: dict | None = None) -> dict:
+    """Parse and check `r3_read`'s printed output -> {part: dict}. A refused part
+    is {"status": "REFUSED", "why": ...}. Refuses: text outside a part, a part
+    missing, twice or out of order, a part that is neither JSON nor REFUSED, keys
+    other than its status's, and any reading the reader's own rule forbids (see
+    `_check_m`, `_check_side`). With `spec`, also checks arms and seeds against it."""
+    lines = reader_lines(text)
+    chunks, cur = [], None
+    for ln in lines:
+        m = _PART.match(ln)
+        if m:
+            cur = [m.group(1), [m.group(2) or ""]]
+            chunks.append(cur)
+        elif cur is None:
+            raise Refused(f"parts read: text before the first part ({ln[:40]!r})")
+        elif ln and not ln[0] in " }]":
+            raise Refused(f"parts read: a line that is neither a part nor its JSON ({ln[:40]!r})")
+        else:
+            cur[1].append(ln)
+    if [c[0] for c in chunks] != list(_PARTS):
+        raise Refused(f"parts read: parts {[c[0] for c in chunks]} are not {list(_PARTS)} "
+                      "(the reader prints both, once each, in that order)")
+    out = {}
+    for name, body in chunks:
+        if body[0].startswith("REFUSED:"):
+            if any(b.strip() for b in body[1:]):
+                raise Refused(f"parts read: {name} REFUSED with more text after it")
+            out[name] = {"status": "REFUSED", "why": body[0][len("REFUSED:"):].strip()}
+            continue
+        try:
+            d = json.loads("\n".join(body))
+        except ValueError as e:
+            raise Refused(f"parts read: {name} is neither REFUSED nor JSON ({e})") from e
+        keys = (_M_KEYS if name == "rung M" else _SIDE_KEYS)
+        if not isinstance(d, dict) or d.get("status") not in keys:
+            raise Refused(f"parts read: {name} has an unknown status "
+                          f"{d.get('status') if isinstance(d, dict) else d!r}")
+        if set(d) != keys[d["status"]]:
+            raise Refused(f"parts read: {name} status {d['status']!r} with keys {sorted(d)}"
+                          + (" (no arm is read when the ruler fails)"
+                             if d["status"] == "NOT JUDGED (ruler)" else ""))
+        if d["part"] != ("M" if name == "rung M" else "side_S.P7"):
+            raise Refused(f"parts read: {name} carries part {d['part']!r}")
+        if d["status"] == "NOT HOME" and not 0 <= d["home"] < d["of"]:
+            raise Refused(f"parts read: {name} NOT HOME with {d['home']} of {d['of']} home")
+        (_check_m if name == "rung M" else _check_side)(d, spec)
+        out[name] = d
+    return out
+
+
+def _close(a: float, b: float) -> bool:
+    return math.isclose(a, b, rel_tol=1e-9, abs_tol=1e-12)
+
+
+def _check_m(d: dict, spec: dict | None) -> None:
+    from experiments.forge import MAX_LONG
+    from experiments.forge.r3_read import RULER_M
+    st = d["status"]
+    if st == "NOT HOME":
+        return
+    if d["ruler"] != RULER_M:
+        raise Refused(f"rung M: ruler {d['ruler']} is not the frozen {RULER_M}")
+    if st == "NOT JUDGED (ruler)":
+        if not d["baseline_mean"] < RULER_M:
+            raise Refused(f"rung M: NOT JUDGED but base {d['baseline_mean']:.4g} is not below "
+                          f"the ruler {RULER_M}")
+        return
+    if not d["baseline_mean"] >= RULER_M:
+        raise Refused(f"rung M: judged although base {d['baseline_mean']:.4g} is below the ruler {RULER_M}")
+    cl, why, ins = d["climbers"], d["reasons"], d["entrants"]
+    if st == "STOPPED" and cl:
+        raise Refused("rung M: STOPPED (over budget) yet names climbers")
+    if set(cl) != {c for c, w in why.items() if w == "CLIMBS"} or len(set(cl)) != len(cl):
+        raise Refused(f"rung M: climbers {cl} disagree with the reasons marked CLIMBS")
+    if set(why) != set(ins):
+        raise Refused(f"rung M: reasons for {sorted(why)}, entrants {sorted(ins)}")
+    k = min(MAX_LONG, math.ceil(len(ins) / 3))
+    if len(cl) > k:
+        raise Refused(f"rung M: {len(cl)} climbers, but the next rung is L: at most {k} of "
+                      f"{len(ins)} entrants climb")
+    if spec is None or st == "STOPPED":
+        return
+    base, twins = spec["baseline"], list(spec.get("twins", []))
+    src = {c["id"]: c["source"] for c in spec["candidates"]}
+    if not set(ins) <= set(src):
+        raise Refused(f"rung M: entrants {ins} are not all candidates of the spec")
+    ys = d["yardstick"]
+    if ys is not None and src.get(ys) != "control":
+        raise Refused(f"rung M: yardstick {ys!r} is not a control of the spec")
+    want = {base, *twins, *ins, *([ys] if ys else [])}
+    if set(d["means"]) != want:
+        raise Refused(f"rung M: the read's arms {sorted(d['means'])} are not {sorted(want)}")
+    if not _close(d["means"][base], d["baseline_mean"]):
+        raise Refused(f"rung M: base mean {d['baseline_mean']} is not the read's mean for "
+                      f"`{base}` {d['means'][base]}")
+
+
+def _check_side(d: dict, spec: dict | None) -> None:
+    from experiments.forge.r3_read import SIDE_AGAINST
+    if d["status"] == "NOT HOME":
+        return
+    if set(d["against"]) != set(SIDE_AGAINST) or set(d["strictly_above"]) != set(SIDE_AGAINST):
+        raise Refused(f"side line P7: compared with {sorted(d['against'])}, the rule names "
+                      f"{sorted(SIDE_AGAINST)}")
+    p7 = d["P7_mean"]
+    for a, m in d["against"].items():
+        if d["strictly_above"][a] != (p7 > m):
+            raise Refused(f"side line P7: 'strictly above {a}' is {d['strictly_above'][a]} "
+                          f"but P7 {p7:.4g} vs {m:.4g}")
+    if (d["status"] == "PASSES") != all(d["strictly_above"].values()):
+        raise Refused(f"side line P7: {d['status']} disagrees with strictly_above "
+                      f"{d['strictly_above']} (passes iff above all three)")
+    by = d["P7_by_seed"]
+    if not by or not _close(sum(by.values()) / len(by), p7):
+        raise Refused("side line P7: P7_mean is not the mean of its seeds")
+    if spec is not None and sorted(int(s) for s in by) != sorted(spec["side_S"]["P7"]["seeds"]):
+        raise Refused(f"side line P7: seeds {sorted(by)} are not the spec's "
+                      f"{spec['side_S']['P7']['seeds']}")
+
+
 def load_reads(round_dir: Path) -> list:
     """`reads.jsonl`: one row per time a continuation round's reader was run,
     carrying the reader's printed output VERBATIM and its sha256. The board
@@ -168,6 +310,12 @@ def load_reads(round_dir: Path) -> list:
         elif first.startswith("{"):
             try:
                 ruler_read(r["text"])
+            except Refused as e:
+                raise Refused(f"reads.jsonl line {n}: {e}") from e
+        elif _PART.match(first):
+            sp = round_dir / "spec.json"
+            try:
+                parts_read(r["text"], json.loads(sp.read_text()) if sp.is_file() else None)
             except Refused as e:
                 raise Refused(f"reads.jsonl line {n}: {e}") from e
         elif not (first.startswith("REFUSED:") or _PRIMARY.match(first) or cm):
@@ -247,6 +395,12 @@ def render_round(round_dir: Path, *, require_committed: bool = True) -> list:
         reads = load_reads(round_dir)
     except (Refused, ValueError) as e:
         return [f"### {round_dir.name} — REFUSED", "", f"Reads not read: {e}", ""]
+    if spec.get("side_S") or any(is_parts_read(r["text"]) for r in reads):
+        if rows:
+            return [f"### {round_dir.name} — REFUSED", "",
+                    "Not read: rows in results.jsonl beside a round read by its own ruler reader — "
+                    "the board's climb() applies no ruler, so it would rank arms the reader may not judge.", ""]
+        return render_parts_round(spec, reads)
     rr = [r for r in reads if reader_lines(r["text"])[:1] and reader_lines(r["text"])[0].startswith("{")]
     if rr:
         if rows:
@@ -382,6 +536,109 @@ def render_ruler_round(spec: dict, reads: list) -> list:
         else:
             pay = "yes" if t["S"] / t["in"] > ctrl["S"] / ctrl["in"] else "**NO**"
         out.append(f"| {s} | {t['in']} | {t['S']} | 0 | {pay} |")
+    return out + [""]
+
+
+def render_parts_round(spec: dict, reads: list) -> list:
+    """A rung-M round with a side line, read part by part by its own reader (r3).
+    Rung M: ruler first, then the locked climb() on r2's S rows + M rows. Side
+    line P7: passes iff strictly above B+K1, its lr-0 twin and C5 on r2's seeds.
+    The source table is from the LAST read of each part; at M a source pays when
+    one of its entrants climbs (to climb it must beat the yardstick, the control)."""
+    from experiments.forge.r3_read import RULER_M
+    src = {c["id"]: c["source"] for c in spec["candidates"]}
+    base, twins = spec["baseline"], list(spec.get("twins", []))
+    M, side = spec["rungs"]["M"], (spec.get("side_S") or {}).get("P7")
+    bud = spec["budget"]
+    out = [f"### {spec['round']} — {spec['question']}", "",
+           f"Baseline `{base}` · outcome `{spec['outcome'].get('metric')}` (requires eating) · rung M "
+           f"{M['decisions']:,} decisions × {len(M['seeds'])} seeds (entrants and yardstick named by "
+           f"rung S = round 2's read, not re-run)"
+           + (f" · side line `P7` {side['decisions']:,} × {len(side['seeds'])} seeds, against round 2's "
+              "rows" if side else "")
+           + f" · budget {bud['core_hours']:g} core-h, {bud['kernel_hours']:g} kernel-h · read by its own "
+           f"reader, each part once, ruler first (base mean at M ≥ {RULER_M} or no arm is read).", ""]
+    last_m = last_side = None
+    for r in reads:
+        tag = f"**Look {r['look']}, attempt {r['attempt']}** ({r['at']} UTC, reader output sha256 `{r['sha256'][:12]}`)"
+        lines = reader_lines(r["text"])
+        if not _PART.match(lines[0]):
+            out += [f"{tag}: not this round's reader — shown verbatim.", "", "```", *lines, "```", ""]
+            continue
+        p = parts_read(r["text"], spec)
+        out += [f"{tag}:", ""]
+        d = p["rung M"]
+        st = d["status"]
+        if st == "REFUSED":
+            out += [f"- Rung M: the reader REFUSED — {d['why']}"]
+        elif st == "NOT HOME":
+            out += [f"- Rung M: NOT HOME — {d['home']} of {d['of']} cells; nothing read."]
+        elif st == "NOT JUDGED (ruler)":
+            out += [f"- Rung M: **NOT JUDGED** — base `{base}` {d['baseline_mean']:.4g} is below the "
+                    f"ruler {d['ruler']:.4g}; no arm was read."]
+            last_m = d
+        else:
+            bm, m, tb = d["baseline_mean"], d["means"], d["tiebreaks"]
+            cost = d["spent"]
+            out += [f"- Rung M: ruler passed (base {bm:.4g} ≥ {d['ruler']:.4g}) → judged by `climb()`, "
+                    f"**{st}**, {len(d['climbers'])} climb"
+                    + (f": {', '.join(f'`{c}`' for c in d['climbers'])}" if d["climbers"] else "")
+                    + (f". Yardstick `{d['yardstick']}` (control mean {d['control_mean']:.4g})"
+                       if d["yardstick"] else "")
+                    + f". Cost (rung S's actual + M, the reader's sum): {cost['kernel_hours']:.2f} of "
+                    f"{bud['kernel_hours']:g} kernel-h.", ""]
+            if st == "OK":
+                out += ["| arm | source | mean | late meals a life (tiebreak) | vs baseline | result |",
+                        "|---|---|---|---|---|---|",
+                        f"| `{base}` | baseline | {bm:.4g} | {tb.get(base, 0):.4g} | — | the thing to beat |"]
+                out += [f"| `{t}` | never trains | {m[t]:.4g} | {tb.get(t, 0):.4g} | {m[t] - bm:+.4g} | "
+                        "the twin to beat |" for t in twins]
+                out += [f"| `{c}` | {src[c]} | {m[c]:.4g} | {tb.get(c, 0):.4g} | {m[c] - bm:+.4g} | "
+                        f"{d['reasons'][c]} |" for c in sorted(d["entrants"], key=lambda c: -m[c])]
+                if d["yardstick"]:
+                    y = d["yardstick"]
+                    out.append(f"| `{y}` | control | {m[y]:.4g} | {tb.get(y, 0):.4g} | {m[y] - bm:+.4g} | "
+                               "yardstick only |")
+            if d["zero_scored"]:
+                out += ["", "Scored 0 by the spec's crash line: " + "; ".join(d["zero_scored"])]
+            last_m = d
+        d = p["side line P7"]
+        st = d["status"]
+        if st == "REFUSED":
+            out += [f"- Side line P7: the reader REFUSED — {d['why']}"]
+        elif st == "NOT HOME":
+            out += [f"- Side line P7: NOT HOME — {d['home']} of {d['of']} cells; nothing read."]
+        else:
+            vs = ", ".join(f"`{a}` {v:.4g}{' ✓' if d['strictly_above'][a] else ' ✗'}"
+                           for a, v in d["against"].items())
+            seeds = " ".join(f"{float(v):.2f}" for _, v in sorted(d["P7_by_seed"].items()))
+            out += [f"- Side line P7: **{st}** — mean {d['P7_mean']:.4g} (per seed {seeds}) against "
+                    f"round 2's {vs} (passes only strictly above all three)."]
+            if d["zero_scored"]:
+                out += ["  Scored 0: " + "; ".join(d["zero_scored"])]
+            last_side = d
+        out += ["", "```", *lines, "```", "", f"Note: {r['note']}", ""]
+    if not reads:
+        out += ["Rule frozen; no part read yet.", ""]
+    judged = last_m is not None and last_m["status"] == "OK"
+    out += ["| source | in at M | climbed M | side line | paying at M (an entrant beat the yardstick)? |",
+            "|---|---|---|---|---|"]
+    srcs = sorted({src[c] for c in src} | ({side["source"]} if side else set()))
+    for s in srcs:
+        ins = [c for c in (last_m or {}).get("entrants", []) if src.get(c) == s] if judged else []
+        up = [c for c in ins if c in last_m["climbers"]]
+        sl = "—"
+        if side and side["source"] == s:
+            sl = "P7 " + (last_side["status"] if last_side else "not read yet")
+        if s == "control":
+            pay = "the yardstick"
+        elif not judged:
+            pay = "not read yet" if last_m is None else "no verdict (not judged)"
+        elif not ins:
+            pay = "no entrant"
+        else:
+            pay = "yes" if up else "**NO**"
+        out.append(f"| {s} | {len(ins) if judged else '—'} | {len(up) if judged else '—'} | {sl} | {pay} |")
     return out + [""]
 
 
