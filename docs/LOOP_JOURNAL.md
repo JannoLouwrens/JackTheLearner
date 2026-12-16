@@ -6059,3 +6059,11 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - (b) /tmp/trtest 77 MB + 60 stale spec dirs deleted; whisper tiny.en → /data/caches/xdg/whisper. Ours beyond the repo now ~0 → table to PROGRESS. `/` 3.6 → 3.76 GB.
 - (c) `scripts/root_growth.sh`: each slot snaps `du`; the / ABORT line names dirs grown ≥10 MB since. Planted test + mutant caught.
 - Served: 6 (the loop stays alive on a shared box without touching anyone else's files), 5.
+
+## 2026-12-16 09:25Z · JACK · J57 tend + J58 (A on H) steps 1–3
+- Meter dirt (`cpu_budget.json`) landed first (ruling 167).
+- J57: E3 u3 waiter armed — PID 2037646, `wait_then_e3u3.sh` (copy of u2's + one claim, need 4), clean wt `/data/wt/jack-e3u3` @0ba8a7db, gate dry-run open on k1b u1's `CHAIN DONE`, shut on k1b u2's live log.
+- J58 (1): H needs no new world code — it is a wrapper B's `pilot_world("E2CM-H")` already applies, so A's world `e2h` is that call (`4238c7f7`; tests: MouthEye, 1152→256, rest of obs bit-equal to e2nb).
+- J58 (3): GPU timing cell `jack-ladder-1797413088` (paired 2×20k on e2h, no failover) RUNNING on Kaggle; quota 5.20 h of W50 at launch.
+- J58 (2): `a_pilot_h.md` DRAFT (`8a3d8f3e`) — only the eye moved; VOID read first against a twin floor 2.84 fixed now (ruling 219c). PILOTS[h], `kernel --pilot --h`, `a_pilot_read --pilot h` built + planted tests (`14f1eca4`), incl. the overlap case e2's rule called VOID.
+- Served: 3 (A gets raced on the one eye that works instead of argued about), 4 (VOID can no longer fire just because the learner failed), 6 (W50's last GPU hours priced before they expire).
