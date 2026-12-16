@@ -2653,3 +2653,4 @@ DECIDE: D59
              the cost is that a week like this one loses about half its
              worker hours and results wait days to be read.
   decide_by: 2026-12-16
+  ANSWERED D59 — resolved by its armed default on 2026-12-16 (nothing changes); recorded in docs/DECISIONS_RESOLVED.md.
