@@ -118,8 +118,10 @@ The living Jack. The ladder count. Brain A (its trial starts today).
 Nothing dead; every desk ran inside its cadence and pushes work. Two
 things to watch: the usage meter (above), and the main disk — 3.6 GB free,
 workers stop under 3. Yesterday's sweep moved what was Jack's (0.45 GB);
-the rest belongs to the other tenants and tools on the box. I ordered a
-list of what is growing, and I do not touch what is not Jack's.
+the rest belongs to the other tenants and tools on the box. The tenants'
+disk (12-16, MB): kiln 4466, Claude CLI binaries 2071 (six versions), CLI
+transcripts 2146 (Jack's sessions 947), openclaw 345, worldtwin 271, pnpm
+278 — Jack's own scratch is now ~0. A refusal now names what grew.
 Kaggle's free TPU machines were tested once: the session is given an
 ordinary 4-core machine with no TPU. Closed.
 

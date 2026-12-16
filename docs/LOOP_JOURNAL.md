@@ -6053,3 +6053,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - `experiments/e3_read.py` written before any unit lands (`1feab111`): the prereg's four clauses in code at ≥ 4 of 5, VOID on control, branch per order; e2c's Z/H for 3101–3103 never re-run. 12 planted tests ALL PASS (jack-std, no pytest on box — plain __main__). One planted test caught a crash on `late_to=None`; fixed to refuse by name.
 - Real read: REFUSED not home (14 cells missing), reads.jsonl not created.
 - Served: 4 (the read is fixed in code before any number exists, so nothing can be bent to fit) and 2 (judges the teacher who stays outside him).
+
+## 2026-12-16 09:15Z · SYSTEM · S40 DONE (`daf1aab4`)
+- (a) `/` table in INBOX: kiln 4.5 GB, CLI binaries 2.07 GB (growing per release; pruner dry-run frees 367 MB, not run — forbidden), CLI transcripts 2.1 GB (ours 947 MB), the rest tenants'.
+- (b) /tmp/trtest 77 MB + 60 stale spec dirs deleted; whisper tiny.en → /data/caches/xdg/whisper. Ours beyond the repo now ~0 → table to PROGRESS. `/` 3.6 → 3.76 GB.
+- (c) `scripts/root_growth.sh`: each slot snaps `du`; the / ABORT line names dirs grown ≥10 MB since. Planted test + mutant caught.
+- Served: 6 (the loop stays alive on a shared box without touching anyone else's files), 5.

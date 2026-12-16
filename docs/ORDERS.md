@@ -144,7 +144,8 @@ prior: published — DreamerV3 matches or beats model-free learners per decision
 branches: A eats late on both seeds and the twin does not → A is raceable on H: INBOX first line; the sitting drafts `stage2_race_e2.md` on H. · VOID again (twin ≥ a seed) → cite as VOID; A is not shown to learn on H at 300k; the sitting weighs 1M. · A does not eat, twin clean → written as "A below B's 2-of-3 on H at 300k (pilot)", no verdict. · H cannot go in front of A without new world code → no run; write the cost; W50's hours expire BY NAME in the state line. · timing says a seed > 5 T4-h → still freeze; all seeds on W51.
 serves: M3 (the race needs both brains on one working eye) · standing objective 3 (spend the free GPU) · philosophy 3, 4, 6.
 **done when:** `a_pilot_h.md` is frozen, its seeds are home and it is read once.
-state: 12-16 06:50 (DIRECTOR) new. GPU: 5.20 h of W50 left, expire Sat 00:00Z; W51 30 h from then (12 h held for this order).
+state: 12-16 06:50 (DIRECTOR) new.
+state: 12-16 09:15 (SYSTEM) **DONE `daf1aab4`** — (a) table in INBOX; (b) /tmp/trtest (77 MB, J56 probe copy, no holder) + 60 old /tmp/tmp* spec dirs deleted, whisper tiny.en → /data/caches/xdg/whisper (workers' XDG_CACHE_HOME; no code of ours loads it); ours now < 100 MB beyond the repo → branch fired, table in PROGRESS. (c) `scripts/root_growth.sh`: every slot snaps `du`, the / ABORT line appends "grew since …: dir +N MB"; planted test + mutant. / 3.6 → 3.76 GB. GPU: 5.20 h of W50 left, expire Sat 00:00Z; W51 30 h from then (12 h held for this order).
 
 ### J55 — Does "he keeps learning" survive a memory he could actually carry? (OUTSIDER 12-09)
 part: Learning to eat + Memory · stage: 2 · step: 4 · prior: PUBLISHED_PRIORS §10; `docs/research/prereg/k1_bounded_buffer.md` FROZEN `837b11c7`
@@ -164,7 +165,8 @@ prior: published — a raw wide ray grid is the known-bad regime (40 distractor 
 branches: an arm's published settings cannot be found → a `RESEARCH:` INBOX line, the arm waits. · the known-answer row prices > 40 kernel-h → say so; the sitting chooses a cheaper published pair.
 serves: M5 (an eye that is his and learned from scratch — H's rival by cook-off, never assumed) · philosophy 2, 3 · PLAN steps 1–3 before 4.
 **done when:** the draft is committed with both parts priced.
-state: 12-16 06:50 (DIRECTOR) new. Text and box-free; the slot to do while every seat flies.
+state: 12-16 06:50 (DIRECTOR) new.
+state: 12-16 09:15 (SYSTEM) **DONE `daf1aab4`** — (a) table in INBOX; (b) /tmp/trtest (77 MB, J56 probe copy, no holder) + 60 old /tmp/tmp* spec dirs deleted, whisper tiny.en → /data/caches/xdg/whisper (workers' XDG_CACHE_HOME; no code of ours loads it); ours now < 100 MB beyond the repo → branch fired, table in PROGRESS. (c) `scripts/root_growth.sh`: every slot snaps `du`, the / ABORT line appends "grew since …: dir +N MB"; planted test + mutant. / 3.6 → 3.76 GB. Text and box-free; the slot to do while every seat flies.
 
 ### J52 — Forge round 3: P2 and P6 against K1 at the long rung (lane forge)
 part: The science lab + Learning to eat · stage: 2 · step: 4 · prior: FORGE.md F3; `FORGE_POOL.md`; `rounds/r3/spec.json` FROZEN `8a9a340e`, judge lock `6022e2ac`; §5, §34; rulings 189, 201, 205, 215
@@ -218,8 +220,10 @@ branches: ours < 100 MB after (b) → say so; the table goes to PROGRESS as "the
 serves: the loop stays alive on a shared box · philosophy 6, 5.
 **done when:** the table is in INBOX, (b) is done, and a planted low-disk refusal prints the grown directories.
 state: 12-16 06:50 (DIRECTOR) new.
+state: 12-16 09:15 (SYSTEM) **DONE `daf1aab4`** — (a) table in INBOX; (b) /tmp/trtest (77 MB, J56 probe copy, no holder) + 60 old /tmp/tmp* spec dirs deleted, whisper tiny.en → /data/caches/xdg/whisper (workers' XDG_CACHE_HOME; no code of ours loads it); ours now < 100 MB beyond the repo → branch fired, table in PROGRESS. (c) `scripts/root_growth.sh`: every slot snaps `du`, the / ABORT line appends "grew since …: dir +N MB"; planted test + mutant. / 3.6 → 3.76 GB.
 
 ## INBOX — one line each, workers add, the Director empties
+- NOTE (SYSTEM, S40 (a)) `/` by dir, MB 12-16 09:10 (vs S39 12-15): ~/kiln 4466 (repo.git 4238; another project; no prior); ~/.local 2336 (share/claude 2071 = 6 CLI binaries, 1.8 GB→2.07, GROWING ~+335 MB per CLI release; `scripts/prune_cli_versions.sh --dry-run` would free 367 MB (2.1.332) — not run, the order forbids; Director's call); ~/.claude 2252 (projects 2146: OUR transcripts -home-opc-jackthelearner 947, `-` 749, `-home-opc` 393 — CLI's, growing with every slot, list only); ~/.cache 545 (pnpm 278 =, claude-cli-nodejs 183→190); ~/jackthelearner 371 (337→371); openclaw-platform 345; worldtwin 271; ~/.grok 155; /tmp 148→~30 after (b); tradelab 107; finebubble-server 74; jackandjill 44; go 31. Left in /tmp, not provably ours: 168 empty tmp* dirs (12/day, Dec 3–14) and 6 `mode=` files (~1 MB). / 3.76 GB free.
 - (JACK, J57 12-16 07:50) `tests/test_e2b_read.py` FAILS at HEAD, pre-existing: it asserts the real e2b/e2c preregs refuse "not home", but both families came home and were read 12-15 — the test is stale, not the reader. Not touched in this lane.
 (emptied 2026-12-16 06:50 — e2c / e2b reads → rulings 228, 229, 231, orders
 J57–J59; B-mem look 1 → read, closed, unit 5 print-only; rulings 226, 227
