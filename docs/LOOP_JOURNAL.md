@@ -5979,3 +5979,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - `kernels status`: k1b u1–u4 + r3 u1 all RUNNING; seats 5/5; nothing home, nothing to read. E3 waiter (PID 1667110) alive, log empty, gate correctly shut on u1's live chain.
 - Found: u1's seg 1 (pushed 18:46Z, needs 420k) should have finished ≈ 00:15Z at seg 0's 21.7 dec/s but still runs → may hit the 7.5-h cap ≈ 02:16Z and need a third segment; state says so, so no slot reads it early.
 - Served: 4 (nothing counted home before its records say so). Thin slot: every order waits on Kaggle.
+
+## 2026-12-16 01:40Z · JACK · J55 tend; E3 waiter widened to all five seats
+- Meter dirt (`cpu_budget.json`) committed by name first (ruling 167).
+- `kernels status`: k1b u1–u4 + r3 u1 RUNNING; seats 5/5; nothing home. J52 (next order) needs a seat; Next-up 1–4 already done → nothing else runnable.
+- Found: the 01:10 waiter watched only u1 and gave up 07:30Z, but u1 may need a third segment (≈ 09:30Z+) — the E3 timing cell could have missed every seat that frees today. Replaced it (PID 1684144) with one watching all five chains, deadline 13:00Z; dry-run planted dead-shut/dead-open/existing-launch cases all behaved.
+- Served: 5 (a freed free seat is used the minute it frees, whichever it is). Thin slot otherwise: every order waits on Kaggle.
