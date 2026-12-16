@@ -507,6 +507,8 @@ Long form: `/data/jack-research/sec11r_{A,B,C}/notes.md` (free compute; Dreamer 
 
 Long form: `/data/jack-research/reports/PRIORS section 12.md`.
 
+*Re-check IN PROGRESS 2026-12-16 04:15Z (RESEARCH slot, rule 4: oldest section): small-budget egocentric eyes 2024–26, a sense added later, an innate reflex as exploration prior (LAB mouth taxis). Notes: `/data/jack-research/sec12r_1216/`.*
+
 **Already known**
 - Dreamer's eye is 64x64x3 everywhere (V1-V3; Minecraft, Crafter). Vision runs use the 200M-class size, `size1m` only proprio; size ablation 12M-400M, bigger better. **No 1M-from-pixels, T4 or CPU pixel result exists.**
 - DreamerV3, DMC task mean (official score files): proprio 456/675/758 at 100k/250k/500k; pixels 381/522/675/787 at 100k/250k/500k/1M: ~2x the steps; small targets lose most (reacher_hard 339 vs 949 at 500k).
