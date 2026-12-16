@@ -6067,3 +6067,11 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - J58 (3): GPU timing cell `jack-ladder-1797413088` (paired 2×20k on e2h, no failover) RUNNING on Kaggle; quota 5.20 h of W50 at launch.
 - J58 (2): `a_pilot_h.md` DRAFT (`8a3d8f3e`) — only the eye moved; VOID read first against a twin floor 2.84 fixed now (ruling 219c). PILOTS[h], `kernel --pilot --h`, `a_pilot_read --pilot h` built + planted tests (`14f1eca4`), incl. the overlap case e2's rule called VOID.
 - Served: 3 (A gets raced on the one eye that works instead of argued about), 4 (VOID can no longer fire just because the learner failed), 6 (W50's last GPU hours priced before they expire).
+
+## 2026-12-16 10:15Z · JACK · J58 — A-on-H priced, frozen, first life flying on W50
+- Timing cell home: H paired 13.36 / 13.16 dec/s a life, the same as e2's 13.20 / 13.13; e2nb's real lives billed 3.85–3.95 h → an H life ≈ 3.9 T4-h, worst case 4.0, three lives ≈ 12 T4-h.
+- Bug before launch: `kernel --pilot` declared a hard 6.5 T4-h, so with 4.77 h left the budget would have refused W50's last hours. Now `PILOT_EST_H` per pilot (h 4.0; s2/e2 6.5 kept) + test.
+- `a_pilot_h.md` FROZEN `b21894de` (§Price filled, VOID floor 2.84 fixed); 3 jobs dry-printed at pin `761ee3b9`. Reader 31 planted tests + e2 world tests ALL PASS (jack-std).
+- s4103 launched on W50 (`jack-ladder-1797415787`, RUNNING). Serial waiter PID 2062776 seats the twin then 4104 from W51's first hour, each only after the previous life is home whole and quota ≥ 4.5.
+- J57's u5 waiter not armed this slot (needs E3's own chain PIDs, none exist yet).
+- Served: 6 (W50's last free GPU hours spent instead of expiring), 3 (A is raced on the eye that works), 4 (the twin floor and price fixed before any number).
