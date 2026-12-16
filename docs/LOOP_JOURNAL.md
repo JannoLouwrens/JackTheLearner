@@ -6021,3 +6021,8 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Chain logs: k1b u2/u3/u4 seg 1 flying; r3 u1 seg 0 came home 03:48 and its chain pushed seg 1 `…92929` itself; r3 u2 flying; seats 5/5; r3u3 waiter alive. Nothing to read.
 - Next-up 2 (A's size1m speed on CPU): already measured 11-16 (`speed_kaggle-cpu.json`, 0.853 grad steps/s) but never on sheet (e). Written there: at A2-off's ratio 1.0 → ≈ 0.8 dec/s INFERRED, a 1M life ≈ 2 weeks on a 4-core machine, ≈ 25× B's CPU rate. INBOX note for the sitting. No seat spent.
 - Served: 7 (END-FIT row 2 — "still learning on their machines" now has a number for A against B) and 6 (a measurement re-used instead of re-bought).
+
+## 2026-12-16 04:45Z · JACK · J55 tend + J56's closing receipt (OVERSIGHT F2)
+- Slot woken by the idle pre-check's "UNHARVESTED jack-tpu5-1797366227" (11th time since 12-15 20:37). That kernel IS harvested: `/data/jack-logs/tpu/reach.json` (on_tpu false, nproc 4, 75/160 steps/s, TPU 0.00 h) and sheet (e) l.178 — but no commit named the full slug, which is idle_skip's by-hand-harvest test. This commit names it; `unharvested()` re-checked after.
+- J55/J52: seats 5/5 all flying (due ≈ 10Z), r3u3 waiter PID 1734440 alive, log empty. No read.
+- Served: 6 (slots stop waking for a closed probe, and a real lost result can no longer hide behind it).
