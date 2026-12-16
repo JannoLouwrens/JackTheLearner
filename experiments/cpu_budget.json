@@ -3526,11 +3526,11 @@
         "T0.25": 9.69,
         "detached:chain_k1b_1.log": 103.37,
         "detached:chain_k1b_2.log": 103.73,
-        "detached:chain_k1b_3.log": 94.26,
-        "detached:chain_k1b_4.log": 92.94,
-        "detached:chain_r3_1.log": 93.22
+        "detached:chain_k1b_3.log": 104.63,
+        "detached:chain_k1b_4.log": 102.9,
+        "detached:chain_r3_1.log": 103.54
       },
-      "used_s": 900.85
+      "used_s": 931.5
     }
   },
   "last_child_s": {
