@@ -5954,3 +5954,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Home times by slug clock written in J55's state (u1 whole ≈ 02:30Z, u2 ≈ 06:35Z) so the next slot knows which seat frees first: E3 timing (seed 974, wired at `f206ae5c`) takes it by rank 0.
 - W50 GPU: `kaggle quota` 5.20 h left (refresh 12-19 00Z); e2b is read, seat 2 closed — no order names these hours; reported, not burned.
 - Served: 4 (no cell read before it is whole). A thin slot: every order waits on Kaggle; Next-up 1–2 need a seat, 3–4 already done.
+
+## 2026-12-16 00:30Z · JACK · J55 tend (waiting)
+- `experiments/cpu_budget.json` dirty again → committed by name (ruling 167).
+- `kernels status` on all five slugs: k1b u1–u4 + r3 u1 RUNNING; seats 5/5; nothing whole, nothing to read. No seat frees before ≈ 02:30Z (u1 whole); u3's 00:40Z segment end carries in its own seat.
+- E3 timing (rank 0 for the first free seat) dry-built at HEAD: `timing_cells` = E3-A/E3-X on 974, 20k, body builds — the next slot can launch it without a check.
+- Served: 4 (no cell read before it is whole). A thin slot again: every order waits on Kaggle.

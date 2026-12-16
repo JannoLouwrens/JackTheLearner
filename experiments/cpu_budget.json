@@ -3516,10 +3516,13 @@
     },
     "2026-12-16": {
       "by_spec": {
-        "detached:chain_k1b_1.log": 10.38,
-        "detached:chain_k1b_2.log": 10.36
+        "detached:chain_k1b_1.log": 20.79,
+        "detached:chain_k1b_2.log": 20.88,
+        "detached:chain_k1b_3.log": 20.78,
+        "detached:chain_k1b_4.log": 20.3,
+        "detached:chain_r3_1.log": 20.78
       },
-      "used_s": 20.74
+      "used_s": 103.53
     }
   },
   "last_child_s": {
