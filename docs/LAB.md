@@ -77,46 +77,13 @@ Folded 2026-11-12 23:40 (was 20 KB): full text of every entry is in git
   ctrl −1234.4) → stage-3 candidate (ruling 202); bet 4 (dropout) DEAD
   (−376.2): the early cost is a stale policy, not an overfit critic.
 
-- 12-14 · **The mouth names it, on the eye that hands nothing** (Vision
-  encoder; `hindsight_nb.py`, `mouth_eye.py`; new reason to reopen the closed
-  hindsight eye: on J53's unlabelled `namebits` eye the kind is NOT handed).
-  **Bet:** at each meal he stamps the 8-bit look of his nearest ray; each ray
-  gets [closeness, LIFT of its look] (at-mouth-when-eating ÷ near-at-all),
-  1152 numbers → 256, "this look is food" from his own mouth in a few meals.
-  **Kill (frozen `441a7f39` before judge seeds; dev 7301: raw .308, HL .428,
-  yoked .328):** seeds 7341–7343, 20k random decisions, J53's ridge probe on
-  new lives; ALIVE iff on ≥ 2/3 HL ≥ raw + .10 and ≥ yoked + .10, mean ≥ .45.
-  **Prior:** hindsight relabelling (Andrychowicz 2017), tracking labels
-  (Pathak 2017) at 10⁴–10⁶ clips; conditioned taste preference; none at ~5
-  meals. **READ: ALIVE 2/3** — HL .420 / .710 / .733 (mean .621) vs raw .334
-  / .206 / .398, yoked .145 / .258 / .208; 7341 missed the raw margin by .014.
-  Kind-handed bins16 on the same lives .463 / .463 / .627 — HL beat it on 2/3
-  (not claimed: the told-shape table read lower, .521/.559/.476, unexplained).
-  The mouth named food on 15 of 17 imprints (obj0/1/2), yoked mostly walls.
-  Live form built: `MouthEye` + `YokedMouthEye` (tables online from empty,
-  carried across death, `state()` for a chain; test ALL PASS, unnamed-imprint
-  mutant caught). Cannot say: that B USES it — random policy, probe only.
-  → INBOX: an arm H (+ yoked twin) beside J53's Z/N/NB/S. Philosophy 2–4, 7.
-
-- 12-14/15 · **Person model (VACANT), partial checking** (`lab_partial_trust.py`
-  frozen `ea3a2445`; `lab_censored_trust.py` frozen `1045fe2a`; seeds 0–9;
-  long form of 12-14 in git at `3b5a150c`). Rig: 4 sites; an ignored claim is
-  checked only if his own one-site guess finds food. **Seat finding** (→ CHAMPIONS
-  Next-up 4): the shipped w30's migration falls **.779 → .110** under partial checking.
-  Bet 1 **forget by time** (h 30 rounds): DEAD by (c) by .005 — migration .557
-  vs w30 .110 (9/10), claim life .716 vs .771. Bet 2 (12-15) **read the silence**:
-  an ignored claim his search did not refute enters the w30 window as a soft
-  label p/(p+(1−q)(1−p)), q learned from his own second searches. Prior: Bayesian
-  search theory (Koopman 1946, Stone 1975), the update on a failed look; never
-  applied to whose word to trust. **DEAD by (c) and (f)**: migration **.487** vs
-  w30 .110, exp .156 (10/10 wins), but claim life .699 vs .771 (bar −.05) and the
-  twin with q=0 (silence carries no information) reached **.374** (bar ≤ .337):
-  most of the gain is the ignored claims entering the window, not the evidence
-  (+.113). Both arms fail (c) by a similar cost (−.055, −.072): **re-trying a
-  voice he stopped following costs claim life on this rig, by time or by evidence.**
-  Unrun: a ruler pricing that exploration (meals, not divergence; both arms eat
-  more on the swap life, 102.6 / 99.6 vs 84.5, and less on the claim life, 118.4 /
-  119.3 vs 122.5). Philosophy 1, 3, 4, 7.
+- Folded 12-16 (long forms in git at `d2efdab2`): 12-14 **mouth names it** (Vision encoder,
+  `mouth_eye.py`) ALIVE 2/3 → e2c's arm H (HL .420/.710/.733 vs raw .334/.206/.398, yoked
+  .145/.258/.208); 12-14/15 **person model, partial checking** (VACANT; `lab_partial_trust.py`,
+  `lab_censored_trust.py`): shipped w30's migration falls .779 → .110 when only followed claims are
+  checked; forget-by-time DEAD (.557, claim life .716 vs .771), read-the-silence DEAD (.487, but its
+  q=0 twin .374: the gain is re-entry, not evidence) — re-trying a dropped voice costs claim life
+  (unrun: a ruler priced in meals, both arms eat more in total).
 
 - 12-15 · **Mouth taxis — an innate approach reflex whose TARGET is his own** (Deliberation /
   fast path, VACANT; `lab_mouth_taxis.py`; new reason to reopen run-and-tumble's "the gap is the
@@ -135,3 +102,16 @@ Folded 2026-11-12 23:40 (was 20 KB): full text of every entry is in git
   6/5/4. From ONE meal's naming he forages at 3.3 / 1k with no weight trained. Cannot say: that B
   learns faster with it under him. → INBOX: B on H with the reflex as its exploration prior (+ HY
   reflex twin). The form is innate and fixed; only its target is learned. Philosophy 1–4, END-FIT 1.
+- 12-16 · **Faced birth — a parent's hand walks the newborn into ONE food; his own mouth names it**
+  (Curriculum, VACANT; `lab_faced_birth.py`; reopens `fed_once` DEAD 11-24 with its two unrun
+  reasons: that name was wrong 8/15 because he was set down side-on, and nearest-at-bite, not LIFT).
+  **Bet:** first birth only, the hand sets him at the legal cell nearest the nearest food, turned to
+  face it, and pushes forward until he eats (cap 400; every decision charged); then the mouth-taxis
+  reflex as the holder. Might beat no staging because his first meal came at 1,113–5,299 decisions of
+  babble. **Kill (frozen in the file before judge seeds; dev 7301: D5 BORN 2,522, FACED 1,431,
+  UNNAMED 1,815; BORN = mouth-taxis H byte-for-byte, 77 meals):** D5 = decision of the 5th meal
+  (hand meal counts; censored 20k); seeds 7361–7365; ALIVE iff on ≥ 4/5 D5(FACED) ≤ .5 × D5(BORN)
+  AND D5(UNNAMED: the hand meal's imprint erased) ≥ 1.5 × D5(FACED), and mean meals FACED ≥ .9 ×
+  BORN. **Prior:** Avalon's success-gated dial with food 0.5 m ahead (0.716 vs 0.001, 5×10⁷ steps);
+  Ecological RL helpful starts that wear off (0→70%); Galef's rats learn food identity from one
+  exposure — none at one provisioned meal named by the agent. Budget: 15 × 3 CPU-min.
