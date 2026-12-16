@@ -3541,15 +3541,15 @@
         "T1.13": 3.55,
         "T2.12": 42.7,
         "detached:chain_k1b_1.log": 286.53,
-        "detached:chain_k1b_2.log": 355.46,
-        "detached:chain_k1b_3.log": 346.11,
+        "detached:chain_k1b_2.log": 388.16,
+        "detached:chain_k1b_3.log": 377.94,
         "detached:chain_k1b_4.log": 438.08,
-        "detached:chain_r3_1.log": 345.57,
-        "detached:chain_r3_2.log": 201.49,
-        "detached:chain_r3_3.log": 43.66,
+        "detached:chain_r3_1.log": 377.22,
+        "detached:chain_r3_2.log": 233.31,
+        "detached:chain_r3_3.log": 75.08,
         "detached:launch_e3_timing.log": 28.29
       },
-      "used_s": 3406.5
+      "used_s": 3565.92
     }
   },
   "last_child_s": {
