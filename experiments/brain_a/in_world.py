@@ -592,6 +592,10 @@ PILOTS = {"s2": {"world": "s2", "seeds": (4101, 4102), "twin": 4101},
           "e2": {"world": "e2nb", "seeds": (4103, 4104), "twin": 4103},
           # J58 (a_pilot_h.md, DRAFT): the e2 pilot with ONLY the eye moved to e2c's H (world e2h)
           "h": {"world": "e2h", "seeds": (4103, 4104), "twin": 4103}}
+# The T4-h each pilot's life declares to the budget (a submit refuses when the week has less left).
+# s2/e2: 6.5 as launched. h (a_pilot_h.md §Price, J58 timing 12-16): H's paired rate 13.16-13.36
+# dec/s = e2's 13.13-13.20, and the three real e2nb lives billed 3.85-3.95 h -> worst case 4.0.
+PILOT_EST_H = {"s2": 6.5, "e2": 6.5, "h": 4.0}
 
 
 def pilot_name(seed: int, lr0: bool = False, pilot: str = "s2") -> str:
@@ -734,7 +738,7 @@ def main(argv) -> int:
         pilot = "h" if "--h" in argv else ("e2" if "--e2" in argv else "s2")   # --h: J58 a_pilot_h.md
         name = pilot_name(seed, lr0, pilot)       # refuses a seed outside the prereg before any push
         fname = name + ".json"
-        sub = submit(build_job(pilot_kernel_body(seed, lr0, pilot)), prefer="kaggle", est_hours=6.5,
+        sub = submit(build_job(pilot_kernel_body(seed, lr0, pilot)), prefer="kaggle", est_hours=PILOT_EST_H[pilot],
                      timeout_s=10 * 3600, fetch=[fname])
         print("SUBMIT", sub.backend, sub.ok, sub.job_id, sub.message, flush=True)
         if not sub.ok:

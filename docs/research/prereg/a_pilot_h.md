@@ -1,7 +1,7 @@
 # Brain A on the mouth-named eye H — pilot (J58, ruling 229)
 
-**STATUS: DRAFT 2026-12-16 (JACK, ORDERS J58 step 2). Not frozen: the timing cell prices it first
-(step 3); the worker freezes it under 127(c) — only the eye moved from `a_pilot_e2.md`.**
+**STATUS: FROZEN 2026-12-16 (JACK, ORDERS J58 step 4 — ruling 127(c): the worker freezes its own pilot;
+only the eye moved from `a_pilot_e2.md`, plus the VOID floor ruling 219 (c) requires and the price).**
 A **pilot**: it decides no verdict, writes no ledger row and no KNOWN_ANSWERS row.
 Its question, in one word: does A, as reproduced, eat late through the eye B eats through
 (e2c: B on H 9.54 / 1.24 / 10.92 late meals a life vs its blind Z 2.91 / 1.21 / 1.65)?
@@ -35,9 +35,16 @@ on H. Ours: A on `bins16` s4101 8.0 late meals a life (twin 1.26); A on `namebit
 
 Timing cell: `in_world kernel --paired-timing --e2h` (two 20k-decision lives, one T4 session,
 ≤ 40 min), launched 12-16 09:24Z, kernel `jack-ladder-1797413088`, → `a_timing_e2h_paired.json`.
-**Price: filled in from that cell before the freeze.** Reference: A on `e2nb` ran 3.77–3.85 T4-h a
-300k life; H's eye is narrower (298 vs 1194 obs wide), so the record predicts ≤ that. If the cell
-prices a life > 5 T4-h, still freeze; all lives on W51 (order's branch).
+**Price (home 12-16 ~09:55Z, billed 0.43 h):** H paired **13.36 / 13.16 dec/s** a life (s4201 / s4202,
+20k each, rc 0, wall 1496 / 1520 s) against e2's paired 13.20 / 13.13 — the same rate (H/e2 = 1.007).
+A single-life session on `e2nb` ran 21.7–22.1 dec/s (wall 3.77–3.85 h) and was BILLED 3.85 / 3.91 /
+3.95 h for its three lives. So an H life ≈ 3.9 T4-h; **worst case priced 4.0 T4-h** (the slowest billed
+e2nb life × e2/H paired 13.165 / 13.16, rounded up), 3 lives ≈ 12 T4-h. Under the 5-h branch line.
+The launcher declares 4.0 (`in_world.PILOT_EST_H["h"]`). If a life is cut at 8.2 h, it is read as cut
+and the price was wrong: the next life is NOT launched until a sitting re-prices it.
+**Venue by the order's rule:** `kaggle quota` 12-16 10:10Z = 4.77 h left of W50 ≥ 4.0 + 0.5 → s4103
+on W50 now; the twin (4103 lr 0) and 4104 serially from W51's first hour (Sat 12-19 00:00Z), each
+only if quota left ≥ 4.5.
 
 ## Reads — printed, deciding nothing
 
@@ -49,7 +56,7 @@ prices a life > 5 T4-h, still freeze; all lives on W51 (order's branch).
 ## Branches (ruling 182's margin; VOID by ruling 219 (c))
 
 - **VOID first, by itself (ruling 219 (c)):** VOID iff the twin's own late meals a life ≥
-  **2.84** — DRAFT floor = 2 × the highest lr-0 A twin seen on this world family (1.42 on
+  **2.84** — floor (fixed at the freeze) = 2 × the highest lr-0 A twin seen on this world family (1.42 on
   `namebits`; 1.26 on `bins16`). Evaluated BEFORE and independently of the learner's branch.
   A VOID read is "the world leaks reward", INBOX first line, and no learner branch is printed.
 - Not VOID → per seed, "eats late" = late meals a life ≥ 2 × twin AND ≥ twin + 1.0.
@@ -64,7 +71,7 @@ prices a life > 5 T4-h, still freeze; all lives on W51 (order's branch).
 Late collapse (B's appears past 500k); "reliably" (two seeds); A vs B as a race (different seeds,
 venues and twins — B's rows are beside it, not against it).
 
-## Owed before the freeze
+## Owed before the freeze — all discharged 12-16 (timing home; `14f1eca4` code + planted tests, 31 reader tests PASS; jobs dry-printed at the pin, see ORDERS J58)
 
 - the timing cell's price in §Price;
 - `in_world.PILOTS["h"]` = `{"world": "e2h", "seeds": (4103, 4104), "twin": 4103}` + `kernel
