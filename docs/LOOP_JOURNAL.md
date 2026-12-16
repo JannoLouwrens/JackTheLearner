@@ -6145,3 +6145,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - J57 harvest step: `j24_launch export --variant e3 --seeds 1 2` wrote 4 cells (E3-A/E3-X × 3101/3102), all complete at the frozen pin.
 - Ran each through the reader's own `_late` gate printing only refusal + presence (no meal numbers seen): 0 refusals; E3-A has its tail lives on both seeds. A missing tail would have been found now, while a relaunch is still cheap, not at read time.
 - Served: 4 (the five-seed read stays whole and unpeeked; its refusals are tested before the once is spent), 6 (no idle seat — all five full).
+
+## 2026-12-16 19:35Z · JACK · J57 — seat gap found and closed before it opened
+- Watched r3_3 seg 1: home 19:25Z, but the chain carried on to seg 2 (1M needs 3 segments), so no seat freed. The 18:15 NEXT ("u6 fires on r3_3 home") was wrong.
+- Consequence: u6/u7's pools have only r3_3/r3_4 left (home ≈ 01–03Z); r3u5's waiter watches e3_3/4/5 but yields while u6/u7 waiters live → three seats freeing 20:15–21:20Z would idle ~5–7 h.
+- Armed one gap-filler (PID 2517305) on e3_3/4/5: each CHAIN DONE seats the next of u6 → u7 → r3u5 not already seated; old waiters stay as refuse-on-log backup. Gate dry-run open/shut.
+- Kaggle 5/5 RUNNING 19:23Z. Nothing read.
+- Served: 6 (free seats not idled overnight), 4 (E3's five-seed read gets its comparison cells hours sooner, untouched).
