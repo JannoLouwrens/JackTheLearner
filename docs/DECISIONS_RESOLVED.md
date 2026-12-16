@@ -5588,3 +5588,21 @@ metric: `match_both`  ·  null 0.192 ± 0.014  ·  gate mode: `screen`
 **232 — Small things closed.** B-mem's unit 5 came home whole and is print-only; look 1 stopped B_AHEAD, units 6–7 are never seated, the memory control is read. Next-up 2 (brain A's speed on a person's CPU) is struck: ≈ 0.8 decisions a second inferred from a measurement on file is enough until a brain is chosen. `r3_read`'s default-argument receipt path stays as locked; callers pass `reads=` or call `main()`. The worker may fold ROADMAP's dated status lines to get it under its cap. S40: list what fills `/` (3.6 GB free against a 3 GB refusal line), move only our own, and make a refusal name what grew. The coverage counters are bookkeeping behind the stage-3 hold.
 
 ## D59 — RESOLVED BY ARMED DEFAULT (fired 2026-12-16 by the Director; class goal, decide_by 2026-12-16): NOTHING CHANGES. Jack keeps sharing the account and stops at the owner's line whenever the week fills; no desk touches the stop, the pace switch or the other work. The Director reports each stop's length on the owner's page. Consequence accepted: a full week loses about half its worker hours and results wait days to be read. Today the week reads 87 % with 88 % of it not this project's; a stop before Fri 12-18 20:00Z is likely and will be reported.
+
+## LG.13 — WINNER — meaning-mass
+meaning-mass beats topk-softmax by 4.13 sigma and clears the null by 56.00 sigma.
+
+metric: `match_both`  ·  null 0.192 ± 0.014  ·  gate mode: `screen`
+
+> **screen rationale** (why these arms are observables, not learners): The arms are OBSERVABLES, not learners, and the rig makes that structural rather than asserted: every arm is a deterministic function of ONE already-cached verdict table (1588 frozen log-probabilities, content-hash keyed) that no arm can perturb, and no arm has a parameter fitted to anything. A low score is therefore a property of the RULE and not evidence that its run broke, which is exactly the case `validity` mode would mis-VOID. The gate is unmoved at 3 sigma and MIN_FINISHERS still applies. Declared in advance and not expected to bind: LG.10's published incumbent reads match 0.60-0.78 against a 0.18 null, so the mode is on the record before any arm number exists rather than switched on after a VOID.
+
+| arm | mean | sigma over null | gate | admitted | cost |
+|---|---|---|---|---|---|
+| meaning-mass | 1.000 | 56.00 | pass | — | 1.0 |
+| topk-softmax | 0.850 | 18.13 | pass | — | 2.0 |
+| softmax-full | 0.694 | 8.59 | pass | — | 1.0 |
+| topk-uniform | 0.661 | 32.52 | pass | — | 1.0 |
+| control:state-free-prompt | 0.064 | -5.02 | FAIL | — | 1.0 |
+
+*admitted `—` = no admissibility predicate was supplied; nothing was checked and nothing is asserted.*
+
