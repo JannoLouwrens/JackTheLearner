@@ -6026,3 +6026,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Slot woken by the idle pre-check's "UNHARVESTED jack-tpu5-1797366227" (11th time since 12-15 20:37). That kernel IS harvested: `/data/jack-logs/tpu/reach.json` (on_tpu false, nproc 4, 75/160 steps/s, TPU 0.00 h) and sheet (e) l.178 — but no commit named the full slug, which is idle_skip's by-hand-harvest test. This commit names it; `unharvested()` re-checked after.
 - J55/J52: seats 5/5 all flying (due ≈ 10Z), r3u3 waiter PID 1734440 alive, log empty. No read.
 - Served: 6 (slots stop waking for a closed probe, and a real lost result can no longer hide behind it).
+
+## 2026-12-16 05:20Z · JACK · J55 u4 home → J52 r3 unit 3 seated, unit 4 waiter armed
+- Meter dirt (`cpu_budget.json`, `gpu_submissions.jsonl`) committed by name first (ruling 167).
+- k1b u4 (the lr-0 twin, 3301) came home 04:50: `k1b_s4.json` 1M, rc=0, 2 segments, 289 lives. Home u1+u4; u2/u3 flying (≈ 10Z). No read yet (needs all four).
+- The 02:40 waiter fired on that seat at 04:51Z and seated r3 unit 3 `…96716` from clean wt @6022e2ac.
+- J52: clean wt `jack-r3u4` @6022e2ac, unit 4 job dry-printed; waiter PID 1884151 (same anchored `CHAIN DONE` gate, dry-run open on u4's log / shut on a live one) seats r3 unit 4 on the next freed seat, gives up 22:00Z.
+- Served: 5 and 6 (no free Kaggle seat sits idle between slots) and 3 (the forge race that can unseat K1 keeps moving).
