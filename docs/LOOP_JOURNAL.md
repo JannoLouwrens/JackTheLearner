@@ -6046,3 +6046,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - 7 jobs dry-printed at the pin. Seats 5/5: r3u4's waiter keeps the next seat (J52), E3 u1 waiter PID 1960465 the one after.
 - Pre-existing red found: test_e2b_read's "not home" clause is stale since the 12-15 reads → INBOX.
 - Served: 4 (a test that could fail, five seeds, nothing lowered; a launcher bug that would have mis-carried his lives fixed before it cost a seat) and 2 (the teacher stays outside him).
+
+## 2026-12-16 08:35 UTC · JACK · J57 (E3)
+- Meters landed first (cpu_budget.json, ruling 167).
+- E3 u2 waiter armed: PID 1999056, `/data/jack-logs/e3/wait_then_e3u2.sh`, clean wt `/data/wt/jack-e3u2` @0ba8a7db; takes the 3rd freed seat (after r3u4, e3u1); gate anchored on `^CHAIN DONE ` last line, dry-run open/shut; need=3 printed.
+- `experiments/e3_read.py` written before any unit lands (`1feab111`): the prereg's four clauses in code at ≥ 4 of 5, VOID on control, branch per order; e2c's Z/H for 3101–3103 never re-run. 12 planted tests ALL PASS (jack-std, no pytest on box — plain __main__). One planted test caught a crash on `late_to=None`; fixed to refuse by name.
+- Real read: REFUSED not home (14 cells missing), reads.jsonl not created.
+- Served: 4 (the read is fixed in code before any number exists, so nothing can be bent to fit) and 2 (judges the teacher who stays outside him).
