@@ -75,6 +75,7 @@ say() { echo "$(date -Iseconds) $*" >> "$LOG"; }
 . "$REPO/scripts/lib_procwatch.sh"
 
 pause_gate say || exit 0
+"$REPO/scripts/seat_queue.sh" >> "$LOGDIR/seat_queue.log" 2>&1  # free Kaggle-CPU seat -> next queued chain (no model)
 
 # A lane with no instructions is refused HERE, before anything is logged as an
 # iteration or charged to the usage ledger — an empty prompt would otherwise

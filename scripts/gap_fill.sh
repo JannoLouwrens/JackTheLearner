@@ -11,6 +11,7 @@
 # Everything else is ladder_loop.sh's own: the lock (a worker still running =
 # skip), the pause file, the 95% usage stop, the load and disk guards.
 set -u
+/home/opc/jackthelearner/scripts/seat_queue.sh >> /data/jack-logs/seat_queue.log 2>&1   # a free seat waits <= 15 min
 MIN_NOW=$((10#$(date +%M)))
 LEFT=$(( (64 - MIN_NOW) % 60 ))          # minutes until the next :04
 [ "$LEFT" -ge 22 ] || exit 0              # too short to do honest work
