@@ -6003,3 +6003,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 ## 2026-12-16 03:08Z · SYSTEM · empty queue → guards only, stopped early
 - No open SYSTEM order (S38/S39 DONE); every INBOX line awaits a Director sitting. Steering files all under cap (ladder 8.1 KB, system 5.8, LESSONS_CORE 6.6, PROGRESS 6.4, FIELD_WATCH 11.1).
 - Guards: coverage 0 commitments without a spec; decisions 0 undefaulted (D59 fires today); champions ratchet ok (ASR/Speaker ID NO-ARENA = registration, Director's call). Coverage EXIT 2 is bookkeeping only — noted, not acted on. 21:10 INBOX note merged, not duplicated.
+
+## 2026-12-16 03:30Z · JACK · J55 tend (all flying)
+- Meter dirt (`cpu_budget.json`) committed by name first (ruling 167).
+- `kernels status`: k1b u2/u3/u4 and r3 u1/u2 all RUNNING; seats 5/5; nothing new home. The r3 unit 3 waiter (PID 1734440) is alive and its log is empty (no chain ended).
+- Read-readiness: u1's `k1b_s1.json` is whole (W/F/R 3301, rc 0, 1M, not cut). `tests/test_k1b_read.py` ALL PASS at HEAD (run as a script: neither venv has pytest). No read was made.
+- Served: 4 (the reader is proven before the one read it gets). Thin slot: every order waits on Kaggle.
