@@ -6088,3 +6088,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Armed u5 waiter PID 2107211 on a NEW pool (r3_1..4 + e3_1, counted from its start), need 1 + live claims of u2..u4 = 4; clean wt jack-e3u5 @0ba8a7db; gate dry-run open/shut.
 - Units 6–7 (E3's own Z/H/HY comparison cells) still unarmed: their pool needs e3_2..5 chain PIDs, none exist yet.
 - Served: 4 (five seeds the frozen rule needs, seated by an anchored gate, not by hand), 6 (free Kaggle CPU kept busy).
+
+## 2026-12-16 12:15Z · JACK · J57 — E3's last two units armed; all seven seated or waiting
+- Harvest: u2 waiter fired 11:49Z on r3_1's freed seat (`CHAIN DONE {"1": "home"}`) → E3 seed 3102 flying (`jack-cpu-1797421817`). u3/u4/u5 waiters alive (u5 counted r3_1, need 4 — u2's fired claim still counts the seat it took, correct).
+- Units 6–7 (E2CM-Z/H/HY on 3104 / 3105, ruling 228's comparison cells): jobs dry-printed at pin 0ba8a7db, clean wts `jack-e3u6/7`.
+- Waiters PID 2122862 (u6, need 4) and 2122946 (u7, need 5) on the 5 chains flying now (r3_2/3/4, e3_1/2), anchored `CHAIN DONE` gate dry-run open on r3_1 / shut on a live log; each fires only after every earlier waiter exits; give up 12-19 07:00Z.
+- Known slack, not a bug: u3/u4 watch older pools, so a seat freed by r3_4/e3_x waits until their pools free; no double seating possible.
+- Served: 4 (the five seeds and their own comparison cells the frozen rule needs, seated by gate not by hand), 6 (free Kaggle CPU kept full).
