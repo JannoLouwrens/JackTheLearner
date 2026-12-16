@@ -3558,11 +3558,11 @@
         "detached:chain_k1b_3.log": 591.02,
         "detached:chain_k1b_4.log": 438.08,
         "detached:chain_r3_1.log": 589.88,
-        "detached:chain_r3_2.log": 435.25,
+        "detached:chain_r3_2.log": 445.96,
         "detached:chain_r3_3.log": 287.76,
         "detached:launch_e3_timing.log": 28.29
       },
-      "used_s": 5568.38
+      "used_s": 5579.09
     }
   },
   "last_child_s": {

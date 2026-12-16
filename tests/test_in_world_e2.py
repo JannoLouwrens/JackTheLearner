@@ -105,6 +105,31 @@ def test_overrides_carry_e2nb_life_log():
     assert "+env.wrapper.world=e2nb" in o and "+env.wrapper.life_log=/tmp/x" in o
 
 
+
+
+def test_e2h_world_is_e2cm_h_exactly():
+    """J58 (1): A's world "e2h" is e2c's E2CM-H (MouthEye on namebits) built by B's own pilot_world,
+    so the eye A sees is H byte-for-byte; nothing else moves from e2nb but the wrapper."""
+    import numpy as np
+    from experiments.mouth_eye import MouthEye
+    nb, h = iw.make(0, world="e2nb"), iw.make(0, world="e2h")
+    onb, _ = nb.reset(seed=0)
+    oh, _ = h.reset(seed=0)
+    assert isinstance(h, MouthEye) and not isinstance(nb, MouthEye), (type(h), type(nb))
+    assert onb.shape[0] - oh.shape[0] == 1152 - 256, (onb.shape, oh.shape)
+    np.testing.assert_array_equal(onb[1152:], oh[256:])   # the rest of him passes untouched
+    for k in ("terminal_obs", "eye_frame", "motor_frame", "food_floor_only", "native_substep",
+              "eye", "paint", "eye_blackout"):
+        assert getattr(nb.unwrapped, k, None) == getattr(h.unwrapped, k, None), k
+    # the mutant: a plain e2nb world is NOT H (the check above can fail)
+    assert not isinstance(iw.make(0, world="e2nb"), MouthEye)
+
+
+def test_e2h_paired_cell_moves_only_name_and_world():
+    e2, e2h = iw.paired_timing_kernel_body("e2"), iw.paired_timing_kernel_body("e2h")
+    assert e2h.replace("PAIRED_E2H_NAME", "PAIRED_E2_NAME").replace('"e2h"', '"e2"') == e2
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):
