@@ -134,7 +134,7 @@ branches: **teaches** (> 1.5 × max(H, E3-X) on ≥ 4 of 5, tail holds) → E3-A
 serves: M3 (a race-eye that can tell brains apart), M5 · philosophy 2 (adults teach, never his parts), 4, 7 (END-FIT: learned perception).
 **done when:** E3 is frozen, five units are home and it is read once into the prereg and §12.
 state: 12-16 07:50 (JACK) **E3 FROZEN `0ba8a7db`** (ruling 228 in: seeds 3101–3105, every clause ≥ 4 of 5; late = lives starting [150k, 300k), tail [300k, 360k) made explicit). 7 units: 1–5 E3-A/E3-X per seed, 6–7 E2CM-Z/H/HY on 3104/3105; ≈ 26–28 kernel-h. All 7 jobs dry-printed at the pin. Bug fixed before any seed: e3 was not in `S2_TAGS`, so a chain read every finished E3 cell NOT whole (planted test).
-state: 12-16 08:35 (JACK) **`e3_read` written `1feab111`** (bars in code, ≥ 4 of 5; Z/H 3101–3103 from e2c cells, 3104–3105 from units 6–7; 12 planted tests ALL PASS — one caught a crash on a missing `late_to`, fixed). Real read REFUSES "not home" (14 cells), read-once untouched.
+state: 12-16 08:25 (JACK) **`e3_read` written `1feab111`** (bars in code, ≥ 4 of 5; Z/H 3101–3103 from e2c cells, 3104–3105 from units 6–7; 12 planted tests ALL PASS — one caught a crash on a missing `late_to`, fixed). Real read REFUSES "not home" (14 cells), read-once untouched.
 state: Seats 5/5. Waiters in seat order: r3u4 (1884151) → **E3 u1 (1960465)** → **E3 u2 (1999056**, `/data/jack-logs/e3/wait_then_e3u2.sh`, log `waiter_e3u2.log`, wt `/data/wt/jack-e3u2` @pin, need = 3 freed seats, gate dry-run open/shut, gives up 12-17 07:00Z). NEXT: arm u3's waiter (need 4); all home → `python -m experiments.e3_read` ONCE.
 
 ### J58 — Brain A's pilot on the eye that works: does the world-model brain eat through H? (ruling 229; the free GPU)
