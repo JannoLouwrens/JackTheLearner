@@ -6134,3 +6134,8 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Home u1,u2; flying u3,u4,u5; u6/u7 waiters need 4/5. INBOX: seats from e3_3..5 are watched by no waiter.
 - Next-up: all three done or struck (2 struck by ruling 232). J59 done, J52 nothing to seat (E3 ranks first).
 - Served: 6 (a free seat not left idle ~3 h until r3_3), 4 (the five-seed read stays whole, nothing peeked).
+
+## 2026-12-16 16:40Z · JACK · J57 tend → J52 (r3 unit 5 waiter)
+- J57: u3/u4/u5 flying (u5 seated 16:34Z), u6/u7 waiters alive; nothing home until r3_3 (≈ 19:45Z). J58: tend (waiter 2062776 sleeps to W51). J59 done.
+- J52: the INBOX gap (e3_3..5 homes seen by no waiter) → armed r3 unit 5's waiter PID 2345450 on exactly that pool, launching only after both E3 waiters exit (E3 keeps rank). Clean wt jack-r3u5 @6022e2ac, job dry-printed (P6/C5/twin, seed 1463, 1M), gate dry-run open/shut.
+- Served: 6 (free Kaggle seats not left idle overnight), 3 (round 3 races P2/P6 against K1 — the learning rule is held by race, not assumed).
