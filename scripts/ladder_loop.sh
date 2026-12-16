@@ -112,9 +112,10 @@ flock -n 9 || { say "previous iteration still running — skipping"; exit 0; }
 FREE_GB=$(df -BG --output=avail / | tail -1 | tr -dc '0-9')
 FREE_DATA_GB=$(df -BG --output=avail /data | tail -1 | tr -dc '0-9')
 if [ "${FREE_GB:-0}" -lt "$MIN_FREE_GB" ]; then
-  say "ABORT: only ${FREE_GB}GB free on / (need ${MIN_FREE_GB}GB)"
+  say "ABORT: only ${FREE_GB}GB free on / (need ${MIN_FREE_GB}GB); $(bash "$REPO/scripts/root_growth.sh" report)"
   exit 0
 fi
+bash "$REPO/scripts/root_growth.sh" snap   # S40: the baseline the next refusal names growth against
 if [ "${FREE_DATA_GB:-0}" -lt "$MIN_FREE_GB" ]; then
   say "ABORT: only ${FREE_DATA_GB}GB free on /data (need ${MIN_FREE_GB}GB)"
   exit 0
