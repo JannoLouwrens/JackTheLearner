@@ -3603,12 +3603,13 @@
     },
     "2026-12-17": {
       "by_spec": {
-        "detached:chain_e3_6.log": 11.0,
-        "detached:chain_r3_4.log": 10.95,
-        "detached:chain_r3_5.log": 11.25,
-        "detached:chain_r3_6.log": 11.38
+        "detached:chain_e3_6.log": 44.12,
+        "detached:chain_e3_7.log": 33.47,
+        "detached:chain_r3_4.log": 43.73,
+        "detached:chain_r3_5.log": 44.39,
+        "detached:chain_r3_6.log": 44.45
       },
-      "used_s": 44.58
+      "used_s": 210.16
     }
   },
   "last_child_s": {
