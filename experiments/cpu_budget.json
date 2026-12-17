@@ -3611,13 +3611,13 @@
         "T0.28": 90.44,
         "T0.30": 42.25,
         "T0.31": 4.86,
-        "detached:chain_e3_6.log": 55.02,
-        "detached:chain_e3_7.log": 55.31,
-        "detached:chain_r3_4.log": 55.58,
-        "detached:chain_r3_5.log": 55.28,
-        "detached:chain_r3_6.log": 66.28
+        "detached:chain_e3_6.log": 77.47,
+        "detached:chain_e3_7.log": 66.74,
+        "detached:chain_r3_4.log": 78.35,
+        "detached:chain_r3_5.log": 77.94,
+        "detached:chain_r3_6.log": 77.76
       },
-      "used_s": 833.84
+      "used_s": 924.63
     }
   },
   "last_child_s": {
