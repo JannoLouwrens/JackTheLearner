@@ -3625,10 +3625,10 @@
         "detached:chain_e3_6.log": 310.05,
         "detached:chain_e3_7.log": 271.86,
         "detached:chain_r3_4.log": 671.84,
-        "detached:chain_r3_5.log": 557.87,
-        "detached:chain_r3_6.log": 568.44
+        "detached:chain_r3_5.log": 684.26,
+        "detached:chain_r3_6.log": 695.1
       },
-      "used_s": 3264.06
+      "used_s": 3517.11
     }
   },
   "last_child_s": {
