@@ -69590,7 +69590,7 @@
     "PG.5": {
       "amended": [],
       "attempt": 22,
-      "commit": "d7a442ab",
+      "commit": "8d89780a",
       "compute_s": null,
       "control_metrics": {
         "control_events_decoded": 9.0,
@@ -69601,59 +69601,10 @@
         "shuffled_accuracy_std": 0.052373
       },
       "dirty_files": null,
-      "duration_s": 11.43,
+      "duration_s": 11.44,
       "gpu_job_id": null,
       "hardware": "aarch64/Linux/torch2.8.0+cpu/cpu",
       "history": [
-        {
-          "amended": [],
-          "attempt": 22,
-          "commit": "e41c1b5f",
-          "compute_s": null,
-          "control_metrics": {
-            "control_events_decoded": 9.0,
-            "control_events_decoded_std": 0.0,
-            "mono_accuracy": 0.148133,
-            "mono_accuracy_std": 0.052373,
-            "shuffled_accuracy": 0.148133,
-            "shuffled_accuracy_std": 0.052373
-          },
-          "dirty_files": null,
-          "duration_s": 11.48,
-          "gpu_job_id": null,
-          "hardware": "aarch64/Linux/torch2.8.0+cpu/cpu",
-          "impl_sha": "9d9955b137a35107",
-          "message": "HASH-SALT DIFFERENTIAL CLEAN (salt 1): 1 deciding metric(s) reproduced exactly in a fresh process (+10.5s)",
-          "metrics": {
-            "audio_finite": 1.0,
-            "audio_finite_std": 0.0,
-            "bearing_decode_accuracy": 1.0,
-            "bearing_decode_accuracy_std": 0.0,
-            "drops": 9.0,
-            "drops_std": 0.0,
-            "events_decoded": 9.0,
-            "events_decoded_std": 0.0,
-            "label_accuracy": 1.0,
-            "label_accuracy_std": 0.0,
-            "peak_amp": 0.361833,
-            "peak_amp_std": 0.0136958,
-            "rms_vs_inv_distance_corr": 0.508,
-            "rms_vs_inv_distance_corr_std": 0.184168,
-            "spectral_match": 1.0,
-            "spectral_match_std": 0.0
-          },
-          "peak_rss_inherited": false,
-          "peak_rss_mb": 267.0,
-          "preserved_impl": null,
-          "ran_at": "2026-12-02T20:46:57",
-          "seeds": [
-            0,
-            1,
-            2
-          ],
-          "spec_sha": "58032be270be87d6",
-          "status": "PASS"
-        },
         {
           "amended": [],
           "attempt": 22,
@@ -70584,10 +70535,59 @@
           ],
           "spec_sha": "58032be270be87d6",
           "status": "PASS"
+        },
+        {
+          "amended": [],
+          "attempt": 22,
+          "commit": "d7a442ab",
+          "compute_s": null,
+          "control_metrics": {
+            "control_events_decoded": 9.0,
+            "control_events_decoded_std": 0.0,
+            "mono_accuracy": 0.148133,
+            "mono_accuracy_std": 0.052373,
+            "shuffled_accuracy": 0.148133,
+            "shuffled_accuracy_std": 0.052373
+          },
+          "dirty_files": null,
+          "duration_s": 11.43,
+          "gpu_job_id": null,
+          "hardware": "aarch64/Linux/torch2.8.0+cpu/cpu",
+          "impl_sha": "9d9955b137a35107",
+          "message": "HASH-SALT DIFFERENTIAL CLEAN (salt 1): 1 deciding metric(s) reproduced exactly in a fresh process (+10.2s)",
+          "metrics": {
+            "audio_finite": 1.0,
+            "audio_finite_std": 0.0,
+            "bearing_decode_accuracy": 1.0,
+            "bearing_decode_accuracy_std": 0.0,
+            "drops": 9.0,
+            "drops_std": 0.0,
+            "events_decoded": 9.0,
+            "events_decoded_std": 0.0,
+            "label_accuracy": 1.0,
+            "label_accuracy_std": 0.0,
+            "peak_amp": 0.361833,
+            "peak_amp_std": 0.0136958,
+            "rms_vs_inv_distance_corr": 0.508,
+            "rms_vs_inv_distance_corr_std": 0.184168,
+            "spectral_match": 1.0,
+            "spectral_match_std": 0.0
+          },
+          "peak_rss_inherited": false,
+          "peak_rss_mb": 271.0,
+          "preserved_impl": null,
+          "ran_at": "2026-12-19T20:43:40",
+          "seeds": [
+            0,
+            1,
+            2
+          ],
+          "spec_sha": "58032be270be87d6",
+          "status": "PASS"
         }
       ],
       "impl_sha": "9d9955b137a35107",
-      "message": "HASH-SALT DIFFERENTIAL CLEAN (salt 1): 1 deciding metric(s) reproduced exactly in a fresh process (+10.2s)",
+      "message": "HASH-SALT DIFFERENTIAL CLEAN (salt 1): 1 deciding metric(s) reproduced exactly in a fresh process (+10.3s)",
       "metrics": {
         "audio_finite": 1.0,
         "audio_finite_std": 0.0,
@@ -70607,9 +70607,9 @@
         "spectral_match_std": 0.0
       },
       "peak_rss_inherited": false,
-      "peak_rss_mb": 271.0,
+      "peak_rss_mb": 289.3,
       "preserved_impl": null,
-      "ran_at": "2026-12-19T20:43:40",
+      "ran_at": "2026-12-20T12:43:23",
       "seeds": [
         0,
         1,
