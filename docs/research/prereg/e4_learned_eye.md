@@ -124,3 +124,14 @@ the right venue for (b); D must be timed first (one ≤ 1 T4-h timing cell for G
 ANF's public code READ 12-21 (section above; six settings corrected); RLJ #113's Appendix C hyper-parameters
 (lr for the gate) not in our text copy; HalfCheetah-v3 vs v4 equivalence asserted from gym docs,
 not measured; Kaggle rate for an 850-wide MLP inferred from e2b/e2c, not timed.
+
+## Part (a) — built (J61 step 1, 2026-12-21, JACK)
+`experiments/e4_anf_sac.py` (sbx SAC subclass, arms `anf` / `dense`) per the table above. Planted test
+`tests/test_e4_anf_set.py` (run `python -m tests.test_e4_anf_set`; no pytest in the venv): toy 2 real +
+98 noise, real-column density after 60 SET changes 0.44 / 0.34 / 0.31 (seeds 0–2, start 0.2) vs MUTANT
+(prune largest) 0.03 / 0.03 / 0.00; the mutant applied to the module's own code path turns the test red.
+The test's bar was guessed at 0.5 before any run and missed (plateau, not a slow climb); now ≥ 0.3 / < 0.1 —
+a unit-test bar, not a pre-registered threshold. Smoke on HalfCheetah-v4 at 850 inputs: buffer holds 17
+dims, both input kernels exactly 20 % nonzero, off-mask max 0, α constant 0.2. Two differences added to
+the module docstring: one noise draw shared by the critic and actor losses of one update; the re-mask runs
+after the whole sbx update (the actor step and the target soft-update see one un-re-masked critic step).
