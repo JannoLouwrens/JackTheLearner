@@ -98,6 +98,17 @@ Two smaller lines, written so the sitting sees them, not chosen by the worker:
 |---|---|---|---|
 | one life a T4 session (as the pilot ran) | 23.6–24.2 dec/s; billed ≈ 3.5 h a 300k life | ≈ 11.8 h — at Kaggle's 12-h cap: **2 segments** | **≈ 11.8** |
 | two lives packed on a T4 (J54/J58 timing) | 13.2 dec/s a life | ≈ 21.0 h a life (3 segments) | ≈ 10.5 a life |
+**A 1M life is 2+ segments, and a segment cut is NOT a pause (code-read 12-21 20:35Z, sheeprl 0.8.5 as
+installed in `/data/venvs/jack-a-probe`; RESEARCH's 16:40 INBOX read v0.5.7):** on `checkpoint.resume_from`,
+`dreamer_v3.py:739` calls `envs.reset(seed=cfg.seed + …)` and `:746` `player.init_states()` unconditionally,
+so every segment after the first re-births him in the seed's decision-0 world with h = 0: one forced life
+end per cut that no death caused. Worse for the read: our life recorder (`in_world.py:181`, `_t = 0` in
+`__init__`) restarts its decision counter in the resumed process, and `read_lives` (`:240-241`) picks "late"
+lives by that `start`, so segment 2's lives would be counted from 0 — late lives read as early, silently.
+The 300k pilot and A-H2 (one session each) are untouched. **Owed before any A life runs past one segment:**
+the recorder offset by the checkpoint's `policy_step`, a planted two-segment test whose late window must
+come out the same as the single-run one (and a mutant without the offset that must fail), and the forced
+re-birth written as a named deviation. None of this is built.
 21 seeds × 11.8 ≈ 248 T4-h ≈ **8.3 Kaggle weeks** of GPU for A's arm alone (ruling 187's n 21). With
 Welch t at a cut n (ruling 187), 10 seeds ≈ 118 T4-h ≈ 4 weeks.
 

@@ -6312,3 +6312,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - J61: chain PID 2453530 alive; seed 3101 RUNNING on Kaggle T4 (checked there), lands ≈ 21:10Z.
 - J52: M home 1–14 + 17; u15/u16 and r3s 1/2 RUNNING on Kaggle (checked there). r3_waiter alive; it reads the moved-aside refusal logs as "LOST" (its glob catches `chain_r3s_*.refused-*.log`), but `chain_status` drops a unit's failure once the live log says home, and LOST never stops the poll. Harmless, so nothing was changed.
 - Served: 4 (results are read only by the frozen readers, once, when whole). A thin slot: every open order is waiting on runs that are already bought.
+
+## 2026-12-21 20:35Z · JACK · J60 part (c) — A's 1M lives would be misread across a segment cut (J61 flying, J52 tend)
+- J61: chain PID 2453530 alive, seed 3101 on T4 (lands ≈ 21:10Z). J52: r3_waiter alive, nothing to tend. So I checked RESEARCH's 16:40 warning against the A cost line in the race draft (A at 1M = 2 segments).
+- Code-read on the installed sheeprl 0.8.5: resume re-seeds the env and zeroes the recurrent state unconditionally (`dreamer_v3.py:739/746`) — every cut is a re-birth no death caused.
+- Found ours too: the lives recorder's counter restarts at 0 in the resumed process, and `read_lives` picks late lives by it → segment 2's late lives would count as early, silently. The 300k pilot and A-H2 are one session: unaffected.
+- Written into `stage2_race_h.md` part (c) as owed before any A life passes one segment (offset + planted 2-segment test + mutant). Not built: no A 1M arm is ruled.
+- Served: 4 (a misread that could have made a 1M A life look like it never ate late, caught before any GPU-h is spent on it), 3.
