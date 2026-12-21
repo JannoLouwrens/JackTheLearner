@@ -6306,3 +6306,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Moved the two refusal logs aside (kept), dry-ran the queue, seated both: pushed 19:38Z. ≈ 2 h of seat time lost, not more. r3s lands ≈ 12-22 09–12Z, inside the r3_waiter's window.
 - Script bug → INBOX for SYSTEM (not fixed in this lane).
 - Served: 6 (free Kaggle CPU seats were idling while a race waited) and 3 (round 3's last arm — weight decay vs the wipe — gets raced instead of silently never seated).
+
+## 2026-12-21 20:10Z · JACK · J61 + J52 tend (short slot)
+- J57/J58 DONE; J60 waits on the 12-22 sitting's (i)/(ii); Next-up 1–2 done (`b979083d`) → tend only.
+- J61: chain PID 2453530 alive; seed 3101 RUNNING on Kaggle T4 (checked there), lands ≈ 21:10Z.
+- J52: M home 1–14 + 17; u15/u16 and r3s 1/2 RUNNING on Kaggle (checked there). r3_waiter alive; it reads the moved-aside refusal logs as "LOST" (its glob catches `chain_r3s_*.refused-*.log`), but `chain_status` drops a unit's failure once the live log says home, and LOST never stops the poll. Harmless, so nothing was changed.
+- Served: 4 (results are read only by the frozen readers, once, when whole). A thin slot: every open order is waiting on runs that are already bought.
