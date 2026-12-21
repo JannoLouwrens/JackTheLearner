@@ -1,0 +1,94 @@
+# Pre-registration — stage 2 on eye H: brain A against brain B, by the two reads of 12-21 (J60, ruling 238)
+
+**STATUS: DRAFT — 2026-12-21 (JACK, J60). NOT frozen by the worker: the diff from
+`stage2_a_vs_b.md` is more than the eye (see "The one open line"). Nothing below runs until a
+sitting freezes it.** No race seed of any arm has lived on H when this line was written.
+
+This page is `stage2_a_vs_b.md` (B's arms FROZEN 12-06, ruling 185; B-mem FROZEN 12-09, ruling 198)
+**with only the eye moved to e2c's H**, as J60 orders. Every term not named here is that page's, by
+reference, unchanged: the question, the gates, the arms table, ruling 65's late-half primary, S1 θ_late
+(late meals a life against 2 × the floor), S18 looks (3001–3010, then all 21), S19 permutation at α 0.025
+a look, S21 refusal of a run with no late life, ruling 138's dying observation, one relaunch a unit,
+a read ONCE per look. Nothing here edits that page.
+
+## What the two reads allow (J57, J58 — read once 12-21)
+
+- **J57 (E3) read VOID** (`e3_teacher_labels.md` RESULT): teaches 1/5, the label-free twin E3-X did not
+  fail. → part (a): **B's arm trains on plain H, not on E3-A's rig.**
+- **J58 (A on H) read "A below B's 2-of-3 on H at 300k (pilot)"** (`a_pilot_h.md` RESULT): twin 1.37
+  (not VOID); 4103 1.75 (does not eat late), 4104 21.82 (eats late). → part (c): **no A arm at 300k is
+  written here.** In its place, the section "What A needs on a vector eye" below, for the sitting.
+
+## The eye (the one change J60 orders)
+
+| term | `stage2_a_vs_b.md` (frozen) | here | source |
+|---|---|---|---|
+| eye | `bins16` on the kind paint (S24) | **H**: `row128` on the `namebits` paint, re-read through `experiments/mouth_eye.MouthEye` (vision 1152 → 256), tables EMPTY at birth and carried across death within the life's session | `pilot_b2.PILOT_E2CM_ARMS["E2CM-H"]` byte-for-byte |
+| B's arm | `S2-B` | **`S2H-B`** = `S2-B` with ONLY the keys `eye`, `paint`, `mouth_eye` set to E2CM-H's | measured diff below |
+| floor | `S2-F-blind` (bins16 all zero) on 3001–3005 | **`S2H-F-blind`** = E2CM-Z's blind setting in the same world, 3001–3005 | e2c's own floor arm |
+| B-mem | `S2-Bmem` on bins16 | the same GRU arm with the eye keys moved likewise — **not built** (no B-mem cell has run on H) | — |
+
+Measured key diff, `PILOT_S2_ARMS["S2-B"]` → `PILOT_E2CM_ARMS["E2CM-H"]` (12-21, this slot):
+`eye 'bins16' → 'row128'` · `paint 'kind' → 'namebits'` · `mouth_eye None → 'H'` ·
+**`eye_blackout [0.002, [8, 16, 32, 64]] → None`**. The first three ARE the eye. The fourth is not.
+
+## The one open line (why this draft is not self-frozen, ruling 127(c))
+
+**The dark-eye condition (S4, the race's memory condition, `eye_blackout` ρ 1/500, D ∈ {8,16,32,64})
+does not exist on H**: `jack_env`'s `eye_blackout` is bins16-only (`experiments/jack_env.py:643` raises ValueError; E2's Deviation 2,
+`pilot_b2.py` comment above `PILOT_E2_ARMS`). Moving the eye therefore also deletes the condition that
+lets B-mem and A show memory (ruling 137: the battery's memory rows and B-mem break a tie). The sitting
+chooses one:
+- **(i)** build `eye_blackout` for row128/H (zero the 1152 vision inputs before MouthEye for D decisions
+  at rate ρ — the same law), with a planted test that the bins16 path is byte-unchanged; then freeze; or
+- **(ii)** race on H WITHOUT the dark eye, written as a named deviation: the eating race reads; memory is
+  read only from the battery (S6, S8, not yet priced).
+Default if unruled: (i) — it keeps the frozen design whole and is apparatus, not a learner.
+
+Two smaller lines, written so the sitting sees them, not chosen by the worker:
+- **Seeds 3001–3021** are J60's "same seeds", but 3001–3010 have lived S2-B on bins16 (look 1, read
+  12-09). They have never lived on H; S9's "never lived" was written per world. Kept as ordered.
+- **B's 1M on H is unpriced.** e2c's H lives ran 300k on Kaggle CPU; S10's 15.6 kernel-h a unit was
+  bins16. A timing cell on H at the race's settings is owed before the freeze (≤ 0.5 kernel-h).
+
+## What A needs on a vector eye (part (c) — in place of an A arm at 300k)
+
+**What the record says** (PUBLISHED_PRIORS §1, §5, §11; numbers as cited there):
+- On vector inputs DreamerV3 is behind modern model-free at ≤ 1M: DMC proprio 500k, DreamerV3 530 vs
+  MR.Q 835; DMC-Hard 1M IQM 0.008 vs SimbaV2 0.808 (§1). Survival at 1M (Craftax-classic): DreamerV3 47.2
+  vs PPO+GRU 55.5 (§1). Nothing published supports A beating a B with memory at 1M.
+- Egocentric foraging from raw sight is learned on record at ~5×10⁷ decisions (§5, "raw egocentric
+  sight"); DreamerV3's DMLab runs are 25M decisions. **H is not raw sight** — a 256-wide named vector on
+  which plain B eats 2 of 3 at 300k — so the 10⁷ figure bounds from above, not below.
+- No published A run on a learned-name vector eye exists. The record does not answer when A is reliable
+  here; ours is the only evidence: **A learns on H on 2 of 2 seeds by 100–150k** (4103 peaks 9.1, 4104
+  7.0 meals a life per 50k vs twin 0.9–2.8) **and holds it on 1 of 2 at 300k** (4103 falls to 1.2 / 2.5).
+
+**Cost at 1M, measured, not inferred** (`a_pilot_h_*.json`, 12-16 / 12-19):
+| venue | rate | wall a 1M life | T4-h a 1M life |
+|---|---|---|---|
+| one life a T4 session (as the pilot ran) | 23.6–24.2 dec/s; billed ≈ 3.5 h a 300k life | ≈ 11.8 h — at Kaggle's 12-h cap: **2 segments** | **≈ 11.8** |
+| two lives packed on a T4 (J54/J58 timing) | 13.2 dec/s a life | ≈ 21.0 h a life (3 segments) | ≈ 10.5 a life |
+21 seeds × 11.8 ≈ 248 T4-h ≈ **8.3 Kaggle weeks** of GPU for A's arm alone (ruling 187's n 21). With
+Welch t at a cut n (ruling 187), 10 seeds ≈ 118 T4-h ≈ 4 weeks.
+
+**The cheapest pre-registered test that could still show A learning on H** (proposed; the sitting rules):
+- **A-H2: two more seeds at 300k, 4105 and 4106**, everything else exactly `a_pilot_h.md` (same learner,
+  world, length, venue, reader). **No new twin**: the twin was read once at 1.37 and its floor is fixed.
+  Price 2 × 3.5 ≈ **7.0 T4-h** (one W52 day; zero if the sitting gives it W51's leftovers instead of J61).
+- Rule, fixed now: each seed "eats late" by ruling 182 against twin 1.37 (≥ 2.74 AND ≥ 2.37, so ≥ 2.74).
+  **A eats on H iff ≥ 3 of the 4 seeds (4103–4106) eat late** — B's 2 of 3 rate or better. 2 of 4 →
+  "A as reliable as a coin at 300k", no arm. ≤ 1 → A is not raced on H at 300k.
+- Printed beside, deciding nothing: each seed's best 50k window and its late window ("learned then lost").
+- What it cannot show: anything at 1M; A against B (different seeds and venues).
+- Its failure costs 7 T4-h; its success makes an A arm worth pricing at 1M. A 1M life of 4103 alone
+  (≈ 11.8 T4-h) would answer "does A re-learn after losing it" — dearer, and it does not answer reliability.
+
+## Branches
+
+- the sitting rules (i) and prices B on H → freeze B's arm on H (and B-mem's when built); B's cells run
+  through the seat queue at rank 1 (J60's branch).
+- the sitting rules (ii) → freeze with the named deviation; the same.
+- A-H2 accepted → its own one-page prereg (`a_pilot_h2.md`), frozen by a worker only if it differs from
+  `a_pilot_h.md` in seeds alone.
+- nothing ruled → nothing runs; the held GPU-h go to J61 (J58's branch, already taken).
