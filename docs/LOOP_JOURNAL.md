@@ -6326,3 +6326,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Planted 2-segment life (4 envs, cut at 500k of 1M): segment 2's lives read in the 750k–1M late window (2 lives, 2,500 meals each). The no-offset case kept as a test that must read 0 late; the wrapper mutant turns the planted test FAIL. 9/9 PASS in `test_a_pilot_lives`.
 - Not fixed (sheeprl's, not ours): a cut still re-births him in the seed's first world with h=0 — the sitting must name it as a deviation or price an unbroken life.
 - Served: 4 (a test that could fail, and does under the mutant: a 1M A life can no longer look as if it never ate late).
+
+## 2026-12-21 21:10Z · SYSTEM · INBOX (J52 19:38) — seat_queue stranded a row whose chain died before Kaggle took it
+- S41/S42 DONE, so the oldest SYSTEM line in INBOX: r3s 1–2 died in 15 s on Kaggle's "Maximum batch CPU session count of 5" (rc=1, log written), so the row counted as taken while the log said "row stays queued"; 2 h with 3 seats free until a JACK slot moved the logs by hand.
+- Fix: on a failed launch whose log has no "successfully pushed", the log goes to `OUT.refused` and the row is really retried; a pushed-then-died log is held (Kaggle may hold the session) and the line says so.
+- Planted test: die-unpushed → retried; die-after-push → held (control). Two mutants (no move; move regardless) → red. Live `--dry`: 3/5 alive, queue spent.
+- Served: 6 (a free seat no longer idles behind a refusal, with no model call), 4.
