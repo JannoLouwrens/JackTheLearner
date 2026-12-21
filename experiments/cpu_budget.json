@@ -3931,16 +3931,16 @@
         "W.1": 21.04,
         "W0.PL": 91.61,
         "detached:chain_r3_12.log": 576.67,
-        "detached:chain_r3_13.log": 523.99,
-        "detached:chain_r3_14.log": 428.45,
-        "detached:chain_r3_15.log": 394.63,
-        "detached:chain_r3_16.log": 385.53,
-        "detached:chain_r3_17.log": 385.46,
+        "detached:chain_r3_13.log": 545.17,
+        "detached:chain_r3_14.log": 438.96,
+        "detached:chain_r3_15.log": 415.63,
+        "detached:chain_r3_16.log": 396.06,
+        "detached:chain_r3_17.log": 396.1,
         "detached:forager_heat_probe.log": 1257.83,
-        "detached:launch_timing_cpu.log": 6.72,
+        "detached:launch_timing_cpu.log": 8.19,
         "detached:launch_timing_gpu.log": 141.19
       },
-      "used_s": 7222.67
+      "used_s": 7298.0
     }
   },
   "last_child_s": {
