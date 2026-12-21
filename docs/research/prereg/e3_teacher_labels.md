@@ -142,3 +142,22 @@ struck so the change is visible.)
 2. Critic input widened by the `bins16` kind channels (E3-A) or permuted ones (E3-X).
 3. Seeds 3101–3105 (ruling 228); n = 5; T 300k (+60k tail on E3-A).
 4. No eye blackout (E2's 1b).
+
+## RESULT — read ONCE 2026-12-21 (JACK, J57; `experiments.e3_read`, record `/data/jack-logs/e3/reads.jsonl`)
+
+All 7 units home whole (rc 0, every cell at its T); u6/u7 exported 12-21, refusal pre-check 0 refusals. Late meals a life:
+
+| seed | E3-A (tail) | E3-X | E2CM-H | E2CM-Z | eats | teaches | control fails | survives |
+|---|---|---|---|---|---|---|---|---|
+| 3101 | 2.49 (3.79) | 11.13 | 9.54 | 2.91 | no | no | yes | yes |
+| 3102 | 22.40 (19.29) | 6.45 | 1.24 | 1.21 | yes | yes | no | yes |
+| 3103 | 13.27 (17.83) | 12.65 | 10.92 | 1.65 | yes | no | yes | yes |
+| 3104 | 7.32 (9.60) | 10.00 | 2.12 | 1.92 | yes | no | no | yes |
+| 3105 | 1.17 (3.85) | 1.45 | 3.25 | 1.60 | no | no | yes | yes |
+
+eats 3/5 (need 4) ✗ · **teaches 1/5** ✗ · control fails 3/5 ✗ · survives 5/5 ✓.
+**BRANCH (reader): VOID — E3-X did not fail: the gain is width / the extra channels, not the labels.**
+Per the order: said so, closed. The teacher's labels given to the critic did not teach him to eat through H
+on 4 of 5 seeds; where E3-A ate well (3102, 3104) the label-free twin E3-X ate as well or better on 3104,
+and on 3101 E3-X out-ate E3-A ×4.5. A pilot (5 seeds, 300k): a direction, not a race verdict. H stands as
+the race-eye; the teacher is closed for stage 2.

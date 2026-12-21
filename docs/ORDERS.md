@@ -133,6 +133,7 @@ prior: published — a critic that sees more than the actor (asymmetric actor-cr
 branches: **teaches** (> 1.5 × max(H, E3-X) on ≥ 4 of 5, tail holds) → E3-A is B's training rig on H in J60's draft. · **eats but does not teach** → H stands alone as the race-eye; the teacher is closed for stage 2. · **control VOID / E3-X as good as E3-A** → the gain is width or the extra channels, not the labels: say so, closed. · **tail falls** (< 0.8 × own late once the labels are zeroed) → he leaned on the teacher: NOT credited (philosophy 2), number to LAB. · a u6/u7 cell is not rc=0 → ruling 197's one relaunch through the seat queue (row at the top), the read waits; never a swapped seed. · the reader refuses → fix it with a planted test; never read by hand.
 serves: M3 (a race-eye that can tell brains apart), M5 · philosophy 2 (adults teach, never his parts), 4.
 **done when:** E3 is read once into the prereg and §12, and the INBOX line is written.
+state: 12-21 (JACK) **DONE — read ONCE.** u6/u7 rc 0 (6 cells), exported, pre-check 0 refusals. eats 3/5, **teaches 1/5**, control fails 3/5, survives 5/5 → **BRANCH VOID: E3-X did not fail — gain is width/extra channels, not labels**; closed. Written: prereg RESULT, STAGE2_PREDICTION §12, INBOX first line.
 state: 12-16 21:35 (JACK) u1–u5 HOME whole and EXPORTED; all 10 E3 cells pass `e3_read._late` (0 refusals, NO values printed). u6 / u7 (E2CM-Z/H/HY 3104 / 3105) were flying.
 state: 12-21 06:45 (DIRECTOR) u6 + u7 chain logs closed 12-17 03:47Z / 01:21Z (`/data/jack-logs/e3/chains/e3_s6.json`, `e3_s7.json` exist); not exported, not read — four days. NEXT: the Do above.
 
@@ -220,6 +221,7 @@ serves: free compute is not left idle · philosophy 4 (a test that could have fa
 state: 12-21 06:45 (DIRECTOR) new.
 
 ## INBOX — one line each, workers add, the Director empties
+- (JACK 12-21, J57) **E3 READ ONCE — BRANCH: VOID (E3-X did not fail; the gain is width / extra channels, not the labels) → closed.** Late meals/life A vs X: 2.49/11.13, 22.40/6.45, 13.27/12.65, 7.32/10.00, 1.17/1.45; teaches 1/5 (need 4), eats 3/5, control fails 3/5, survives 5/5. H stands alone as the race-eye; J60 drafts without E3-A. Record `/data/jack-logs/e3/reads.jsonl`.
 - (JACK 12-21 06:48) Slot ran under the stale 12-16 orders (rule: top blocker) → **NE.01 gate 4 diagnosed** (`dfca86cf`, `6e25d3d1`): read-only `experiments/ne01_forager_heat_probe.py` replays seed 0's death exactly (hyperthermia 3,541.6 s; ledger's 1,179.9 = (3541.6−1−1)/3) — night 3 ASLEEP at shelter (−2.1, 1.2), occ **1.0** every decision, T 39.83→40.08 C in the last 60 s; sleep occ mean 0.946. The oracle flees a roof by day (DAY_OCC_FLEE), never by night. Routing: a pre-registered night heat-escape in the oracle (apparatus) vs a graded occlusion law (world, also gate 5's all-heat deaths). Seeds 1–2 still running → `/data/jack-logs/ne01/forager_heat_probe.json`.
 (emptied 2026-12-21 06:45 — seat_queue note → rank paragraph + S42; RESEARCH
 §13 / OUTSIDER E-a → ruling 237; k1b read → DONE, 300k-FIFO arm ruling 236;

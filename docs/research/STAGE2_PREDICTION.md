@@ -312,3 +312,11 @@ body and motor command (`a_set`) every hand forager uses, in the race's own worl
 - Branch fired (J53 e2c): "H eats and HY does not" → the mouth-named eye is a candidate eye for
   the race's eye question; e2b gave no winner to stand beside, so H is the only one. Whether to
   draft `stage2_race_e2.md` with H as B's eye (e2b's branch said "no race draft") is the sitting's.
+
+## 12. E3 read once — a teacher's labels in the critic only, on eye H (J57, rulings 227/228; 2026-12-21, JACK)
+
+Five seeds 3101–3105, every clause ≥ 4 of 5 (`e3_teacher_labels.md` RESULT). eats 3/5 ✗, **teaches 1/5** ✗,
+control fails 3/5 ✗, survives 5/5 ✓ → **VOID: the label-free twin E3-X did not fail** — what gain there is
+comes from width / the extra channels, not the labels. The record's asymmetric-critic speed-up (Pinto 2018)
+did NOT show on a ray eye from birth at 300k. Closed for stage 2: H stands as the race-eye, no teacher in B's
+rig (J60 drafts the race on H without E3-A). Pilot size: a direction, not a race verdict.

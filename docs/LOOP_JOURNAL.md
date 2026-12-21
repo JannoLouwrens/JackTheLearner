@@ -6185,3 +6185,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - NEXT: read the probe's tail-before-death → fix the forager's heat rule or the world's, then re-run NE.01. INBOX line written (also: J57's E3 read waits on u6/u7 export).
 - Served: 4 (a failure is fixed, not filed — measuring why before re-rolling), 1 (a world that can kill him must kill by more than one cause).
 - 06:47Z probe seed 0 READ: replays the ledger's death to the decimal (3,541.6 s; "1,180 s" was that averaged with two −1s). Cause: night 3 asleep under a sealed roof, occ 1.0 throughout, T 39.83→40.08 C in the last minute. The oracle has a daytime roof-flee rule and no night one; the sleeper does not hold gate 7's 0.4–0.9 band. Fix is an apparatus/world choice — routed in INBOX; seeds 1–2 still running into the same JSON.
+
+## 2026-12-21 ~06:55Z · JACK · J57 — E3 read once: the teacher's labels did not teach
+- (After the 06:45 sitting landed; NE.01 finding filed to INBOX and left, as the sitting ordered.) u6/u7: all 6 cells rc 0 at 300k → exported → `_late` pre-check 0 refusals → `e3_read` ONCE.
+- teaches 1/5 (need 4), eats 3/5, control fails 3/5, survives 5/5 → BRANCH VOID: E3-X (same extra channels, no labels) did as well — on 3101 X out-ate A ×4.5. Closed; H stays the race-eye with no teacher.
+- Written: prereg RESULT table, STAGE2_PREDICTION §12, INBOX first line, J57 DONE.
+- Served: 2 (an adult's labels tested as a teacher, found not to teach — not kept), 4 (five seeds, a control that failed to fail voids the claim, read once, no threshold touched).
