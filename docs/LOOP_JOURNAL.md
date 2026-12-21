@@ -6229,3 +6229,8 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Box (jack-std, both arms on one shared core, 3k warm + 2k trained, seed 901): anf 26.6 / dense 27.3 steps per CPU-s. 1M ≈ 10 CPU-h a run; 10 runs ≈ 100 cell-h — near the draft's 90.
 - Not done: the Kaggle CPU + T4 timing kernel (no time to build its body safely). Next slot.
 - Served: 3 (priced on a measurement, not the draft's guess), 4 (the score is the record's own apparatus, so a miss later is our build).
+
+### 2026-12-21 11:40 · LAB · food tour (Curriculum, VACANT) — DEAD 1/5
+- The hand walks the newborn into BOTH floor foods (faced birth's unrun reason), then the mouth-taxis reflex; `experiments/lab_food_tour.py`, rule frozen `0fdfa499` before judge seeds 7371–7375.
+- D3 (3rd own meal) TOUR beat BORN by half on 2/5; the erased-name twin did not fail and ate most (88.2 vs 72.4 vs 70.2). Own meals land every ~251 decisions: regrowth sets the pace. Lift is a share, so two hand names halve each.
+- The hand-staging line for this reflex is closed (0 of 3). Served: 3 (a curriculum raced, not assumed), 4 (the twin was let speak).

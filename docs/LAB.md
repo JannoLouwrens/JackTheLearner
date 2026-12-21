@@ -85,42 +85,12 @@ Folded 2026-11-12 23:40 (was 20 KB): full text of every entry is in git
   q=0 twin .374: the gain is re-entry, not evidence) — re-trying a dropped voice costs claim life
   (unrun: a ruler priced in meals, both arms eat more in total).
 
-- 12-15 · **Mouth taxis — an innate approach reflex whose TARGET is his own** (Deliberation /
-  fast path, VACANT; `lab_mouth_taxis.py`; new reason to reopen run-and-tumble's "the gap is the
-  WANT": e2c credited the mouth-named eye H). **Bet:** fixed reflex form, learned content: push
-  along the body-frame ray whose look has the largest lift × closeness in MouthEye's table (empty at
-  birth, from his own meals), babble if no look has lift > 1; a reversal reflex on his own speed
-  sense when blocked (< 2.5 cm/s over 10, random push × 15; dev showed told pinned 1,800 decisions
-  without it). No weights trained. **Kill (frozen before judge seeds; dev 7301 at 20k: H 77 meals,
-  TOLD 87, BABBLE 9, HY 14, NEAREST 15):** seeds 7351–7353, 20k decisions from birth, E2NB world;
-  ALIVE iff on ≥ 2/3 H ≥ 2×(BABBLE+1), ≥ 2×(HY+1), ≥ 1.5×(NEAREST+1), and mean H ≥ .25 × mean TOLD.
-  **Prior:** autoshaping (Brown & Jenkins 1968: approach to a food-paired cue in ~50 pairings),
-  chemotaxis run/reverse (Berg & Brown 1972; Pierce-Shimomura 1999); reflex-guided exploration
-  under RL (innate behaviour priors) — none on a look named by the agent's own mouth. Budget: minutes.
-  **READ: ALIVE 3/3** — H 55 / 63 / 78 meals vs BABBLE 4 / 5 / 14, HY 3 / 23 / 15 (fails, 0 food
-  imprints), NEAREST 15 / 15 / 13, TOLD 94 / 95 / 83 (H = .72 of told); deaths H 2/1/1 vs babble
-  6/5/4. From ONE meal's naming he forages at 3.3 / 1k with no weight trained. Cannot say: that B
-  learns faster with it under him. → INBOX: B on H with the reflex as its exploration prior (+ HY
-  reflex twin). The form is innate and fixed; only its target is learned. Philosophy 1–4, END-FIT 1.
-- 12-16 · **Faced birth — a parent's hand walks the newborn into ONE food; his own mouth names it**
-  (Curriculum, VACANT; `lab_faced_birth.py`; reopens `fed_once` DEAD 11-24 with its two unrun
-  reasons: that name was wrong 8/15 because he was set down side-on, and nearest-at-bite, not LIFT).
-  **Bet:** first birth only, the hand sets him at the legal cell nearest the nearest food, turned to
-  face it, and pushes forward until he eats (cap 400; every decision charged); then the mouth-taxis
-  reflex as the holder. Might beat no staging because his first meal came at 1,113–5,299 decisions of
-  babble. **Kill (frozen in the file before judge seeds; dev 7301: D5 BORN 2,522, FACED 1,431,
-  UNNAMED 1,815; BORN = mouth-taxis H byte-for-byte, 77 meals):** D5 = decision of the 5th meal
-  (hand meal counts; censored 20k); seeds 7361–7365; ALIVE iff on ≥ 4/5 D5(FACED) ≤ .5 × D5(BORN)
-  AND D5(UNNAMED: the hand meal's imprint erased) ≥ 1.5 × D5(FACED), and mean meals FACED ≥ .9 ×
-  BORN. **Prior:** Avalon's success-gated dial with food 0.5 m ahead (0.716 vs 0.001, 5×10⁷ steps);
-  Ecological RL helpful starts that wear off (0→70%); Galef's rats learn food identity from one
-  exposure — none at one provisioned meal named by the agent. Budget: 15 × 3 CPU-min.
-  **READ: DEAD 1/5** (only 7362 met both clauses). D5 FACED 1,863 / 3,007 / 3,508 / 4,192 / 2,064
-  vs BORN 9,161 / 6,716 / 3,353 / 4,613 / 2,954 (FACED earlier on 4/5, half on 2/5; 7363's newborn
-  ate at decision 37 by luck); UNNAMED 2,281 / 7,644 / 5,779 / **544** / 7,454 (fails as required on
-  3/5). Meals 68.2 vs 61.6 (no harm); deaths 3 vs 8, UNNAMED 6. Why: one named meal does not make
-  the next one quick — the 2nd meal still took 492–3,007 decisions: on namebits each food wears its
-  OWN look, so one meal names one food of three. Unrun: the hand shows him EACH food once. Philosophy 3, 4.
+- Folded 12-21 (long forms in git at `0fdfa499`): 12-15 **mouth taxis** (`lab_mouth_taxis.py`; fixed
+  approach reflex toward the look his own mouth table lifts, reversal when blocked) **ALIVE 3/3** — H
+  55/63/78 meals vs babble 4/5/14, yoked 3/23/15, nearest 15/15/13, told 94/95/83 → INBOX (B on H with the
+  reflex as exploration prior; no seat now, ruling 231). 12-16 **faced birth** (`lab_faced_birth.py`; the
+  hand walks him into ONE food) **DEAD 1/5**: D5 earlier on 4/5 but halved on 2/5; UNNAMED failed 3/5; the
+  2nd meal still took 492–3,007 decisions.
 - 12-21 · **Food tour — the hand walks the newborn into EACH food once** (Curriculum, VACANT;
   `lab_food_tour.py`; the unrun reason faced birth left: one meal names one food). **Bet:** first birth,
   hand-faced push into the nearest food, then into the other (this world has 2 floor foods), then the
@@ -129,4 +99,12 @@ Folded 2026-11-12 23:40 (was 20 KB): full text of every entry is in git
   AND TOURX (imprints erased) ≥ 1.5×TOUR; ALIVE iff ≥ 4/5 and mean meals TOUR ≥ .9×BORN. **Dev 7301:**
   BORN/FACED byte-equal to 12-16 (77 meals, D5 2,522 / 1,431); D3 BORN 1,368, FACED 1,251, **TOUR 2,857**
   — after the 2nd hand meal no look holds lift > 1 for 2,000 decisions (lift 7.5 → 1.0 in 12).
-  **Prior:** as faced birth (Avalon dial; Galef one-exposure). Budget 20 × 3 CPU-min. READ: pending.
+  **Prior:** as faced birth (Avalon dial; Galef one-exposure). Budget 20 × 3 CPU-min.
+  **READ: DEAD 1/5.** D3 TOUR 1,369/3,560/943/715/929 vs BORN 3,160/3,471/3,462/661/557, FACED 544/
+  1,676/3,887/2,973/12,167, **TOURX 793/1,088/3,879/1,243/2,849** — the erased-name twin did NOT fail
+  and ate the most (meals 88.2 vs TOUR 72.4, BORN 70.2, FACED 70.2). Why: once a food is found, own
+  meals land every ~251 decisions (TOURX 7371: 291/542/793) — the food's regrowth, not naming, sets the
+  pace; and a name bought by the hand is diluted, not doubled (`mouth_eye.py:78` lift = meal share ÷
+  sight share: two hand meals halve each look's share; dev 7301 had no look over lift 1 for 2,000
+  decisions). **The hand line is closed for this reflex** (fed once, faced, tour: 0 of 3 beat their
+  twin). Unrun, one new reason only: a lift that does not normalise by meal count. Philosophy 3, 4.
