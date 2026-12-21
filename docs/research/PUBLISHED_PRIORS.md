@@ -846,53 +846,53 @@ Long form: `/data/jack-research/research_notes/senses_together/` (parts A, B, C)
 **Not verified.** FoodCollector's learning curve, area count, random score; Duan's column names; EVAAA's levels (summariser); Yoshida 2024; pink noise; Safety Gym; auto-α collapse on sparse continuous tasks (discrete only: TES-SAC [2112.02852](https://arxiv.org/abs/2112.02852)); SBX's `auto` start value.
 
 
-## 20. A living Jack: every need at once, a life of hours with no reset, stopped and resumed (2026-11-20; serves M8)
+## 20. A living Jack: every need at once, a life of hours with no reset, stopped and resumed (re-checked 2026-12-21 vs 2024–26 and our resume twin, K1, k1b, J58; written 11-20; serves M8, M7, END-FIT row 3)
 
-*(RE-CHECK IN PROGRESS 2026-12-21 16:10Z vs 2024–26 work — notes `/data/jack-research/sec20r_1221/`; the text below is the 11-20 version until replaced.)*
+Long form: `/data/jack-research/sec20r_1221/` (A, B, C; old `sec20_as_of_2026-11-20.md`). 1 h of life = 18,000 decisions.
 
-Long form: `/data/jack-research/research_notes/m8_living/` (parts A–C). One hour of his life = 18,000 decisions.
-
-**Question.** Several needs at once, hours of life with no reset, stopped, moved and resumed: who did it from scratch, and what should the multi-hour test measure?
+**Question.** Several needs, hours of one life with no reset, stopped, moved, resumed: who did it from scratch, and what should the multi-hour test measure?
 
 **Already known**
-- **Nobody has shown it:** no paper found has a small network still improving at the end of one multi-hour life. Nearest: Jelly Bean World (PPO-LSTM, DQN; one life, 10M steps, 20 runs) learns for ~1M steps, then every agent collects nothing ([2002.06306](https://arxiv.org/abs/2002.06306) Fig. 4).
-- **With several needs, the moving food is the one neglected.** Crafter at 1M: drink 24–80% of episodes, eat cow 12–26% (human 89%), eat plant 0.0–0.1% for every agent; "wake up" 93.6% for the RANDOM agent (no learned sleep) ([2109.06780](https://arxiv.org/abs/2109.06780) App. A–C). Craftax at 1B: eat-plant "ignored", lives ~200 steps ([2402.16801](https://arxiv.org/abs/2402.16801)).
-- **Four needs in 3-D:** EVAAA (~100k steps a level): PPO and DQN survive only the open field; DreamerV3-S learns, then drops at harder levels; needs hidden = no learning; agents that find no food learn to END the life by colliding.
-- **One critic per need beat one critic for the sum** on an 8×8 grid, 4–8 needs, 30k steps: right value map at ~5k vs ~20k steps; the single critic worsens from 4 to 8 needs, the other does not (Dulberg 2023 PNAS Fig. 2D, 3C).
-- **Mixed reward sizes starve the small one:** 57 Atari games, unclipped: 0.3% median → 107% with per-task return normalisation (PopArt [1809.04474](https://arxiv.org/abs/1809.04474) Table 1).
-- **Long learning decays by itself:** PPO, 2×256, a STATIONARY Ant rises to ~3M steps then collapses, "failing every episode" by 20M; L2 1e-4 or continual backprop held (Dohare 2024, Nature Fig. 3–4). L2 "interfered" in Rainbow; LayerNorm: no reported downside (Lyle [2402.18762](https://arxiv.org/abs/2402.18762)).
-- **No reset, a place to get stuck:** SAC reset-free vs episodic 0.00 vs 1.00 (door, peg), 0.32 vs 0.80 (EARL [2112.09605](https://arxiv.org/abs/2112.09605)).
-- **A cap is not a death:** bootstrapping at time-outs let PPO trained on 300-step pieces hop 10^6 steps ([1712.00378](https://arxiv.org/abs/1712.00378) Fig. 6).
-- **Resume:** SB3's `save()` omits the replay buffer and the observation normaliser; sheeprl saves the buffer by PATH (`memmap_buffer: reference`, same machine only; installed 0.8.5). The only measured dip is offline→online: ~1/3 of return lost (Lee [2107.00591](https://arxiv.org/abs/2107.00591) Fig. 1b), back within 200k steps with or without the old data (Luo [2303.17396](https://arxiv.org/abs/2303.17396)); 50% old + 50% new per batch with a LayerNorm critic avoids it (RLPD [2302.02948](https://arxiv.org/abs/2302.02948)).
-- **Hours of real-time learning, on robots:** Dreamer walks an A1 in 1 h (~72k steps), re-learns after pushes in 10 min, SAC only rolls over; a sparse-reward arm: nothing before 2 h of 8 ([2206.14176](https://arxiv.org/abs/2206.14176)). Nobody measured a learner handed to another machine.
+- **Nobody has shown it:** no stationary reset-free single-life forager past ~1M reported improving. Jelly Bean World: nothing collected after ~1M (2002.06306 Fig. 4); no follow-up exists.
+- **Stationary collapse, CORRECTED:** PPO 2×256, Ant, up ~3M, "failing every episode" by 20M; **L2 alone held only at 1e-3, stuck sub-optimal**; 1e-4 L2 **with** continual backprop kept improving to 50M (Dohare 2024 Nature, Fig. 4a, Ext. Fig. 5).
+- **Hard resets postpone:** ReDo/ReGraMa peak later then decline; calibrated partial resets 0/15 collapses, PPO, 400M ([2607.24996](https://arxiv.org/abs/2607.24996) Fig. 1–2).
+- **SAC with no resets explores badly** (continuing Reacher, 1M, 10 runs); action penalties no help; **LayerNorm, or an entropy boost on stall, recovers it** ([2512.06252](https://arxiv.org/abs/2512.06252) Fig. 4, 7, 8) — plain B's 0/10.
+- **Replay vs streaming:** SAC + 1M buffer collapses after a friction switch and stays low; stream-AC improves on 8 revisits; real Ant learns 11 h (auto-reset every 120 s) ([2410.14606](https://arxiv.org/abs/2410.14606) Fig. 4–5).
+- **No undo = trapped ~100 %**, reversible 0 % ([2609.17745](https://arxiv.org/abs/2609.17745) Fig. 3); EARL reset-free SAC 0.00 vs 1.00 (2112.09605).
+- **Needs, verified:** reward D_t−D_{t+1}, D=(Σ|h*−h|ⁿ)^(1/m) (Keramati–Gutkin, eLife 04811). Dulberg 2023 (DDQN 1.09M weights, 8×8, 30k, no resets): per-need right at 5k, summed at 20k — **two snapshots, not a time-to-learn**; 4→8 needs hurts both, summed far more (Fig. 3c/d, S7); summed fails at flat exponents (S3); gain needs cross-module off-policy learning (2f).
+- **EVAAA is a state penalty, not drive reduction** (−‖(EV−µ)/σ‖, 4 needs, NeurIPS 2025 App. D): PPO/DQN level 1-1 only; DreamerV3-S drops from 3-2; needs hidden = no learning; agents learned to **self-terminate** (§9).
+- **The neglected need:** Yoshida robot (PPO, 2 needs, bioRxiv 2024.06.03.597087) — cooling posture hand-coded; Crafter eat-plant ~0 %, cow 12–26 %, drink 24–80 %, "wake up" 93.6 % RANDOM (2109.06780); a cheap need-reset action: PPO solves 2/80 vs 71/80 ([2611.01183](https://arxiv.org/abs/2611.01183)). PopArt 0.3→107 % (1809.04474).
+- **Resume:** sbx `save()` keeps both Adams, `ent_coef_state`, key, never the buffer; `learn()` defaults `reset_num_timesteps=True` → random warm-up again. sheeprl DreamerV3 keeps no RNN state/RNG/env, re-seeds `envs.reset(seed)` (v0.5.7 L540-547). Adam reset helped Rainbow (2306.17833). Offline→online dip ~1/3, back by 200k (2107.00591, 2303.17396); RLPD 50/50 + LN avoids it. Disruption dips: sharp, then recover; sample every 15 steps for 30k ([2611.26252](https://arxiv.org/abs/2611.26252) Fig. 2). DayDreamer: A1 walks in 1 h, re-adapts in 10 min; SAC only rolls (2206.14176). **Same-task resume dip: measured by nobody.** Bootstrap at caps (1712.00378).
 
 **Candidates**
-1. **One summed drive reward + return normalisation** (ours; DreamerV3's percentile scaling, PopArt). Proven at 4 needs (EVAAA, DreamerV3-S); slows as needs grow. Ours: 2 needs plausible, 4+ unknown.
-2. **One value head per need, summed to act** (Dulberg). Proven only on that grid (DQN, no death, endless food; an attention mask when the world changes). No continuous-action version found.
-3. **Staying able to learn for hours:** LayerNorm critic + old/new replay mix (§6) + bootstrap at caps; L2 or continual backprop proven for PPO only. The 3–20M collapse lies past today's 1M runs, inside M8's.
+1. **Summed drive reward + normalisation** (ours). Proven 2–4 needs; slows as needs grow.
+2. **One critic per need, summed to act** (Dulberg). Grid DQN only; its gain is off-policy learning from other modules' actions, which a SAC critic also has (inf).
+3. **Staying able to learn:** LayerNorm + K1 + reservoir (ours, to 1M); entropy boost on stall; calibrated partial resets.
 
 **Ours beside theirs**
 
 | setting | published | ours | same / differs |
 |---|---|---|---|
-| reward over needs | summed convex drive, 4 needs | `homeo-dr` over `DRIVE_DIM` 6 (`drives.py:129`, `jack_env.py:874`) | same form; >4 needs only on a grid |
-| cap vs death | bootstrap at cap (Pardo) | `truncated` ≠ died (`jack_env.py:863-881`) | same |
-| life length | cap 10k; learned lives ~200 steps | starves in 3,000 decisions (`drives.py:66`) | 1 h exceeds any reported learned survival |
-| B's checkpoint | buffer saved separately | model + buffer (`humanoid_sac_row.py:187-197`); LayerNorm (`pilot_b.py:301`) | same; not yet in his world |
-| A's checkpoint | buffer by path, same node | "no buffer checkpoint" (`brain_a/in_world.py:30`) | differs: moved to the Mac, A resumes with an EMPTY buffer unless `buffer.checkpoint=True`, `memmap_buffer=copy` |
-| network | 4M–201M weights | 2×256 | no record at our size |
+| needs reward | K–G drive reduction | `homeo-dr`, `DRIVE_DIM` 6 (`drives.py:129`, `jack_env.py:1259`) | same as Dulberg; EVAAA in kind only |
+| cap vs death | bootstrap | truncation ≠ new life (`jack_env.py:1177`) | same |
+| life length | Crafter ~200; Yoshida 60k (1/20 seeds) | late lives ≈ 8.6k ≈ 29 min (`STAGE2_PREDICTION.md:225`) | 1 h = 2× our best |
+| keep-learning | CBP+L2, CPR, LN, entropy | K1 + LN (`pilot_b.py:301`), FIFO 100k + reservoir 200k | to 1M; collapse is 3–20M |
+| B resume | buffer separate | `save_life` (`brain_b.py:399`) bit-identical (`fe7d755e`, `af3d718b`) | ahead; cross-machine untested |
+| A resume | no RNN state, re-seed | `buffer.checkpoint`, `memmap_buffer=copy` (`brain_a/in_world.py:295`) | A resumes with h=0, fresh start |
+| learned-then-lost | none for DreamerV3, stationary | A 4103 9.1 @100–150k → 1.2 @300k (J58) | ours, unpublished |
 
-**Known-answer check**
-- Dulberg's grid (4 needs, 30k steps): single critic right at ~20k, per-need at ~5k; CPU minutes (inf); code not located.
-- Pardo's Hopper pair: hops on only with bootstrap; ~1 CPU-h a run (inf).
+**Known-answer check.** 2512.06252's continuing Reacher, SAC ± LayerNorm, 1M, 10 runs (~1 CPU-h a run, inf): plain fails, LN recovers. Stream-AC official code on one MuJoCo task, 2M (CPU hours, inf). Pardo's Hopper pair ~1 CPU-h (inf). Dulberg code: none.
 
 **What the record does NOT answer**
-- **Stop and resume, his own critic:** B on row 1b, stopped at half, resumed whole / empty buffer / fresh Adam; 5 seeds, box minutes. Predicted (inf): none / a dip ≤ 1/3, gone by the row's end / none.
-- **Does a long life collapse:** only once something eats — continue it to 3M decisions, 5 seeds, ~30 kernel-h a run. Predicted: no collapse by 3M with LayerNorm + replay; unknown beyond.
-- **The second need:** summed critic vs per-need heads when water joins food (predicted: per-need faster); all needs vs one need; sum vs "weakest need" reward — no published head-to-head for any.
-- **The test, to copy:** geometric mean over needs (Crafter); a mid-life push with a recovery bound (DayDreamer: 10 min); a stop-resume twin with a dip bound; late-life rate ≥ early (Jelly Bean's failure).
+- **A's resume dip** (h=0, re-seed) at 150k on H vs unbroken, 2 seeds, ≈ 4 T4-h. Predicted: a dip, gone within 20k (inf).
+- **K1 at 3M in one life:** B+K1 on H, 3 seeds, ~30 kernel-h a run. Predicted: holds; CPR warns of a late decline.
+- **Entropy boost on stall vs K1** at 1M on H, 3 seeds each (CPU). Predicted: most of the gap.
+- **Water as need two:** summed vs per-need SAC critics vs min-need — no head-to-head anywhere.
+- **The test:** geometric mean over needs (Crafter); late-hour rate ≥ early (Jelly Bean); a mid-life push and a stop-resume twin, each bounded (10 min), stability-gap cadence.
 
-**Not verified.** Dohare's Nature numbers (summariser; curves only); Keramati–Gutkin, Yoshida 2024, Dulberg's SI not read; PopArt's frame counts; dip sizes in AWAC and Cal-QL (plots); whether SB3 or sheeprl save the recurrent state or the life in flight; any return change from moving MuJoCo builds.
+Kept from 11-20 (old text): Craftax lives ~200 steps; L2 interfered in Rainbow, LN no reported harm (2402.18762).
+
+**Not verified.** Yoshida *Neural Networks* 2024 (no copy); EVAAA steps a level; K–G's n, m; Dulberg bioRxiv vs PNAS numbering; Plasticine, N&P, SimBa/BRO/BRC, C-CHAIN tables, RVI-SAC, Abbas (abstracts); 2611.01183, 2608.04232 (abstracts; attention .414 vs .199 survival); Lee/Luo/RLPD not re-read; sheeprl 0.8.5 resume code; sbx pickles across devices/JAX builds.
 
 ## 21. Win-then-lose: a SAC learner that loses a skill it had learned, and an eval that changes with the CPU (2026-11-21; serves J10's repair, the forge's eating wall, M3, M4; answers INBOX `RESEARCH:` JACK 01:20)
 
