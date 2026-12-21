@@ -3911,14 +3911,14 @@
         "T1.13": 2.73,
         "T2.12": 41.0,
         "detached:chain_r3_12.log": 576.67,
-        "detached:chain_r3_13.log": 160.79,
-        "detached:chain_r3_14.log": 55.94,
-        "detached:chain_r3_15.log": 34.02,
-        "detached:chain_r3_16.log": 12.58,
-        "detached:chain_r3_17.log": 12.72,
+        "detached:chain_r3_13.log": 193.26,
+        "detached:chain_r3_14.log": 87.84,
+        "detached:chain_r3_15.log": 66.36,
+        "detached:chain_r3_16.log": 44.91,
+        "detached:chain_r3_17.log": 45.11,
         "detached:forager_heat_probe.log": 1257.83
       },
-      "used_s": 3382.11
+      "used_s": 3543.54
     }
   },
   "last_child_s": {
