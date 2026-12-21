@@ -3911,11 +3911,12 @@
         "T1.13": 2.73,
         "T2.12": 41.0,
         "detached:chain_r3_12.log": 576.67,
-        "detached:chain_r3_13.log": 128.68,
-        "detached:chain_r3_14.log": 34.36,
+        "detached:chain_r3_13.log": 139.28,
+        "detached:chain_r3_14.log": 44.93,
+        "detached:chain_r3_15.log": 12.56,
         "detached:forager_heat_probe.log": 1257.83
       },
-      "used_s": 3269.1
+      "used_s": 3302.83
     }
   },
   "last_child_s": {
