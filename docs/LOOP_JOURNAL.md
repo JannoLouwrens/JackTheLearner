@@ -6246,3 +6246,4 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - The read priced only the training (12.8 T4-h for 10 runs) and left out the 200 evals + warm-up a life. Fixed in `e4_anf_timing.read` with a test and a mutant (drop the eval term → red): whole price **14.5 T4-h**.
 - 14.5 > the order's 10 T4-h, so part (a) goes to Kaggle CPU seats by rule (4). CPU timing still refused (5/5 seats); its waiter is alive. INBOX: the held GPU hours have no J61 taker this week.
 - Served: 3 (venue chosen by a measured price, and the price corrected before it chose wrong), 6 (free compute spent where it lasts longest).
+- 2026-12-21 15:10 · SYSTEM · S42 DONE `dd70cc3a`: seat_queue test now catches the fd-9 lock leak (live-child stub; mutant without `9>&-` goes red) and a refused launch logs `NOT seated … rc=N` and is retried (mutant red). Live: 5/5 Kaggle CPU seats full, r3s u1–u2 queued.
