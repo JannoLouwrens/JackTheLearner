@@ -6199,7 +6199,7 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Written: prereg RESULT, STAGE2_PREDICTION §12(b), INBOX first line, J58 DONE. Next: J60 part (c); the held 13 GPU-h pass to J61.
 - Served: 3 (the world-model brain measured on the eye the plain brain eats through — the race stays open), 4 (read once by its frozen reader, twin floor fixed before launch, two seeds called a direction, not a verdict).
 
-## 2026-12-21 07:30Z · JACK · J60 — the race draft on eye H written, left for the sitting
+## 2026-12-21 07:11Z · JACK · J60 — the race draft on eye H written, left for the sitting
 - After J58's read (same slot): `stage2_race_h.md` DRAFT. Part (a): B on plain H (E3 VOID); part (c): no A arm at 300k, a section on what A needs instead.
 - Measured the arm diff S2-B → E2CM-H: eye, paint, mouth_eye — and `eye_blackout` dropped (bins16-only, `jack_env.py:643`). That kills the race's memory condition, so not self-frozen (127(c)); INBOX line, default (i) build blackout on H.
 - A at 1M from the pilot's own records: ≈ 11.8 T4-h a life (23.6–24.2 dec/s), 21 seeds ≈ 8.3 Kaggle weeks. Proposed A-H2: seeds 4105/4106 at 300k, twin reused, ≈ 7 T4-h, A eats iff ≥ 3 of 4.
