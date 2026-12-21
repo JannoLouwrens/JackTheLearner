@@ -60,6 +60,25 @@ Two smaller lines, written so the sitting sees them, not chosen by the worker:
   12-09). They have never lived on H; S9's "never lived" was written per world. Kept as ordered.
 - **B's 1M on H is unpriced.** e2c's H lives ran 300k on Kaggle CPU; S10's 15.6 kernel-h a unit was
   bins16. A timing cell on H at the race's settings is owed before the freeze (≤ 0.5 kernel-h).
+  **PRICED 12-21 19:50Z (JACK) from whole lives already run, not a 20k cell** (a 20k cell
+  over-read H: e2c's 12-15 timing kernel said 31.2 dec/s, the 300k lives then ran 23–24):
+  | source (Kaggle CPU, 3 cells a kernel) | dec/s a cell | wall a 1M cell |
+  |---|---|---|
+  | e2c E2CM-H 300k, s1 / s2 / s3 (`/data/jack-logs/e2c/chains/e2c_s*.json`) | 23.97 / 14.66 / 23.15 | 11.6 / 18.9 / 12.0 h |
+  | e2c E2CM-Z (H's blind floor) 300k, same kernels | 17.84 / 10.48 / 17.23 | 15.6 / 26.5 / 16.1 h |
+  | S2-B bins16 1M, all 21 (`/data/jack-logs/stage2/chains/s2_s1–7.json`) | 13.9–19.7 | 14.1–20.0 h (2–3 segments) |
+  The slow kernel (s2) slowed every cell on it alike (H 14.66, Z 10.48): it is the machine, not the
+  arm. Per decision H cost 50.6 CPU-ms (15,169 CPU-s / 300k, s1) vs S2-B's 81.6 at 1M (bins16 +
+  shadow); no H life has run past 300k, so a late slowdown on H is unmeasured (on bins16 the 12-06
+  20k cell's 17.8–19.2 held to 13.9–19.7 at 1M). **The dark eye adds nothing measurable**: box
+  env-only, E2CM-H vs E2CM-H + `eye_blackout [0.002, [8,16,32,64]]`, 2 seeds × 2 reps × 3000 random
+  steps, 7.286 vs 7.300 CPU-ms a step (+0.014 ms ≈ 0.03 % of a decision). Price, means of the
+  measured kernels: **S2H-B ≈ 14.2 kernel-h a 3-seed 1M unit × 7 units ≈ 99; S2H-F-blind ≈ 19.4 × 2
+  ≈ 39; B's side ≈ 138 kernel-h** (S2's frozen ≤ 140) — about 1.2 days on 5 free CPU seats, which
+  forge round 3 holds until ≈ 12-22 late. A 1M H unit needs 2 segments at the slow rate; the
+  MouthEye tables carry across a cut (`j24_chain`, e2c s2 ran 2 segments; `forget_mouth` plant).
+  Not a 1M H cell: if the sitting wants that confirmed before seeds are bought, the first unit IS
+  the check (one relaunch rule unchanged).
 
 ## What A needs on a vector eye (part (c) — in place of an A arm at 300k)
 

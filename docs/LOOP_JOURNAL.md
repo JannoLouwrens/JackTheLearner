@@ -6292,3 +6292,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Own slip, caught: first ran the tests in the wrong venv (mujoco 3.2.3), so the 12-02 golden looked broken. Under jack-std (3.17.0, the kernel pin) it holds.
 - Not chosen: the sitting still rules (i)/(ii). Under (i), the race draft's diff is the eye alone, so it can be frozen.
 - Served: 3 (the race keeps its memory condition rather than losing it to a mismatched eye), 4 (a dark eye that would have been a fake wall is caught by a test that could fail).
+
+## 2026-12-21 19:50Z · JACK · J60 — B's 1M on H priced from lives already run (J61 flying, J52 tend)
+- J61: chain PID 2453530 alive, seed 3101 RUNNING on Kaggle (checked there). Nothing else open could move, so J60's last owed line.
+- Priced from records, not a new cell: e2c's three 300k H lives ran 23.97 / 14.66 / 23.15 dec/s a cell (3 a kernel); the 12-15 20k timing cell had said 31.2 — short cells over-read. → S2H-B ≈ 14.2 kernel-h a unit, floor 19.4, B's side ≈ 138 kernel-h (bins16 race's ≤ 140; its 21 real 1M lives 13.9–19.7 dec/s).
+- Dark eye on H, box env-only, 2 seeds × 2 reps × 3000 steps: 7.286 vs 7.300 CPU-ms a step — nothing measurable.
+- Unmeasured and said so: no H life has run past 300k. MouthEye's tables carry across a cut (j24_chain, plant test).
+- Served: 6 (free CPU hours priced from what was already bought, no new spend), 4 (a flattering short-cell number replaced by whole-life ones).
