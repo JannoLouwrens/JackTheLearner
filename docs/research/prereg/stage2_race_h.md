@@ -39,8 +39,18 @@ does not exist on H**: `jack_env`'s `eye_blackout` is bins16-only (`experiments/
 `pilot_b2.py` comment above `PILOT_E2_ARMS`). Moving the eye therefore also deletes the condition that
 lets B-mem and A show memory (ruling 137: the battery's memory rows and B-mem break a tie). The sitting
 chooses one:
-- **(i)** build `eye_blackout` for row128/H (zero the 1152 vision inputs before MouthEye for D decisions
-  at rate ρ — the same law), with a planted test that the bins16 path is byte-unchanged; then freeze; or
+- **(i)** build `eye_blackout` for row128/H (for D decisions at rate ρ the 1152 vision inputs read the
+  eye's no-hit value before MouthEye — the same law), with a planted test that the bins16 path is
+  byte-unchanged; then freeze; or
+  **BUILT 12-21 19:40Z (JACK), not chosen — the sitting still rules (i)/(ii).** Correction to the
+  wording above as first drafted ("zero the 1152"): a row128 ray that hits nothing reads distance
+  **1.0** and 0 on its 8 name bits (`fast_sim._row_vision`), so zeros would hand him a hit at
+  distance 0 on every ray. Built as S2's law says: dark = every ray its miss value `[1.0, 0×8]`;
+  through MouthEye that is 256 zeros and no look counted. `experiments/tests/test_jack_env_blackout_h.py`
+  (E2CM-H's real path, jack-std): PASS 2/2 seeds, 10/14 windows exactly D dark, onsets action-free,
+  mutants "zeros-not-miss" and "never-dark" red; `test_jack_env_blackout` PASS with the bins16
+  blackout stream == HEAD 5994b401's (new golden (a')). Under (i) `S2H-B` = E2CM-H +
+  `eye_blackout [0.002, [8, 16, 32, 64]]` — the key diff from S2-B is then the eye alone.
 - **(ii)** race on H WITHOUT the dark eye, written as a named deviation: the eating race reads; memory is
   read only from the battery (S6, S8, not yet priced).
 Default if unruled: (i) — it keeps the frozen design whole and is apparatus, not a learner.

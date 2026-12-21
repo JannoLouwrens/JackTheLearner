@@ -306,7 +306,9 @@ experiments/tests/test_jack_env_options.py). Ours beside theirs:
                          Vision 128 x 9 = 1152 wide.
   eye_blackout=None     J34, ruling 144 (prereg/stage2_a_vs_b.md "The form").
                          None = today: nothing drawn, nothing touched.
-                         (rho, (D, ...)): eye="bins16" only. At each step a
+                         (rho, (D, ...)): eye="bins16" or "row128" (12-21,
+                         J60 (i); dark = every ray reads its miss value,
+                         [1.0, 0, ...]). At each step a
                          private stream ([seed, 0xB1AC], never the world's)
                          draws u and D, always both, so the onsets are a
                          function of (seed, step count) alone and replay
@@ -314,7 +316,8 @@ experiments/tests/test_jack_env_options.py). Ours beside theirs:
                          frozen onsets"). When the eye is lit and u < rho the
                          next D observations handed out (step's o, the
                          dying obs, the reborn obs reset() returns) read
-                         vision = 0, bins16's no-hit value; needs, proprio,
+                         vision = the eye's no-hit value (bins16 0; row128
+                         [1.0, 0, ...] a ray); needs, proprio,
                          touch, audio untouched; the world is never told.
                          info["eye_dark"] (0/1) and info["eye_dark_onset"]
                          (D on the onset step, else 0) say so.
@@ -639,8 +642,8 @@ class JackEnv(gym.Env):
         if eye_blackout is not None:
             rho, ds = eye_blackout
             ds = tuple(int(x) for x in ds)
-            if eye != "bins16":
-                raise ValueError("eye_blackout is built for eye='bins16' only")
+            if eye not in ("bins16", "row128"):   # row128: J60 open line (i), 12-21
+                raise ValueError("eye_blackout is built for eye='bins16'/'row128' only")
             if not 0.0 < float(rho) < 1.0 or not ds or min(ds) < 1:
                 raise ValueError(f"eye_blackout needs 0<rho<1 and D>=1, got "
                                  f"{eye_blackout!r}")
@@ -680,8 +683,24 @@ class JackEnv(gym.Env):
         self._seed = int(seed)
         self.w = None
         self._build(self._seed)
-        o = self._obs(self.w.observe())
+        o0 = self.w.observe()
+        o = self._obs(o0)
         self._pending_obs = o
+        self._bo_dark = None
+        if self.eye_blackout is not None:
+            # The eye's own no-hit reading, the same law on every eye: bins16's
+            # no-hit is 0 (80 zeros, as built for J34); a row128 ray that hits
+            # nothing reads distance 1.0 and 0 on every other channel
+            # (fast_sim._row_vision: d = 1.0 on a miss, paint channels 0), so
+            # dark = every ray a miss. NOT all zeros: on a row eye that is a
+            # hit at distance 0 on every ray.
+            nv = int(np.asarray(o0["vision"]).size)
+            dark = np.zeros(nv, np.float32)
+            if self.eye == "row128":
+                if nv % 128:
+                    raise ValueError(f"row128 vision {nv} is not 128 rays")
+                dark[0::nv // 128] = 1.0
+            self._bo_dark = dark
         if self.taste:
             o = self._taste_obs(o, 0)
         if self.hindsight is not None:
@@ -1027,13 +1046,13 @@ class JackEnv(gym.Env):
         info["eye_dark"] = int(self._bo_left > 0)
         if self._bo_left > 0:
             self._bo_left -= 1
-            from experiments.fast_sim import BINS, N_KINDS
-            nv = BINS * N_KINDS              # bins16's vision, first in SENSES
+            dark = self._bo_dark             # the eye's no-hit row, vision first in SENSES
+            nv = dark.size
             o = o.copy()
-            o[:nv] = 0.0
+            o[:nv] = dark
             if self._pending_obs is not None:
                 p = self._pending_obs.copy()
-                p[:nv] = 0.0
+                p[:nv] = dark
                 self._pending_obs = p
         return o
 
