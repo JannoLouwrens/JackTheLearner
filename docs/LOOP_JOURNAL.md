@@ -6345,3 +6345,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - 3101 (`jack-ladder-1797876640`) RUNNING on Kaggle at 3h27m against EST 2.95 h; the chain's own CUT is at 4.5 h (≈ 22:43Z). Chain PID 2453530 alive.
 - Read the chain: `next_est` = longest session seen, so a ≥ 3.75 h bill fits only 3 seeds under the 15.0 cap and leaves 2 "for a CPU seat whole" — but that branch only prints and breaks; there is no e4 CPU job or seat-queue row. Kaggle-CPU pair priced 9.12 h (fits 12 h). Written as J61's next step, not built (did not fit this slot with a test + mutant).
 - Served: 4 (a seed left stranded would quietly shrink the 5-seed reproduce rule), 6 (free CPU seats instead of over-cap GPU).
+
+## 2026-12-21 22:20Z · JACK · J61 — seed 3101 home at 3.85 T4-h; the CPU leftover route held back on a measured doubt
+- Meters landed first (ruling 167). 3101 HOME whole (billed 3.85 vs EST 2.95), chain submitted 3102 at 22:02Z. At 3.85 a session only 3101–3103 fit the 15.0 cap → 3104/3105 certainly left over.
+- 3101's own record: trained at 78.7 (anf) / 87.2 (dense) steps a wall-s vs the timing cell's 105.8 / 127.6, a 5k-step window. The Kaggle-CPU price (9.12 h a pair, "fits 12 h") is the same kind of window; at ×0.74 a CPU pair is ≈ 12.2 h and would be CUT. Building the CPU route on that price would buy two 12 h sessions that score nothing.
+- So measured first: `experiments/e4_rate_probe.py` (smoke seed 911, anf, 125k, rate per 5k chunk, written every chunk) detached 22:12Z, `/data/jack-logs/e4/probe/`. ~65 min. Branch written in J61's state; INBOX QUESTION for the sitting if the rate falls with age.
+- Disclosure: reading 3101's record for its timing fields I printed both arms' `score_last10pct`. The read rule is frozen (88fc1a39, `e4_anf_read`) and nothing here moves it; the scores are in no doc.
+- Served: 4 (a reproduce row of 5 seeds is not quietly shrunk to 3 by CUT lives) and 6 (free CPU seats not burned on a price that the GPU life already disproved).
