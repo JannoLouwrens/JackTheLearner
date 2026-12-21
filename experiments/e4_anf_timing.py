@@ -82,7 +82,8 @@ while _procs:
             cells[_arm] = {"capped_at_s": _el}
         elif _p.returncode == 0 and os.path.exists(_out):
             cells[_arm] = json.load(open(_out))
-            cells[_arm].pop("evals", None)
+            if not __KEEP__:
+                cells[_arm].pop("evals", None)
         else:
             _lg.flush()
             cells[_arm] = {"rc": _p.returncode,
@@ -117,6 +118,18 @@ def body(pin: str, venue: str) -> str:
         raise Refused(f"e4_anf_timing: venue {venue!r}; have {VENUES}")
     if SEED in REPRODUCE_SEEDS:
         raise Refused("e4_anf_timing: the timing seed is a reproduce seed")
+    return render(pin, venue, SEED, T, LEARNING_STARTS, CAP_S[venue], SUMMARY, keep_evals=False)
+
+
+def render(pin: str, venue: str, seed: int, t_steps: int, learning_starts: int,
+           cap_s: float, summary: str, keep_evals: bool) -> str:
+    """The kernel body for one seed's two arms at once. Shared by the timing cell
+    (above) and part (a)'s reproduce chain (`e4_anf_chain`), so the chain runs the
+    exact harness the T4 price was measured on; only seed, T, cap and evals differ."""
+    if len(pin) != 40 or any(c not in "0123456789abcdef" for c in pin):
+        raise Refused("e4_anf: --pin must be a full 40-hex commit sha")
+    if venue not in VENUES:
+        raise Refused(f"e4_anf: venue {venue!r}; have {VENUES}")
     from experiments.pilot_b import KERNEL_PINS
     b = _BODY
     trio = ""
@@ -126,10 +139,11 @@ def body(pin: str, venue: str) -> str:
         trio = _GPU_TRIO
     return (b.replace("__TRIO__", trio)
             .replace("__PIN__", repr(pin)).replace("__PINS__", repr(list(KERNEL_PINS)))
-            .replace("__VENUE__", repr(venue)).replace("__CAP__", repr(float(CAP_S[venue])))
-            .replace("__ARMS__", repr(list(ARMS))).replace("__SEED__", repr(SEED))
-            .replace("__T__", repr(T)).replace("__LS__", repr(LEARNING_STARTS))
-            .replace("__SUMMARY__", repr(SUMMARY)))
+            .replace("__VENUE__", repr(venue)).replace("__CAP__", repr(float(cap_s)))
+            .replace("__ARMS__", repr(list(ARMS))).replace("__SEED__", repr(int(seed)))
+            .replace("__T__", repr(int(t_steps))).replace("__LS__", repr(int(learning_starts)))
+            .replace("__KEEP__", repr(bool(keep_evals)))
+            .replace("__SUMMARY__", repr(summary)))
 
 
 def read(r: dict, venue: str) -> dict:

@@ -3,6 +3,16 @@
 **STATUS: DRAFT 2026-12-16 13:27 UTC (JACK worker, order J59, ruling 231). NOT frozen, NOT built,
 NOT seated. Text only. The sitting that holds E3's read ranks it against H; nothing here runs
 before that sitting says so.**
+**STATUS-A: FROZEN 2026-12-21 ~19:00 UTC (JACK worker, J61 step 3, ruling 239) — PART (a) ONLY, at venue
+T4. Pin = the commit that adds this line. Unchanged from the draft: the pair (ANF-SAC vs dense SAC,
+HalfCheetah-v4, 0.98 noise, 1M, the table below), seeds 3101–3105, the band ([0.75, 1.25] × 9250.4 /
+6124.3), the rule (ANF > dense on ≥ 4 of 5 paired seeds AND both means in band), the score (mean of the
+last 10 % of evaluations, 5 eps every 5k). Venue per ruling 239: one Kaggle T4 session a seed, both arms at
+once (the measured harness, `e4_anf_timing.render`), serial chain `experiments/e4_anf_chain.py`,
+`JACK_NO_FAILOVER=1`; row cap 15.0 T4-h — a seed is submitted only if billed + the next session's
+estimate (max of 2.95 h and the longest session seen) ≤ 15.0; a pair left over goes to a Kaggle CPU
+seat whole. A life still running at 4.5 h (1.55 × the measured 2.90 h) is CUT, scores nothing, and stops
+the chain (ruling 197's one relaunch is the next worker's). Part (b) stays DRAFT.**
 
 Plan: part Eye, stage 2, steps 1 → 3 written here (step 4's cook-off drafted, not bought).
 Priors: PUBLISHED_PRIORS §35 (long form `/data/jack-research/j53_trunk_1215/B_noise.md`), §12.
