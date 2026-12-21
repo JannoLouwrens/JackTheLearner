@@ -6284,3 +6284,11 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - J61: chain alive, seed 3101 RUNNING on Kaggle (checked there); reader `--check` refuses 0/5 home, prints no scores.
 - J52: u13 home, u14–17 running; r3s 1–2 refused by Kaggle's 5-CPU-session cap (queue retries). r3s may land after the waiter gives up (12-23 14:10Z) → re-arm 12-22 18Z if needed.
 - Served: 4 (results read only by the frozen readers, once, when whole) — thin slot; nothing new built because every open order is waiting on runs already bought.
+
+## 2026-12-21 19:40Z · JACK · J60 open line (i) built ahead of the sitting (J61 flying, J52 tend)
+- J61: chain alive, seed 3101 on T4 since 18:13Z (lands ≈ 21:10Z). J52: nothing new to tend. So I built J60's default open line instead of idling.
+- `eye_blackout` now works on row128/H. Found while building: a row128 ray that sees nothing reads distance 1.0, so the draft's "zero the 1152" would have shown him a wall at distance 0 on every ray. Built as S2's law actually says: dark = the miss value [1.0, 0×8]; through MouthEye that is 256 zeros and no look counted.
+- test_jack_env_blackout_h PASS 2/2 (E2CM-H's real path); mutants zeros-not-miss and never-dark red. test_jack_env_blackout PASS with a new golden: bins16 blackout stream == HEAD 5994b401. `40ad8774`.
+- Own slip, caught: first ran the tests in the wrong venv (mujoco 3.2.3), so the 12-02 golden looked broken. Under jack-std (3.17.0, the kernel pin) it holds.
+- Not chosen: the sitting still rules (i)/(ii). Under (i), the race draft's diff is the eye alone, so it can be frozen.
+- Served: 3 (the race keeps its memory condition rather than losing it to a mismatched eye), 4 (a dark eye that would have been a fake wall is caught by a test that could fail).
