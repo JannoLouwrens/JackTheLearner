@@ -6339,3 +6339,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Seeds 4103/4104: 2,000 decisions, snapshot, then 4,000 more including one death each. The resumed stream is byte-identical to the unbroken one, and a re-seeded world (sheeprl today) differs. 3.3 MB, < 10 ms. `test_env_snapshot` 3/3 PASS (run through a stand-in harness: no venv here has pytest). The no-rebuild mutant crashes. My first mutant was wrongly built, patched before the world existed, so it read identical; caught and fixed.
 - Open: his memory h and the hook into the resume path. INBOX line for the sitting.
 - Served: 1 (a life that a compute cut does not end) and 4 (a control that must fail does fail).
+
+## 2026-12-21 21:45Z · JACK · J61 tend — seed 3101 overruns its T4 price; the CPU leftover route does not exist
+- J57/J58 DONE, J60 waits on the 12-22 sitting, Next-up 1–2 already written (b979083d). J61 is the only order that moves.
+- 3101 (`jack-ladder-1797876640`) RUNNING on Kaggle at 3h27m against EST 2.95 h; the chain's own CUT is at 4.5 h (≈ 22:43Z). Chain PID 2453530 alive.
+- Read the chain: `next_est` = longest session seen, so a ≥ 3.75 h bill fits only 3 seeds under the 15.0 cap and leaves 2 "for a CPU seat whole" — but that branch only prints and breaks; there is no e4 CPU job or seat-queue row. Kaggle-CPU pair priced 9.12 h (fits 12 h). Written as J61's next step, not built (did not fit this slot with a test + mutant).
+- Served: 4 (a seed left stranded would quietly shrink the 5-seed reproduce rule), 6 (free CPU seats instead of over-cap GPU).
