@@ -29,6 +29,7 @@ the reset moved once already (Aug 12 noon -> Aug 31 5am) and a hardcoded
 """
 from __future__ import annotations
 
+import os
 import re
 import subprocess
 import sys
@@ -70,19 +71,15 @@ def reset_epoch(entry: dict) -> int | None:
     return None
 
 
-def read() -> dict:
-    """Parse `claude -p /usage`. Returns {} on any failure — a meter must never
-    break the thing it measures, and callers must treat missing data as
-    'unknown', never as 'zero'."""
-    try:
-        out = subprocess.run(["claude", "-p", "/usage", "--max-turns", "1"],
-                             capture_output=True, text=True, timeout=TIMEOUT).stdout
-    except Exception:
-        return {}
+LINE = re.compile(r"\s*Current (session|week)\s*(?:\(([^)]+)\))?\s*:\s*(\d+)%\s*used"
+                  r"(?:.*?·\s*resets\s*(.+))?")   # S41: tolerates "· day 3 of 7 ·" before resets
+
+
+def parse(out: str) -> dict:
+    """The meter screen -> {"raw", "session"|"week:<model>": {"pct", "resets"}}."""
     d: dict = {"raw": out.strip()}
     for line in out.splitlines():
-        m = re.match(r"\s*Current (session|week)\s*(?:\(([^)]+)\))?\s*:\s*(\d+)%\s*used"
-                     r"(?:\s*·\s*resets\s*(.+))?", line)
+        m = LINE.match(line)
         if not m:
             continue
         scope, model, pct, resets = m.groups()
@@ -91,10 +88,56 @@ def read() -> dict:
     return d
 
 
+def read() -> dict:
+    """Parse `claude -p /usage`. On failure returns only {"raw": ...} — a meter
+    must never break the thing it measures, and callers must treat missing data
+    as 'unknown', never as 'zero'. The raw text is KEPT (S41: four days dark and
+    nothing recorded what the CLI had said)."""
+    try:
+        r = subprocess.run(["claude", "-p", "/usage", "--max-turns", "1"],
+                           capture_output=True, text=True, timeout=TIMEOUT)
+    except Exception as e:
+        return {"raw": f"CLI did not answer ({type(e).__name__})"}
+    return parse(r.stdout if r.stdout.strip() else r.stderr)
+
+
+def dark_since(ledger: str, hours: float) -> str | None:
+    """S41 (c): if every ledger row since the last readable one is unreadable and
+    the first of them is older than `hours`, return "<first ts>\t<raw>"."""
+    import json
+    first = raw = None
+    try:
+        lines = open(ledger).read().splitlines()
+    except OSError:
+        return None
+    for ln in reversed(lines):
+        try:
+            row = json.loads(ln)
+        except ValueError:
+            continue
+        if row.get("pct") is not None:
+            break
+        first = row.get("ts")
+        raw = raw or row.get("raw")
+    if not first:
+        return None
+    t = datetime.fromisoformat(first)
+    if (datetime.now(timezone.utc) - t).total_seconds() < hours * 3600:
+        return None
+    return f"{first[:16].replace('T', ' ')}Z\t{raw or 'no text recorded'}"
+
+
 def main() -> int:
+    if "--dark-since" in sys.argv:
+        hit = dark_since(os.environ.get("JACK_USAGE_LEDGER", "/data/jack-logs/usage_ledger.jsonl"),
+                         float(sys.argv[sys.argv.index("--dark-since") + 1]))
+        if hit:
+            print(hit)
+        return 0 if hit else 1
     d = read()
-    if not d or len([k for k in d if k != "raw"]) == 0:
-        print("usage unavailable (CLI did not report) — treat as UNKNOWN, not zero")
+    if len([k for k in d if k != "raw"]) == 0:
+        first = next((ln.strip() for ln in d.get("raw", "").splitlines() if ln.strip()), "no output")
+        print(f"usage unavailable — CLI said: {first[:160]}")
         return 2
 
     want_pct = "--pct" in sys.argv

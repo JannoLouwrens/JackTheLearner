@@ -6210,3 +6210,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - The draft was wrong on six settings that would have made our row not theirs: noise is drawn inside every forward and never stored in the replay buffer; the critic's mask covers the action columns; coupled L2 Adam, not AdamW; fixed α 0.2 (paper's own flag still unchecked); 25k random warm-up; SET prunes active weights at total_it%1000==2, regrown weights start at 0.
 - Written as a corrected table + build plan + planted test/mutant design in `e4_learned_eye.md`. Nothing built or run (short slot).
 - Served: 3 (the eye's filter rebuilt from the published design, every difference listed, before it may race), 4 (a known-answer row that copies the record's apparatus, so a miss means our build is broken, not the setup).
+
+## 2026-12-21 09:40Z · SYSTEM · S41 — the four dark days: a lapsed login, now loud
+- Timeline in INBOX: real stop to 12-21 05:00 on the old login. Unreadable 12-19 07:22 → 12-21 06:37. Ended by an owner sign-in at 06:31–06:33 (account-slot + credentials mtimes). The new week started 12-18 20:00.
+- (b): the CLI's screen now reads `9% used · day 3 of 7 · resets …`. The regex silently lost `resets`, so `--week-elapsed` and the ledger's window id went null. Fixed; planted test plus regex mutant.
+- (c): an unreadable read keeps the CLI's first line (`raw` in the ledger, quoted in ABORT). `dark_banner` (ladder_loop.sh) stamps PROGRESS.md once a day after 6 h dark, committed by name. Gates nothing. Mutants: threshold and raw both go red.
+- Machine did not grow: lib_usage.sh history prose cut (−185 +58 lines), net −48 across the scripts.
+- Served: 5, 6 (the loop no longer goes dark for days in silence while free compute waits).

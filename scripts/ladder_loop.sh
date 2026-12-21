@@ -133,7 +133,7 @@ fi
 # proxy. Nothing else is throttled — this is the only limit.
 # UNKNOWN IS NOT ZERO: if usage cannot be read, do NOT run. A meter that fails
 # open is not a limit.
-usage_gate say builder || exit 0
+usage_gate say builder || { dark_banner say; exit 0; }
 # A PACE SKIP DEFERS CLAUDE SPEND — IT MUST NOT DEFER WORK THAT COSTS NONE.
 # A detached run finishing in a gated hour leaves its ledger row and receipts
 # uncommitted; commit ONLY those RUNNER_OUTPUTS paths, never anything else in a

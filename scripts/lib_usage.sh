@@ -1,44 +1,14 @@
-# The 90% stop, and the resume it always promised.
-#
-# Owner's rule (2026-08-09): pause ALL agents at 90% weekly usage until the
-# owner resumes them. The gate was built and worked — it has been logging
-# "STOPPED at 92% ... paused until the owner resumes" hourly. What was never
-# built is the RESUME. The only exit was the weekly reset, so the message was
-# writing a cheque the code could not cash, and on 2026-08-11 the owner said
-# "make it continue / all the agents" and nothing in the system could act on it.
-#
-# So: the 90% limit is UNCHANGED and still the default. An owner resume writes
-# .usage-resumed with a ceiling and an expiry, and that is the only thing that
-# lifts it.
-#
-# THE EXPIRY IS THE WHOLE DESIGN. An override with no end is not a resume, it is
-# a deletion of the limit that nobody remembers making. It expires at the weekly
-# reset, so next week starts back at 90% and the owner has to mean it again.
-# UNKNOWN IS STILL NOT ZERO: unreadable usage aborts whether or not an override
-# exists — an override lifts a KNOWN ceiling, never a blind one.
-#
-# A meter that blinks is not a meter that is broken. `claude -p /usage` spawns a
-# CLI and has failed twice in ~500 reads (2026-08-19T04:07, 2026-08-23T14:07),
-# each costing a whole iteration to "ABORT: usage unreadable". The abort is the
-# right direction and stays; one retry is what separates a blink from an outage.
-#
-# 154th audit B3: the same blink class can also come back PARSEABLE AND WRONG,
-# and a reading at or past the 90% stop pauses every agent on this box — so a
-# reading that would cross the stop is confirmed by a second read before it is
-# allowed to. Two agreeing reads (both >=90) stop exactly as today, so no
-# persistent reading is loosened; a confirm that DISAGREES (second read <90) is
-# a blink caught in the act — the gate acts on the fresh read and the
-# overridden one gets its witness as a "blink" ledger row, because a reading
-# that nearly paused the whole system must not vanish without a record (the B1
-# principle one class over: log the event with no other witness). An unreadable
-# confirm keeps the first read — a readable stop never converts to a proceed or
-# an abort on a failed second read.
-# HONESTY CLAUSE, from the audit that ordered this (154th, B3): this fixes the
-# two-in-500 blink class ONLY. It would have saved none of the 15 slots of
-# 2026-10-19/20 — that false 95% persisted across 15 reads an hour apart, and
-# it would have agreed with itself here too. The persistent-false class is
-# METER-NON-MONOTONE's to report (usage_attribution.py, B2) and the policy
-# half of §A / D46 to decide. Do not report this retry as that fix.
+# The owner's usage stop (95 %, owner 2026-11-11; was 90 % from 2026-08-09).
+# Rules, each paid for once — the history is in git log of this file and in
+# docs/DECISIONS_RESOLVED.md:
+#  - UNKNOWN IS NOT ZERO: an unreadable meter aborts, override or not.
+#  - An owner resume (.usage-resumed: ceiling + expiry) is the only thing that
+#    lifts a KNOWN ceiling, and it expires at the weekly reset.
+#  - One retry separates a blink from an outage (2 failures in ~500 reads, Aug).
+#  - A read at or past 90 is confirmed by a second read; a disagreeing confirm
+#    is a blink, acted on fresh and witnessed by a "blink" ledger row (154th B3).
+#    This does NOT fix a persistent false reading (10-19/20) — that is
+#    usage_attribution.py's METER-NON-MONOTONE to report.
 _usage_pct() {
   local organ="${1:-unknown}" p p2
   p=$(/data/venvs/jackthelearner/bin/python "$REPO/scripts/claude_usage.py" --pct 2>/dev/null)
@@ -59,55 +29,12 @@ _usage_pct() {
   printf '%s' "$p"
 }
 
-# PACING — the second half of the limit, added 2026-08-24 after the audit.
-#
-# THE MEASUREMENT. The 90% stop works and is not in question. What it cannot do
-# is decide WHEN the 90% is spent, and the record says: too early, every week.
-#
-#     week   loop went dark        dark for   Kaggle GPU-h expired unspent
-#     W32    Fri 08-14 15:07          ~4.5 d   8.82 of 30
-#     W33    Fri 08-21 12:07          ~2.7 d  22.11 of 30
-#
-# Both blackouts began on a FRIDAY, and Kaggle's free 30 h expire on the SUNDAY
-# inside them. 30.9 free GPU-hours have died in two weeks with no agent awake to
-# dispatch them — on a project whose owner has ruled free compute only.
-#
-# THE CAUSE IS NOT OVERSPENDING. `week:all models` is a SHARED pool: the owner's
-# interactive sessions draw on the same meter that stops the loop (2026-08-24
-# 10:31 — week:all-models 16%, week:Fable 25%, i.e. the builder's own model is
-# metered separately and the gate reads the total). So the loop is stopped by
-# consumption it does not control, and being the only consumer with a gate, it
-# is the one that starves. At that reading it was 5x ahead of an even pace:
-# 16% spent into 3% of the week.
-#
-# THE FIX IS A LINE, NOT A LOWER CEILING. Allowance rises from PACE_FLOOR at the
-# reset to the unchanged 90% at the end of the week. Ahead of the line, skip the
-# iteration; the next one is an hour away and the budget is still there.
-#
-#   PACE_FLOOR=25 buys the week's opening burst; by Friday the line is ~62%,
-#   Sunday ~81%, and the loop is still awake when the GPU quota expires.
-#
-# THIS NEVER LIFTS THE 90% STOP. It is strictly tighter, it is checked AFTER
-# usage_gate has already said yes, and it cannot return 0 where usage_gate
-# returned 1. An owner resume (.usage-resumed) suspends pacing — an explicit
-# "make it continue" outranks a smoothing heuristic.
-#
-# IT FAILS OPEN, AND THAT IS DELIBERATE. If the week's position is unreadable,
-# pacing steps aside rather than inventing a second limit nobody set. The real
-# limit already refused to run on an unreadable meter one function above.
-# THE STOP IS 95%, AND PACING IS OFF — owner, 2026-11-11, verbatim:
-#   "go for it don't hold anything back anymore go to claude 95% then stop only then"
-#
-# Two things changed that day, both the owner's to change and both his words:
-#  - the hard stop moved from 90% to 95% (USAGE_STOP). It is still a hard stop,
-#    still fails CLOSED on an unreadable meter, still read from the real meter.
-#  - "stop only then": the pace line is switched OFF by default. It was never the
-#    owner's rule — his rule of 2026-08-09 was "no throttling nothing just pause
-#    all agents" at the limit — it was added on 2026-08-24 to spread the budget
-#    across the week, and it skipped 604 hourly slots against 509 at the stop.
-#    The machinery below is intact and one variable away (JACK_PACE=on), because
-#    its trade is real: without it a heavy week ends dark instead of thin.
-# Recorded in docs/DECISIONS_RESOLVED.md, 2026-11-11.
+# PACING — a line from PACE_FLOOR at the reset to the stop at week's end; ahead
+# of it the slot is skipped (added 2026-08-24: W32/W33 went dark from Friday and
+# 30.9 free GPU-h expired unspent). OFF by default since 2026-11-11, owner:
+# "go to claude 95% then stop only then" — JACK_PACE=on restores it. It never
+# lifts the stop, fails OPEN on an unreadable week position, and an owner
+# resume suspends it.
 USAGE_STOP=${JACK_USAGE_STOP:-95}
 PACE_FLOOR=${JACK_PACE_FLOOR:-25}
 PACE_CAP=$USAGE_STOP
@@ -193,56 +120,14 @@ usage_gate() {
   return 1
 }
 
-# THE MODEL FLOOR — D14 option (b), the LOUD REFUSAL, in the (b-effective)
-# reading. Implemented 2026-08-30 by the builder, one day before the armed
-# default fired, on OVERSIGHT.md B1 (51st audit).
-#
-# THE PROBLEM. `usage_gate` and `pace_gate` both read `week:all models`. The
-# builder's own model has a SEPARATE weekly line (`week:Fable`), and nothing
-# read it. So the loop would burn ~3 s on a model that was 100% exhausted, log
-# `LIMITED on fable`, and silently run the whole hour on the Opus fallback.
-#
-# THE READING TAKEN, and it is a deliberate departure from the default's literal
-# words. D14's default says "a pre-flight check ... before run_claude". Read
-# literally that aborts the SLOT whenever the PRIMARY is exhausted. The 51st
-# audit measured what that would have cost on 2026-08-30 alone: 19 of 19
-# iterations aborted, 4 registered verdicts lost (W.1, W.2, PL.00, LG.01), the
-# ladder's 84 -> 91 movement lost — because `week:Fable` read 100% for the whole
-# day and EVERY iteration that shipped science ran on the fallback. So the check
-# is applied to the model that will ACTUALLY RUN, and the slot is refused only
-# when every model in the chain is exhausted.
-#
-# IT IS STILL ONLY A NARROWING, which is the constraint an armed default is
-# under. Against today's behaviour it refuses strictly more (a capped model is
-# never attempted at all) and permits strictly nothing new — running on Opus
-# after `LIMITED on fable` is already permitted and is current behaviour. It
-# moves no threshold, cannot return 0 where `usage_gate` returned 1, and is
-# reverted by reverting one commit.
-#
-# WHAT IT GIVES UP versus the literal reading, said plainly: the shared
-# `all models` pool still gets spent on Opus when Fable is capped. That is real,
-# and it is the cost D14's points 1 and 2 cared about — but the instrument for
-# the shared pool is `usage_gate`'s 90% stop and `pace_gate`'s line, both of
-# which stay at full strength above this one. A per-model floor was never able
-# to govern a pool it cannot see.
-#
-# THE LIMITATION THAT MATTERS, and it must not be discovered later as a
-# surprise: only Fable HAS a per-model weekly line. `claude_usage.py --model
-# Opus --pct` and `--model Sonnet --pct` exit 2 with no output (verified
-# 2026-08-30 20:2x) because those models roll into `all models`. An unreadable
-# line FAILS OPEN here — see below — so with the stock chain `fable opus sonnet`
-# the all-exhausted abort is currently UNREACHABLE. The guard has teeth on
-# exactly one model. That is honest and it is the whole of its effect today.
-#
-# FAILING OPEN IS DELIBERATE AND IS NOT THE `usage_gate` PRECEDENT. `usage_gate`
-# refuses on an unreadable meter because UNKNOWN IS NOT ZERO for the gating pool
-# — nothing else guards it. Here the unreadable case means the model has no
-# separate line at all, so its spend is already inside the pool that `usage_gate`
-# and `pace_gate` DO refuse on. Refusing here on unknown would invent a second
-# stop nobody set and would abort the loop permanently on Opus.
-#
-# Lowering the floor refuses MORE, never less, so an override cannot widen
-# anything; a floor above 100 makes this a no-op, i.e. exactly today's behaviour.
+# THE MODEL FLOOR — D14 option (b), effective reading (fired 2026-08-30): a model
+# whose own weekly line is at/over MODEL_FLOOR is not attempted; the slot is
+# refused only when EVERY model in the chain is capped (the literal reading —
+# refuse whenever the primary is capped — cost 19 aborts and 4 verdicts on
+# 08-30 and is kept selectable in chain_reading). Only Fable has its own line;
+# Opus/Sonnet exit 2 and FAIL OPEN here on purpose — their spend is inside the
+# all-models pool usage_gate already refuses on. Lowering the floor only
+# refuses more.
 MODEL_FLOOR=${JACK_MODEL_FLOOR:-95}
 
 # model_gate <model> [say-fn]  -> 0 = this model may be attempted, 1 = refuse it
@@ -294,61 +179,49 @@ chain_reading() {
   printf '%s\n' "$chain"
 }
 
-# usage_ledger <organ> <phase> [model] — D15's clause (d), default fired
-# 2026-09-06 (builder; DECIDE block in docs/DECISIONS_NEEDED.md, full record in
-# docs/DECISIONS_RESOLVED.md). Every organ appends
-#   {"organ","ts","model","pct","model_pct","phase"}
-# to /data/jack-logs/usage_ledger.jsonl at the start and end of its run, so
-# the next audit reads spend ATTRIBUTION instead of inferring it from
-# co-occurrence — the inference that produced three falsified price models in
-# one week (42nd/44th audits; "do not model the meter").
-#
-# THE MODEL IS A PARAMETER, NOT AN ENV READ (76th audit B1, 2026-09-06 — the
-# instrument shipped six hours earlier reading `${JACK_LOOP_MODEL:-opus}`,
-# which only the builder sets: the three auditor organs fell to `opus`,
-# matched no meter line, and wrote `model_pct: null` permanently, while a
-# builder walked to a fallback recorded its spend against the PRIMARY's
-# line). Each organ passes the model variable it actually runs on, and the
-# builder's end-append passes the WALKED model — the one the chain returned —
-# so the record names what ran, not what was configured. The name itself is
-# in the JSON: a model with no separate meter line (opus, sonnet — they roll
-# into `all models`, verified 2026-08-30) HONESTLY records `model_pct: null`,
-# and the `model` field is what makes that null legible instead of a bug.
-#
-# One CLI read per append, both meters parsed from the same invocation.
-# NEVER BLOCKS THE RUN: an unreadable meter writes null (valid JSON), a failed
-# write is swallowed. Attribution is worth one line, not an abort — the gates
-# above already own refusal. Detectors on this file must treat it as a shared
-# log (lib_credits.sh precedent): match structure, not prose.
-# S14: every refusal/skip line ends with the meter line the ledger row was cut
-# from (pct + its printed reset time), so a later fall in the same window can be
-# read against the evidence the slot was refused on. Call after usage_ledger.
+# usage_ledger <organ> <phase> [model] — D15 (d): every organ appends
+#   {"organ","ts","model","pct","model_pct","resets","phase"[,"raw"]}
+# to /data/jack-logs/usage_ledger.jsonl, one CLI read per row, so attribution is
+# read, not inferred. The model is the one that RAN (a parameter, 76th B1);
+# models with no own line record model_pct null. `resets` comes off the same
+# line as pct, so a pct falling inside one window is provable (154th B1/B2).
+# An unreadable read records the CLI's first line as "raw" (S41). Never blocks.
+# Refusal/skip lines end with the meter line read (S14): call after usage_ledger.
 _meter_said() { printf " — meter read: '%s'" "${USAGE_LAST_METER:-unreadable}"; }
 
 usage_ledger() {
-  local organ="$1" phase="$2" mdl="${3:-${JACK_LOOP_MODEL:-opus}}" out wk pct mpct resets
+  local organ="$1" phase="$2" mdl="${3:-${JACK_LOOP_MODEL:-opus}}" out wk pct mpct resets raw
   out=$(/data/venvs/jackthelearner/bin/python "$REPO/scripts/claude_usage.py" 2>/dev/null)
   wk=$(printf '%s\n' "$out" | grep -im1 'week:all models')
   pct=$(printf '%s\n' "$wk" | grep -oE '[0-9]+%' | head -1 | tr -d '%')
   mpct=$(printf '%s\n' "$out" | grep -im1 "week:${mdl}" | grep -oE '[0-9]+%' | head -1 | tr -d '%')
-  # 154th audit B1: the weekly `resets` string, read off the SAME line `pct`
-  # came from — no extra CLI call. It is the meter's own window id: a weekly
-  # cumulative pct may never FALL while `resets` is unchanged, and recording
-  # the pair from one invocation is what makes that invariant checkable
-  # (usage_attribution.py's METER-NON-MONOTONE reading, 154th audit B2 —
-  # 15 reads over 14 h said 95% inside a window that later read 0%, and
-  # nothing recorded could prove either false). Unreadable -> null, same
-  # contract as pct; quotes/backslashes stripped so the value cannot break
-  # the JSON line.
   resets=$(printf '%s\n' "$wk" | sed -n 's/.*resets //p' | tr -d '"\\')
   USAGE_LAST_METER="$wk"                  # S14: the refusal line quotes this read
-  case "$pct" in ''|*[!0-9]*) pct=null;; esac
+  raw=""                                  # S41: an unreadable read keeps what the CLI said
+  case "$pct" in ''|*[!0-9]*) pct=null
+    raw=$(printf '%s\n' "$out" | head -1 | cut -c1-200 | tr -d '"\\'); USAGE_LAST_METER="$raw";; esac
   case "$mpct" in ''|*[!0-9]*) mpct=null;; esac
   if [ -n "$resets" ]; then resets="\"$resets\""; else resets=null; fi
-  # Path override is FOR TESTS (test_lib_usage.sh): the gates below now call
-  # this on their refusal paths, and a self-test that exercises a refusal must
-  # not append fixture rows to the production ledger.
-  printf '{"organ":"%s","ts":"%s","model":"%s","pct":%s,"model_pct":%s,"resets":%s,"phase":"%s"}\n' \
-    "$organ" "$(date -u -Iseconds)" "$mdl" "$pct" "$mpct" "$resets" "$phase" \
+  # JACK_USAGE_LEDGER is for tests: fixture refusals must not reach production.
+  printf '{"organ":"%s","ts":"%s","model":"%s","pct":%s,"model_pct":%s,"resets":%s,"phase":"%s"%s}\n' \
+    "$organ" "$(date -u -Iseconds)" "$mdl" "$pct" "$mpct" "$resets" "$phase" "${raw:+,\"raw\":\"$raw\"}" \
     >> "${JACK_USAGE_LEDGER:-/data/jack-logs/usage_ledger.jsonl}" 2>/dev/null || true
+}
+
+# dark_banner — S41 (c). The meter read "unreadable" 12-19 07:22 → 12-21 06:37
+# and the only trace was 190 identical refusals in logs nobody reads. When the
+# ledger's unreadable streak passes 6 h, put ONE dated line at the top of
+# docs/PROGRESS.md (the owner's page) and commit it by name, once per UTC day.
+# Gates nothing: the slot still refuses; this only makes the silence loud.
+dark_banner() {
+  local say_fn="${1:-say}" hit since raw today line f="$REPO/docs/PROGRESS.md"
+  hit=$(/data/venvs/jackthelearner/bin/python "$REPO/scripts/claude_usage.py" --dark-since "${JACK_DARK_HOURS:-6}" 2>/dev/null) || return 0
+  since="${hit%%$'\t'*}"; raw="${hit#*$'\t'}"; today=$(date -u +%F)
+  grep -q "^> MACHINE DARK .*(noted $today)" "$f" 2>/dev/null && return 0
+  line="> MACHINE DARK since $since: usage meter unreadable — $raw (noted $today)"
+  { printf '%s\n' "$line"; grep -v '^> MACHINE DARK ' "$f"; } > "$f.tmp" && mv "$f.tmp" "$f" || return 0
+  if (cd "$REPO" && git commit -q -m "machine dark: usage meter unreadable since $since (S41 banner, ladder_loop.sh)" -- docs/PROGRESS.md); then
+    "$say_fn" "DARK BANNER: PROGRESS.md stamped — unreadable since $since"
+    (cd "$REPO" && git push -q 2>/dev/null) || "$say_fn" "DARK BANNER: push failed — next stamp retries"
+  fi
 }

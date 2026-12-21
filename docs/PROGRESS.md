@@ -119,4 +119,4 @@ or decide — five days.
 ## FOR THE OWNER
 
 Nothing needs you today.
-NO-DECISION: if the meter's four dark days turn out to be a lapsed login only you can renew, the worker will say so here with the one command to run; until then there is nothing to answer.
+The dark days (19 Dec 07:22 → 21 Dec 06:37) ended when the server's Claude login was signed in again at 06:31–06:33 today. Only you can do that. If it happens again, the top of this page will say "MACHINE DARK since …" after 6 hours. To fix it, open the server's web terminal and run `claude-account`. Pick a saved account or sign in. (`claude auth login` does the same thing in plain form.)

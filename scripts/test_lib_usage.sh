@@ -340,6 +340,42 @@ case "$(tail -1 "$JACK_USAGE_LEDGER")" in *'"organ":"unknown"'*'"phase":"refused
     ok "a caller passing no organ records as unknown";;
   *) bad "a caller passing no organ records as unknown" "row was [$(tail -1 "$JACK_USAGE_LEDGER")]";; esac
 
+echo "S41 — the meter's raw text, the new screen, the dark banner"
+# The screen the CLI printed on 2026-12-21 (cli 2.1.347). The old regex wanted
+# "used · resets" adjacent, so "· day 3 of 7 ·" silently dropped `resets`.
+got=$(cd "$REAL_REPO" && /data/venvs/jackthelearner/bin/python -c '
+from scripts.claude_usage import parse
+d = parse("You are currently using your subscription\nCurrent week (all models): 9% used · day 3 of 7 · resets Dec 25, 8pm (UTC)\n")
+print(d["week:all models"]["pct"], d["week:all models"]["resets"])')
+chk "the 12-21 screen keeps pct AND its reset" "$got" "9 Dec 25, 8pm (UTC)"
+
+# An unreadable read records what the CLI said, in the ledger and the refusal line.
+run_case "full=usage unavailable — CLI said: Please run /login"
+usage_gate say builder
+case "$(tail -1 "$JACK_USAGE_LEDGER")" in *'"pct":null'*'"raw":"usage unavailable — CLI said: Please run /login"'*)
+    ok "an unreadable row carries the CLI's own words";;
+  *) bad "an unreadable row carries the CLI's own words" "row was [$(tail -1 "$JACK_USAGE_LEDGER")]";; esac
+case "$LOGLINE" in *"ABORT: usage unreadable"*"Please run /login"*) ok "the ABORT line quotes it";;
+  *) bad "the ABORT line quotes it" "log was [$LOGLINE]";; esac
+
+# The banner: a real claude_usage.py over a fixture ledger, a scratch git repo.
+D=$(mktemp -d); mkdir -p "$D/scripts" "$D/docs"; cp "$REAL_REPO/scripts/claude_usage.py" "$D/scripts/"
+printf '# PROGRESS\nbody\n' > "$D/docs/PROGRESS.md"
+git -C "$D" init -q && git -C "$D" add docs && git -C "$D" -c user.email=t@t -c user.name=t commit -qm init
+old=$(date -u -d '-8 hours' -Iseconds); new=$(date -u -d '-1 hours' -Iseconds); now=$(date -u -Iseconds)
+banner() { ( REPO="$D"; JACK_USAGE_LEDGER="$D/l.jsonl"; export JACK_USAGE_LEDGER GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@t GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@t; dark_banner say ); }
+nlines() { grep -c '^> MACHINE DARK ' "$D/docs/PROGRESS.md"; }
+printf '{"ts":"%s","pct":100}\n{"ts":"%s","pct":null,"raw":"Please run /login"}\n{"ts":"%s","pct":null}\n' "$old" "$old" "$now" > "$D/l.jsonl"
+banner; banner
+chk "dark 8 h: exactly one banner line after two slots" "$(nlines)" "1"
+chk "...committed once, by name" "$(git -C "$D" rev-list --count HEAD)" "2"
+case "$(head -1 "$D/docs/PROGRESS.md")" in "> MACHINE DARK since "*"Please run /login (noted $(date -u +%F))") ok "...at the top, with the CLI's words";;
+  *) bad "...at the top, with the CLI's words" "line was [$(head -1 "$D/docs/PROGRESS.md")]";; esac
+printf '{"ts":"%s","pct":null}\n{"ts":"%s","pct":50}\n{"ts":"%s","pct":null}\n' "$old" "$new" "$now" > "$D/l.jsonl"
+git -C "$D" checkout -q -- docs; sed -i '/^> MACHINE DARK /d' "$D/docs/PROGRESS.md"
+banner; chk "dark 1 h after a readable row: no banner" "$(nlines)" "0"
+rm -rf "$D"
+
 echo
 if [ "$FAIL" = 0 ]; then echo "ALL GREEN"; exit 0; fi
 echo "${FAIL} FAILURE(S)"; exit 1
