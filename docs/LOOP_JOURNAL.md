@@ -6223,3 +6223,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Built `experiments/e4_anf_sac.py` from the published code's table: noise appended at sample time, 80 % input masks (actor + each critic incl. action cols), SET prune-smallest-active, coupled L2 Adam, α 0.2, 25k warm-up.
 - Planted test: real-column density 0.44/0.34/0.31 vs mutant 0.03/0.03/0.00 (start 0.2); my pre-run bar of 0.5 was wrong (SET plateaus), re-set to 0.3/0.1 and said so. Smoke on HalfCheetah: masks exact, off-mask 0.
 - Served: 2 (the eye's filter is built from a published design, nothing borrowed), 4 (a test the mutant fails; the missed guess written down, not hidden).
+
+## 2026-12-21 ~10:40Z · JACK · J61 step 2 (half) — the runner, and the box says ANF's mask costs nothing
+- Short slot. Wrote `experiments/e4_anf_run.py`: one life scored the published way (eval every 5k, 5 deterministic episodes on its own env, mean of the last 10 %), timing only the trained steps.
+- Box (jack-std, both arms on one shared core, 3k warm + 2k trained, seed 901): anf 26.6 / dense 27.3 steps per CPU-s. 1M ≈ 10 CPU-h a run; 10 runs ≈ 100 cell-h — near the draft's 90.
+- Not done: the Kaggle CPU + T4 timing kernel (no time to build its body safely). Next slot.
+- Served: 3 (priced on a measurement, not the draft's guess), 4 (the score is the record's own apparatus, so a miss later is our build).
