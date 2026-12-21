@@ -87,6 +87,30 @@ def test_whole_price_bills_evals_and_warmup():
     assert "session_h_for_10_runs_whole" not in r and "slowest_rate" in r
 
 
+def test_read_says_whether_a_life_fits_one_session():
+    """MUTANT guard: part (a)'s chain has no resume, so a life past the 12 h Kaggle cap
+    is cut and scores nothing; a cheap kernel-h total must not hide that. The fit
+    counts the slower arm AND the session's setup."""
+    n_ev = t.T // t.EVAL_EVERY
+
+    def cell(rate, ev_s=4.0, warm_s=60.0):
+        tw = (t.T - t.LEARNING_STARTS) / rate
+        return {"jax_backend": "cpu", "steps_per_wall_s": rate, "trained_wall_s": tw,
+                "eval_wall_s": ev_s * n_ev, "wall_s": warm_s + tw + ev_s * n_ev}
+    # box-like rate: 26.6 steps/s -> ~10.5 h a life: fits under 10.8 h
+    r = t.read({"cells": {"anf": cell(26.6), "dense": cell(27.3)}, "setup_s": 60.0}, "kaggle-cpu")
+    assert 10.0 < r["session_h_one_kernel"] < 10.8 and r["life_fits_session"] is True
+    # 15 % slower anf: ~12.2 h: does NOT fit, though dense alone would (slower arm decides)
+    r = t.read({"cells": {"anf": cell(22.6), "dense": cell(27.3)}, "setup_s": 60.0}, "kaggle-cpu")
+    assert r["life_fits_session"] is False
+    # setup counts: a life at 10.75 h fits alone, not with a 10-min setup
+    rate = 975_000 / ((10.75 * 3600) - 60.0 - 200 * 4.0)
+    r = t.read({"cells": {"anf": cell(rate), "dense": cell(rate)}}, "kaggle-cpu")
+    assert r["life_fits_session"] is True
+    r = t.read({"cells": {"anf": cell(rate), "dense": cell(rate)}, "setup_s": 600.0}, "kaggle-cpu")
+    assert r["life_fits_session"] is False
+
+
 if __name__ == "__main__":  # no pytest in the project venv
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

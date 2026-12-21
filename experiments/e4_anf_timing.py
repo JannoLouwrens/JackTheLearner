@@ -35,6 +35,14 @@ EST_H = {"kaggle-cpu": 0.0, "kaggle-gpu": 0.5}
 SUMMARY = "e4_anf_timing.json"
 OUT = Path("/data/jack-logs/e4")
 REPRODUCE_SEEDS = range(3101, 3106)
+# A Kaggle session is cut at 12 h (experiments/gpu.py) and part (a)'s chain has no
+# resume: a life longer than a session is cut and scores NOTHING, however cheap the
+# kernel-h total looks. The box's own rate (26.6 trained steps a CPU-s, anf) puts a
+# whole life at ~10.5 h, inside the cap by only ~12 %, so the read must say whether a
+# life FITS before the 10 runs are seated. 0.9: one-tenth slack for session-to-session
+# rate spread (written before the CPU number is home).
+SESSION_CAP_H = 12.0
+SESSION_SLACK = 0.9
 
 _BODY = r"""
 import subprocess as _s, sys as _y, time as _t
@@ -172,6 +180,10 @@ def read(r: dict, venue: str) -> dict:
             h_whole = {a: s / 3600 for a, s in whole.items()}
             out["hours_a_run_whole"] = h_whole
             out["session_h_for_10_runs_whole"] = max(h_whole.values()) * 10 / len(ARMS)
+            # a session holds both lives at once: it lasts setup + the slower whole life
+            sess = max(h_whole.values()) + (r.get("setup_s") or 0.0) / 3600
+            out["session_h_one_kernel"] = sess
+            out["life_fits_session"] = sess <= SESSION_CAP_H * SESSION_SLACK
     return out
 
 
