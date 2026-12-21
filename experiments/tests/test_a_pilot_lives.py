@@ -117,3 +117,52 @@ if __name__ == "__main__":       # no pytest in jack-std: python -m experiments.
             else:
                 f()
             print("PASS", k)
+
+
+def _segment(tmp, span, steps, offset=None):
+    """One process of a life: a fresh LifeLog (sheeprl's resume = a new process, h=0, reset)."""
+    if offset:
+        W.write_resume_offset(str(tmp), **offset)
+    e = W.LifeLog(_Fake(span), str(tmp))
+    e.reset(seed=4101)
+    for _ in range(steps):
+        _, _, te, _, _ = e.step(np.zeros(2))
+        if te:
+            e.reset()
+    e.close()
+
+
+def test_two_segment_life_reads_segment_two_as_late(tmp_path):
+    # J60 (c), 12-21. Planted: 4 envs, a 1M life cut at 500k = env step 125,000; lives of 25k env
+    # steps, _Fake eats every 10 steps (2,500 a life). Late window 750k–1M total = env 187,500–250,000: only segment 2's lives can be in it.
+    _segment(tmp_path, 25_000, 125_000)                                   # segment 0
+    _segment(tmp_path, 25_000, 125_000, {"ckpt_step": 500_000, "segment": 1})
+    lives = [json.loads(x) for f in os.listdir(tmp_path) if f.startswith("lives_")
+             for x in open(tmp_path / f)]
+    starts = sorted(l["start"] for l in lives if l["cause"] != "unfinished")
+    assert starts == [0, 25_000, 50_000, 75_000, 100_000, 125_000, 150_000, 175_000, 200_000, 225_000]
+    assert {l.get("segment", 0) for l in lives if l["start"] >= 125_000} == {1}
+    # the reader's own `train` rule drops main-process lives; mark them as workers' for this read
+    for f in os.listdir(tmp_path):
+        if f.startswith("lives_"):
+            rows = [dict(json.loads(x), train=True) for x in open(tmp_path / f)]
+            open(tmp_path / f, "w").write("".join(json.dumps(r) + "\n" for r in rows))
+    r = W.read_lives(str(tmp_path), window=(750_000, 1_000_000))
+    assert r["late_lives"] == 2 and r["late_meals_a_life"] == 2_500
+
+
+def test_two_segment_mutant_without_offset_misreads(tmp_path):
+    # The bug as it stood: no offset → segment 2 restarts at 0 and its lives land in the EARLY half;
+    # the late window is empty. This must stay true, or the test above proves nothing.
+    _segment(tmp_path, 25_000, 125_000)
+    _segment(tmp_path, 25_000, 125_000)
+    for f in os.listdir(tmp_path):
+        rows = [dict(json.loads(x), train=True) for x in open(tmp_path / f)]
+        open(tmp_path / f, "w").write("".join(json.dumps(r) + "\n" for r in rows))
+    assert W.read_lives(str(tmp_path), window=(750_000, 1_000_000))["late_lives"] == 0
+
+
+def test_resume_offset_refuses_a_non_boundary(tmp_path):
+    _refuses(lambda: W.write_resume_offset(str(tmp_path), 500_001, 1))
+    _refuses(lambda: W.write_resume_offset(str(tmp_path), 500_000, 0))
+    assert W.write_resume_offset(str(tmp_path), 500_000, 1)["env_step"] == 125_000

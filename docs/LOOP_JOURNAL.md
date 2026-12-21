@@ -6319,3 +6319,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Found ours too: the lives recorder's counter restarts at 0 in the resumed process, and `read_lives` picks late lives by it → segment 2's late lives would count as early, silently. The 300k pilot and A-H2 are one session: unaffected.
 - Written into `stage2_race_h.md` part (c) as owed before any A life passes one segment (offset + planted 2-segment test + mutant). Not built: no A 1M arm is ruled.
 - Served: 4 (a misread that could have made a 1M A life look like it never ate late, caught before any GPU-h is spent on it), 3.
+
+## 2026-12-21 20:55Z · JACK · J60 part (c) — the segment-cut misread FIXED (J61 flying, J52 tend)
+- J57/J58 done, J61's seed 3101 still on T4 (lands ≈ 21:10Z), J52 waiting: took the fix the 20:35 slot found and left owed.
+- `in_world.write_resume_offset` + LifeLog reads it: a resumed segment's lives start at the checkpoint's env step, tagged `segment`. `stage2_launch.segment_job` writes it before every resumed segment.
+- Planted 2-segment life (4 envs, cut at 500k of 1M): segment 2's lives read in the 750k–1M late window (2 lives, 2,500 meals each). The no-offset case kept as a test that must read 0 late; the wrapper mutant turns the planted test FAIL. 9/9 PASS in `test_a_pilot_lives`.
+- Not fixed (sheeprl's, not ours): a cut still re-births him in the seed's first world with h=0 — the sitting must name it as a deviation or price an unbroken life.
+- Served: 4 (a test that could fail, and does under the mutant: a 1M A life can no longer look as if it never ate late).

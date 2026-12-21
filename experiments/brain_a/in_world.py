@@ -179,6 +179,15 @@ def _life_log_cls():
             _os.makedirs(path, exist_ok=True)
             self._f = _os.path.join(path, f"lives_{_os.getpid()}_{id(self)}.jsonl")
             self._t, self._start, self._seed, self._meals = 0, 0, None, 0
+            # J60 (c), 12-21: a resumed segment's process starts counting at 0, so without this a
+            # 2-segment life's segment-2 lives would read as EARLY (read_lives' window). The launcher
+            # writes the checkpoint's env-local step here before the resumed run (write_resume_offset).
+            self._segment = 0
+            off = _os.path.join(path, RESUME_OFFSET)
+            if _os.path.isfile(off):
+                o = _json.load(open(off))
+                self._t = self._start = int(o["env_step"])
+                self._segment = int(o["segment"])
 
         def _write(self, rec):
             import multiprocessing as _mp
@@ -187,7 +196,9 @@ def _life_log_cls():
             # written after the workers closed) — marked, so the reader never counts it.
             train = _mp.current_process().name != "MainProcess"
             with open(self._f, "a") as f:
-                f.write(_json.dumps(dict(rec, seed=self._seed, train=train)) + "\n")
+                f.write(_json.dumps(dict(rec, seed=self._seed, train=train,
+                                         **({"segment": self._segment} if self._segment else {})))
+                        + "\n")
 
         def reset(self, *, seed=None, options=None):
             if seed is not None:
@@ -218,6 +229,22 @@ def _life_log_cls():
 
 def LifeLog(env, path):
     return _life_log_cls()(env, path)
+
+
+RESUME_OFFSET = "resume_offset.json"
+
+
+def write_resume_offset(path: str, ckpt_step: int, segment: int, n_envs: int = NUM_ENVS) -> dict:
+    """Before a resumed segment runs: tell its LifeLogs where the life's clock stands. sheeprl's
+    `policy_step` (the checkpoint's step) = decisions summed over n_envs lockstep envs, so each env's
+    local step is ckpt_step / n_envs. Refuses a step that does not divide (a cut that is not a boundary)."""
+    if segment < 1 or ckpt_step <= 0 or ckpt_step % n_envs:
+        raise ValueError(f"resume offset: segment {segment}, ckpt_step {ckpt_step}, n_envs {n_envs}")
+    _os.makedirs(path, exist_ok=True)
+    rec = {"env_step": ckpt_step // n_envs, "ckpt_step": int(ckpt_step), "segment": int(segment),
+           "n_envs": int(n_envs)}
+    _json.dump(rec, open(_os.path.join(path, RESUME_OFFSET), "w"))
+    return rec
 
 
 PILOT_LATE = (150_000, 300_000)   # a_pilot_s2.md read 1: lives starting >= 150k, ending <= 300k

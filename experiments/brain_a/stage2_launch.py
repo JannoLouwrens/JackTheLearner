@@ -211,6 +211,9 @@ def segment_job(work: str, seed: int, segment: int, eye: str, resume_from: str |
         run_kw.pop("input_root", None)
         segment_overrides(seed, segment, eye, resume_from, seg_t, total)   # refuses before any run
         name = life_name(seed)
+        if segment:   # J60 (c): the resumed process's life clock starts at the checkpoint, not 0
+            rec["resume_offset"] = in_world.write_resume_offset(
+                os.path.join(work, "lives_" + name), segment * seg_t, segment)
         r = run_fn(work, total=(segment + 1) * seg_t, seed=seed, ckpt_every=seg_t, buffer_size=total,
                    resume_from=resume_from if segment else None, name=name, preset="a2off", world=eye,
                    life_log=os.path.join(work, "lives_" + name), **run_kw)
