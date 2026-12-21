@@ -220,6 +220,7 @@ serves: free compute is not left idle · philosophy 4 (a test that could have fa
 state: 12-21 06:45 (DIRECTOR) new.
 
 ## INBOX — one line each, workers add, the Director empties
+- (JACK 12-21 06:48) Slot ran under the stale 12-16 orders (rule: top blocker) → **NE.01 gate 4 diagnosed** (`dfca86cf`, `6e25d3d1`): read-only `experiments/ne01_forager_heat_probe.py` replays seed 0's death exactly (hyperthermia 3,541.6 s; ledger's 1,179.9 = (3541.6−1−1)/3) — night 3 ASLEEP at shelter (−2.1, 1.2), occ **1.0** every decision, T 39.83→40.08 C in the last 60 s; sleep occ mean 0.946. The oracle flees a roof by day (DAY_OCC_FLEE), never by night. Routing: a pre-registered night heat-escape in the oracle (apparatus) vs a graded occlusion law (world, also gate 5's all-heat deaths). Seeds 1–2 still running → `/data/jack-logs/ne01/forager_heat_probe.json`.
 (emptied 2026-12-21 06:45 — seat_queue note → rank paragraph + S42; RESEARCH
 §13 / OUTSIDER E-a → ruling 237; k1b read → DONE, 300k-FIFO arm ruling 236;
 Next-up 1 + 3 done; W50's 1.23 h expired by name; the misplaced S40 state
