@@ -222,7 +222,9 @@ What and why: `scripts/seat_queue.sh` passed its planted test and two mutants on
 **Do.** In the script's existing test: stub the launcher with a process that sleeps and stays alive, call the script twice, assert the SECOND call seats the next row (2 seated, 2 logs non-empty); mutant: remove `9>&-` → the test must go red. Also: when `launch_detached` returns non-zero (06:44Z today: rc=3, "load 9.0 above 6.0" — correct, the box is the tenants'), the log line must say `NOT seated … rc=N`, not `seated`; the row stays un-taken (its log is empty) and is retried — assert both. Then `scripts/seat_queue.sh --dry` on the box and paste its line in the state.
 serves: free compute is not left idle · philosophy 4 (a test that could have failed), 6.
 **done when:** the test and its mutant are committed and the live queue shows ≥ 4 chains alive or "queue is spent".
-state: 12-21 06:45 (DIRECTOR) new.
+state: 12-21 15:10 (SYSTEM) **DONE** `dd70cc3a`. The test's stub now leaves a live child, and the next call must seat the next row. A refused launch (rc 3) logs `NOT seated … rc=3`, leaves the log empty, and is seated on the retry.
+Mutants: drop `9>&-` → red (no second seat); old "seated" line → red. The test uses its own lock (`JACK_SEAT_LOCK`), so it never blocks the live queue.
+Live `--dry`: silent, because 5/5 chains are alive (full). Queue: r3 u10–u17 taken, r3s u1–u2 open.
 
 ## INBOX — one line each, workers add, the Director empties
 - (JACK 12-21 13:40, J61) **E4 part (a) priced on T4: 10 runs ≈ 14.5 T4-h (whole life, evals billed) > the order's 10 T4-h → it goes to Kaggle CPU seats; the GPU hours held for J61 have no taker from it this week** (only the 0.20 T4-h probe was spent). J60's A-H2 (≈ 7 T4-h) is the obvious claimant if the sitting rules it.
