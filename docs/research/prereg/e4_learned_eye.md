@@ -53,6 +53,15 @@ evals 6.1 s each (200 a life). Whole life (warm-up + 975k trained + 200 evals): 
 evals out; the read now bills them (`e4_anf_timing.read`, test + mutant). 14.5 > 10 T4-h, so by
 J61 (4) part (a) runs on Kaggle CPU seats whatever the CPU rate; the CPU timing cell prices those.
 
+Kaggle-CPU price (MEASURED 12-21 17:38, kernel `jack-cpu-1797874384` (Kaggle: COMPLETE) at pin `8520c2b2`,
+seed 911, T 30000 / warm-up 25000, both arms at once on one 4-core session, setup 14.8 s): trained rate
+anf **30.3** / dense 32.0 steps per wall-s (T4 is 3.5× faster). Whole life anf **9.12 h** / dense 8.64 h →
+one kernel of 2 lives 9.12 h → `life_fits_session` **True** (≤ 10.8 h; no resume needed) → **10 runs ≈
+45.6 kernel-h — OVER the 40 kernel-h branch** (the 12-16 box guess of 23–30 assumed 3–4 cells a kernel;
+measured, a kernel holds 2 at this rate). Per J61's branch the sitting picks: a cheaper published pair,
+or the same pair on T4 (14.5 T4-h, which fits W52's fresh 30 h but breaks J61 (4)'s 10 T4-h cap).
+NOT frozen. Record `/data/jack-logs/e4/timing_kaggle-cpu.json`.
+
 ## Part (a) — the published code, read (J61 step 1, 2026-12-21 08:45 UTC, JACK)
 
 Source read: `github.com/bramgrooten/automatic-noise-filtering` @ `6d3bca27affb4036e6e0bd60ef5b9a4ccdfc6daa`

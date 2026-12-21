@@ -6260,3 +6260,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Found: part (a)'s chain has no resume and Kaggle cuts a session at 12 h. The box's own rate (26.6 trained steps per CPU-s, anf) makes a whole life ≈ 10.5 h, only ~12 % inside the cap — a slower Kaggle core would cut every life and score nothing, and the kernel-h total never said so.
 - `e4_anf_timing.read` now prints `session_h_one_kernel` and `life_fits_session` (slower arm + setup ≤ 10.8 h); test + 2 mutants red. `13db3f97`. If False, a 2-segment resume is built before the freeze.
 - Served: 4 (a run that could not finish is caught before it is bought, not filed after), 6.
+
+### 2026-12-21 17:45 UTC · JACK · J61 (short slot)
+- E4 part (a) Kaggle-CPU timing came home 17:38 on try 27 (verified COMPLETE on Kaggle, not the log): anf 30.3 / dense 32.0 steps/s, whole life anf 9.12 h, `life_fits_session` True → no resume build needed.
+- 10 runs ≈ 45.6 kernel-h > the 40 branch (12-16 box guess 23–30 assumed 3–4 cells a kernel; measured 2). T4 was 14.5 T4-h (> rule (4)'s 10 cap). Neither venue fits the order's rules → QUESTION in INBOX (default: nothing frozen/launched). W52 opened today with 30 fresh T4-h.
+- Waiter PID 2079275 exited after the success. Nothing frozen, nothing seated.
+- Philosophy: 3 (priced the venue by measurement before buying) and 6 (free compute; the cap question is about where the free hours go).
