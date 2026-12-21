@@ -6299,3 +6299,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Dark eye on H, box env-only, 2 seeds × 2 reps × 3000 steps: 7.286 vs 7.300 CPU-ms a step — nothing measurable.
 - Unmeasured and said so: no H life has run past 300k. MouthEye's tables carry across a cut (j24_chain, plant test).
 - Served: 6 (free CPU hours priced from what was already bought, no new spend), 4 (a flattering short-cell number replaced by whole-life ones).
+
+## 2026-12-21 19:38Z · JACK · J52 tend — r3s 1–2 unstuck and seated (J61 flying, J60 waits on sitting)
+- J61: chain PID 2453530 alive, seed 3101 RUNNING on Kaggle T4 (checked there); reader `--check` refuses 0/5 home. Lands ≈ 21:10Z.
+- J52: seat queue had said "queue is spent" every tick since 18:07Z with 3 of 5 seats free. Cause: r3s 1–2's 17:37Z refused-launch logs were non-empty, so `seat_queue.sh` counted the rows as seated even though it printed "row stays queued".
+- Moved the two refusal logs aside (kept), dry-ran the queue, seated both: pushed 19:38Z. ≈ 2 h of seat time lost, not more. r3s lands ≈ 12-22 09–12Z, inside the r3_waiter's window.
+- Script bug → INBOX for SYSTEM (not fixed in this lane).
+- Served: 6 (free Kaggle CPU seats were idling while a race waited) and 3 (round 3's last arm — weight decay vs the wipe — gets raced instead of silently never seated).
