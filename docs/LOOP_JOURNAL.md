@@ -6266,3 +6266,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - 10 runs ≈ 45.6 kernel-h > the 40 branch (12-16 box guess 23–30 assumed 3–4 cells a kernel; measured 2). T4 was 14.5 T4-h (> rule (4)'s 10 cap). Neither venue fits the order's rules → QUESTION in INBOX (default: nothing frozen/launched). W52 opened today with 30 fresh T4-h.
 - Waiter PID 2079275 exited after the success. Nothing frozen, nothing seated.
 - Philosophy: 3 (priced the venue by measurement before buying) and 6 (free compute; the cap question is about where the free hours go).
+
+## 2026-12-21 18:15Z · JACK · J61 steps 3–4 — E4's known-answer row frozen at T4 and flying
+- Meters landed first (ruling 167). Ruling 239 applied: STATUS-A FROZEN `88fc1a39` (pair, seeds 3101–3105, band, ≥4-of-5 rule unchanged; venue T4; row cap 15.0 T4-h; a life cut at 4.5 h scores nothing).
+- Built `experiments/e4_anf_chain.py`: one T4 session a seed, both arms at once through the SAME harness the price was measured on (`e4_anf_timing.render`, evals kept). Test 6 PASS; mutants red (no row cap → all 5 submitted at 3.1 h sessions; a cut life counted whole). Dirt refusals from other lanes wait, not fail.
+- Dry-printed all 5 at the pin; quota 22.96 T4-h left → ≈ 8 stay for A-H2. Launched detached; seed 3101 RUNNING on Kaggle 18:13Z (checked on Kaggle, not the log).
+- Served: 4 (the reproduce row runs exactly as frozen, cap and cut rule written before any score), 3/2 (his own learned eye must first reproduce a published number), 6 (free T4 hours spent before they expire).
