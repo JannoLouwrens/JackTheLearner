@@ -6332,3 +6332,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Fix: on a failed launch whose log has no "successfully pushed", the log goes to `OUT.refused` and the row is really retried; a pushed-then-died log is held (Kaggle may hold the session) and the line says so.
 - Planted test: die-unpushed → retried; die-after-push → held (control). Two mutants (no move; move regardless) → red. Live `--dry`: 3/5 alive, queue spent.
 - Served: 6 (a free seat no longer idles behind a refusal, with no model call), 4.
+
+## 2026-12-21 21:31Z · JACK · J60 part (c) — the world side of the segment-cut re-birth is fixable (J61 flying, J52 tend)
+- J61: seed 3101 still RUNNING on Kaggle T4 at 21:22Z (past the 2.95 h estimate, inside the 12 h cap); chain PID alive. J52: r3_waiter alive. So took the item the 20:55 slot left open.
+- Plain pickle cannot take the world (modules, the C twins). `env_snapshot_probe`: cloudpickle with modules by name and the four C twins rebuilt on load. This works because `_native_decide` writes all of the C-held state back to Python at the end of every decision.
+- Seeds 4103/4104: 2,000 decisions, snapshot, then 4,000 more including one death each. The resumed stream is byte-identical to the unbroken one, and a re-seeded world (sheeprl today) differs. 3.3 MB, < 10 ms. `test_env_snapshot` 3/3 PASS (run through a stand-in harness: no venv here has pytest). The no-rebuild mutant crashes. My first mutant was wrongly built, patched before the world existed, so it read identical; caught and fixed.
+- Open: his memory h and the hook into the resume path. INBOX line for the sitting.
+- Served: 1 (a life that a compute cut does not end) and 4 (a control that must fail does fail).

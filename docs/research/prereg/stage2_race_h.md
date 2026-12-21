@@ -108,7 +108,13 @@ lives by that `start`, so segment 2's lives would be counted from 0 — late liv
 The 300k pilot and A-H2 (one session each) are untouched. **Owed before any A life runs past one segment:**
 the recorder offset by the checkpoint's `policy_step`, a planted two-segment test whose late window must
 come out the same as the single-run one (and a mutant without the offset that must fail), and the forced
-re-birth written as a named deviation. None of this is built.
+re-birth written as a named deviation. Offset + planted test + mutant BUILT `aa70197f` (12-21 20:55Z).
+**The world half of the re-birth is fixable (12-21 21:31Z, measured):** `experiments/brain_a/env_snapshot_probe.py`
+snapshots A's E2CM-H world between decisions (cloudpickle; modules by name; the four C twins rebuilt on load —
+`_native_decide` writes all C-held state back to Python each decision). Seeds 4103/4104, 2,000 decisions then
+4,000 more including one death each: the resumed stream is byte-identical to the unbroken one; a re-seeded
+world (what sheeprl does) differs. ≈ 3.3 MB / < 10 ms a snapshot. Mutant (no C-twin rebuild) crashes. NOT built:
+the brain half (h, the player's recurrent state) and wiring snapshot/restore into the resume path.
 21 seeds × 11.8 ≈ 248 T4-h ≈ **8.3 Kaggle weeks** of GPU for A's arm alone (ruling 187's n 21). With
 Welch t at a cut n (ruling 187), 10 seeds ≈ 118 T4-h ≈ 4 weeks.
 
