@@ -60,6 +60,9 @@ fi
 [ -n "$DRY" ] && { say "DRY: would seat $VAR u$SEED -> $OUT ($alive/$SEATS alive)"; exit 0; }
 JACK_REPO="$WT" JACK_WATCHER=cpu JACK_NO_FAILOVER=1 "$LAUNCH" "$OUT" \
   nice -n 19 /data/venvs/jack-std/bin/python -m experiments.j24_launch chain --variant "$VAR" --seeds "$SEED" --pin "$PIN" 9>&-
-rc=$?   # non-zero (e.g. 3: the CPU day budget refused, load high) leaves OUT empty -> retried next call
-[ $rc = 0 ] && say "seated $VAR u$SEED ($alive/$SEATS were alive): launch_detached rc=0 -> $OUT" \
-  || say "NOT seated $VAR u$SEED: launch_detached rc=$rc -> $OUT (row stays queued)"
+rc=$?   # non-zero: 3 = refused before launch (OUT empty); 1 = the chain died in 15 s (OUT written)
+[ $rc = 0 ] && { say "seated $VAR u$SEED ($alive/$SEATS were alive): launch_detached rc=0 -> $OUT"; exit 0; }
+# A chain that died before Kaggle took a kernel ("Maximum batch CPU session count", 12-21 17:37: r3s 1-2
+# sat 2 h with 3 seats free) holds no session: move its log aside so the row really stays queued.
+[ -s "$OUT" ] && ! grep -q 'successfully pushed' "$OUT" && mv -f "$OUT" "$OUT.refused"
+say "NOT seated $VAR u$SEED: launch_detached rc=$rc -> $OUT$([ -s "$OUT" ] && echo ' (a kernel was pushed: row held)' || echo ' (row stays queued)')"

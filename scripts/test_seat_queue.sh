@@ -5,7 +5,8 @@
 # worktree is refused. launch_detached is stubbed by a launcher that leaves a live
 # child (as setsid does): the NEXT call must still seat the next row — red if the
 # child inherits the lock fd (12-17..12-21, mutant: drop `9>&-`). A launcher that
-# refuses (rc 3, empty log) must log "NOT seated … rc=3" and the row is retried.
+# refuses (rc 3, empty log) must log "NOT seated … rc=3" and the row is retried; one that dies
+# in 15 s before Kaggle took a kernel (rc 1, log written) is moved aside and retried too.
 # The live chain count is real, so SEATS is set relative to it. SQ_SCRIPT: mutants.
 set -u
 T=$(mktemp -d /data/tmp/sqtest.XXXX)
@@ -38,6 +39,13 @@ echo "$out" | grep -q "NOT seated r3 u5: launch_detached rc=3" && ! echo "$out" 
   && [ ! -s "$T/logs/u5.log" ] || { echo "FAIL refused launch: '$out'"; fail=1; }
 out=$(run $((LIVE+3))); echo "$out" | grep -q "seated r3 u5" && [ -s "$T/logs/u5.log" ] \
   || { echo "FAIL refused row not retried: '$out'"; fail=1; }
+printf '#!/bin/sh\necho "Kernel push error: Maximum batch CPU session count of 5 reached." > "$1"; exit 1\n' > "$T/die"
+printf '#!/bin/sh\necho "Kernel version 1 successfully pushed." > "$1"; exit 1\n' > "$T/die_pushed"; chmod +x "$T/die" "$T/die_pushed"
+echo "$T/logs/u6.log|$T/wt|$PIN|r3|6" >> "$T/q"   # died in 15 s, no kernel: log aside, row retried
+out=$(L=$T/die run $((LIVE+4))); echo "$out" | grep -q "NOT seated r3 u6: .*rc=1 .*row stays queued" \
+  && [ ! -e "$T/logs/u6.log" ] && [ -s "$T/logs/u6.log.refused" ] || { echo "FAIL died-unpushed row stranded: '$out'"; fail=1; }
+out=$(L=$T/die_pushed run $((LIVE+4))); echo "$out" | grep -q "row held" && [ -s "$T/logs/u6.log" ] \
+  || { echo "FAIL pushed-then-died row not held: '$out'"; fail=1; }   # control: Kaggle may hold that session
 out=$(run $((LIVE+1))); echo "$out" | grep -q "queue is spent" || { echo "FAIL spent: $out"; fail=1; }
 echo "$T/logs/u3.log|$T/wt|$(git -C "$M" rev-parse HEAD~1)|r3|3" >> "$T/q"
 out=$(run $((LIVE+1))); echo "$out" | grep -q "REFUSED: wt $T/wt not at pin" && [ ! -e "$T/logs/u3.log" ] \
