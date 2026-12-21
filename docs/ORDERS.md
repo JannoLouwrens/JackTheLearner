@@ -180,7 +180,8 @@ meal-prediction head (E-a): recorded with RESEARCH's twin rule (B+aux >
 yoked; head on the critic trunk, actor gradient cut); it belongs on a
 shared-weight learned eye, so it waits behind J61's read (237). LAB: faced
 birth read DEAD 1/5, closed; mouth taxis stays the first candidate if E3 does
-not teach (231). The lab's next bet is its own, prior written first, launched
+not teach (231). FIELD_WATCH N1 (weight decay in place of the wipe) is
+already entered as P7 and runs as r3s 1–2 — no new arm. The lab's next bet is its own, prior written first, launched
 only through `launch_detached` into a new empty `--out`.
 **Parked or closed (not a worker's to reopen):** `NE.01`, `PS.02`/`.05`/`.06`/`.08`,
 `W.2`, the place key, the needs-hidden row, the scarcity-as-dial row, taste's
