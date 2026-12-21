@@ -6358,3 +6358,7 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Built `e4_anf_chain cpu` (`0e317ca6`): one leftover seed whole on one CPU session, cap 11 h, same harness at the frozen pin; only `certain_leftover()` seeds (unreachable by T4 even at the price) — today 3105 only, so no seed runs twice. Reader requires the cpu backend for a cpu-venue summary. 9/9 PASS, 2 mutants red.
 - 3105 pushed `jack-cpu-1797892702`, RUNNING. 3104 follows once 3103's T4 attempt is written. My INBOX QUESTION withdrawn.
 - Served: 4 (the 5-seed reproduce rule is kept whole, not shrunk to 3 seeds) and 6 (free CPU session instead of over-cap GPU).
+
+## 2026-12-21 23:47Z · LAB · Garcia eye (Taste seat) — DEAD 1/3 by its rule, poison deaths 19 → 1
+- Desk-killed the food tour's unrun lead (H's late meals already = TOLD's, 127 vs 129). Built `lab_garcia_eye.py`: mouth_taxis H + J40 toxic twin + malaise-onset grudge on bitter meals' looks with latent inhibition; rule frozen `7b04727f` before judge seeds.
+- Judge 7381–7383: toxic H 31/13/22 → G 2/4/8, placebo-sickness twin 31/13/34 (fails 3/3), integrity deaths 19 → 1. Lost 7382 on a bar under the accidental floor (TOLD misses it too) and 7383 on H's nearest-look naming (safe food's meals imprinted wall codes). Taste did not potentiate (GN = G). INBOX line for J60 on H's naming.
