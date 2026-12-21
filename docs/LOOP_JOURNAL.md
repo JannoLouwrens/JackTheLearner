@@ -6234,3 +6234,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - The hand walks the newborn into BOTH floor foods (faced birth's unrun reason), then the mouth-taxis reflex; `experiments/lab_food_tour.py`, rule frozen `0fdfa499` before judge seeds 7371–7375.
 - D3 (3rd own meal) TOUR beat BORN by half on 2/5; the erased-name twin did not fail and ate most (88.2 vs 72.4 vs 70.2). Own meals land every ~251 decisions: regrowth sets the pace. Lift is a share, so two hand names halve each.
 - The hand-staging line for this reflex is closed (0 of 3). Served: 3 (a curriculum raced, not assumed), 4 (the twin was let speak).
+
+## 2026-12-21 13:15Z · JACK · J61 step 2 — the timing kernels for E4's known-answer row, out on Kaggle
+- Meters landed first. Built `experiments/e4_anf_timing.py`: one kernel runs anf + dense (seed 911, 25k warm-up + 5k trained) side by side; a T4 venue via j24's ruling-217 splice. The read prices the 10 runs only when every arm is whole and on-venue; planted test + mutant (pricing from the faster arm alone) goes red.
+- T4 probe pushed `jack-ladder-1797858614` (queued), watcher armed. The CPU kernel was refused (5 of 5 Kaggle CPU sessions busy, which is good); a retry waiter is armed every 10 min for 12 h.
+- Closed the last open setting before the freeze: the paper's hyper-parameter table says α 0.2 fixed, auto-tuning off. Ours matches.
+- Served: 3 (the eye's filter is priced by measurement on each venue before it is raced), 6 (free Kaggle hours, not this box).

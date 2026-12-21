@@ -30,7 +30,7 @@ ours, and is written as ours).
 
 | setting | published (2302.06548 §3–4, App. hyper) | ours | why |
 |---|---|---|---|
-| env | HalfCheetah-v3 (mujoco-py) | HalfCheetah-v4 (mujoco 3.2.3) | v3 needs mujoco-py, not installable here; same model XML, v4's obs identical (17) |
+| env | HalfCheetah-v3 (mujoco-py) | HalfCheetah-v4 (mujoco 3.2.3; the kernels pin 3.17.0, `pilot_b.KERNEL_PINS`) | v3 needs mujoco-py, not installable here; same model XML, v4's obs identical (17) |
 | learner | SAC [256,256] ReLU | sbx 0.28.0 SAC [256,256] ReLU, NO LayerNorm | sbx is our B; LN off to match theirs |
 | optimiser | Adam lr 1e-3, wd 2e-4 (all arms) | same (optax adamw 2e-4) | as published |
 | batch / buffer | 100 / 1e6 | same | — |
@@ -61,7 +61,7 @@ table above is history):
 | where the noise lives | `add_fake_features` INSIDE every forward of actor, critic and critic-target (`core_anf_sac.py:80,151,236`; dense `core_sac.py:65,117,183`): fresh N(0,1) per forward, the replay buffer holds only the 17 real dims | env wrapper, noise stored in the buffer | append fresh noise at train-time sampling (obs and next_obs drawn independently) and at action selection — NOT in the buffer. Our difference: actor and critic losses in one update share one noise draw for `obs` (theirs draw per forward); stated as ours |
 | critic input layer | 850 + 6 action columns = 856, 80 % sparse over ALL of them (action columns can be pruned too) | "first Dense kernel" | mask the critic's concat(obs, act) kernel, 856 × 256 |
 | optimiser | torch `Adam(lr 1e-3, weight_decay 2e-4)` = L2 added to the gradient (coupled) | optax adamw (decoupled) | `optax.chain(add_decayed_weights(2e-4), adam(1e-3))`, both arms |
-| entropy | fixed α = `--temperature` 0.2; `--automatic_entropy_tuning` OFF by default and not set in the README command | sbx default `auto` | `ent_coef=0.2`; whether the PAPER's tab:non-zero rows set the flag is NOT in the code → check the paper's hyper-parameter table before the freeze (open) |
+| entropy | fixed α = `--temperature` 0.2; `--automatic_entropy_tuning` OFF by default and not set in the README command | sbx default `auto` | `ent_coef=0.2`. **Closed 12-21:** the paper's own Table tab:hyper (arXiv e-print 2302.06548, `sections/appendix.tex` l. 161–162, "SAC and ANF-SAC") reads temperature α 0.2, automatic temperature tuning **False**; tab:non-zero is "HalfCheetah-v3, n_f .98, 5 seeds" under the same table — no difference |
 | warm-up | `start_timesteps` 25,000 uniform-random actions | sbx default (100) | `learning_starts=25000` |
 | SET schedule | at every update where `total_it % 1000 == 2`: prune ζ = 0.05 of ACTIVE weights by smallest abs value (`prune_set_only_active`), regrow the same count uniformly at random among inactive (`grow_set`); masks re-applied (weights zeroed) after EVERY optimiser step, so a regrown weight starts at 0; actor and critic (Q1, Q2 each own mask) | "every 1000 steps, drop 0.05, regrow at random" | as the code; the target critic is soft-updated (τ 0.005, every update) from the masked online critic, no own mask |
 | initial mask | exactly ⌊0.2 · n_in · n_out⌋ active, positions uniform at random | — | same |
