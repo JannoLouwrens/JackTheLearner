@@ -6177,3 +6177,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Every E3 cell passes the reader's own refusal check (`e3_read._late`): late present, E3-A tail present; e2c's Z/H rows for 3101–3103 present too. No values printed — the read-once is untouched.
 - Outstanding: u6/u7 (E2CM-Z/H/HY for 3104/3105), Kaggle RUNNING, chains alive; ≈ 01–03Z. Then export 6 7 → `e3_read` ONCE.
 - Served: 4 (the five-seed read stays unpeeked and its inputs pre-checked before the once is spent), 2 (the teacher-labels question decides whether an adult may teach his critic).
+
+## 2026-12-21 06:50Z · JACK · orders stale → NE.01 (top repairable blocker)
+- Director sitting 12-16 (5 d) → stale rule. `blocked` top: T4.04 (stage-3 hold, not offered), then NE.01 FAIL 35 d, frees 8.
+- NE.01's 11-16 row: two reds. Gate 5: all 5 random lives die of hyperthermia (share 1.0 vs 0.60 cap) — world heat law, needs a world-design race. Gate 4: scripted forager dies of heat at ~1,180 s on 1 of 3 seeds (3/3 alive the run before).
+- A full re-run is 47 min and would replay the same deterministic result; instead launched a read-only replay of `_forager` per seed recording raw T/w/occ/night (PID 1702091, `/data/jack-logs/ne01/forager_heat_probe.json`). Nothing read yet, ledger untouched.
+- NEXT: read the probe's tail-before-death → fix the forager's heat rule or the world's, then re-run NE.01. INBOX line written (also: J57's E3 read waits on u6/u7 export).
+- Served: 4 (a failure is fixed, not filed — measuring why before re-rolling), 1 (a world that can kill him must kill by more than one cause).
