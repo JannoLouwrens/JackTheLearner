@@ -121,3 +121,12 @@ Folded 2026-11-12 23:40 (was 20 KB): full text of every entry is in git
   3/5). Meals 68.2 vs 61.6 (no harm); deaths 3 vs 8, UNNAMED 6. Why: one named meal does not make
   the next one quick — the 2nd meal still took 492–3,007 decisions: on namebits each food wears its
   OWN look, so one meal names one food of three. Unrun: the hand shows him EACH food once. Philosophy 3, 4.
+- 12-21 · **Food tour — the hand walks the newborn into EACH food once** (Curriculum, VACANT;
+  `lab_food_tour.py`; the unrun reason faced birth left: one meal names one food). **Bet:** first birth,
+  hand-faced push into the nearest food, then into the other (this world has 2 floor foods), then the
+  mouth-taxis reflex. **Rule (frozen in the file before dev; judge seeds 7371–7375):** D3 = decision of
+  his 3rd OWN meal (hand meals excluded; censored 20k); a seed wins iff D3 TOUR ≤ .5×BORN AND ≤ .75×FACED
+  AND TOURX (imprints erased) ≥ 1.5×TOUR; ALIVE iff ≥ 4/5 and mean meals TOUR ≥ .9×BORN. **Dev 7301:**
+  BORN/FACED byte-equal to 12-16 (77 meals, D5 2,522 / 1,431); D3 BORN 1,368, FACED 1,251, **TOUR 2,857**
+  — after the 2nd hand meal no look holds lift > 1 for 2,000 decisions (lift 7.5 → 1.0 in 12).
+  **Prior:** as faced birth (Avalon dial; Galef one-exposure). Budget 20 × 3 CPU-min. READ: pending.
