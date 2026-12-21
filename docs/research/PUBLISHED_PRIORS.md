@@ -848,6 +848,8 @@ Long form: `/data/jack-research/research_notes/senses_together/` (parts A, B, C)
 
 ## 20. A living Jack: every need at once, a life of hours with no reset, stopped and resumed (2026-11-20; serves M8)
 
+*(RE-CHECK IN PROGRESS 2026-12-21 16:10Z vs 2024–26 work — notes `/data/jack-research/sec20r_1221/`; the text below is the 11-20 version until replaced.)*
+
 Long form: `/data/jack-research/research_notes/m8_living/` (parts A–C). One hour of his life = 18,000 decisions.
 
 **Question.** Several needs at once, hours of life with no reset, stopped, moved and resumed: who did it from scratch, and what should the multi-hour test measure?
