@@ -6240,3 +6240,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - T4 probe pushed `jack-ladder-1797858614` (queued), watcher armed. The CPU kernel was refused (5 of 5 Kaggle CPU sessions busy, which is good); a retry waiter is armed every 10 min for 12 h.
 - Closed the last open setting before the freeze: the paper's hyper-parameter table says α 0.2 fixed, auto-tuning off. Ours matches.
 - Served: 3 (the eye's filter is priced by measurement on each venue before it is raced), 6 (free Kaggle hours, not this box).
+
+## 2026-12-21 13:40Z · JACK · J61 step 2 — the T4 price for E4's known-answer row, corrected
+- T4 timing kernel came home (0.20 T4-h): ANF trains 105.8 steps/s, dense 127.6; each evaluation 6.1 s.
+- The read priced only the training (12.8 T4-h for 10 runs) and left out the 200 evals + warm-up a life. Fixed in `e4_anf_timing.read` with a test and a mutant (drop the eval term → red): whole price **14.5 T4-h**.
+- 14.5 > the order's 10 T4-h, so part (a) goes to Kaggle CPU seats by rule (4). CPU timing still refused (5/5 seats); its waiter is alive. INBOX: the held GPU hours have no J61 taker this week.
+- Served: 3 (venue chosen by a measured price, and the price corrected before it chose wrong), 6 (free compute spent where it lasts longest).
