@@ -6204,3 +6204,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Measured the arm diff S2-B → E2CM-H: eye, paint, mouth_eye — and `eye_blackout` dropped (bins16-only, `jack_env.py:643`). That kills the race's memory condition, so not self-frozen (127(c)); INBOX line, default (i) build blackout on H.
 - A at 1M from the pilot's own records: ≈ 11.8 T4-h a life (23.6–24.2 dec/s), 21 seeds ≈ 8.3 Kaggle weeks. Proposed A-H2: seeds 4105/4106 at 300k, twin reused, ≈ 7 T4-h, A eats iff ≥ 3 of 4.
 - Served: 3 (the brain race is re-drawn on the eye that works, with the cost of each arm measured), 4 (a condition silently lost in the move was caught instead of frozen past).
+
+## 2026-12-21 ~08:45Z · JACK · J61 — E4's known-answer row: the published ANF code read before building
+- J57/J58/J60 done; J61 next. Read `bramgrooten/automatic-noise-filtering` @ `6d3bca27` and ran its own sparsity function on our shapes: input layer 80 % sparse, hidden layers dense (draft right).
+- The draft was wrong on six settings that would have made our row not theirs: noise is drawn inside every forward and never stored in the replay buffer; the critic's mask covers the action columns; coupled L2 Adam, not AdamW; fixed α 0.2 (paper's own flag still unchecked); 25k random warm-up; SET prunes active weights at total_it%1000==2, regrown weights start at 0.
+- Written as a corrected table + build plan + planted test/mutant design in `e4_learned_eye.md`. Nothing built or run (short slot).
+- Served: 3 (the eye's filter rebuilt from the published design, every difference listed, before it may race), 4 (a known-answer row that copies the record's apparatus, so a miss means our build is broken, not the setup).

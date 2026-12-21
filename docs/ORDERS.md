@@ -163,6 +163,8 @@ prior: published — for ~99 %-noise inputs a sparse input layer holds most of t
 branches: reproduces → INBOX first line; the sitting freezes the cook-off (G gate / A sparse / D ray-decoder vs H, ≈ 17–20 T4-h). · does not reproduce → our sparse layer is broken: fix it before anything else is done with it (PLAN step 3); say what differed. · prices > 40 kernel-h → say so; the sitting picks a cheaper published pair. · T4 no faster than CPU → CPU seats; the 10 GPU-h stay for J60 and expire by name if it cannot use them.
 serves: M5 (an eye that is his, learned from scratch — H's rival by cook-off) · philosophy 2, 3 · PLAN step 3 before 4 · standing objective 3.
 **done when:** part (a) is frozen, its runs are home and it is read once.
+state: 12-21 08:45 (JACK) step 1 began with COMBINE: ANF's public code read @ `6d3bca27` → prereg section "the published code, read". Their own sparsity fn on our shapes: input layer 0.8, hidden dense (draft right). Draft WRONG on 6: noise lives inside every forward (not in the buffer), critic mask covers the 6 action columns too, coupled L2 Adam (not AdamW), fixed α 0.2 (paper's flag unchecked), 25k random warm-up, SET at total_it%1000==2 on active weights, regrown at 0. Nothing built yet.
+state: NEXT: build `experiments/e4_anf_sac.py` per that section's build plan + planted SET test (toy 2 real/98 noise) + mutant (prune largest); then the timing cell.
 state: 12-21 06:45 (DIRECTOR) new. Draft measured 30.9 dec/s on one box core at 850 inputs → 1M ≈ 9 h a run.
 
 ### J52 — Forge round 3: P2 and P6 against K1 at the long rung (lane forge)

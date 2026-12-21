@@ -46,6 +46,38 @@ faster per cell than the box) ≈ **23–30 kernel-h**, 2 segments of 7.5 h each
 kernel-h branch.** A 300k cut (≈ 7–9 kernel-h) shows only the direction (no published 300k number)
 and would be called a pilot. GPU not priced: sbx on 850-d MLP is CPU-bound per step.
 
+## Part (a) — the published code, read (J61 step 1, 2026-12-21 08:45 UTC, JACK)
+
+Source read: `github.com/bramgrooten/automatic-noise-filtering` @ `6d3bca27affb4036e6e0bd60ef5b9a4ccdfc6daa`
+(files `algorithms/sac_based/{anf_sac,sac}.py`, `utils/{core_anf_sac,core_sac,sparse_utils,utils}.py`,
+`algorithms/run_sac.py`). Their own `compute_sparsity_per_layer` was RUN here on our shapes
+(input_layer_sparsity 0.8, global 0.0, uniform): critic [856,256,256,1] → **[0.8, 0.0, 0.0]**, actor
+[850,256,256,12] → **[0.8, 0.0, 0.0]** — only the input layer is sparse; the draft's table row stands.
+The draft's table is WRONG or silent on six settings. Corrected (these bind the build; the draft
+table above is history):
+
+| setting | published CODE (default unless README sets it) | draft said | build must |
+|---|---|---|---|
+| where the noise lives | `add_fake_features` INSIDE every forward of actor, critic and critic-target (`core_anf_sac.py:80,151,236`; dense `core_sac.py:65,117,183`): fresh N(0,1) per forward, the replay buffer holds only the 17 real dims | env wrapper, noise stored in the buffer | append fresh noise at train-time sampling (obs and next_obs drawn independently) and at action selection — NOT in the buffer. Our difference: actor and critic losses in one update share one noise draw for `obs` (theirs draw per forward); stated as ours |
+| critic input layer | 850 + 6 action columns = 856, 80 % sparse over ALL of them (action columns can be pruned too) | "first Dense kernel" | mask the critic's concat(obs, act) kernel, 856 × 256 |
+| optimiser | torch `Adam(lr 1e-3, weight_decay 2e-4)` = L2 added to the gradient (coupled) | optax adamw (decoupled) | `optax.chain(add_decayed_weights(2e-4), adam(1e-3))`, both arms |
+| entropy | fixed α = `--temperature` 0.2; `--automatic_entropy_tuning` OFF by default and not set in the README command | sbx default `auto` | `ent_coef=0.2`; whether the PAPER's tab:non-zero rows set the flag is NOT in the code → check the paper's hyper-parameter table before the freeze (open) |
+| warm-up | `start_timesteps` 25,000 uniform-random actions | sbx default (100) | `learning_starts=25000` |
+| SET schedule | at every update where `total_it % 1000 == 2`: prune ζ = 0.05 of ACTIVE weights by smallest abs value (`prune_set_only_active`), regrow the same count uniformly at random among inactive (`grow_set`); masks re-applied (weights zeroed) after EVERY optimiser step, so a regrown weight starts at 0; actor and critic (Q1, Q2 each own mask) | "every 1000 steps, drop 0.05, regrow at random" | as the code; the target critic is soft-updated (τ 0.005, every update) from the masked online critic, no own mask |
+| initial mask | exactly ⌊0.2 · n_in · n_out⌋ active, positions uniform at random | — | same |
+| score | eval every 5,000 steps, 5 deterministic episodes on a separate env; the paper's number = mean over the last 10 % | as draft | same |
+
+Unchanged and confirmed: [256,256] ReLU, batch 100, buffer 1e6, γ 0.99, τ 0.005, 1 update a step,
+fake-noise std 1.0. Fake features are CONCATENATED at the end (no permutation unless
+`adjust_env_period` > 0; it is −1 by default).
+
+Build plan (step 1 of J61, next slot): `experiments/e4_anf_sac.py` — sbx SAC with a custom flax
+actor and critic whose first kernel is multiplied by a stored 0/1 mask, a train-step wrapper that
+appends fresh noise to sampled obs/next_obs, a SET callback every 1000 updates. Planted test: on a
+toy 2-real + 98-noise regression, SET drives the fraction of active input weights on the 2 real
+columns well above 0.2 within a few topology changes; mutant: prune by LARGEST abs value must fail
+that test. Timing cell (step 2) only after the test passes.
+
 ## Part (b) — step 4, the cook-off (drafted, NOT to be bought before (a) reproduces)
 
 Base: B exactly as e2b's `E2B-NB` (`paint="namebits"`, `eye="row128"`, `eye_frame="body"`, 1152
@@ -89,6 +121,6 @@ the right venue for (b); D must be timed first (one ≤ 1 T4-h timing cell for G
 
 ## Not verified / open
 
-ANF's public code not yet read (SET details from §3 text); RLJ #113's Appendix C hyper-parameters
+ANF's public code READ 12-21 (section above; six settings corrected); RLJ #113's Appendix C hyper-parameters
 (lr for the gate) not in our text copy; HalfCheetah-v3 vs v4 equivalence asserted from gym docs,
 not measured; Kaggle rate for an 850-wide MLP inferred from e2b/e2c, not timed.
