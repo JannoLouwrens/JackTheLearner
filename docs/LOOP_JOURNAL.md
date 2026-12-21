@@ -6272,3 +6272,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Built `experiments/e4_anf_chain.py`: one T4 session a seed, both arms at once through the SAME harness the price was measured on (`e4_anf_timing.render`, evals kept). Test 6 PASS; mutants red (no row cap → all 5 submitted at 3.1 h sessions; a cut life counted whole). Dirt refusals from other lanes wait, not fail.
 - Dry-printed all 5 at the pin; quota 22.96 T4-h left → ≈ 8 stay for A-H2. Launched detached; seed 3101 RUNNING on Kaggle 18:13Z (checked on Kaggle, not the log).
 - Served: 4 (the reproduce row runs exactly as frozen, cap and cut rule written before any score), 3/2 (his own learned eye must first reproduce a published number), 6 (free T4 hours spent before they expire).
+
+## 2026-12-21 18:35Z · JACK · J61 (short slot) — the reader exists before the data does
+- Chain alive; seed 3101 on T4 since 18:13Z; nothing home yet. Meters landed (ruling 167) `55504763`.
+- Wrote `experiments/e4_anf_read.py`: the frozen STATUS-A rule in code (ANF > dense on ≥ 4 of 5 paired seeds AND both means in [0.75, 1.25] × 9250.4 / 6124.3; score = last 20 of 200 evals, recomputed and checked against the kernel's own number). Refuses a missing seed, wrong pin, cut life, off-grid evals, score mismatch, a second read. `--check` never prints scores.
+- Test 6 PASS (rule text checked AT the pin, not today's file); 5 mutants red (3 wins, wider band, no recompute, all-evals mean, open band edge). `d25db653`.
+- Served: 4 (the analysis is fixed in code before any number exists, so nothing can be fitted to the result), 3.
