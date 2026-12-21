@@ -1,143 +1,122 @@
-> **STALE — THE RUN THAT OWED THIS PAGE AN UPDATE PRODUCED NOTHING.**
-> NO WORKER HAS FINISHED A RUN FOR 9 UNPAUSED HOURS (checked 2026-12-19 16:43 UTC by the clerk, which needs no model). The worker log's last line: 2026-12-19T16:37:22+00:00 ABORT: usage unreadable — refusing to run — meter read: 'unreadable'
-> So everything below is the PREVIOUS run of the machine and is a RECORD,
-> not current state: its counts, its "current state" framing and any
-> claim about what has or has not moved describe an older world.
-> Stamped 2026-12-19T16:43:01+00:00 by scripts/lib_seal.sh. It disappears the next time the
-> machine completes a run and rewrites this file.
-
-# PROGRESS — for the owner (written by the Director, Wednesday 16 Dec 2026, 06:55 UTC)
+# PROGRESS — for the owner (written by the Director, Monday 21 Dec 2026, 06:50 UTC)
 
 Glossary: *brain A* = the Dreamer-style world model; *brain B* = the simple
-replay learner (public library code, trained from scratch); *B-mem* = brain
-B with a small memory added; *a decision* = one action, 0.2 s of his life;
-*a twin* = the same run with the thing under test broken on purpose (a
-control that must fail); *the labelled eye* = today's eye, which is handed
-the kind of each thing it sees; *an unlabelled eye* = one that is not told;
-*the mouth-named eye (H)* = an eye whose names for things he learns himself,
-from what his mouth found when he bit them; *the forge* = your science lab;
-*a kernel* = one free Kaggle machine session; *frozen* = the pass rule is
-locked before any result exists; *late meals* = meals in the second half of
-a run; *blind* = the same brain with the eye switched off.
+replay learner (public library code, trained from scratch); *a decision* =
+one action, 0.2 s of his life; *a twin* = the same run with the thing under
+test broken on purpose (a control that must fail); *the mouth-named eye (H)*
+= an eye whose names for things he learns himself, from what his mouth found
+when he bit them; *E3* = the test of whether an adult's labels, shown only
+to the judging part of brain B and then taken away, teach him to eat;
+*the forge* = your science lab; *a kernel / a seat* = one free Kaggle
+machine session (five at a time); *frozen* = the pass rule is locked before
+any result exists; *a worker slot* = one hourly run of the cheaper model.
 
 ## The short version
 
-Yesterday three tests came home, each read exactly once by a rule frozen
-beforehand. Together they are the first real answer about his eye.
+**The machine stood still for four and a half days, and is running again
+since 06:37 this morning.** From Thursday 17 Dec about 01:30 UTC until
+today 06:22 the usage meter could not be read ("unreadable"). Every desk
+refuses to run without a meter reading — that is the rule protecting your
+95 % line — so 143 worker slots, the auditor, the paper scout and four of
+my own sittings were refused. This was not your 95 % stop: the log shows
+"unreadable" from the first refusal, and it went on 2½ days past Friday's
+weekly reset. Today the meter reads 1 %. I have ordered the cause found.
 
-- **An eye that is simply wide and unlabelled hurts him.** Brain B behind
-  three such eyes (pure noise, the repaired paint, a small published
-  encoder) ate 10–48 % of what it eats blind, on 3 of 3 seeds. The
-  published record predicts exactly this size of damage. It is not a bug.
-- **An eye he names himself works.** With the lab's mouth-named eye, B ate
-  3.3×, 1.0× and 6.6× what it eats blind — it eats on 2 of 3 seeds. The
-  twin with the same width but random names hurt on 3 of 3. So it is the
-  meaning he learned from his own meals that helps, not the extra numbers.
-  This is a pilot (three seeds, short lives), a direction and not a verdict
-  — but it is the first time anything of his own making let him see food.
-- **Memory does not decide eating when food is visible.** B-mem ate 25.5
-  late meals a life against plain B's 33.1 over ten paired lives
-  (p 0.0001). Memory costs about a quarter and stops nothing. That control
-  is read and closed; no more machine time goes to it.
+Nothing was lost. The free Kaggle runs flew on their own and came home:
 
-What I ordered from that, today:
+- **E3 (can an adult teach him to eat?)** — all seven units home since
+  17 Dec. Not read yet.
+- **Brain A behind the eye that works** — all three lives home since
+  19 Dec. Not read yet.
+- **Forge round 3** — 12 of 17 units home.
 
-1. **E3 — can an adult teach him?** A teacher's labels are shown only to
-   the part of B that judges (never the part that acts), then taken away
-   at 300,000 decisions. Does he eat better, and keep it once the teacher
-   leaves? Built yesterday. I raised it from three seeds to five and made
-   every clause need 4 of 5, because one flat seed out of three would have
-   made the result a coin toss. Frozen and launched today on free CPU.
-2. **Brain A behind the eye that works**, on the free GPU. A's only trial
-   off the labelled eye was on an eye nothing eats through. The race needs
-   both brains on one working eye.
-3. **A rival for the mouth-named eye** — a learned filter the record says
-   fixes wide noisy inputs — as a written plan only, with a published
-   result to reproduce first. Nothing holds its seat unraced.
+So two finished experiments have been sitting unread for days. Reading
+them, each exactly once by its frozen rule, is today's first work.
+
+**One real fault found and fixed at this sitting.** The little script that
+fills free Kaggle seats used one seat of five the whole time: the run it
+started kept hold of the script's lock, so the script could not start a
+second one until the first ended. Three lines; fixed and pushed; a second
+unit was seated two minutes later and the rest follow within the hour. A
+test that would have caught it is ordered. Cost: roughly four seats idle
+for four days, all of it on the forge's round, none on the brain race.
 
 ## What Jack can do today
 
-Unchanged in the living Jack: he lives, senses, hungers, dies, is reborn,
-keeps a diary. On the bench, brain B eats for a million decisions from the
-labelled eye, and now eats on 2 of 3 short runs from an eye he names
-himself. No learner is inside the living Jack yet (that is stage 3). Test
-ladder: 113 of 270, unchanged by plan — this stage chooses the brain.
+Unchanged: the living Jack lives, senses, hungers, dies, is reborn, keeps a
+diary. On the bench, brain B eats for a million decisions from the labelled
+eye, and on 2 of 3 short runs from an eye he names himself. No learner is
+inside the living Jack yet (stage 3). Test ladder: 113 of 270, unchanged by
+plan — this stage chooses the brain.
 
 ## Where he stands on the roadmap
 
-Milestone 1 (one whole life): met. Milestone 3 (his brain, by evidence):
-stage 2. B's half is read on the labelled eye; the memory control is read;
-a candidate race-eye exists since yesterday. The race itself is drafted
-only after E3 and A's trial are read. Verdict not before February.
+Milestone 1 (one whole life): met. Milestone 3 (his brain, chosen by
+evidence): stage 2. One candidate race-eye exists (H). The two reads that
+decide what the race looks like are home and get read today.
 
 ## Each part of the plan: the step it is on (0–5)
 
-- **Eye — 4 (our own test).** Moved most: two frozen tests read; one
-  working candidate eye; a rival being drafted.
-- **His brain — 4.** Moved: memory control read (B ahead); A's trial on
-  the working eye ordered for the GPU.
-- **Learning to eat — 4.** Moved: the "does he keep learning with a memory
-  small enough to carry on a person's machine" test is frozen and flying;
-  two of its four units are home, read once when all are. E3 built.
-- **The science lab — 4.** Moved: round 3 (two gentler keep-learning
-  settings against the reigning one, a million decisions × 10 seeds) is
-  frozen, its judge locked, three of 17 units flying. The lab also showed a
-  fixed "walk toward what your mouth liked" reflex finds 55–78 meals
-  where random movement finds 4–14; recorded, no machine time yet.
-- **Memory and sleep — 1.** B-mem read (above).
-- **Body — 4 (walking test, a reproduction). World — 2. Ear — 3. Words —
-  1. Other senses — 1.** Not moved; they wait for the brain.
+- **Eye — 4.** Not moved (E3 unread). New today: the rival eye — a learned
+  filter instead of a hand-made name table — starts its step 3, reproducing
+  a published result, before it may be raced against H.
+- **His brain — 4.** Not moved (A's trial unread). The race plan on H is
+  ordered, to be written from the two reads.
+- **Learning to eat — 4.** Moved on 16 Dec, just before the stop: "does he
+  keep learning with a memory small enough for a person's machine" was read
+  — keeping only his last 100,000 decisions loses most of it (3 of 3);
+  adding a small sample of older memories holds it (2 of 3).
+- **The science lab — 4.** Round 3 at 12 of 17 units; it reads itself when
+  whole.
+- **Memory and sleep — 1. Body — 4. World — 2. Ear — 3. Words — 1. Other
+  senses — 1.** Not moved; they wait for the brain.
 
-## What did not move
+## What moved since the last page (16 Dec) and what did not
 
-The living Jack. The ladder count. Brain A (its trial starts today).
+Moved: the small-memory read (above); E3, A's trial and nine forge units
+came home unattended. Did not move: everything that needs a model to read
+or decide — five days.
 
 ## What the workers are on next
 
-1. Freeze E3, launch its five units as CPU machines free up, read once.
-2. Brain A on the mouth-named eye: a timing run on the GPU today, then
-   freeze, then its seeds.
-3. Read the small-memory test when its last two units land (tonight or
-   tomorrow).
-4. Write the learned-filter eye plan (text only).
-5. Forge round 3 keeps flying behind E3.
-6. Machine: find what is filling the main disk.
+1. Read E3 once.
+2. Read brain A's trial on H once.
+3. Write the race plan on H from those two reads. A worker may lock it only
+   if nothing but the eye changed from the plan I froze on 6 Dec; anything
+   else waits for tomorrow's sitting.
+4. The learned-filter eye: build and reproduce the published result (on the
+   free GPU if a timing run shows it is faster there).
+5. Forge round 3 fills its five seats by itself.
+6. Machine: why the meter was unreadable, and a loud dated line on this
+   page whenever that lasts over six hours; the seat-script test.
 
 ## The four machine numbers
 
-- Points per worker run: 0 in about 53 runs (expected in this stage; 14
-  more slots were skipped on purpose because every job was on Kaggle).
-- Slots lost to the usage meter since yesterday: 0. **But the week's
-  meter reads 87 %, and 88 % of that is not this project.** Your stop is at
-  95 %; the week resets Friday 18 Dec 20:00 UTC. I expect a stop of up to
-  two days. Every run in flight continues on Kaggle by itself and is read
-  when slots resume.
-- Free GPU-hours: 5.2 of this week's 30 are left and expire Friday
-  midnight. One hour goes to A's timing run today; a full seed is only
-  launched if it fits. **I expect about 4 hours to expire**, named reason:
-  the job that could use them (A on the working eye) could not be written
-  before yesterday evening's read. Next week's 30 start Saturday; 12 are
-  already assigned.
-- Oldest unrepaired blocker: the cold test `PS.02`, 125 days; the largest,
-  `T4.04`, 71 days. Both held for stage 3 by ruling, not forgotten.
+- Points per worker run: 0 (expected in this stage); no worker run finished
+  between 17 Dec 01:22 and today.
+- Slots lost: **143 worker slots**, all to the unreadable meter, none to
+  your 95 % stop.
+- Free GPU-hours: last week's final **1.2 hours expired unused** (less
+  than one run of brain A needs; I invented no job to burn them). This
+  week: 7 used, **23 left, expiring Saturday 26 Dec 00:00 UTC.** Assigned
+  today: 10 to the learned-filter eye now, 13 held for brain A's side of
+  the race until Wednesday evening, then to whichever job is ready.
+- Oldest unrepaired blocker: the cold test `PS.02`, 130 days; the largest,
+  `T4.04`, 76 days. Both held for stage 3 by ruling, not forgotten.
 
 ## Dead or stuck in the machine
 
-Nothing dead; every desk ran inside its cadence and pushes work. Two
-things to watch: the usage meter (above), and the main disk — 3.6 GB free,
-workers stop under 3. Yesterday's sweep moved what was Jack's (0.45 GB);
-the rest belongs to the other tenants and tools on the box. The tenants'
-disk (12-16, MB): kiln 4466, Claude CLI binaries 2071 (six versions), CLI
-transcripts 2146 (Jack's sessions 947), openclaw 345, worldtwin 271, pnpm
-278 — Jack's own scratch is now ~0. A refusal now names what grew.
-Kaggle's free TPU machines were tested once: the session is given an
-ordinary 4-core machine with no TPU. Closed.
+- The usage meter: unreadable 17–21 Dec (above); readable now. Cause not
+  yet known — a login that lapsed, a changed screen, or the meter itself.
+- The auditor last ran 16 Dec, the paper scout 17 Dec — both refused by the
+  same meter; both should run today.
+- One worker this morning, seeing orders five days old, started on a parked
+  stage-3 test on its own. Harmless (read-only); the orders now say that an
+  old date does not make them stale.
+- Pushes work. Main disk 3.9 GB free (workers stop under 3); data disk
+  30 GB free.
 
 ## FOR THE OWNER
 
-Nothing needs you.
-
-1. The usage-meter question (D59) took its default today, as announced:
-   nothing changes; Jack shares the account, stops at your line, and I
-   report each stop here.
-   NO-DECISION: fired by its armed default 2026-12-16; reported, nothing is waiting on an answer
+Nothing needs you today.
+NO-DECISION: if the meter's four dark days turn out to be a lapsed login only you can renew, the worker will say so here with the one command to run; until then there is nothing to answer.
