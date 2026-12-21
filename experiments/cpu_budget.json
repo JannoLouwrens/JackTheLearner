@@ -3942,12 +3942,12 @@
         "VO.01": 147.26,
         "W.1": 21.04,
         "W0.PL": 91.61,
-        "detached:a_chain.log": 64.96,
+        "detached:a_chain.log": 86.32,
         "detached:chain_r3_12.log": 576.67,
         "detached:chain_r3_13.log": 1135.96,
-        "detached:chain_r3_14.log": 800.05,
-        "detached:chain_r3_15.log": 766.72,
-        "detached:chain_r3_16.log": 757.8,
+        "detached:chain_r3_14.log": 1285.21,
+        "detached:chain_r3_15.log": 798.46,
+        "detached:chain_r3_16.log": 778.94,
         "detached:chain_r3_17.log": 1320.47,
         "detached:chain_r3s_1.log": 6.86,
         "detached:chain_r3s_2.log": 6.32,
@@ -3955,7 +3955,7 @@
         "detached:launch_timing_cpu.log": 76.61,
         "detached:launch_timing_gpu.log": 141.19
       },
-      "used_s": 11500.34
+      "used_s": 12059.74
     }
   },
   "last_child_s": {
