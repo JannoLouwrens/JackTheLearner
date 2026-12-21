@@ -91,20 +91,20 @@ Folded 2026-11-12 23:40 (was 20 KB): full text of every entry is in git
   reflex as exploration prior; no seat now, ruling 231). 12-16 **faced birth** (`lab_faced_birth.py`; the
   hand walks him into ONE food) **DEAD 1/5**: D5 earlier on 4/5 but halved on 2/5; UNNAMED failed 3/5; the
   2nd meal still took 492–3,007 decisions.
-- 12-21 · **Food tour — the hand walks the newborn into EACH food once** (Curriculum, VACANT;
-  `lab_food_tour.py`; the unrun reason faced birth left: one meal names one food). **Bet:** first birth,
-  hand-faced push into the nearest food, then into the other (this world has 2 floor foods), then the
-  mouth-taxis reflex. **Rule (frozen in the file before dev; judge seeds 7371–7375):** D3 = decision of
-  his 3rd OWN meal (hand meals excluded; censored 20k); a seed wins iff D3 TOUR ≤ .5×BORN AND ≤ .75×FACED
-  AND TOURX (imprints erased) ≥ 1.5×TOUR; ALIVE iff ≥ 4/5 and mean meals TOUR ≥ .9×BORN. **Dev 7301:**
-  BORN/FACED byte-equal to 12-16 (77 meals, D5 2,522 / 1,431); D3 BORN 1,368, FACED 1,251, **TOUR 2,857**
-  — after the 2nd hand meal no look holds lift > 1 for 2,000 decisions (lift 7.5 → 1.0 in 12).
-  **Prior:** as faced birth (Avalon dial; Galef one-exposure). Budget 20 × 3 CPU-min.
-  **READ: DEAD 1/5.** D3 TOUR 1,369/3,560/943/715/929 vs BORN 3,160/3,471/3,462/661/557, FACED 544/
-  1,676/3,887/2,973/12,167, **TOURX 793/1,088/3,879/1,243/2,849** — the erased-name twin did NOT fail
-  and ate the most (meals 88.2 vs TOUR 72.4, BORN 70.2, FACED 70.2). Why: once a food is found, own
-  meals land every ~251 decisions (TOURX 7371: 291/542/793) — the food's regrowth, not naming, sets the
-  pace; and a name bought by the hand is diluted, not doubled (`mouth_eye.py:78` lift = meal share ÷
-  sight share: two hand meals halve each look's share; dev 7301 had no look over lift 1 for 2,000
-  decisions). **The hand line is closed for this reflex** (fed once, faced, tour: 0 of 3 beat their
-  twin). Unrun, one new reason only: a lift that does not normalise by meal count. Philosophy 3, 4.
+- 12-21 · **Food tour** (Curriculum, `lab_food_tour.py`, long form `HEAD~` of this fold) **DEAD 1/5**: D3 TOUR
+  1,369/3,560/943/715/929 vs BORN 3,160/3,471/3,462/661/557; the erased-name twin TOURX ate most (88.2 vs 72.4)
+  — regrowth, not naming, sets the pace; a hand-bought name is diluted (lift = meal share ÷ sight share). Hand
+  line closed (0 of 3). Desk check 12-21 of its one unrun reason: on mouth_taxis H's late meals already equal
+  TOLD's (127 vs 129, food lifts end 1.5–2.6), so a non-diluting lift has nothing to win there — not built.
+- 12-21 · **Garcia eye — his own sickness un-names a look** (Taste, VACANT; TA.03 never built in his world;
+  `lab_garcia_eye.py`). **Bet:** mouth_taxis H + J40's toxic twin (obj1, dose .15 = Q_FIRST, 30 s delay) +
+  one innate fast path: at malaise ONSET, bitter-tasting meals of the last 500 decisions grudge their look;
+  latent inhibition (averse iff grudges ≥ .5 × that look's meals). Beats H because H names the poison as food.
+  **Kill:** placebo sickness (GR, G's onsets shifted in time, binds GN-style) as clean as G. **Prior:** §32 —
+  CTA one trial in rats/quail; no RL agent shows one-trial aversion over minutes; TA.02 fixture .983; E1/E3
+  open. Budget 18 × 3 CPU-min. **Rule (frozen before judge seeds 7381–7383; dev 7301 only):** CLEAN(X) iff
+  toxic T(X) ≤ .2×(T(H)+1) AND safe S(X) ≥ .8×S(H); seed wins iff CLEAN(G) AND NOT CLEAN(GR); ALIVE iff ≥ 2/3.
+  GN (no taste tag) and GY (grudge to a random look of his own meals) read only. **Dev 7301:** H toxic 43/72,
+  16 integrity deaths; G 3/39, 0 (2 energy); GR 43/72, 16 (= H); GN = G; GY 8/53; TOLD-safe 4/67. Two dev
+  repairs before the rule: one-strike grudge starved him (a misread look grudged the safe food), and a
+  random-RECENT-look control kept the information. Philosophy 1, 3, 4.
