@@ -66,7 +66,9 @@ def load(out: Path, pin: str = PIN) -> dict:
         if rec.get("pin") != pin:
             raise Refused(f"seed {seed}: pin {rec.get('pin')} is not the frozen pin {pin[:12]}")
         raw = rec.get("raw") or {}
-        why = ch.whole(raw)
+        # a leftover seed's pair ran whole on a Kaggle CPU seat (ruling 239): its
+        # summary names the venue, and its cells must then be on the cpu backend
+        why = ch.whole(raw, backend="cpu" if rec.get("venue") == ch.CPU_VENUE else "gpu")
         if why:
             raise Refused(f"seed {seed} is not whole: {why}")
         got[seed] = {arm: score(raw["cells"][arm], f"seed {seed} {arm}") for arm in ch.tm.ARMS}

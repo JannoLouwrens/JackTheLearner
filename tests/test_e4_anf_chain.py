@@ -92,6 +92,78 @@ def test_unfrozen_chain_refuses():
     raise AssertionError("chain ran on a DRAFT prereg")
 
 
+def _plant_attempts(d, bills):
+    for s, b in bills.items():
+        (d / f"attempt_{s}_1.json").write_text('{"billed_h": %s}' % b)
+        (d / c.summary_name(s)).write_text("{}")
+
+
+def test_cpu_route_takes_only_certain_leftovers():
+    """Today's row: 3101 home at 3.85 T4-h, 3102-3104 still reachable by T4 (if they
+    bill the price), 3105 never. MUTANT (no certain_leftover guard) seats 3104 too,
+    which the live T4 chain may still submit - one seed run twice."""
+    with tempfile.TemporaryDirectory() as d:
+        d = Path(d)
+        _plant_attempts(d, {3101: 3.85})
+        assert c.certain_leftover(d) == [3105]
+        try:
+            c.run_cpu(PIN, 3104, submit_fn=lambda *a: 1 / 0, out=d, text=FROZEN)
+        except c.Refused:
+            pass
+        else:
+            raise AssertionError("CPU seat taken by a seed the T4 chain can still reach")
+        _plant_attempts(d, {3102: 3.85, 3103: 3.85})
+        assert c.certain_leftover(d) == [3104, 3105]
+
+
+def test_cpu_pair_home_on_cpu_backend_and_not_t4_billed():
+    with tempfile.TemporaryDirectory() as d:
+        d = Path(d)
+        _plant_attempts(d, {3101: 3.85})
+        seen = []
+
+        def f(pin, seed, body):
+            seen.append(body)
+            raw = {"cells": {a: dict(_cell(a), jax_backend="cpu") for a in ("anf", "dense")}}
+            return {"job_id": "kc", "ok": True, "cpu_h": 9.0, "raw": raw}
+        att = c.run_cpu(PIN, 3105, submit_fn=f, out=d, text=FROZEN)
+        assert att["whole"] and (d / c.summary_name(3105)).exists()
+        assert "'kaggle-cpu'" in seen[0] and repr(float(c.CPU_CAP_S)) in seen[0]
+        assert "jax[cuda12]" not in seen[0]
+        assert abs(c.billed_h(d) - 3.85) < 1e-9      # CPU hours are not T4-h
+        # a gpu-backend cell on the CPU route is NOT whole (venue mislabel)
+        assert c.whole({"cells": {a: _cell(a) for a in ("anf", "dense")}}, backend="cpu")
+
+
+def test_reader_accepts_cpu_venue_only_on_cpu_backend():
+    import json
+    from experiments import e4_anf_read as r
+    with tempfile.TemporaryDirectory() as d:
+        d = Path(d)
+        ev = [{"t": 5000 * (i + 1), "ret": 5000.0} for i in range(200)]
+        for s in c.SEEDS:
+            venue = c.CPU_VENUE if s == 3105 else None
+            be = "cpu" if s == 3105 else "gpu"
+            cells = {a: dict(_cell(a), jax_backend=be, evals=ev) for a in ("anf", "dense")}
+            rec = {"seed": s, "pin": r.PIN, "raw": {"cells": cells}}
+            if venue:
+                rec["venue"] = venue
+            (d / c.summary_name(s)).write_text(json.dumps(rec))
+        try:
+            r.load(d)
+        except r.Refused as e:
+            assert "not whole" not in str(e), e    # other refusals (eval shape) are r's own
+        rec = json.loads((d / c.summary_name(3105)).read_text())
+        rec.pop("venue")
+        (d / c.summary_name(3105)).write_text(json.dumps(rec))
+        try:
+            r.load(d)
+        except r.Refused as e:
+            assert "3105 is not whole" in str(e), e
+        else:
+            raise AssertionError("cpu cells read as a T4 seed")
+
+
 if __name__ == "__main__":  # no pytest in the project venv
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

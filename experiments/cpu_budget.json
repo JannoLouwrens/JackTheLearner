@@ -3949,14 +3949,14 @@
         "detached:chain_r3_15.log": 1007.31,
         "detached:chain_r3_16.log": 959.07,
         "detached:chain_r3_17.log": 1320.47,
-        "detached:chain_r3s_1.log": 175.97,
-        "detached:chain_r3s_2.log": 175.79,
+        "detached:chain_r3s_1.log": 187.29,
+        "detached:chain_r3s_2.log": 222.03,
         "detached:forager_heat_probe.log": 1257.83,
         "detached:launch_timing_cpu.log": 76.61,
         "detached:launch_timing_gpu.log": 141.19,
         "detached:rate_anf_911.log": 600.01
       },
-      "used_s": 14038.28
+      "used_s": 14095.84
     }
   },
   "last_child_s": {
