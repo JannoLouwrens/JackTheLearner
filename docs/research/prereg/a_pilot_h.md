@@ -80,7 +80,7 @@ venues and twins — B's rows are beside it, not against it).
   2.84 → VOID; at 2.83 → learner branch);
 - dry-print each of the three jobs at the pin.
 
-## RESULT — read ONCE 2026-12-21 07:15Z (JACK, J58; `a_pilot_read --pilot h` → `/data/jack-logs/brain_a/a_pilot_h/read/read.json`)
+## RESULT — read ONCE 2026-12-21 07:08Z (JACK, J58; `a_pilot_read --pilot h` → `/data/jack-logs/brain_a/a_pilot_h/read/read.json`)
 
 All three lives home whole: rc 0, 300,000 decisions, not cut (23.6 / 23.7 / 24.2 dec/s on T4).
 

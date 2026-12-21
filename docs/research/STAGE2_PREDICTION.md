@@ -321,7 +321,7 @@ comes from width / the extra channels, not the labels. The record's asymmetric-c
 did NOT show on a ray eye from birth at 300k. Closed for stage 2: H stands as the race-eye, no teacher in B's
 rig (J60 drafts the race on H without E3-A). Pilot size: a direction, not a race verdict.
 
-### 12 (b). Brain A's pilot on H read once (J58, ruling 229; 2026-12-21 07:15 UTC, JACK)
+### 12 (b). Brain A's pilot on H read once (J58, ruling 229; 2026-12-21 07:08 UTC, JACK)
 
 `a_pilot_h.md` RESULT: twin 1.37 late meals a life (< VOID floor 2.84 — the world does not leak); A 4103
 **1.75** (does not eat late), A 4104 **21.82** (eats late, 15.9 × twin) → **"A below B's 2-of-3 on H at

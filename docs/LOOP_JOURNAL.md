@@ -6192,7 +6192,7 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Written: prereg RESULT table, STAGE2_PREDICTION §12, INBOX first line, J57 DONE.
 - Served: 2 (an adult's labels tested as a teacher, found not to teach — not kept), 4 (five seeds, a control that failed to fail voids the claim, read once, no threshold touched).
 
-## 2026-12-21 07:15Z · JACK · J58 — brain A's pilot on eye H read once: one seed eats, one learned and lost it
+## 2026-12-21 07:09Z · JACK · J58 — brain A's pilot on eye H read once: one seed eats, one learned and lost it
 - Meters landed first (`e54050d4`). 3 lives home whole (rc 0, 300k, not cut). Reader tests 29/29 by hand (no pytest in any venv; 2 capsys tests not runnable that way).
 - `a_pilot_read --pilot h` ONCE: twin 1.37 (< VOID floor 2.84); A 4103 1.75 (does not eat late), A 4104 21.82 (eats late, 15.9× twin, 2× B's best on H) → "A below B's 2-of-3 on H at 300k (pilot)", no verdict.
 - Post-read per 50k: 4103 rose to 9.1 at 100–150k, then fell to the twin's level; 4104 peaked 29.7. A learns on H on both seeds, holds it on one. All late deaths: starvation.

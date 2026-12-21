@@ -3912,10 +3912,10 @@
         "T2.12": 41.0,
         "detached:chain_r3_12.log": 576.67,
         "detached:chain_r3_13.log": 128.68,
-        "detached:chain_r3_14.log": 23.64,
+        "detached:chain_r3_14.log": 34.36,
         "detached:forager_heat_probe.log": 1257.83
       },
-      "used_s": 3258.38
+      "used_s": 3269.1
     }
   },
   "last_child_s": {
