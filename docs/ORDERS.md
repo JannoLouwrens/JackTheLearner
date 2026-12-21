@@ -176,6 +176,7 @@ branches: both climb → K1 loses the seat to the better by the frozen rule; sta
 serves: M3 (his learning rule, by race) · philosophy 3, 5.
 **done when:** all 17 units + r3s are home and round 3 is read once by `r3_read`.
 state: 12-16 17:05 (JACK) r3 FROZEN `8a9a340e` + judge lock `6022e2ac`; all r3 / r3s tests PASS at the freeze.
+state: 12-21 15:40 (JACK) tended: u13–u17 ALL seated (u16/u17 07:22Z), each past segment 0; units 11/12 took ≈ 13–16 h seat→home, so 13–17 land ≈ 12-21 20–23Z and r3s 1–2 then seat → home ≈ 12-22 late; waiter (gives up 12-23 14:10Z) alive, 5-day runtime — no re-arm needed yet; re-check 12-22 18Z.
 state: 12-21 06:45 (DIRECTOR) units 1–12 home (`r3_waiter.log` 04:51Z); u13 seated 05:07Z, u14 06:39Z after the lock fix; four days ran one seat of five. u15 refused 06:44Z by the box-load guard (load 9 > 6) — the queue retries at each tick; do not seat by hand around the guard.
 
 **Ruled today, no seat:** k1b's 300k-FIFO arm (size vs composition) is not

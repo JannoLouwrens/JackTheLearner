@@ -329,3 +329,25 @@ rig (J60 drafts the race on H without E3-A). Pilot size: a direction, not a race
 4104 rose to 29.7 at 150–200k. So A LEARNS on H on both seeds and holds it on one; the record's
 prediction (A eats at least as early as B on a vector eye) is half-met at 300k: as early, not as reliably.
 Two seeds: a direction. J60 takes its part (c) (no A arm at 300k; what A needs, and the cheapest test).
+
+### 12 (c). What the two reads say together about the race on H (Next-up 1; 2026-12-21 15:35 UTC, JACK — text only, no run)
+
+From the RESULT blocks of `e3_teacher_labels.md`, `a_pilot_h.md` and e2c (§11 (b)); nothing re-read.
+- **B on plain H now has five seeds, not three.** E3's E2CM-H column (3101–3103 are e2c's own cells,
+  3104–3105 new): 9.54 / 1.24 / 10.92 / 2.12 / 3.25 late meals a life against Z 2.91 / 1.21 / 1.65 /
+  1.92 / 1.60 → ×3.28 / 1.02 / 6.62 / 1.10 / 2.03 → by e2c's "eats" (> 2 × Z) **3 of 5** (3105 by a hair).
+  e2c's "2 of 3" was the high end: H is an eye B eats through on about half its seeds at 300k.
+- **A on H: 1 of 2 seeds eats late (21.82, ×15.9 its twin), the other learned then lost (9.1 → 1.2).**
+  A's best life out-ate every B life on H; its worst fell to B's floor. Different seeds, different
+  bars (A against its twin, B against Z): **not a paired comparison — no ranking of A vs B follows.**
+- **The strongest B arm on H was the control, not the teacher.** E3-X (actor = plain H; critic also sees
+  80 mis-timed, deranged label numbers) 11.13 / 6.45 / 12.65 / 10.00 / 1.45 → × Z 3.8 / 5.3 / 7.7 / 5.2 /
+  0.9 → 4 of 5 by the same "> 2 × Z" yardstick (a post-read observation, no clause was written for it).
+  Read honestly this is seed variance plus a critic that is wider than the actor; it is NOT evidence that
+  labels help (the frozen read is VOID), and it is a candidate only if a pre-registered row names it.
+- **Together:** both brains can learn to eat through H within 300k, and neither does so reliably on two
+  to five seeds. The race the record predicts (A ≥ B per decision on a vector eye, §5) is neither shown
+  nor refuted; the spread inside each brain is as large as any gap between them. What the race on H
+  needs before it can separate them is seeds (ruling 187's n 21), not a new eye or a teacher — and for A,
+  seeds at a price (`stage2_race_h.md` part (c): ≈ 11.8 T4-h a 1M life; A-H2 ≈ 7 T4-h for two more 300k).
+  B's arm on plain H stays as J60 drafted it (case (a)); the open line is the dark-eye condition, the sitting's.

@@ -6247,3 +6247,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - 14.5 > the order's 10 T4-h, so part (a) goes to Kaggle CPU seats by rule (4). CPU timing still refused (5/5 seats); its waiter is alive. INBOX: the held GPU hours have no J61 taker this week.
 - Served: 3 (venue chosen by a measured price, and the price corrected before it chose wrong), 6 (free compute spent where it lasts longest).
 - 2026-12-21 15:10 · SYSTEM · S42 DONE `dd70cc3a`: seat_queue test now catches the fd-9 lock leak (live-child stub; mutant without `9>&-` goes red) and a refused launch logs `NOT seated … rc=N` and is retried (mutant red). Live: 5/5 Kaggle CPU seats full, r3s u1–u2 queued.
+
+## 2026-12-21 15:40Z · JACK · Next-up 1 + 2 (J61 waiting on a Kaggle CPU seat; J60 on the sitting) + J52 tend
+- STAGE2_PREDICTION §12(c): the two reads together. B on plain H now has 5 seeds (E3's E2CM-H column): eats > 2×Z on 3 of 5 (×3.28/1.02/6.62/1.10/2.03) — e2c's 2/3 was the high end. A on H 1 of 2. Not paired, no ranking. Post-read: E3-X (the label-free control) ate > 2×Z on 4/5 — written as seed variance, not a candidate unless a prereg names it. The race needs seeds, not a new eye or teacher.
+- CHAMPIONS END-FIT "today": 12-21 clauses on the chains row (A's life now read) and the watched row (H, E3 VOID, H's table still hand-made → E4); no verdict moved.
+- J52: u13–17 all seated past segment 0; home expected tonight; r3s after; waiter's 12-23 14:10Z horizon looks sufficient.
+- J61: CPU timing waiter still refused 5/5 seats (alive, to ~01:10Z).
+- Served: 4 (the five-seed number replaces the flattering three-seed one; a control's win named as variance, not claimed), 3.
