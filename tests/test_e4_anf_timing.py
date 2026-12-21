@@ -65,6 +65,28 @@ def test_read_prices_only_whole_on_venue_cells():
     assert "slowest_rate" not in r and "anf" in r["errors"]
 
 
+def test_whole_price_bills_evals_and_warmup():
+    """MUTANT guard: the trained-only price omitted 200 evals a life; on the T4 probe
+    those cost ~2/3 as much again as the training. The whole price must carry them."""
+    from experiments import e4_anf_run
+    assert t.EVAL_EVERY == e4_anf_run.EVAL_EVERY
+    n_ev = t.T // t.EVAL_EVERY                       # 6 evals in a timing cell
+
+    def cell(rate, ev_s, warm_s):
+        tw = (t.T - t.LEARNING_STARTS) / rate
+        return {"jax_backend": "gpu", "steps_per_wall_s": rate, "trained_wall_s": tw,
+                "eval_wall_s": ev_s * n_ev, "wall_s": warm_s + tw + ev_s * n_ev}
+    r = t.read({"cells": {"anf": cell(100.0, 6.0, 30.0), "dense": cell(125.0, 6.0, 30.0)}},
+               "kaggle-gpu")
+    want_anf = (30.0 + 975_000 / 100.0 + 200 * 6.0) / 3600
+    assert abs(r["hours_a_run_whole"]["anf"] - want_anf) < 1e-9
+    assert abs(r["session_h_for_10_runs_whole"] - want_anf * 5) < 1e-9
+    assert r["session_h_for_10_runs_whole"] > r["session_h_for_10_runs"] + 1.5
+    # a cell without its eval clock gets no whole price, never a trained-only one under that name
+    r = t.read({"cells": {"anf": _cell("gpu", 50.0), "dense": _cell("gpu", 100.0)}}, "kaggle-gpu")
+    assert "session_h_for_10_runs_whole" not in r and "slowest_rate" in r
+
+
 if __name__ == "__main__":  # no pytest in the project venv
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

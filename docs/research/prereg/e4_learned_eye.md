@@ -46,6 +46,13 @@ faster per cell than the box) ≈ **23–30 kernel-h**, 2 segments of 7.5 h each
 kernel-h branch.** A 300k cut (≈ 7–9 kernel-h) shows only the direction (no published 300k number)
 and would be called a pilot. GPU not priced: sbx on 850-d MLP is CPU-bound per step.
 
+T4 price (MEASURED 12-21 13:22, kernel `jack-ladder-1797858614` at pin `8520c2b2`, seed 911, both arms
+at once on one T4×2 session, 0.20 T4-h): trained rate anf **105.8** / dense 127.6 steps per wall-s;
+evals 6.1 s each (200 a life). Whole life (warm-up + 975k trained + 200 evals): anf **2.90 h**, dense
+2.47 h → **10 runs ≈ 14.5 T4-h** (5 sessions of 2 lives). The trained-only price (12.8) left the
+evals out; the read now bills them (`e4_anf_timing.read`, test + mutant). 14.5 > 10 T4-h, so by
+J61 (4) part (a) runs on Kaggle CPU seats whatever the CPU rate; the CPU timing cell prices those.
+
 ## Part (a) — the published code, read (J61 step 1, 2026-12-21 08:45 UTC, JACK)
 
 Source read: `github.com/bramgrooten/automatic-noise-filtering` @ `6d3bca27affb4036e6e0bd60ef5b9a4ccdfc6daa`

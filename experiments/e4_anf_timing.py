@@ -27,6 +27,7 @@ SEED = 911
 ARMS = ("anf", "dense")
 T = 30_000                # 25k warm-up + 5k trained steps a cell
 LEARNING_STARTS = 25_000
+EVAL_EVERY = 5_000        # = e4_anf_run.EVAL_EVERY (the test asserts it)
 VENUES = ("kaggle-cpu", "kaggle-gpu")
 CAP_S = {"kaggle-cpu": 100 * 60, "kaggle-gpu": 20 * 60}
 TIMEOUT_S = {"kaggle-cpu": 3 * 3600, "kaggle-gpu": 45 * 60}
@@ -150,6 +151,27 @@ def read(r: dict, venue: str) -> dict:
         out["hours_a_run_trained"] = h_run
         # both arms ran at once in one session: a session carries len(ARMS) lives
         out["session_h_for_10_runs"] = h_run * 10 / len(ARMS)
+        # The trained-only price above omits what a 1M life also pays: its 200
+        # evaluations (every EVAL_EVERY, EVAL_EPS deterministic episodes) and its
+        # warm-up. On the T4 probe the 6 evals cost 37 s of a 5k-step cell's 76 s.
+        # The WHOLE price bills each arm its own warm-up + trained + evals, and a
+        # session (both arms at once) lasts as long as its slower whole life.
+        whole = {}
+        for arm in ARMS:
+            c = cells[arm]
+            if not (c.get("wall_s") and c.get("trained_wall_s") is not None
+                    and c.get("eval_wall_s") is not None):
+                break
+            n_ev_cell = T // EVAL_EVERY
+            warm_s = c["wall_s"] - c["trained_wall_s"] - c["eval_wall_s"]
+            # the cell's warm-up IS a 1M life's warm-up (same LEARNING_STARTS)
+            whole[arm] = (warm_s
+                          + (1_000_000 - LEARNING_STARTS) / out["rate"][arm]
+                          + (1_000_000 // EVAL_EVERY) * c["eval_wall_s"] / n_ev_cell)
+        else:
+            h_whole = {a: s / 3600 for a, s in whole.items()}
+            out["hours_a_run_whole"] = h_whole
+            out["session_h_for_10_runs_whole"] = max(h_whole.values()) * 10 / len(ARMS)
     return out
 
 
