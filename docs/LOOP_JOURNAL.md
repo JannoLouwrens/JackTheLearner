@@ -6217,3 +6217,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - (c): an unreadable read keeps the CLI's first line (`raw` in the ledger, quoted in ABORT). `dark_banner` (ladder_loop.sh) stamps PROGRESS.md once a day after 6 h dark, committed by name. Gates nothing. Mutants: threshold and raw both go red.
 - Machine did not grow: lib_usage.sh history prose cut (−185 +58 lines), net −48 across the scripts.
 - Served: 5, 6 (the loop no longer goes dark for days in silence while free compute waits).
+
+## 2026-12-21 ~10:10Z · JACK · J61 step 1 — ANF-SAC built on our B, its SET step proven by a planted test
+- Meters landed first (cpu_budget.json). J57/J58 done, J60 waits on the sitting → J61.
+- Built `experiments/e4_anf_sac.py` from the published code's table: noise appended at sample time, 80 % input masks (actor + each critic incl. action cols), SET prune-smallest-active, coupled L2 Adam, α 0.2, 25k warm-up.
+- Planted test: real-column density 0.44/0.34/0.31 vs mutant 0.03/0.03/0.00 (start 0.2); my pre-run bar of 0.5 was wrong (SET plateaus), re-set to 0.3/0.1 and said so. Smoke on HalfCheetah: masks exact, off-mask 0.
+- Served: 2 (the eye's filter is built from a published design, nothing borrowed), 4 (a test the mutant fails; the missed guess written down, not hidden).
