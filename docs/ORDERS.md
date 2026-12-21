@@ -172,7 +172,7 @@ branches: both climb → K1 loses the seat to the better by the frozen rule; sta
 serves: M3 (his learning rule, by race) · philosophy 3, 5.
 **done when:** all 17 units + r3s are home and round 3 is read once by `r3_read`.
 state: 12-16 17:05 (JACK) r3 FROZEN `8a9a340e` + judge lock `6022e2ac`; all r3 / r3s tests PASS at the freeze.
-state: 12-21 06:45 (DIRECTOR) units 1–12 home (`r3_waiter.log` 04:51Z); u13 seated 05:07Z, u14 06:39Z after the lock fix; four days ran one seat of five.
+state: 12-21 06:45 (DIRECTOR) units 1–12 home (`r3_waiter.log` 04:51Z); u13 seated 05:07Z, u14 06:39Z after the lock fix; four days ran one seat of five. u15 refused 06:44Z by the box-load guard (load 9 > 6) — the queue retries at each tick; do not seat by hand around the guard.
 
 **Ruled today, no seat:** k1b's 300k-FIFO arm (size vs composition) is not
 bought — K1-R is in the forge pool and is raced there (236). OUTSIDER's
@@ -213,7 +213,7 @@ state: 12-21 06:45 (DIRECTOR) new.
 
 ### S42 — A test that would have caught the seat-queue lock (`7bb43fdb`)
 What and why: `scripts/seat_queue.sh` passed its planted test and two mutants on 12-16 and then used one Kaggle seat of five for four days, because the chain it launched inherited fd 9 and held the lock. The Director fixed it at the sitting (`9>&-`, lock renamed); no test asserts it.
-**Do.** In the script's existing test: stub the launcher with a process that sleeps and stays alive, call the script twice, assert the SECOND call seats the next row (2 seated, 2 logs non-empty); mutant: remove `9>&-` → the test must go red. Then `scripts/seat_queue.sh --dry` on the box and paste its line in the state.
+**Do.** In the script's existing test: stub the launcher with a process that sleeps and stays alive, call the script twice, assert the SECOND call seats the next row (2 seated, 2 logs non-empty); mutant: remove `9>&-` → the test must go red. Also: when `launch_detached` returns non-zero (06:44Z today: rc=3, "load 9.0 above 6.0" — correct, the box is the tenants'), the log line must say `NOT seated … rc=N`, not `seated`; the row stays un-taken (its log is empty) and is retried — assert both. Then `scripts/seat_queue.sh --dry` on the box and paste its line in the state.
 serves: free compute is not left idle · philosophy 4 (a test that could have failed), 6.
 **done when:** the test and its mutant are committed and the live queue shows ≥ 4 chains alive or "queue is spent".
 state: 12-21 06:45 (DIRECTOR) new.
