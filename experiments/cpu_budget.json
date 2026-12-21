@@ -3931,14 +3931,14 @@
         "W.1": 21.04,
         "W0.PL": 91.61,
         "detached:chain_r3_12.log": 576.67,
-        "detached:chain_r3_13.log": 492.56,
-        "detached:chain_r3_14.log": 396.65,
-        "detached:chain_r3_15.log": 362.71,
-        "detached:chain_r3_16.log": 343.08,
-        "detached:chain_r3_17.log": 343.25,
+        "detached:chain_r3_13.log": 513.62,
+        "detached:chain_r3_14.log": 407.01,
+        "detached:chain_r3_15.log": 383.79,
+        "detached:chain_r3_16.log": 364.31,
+        "detached:chain_r3_17.log": 364.16,
         "detached:forager_heat_probe.log": 1257.83
       },
-      "used_s": 6894.95
+      "used_s": 6989.59
     }
   },
   "last_child_s": {
