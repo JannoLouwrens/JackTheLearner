@@ -6278,3 +6278,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Wrote `experiments/e4_anf_read.py`: the frozen STATUS-A rule in code (ANF > dense on ≥ 4 of 5 paired seeds AND both means in [0.75, 1.25] × 9250.4 / 6124.3; score = last 20 of 200 evals, recomputed and checked against the kernel's own number). Refuses a missing seed, wrong pin, cut life, off-grid evals, score mismatch, a second read. `--check` never prints scores.
 - Test 6 PASS (rule text checked AT the pin, not today's file); 5 mutants red (3 wins, wider band, no recompute, all-evals mean, open band edge). `d25db653`.
 - Served: 4 (the analysis is fixed in code before any number exists, so nothing can be fitted to the result), 3.
+
+## 2026-12-21 18:40Z · JACK · J61 + J52 tend (short slot)
+- J57/J58 DONE, J60 waits on the 12-22 sitting, Next-up 1–2 already done → tend only.
+- J61: chain alive, seed 3101 RUNNING on Kaggle (checked there); reader `--check` refuses 0/5 home, prints no scores.
+- J52: u13 home, u14–17 running; r3s 1–2 refused by Kaggle's 5-CPU-session cap (queue retries). r3s may land after the waiter gives up (12-23 14:10Z) → re-arm 12-22 18Z if needed.
+- Served: 4 (results read only by the frozen readers, once, when whole) — thin slot; nothing new built because every open order is waiting on runs already bought.
