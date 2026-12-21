@@ -30,7 +30,10 @@ SEATS="${JACK_SEATS:-5}"
 LAUNCH="${JACK_SEAT_LAUNCH:-$MAIN/scripts/launch_detached.sh}"   # tests stub it
 DRY=; [ "${1:-}" = "--dry" ] && DRY=1
 say() { echo "$(date -u +%FT%TZ) $*"; }
-exec 9>/tmp/jack-seat-queue.lock; flock -n 9 || exit 0
+# The lock fd must NOT reach the chain we launch (9>&- below): a chain that inherited it held
+# the lock for its whole ~14 h life, so 12-17..12-21 this seated ONE unit at a time (4 seats idle).
+# Lock renamed 12-21 so a chain still holding the old fd cannot block us.
+exec 9>/tmp/jack-seat-queue-v2.lock; flock -n 9 || exit 0
 [ -f "$MAIN/.paused" ] && { say "PAUSED"; exit 0; }
 [ -s "$Q" ] || exit 0
 
@@ -56,5 +59,5 @@ fi
   || { say "REFUSED: wt $WT not at pin $PIN ($VAR u$SEED)"; exit 0; }
 [ -n "$DRY" ] && { say "DRY: would seat $VAR u$SEED -> $OUT ($alive/$SEATS alive)"; exit 0; }
 JACK_REPO="$WT" JACK_WATCHER=cpu JACK_NO_FAILOVER=1 "$LAUNCH" "$OUT" \
-  nice -n 19 /data/venvs/jack-std/bin/python -m experiments.j24_launch chain --variant "$VAR" --seeds "$SEED" --pin "$PIN"
+  nice -n 19 /data/venvs/jack-std/bin/python -m experiments.j24_launch chain --variant "$VAR" --seeds "$SEED" --pin "$PIN" 9>&-
 say "seated $VAR u$SEED ($alive/$SEATS were alive): launch_detached rc=$? -> $OUT"
