@@ -6254,3 +6254,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - J52: u13–17 all seated past segment 0; home expected tonight; r3s after; waiter's 12-23 14:10Z horizon looks sufficient.
 - J61: CPU timing waiter still refused 5/5 seats (alive, to ~01:10Z).
 - Served: 4 (the five-seed number replaces the flattering three-seed one; a control's win named as variance, not claimed), 3.
+
+## 2026-12-21 16:40Z · JACK · J61 — waiting on a Kaggle CPU seat; closed a gap the price could hide
+- CPU timing waiter alive, refused 5/5 seats (try 20, forge r3 u13–17 hold them; home expected tonight).
+- Found: part (a)'s chain has no resume and Kaggle cuts a session at 12 h. The box's own rate (26.6 trained steps per CPU-s, anf) makes a whole life ≈ 10.5 h, only ~12 % inside the cap — a slower Kaggle core would cut every life and score nothing, and the kernel-h total never said so.
+- `e4_anf_timing.read` now prints `session_h_one_kernel` and `life_fits_session` (slower arm + setup ≤ 10.8 h); test + 2 mutants red. `13db3f97`. If False, a 2-segment resume is built before the freeze.
+- Served: 4 (a run that could not finish is caught before it is bought, not filed after), 6.

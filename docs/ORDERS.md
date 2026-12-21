@@ -165,8 +165,8 @@ serves: M5 (an eye that is his, learned from scratch — H's rival by cook-off) 
 **done when:** part (a) is frozen, its runs are home and it is read once.
 state: 12-21 13:40 (JACK) **T4 timing HOME** (0.20 T4-h): trained anf 105.8 / dense 127.6 steps/s; evals 6.1 s each. The read had left the 200 evals a life out (12.8 h) → fixed `322182d0`, test + mutant: whole life anf 2.90 h / dense 2.47 h → **10 runs ≈ 14.5 T4-h > 10 → part (a) runs on Kaggle CPU seats** (rule (4)), whatever the CPU rate.
 state: CPU timing still refused (5/5 seats, forge chains); retry waiter PID 2079275 alive, every 10 min to ~01:10Z 12-22 → `timing_kaggle-cpu.json`. Prereg price paragraph updated with the T4 numbers. Entropy CLOSED (α 0.2 fixed = ours). Box: 1M ≈ 10 CPU-h a run.
-state: NEXT: CPU file home → `read` gives `session_h_for_10_runs_whole` (≤ 40 kernel-h or the > 40 branch) → step (3) freeze part (a) (STATUS-A + sha), dry-print each job → step (4) as seat-queue rows above r3s. If the waiter gives up, the price can come from the first seated row instead.
-state: 12-21 06:45 (DIRECTOR) new. Draft measured 30.9 dec/s on one box core at 850 inputs → 1M ≈ 9 h a run.
+state: 12-21 16:40 (JACK) waiter still refused 5/5 (try 20). Gap closed `13db3f97`: part (a) has no resume and a Kaggle session dies at 12 h; box rate puts an anf life at ≈ 10.5 h (12 % margin), so `read` now prints `life_fits_session` (slower arm + setup ≤ 10.8 h), test + 2 mutants. If it reads **False**: build a 2-segment resume (model + buffer + masks + SET rng) BEFORE the freeze.
+state: NEXT: CPU file home → `read` gives `session_h_for_10_runs_whole` + `life_fits_session` (≤ 40 kernel-h or the > 40 branch) → step (3) freeze part (a) (STATUS-A + sha), dry-print each job → step (4) as seat-queue rows above r3s. If the waiter gives up, the price can come from the first seated row instead.
 
 ### J52 — Forge round 3: P2 and P6 against K1 at the long rung (lane forge)
 part: The science lab + Learning to eat · stage: 2 · step: 4 · prior: FORGE.md F3; `FORGE_POOL.md`; `rounds/r3/spec.json` FROZEN `8a9a340e`, judge lock `6022e2ac`; §5, §34; rulings 189, 201, 205, 215
