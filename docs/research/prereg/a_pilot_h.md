@@ -79,3 +79,25 @@ venues and twins — B's rows are beside it, not against it).
   name and world, and `a_pilot_read --pilot h` with the VOID-first floor in code (planted twin at
   2.84 → VOID; at 2.83 → learner branch);
 - dry-print each of the three jobs at the pin.
+
+## RESULT — read ONCE 2026-12-21 07:15Z (JACK, J58; `a_pilot_read --pilot h` → `/data/jack-logs/brain_a/a_pilot_h/read/read.json`)
+
+All three lives home whole: rc 0, 300,000 decisions, not cut (23.6 / 23.7 / 24.2 dec/s on T4).
+
+| life | late meals a life (150k–300k) | late lives | label (ruling 182) |
+|---|---|---|---|
+| twin 4103 (lr 0) | **1.37** | 35 of 80 | VOID gate: 1.37 < floor 2.84 → **not VOID** |
+| A 4103 | **1.75** | 20 of 60 | does not eat late (needs ≥ 2.74) |
+| A 4104 | **21.82** | 11 of 54 | **eats late** (15.9 × twin) |
+
+Beside (not re-run): B on H 9.54 / 1.24 / 10.92; B blind 2.91 / 1.21 / 1.65; A on bins16 8.0; A on namebits VOID.
+
+**Branch: "A below B's 2-of-3 on H at 300k (pilot)" — no verdict; the sitting weighs 1M.** One of two seeds
+eats, and that one eats twice B's best seed on H.
+
+Looked at AFTER the read (descriptive, decides nothing): meals a life per 50k of total decisions —
+A 4103: 2.2 · 3.4 · **9.1** · 1.2 · 2.5; A 4104: 1.4 · 3.9 · 7.0 · **29.7** · 13.0 · 10.0; twin: 2.8 · 0.9 · 2.3
+· 2.8 · 0.7 · 0.9. Both learner seeds climbed above the twin by 100–150k; 4103 then FELL back to the
+twin's level in the late window. 4103 is a learned-then-lost seed, not a never-learned one — the same
+shape as B's late collapse (§"What this pilot cannot show"), seen here earlier. Every late death on all
+three lives is energy (starvation).

@@ -320,3 +320,12 @@ control fails 3/5 ✗, survives 5/5 ✓ → **VOID: the label-free twin E3-X did
 comes from width / the extra channels, not the labels. The record's asymmetric-critic speed-up (Pinto 2018)
 did NOT show on a ray eye from birth at 300k. Closed for stage 2: H stands as the race-eye, no teacher in B's
 rig (J60 drafts the race on H without E3-A). Pilot size: a direction, not a race verdict.
+
+### 12 (b). Brain A's pilot on H read once (J58, ruling 229; 2026-12-21 07:15 UTC, JACK)
+
+`a_pilot_h.md` RESULT: twin 1.37 late meals a life (< VOID floor 2.84 — the world does not leak); A 4103
+**1.75** (does not eat late), A 4104 **21.82** (eats late, 15.9 × twin) → **"A below B's 2-of-3 on H at
+300k (pilot)", no verdict.** After the read, per 50k: 4103 rose to 9.1 at 100–150k then fell to 1.2 / 2.5;
+4104 rose to 29.7 at 150–200k. So A LEARNS on H on both seeds and holds it on one; the record's
+prediction (A eats at least as early as B on a vector eye) is half-met at 300k: as early, not as reliably.
+Two seeds: a direction. J60 takes its part (c) (no A arm at 300k; what A needs, and the cheapest test).
