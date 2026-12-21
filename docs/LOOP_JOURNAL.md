@@ -6352,3 +6352,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - So measured first: `experiments/e4_rate_probe.py` (smoke seed 911, anf, 125k, rate per 5k chunk, written every chunk) detached 22:12Z, `/data/jack-logs/e4/probe/`. ~65 min. Branch written in J61's state; INBOX QUESTION for the sitting if the rate falls with age.
 - Disclosure: reading 3101's record for its timing fields I printed both arms' `score_last10pct`. The read rule is frozen (88fc1a39, `e4_anf_read`) and nothing here moves it; the scores are in no doc.
 - Served: 4 (a reproduce row of 5 seeds is not quietly shrunk to 3 by CUT lives) and 6 (free CPU seats not burned on a price that the GPU life already disproved).
+
+## 2026-12-21 22:40Z · JACK · J61 — rate flat with age; leftover seed 3105 seated on a Kaggle CPU session
+- Meters landed first. Box probe `e4_rate_probe` (anf, smoke seed 911, 125k): trained rate 60.3 → 62.6 steps/s, last/first **1.04** over 20 chunks — no slowing with age, so 3101's 0.74× on T4 is a venue effect and the 9.12 h CPU pair price stands. (Probe used ~2.4 cores despite OMP=1: cpu_s 192 / wall 81 a chunk.)
+- Built `e4_anf_chain cpu` (`0e317ca6`): one leftover seed whole on one CPU session, cap 11 h, same harness at the frozen pin; only `certain_leftover()` seeds (unreachable by T4 even at the price) — today 3105 only, so no seed runs twice. Reader requires the cpu backend for a cpu-venue summary. 9/9 PASS, 2 mutants red.
+- 3105 pushed `jack-cpu-1797892702`, RUNNING. 3104 follows once 3103's T4 attempt is written. My INBOX QUESTION withdrawn.
+- Served: 4 (the 5-seed reproduce rule is kept whole, not shrunk to 3 seeds) and 6 (free CPU session instead of over-cap GPU).
