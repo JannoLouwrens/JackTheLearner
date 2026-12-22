@@ -21,9 +21,14 @@ G  `gate` — one logit per input (ALL of them, eye and body: the paper gates th
    How it is shared here: the critic owns phi; the actor holds a copy, detached, that
    `GateSAC` overwrites with the critic's online phi before every actor step. The actor steps
    right after the critic in every sbx update, so the copy equals phi whenever it is read.
-   Ours: gate applied after VecNormalize; phi's Adam lr is B's 3e-4 (theirs is in an appendix
-   we do not hold); the target critic uses the Polyak copy of phi (sbx soft-updates every
-   critic parameter; the paper does not say); K1's resets put phi back to 0 with the rest.
+   Two settings copied from the authors' CODE (12-22, github.com/nshmn/
+   architectural-bias-for-state-abstraction @ 0a05f587, only_sac_20_20_distractors_critic_attention.py;
+   the first build had both wrong): the gate's Adam lr is 1e-3 (it sits in their critic's optimiser;
+   paper table 1 says the same), and the TARGET critic reads the live phi, not a Polyak copy.
+   Built as: the stored parameter is phi / GATE_K, so Adam at B's 3e-4 moves phi at 1e-3 (Adam ignores
+   the scale of a gradient); `GateSAC` writes the live phi into the target before each critic step.
+   Ours, not theirs: B's critic stays at 3e-4 with LayerNorm (theirs 1e-3, no norm); the gate is applied
+   after VecNormalize (theirs: raw state); K1's resets put phi back to 0 with the rest.
 
 Proof: experiments/tests/test_learned_eye.py; carry identity: tests/test_e4b_chain.py."""
 from __future__ import annotations
@@ -39,6 +44,7 @@ from sbx.common.policies import ContinuousCritic, Flatten, SquashedGaussianActor
 N_RAYS, N_CH = 128, 9          # jack_env row128 + paint="namebits"
 VISION_DIMS = N_RAYS * N_CH    # vision is first in jack_env's SENSES order
 HIDDEN, FEAT, SECTORS = 32, 16, 4
+GATE_K = 1e-3 / 3e-4           # the authors' gate lr over B's lr
 
 
 class RayDecoder(nn.Module):
@@ -59,12 +65,12 @@ class RayDecoder(nn.Module):
 
 
 class Gate(nn.Module):
-    """(..., n) -> sigma(phi) * (..., n)."""
+    """(..., n) -> sigma(GATE_K * p) * (..., n); phi = GATE_K * p."""
 
     @nn.compact
     def __call__(self, x: jnp.ndarray) -> jnp.ndarray:
         phi = self.param("phi", nn.initializers.zeros_init(), (x.shape[-1],), jnp.float32)
-        return nn.sigmoid(phi) * x
+        return nn.sigmoid(GATE_K * phi) * x
 
 
 class FilterActor(nn.Module):
@@ -128,8 +134,20 @@ def sync_gate(actor_state, qf_state):
     return actor_state.replace(params=p)
 
 
+def sync_target_gate(qf_state):
+    """The target critic's phi <- the online phi (one gate everywhere, as the authors' code)."""
+    t = qf_state.target_params
+    t = {**t, "params": {**t["params"], "front": qf_state.params["params"]["front"]}}
+    return qf_state.replace(target_params=t)
+
+
 class GateSAC(SAC):
-    """sbx's SAC, with the actor's gate overwritten by the critic's before each actor step."""
+    """sbx's SAC, with one live gate: the critic's phi is written into the target critic before
+    each critic step and into the actor before each actor step."""
+
+    @staticmethod
+    def update_critic(actor_state, qf_state, *args):
+        return SAC.update_critic(actor_state, sync_target_gate(qf_state), *args)
 
     @classmethod
     def update_actor_and_temperature(cls, actor_state, qf_state, ent_coef_state,

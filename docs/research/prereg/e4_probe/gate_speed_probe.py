@@ -5,7 +5,7 @@ Prints mean gate on informative / other inputs and held-out error (1.0 = learned
     PYTHONPATH=. taskset -c 3 nice -n 19 /data/venvs/jack-std/bin/python docs/research/prereg/e4_probe/gate_speed_probe.py on"""
 import sys, time
 import jax, jax.numpy as jnp, numpy as np, optax
-from experiments.learned_eye import GateVectorCritic
+from experiments.learned_eye import GATE_K, GateVectorCritic
 
 N, K, STEPS = 1194, 10, 50_000
 off = sys.argv[1] == "off"
@@ -35,7 +35,7 @@ c, t0 = (par, st), time.time()
 for i in range(STEPS // 1000):
     c = many(c, jax.random.PRNGKey(1000 + i))
     if i + 1 in (1, 3, 5, 10, 20, 30, 40, 50):
-        g = jax.nn.sigmoid(c[0]["params"]["front"]["phi"])
+        g = jax.nn.sigmoid(GATE_K * c[0]["params"]["front"]["phi"])
         e = ((net.apply(c[0], xt, jnp.zeros((2048, 3)))[..., 0] - yt) ** 2).mean() / yt.var()
         print(f"{sys.argv[1]} {(i+1)*1000:6d} gate {float(g[:K].mean()):.3f} / {float(g[K:].mean()):.3f} err {float(e):.3f} {time.time()-t0:.0f}s", flush=True)
     if time.time() - t0 > 400:

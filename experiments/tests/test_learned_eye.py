@@ -9,13 +9,15 @@
 (3) arm dicts = E2B-NB / E2B-N + ONE key; older dicts unchanged.
 (4) real sbx learns 600 decisions on each filter: finite, filter moved; G: the actor's phi equals
     the critic's bit for bit and is not 0; MUTANT plain SAC: the actor's phi stays 0.
-(5) a K1 reset puts G's phi back to 0 in both nets."""
+(5) a K1 reset puts G's phi back to 0 in both nets.
+(6) the authors' two settings: one critic step moves phi by 1e-3 and a weight by at most B's 3e-4;
+    a target critic holding a wrong phi changes nothing. MUTANT plain SAC: it changes the step."""
 import jax
 import jax.numpy as jnp
 import numpy as np
 import optax
 
-from experiments.learned_eye import (ALGO, FEAT, N_CH, N_RAYS, POLICY_KWARGS, SECTORS, VISION_DIMS,
+from experiments.learned_eye import (ALGO, FEAT, GATE_K, N_CH, N_RAYS, POLICY_KWARGS, SECTORS, VISION_DIMS,
                                      GateActor, GateSAC, GateVectorCritic, RayDecoder)
 from experiments.pilot_b2 import PILOT_E2B_ARMS, PILOT_E4_ARMS, arm_cfg
 
@@ -55,7 +57,7 @@ def _fit(detach):
     act = jnp.zeros((256, 3))
     par = net.init({"params": jax.random.PRNGKey(3), "dropout": jax.random.PRNGKey(4)},
                    jnp.zeros((256, n)), act)
-    tx = optax.adam(1e-3)
+    tx = optax.adam(3e-4)      # B's rate; the gate moves at GATE_K times it
     st = tx.init(par)
 
     @jax.jit
@@ -70,7 +72,7 @@ def _fit(detach):
     for _ in range(3000):
         x = rng.normal(size=(256, n)).astype(np.float32)
         par, st = step(par, st, jnp.asarray(x), jnp.asarray((x[:, :k] @ w).astype(np.float32)))
-    g = 1 / (1 + np.exp(-np.asarray(par["params"]["front"]["phi"])))
+    g = 1 / (1 + np.exp(-GATE_K * np.asarray(par["params"]["front"]["phi"])))
     return g[:k].mean(), g[k:].mean()
 
 
@@ -149,6 +151,30 @@ def test_learns():
     print("(5) K1 reset puts the gate back to 0 in both nets")
 
 
+def test_authors_gate():
+    from experiments.pilot_b import make_b
+    m = make_b(_venv("E4-G", 5302), 5302, 600, critic="gate", learning_starts=200)
+    act, qf, ent = m.policy.actor_state, m.policy.qf_state, m.ent_coef_state
+    rng, n = np.random.default_rng(3), m.observation_space.shape[0]
+    f = lambda *sh: jnp.asarray(rng.normal(size=sh).astype(np.float32))
+    batch = (f(64, n), jnp.tanh(f(64, m.action_space.shape[0])), f(64, n), f(64),
+             jnp.zeros(64), jnp.full(64, 0.99), jax.random.PRNGKey(5))
+    t = qf.target_params
+    bad = qf.replace(target_params={**t, "params": {**t["params"], "front": {"phi": f(n) * 3}}})
+    step = lambda cls, q: cls.update_critic(act, q, ent, *batch)[0].params["params"]
+    good, wrong = step(GateSAC, qf), step(GateSAC, bad)
+    same = lambda a, b: all((np.asarray(x) == np.asarray(y)).all() for x, y in
+                            zip(jax.tree_util.tree_leaves(a), jax.tree_util.tree_leaves(b)))
+    assert same(good, wrong), "the target critic's own phi leaked into the step"
+    assert not same(step(ALGO["ray_dec"], qf), step(ALGO["ray_dec"], bad)), "mutant not caught"
+    old = qf.params["params"]
+    dphi = GATE_K * np.abs(np.asarray(good["front"]["phi"]) - np.asarray(old["front"]["phi"]))
+    dw = max(float(np.abs(np.asarray(a) - np.asarray(b)).max()) for a, b in
+             zip(jax.tree_util.tree_leaves(good["heads"]), jax.tree_util.tree_leaves(old["heads"])))
+    assert abs(np.median(dphi) - 1e-3) < 5e-5 and dw < 3.2e-4, (np.median(dphi), dw)
+    print(f"(6) phi steps {np.median(dphi):.1e}, weights <= {dw:.1e}; target reads the live gate, mutant caught")
+
+
 if __name__ == "__main__":
-    test_decoder(); test_gate_finds_inputs(); test_arms(); test_learns()
+    test_decoder(); test_gate_finds_inputs(); test_arms(); test_learns(); test_authors_gate()
     print("ALL PASS")

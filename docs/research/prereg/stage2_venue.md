@@ -65,4 +65,30 @@ remembering. No bar was moved for it.
 
 ## RESULT
 
-(not read)
+**Read ONCE 2026-12-22 13:39Z by the submitter, from kernel `jack-cpu-1797928067` (5.2 h, pin `2f690b79`, 100 cells whole).
+NO WORLD PASSES. The control V0 fails, as it must.** Records: `stage2_venue_result/`.
+
+| floor meals per 1k, mean of 5 | P | R | M | M-x | W | (a) P ≥ 3R | (b) M ≥ 1.5R | M-x < 1.2R | (c) R ≥ 2W |
+|---|---|---|---|---|---|---|---|---|---|
+| V0 today | 5.42 | 3.18 | 3.00 | 2.95 | 0.87 | 0/5 | 0/5 | 4/5 | 5/5 |
+| V1 sight 2.5 m | 5.42 | 2.40 | 2.71 | 2.30 | 0.87 | 0/5 | 0/5 | 4/5 | 5/5 |
+| V2 V1, scarcer | 5.47 | 2.51 | 3.10 | 2.33 | 0.88 | 0/5 | 1/5 | 5/5 | 5/5 |
+| V3 V1, food moves | 3.07 | 1.53 | 1.95 | 1.81 | 0.67 | 0/5 | (0/5) | (3/5) | 5/5 |
+
+**Which clause failed where:** (a) and (b) in every world; (c) held in every world.
+
+**Described after the read; decides nothing.**
+- **(a) was nearly out of reach by arithmetic, and nobody checked before the freeze.** The ruler counts two foods, and each regrows
+  d × 66.9 s after a meal, so no forager can pass 8.0 floor meals per 1k (V0, V1) or 7.0 (V2). Three times R's mean is 9.5 in V0,
+  7.2 in V1 and 7.5 in V2: impossible in V0 and V2, 90 % of all food grown in V1. P takes 68–78 % of the cap. At
+  P's 5.4, (a) needs R ≤ 1.8.
+- **Shorter sight costs the reactive forager only a quarter** (3.18 → 2.40).
+- **True places beat scrambled ones a little, and more where food is scarcer:** M over M-x, ratio of means, 1.02 (V0), 1.18 (V1), 1.33 (V2).
+  By seed it is a coin (above 1 on 3 of 5 in V1, 4 of 5 in V2). In V3, where memory is useless by construction, M is still 1.28 × R and M-x
+  1.18 × R: part of M's gain is walking somewhere with purpose, not remembering.
+
+**At most two next worlds, proposed for the sitting, not run:**
+- **V4:** V2 + food that cannot be shoved (a remembered place stays true) + `sight_range` 1.5 m (R must fall to ≤ 1.8 for (a)).
+- **V5:** V4 with the foods laid farther apart, so that wandering finds them less often.
+- Both need a build (a fixed-food option; a spacing option). Before a freeze, print the food cap beside 3 × R from a smoke run: a world
+  where 3 × R is above what P can reach is not worth its cells.

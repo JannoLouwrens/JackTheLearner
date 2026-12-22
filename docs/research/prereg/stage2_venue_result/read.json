@@ -1,0 +1,84 @@
+{
+ "worlds": {
+  "V0": {
+   "seeds": {
+    "a": 0,
+    "b": 0,
+    "b_control": 4,
+    "c": 5
+   },
+   "a": false,
+   "b": false,
+   "c": true,
+   "mean": {
+    "P": 5.415,
+    "R": 3.175,
+    "M": 3.0,
+    "M-x": 2.95,
+    "W": 0.87
+   },
+   "passes": false
+  },
+  "V1": {
+   "seeds": {
+    "a": 0,
+    "b": 0,
+    "b_control": 4,
+    "c": 5
+   },
+   "a": false,
+   "b": false,
+   "c": true,
+   "mean": {
+    "P": 5.415,
+    "R": 2.4,
+    "M": 2.71,
+    "M-x": 2.3,
+    "W": 0.87
+   },
+   "passes": false
+  },
+  "V2": {
+   "seeds": {
+    "a": 0,
+    "b": 1,
+    "b_control": 5,
+    "c": 5
+   },
+   "a": false,
+   "b": false,
+   "c": true,
+   "mean": {
+    "P": 5.465,
+    "R": 2.51,
+    "M": 3.1,
+    "M-x": 2.33,
+    "W": 0.88
+   },
+   "passes": false
+  },
+  "V3": {
+   "seeds": {
+    "a": 0,
+    "b": 0,
+    "b_control": 3,
+    "c": 5
+   },
+   "a": false,
+   "b": false,
+   "c": true,
+   "mean": {
+    "P": 3.07,
+    "R": 1.525,
+    "M": 1.95,
+    "M-x": 1.805,
+    "W": 0.67
+   },
+   "passes": null
+  }
+ },
+ "gate_broken": false,
+ "venues": [],
+ "memory_beats_R_anywhere": true,
+ "read_at": "2026-12-22T13:39:41Z"
+}

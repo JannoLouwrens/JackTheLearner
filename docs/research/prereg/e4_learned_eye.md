@@ -191,12 +191,18 @@ arms, a carry test each, a launcher variant, one timing cell for G, A, D.
 
 ## Not verified / open
 
-G's gate moves slowly on a toy (`e4_probe/gate_speed_probe.py`: 10 useful of 1194 inputs, B's critic and Adam rate): after
-5,000 gradients it reads 0.557 on the useful ones and 0.473 on the rest, and the held-out error is 0.003 against 0.004 with
-no gate. Not run to the 50,000 gradients between two resets. At 5,000, almost no filtering has happened.
+**G's settings, read from the authors' code (12-22, `github.com/nshmn/architectural-bias-for-state-abstraction` @ `0a05f587`,
+`only_sac_20_20_distractors_critic_attention.py`; the paper's Appendix C was in our copy all along, and this page said it was not).**
+Two settings of our first build were wrong and now match: the gate's Adam lr is 1e-3 (ours was 3e-4), and the target critic
+reads the live gate (ours read a Polyak copy). Still ours: B's critic at lr 3e-4 with LayerNorm (theirs 1e-3, none), the gate after
+VecNormalize (theirs on the raw state), K1's resets. Same: logits start at 0, observations gated and actions not, one gate
+for actor and critics, trained by the critic loss, batch 256, τ 0.005. Paper table 1 lists a max grad norm of 10; the
+code has that line commented out, and so do we. Test (6) in `test_learned_eye.py`, mutant caught; G's cut-and-carry identity re-run and holds.
+On the toy (`e4_probe/gate_speed_probe.py`: 10 useful of 1194 inputs), gate on useful / other inputs after 5,000 gradients: 0.645 / 0.422
+(was 0.557 / 0.473); after 10,000: 0.651 / 0.361. Error 0.003 at 5,000, the same as before: the toy is solved either way, so this shows
+a faster filter, not a better learner. Not run to the 50,000 gradients between two resets.
 
-ANF's public code READ 12-21 (section above; six settings corrected); RLJ #113's Appendix C hyper-parameters
-(lr for the gate) not in our text copy; HalfCheetah-v3 vs v4 equivalence asserted from gym docs,
+ANF's public code READ 12-21 (section above; six settings corrected); RLJ #113's code READ 12-22 (above); HalfCheetah-v3 vs v4 equivalence asserted from gym docs,
 not measured; Kaggle rate for an 850-wide MLP inferred from e2b/e2c, not timed.
 
 ## Part (a) — built (J61 step 1, 2026-12-21, JACK)
