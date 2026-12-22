@@ -92,3 +92,15 @@ NO WORLD PASSES. The control V0 fails, as it must.** Records: `stage2_venue_resu
 - **V5:** V4 with the foods laid farther apart, so that wandering finds them less often.
 - Both need a build (a fixed-food option; a spacing option). Before a freeze, print the food cap beside 3 × R from a smoke run: a world
   where 3 × R is above what P can reach is not worth its cells.
+
+**Sizing the next world, 12-22 14:44Z (after the read; decides nothing; `python -m experiments.stage2_venue_sizing`).
+V4 as proposed is a knife edge: shorter sight cannot make a venue by itself.**
+- (a) P ≥ 3R and (c) R ≥ 2W together ask for P ≥ 6W, with R between 2W and P/3. Neither P (told) nor W (never looks) depends on
+  sight. In V2 that window is at most 0.38 meals per 1k wide, and it is EMPTY on 2 of the 5 seeds (V0, V1: 1 of 5; V3: 5 of 5). The
+  best single value of R lies inside it on 3 of 5. Each clause may miss a seed of its own, so a pass is not strictly impossible, only luck.
+- R measured on V2 at shorter sight, fresh smoke seeds 4498 / 4499, 20,000 decisions each: **1.5 m 1.80 / 2.55** (mean 2.18: too
+  good for (a), which needs ≤ 1.82 at V2's mean P); **1.0 m 1.35 / 1.30** (mean 1.33: too poor for (c), which needs ≥ 1.76 at V2's mean W).
+  Two seeds, no P or W flown beside them: a pilot.
+- Fixing food in place was not tried here (it needs the build); it may move P and W as well as R.
+- So the dial that matters is the one that lowers W: foods a blind wanderer seldom walks into. That is V5's spacing, not V4's
+  sight. A next world should print P / W ≥ 8 or so from a smoke run BEFORE its cells are bought.
