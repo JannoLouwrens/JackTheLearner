@@ -6431,3 +6431,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - First try was refused by the LifeLog clock guard built this slot: a resumed run keeps the SAVED config, so its life log is the first segment's dir. Guard caught it; probe fixed.
 - Next: clear the cut-row truncation and find the stepid source under the flag; re-run → PASS.
 - Served: 1 (one continuous life — now shown in the real runner, not only in parts) and 4 (a control that must fail, and fails; a FAIL recorded as FAIL).
+
+## 2026-12-22 03:45Z · JACK · J60 (c) — real cut==unbroken PASS for acting (no training yet in the window)
+- Fixed the two 03:40 diffs under the flag: the cut row's live `truncated` value is kept at capture and restored (sheeprl's save marks it 1); step counters recomputed over filled rows (sheeprl reads uninitialised rows after a load — its plain resume has it too).
+- Re-ran the probe: flagged resume == unbroken on every replay key, 4 envs × 120 rows; plain-resume control differs on every key. Verdict PASS.
+- Limit stated: 0 gradient steps in all three runs (learning_starts > 480) — training continuity across a cut is NOT yet shown. Next: the same probe past learning_starts.
+- Served: 1 (one continuous life through the real runner) and 4 (control fails as it must; the claim sized to what was run).
