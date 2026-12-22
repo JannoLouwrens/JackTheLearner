@@ -14,7 +14,7 @@ estimate (max of 2.95 h and the longest session seen) ≤ 15.0; a pair left over
 seat whole. A life still running at 4.5 h (1.55 × the measured 2.90 h) is CUT, scores nothing, and stops
 the chain (ruling 197's one relaunch is the next worker's). Part (b) stays DRAFT.**
 **STATUS-B: DRAFT 2026-12-22 (JACK worker, J61, ruling 254) — PART (b). Arms D, D-N, G, G-N are built, not
-frozen, not timed, not flown. The launcher (`--variant e4b`) reads THIS line and refuses until it says FROZEN.**
+frozen, not timed on Kaggle, not flown; the once-reader is built (`experiments/e4b_read.py`). The launcher (`--variant e4b`) reads THIS line and refuses until it says FROZEN.**
 
 Plan: part Eye, stage 2, steps 1 → 3 written here (step 4's cook-off drafted, not bought).
 Priors: PUBLISHED_PRIORS §35 (long form `/data/jack-research/j53_trunk_1215/B_noise.md`), §12.
@@ -133,6 +133,14 @@ A size choice for a draft arm; it says nothing about whether B eats.
 ≥ 150,000. An arm **eats**: late meals a life > 2 × Z's on ≥ 2 of 3 seeds; **harms** < 0.5 × Z
 on ≥ 2 of 3. An arm is **credited only if it eats AND its -N twin does not eat** (e2c's H/HY rule).
 A filter **filters** when its -N twin's late meals ≥ 0.8 × Z on ≥ 2 of 3 (e2b's N was ×0.31–0.48).
+**Which Z (added 12-22, before any seed; `experiments/e4b_read.py`).** The blind row flew twice on these seeds, and one
+seed's late meals moved ×0.67–0.80 with nothing changed but the machine (3.63 / 1.78 / 2.47 on T4 in e2b, 2.91 / 1.21 / 1.65
+on CPU in e2c). So each clause names its Z: "eats" beats 2 × the HIGHER; "harms" is under half the LOWER; a twin "eats"
+against the LOWER (the easier bar, so the credit is harder to earn). Credit also needs the twin read on all 3 seeds.
+**"Filters" as drafted cannot tell filtering from luck against the higher Z:** a blind creature flown again fails it on 2 of 3.
+Against the lower Z, that blind creature passes and e2b's unfiltered N still fails 3 of 3, so the reader uses the lower. It
+words a branch and never decides the credit. **For the sitting to confirm before a freeze.** Known rows through the reader:
+e2c's H eats, e2b's NB harms, N does not filter. Late meals per 1k decisions, unfinished lives included, print beside.
 Note for the sitting: E3 moved to 5 seeds / ≥ 4 of 5 (ruling 228); this draft keeps e2c's 3 / ≥ 2
 of 3 as the order says — the sitting may raise it before a freeze, never lower it.
 
@@ -148,6 +156,11 @@ moved).** Measured: 1152-wide cells on Kaggle CPU, 3 a kernel, 17.2–17.8 dec/s
 11.3); on T4, 4 a kernel, 22–30 dec/s with the conv cell slowest (e2b: 3.0–3.9 h a kernel). ANF over dense: wall
 × 1.10 on T4 (part (a), 3 seeds), × 1.04 on CPU (1 seed). INFERRED: G costs what ANF costs; D costs what e2b's conv cell S
 does, which on CPU is known only from the box (3.95 against 10.2 dec/s, × 2.6).
+
+**D's guess above was wrong (MEASURED 12-22 11:02, box, one pinned core each, seed 974, 1,024 trained decisions
+twice):** NB 8.4 / 8.7 dec/s, D 8.5 / 8.5, G 8.9 / 8.5. The shared decoder costs what the plain net costs, not × 2.6. At NB's
+Kaggle rate the 12 built cells are ≈ 4 kernels × 5.3 h = **21 kernel-h** (35 on slow hosts), and all 18 with arm A ≈ **32** (53),
+not 46 (75); 5 seeds ≈ 53 (88). The Kaggle timing cell still stands between this and a freeze. The table below is the older guess.
 
 | cells (300k, 3 seeds) | Kaggle CPU, 3 a kernel (slow host) | T4, 4 a kernel (worst) | CPU seat? |
 |---|---|---|---|
@@ -174,6 +187,10 @@ arms, a carry test each, a launcher variant, one timing cell for G, A, D.
 - Nothing filters at 300k → said as "not shown at 300k (pilot n = 3)", never extended in place.
 
 ## Not verified / open
+
+G's gate moves slowly on a toy (`e4_probe/gate_speed_probe.py`: 10 useful of 1194 inputs, B's critic and Adam rate): after
+5,000 gradients it reads 0.557 on the useful ones and 0.473 on the rest, and the held-out error is 0.003 against 0.004 with
+no gate. Not run to the 50,000 gradients between two resets. At 5,000, almost no filtering has happened.
 
 ANF's public code READ 12-21 (section above; six settings corrected); RLJ #113's Appendix C hyper-parameters
 (lr for the gate) not in our text copy; HalfCheetah-v3 vs v4 equivalence asserted from gym docs,

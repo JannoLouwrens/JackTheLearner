@@ -23,7 +23,8 @@ E2C = "/data/jack-logs/e2c/chains/e2c_s*.json"
 def probe(cell: dict) -> dict:
     """One raw chain cell (single env, lives in order). Pure."""
     lives, T = cell["lives"], int(cell["T"])
-    lo = j24_chain.E2B_LATE_FROM if cell.get("pilot_arm") in j24_chain.E2CM_ONLY else j24_chain.S2_LATE_FROM
+    lo = j24_chain.E2B_LATE_FROM if cell.get("pilot_arm") in (
+        j24_chain.E2B_ONLY + j24_chain.E2CM_ONLY + j24_chain.E4_ONLY) else j24_chain.S2_LATE_FROM
     frozen = j24_chain.s2_cell(cell)
     t, in_window, counted, unfinished = 0, 0.0, 0, 0
     for l in lives:

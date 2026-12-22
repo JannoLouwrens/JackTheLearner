@@ -274,7 +274,7 @@ S2_READER_ARM = {"S2-B": "B", "S2-F-blind": "F-blind",   # chain arm -> stage2_r
                  # J53 e2b / e2c (300k): read by experiments.e2b_read, files per variant dir
                  "E2B-Z": "Z", "E2B-N": "N", "E2B-NB": "NB", "E2B-S": "S",
                  "E2CM-Z": "Z", "E2CM-H": "H", "E2CM-HY": "HY",
-                 # E4 (b): read beside e2b's Z / N / NB and e2c's H; reader not built yet
+                 # E4 (b): read by experiments.e4b_read, against e2b's and e2c's Z
                  "E4-D": "D", "E4-D-N": "D-N", "E4-G": "G", "E4-G-N": "G-N",
                  # E3 (prereg e3_teacher_labels.md, ruling 228): its own reader, same contract
                  "E3-A": "E3-A", "E3-X": "E3-X",
