@@ -2,7 +2,9 @@
 
     PYTHONPATH=. nice -n 19 /data/venvs/jack-std/bin/python tests/test_venue_v6.py
 """
+import json
 import sys
+import tempfile
 from pathlib import Path
 
 import numpy as np
@@ -93,6 +95,86 @@ def test_refusals_and_table():
     t = V6.pooled([row("W", 1, 1000), row("W", 0, 3000), row("P", 5, 1000)])
     assert t["W"]["per_1k"] == 0.25 and t["P"]["per_1k"] == 5.0
     assert "V6" not in V.WORLDS and len(V.all_cells()) == 100
+
+
+def planted(**over):
+    """Every cell of a gate where V0 fails and V6, V6s pass; `over` moves one (world, forager)."""
+    base = {"V0": dict(P=5.4, R=3.2, M=3.0, W=.9, **{"M-x": 2.9})}
+    base["V6"] = base["V6s"] = dict(P=5.4, R=1.5, M=4.4, W=.55, **{"M-x": 1.2})
+    base = {w: dict(x) for w, x in base.items()}
+    for (w, f), x in over.get("move", {}).items():
+        base[w][f] = x
+    return {f"{w}|{f}|{s}": {"world": w, "forager": f, "seed": s, "decisions": V.N_DEC,
+                             "per_1k": base[w][f]} for w, f, s in V6.gate_cells()}
+
+
+def judged(cells):
+    with tempfile.TemporaryDirectory() as d:
+        f = Path(d) / V6.SUMMARY
+        f.write_text(json.dumps({"cells": cells}))
+        return V6.judge(V6.load(f))
+
+
+def refused(fn, word):
+    try:
+        fn()
+    except V.Refused as e:
+        assert word in str(e), e
+        return
+    raise AssertionError("not refused: " + word)
+
+
+def test_gate():
+    assert len(V6.gate_cells()) == len(set(V6.gate_cells())) == 65
+    assert not set(V6.SEEDS) & {4498, 4499, 4497, *V.SEEDS}
+    r = judged(planted())
+    assert r["venues"] == ["V6", "V6s"] and not r["gate_broken"]
+    # each clause alone can fail a world, and only that world (P and W are shared by both sights)
+    for move, left in (({("V6", "R"): 1.9}, ["V6s"]), ({("V6s", "M"): 2.2}, ["V6"]),
+                       ({("V6", "M-x"): 1.9}, ["V6s"]), ({("V6", "W"): 0.8}, []),
+                       ({("V6", "P"): 4.4}, [])):
+        assert judged(planted(move=move))["venues"] == left, move
+    good_v0 = {("V0", k): x for k, x in dict(P=5.4, R=1.5, M=4.4, W=.5, **{"M-x": 1.2}).items()}
+    r = judged(planted(move=good_v0))
+    assert r["gate_broken"] and r["venues"] == []
+    for lost, want in ((1, ["V6", "V6s"]), (2, ["V6s"])):         # 4 of 5 passes, 3 of 5 does not
+        c = planted()
+        for s in V6.SEEDS[:lost]:
+            c[f"V6|M|{s}"]["per_1k"] = 1.0
+        assert judged(c)["venues"] == want
+
+
+def test_reader_door():
+    c = planted()
+    for spoil in (lambda x: x.pop("V6|M|4501"), lambda x: x["V6|M|4501"].update(decisions=9),
+                  lambda x: x.update({"V0|P|4503": {"error": "boom"}}),
+                  lambda x: x["V6s|R|4502"].update(world="V6")):
+        d = json.loads(json.dumps(c))
+        spoil(d)
+        refused(lambda: judged(d), "1 of 65 cells not whole")
+    with tempfile.TemporaryDirectory() as d:
+        d = Path(d)
+        (d / "draft.md").write_text("**STATUS: DRAFT.** later FROZEN\n")
+        (d / "ok.md").write_text("**STATUS: FROZEN today**\n")
+        refused(lambda: V6.read(d, d / "draft.md"), "not FROZEN")
+        refused(lambda: V6.read(d, d / "ok.md"), "not home")
+        (d / V6.SUMMARY).write_text(json.dumps({"cells": c}))
+        assert V6.read(d, d / "ok.md")["venues"] == ["V6", "V6s"]
+        refused(lambda: V6.read(d, d / "ok.md"), "already read once")
+
+
+def test_kernel_path():
+    """The kernel's own runner, end to end on 60 decisions: worlds reach the cells, errors are records."""
+    with tempfile.TemporaryDirectory() as d:
+        r = V6.in_kernel(d, 2, [("V6s", "R", 4497), ("V0", "W", 4497), ("V6", "nobody", 4497)], 60)
+        assert r["V6s|R|4497"]["decisions"] == r["V0|W|4497"]["decisions"] == 60
+        assert "KeyError" in r["V6|nobody|4497"]["error"]
+        assert set(json.loads((Path(d) / V6.SUMMARY).read_text())["cells"]) == set(r)
+    for name, sight, room in (("V6", 2.5, 9.0), ("V6s", 1.5, 9.0), ("V0", None, None)):
+        with V6.world(name, V6.GATE[name]):
+            e = V.make_env(name, 4497)
+        assert (e.sight_range, e.arena_size, e.anchor_food) == (sight, room, name != "V0")
+    assert set(V.WORLDS) == {"V0", "V1", "V2", "V3"}
 
 
 if __name__ == "__main__":

@@ -35,7 +35,9 @@ Floor meals per 1k decisions, sight 2.5 m, difficulty 0.75. 10,000 decisions a c
 
 - Worlds: **V6** (sight 2.5 m) and **V6s** (sight 1.5 m), otherwise identical. **V0** today's world, the control: it must FAIL.
 - Foragers P, R, M, M-x, W as built, unedited. Fresh paired seeds **4501–4505**, 40,000 decisions a cell. P and W never look, so
-  they fly once for both sights: 8 cells a seed + V0's 5 = **65 cells ≈ 6.3 CPU-h**, one kernel, ≈ 1.6–3 h.
+  they fly once for both sights: 8 cells a seed + V0's 5 = **65 cells ≈ 6.3 CPU-h on the box**, one free Kaggle CPU kernel, ≈ 3.4 h (the first gate's 100 cells took 5.2 h).
+- Runner and reader: `experiments/stage2_venue_v6.py` (`job --pin`, `submit --pin`, `read`), the first gate's once-only door. Planted
+  tests: each clause fails alone, V0 passing breaks the gate, 3 of 5 fails, a missing or short cell refuses; five mutants caught.
 - Per world, each on ≥ 4 of 5 seeds: (a) P ≥ 3 R · (b) M ≥ 1.5 R and M-x < 1.2 R · (c) R ≥ 2 W.
 - Read once, when all 65 are whole. If both pass, the venue is V6: longer sight is nearer today's world.
 - Two sights are two tries at a pass. Said here so nobody has to find it later; the control and the 4-of-5 rule stay.

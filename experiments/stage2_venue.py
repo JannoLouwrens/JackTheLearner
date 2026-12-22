@@ -291,16 +291,18 @@ def frozen(text: str) -> bool:
     return False
 
 
-def read(out: Path = OUT, prereg: Path = ROOT / PREREG) -> dict:
+def read(out: Path = OUT, prereg: Path = ROOT / PREREG, summary: str = SUMMARY, loader=None,
+         judger=None) -> dict:
+    """`summary`, `loader`, `judger`: the V6 gate reads by the same once-only door."""
     import os
     if not frozen(Path(prereg).read_text()):
         raise Refused("prereg is not FROZEN")
     once = Path(out) / "read.json"
     if once.exists():
         raise Refused(f"already read once: {once}")
-    if not (Path(out) / SUMMARY).exists():
+    if not (Path(out) / summary).exists():
         raise Refused("not home")
-    res = judge(load(Path(out) / SUMMARY))
+    res = (judger or judge)((loader or load)(Path(out) / summary))
     res["read_at"] = time.strftime("%FT%TZ", time.gmtime())
     with os.fdopen(os.open(once, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o644), "w") as fh:
         fh.write(json.dumps(res, indent=1) + "\n")
@@ -315,19 +317,19 @@ def show(r: dict) -> None:
           f"M beats R somewhere: {r['memory_beats_R_anywhere']}", flush=True)
 
 
-def body(pin: str) -> str:
+def body(pin: str, prereg: str = PREREG, module: str = "experiments.stage2_venue") -> str:
     import subprocess
     from experiments.j24_launch import _JOB
     from experiments.pilot_b import KERNEL_PINS
     if len(pin) != 40:
         raise Refused("--pin must be a full sha")
-    text = subprocess.run(["git", "-C", str(ROOT), "show", f"{pin}:{PREREG}"],
+    text = subprocess.run(["git", "-C", str(ROOT), "show", f"{pin}:{prereg}"],
                           capture_output=True, text=True).stdout
     if not frozen(text):
-        raise Refused(f"{PREREG} at {pin[:10]} is not FROZEN")
+        raise Refused(f"{prereg} at {pin[:10]} is not FROZEN")
     head = _JOB.split("assert hashlib.sha256(open(__PREREG__")[0]
     return head.replace("__PINS__", repr(list(KERNEL_PINS))).replace("__PIN__", repr(pin)) + (
-        "from experiments.stage2_venue import in_kernel\n"
+        f"from {module} import in_kernel\n"
         "in_kernel(os.environ['JACK_OUT'], os.cpu_count())\n"
         "print('DONE', flush=True)\n")
 

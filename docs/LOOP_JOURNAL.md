@@ -6558,3 +6558,11 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - My toy test missed its bar twice. Measured why: part (a)'s own code misses that per-seed 0.3 on 5 of 10 seeds. Same 0.3, now read on the ten-seed mean (0.342; part (a)'s code 0.322).
 - J65: 5 of 5 kernels RUNNING at 15:38Z. Laptop seed 30 at 136k of 200k decisions, no score yet.
 - Served: 2 (an eye filter he learns himself), 3 (three candidates ready to race), 4 (known answer first).
+
+## 2026-12-22 16:45Z · JACK · J63: a bigger room with food that stays put is the first world where memory pays
+- V6 (`8761555e`): room 18 m a side, food he cannot shove; both options default to today's world, shown equal over 200 steps. Anchored food strays 0.011 m, loose food 13.4 m.
+- Smoke, 2 non-gate seeds, 10–20k decisions a cell: P 5.30, R 1.85, M 4.45, scrambled M 1.25, W 0.55 meals per 1k. M/R 2.4 (0.9–1.2 in the first gate's worlds). Sizing, not a pass.
+- (a) headroom is at the bar: P/R 2.86 against 3, by seed 4.2 and 2.0. Room and anchor were not flown apart, so which one did it is unknown.
+- Gate for V6 drafted, runner and reader built, five mutants caught; QUESTION in INBOX before the freeze. 20 CPU-min on the box in short jobs, 5 over the unnamed-job limit.
+- J65: first carries between sessions done at the launcher (s3201, s3202).
+- Served: 3 (the world is tested before a brain is raced in it), 4 (scrambled memory had to fail, and did), 5 (his world matters as much as he does).
