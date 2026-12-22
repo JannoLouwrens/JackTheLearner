@@ -125,9 +125,12 @@ SEEING (§35 E-T). Rows beside it, **not re-run**: e2b's E2B-Z / E2B-N / E2B-NB 
 **Arm D's four sectors, checked with a hand creature (12-22, JACK; `experiments/e4_sector_probe.py`, no learner).**
 A forager that walks at the closest food, told only which SECTOR holds it, 10,000 decisions, floor meals per 1k on
 seeds 4491 / 4492 / 4493: 16 sectors 3.1 / 2.5 / 2.5 · 8 sectors 2.8 / 4.0 / 2.5 · 4 sectors 1.9 / 1.0 / 2.3 · no eye
-0.9 / 1.4 / 1.3. Four sectors throw away much of where the food is. **Rule, written before the fresh seeds ran:** on seeds
+0.9 / 1.4 / 1.3. **Rule, written before the fresh seeds ran:** on seeds
 4481–4486, D moves to 8 sectors × 8 features (still 64 numbers) iff 8 beats 4 on ≥ 5 of 6; otherwise it stays 4 × 16.
 A size choice for a draft arm; it says nothing about whether B eats.
+**Read 12-22 12:22: 8 beats 4 on 4 of 6, so D stays 4 × 16.** Seeds 4481–4486: 8 sectors 2.2 / 2.8 / 3.4 / 4.2 / 3.7 / 3.0
+(mean 3.2), 4 sectors 1.6 / 4.4 / 3.3 / 1.6 / 4.7 / 2.8 (3.1). The first look's gap (3.1 against 1.7) did not repeat: a hand
+creature told only the quarter finds about as much food as one told the eighth. D's pooling is not what would starve B.
 
 **Seeds, size, bar — taken from e2c unchanged:** seeds 3101–3103, T 300k, late life = starts at
 ≥ 150,000. An arm **eats**: late meals a life > 2 × Z's on ≥ 2 of 3 seeds; **harms** < 0.5 × Z

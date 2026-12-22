@@ -6523,3 +6523,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Next-up 1 (`00ffa6fe`): laptop kit; torch must move to 2.7.1+cu128. Replayed on held runs (851.8); never run on the laptop.
 - Nothing new was learned about Jack this slot: drafts, sizing and one runner. QUESTION in INBOX picks the next build.
 - Served: 4 (a test that would have failed him for the wrong reason, caught before it flew), 3 (a race where a winner could show), 6 (idle seats full).
+
+## 2026-12-22 12:25Z · JACK · J61 (b) — the learned-eye cook-off has its reader; its bars checked against rows we hold
+- The 10:07 slot timed out after `adec0f86` (arms D, G + noise twins); its state and probe numbers are written up now. J62: 4105 home, 4106 flying; J63's gate, J65 ×3, 3104 RUNNING.
+- Reader `e4b_read` (`aba2d5a8`), tests + mutants pass. Held rows: the blind creature moves ×0.67–0.80 on one seed between T4 and CPU, and the drafted "filters" clause failed it 2 of 3 when flown again. Each clause now names its Z; the credit got harder. For the sitting.
+- D costs what the plain net costs (8.5 dec/s; the guess was × 2.6): all 18 cells ≈ 32 kernel-h, not 46.
+- D's 4 sectors looked half blind on 3 seeds (1.7 vs 3.1 meals per 1k). Rule written, 6 fresh seeds: 8 beat 4 on 4, needed 5; means 3.2 / 3.1. The gap was luck; D unchanged.
+- Served: 4 (a bar that failed the wrong creature fixed before a seed flies; a 3-seed gap not believed) and 2 (an eye he learns himself).
