@@ -68,3 +68,17 @@ Anything at 1M; A against B (different seeds, venues and twins); whether 4103 re
   mutants red (drop-unfinished; no proration) — committed before any h2 record exists;
 - dry-print both jobs at the freeze pin;
 - `kaggle quota` ≥ 4.5 before each life (`a_pilot_h.md`'s rule).
+
+## RESULT — read ONCE by the waiter, 2026-12-22 14:54Z, pin `79bddb3e` (reader rc 0, both lives whole to 300,000)
+
+**A eats on H at 300k (R2: 4105 AND 4106 both eat late).** A pilot: no verdict on brains, no ledger row.
+
+| seed | R2: late meals per 1k decisions (bar 0.18843) | × the twin (0.094216) | R1: late meals a finished life (bar 2.743) |
+|---|---|---|---|
+| 4105 | **0.558** eats | 5.9 | 15.10 eats |
+| 4106 | **0.470** eats | 5.0 | 3.42 eats |
+
+- R1 (decides nothing) agrees: 3 of 4 seeds eat late (4103 stays "does not eat"; 4104, 4105, 4106 eat).
+- Beside, deciding nothing: B on H, late meals a life, 9.54 / 1.24 / 10.92; B blind 2.91 / 1.21 / 1.65.
+- One twin (4103, lr 0) serves every seed. Nothing here compares A with B, or says anything about 1M decisions.
+- Raw read: `/data/jack-logs/brain_a/a_pilot_h2/read/`.
