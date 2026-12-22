@@ -3961,10 +3961,10 @@
     },
     "2026-12-22": {
       "by_spec": {
-        "detached:a_chain.log": 10.41,
-        "detached:a_cpu_3105.log": 10.38
+        "detached:a_chain.log": 31.64,
+        "detached:a_cpu_3105.log": 20.93
       },
-      "used_s": 20.79
+      "used_s": 52.57
     }
   },
   "last_child_s": {
