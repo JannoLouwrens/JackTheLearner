@@ -202,6 +202,37 @@ def run_cpu(pin: str, seed: int, submit_fn=None, out: Path = OUT,
     return att
 
 
+def cpu_attempted(seed: int, out: Path = OUT) -> bool:
+    return any(out.glob(f"cpu_attempt_{seed}_*.json"))
+
+
+def wait_cpu(pin: str, seed: int, until_ts: float, out: Path = OUT, run=None,
+             sleep=time.sleep, now=time.time, poll_s: int = 600) -> str:
+    """The chain's self-advancing waiter for ONE leftover seed: polls until the
+    seed is certain_leftover (the T4 chain can never reach it), then runs it on a
+    CPU session whole via run_cpu. Gives up - never launches - when the seed comes
+    home by T4, already has a CPU attempt (no seed runs twice; a relaunch is
+    ruling 197's worker call), or the hour passes."""
+    run = run_cpu if run is None else run
+    while True:
+        if home(seed, out):
+            print(f"WAIT END {seed}: home (T4 reached it)", flush=True)
+            return "home"
+        if cpu_attempted(seed, out):
+            print(f"WAIT END {seed}: a CPU attempt exists - relaunch is a worker's call",
+                  flush=True)
+            return "attempted"
+        if seed in certain_leftover(out):
+            print(f"WAIT GO {seed}: certain leftover (billed {billed_h(out):.2f}, "
+                  f"est {next_est(out):.2f})", flush=True)
+            run(pin, seed, out=out)
+            return "ran"
+        if now() >= until_ts:
+            print(f"WAIT GAVE UP {seed}: still reachable by T4 at the hour", flush=True)
+            return "gave up"
+        sleep(poll_s)
+
+
 def run_chain(pin: str, submit_fn=None, out: Path = OUT, sleep=time.sleep,
               text: bytes | None = None) -> dict:
     text = prereg_at(pin) if text is None else text
@@ -270,7 +301,8 @@ def _submit(pin, seed, text, submit_fn, sleep) -> dict:
 
 def main(argv) -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=("plan", "run", "cpu"))
+    ap.add_argument("cmd", choices=("plan", "run", "cpu", "cpu-wait"))
+    ap.add_argument("--until", type=float, help="cpu-wait: give up at this unix time")
     ap.add_argument("--pin", required=True)
     ap.add_argument("--seed", type=int)
     a = ap.parse_args(argv)
@@ -284,6 +316,11 @@ def main(argv) -> int:
             print(f"--- seed {s}: home={home(s)} {len(bd)} chars, "
                   f"T {T}, ls {LEARNING_STARTS}, cap {CAP_S:.0f}s, summary {summary_name(s)}")
         print(body(a.pin, SEEDS[0], text))
+        return 0
+    if a.cmd == "cpu-wait":
+        if a.seed is None or a.until is None:
+            raise SystemExit("cpu-wait needs --seed and --until")
+        wait_cpu(a.pin, a.seed, a.until)
         return 0
     if a.cmd == "cpu":
         print("certain leftover:", certain_leftover())

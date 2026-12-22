@@ -164,6 +164,49 @@ def test_reader_accepts_cpu_venue_only_on_cpu_backend():
             raise AssertionError("cpu cells read as a T4 seed")
 
 
+def test_cpu_wait_launches_only_once_certain():
+    """The 3104 waiter: no launch while T4 can still reach the seed; once 3102/3103
+    bill 3.85 it is certain leftover and runs exactly once. MUTANT (launch on the
+    first poll, no certain_leftover check) runs 3104 while the T4 chain may still
+    submit it - caught by the first assertion."""
+    with tempfile.TemporaryDirectory() as d:
+        d = Path(d)
+        _plant_attempts(d, {3101: 3.85})
+        ran, polls, clock = [], [], [0.0]
+
+        def sleep(_s):
+            polls.append(len(ran))
+            clock[0] += 600
+            if len(polls) == 2:
+                _plant_attempts(d, {3102: 3.85})
+            if len(polls) == 4:
+                _plant_attempts(d, {3103: 3.85})
+        r = c.wait_cpu(PIN, 3104, until_ts=1e9, out=d, run=lambda p, s, out: ran.append(s),
+                       sleep=sleep, now=lambda: clock[0])
+        assert polls == [0, 0, 0, 0], polls          # nothing launched while reachable
+        assert r == "ran" and ran == [3104]
+
+
+def test_cpu_wait_stands_down():
+    """Gives up without launching: seed home by T4, a CPU attempt already written,
+    or the hour passed while still reachable."""
+    boom = lambda *a, **k: (_ for _ in ()).throw(AssertionError("launched"))
+    with tempfile.TemporaryDirectory() as d:
+        d = Path(d)
+        _plant_attempts(d, {3101: 3.85, 3104: 3.0})
+        assert c.wait_cpu(PIN, 3104, 1e9, out=d, run=boom, sleep=boom) == "home"
+    with tempfile.TemporaryDirectory() as d:
+        d = Path(d)
+        _plant_attempts(d, {3101: 3.85, 3102: 3.85, 3103: 3.85})
+        (d / "cpu_attempt_3104_1.json").write_text("{}")
+        assert c.wait_cpu(PIN, 3104, 1e9, out=d, run=boom, sleep=boom) == "attempted"
+    with tempfile.TemporaryDirectory() as d:
+        d = Path(d)
+        _plant_attempts(d, {3101: 3.85})
+        assert c.wait_cpu(PIN, 3104, 0.0, out=d, run=boom, sleep=boom,
+                          now=lambda: 1.0) == "gave up"
+
+
 if __name__ == "__main__":  # no pytest in the project venv
     for name, fn in list(globals().items()):
         if name.startswith("test_"):
