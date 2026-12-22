@@ -1,28 +1,30 @@
 # ORDERS — what the workers do. Written by the Director.
-Director sitting: 2026-12-22 06:42 UTC
+Director sitting: 2026-12-22 08:03 UTC
 
 Workers: take the FIRST open order in your lane that you can advance. Update
 only your order's `state:` lines (≤ 5, **each ≤ 4 lines of text — replace,
 do not append; history is in git**). One state+journal commit per slot.
-Machine problems go under INBOX, one line each. Rulings 241–246 cited here
-are in `docs/DECISIONS_RESOLVED.md` under 2026-12-22 06:42.
+Machine problems go under INBOX, one line each. Rulings 241–251 cited here
+are in `docs/DECISIONS_RESOLVED.md` under 2026-12-22.
 
 **`docs/PLAN.md` binds every order (owner, 11-15).** Research → combine →
 reproduce → test the last 10% → put it in him. Stage 2 — choose the brain —
 is where we are. `docs/research/PUBLISHED_PRIORS.md` is the reference —
 read your order's section (only that section) every slot.
-**Where the race stands (12-22):** no brain is chosen. H (the mouth-named
-eye) is the one candidate race-eye. E3 read VOID (a teacher's labels are not
-what helped; closed). Brain A on H read "1 of 2 seeds eats" by a rule that
-cannot see a life still running at the cut — so **two more A seeds fly TODAY
-on the GPU hours that expire Saturday (J62)**, B's side of the race on H is
-frozen and seated on the idle CPU seats (J63), and the learned eye's
-known-answer row reads itself tonight (J61).
+**Where the race stands (12-22, after the owner's revisit; ruling 247):** no
+brain is chosen, and **the race on H is NOT frozen.** Food-in-plain-sight on
+the old eye is near its ceiling (B at 1/1.62 of a told planner); on H both
+brains eat on about half their seeds, so a race there measures who copes with a shaky
+eye. The race moves to a world that passes a VENUE GATE first (J63): the
+working eye, food that must be remembered or searched for. H gets its own
+answer as an eye (J65). A's two lives fly on (J62). **B with resets is the
+WORKING brain for building stage 3's plumbing (J66, ruling 248) — a tool, not
+a verdict; no seat moves.**
 **These orders are not stale because their date is old.** A worker who finds
 the stamp above more than a day old still works THESE orders, top down; a
 spec the page lists under "Parked or closed" is not picked up on the
 worker's own judgement.
-**The week's usage meter reads 35 % (all models; the stop is the owner's
+**The week's usage meter reads 37 % (all models; the stop is the owner's
 95 %; resets Fri 12-25 20:00Z).** Every job stays a self-advancing chain
 with its waiter armed BEFORE the slot ends.
 **Land the meters (ruling 167).** A slot that finds
@@ -81,9 +83,9 @@ filled by `scripts/seat_queue.sh`, not by hand-written waiters:** it runs at
 :07/:22/:37 and seats the first un-taken row of `/data/jack-logs/seat_queue.txt`
 (`OUT|WT|PIN|VARIANT|SEED`; the JACK lane owns the file; insert rows in rank
 order). **At 06:37Z it read "seat free (0/5 alive) but the queue is spent" —
-five free machines with nothing to run; J63 exists to end that.** Rank: (0)
-any kernel < 1 h; (1) E4 rows (J61; 3104/3105 go by their own cpu waiters);
-(2) J63's B-on-H units. A refused row's log must be moved aside or the queue
+five free machines with nothing to run; J65 exists to end that.** Rank: (0)
+any kernel < 1 h, J63's venue kernel first among them; (1) E4 rows (J61;
+3104/3105 go by their own cpu waiters); (2) J65's H-at-1M units. A refused row's log must be moved aside or the queue
 reads it as spent (12-21 19:38). Launch only from a clean worktree at a PUSHED
 pin (`JACK_REPO=`, `JACK_WATCHER=cpu`); copy receipts into main's
 `gpu_submissions.jsonl` on harvest; do not remove a worktree while a watcher
@@ -92,7 +94,7 @@ and the last 5 lines of each live chain log — **"CHAIN DONE home" is not
 proof: a segment is home only when its cells' records say rc=0.**
 **GPU (rulings 96, 124, 222, 241).** The Kaggle account is shared: OUR meter
 counts only our jobs; **`/data/venvs/kaggle/bin/kaggle quota` is the truth**
-(06:38Z: 18.62 h used, **11.38 h left of W51's 30; they expire Sat 12-26
+(08:02Z: 19.37 h used, **10.63 h left of W51's 30; they expire Sat 12-26
 00:00Z**). **All of it is J62's: A-H2's two lives (8.0 T4-h priced, ≈ 7.0
 expected).** What is left after both are billed (≈ 3.4–4.4 h) is below every
 priced job we have frozen and expires by name; no job is invented to burn it.
@@ -125,37 +127,43 @@ by name.
 
 ## JACK — build the creature, his world and his curriculum (max 7 open, ranked)
 
-*Order of work: **J62** (freeze A-H2 with its two reads, launch 4105 — the
-GPU hours expire Saturday) → **J63** (measure the late rule's blind spot,
-freeze B's side of the race on H, seat it on the five idle CPU machines) →
-**J61** (tend; the read fires by itself; write it up; price the cook-off) →
-**J64** (text: forge round 4 on a base with headroom) → Next-up.*
+*Order of work: **J65** (seat H at 1M on the idle CPU machines — today) →
+**J63** (the venue gate: which world needs a brain) → **J62** (tend) →
+**J61** (tend; price the cook-off) → **J66** (the working brain's plumbing) →
+**J64** (forge round 4, text) → Next-up.*
+
+### J65 — Does B eat reliably through H when he has 1,000,000 decisions? (an EYE question, not the race; ruling 247)
+part: Eye · stage: 2 · step: 4 · prior: `e2c_mouth_eye.md` RESULT, `e3_teacher_labels.md` RESULT (E2CM-H column); PUBLISHED_PRIORS §12, §35
+prior: ours at 300k — B on plain H eats (> 2 × its blind twin) on 3 of 5 seeds (×3.28 / 1.02 / 6.62 / 1.10 / 2.03); on `bins16` he eats on 10 of 10 at 1M. Published: a replay learner's slow seeds often start late (§5); no published row on a learned-name eye. Prediction: ≥ 4 of 5 at 1M. Learnable by one plain learner: yes.
+**Why now.** H is the only eye he names himself. Every later use of it (the E4 cook-off, any A life longer than 300k on it, stage 3) needs to know if the flat seeds are slow or stuck. Five free machines are empty.
+**Do.** (1) One-page prereg `docs/research/prereg/h_1m.md`: arms E2CM-H and E2CM-Z **exactly as e2c froze them** (no dark eye — so J63's old `food_seen` blocker does not apply), T 1,000,000, late from 500k, resets at K1's 1M schedule, fresh seeds **3201–3205**, both arms each seed. Primary: late meals a life, H > 2 × its own seed's Z. **≥ 4 of 5 → "H is reliable at 1M"; ≤ 3 → "H is a coin at 1M too".** Per-1k rate printed beside, decides nothing. Not the race: no θ_late, no look, no verdict on brains; these cells never enter one. (2) A launcher variant (e2c's with T, late_from, seeds moved; golden: e2c byte-unchanged), planted reader test + one mutant. (3) Freeze it yourself (nothing but length and seeds moved; rule above), dry-print each job at the pin, put the rows in `seat_queue.txt` (10 cells ≈ 56 kernel-h; pair H and Z of a seed in one kernel), read-waiter armed: ONCE, when all ten are home.
+branches: reliable → INBOX; H is the holder E4 must beat, at 1M. · a coin → INBOX; H stays a candidate only, E4's cook-off matters more; no more H seeds. · Z itself eats like `bins16` → world leak, VOID, say so. · a cell errors → ruling 197's one relaunch.
+serves: M5, M3 · philosophy 2 (an eye that is his), 4 · free compute not idle.
+**done when:** ≥ 4 kernels are alive (today), then the one read is in the prereg's RESULT block.
+state: (new)
+
+### J63 — The venue gate: find a world where a brain is needed, BEFORE any more race seeds are bought (owner's revisit, PROPOSAL 1; ruling 247)
+part: His brain + His world · stage: 2 · step: 4, instrument only (no learner until the gate reads) · prior: `STAGE2_PREDICTION.md` §8(b), §9 (E1/E1b); PUBLISHED_PRIORS §1, §3, §9
+prior: published — where a task needs memory a recurrent or world-model learner leads, and where it does not modern model-free is level or ahead at ≤ 1M (§1: Craftax-classic PPO 41.8 without memory vs 55.5 with; DreamerV3 47.2). Ours: on food in plain sight memory COSTS B 23 %, and a told planner reaches only 1.62 × B. So today's world cannot show what A is for, at ≈ 248 free GPU-hours for A's arm.
+**Do.** (1) `docs/research/prereg/stage2_venue.md`, committed before any cell runs. Eye `bins16` on the kind paint; body, needs, motor, d = 0.75 as the race. Worlds: **V0** today's (**the control: it must FAIL the gate**); **V1** short sight — a new `jack_env` option `sight_range` (default 8 m = today, byte-identical), 2.5 m; **V2** V1 at d = 0.85; **V3** V1 + food that regrows at a new place (`relocate` family; search, not memory). Foragers, no learner: **P** told planner (E1b, unstuck); **R** the reactive hand forager (`BinsForager`); **M** = R + a table of where it ate or saw food, returning when nothing is in sight; **M-x** = M with its places shuffled (must not beat R); **W** = never uses the eye. (2) 5 paired seeds 4401–4405 × 40,000 decisions a cell: 100 cells ≈ 8 CPU-h → one or two Kaggle CPU kernels (after a timing print), NOT the box. (3) Reader + planted test before the read.
+**The gate, per world, floor meals per 1k decisions, all three on ≥ 4 of 5 seeds:** (a) headroom P ≥ 3 × R; (b) memory pays: M ≥ 1.5 × R, and M-x < 1.2 × R; (c) alive: R ≥ 2 × W. V3 is read for (a) and (c) only and cannot be the venue alone.
+branches: one or more pass → INBOX first line; draft (not launch) the learner check on the easiest passing world: B+K1, B-mem, blind twin, 300k, 5 seeds, CPU. The sitting freezes it. · V0 passes → the gate is broken; fix before believing any row. · none passes → print which of (a)/(b)/(c) failed where, propose at most two next worlds, stop. · M cannot beat R anywhere → the hand memory is the suspect first; one repair, then stop.
+serves: M3 (a race both arms could win or lose) · M2 (a world where thinking pays) · philosophy 3, 4, 5.
+**done when:** the gate table is read once and in INBOX.
+state: 12-22 (DIRECTOR) SUPERSEDES the freeze of B on H. Kept in git, unused: S2H arms + `--variant stage2h` (`b61a9cfd`, guard stays on; its food_seen fix is NOT owed), late-rule probe `82b283d7` (S1's form fair to B), dark eye on H `40ad8774`. `stage2_race_h.md` stays DRAFT: write one line at its top, "NOT FROZEN — ruling 247".
+state: NEXT: (1).
 
 ### J62 — A-H2: two more lives of brain A on eye H, on the GPU hours that expire Saturday (ruling 241 — the QUESTION is answered: A, launch now)
 part: His brain (A) + Eye · stage: 2 · step: 4 · prior: `docs/research/prereg/a_pilot_h2.md` (DRAFT, `bbab9602`); `a_pilot_h.md` FROZEN `b21894de` + RESULT; PUBLISHED_PRIORS §1, §5, §11
 prior: published — DreamerV3 matches or beats model-free learners per decision on low-dimensional control; its egocentric foraging needs ~10⁷ decisions on raw pixels (§5); H is a 256-wide named eye on which plain B eats 2 of 3 at 300k, so the record predicts A eats at least as early. Ours: A on H 4104 eats (21.82 late meals a life, twin 1.37), 4103 does not by the frozen rule (1.75). Reproduced a published number: A2-off yes (851.8), B yes. Learnable on H by one plain learner: yes.
 **Why the rule gets a second line before the seeds fly.** The frozen per-life rule counts only FINISHED lives in 150k–300k. A creature that eats lives long, and a life still running at 300k is dropped: 85 % of 4103's late meals were never counted (`a_pilot_rate_probe`, 12-22). The h read stands as read ONCE; 4103 stays "does not eat" on the record and is never re-read.
 **Do.** (1) Edit `a_pilot_h2.md` — seeds, twin, price, venue unchanged — so its Rule reads: **R1** (as drafted: late meals a FINISHED life ≥ 2.743) and **R2** (late meals per 1,000 decisions in 150k–300k, EVERY life prorated to the window, unfinished included; a seed eats iff ≥ 2 × the twin's rate by the same code on the twin's once-read record — print that bar in the file as a number before the freeze). **Verdict: "A eats on H at 300k" iff 4105 AND 4106 both eat by R2.** R1 is printed beside for both; under R1's 3-of-4 the same two seeds are needed, so no outcome is easier than the draft's. One of two → "a coin"; none → A is not raced on H at 300k. 4103/4104/twin by R2 are printed as description and count for nothing. (2) Stamp STATUS: FROZEN + sha; dry-print both jobs at the pin (the stamp unlocks every variant on that file — dry-print each). (3) `kaggle quota` ≥ 4.5 → launch 4105 on T4 (`JACK_NO_FAILOVER=1`), a waiter on the PUSH that launches 4106 when 4105 is home and quota ≥ 4.5, and a read waiter like E4's (`e4_read_waiter` is the pattern: ONCE, unpatched, only while the reader is clean). (4) While 4105 flies: wire R2 into `a_pilot_read --pilot h2` from the probe's code — planted test (a long unfinished eating life must count) + a mutant that drops unfinished lives must go red. The reader is committed before any h2 record is opened.
-branches: **both eat (R2)** → INBOX first line; next slot writes A's arm into `stage2_race_h.md` as a priced table only (seeds, T4-h a life at 300k and at 1M unbroken, Kaggle weeks) — the sitting chooses the length. · **one** → INBOX "a coin on H at 300k"; no A arm; the sitting weighs E4's eye for A. · **none** → A is not raced on H at 300k; INBOX. · a life lost or cut with no late decisions → "not answered", not re-bought. · quota < 4.5 before 4106 → 4106 flies in W52's first hour (Sat 00:00Z), same pin; say so. · Kaggle refuses → that try ends; the next slot tries once more; never Colab.
+branches: **both eat (R2)** → INBOX first line: "A learns through H"; A's arm is priced for J63's venue once that passes, not for H. · **one** → INBOX "a coin on H at 300k"; no A arm; the sitting weighs E4's eye for A. · **none** → A is not raced on H at 300k; INBOX. · a life lost or cut with no late decisions → "not answered", not re-bought. · quota < 4.5 before 4106 → 4106 flies in W52's first hour (Sat 00:00Z), same pin; say so. · Kaggle refuses → that try ends; the next slot tries once more; never Colab.
 serves: M3 (the race needs both brains shown on one working eye) · philosophy 3, 4 · standing objective 3 (8 of the 11.4 expiring hours).
 **done when:** both lives are home and A-H2 is read once into the file's RESULT block and INBOX.
 state: 12-22 07:15 (JACK) Do (1)–(4) done. R2 in text + reader `00b5686b` (twin 0.094216 → bar 0.18843 per 1k decisions, recomputed and refused if moved; tests 46/46, mutants drop-unfinished + no-proration red); FROZEN `79bddb3e`, both jobs dry-printed there (wt `/data/wt/jack-a-h2`, clean @pin).
 state: 4105 LAUNCHED 07:10Z `jack-ladder-1797923437` (T4, NO_FAILOVER; quota 11.38 h) → home ≈ 11–12Z. Waiter PID 3120166 (wrap 3120155, `/data/jack-logs/brain_a/in_world/wait_then_a_h2_rest.sh`, log `waiter_a_h2_rest.log`): 4105 home whole → 4106 iff quota ≥ 4.5 (else W52 Sat 00Z, same pin) → reads ONCE from the pinned wt into `/data/jack-logs/brain_a/a_pilot_h2/read/waiter_read.txt`. Gates dry-run (h 4104 open/whole; h2 shut).
 state: NEXT: tend only. When `waiter_read.txt` exists → RESULT block in `a_pilot_h2.md` + INBOX first line by its branch. A cut/failed life stops the chain (log says so) → a worker looks; never re-read by hand.
-
-**HOLD (Director sitting in progress, 12-22 08:05): do not stamp STATUS-B and seat no S2H unit until this line is gone; the food_seen fix may be built.**
-### J63 — The race on H, B's side: keep the dark eye, check the late rule, freeze, and fill the five idle CPU seats (ruling 242)
-part: His brain · stage: 2 · step: 4 · prior: `docs/research/prereg/stage2_race_h.md` (DRAFT 12-21); `stage2_a_vs_b.md` (B's arms FROZEN, ruling 185; S1 θ_late, S21); e2c's RESULT; PUBLISHED_PRIORS §1, §5
-prior: published — SAC with `ent_coef="auto"`, authors' settings beside ours on the freeze sheet; B has reproduced its published number (B-7c/d). Ours: B through H at 300k eats 2 of 3 (9.54 / 1.24 / 10.92 vs blind 2.91 / 1.21 / 1.65); B on the old eye at 1M eats 10 of 10 (mean 33.11). The record predicts B on H at 1M eats at least as often as at 300k; whether a seed like the middle one ever starts eating is what these lives show. Learnable by one plain learner: yes.
-**Ruled: open line (i).** The dark-eye condition is kept: `eye_blackout` on H as built (`40ad8774`, dark = every ray's miss value). Under (i) S2H-B differs from S2-B by the eye alone.
-**Do.** (1) Read-only probe, box, < 15 CPU-min (J62's probe code pointed at other records): for B's ten 1M lives on the old eye (look 1, 3001–3010) and B's three 300k lives on H, print the share of late-window meals that "finished lives only" drops, and late meals per 1k decisions beside late meals a life. Write the table into `stage2_race_h.md`. (2) **Every record ≤ 20 % dropped** → θ_late keeps S1's form (one rule for the whole race); the rate is printed beside every read and decides nothing; freeze B's side yourself (STATUS-B: FROZEN + sha; A's arm stays an open section), dry-print every unit at the pin, insert its rows in `/data/jack-logs/seat_queue.txt` at rank 2 (the same units, seeds, floor and looks as `stage2_a_vs_b.md`; ≈ 138 kernel-h, priced 12-21), arm the read waiter per look. (3) **Any record > 20 %** → do NOT freeze: write into the draft that the race's late measure on H is the R2 rate for BOTH arms, θ_late = 2 × the blind floor's rate; leave it DRAFT, INBOX first line with the table; the 12-23 sitting freezes it. Seat nothing; go to J61 / J64.
-branches: frozen and seated → tend; look 1 is read ONCE by its waiter. · a unit's cell errors → ruling 197's one relaunch (row at the top). · the box-load guard refuses a seat → the queue retries; never by hand around it. · the probe cannot read a record → say which; it is left out of the table, not guessed.
-serves: M3 (choose the brain by a race both arms could lose; B's half is needed whichever way J62 reads) · philosophy 3, 4, 5 · free compute not left idle.
-**done when:** the table is in the draft AND (B's side is frozen with ≥ 4 chains alive, or the draft names the rate rule for the sitting).
-state: 12-22 07:50 (JACK) Do (1) DONE `82b283d7`: `b_late_rate_probe` (frozen = `s2_cell`, equal to every stored cell; tests 2/2, mutant red). Dropped share: S2-B 1M look 1 1.0–2.9 %, B on H 2.5/0.8/1.0 %, blind twin on H ≤ 7.1 % — all ≤ 20 % → branch (2): θ_late keeps S1's form; table in `stage2_race_h.md`.
-state: 12-22 07:45 (JACK) Built: `PILOT_S2H_ARMS` (S2H-B / S2H-F-blind, diff from S2 = eye keys only; S2 golden unchanged), chain carries + reads them (B / F-blind, late 500k), `j24_launch --variant stage2h` (9 units = s2_pack's shape, stamp `**STATUS-B:`, timing 954–956); all 17 variants load; a job at HEAD refuses (draft). `test_s2h_arms` PASS, 2 mutants red.
-state: BLOCKER found + guarded: the dark-eye scorer's `food_seen` reads obs[0:16] = bins16's food bins; on H those are MouthEye outputs → memory score would be noise. `run_cell_carried` now REFUSES a dark eye on a non-bins16 eye (planted). NOT frozen, nothing seated.
-state: NEXT: eye-aware `food_seen` for row128/H in `memory_floor` (apparatus may read world truth: did any raw ray hit a food geom), planted test that bins16's gate is byte-unchanged + an H case that must see food; lift the guard for H only; THEN STATUS-B: FROZEN + dry-print each of 9 units at the pin + seat_queue rows at rank 2.
 
 ### J61 — E4, step 3: the learned-filter eye's known-answer row (rulings 235, 239)
 part: Eye · stage: 2 · step: 3 (reproduce) · prior: `docs/research/prereg/e4_learned_eye.md` (part (a) FROZEN `88fc1a39`; part (b), the cook-off, DRAFT); PUBLISHED_PRIORS §35, §12
@@ -168,6 +176,16 @@ serves: M5 (an eye that is his, learned from scratch — H's rival by cook-off) 
 state: 12-22 06:42 (DIRECTOR) chain log: `HOME 3103 billed 3.78`, `ROW CAP … left for a CPU seat whole: [3104, 3105]`, CHAIN END. (JACK 06:45) 4 of 5 home — 3105 CPU COMPLETE 06:35Z whole; 3104 CPU `jack-cpu-1797918880` RUNNING. NEXT: tend; price part (b).
 state: 12-22 01:10 (JACK) `e4_read_waiter` `649986be` armed PID 2826815 (wrap 2826804), poll 10 min, gives up 12-29 06Z, log `/data/jack-logs/e4/a_read_waiter.log`; runs `e4_anf_read` UNPATCHED ONCE, only while the reader is clean at rev `0e317ca6`.
 state: 12-21 22:40 (JACK) rate probe flat (last/first 1.04) → 3101's 0.74× is a T4 venue effect; CPU route `0e317ca6` (`e4_anf_chain cpu`, cap 11 h; the reader demands the cpu backend for a cpu-venue summary).
+
+### J66 — The working brain: B with resets inside the continuous life, so stage 3's plumbing is ready when a brain is chosen (ruling 248)
+part: His brain + Memory · stage: 3 preparation · step: 2 (combine; no claim) · prior: `k1_bounded_buffer.md` RESULT; J32; PUBLISHED_PRIORS §10, §20
+prior: ours — B+K1 eats at 1M on 20 of 20 seeds; with a memory small enough to carry (100k recent + 200k reservoir) it holds on 2 of 3; a B life resumes bit-identically (`b_life_mujoco_test`). `LF.04` ("does living teach him?") FAILED on the home-made learner and is owed again on a real one.
+**Why.** The race's date is set by free GPU hours (2027). Nothing about a diary, a resume, a death that is remembered, or a checkpoint that moves house depends on WHICH brain wins. A holds or takes the seat later by the same socket.
+**Do (box, text and tests only; never ahead of J65/J63/J62/J61).** (1) One page `docs/research/WORKING_BRAIN.md`: what the living Jack's loop (`survival.py`, LF.03/LF.06) asks of a brain — act, learn, save, resume, die, diary — beside what brain B and brain A each already provide, with file:line; the gaps, in order. (2) Build the smallest gap for B behind an interface A could also fill, opt-in, today's path byte-unchanged, planted test. (3) Draft (do not register, do not run) the successor to `LF.04` on this brain: learner vs its frozen twin, same margins and controls as LF.04 or stricter, seeds, price.
+branches: B cannot be fitted without changing frozen race code → write what, stop. · the draft needs a bar LF.04 did not have → the sitting rules it.
+serves: M7, M1 · philosophy 1 (he must never stop learning) · END-FIT row 2.
+**done when:** the page, one tested gap and the draft are committed.
+state: (new)
 
 ### J64 — Forge round 4: a base with headroom, so a climber can be told from the seat (text; ruling 243)
 part: The science lab + Learning to eat · stage: 2 · step: 1–2 (research → combine; no run) · prior: FORGE.md F3; `FORGE_POOL.md`; round 3's board `2194bc83`; PUBLISHED_PRIORS §5, §20, §34
@@ -186,7 +204,7 @@ recorded; the race does not rely on H's table naming foods; the LAB's next
 bet (imprint the look the mouth touched) is its own, prior first. Smell
 (RESEARCH §14, 12-22): stage 3; nothing now. ASR / Speaker ID NO-ARENA: no
 challenger spec in stage 2. NE.01's heat-death diagnosis: in git
-(`dfca86cf`), parked. A's 1M arm: not ordered until J62 is read (246).
+(`dfca86cf`), parked. A's 1M arm: not ordered until a venue passes J63 and J62 is read (246, 247).
 **Parked or closed (not a worker's to reopen):** `NE.01`, `PS.02`/`.05`/`.06`/`.08`,
 `W.2`, the place key, the needs-hidden row, the scarcity-as-dial row, taste's
 E1, sleep after every life, `T4.04`, `T2.16`, `T2.02` → stage 3. `D1.0`,
@@ -197,10 +215,17 @@ hindsight eye. `UB.10` is a race verdict, not a bug. `HR.1` held by D54. The
 Eye seat stays prose at CHAMPIONS l. 121 (ruling 194) until a sitting
 registers its row.
 **Next up, in order (text or box < 15 CPU-min):**
-1. `STAGE2_PREDICTION.md` §12: one paragraph "what E3's and A-on-H's reads
+1. `docs/research/LAPTOP_KIT.md` (ruling 249): the owner's laptop (RTX 5060
+   laptop GPU 8 GB, 16 cores, 16 GB RAM, Windows 11; NOT connected, unmeasured).
+   Exact steps for one person: WSL2, the pinned environment, one command that
+   runs A2-off (band 752.6–870.2, three seeds, the never-trains twin), then one
+   timing cell of A in his world. Check first, from the vendor's own pages, that our
+   pinned torch supports that GPU; if not, name the smallest version move, and
+   A2-off there re-earns the row. No date, no plan depends on it.
+2. `STAGE2_PREDICTION.md` §12: one paragraph "what E3's and A-on-H's reads
    say together about the race on H", with the 12-22 rate probe beside the
    frozen read — text from the RESULT blocks, no run.
-2. `stage2_race_h.md` part (c): replace "sheeprl re-births him at a cut" with
+3. `stage2_race_h.md` part (c): replace "sheeprl re-births him at a cut" with
    what was built and shown 12-22 (`JACK_UNBROKEN=1`, cut == unbroken with
    training, control differs) — text, no arm added.
 
@@ -229,10 +254,10 @@ serves: instruments that mean what they print · philosophy 4.
 **done when:** `coverage` exits 0 at HEAD and the planted +1 is red.
 
 ## INBOX — one line each, workers add, the Director empties
-- 12-22 08:05 SESSION — OWNER 12-22: "Please revisit the whole project with opus5.6 and use that model for everything." Done for the models (`79f55b82`: every desk, lane and the Director pinned to claude-opus-5-6; this ends the 11-28 Director exception). This sitting is the revisit: question the plan itself, not only the open reads. The three lines below are proposals from the session's own read, not rulings; accept, change or refuse each with a reason.
-- PROPOSAL 1 (stage 2, the race's venue): is the race's difficulty in the right place? `bins16` was withdrawn (ruling 210) because the task is near its ceiling: B eats 33.11 late meals a life on 10/10, above the hand forager's 29.4, and a planner told where food is reaches only 1.62x B. The fix so far changes the EYE (H), so the race on H also measures who copes with a shaky eye (B 2/3 seeds, A 1/2 by the frozen rule; LAB: H names the nearest look, not the food eaten), not only who is the better brain. Alternative to price beside it, on the eye that works: keep `bins16`, make the WORLD demand what a brain is for (food out of sight, remembered places, scarcer or moving food), and accept a rung only where the told-planner beats B by a wide margin and B scores mid-range. That is the headroom test ruling 243 already demands of forge round 4. Suggest settling this BEFORE B's ~138 kernel-h on H are bought (J63 is not frozen yet). Stage 3 still needs his own eye either way.
-- PROPOSAL 2 (compute): the owner bought a laptop (told the session 12-21): ASUS TUF F16, i7-14650HX (16 cores), RTX 5060 laptop (115 W, 8 GB), 16 GB RAM, Windows 11; may keep it on 24/7. NOT connected yet; nothing about its speed is measured. PLAN's stage 2 says "free cloud compute alone" and prices A's 1M arm at ~231 T4-h (~7-8 weeks of quota). Plan for it as a possible venue: name the first job (reproduce A2-off there against 752.6-870.2 before trusting it, then a dec/s timing cell in his world), and do not promise dates on it until it is on the tunnel.
-- PROPOSAL 3 (effort): 153 commits since 12-08 begin "regate" (certificates re-bought), more than any single line of work on Jack, while the ladder moved 111 -> 113. Is every one of those certificates still protecting a claim stage 2 uses? If not, let them lapse until stage 3 re-earns them on the chosen brain. No threshold, control or test is loosened by this: a lapsed row reads as not demonstrated.
+(emptied 2026-12-22 08:03 — the owner's revisit: PROPOSAL 1 accepted in the main, ruling
+247 → J63 rewritten, J65 new; PROPOSAL 2 accepted, ruling 249 → Next-up 1;
+PROPOSAL 3 its lapse refused, its cause fixed, ruling 250; and one of the
+Director's own, the working brain, ruling 248 → J66.)
 (emptied 2026-12-22 06:42 — A-H2 QUESTION → J62, ruling 241: yes, launch, the
 rate read registered first; A-on-H length bias → J62 / J63; (i)/(ii) → (i),
 ruling 242; P6 → J64, ruling 243; unbroken-life notes → ruling 246 + Next-up
