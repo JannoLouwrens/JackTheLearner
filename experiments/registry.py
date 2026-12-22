@@ -79,7 +79,7 @@ LADDER: list[Spec] = [
          falsified_by="Corrupt checkpoint, or >1 interval of progress lost.",
          null_baseline="Non-atomic writes corrupt under kill.",
          metric="steps_lost", budget=Budget.CPU, depends_on=["T0.04"],
-         control="The pre-fix NON-ATOMIC writer, replayed under the same SIGKILL hammer: it must produce a corrupt or unloadable checkpoint. If nothing corrupts, the hammer is not landing inside the write window and the atomic save was never tested (it passed by luck for four days for exactly that reason — LESSONS.md).",
+         control="The pre-fix NON-ATOMIC writer, replayed under the same SIGKILL hammer: it must produce a corrupt or unloadable checkpoint. If nothing corrupts, the hammer is not landing inside the write window and the atomic save was never tested (it passed by luck for four days for exactly that reason — LESSONS.md). Second control (S45, 12-22): an ATOMIC writer whose payload is 3 steps old must lose more than one interval on every kill; it corrupts nothing, so only steps_lost can catch it.",
          kills="Long GPU runs. Ephemeral VMs die without warning."),
 
     Spec("T0.06", 0, "Env/policy dimension contract",
