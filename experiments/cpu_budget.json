@@ -3970,11 +3970,11 @@
         "VO.01": 146.38,
         "W.1": 21.1,
         "detached:a_chain.log": 138.93,
-        "detached:a_cpu_3104.log": 6.28,
-        "detached:a_cpu_3105.log": 125.82,
-        "detached:a_read_waiter.log": 3.52
+        "detached:a_cpu_3104.log": 6.35,
+        "detached:a_cpu_3105.log": 136.82,
+        "detached:a_read_waiter.log": 3.58
       },
-      "used_s": 1353.84
+      "used_s": 1364.97
     }
   },
   "last_child_s": {
