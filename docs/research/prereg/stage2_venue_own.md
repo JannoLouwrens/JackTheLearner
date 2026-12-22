@@ -1,0 +1,68 @@
+# Pre-registration — can the memory that pays be kept on his OWN senses? (ORDERS J63, ruling 255 point 5)
+
+**STATUS: DRAFT. No meal of any arm below had been counted when the reading was written.** An instrument: hand foragers, no
+learner. It cannot fail or pass the venue. It decides one thing: does he need a felt turn before a memory race is run in it?
+
+## Why
+
+M, the hand memory of the venue gate, is TOLD his place and heading. No learner is: his body sense holds two root speeds
+(forward, left) and no turn (`w0.py:303`). PUBLISHED_PRIORS §36 (E2) predicts most of M's gain is lost without a sense of turning.
+The published balance sense is gravity 3 + gyro 3 (PUBLISHED_PRIORS §18: quadruped 2306.17101, biped 2608.29487).
+
+## Arms (`experiments/stage2_venue_own.py`; M's own table, not one line of it edited)
+
+The table is handed a BELIEVED pose in place of the true one. Belief starts at zero at each birth.
+
+| arm | place | heading | does he have it? |
+|---|---|---|---|
+| Mo | felt speed, added up | none: he believes he faces as at birth | **yes, today** |
+| Mg | as Mo | gravity 3 + gyro 3, one reading a look (0.2 s): tilt from gravity, turn about the vertical added up | no |
+| Mt | as Mo | how far he turned since the last look, without error: the ceiling of any inner ear | no |
+| Mo-x, Mg-x, Mt-x | as its arm | as its arm | every remembered place replaced by a random one |
+
+Meals are felt (energy rises), not told: the same looks as the world's own counter, on every look checked. How long a food takes
+to grow back is still told, as to M. No noise is put on any sense, so every arm is a best case for that sense.
+
+## Drift, measured before the reading (seeds 4498 and 4499, 4,000 looks each, told M steering; no meals counted)
+
+| | 0–10 s | 50–100 s | over 300 s | heading off, median |
+|---|---|---|---|---|
+| Mo | 3.1 / 9.3 m | 11 / 28 m | 102 / 72 m | 87 / 95° |
+| Mg | 1.5 / 0.8 m | 6.3 / 3.9 m | 10 / 10 m | 42 / 107° |
+| Mt | 0.3 / 0.1 m | 0.7 / 0.6 m | 1.7 / 0.6 m | 0° |
+
+M calls two looks within 1 m one place, and food is seen at 2.5 m. The body topples within a few looks of birth and lives on its
+side (`body_probe.py` knew), rolling at up to 4 rad/s; five gyro readings a second miss much of that. So the turns are what is
+lost, not the speeds.
+
+## Cells
+
+The candidate world, if the V6 gate names one; seeds **4511–4515**, 40,000 decisions a cell, in ONE job and on ONE machine with the
+venue's repeat, whose R and M are the comparison. 6 arms × 5 seeds = 30 cells beside its 25: ≈ 1.4 h more on the laptop with two
+workers, at about 330 s a cell. No candidate → nothing flies.
+
+## Reading (once, after the venue's repeat has been read; `experiments/stage2_venue_repeat.py read own`)
+
+"X remembers" is the gate's clause (b), unmoved: X ≥ 1.5 × R on ≥ 4 of 5 seeds AND X-x < 1.2 × R on ≥ 4 of 5. The first line that
+holds is the answer:
+
+0. M (told) does not remember on these seeds → NOT ANSWERED.
+1. Mo remembers → today's senses are enough; no new sense before a memory race.
+2. Mg remembers → he needs the balance sense (gravity 3 + gyro 3) first. It would be a new sense of his body, default off.
+3. Mt remembers → the published sense is not enough by adding up alone: he must feel his turns better, or fix his place by sight.
+4. None → adding up felt speed is not enough even with his turns known.
+
+Beside it, deciding nothing: each arm's mean, metres lost (median, 90th percentile), share of looks within 1 m, heading off.
+
+**Prediction:** 3. Mo and Mg eat like their own scrambled twins; Mt keeps most of M's gain.
+
+## What it would NOT show
+
+- That a learner fails without the sense. These arms only add up; a learner also SEES walls and furniture and may fix his place by
+  them, as animals do. A "no" here says the easy way is closed, not every way.
+- That a learner succeeds with it: B-mem trains on 26 s windows against a 50 s regrowth (§36).
+
+## Branches
+
+1 → the learner check needs no new sense. · 2 or 3 → INBOX: the sense is drafted as a `jack_env` option (default off), and M with
+landmarks from his eye is the rival to try first, because it adds nothing to his body. · 4 → INBOX, a sitting rules. · 0 → say so.
