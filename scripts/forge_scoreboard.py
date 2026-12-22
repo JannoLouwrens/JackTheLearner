@@ -88,10 +88,24 @@ _STAMP = re.compile(r"^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$")
 READ_KEYS = {"look", "attempt", "at", "file", "sha256", "text", "note"}
 
 
+# A waiter that ran the reader (`r3_waiter`) appends ONE trailer when the reader
+# exits non-zero: a blank line, this header, then the reader's stderr. It stays in
+# the hashed text and is skipped only when parsing, and only with EMPTY stderr: a
+# reader that wrote to stderr (a traceback) is not a read the board can show.
+_TRAILER = re.compile(r"^# r3_waiter: reader rc=\d+ head=[0-9a-f]+ stderr:$")
+
+
 def reader_lines(text: str) -> list:
-    """The reader's own lines: the text minus at most one leading caller stamp."""
+    """The reader's own lines: the text minus at most one leading caller stamp and
+    at most one trailing waiter trailer with nothing after it but blank lines."""
     lines = text.splitlines()
-    return lines[1:] if lines and _STAMP.match(lines[0]) else lines
+    lines = lines[1:] if lines and _STAMP.match(lines[0]) else lines
+    hits = [i for i, ln in enumerate(lines) if _TRAILER.match(ln)]
+    if len(hits) == 1 and all(not ln.strip() for ln in lines[hits[0] + 1:]):
+        lines = lines[:hits[0]]
+        while lines and not lines[-1].strip():
+            lines.pop()
+    return lines
 
 
 # A ruler reader's JSON (`r2_read`, ORDERS J43): the ruler is applied FIRST —

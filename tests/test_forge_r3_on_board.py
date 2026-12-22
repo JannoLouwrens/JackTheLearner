@@ -224,7 +224,9 @@ def main():
           and "Rule frozen; no part read yet." in b0)
 
     # MUTANTS — each must turn a check above red
-    old = subprocess.run(["git", "show", "HEAD:scripts/forge_scoreboard.py"], capture_output=True,
+    # the board BEFORE it learned r3 (cfd2c9d9's parent); "HEAD" went stale the moment
+    # cfd2c9d9 landed, so this mutant was red at every HEAD since 12-16
+    old = subprocess.run(["git", "show", "cfd2c9d9~1:scripts/forge_scoreboard.py"], capture_output=True,
                          text=True, cwd=F.REPO).stdout
     ns = {"__name__": "old_board", "__file__": str(F.REPO / "scripts" / "forge_scoreboard.py")}
     exec(compile(old, "old_board", "exec"), ns)
@@ -254,6 +256,45 @@ def main():
     finally:
         F._check_m = saved
     check("MUTANT no M check: NOT JUDGED above the ruler would be appended", caught)
+
+    # The waiter's trailer (r3_waiter.py writes exactly this when the reader exits
+    # non-zero): a real second run (rc 2, both parts REFUSED) + the trailer, empty stderr.
+    def trailer(rc=2, stderr=""):
+        return f"\n# r3_waiter: reader rc={rc} head=84f99b526c stderr:\n" + stderr
+    t3 = scratch()
+    first = printed(t3)
+    rerun = again(t3)
+    try:
+        b3 = board(appended(rerun + trailer(), look=2, d=appended(first)))
+        check("waiter trailer (rc 2, empty stderr) is appended and look 2 shown",
+              "Look 2" in b3 or "look 2" in b3.lower())
+    except Refused as e:
+        check(f"waiter trailer (rc 2, empty stderr) is appended ({e})", False)
+    check("trailer parse == the reader's own parse",
+          F.parts_read(rerun + trailer()) == F.parts_read(rerun))
+    refuses(rerun + trailer(1, "Traceback (most recent call last):\n  boom\n"),
+            "a trailer carrying the reader's stderr")
+    refuses(rerun + trailer() + trailer(), "two waiter trailers")
+    refuses(rerun + trailer() + "rung M: REFUSED: planted\n", "a part after the trailer")
+    refuses(rerun.replace("side line P7", trailer().strip() + "\nside line P7", 1),
+            "a trailer between the parts")
+
+    saved = F.reader_lines
+    def loose(text):   # MUTANT: drop from the trailer header to the end, stderr or not
+        ls = text.splitlines()
+        for i, ln in enumerate(ls):
+            if ln.startswith("# r3_waiter:"):
+                return [x for x in ls[:i] if x.strip()]
+        return ls
+    F.reader_lines = loose
+    try:
+        appended(rerun + trailer(1, "Traceback (most recent call last):\n  boom\n"))
+        caught = True
+    except Refused:
+        caught = False
+    finally:
+        F.reader_lines = saved
+    check("MUTANT loose trailer: a reader's traceback would be appended", caught)
 
     print(f"\n{'ALL PASS' if not FAILS else f'{len(FAILS)} FAILED: {FAILS}'}")
     return 0 if not FAILS else 1

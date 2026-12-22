@@ -136,9 +136,105 @@ Note: THE read of record: r2_waiter ran the frozen r2_read ONCE at 15:35:50Z whe
 
 Baseline `B+K1` · outcome `sustained_rate` (requires eating) · rung M 1,000,000 decisions × 10 seeds (entrants and yardstick named by rung S = round 2's read, not re-run) · side line `P7` 300,000 × 5 seeds, against round 2's rows · budget 1240 core-h, 310 kernel-h · read by its own reader, each part once, ruler first (base mean at M ≥ 0.398 or no arm is read).
 
-Rule frozen; no part read yet.
+**Look 1, attempt 1** (2026-12-21 22:32 UTC, reader output sha256 `accc81cd751a`):
+
+- Rung M: ruler passed (base 0.8088 ≥ 0.398) → judged by `climb()`, **OK**, 1 climb: `P6`. Yardstick `C5` (control mean 0.8135). Cost (rung S's actual + M, the reader's sum): 281.65 of 310 kernel-h.
+
+| arm | source | mean | late meals a life (tiebreak) | vs baseline | result |
+|---|---|---|---|---|---|
+| `B+K1` | baseline | 0.8088 | 31.73 | — | the thing to beat |
+| `B+K1-lr0` | never trains | 0.008792 | 1.577 | -0.8 | the twin to beat |
+| `P6` | published | 0.833 | 37.85 | +0.02418 | CLIMBS |
+| `P2` | published | 0.7923 | 30.24 | -0.01651 | not in the top third (equal on the score at the cut 0.7923; tiebreak 30.24 vs 30.24) |
+| `C5` | control | 0.8135 | 31.7 | +0.004711 | yardstick only |
+- Side line P7: NOT HOME — 2 of 5 cells; nothing read.
+
+```
+rung M: {
+ "part": "M",
+ "baseline_mean": 0.8088180786284396,
+ "ruler": 0.398,
+ "zero_scored": [],
+ "read_at": "2026-12-21T22:32:05Z",
+ "status": "OK",
+ "entrants": [
+  "P2",
+  "P6"
+ ],
+ "yardstick": "C5",
+ "climbers": [
+  "P6"
+ ],
+ "means": {
+  "B+K1": 0.8088180786284396,
+  "P2": 0.7923062505397858,
+  "P6": 0.8329966611044164,
+  "C5": 0.8135290783378611,
+  "B+K1-lr0": 0.008791963816107803
+ },
+ "tiebreaks": {
+  "B+K1": 31.726582705810397,
+  "P2": 30.24241283178703,
+  "P6": 37.85267678542823,
+  "C5": 31.69558137602392,
+  "B+K1-lr0": 1.5772829136213382
+ },
+ "control_mean": 0.8135290783378611,
+ "reasons": {
+  "P2": "not in the top third (equal on the score at the cut 0.7923; tiebreak 30.24 vs 30.24)",
+  "P6": "CLIMBS"
+ },
+ "spent": {
+  "core_hours": 0.0,
+  "kernel_hours": 281.6485338151454
+ }
+}
+side line P7: {
+ "part": "side_S.P7",
+ "status": "NOT HOME",
+ "home": 2,
+ "of": 5
+}
+```
+
+Note: r3_waiter's read of rung M (frozen r3_read UNPATCHED, judge lock 6022e2ac, once); side line not home at this read
+
+**Look 2, attempt 1** (2026-12-21 23:52 UTC, reader output sha256 `2990390a4e4e`):
+
+- Rung M: the reader REFUSED — r3 rung M was already read once (/data/jack-logs/forge/r3/reads_M.jsonl); a second read is a sitting's line
+- Side line P7: **FAILS** — mean 0.005263 (per seed 0.03 0.00 0.00 0.00 0.00) against round 2's `B+K1` 0.2387 ✗, `B+K1-lr0` 0.01952 ✗, `C5` 0.2552 ✗ (passes only strictly above all three).
+
+```
+rung M: REFUSED: r3 rung M was already read once (/data/jack-logs/forge/r3/reads_M.jsonl); a second read is a sitting's line
+side line P7: {
+ "part": "side_S.P7",
+ "status": "FAILS",
+ "P7_mean": 0.005263157894736842,
+ "against": {
+  "B+K1": 0.23867226890756302,
+  "B+K1-lr0": 0.019523809523809523,
+  "C5": 0.255175983436853
+ },
+ "strictly_above": {
+  "B+K1": false,
+  "B+K1-lr0": false,
+  "C5": false
+ },
+ "P7_by_seed": {
+  "1451": 0.02631578947368421,
+  "1452": 0.0,
+  "1453": 0.0,
+  "1454": 0.0,
+  "1455": 0.0
+ },
+ "zero_scored": [],
+ "read_at": "2026-12-21T23:52:07Z"
+}
+```
+
+Note: r3_waiter's read of the side line P7 (frozen r3_read UNPATCHED, once); rung M REFUSED as already read at look 1; rc=2 is that refusal, stderr empty
 
 | source | in at M | climbed M | side line | paying at M (an entrant beat the yardstick)? |
 |---|---|---|---|---|
-| control | — | — | — | the yardstick |
-| published | — | — | P7 not read yet | not read yet |
+| control | 0 | 0 | — | the yardstick |
+| published | 2 | 1 | P7 FAILS | yes |
