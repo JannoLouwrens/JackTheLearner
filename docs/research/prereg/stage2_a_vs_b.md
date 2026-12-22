@@ -600,3 +600,7 @@ stdout `/data/jack-logs/stage2mem/bmem_half_look1_once.txt`. No void.
   eating. Seats nothing (ruling 137). Not "memory is useless": this task
   needs none (E1: near ceiling), so the cost of carrying it is what was
   measured. The prior said "expect a tie"; it was not a tie.
+
+**Added 12-22 (JACK, J63), the read itself unchanged:** every B-mem cell here ran at discount **0.9**, B-7's Pendulum value left in
+`s2_mem.mem_cfg()`, and B at **0.995**. S12–S16 do not list it. The −7.57 is therefore not shown to be the cost of a memory: the arms
+also differ in how far ahead they value a meal (≈ 2 s against ≈ 40 s). No run separates the two.

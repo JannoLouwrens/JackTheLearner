@@ -120,11 +120,12 @@ DEADLINE_MARGIN = 2.0      # cut when now + margin x the slowest block would pas
 
 def run_mem_cell(seed: int, T: int, *, carry=None, stop_at=None, warmup=5000,
                  resets=(), c=None, make_env=None, resume_from=None,
-                 deadline: float | None = None, clock=None) -> dict:
+                 deadline: float | None = None, clock=None, on_decision=None) -> dict:
     """One B-mem cell in S2-B's world for T decisions. With `carry`: resumes from it
     (or from `resume_from`, a prior segment's whole carry) if whole; with `stop_at`
     (a decision count) or `deadline` (epoch s, checked every DEADLINE_EVERY
-    decisions) cuts there and saves to `carry`. Returns a record."""
+    decisions) cuts there and saves to `carry`. `on_decision(brain, n)` looks after each
+    decision and its updates (watermaze's eval); it must draw nothing from the brain. Returns a record."""
     import time as _time
     clock = clock or _time.time
     c = c or mem_cfg()
@@ -171,6 +172,8 @@ def run_mem_cell(seed: int, T: int, *, carry=None, stop_at=None, warmup=5000,
             st["credit"] = st.get("credit", 0.0) + float(c.get("ratio", 1.0))
             while st["credit"] >= 1.0:
                 b.update(); st["updates"] += 1; st["credit"] -= 1.0
+        if on_decision is not None:
+            on_decision(b, st["decisions"])
     lives = list(getattr(env, "lives", []))
     if getattr(env, "n", 0) > 0:              # the life still running at T (as j24_chain)
         lives.append(env._life_row({"ate_total": dict(env.env.w.drives.ate_total)},

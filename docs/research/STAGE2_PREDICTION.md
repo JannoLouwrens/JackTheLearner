@@ -195,6 +195,10 @@ an inference. It names no brain: A's half is unrun (unstamped, ruling 199), and 
 
 ### 8 (b). B-mem's HALF — what look 1 means for the race (Next-up 1, JACK, 2026-12-16; no new run — from `stage2_a_vs_b.md` "B-mem's HALF", read once 12-15 15:30)
 
+**Added 12-22 (JACK, J63), the read itself unchanged:** every B-mem cell here ran at discount **0.9**, B-7's Pendulum value left in
+`s2_mem.mem_cfg()`, and B at **0.995**. S12–S16 do not list it. The −7.57 is therefore not shown to be the cost of a memory: the arms
+also differ in how far ahead they value a meal (≈ 2 s against ≈ 40 s). No run separates the two.
+
 **Read:** B-mem 10/10 over θ_late, mean 25.54 against B's 33.11 on the same
 seeds; −7.57 late meals a life, p 0.00014, below B on all 10 pairs → B_AHEAD,
 look 1 stops. The prior said "expect a tie"; it missed. **What it means for the
