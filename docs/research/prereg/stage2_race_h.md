@@ -32,6 +32,27 @@ Measured key diff, `PILOT_S2_ARMS["S2-B"]` → `PILOT_E2CM_ARMS["E2CM-H"]` (12-2
 `eye 'bins16' → 'row128'` · `paint 'kind' → 'namebits'` · `mouth_eye None → 'H'` ·
 **`eye_blackout [0.002, [8, 16, 32, 64]] → None`**. The first three ARE the eye. The fourth is not.
 
+## The late rule on B's records (J63 (1), 12-22 — read-only, decides nothing by itself)
+
+`experiments/b_late_rate_probe.py` (J62's probe pointed at B; frozen value taken from `j24_chain.s2_cell`
+itself and equal to every stored cell; tests 2/2, mutant "unfinished never in the window" red 2/2).
+Share of late-window meals S1's "finished lives starting ≥ late_from" drops, every life prorated over
+[late_from, T); late meals per 1k decisions beside the frozen late meals a life:
+
+| record | late from | late meals a life (S1) | per 1k decisions | dropped |
+|---|---|---|---|---|
+| S2-B 1M old eye, 3001–3010 (look 1) | 500k | 26.05–36.05 | 3.33–4.26 | 1.0–2.9 % |
+| S2-B 1M, 3011–3021 (beside) | 500k | 20.18–40.96 | 2.89–4.71 | 0.4–2.9 % |
+| S2-F-blind 1M, 3001–3005 | 500k | 4.47–14.85 | 0.88–1.88 | 0.0–1.9 % |
+| E2CM-H (B on H) 300k, 3101 / 3102 / 3103 | 150k | 9.54 / 1.24 / 10.92 | 1.565 / 0.383 / 1.839 | 2.5 / 0.8 / 1.0 % |
+| E2CM-Z (blind twin on H) 300k, 3101 / 3102 / 3103 | 150k | 2.91 / 1.21 / 1.65 | 0.689 / 0.349 / 0.447 | 7.1 / 2.7 / 1.5 % |
+
+**Every record ≤ 20 % dropped (max 7.1 %, a blind twin; max on B 2.9 %).** B steps one env, so only
+its last life is unfinished and one life straddles late_from — unlike A's 4 envs (4103: 85 %). Under
+J63's branch (2), θ_late keeps S1's form for the whole race; the per-1k rate is printed beside every
+read and decides nothing. (A's arm, when written, inherits the same rule; A's own length bias is
+J62's R2 question, not this table's.)
+
 ## The one open line (why this draft is not self-frozen, ruling 127(c))
 
 **The dark-eye condition (S4, the race's memory condition, `eye_blackout` ρ 1/500, D ∈ {8,16,32,64})
