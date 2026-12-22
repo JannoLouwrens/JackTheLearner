@@ -161,15 +161,21 @@ def _row_vision(self) -> np.ndarray:
                self._row_gid, self._row_dist, n)
     dist, gid = self._row_dist, self._row_gid
     miss = (dist < 0) | (dist > W.RAY_MAX_RANGE) | (gid < 0)
+    in_range = ~miss                    # the panel's draws below: today's, whatever he sees
+    sight = self.__dict__.get("_sight_range")    # J63: JackEnv(sight_range=...); None = today
+    if sight is not None:               # farther than he can see = a miss; near looks unscaled
+        miss = miss | (dist > sight)
     d = np.where(miss, 1.0, dist / W.RAY_MAX_RANGE)
     t = np.where(miss, 0.0, self._tex[np.maximum(gid, 0)])
     if self.panel_gid >= 0:
         # under paint="kind" the draws are still taken (and thrown away), so
         # the world's `_rng` stream — the placebo channel — is the geom
         # paint's, draw for draw.
-        for k in np.flatnonzero((~miss) & (gid == self.panel_gid)):
+        for k in np.flatnonzero(in_range & (gid == self.panel_gid)):
             amp = min(1.0, 2.5 / max(float(dist[k]), 1e-6))
-            t[k] = 0.5 + amp * (float(self._rng.uniform()) - 0.5)
+            u = float(self._rng.uniform())
+            if not miss[k]:
+                t[k] = 0.5 + amp * (u - 0.5)
     if self.__dict__.get("_namebits") is not None:
         # J53 (eye fix): [distance, NAMEBITS 0/1 hashed-name bits] per ray, all
         # zero on a miss. Panel draws above are still taken (and thrown away).

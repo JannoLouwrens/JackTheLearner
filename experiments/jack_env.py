@@ -539,7 +539,8 @@ class JackEnv(gym.Env):
                  taste: bool = False,
                  toxic: Optional[tuple] = None,
                  relocate_after_meal: bool = False,
-                 hindsight: Optional[str] = None):
+                 hindsight: Optional[str] = None,
+                 sight_range: Optional[float] = None):
         # e0: birth AND respawn energy, exactly survival.run_survival's e0.
         if j0 is None or alpha is None:
             c = default_cal()
@@ -669,6 +670,16 @@ class JackEnv(gym.Env):
         if hindsight is not None and eye != "bins16":
             raise ValueError("hindsight is built for eye='bins16' only")
         self.hindsight = hindsight
+        # J63 (prereg/stage2_venue.md), default None = today's 8 m, nothing patched: a ray
+        # that hits farther than this many metres reads as a miss. Nearer looks keep their
+        # numbers (distance is still over 8 m) and every other sense and world draw is
+        # unchanged. Proof: tests/test_stage2_venue.py.
+        if sight_range is not None:
+            if eye == "rays16":
+                raise ValueError("sight_range is built for the row eyes only")
+            if not 0.0 < float(sight_range) <= 8.0:
+                raise ValueError(f"sight_range must be in (0, 8] m, got {sight_range!r}")
+        self.sight_range = None if sight_range is None else float(sight_range)
         self._hind_rng = None
         self._hind_table: dict = {}
         self._hind_unfed: dict = {}
@@ -741,6 +752,8 @@ class JackEnv(gym.Env):
         if self.eye != "rays16":
             from experiments.fast_sim import apply_row_vision
             apply_row_vision(self.w, "row128")
+            if self.sight_range is not None:
+                self.w._sight_range = self.sight_range
             if self.paint == "kind":
                 from experiments.fast_sim import apply_kind_paint
                 apply_kind_paint(self.w)
