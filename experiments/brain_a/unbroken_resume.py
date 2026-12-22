@@ -18,9 +18,9 @@ exactly what the pinned one does (the inserted code is two skipped `if`s).
 
 What `restore` puts back: h, z, previous action (player), step_data (so `is_first` is the saved 0, not 1),
 obs, torch (cpu + cuda) / numpy / python RNG. The WORLD half is `env_snapshot_probe.snapshot/restore`;
-joining it needs a method on the env inside the AsyncVectorEnv workers (`envs.call`), NOT BUILT YET —
-so `restore` refuses a snapshot without the world unless the caller says `world_required=False` (tests
-only). Nothing in a run uses this until a sitting orders an unbroken life.
+joined 12-22 through the `_WorldSnap` layer (`envs.get_attr` / `set_attr("jack_world_state", [...])`,
+one blob per worker); `restore` still refuses a snapshot without the world unless the caller says
+`world_required=False` (tests only). Nothing in a run uses this until a sitting orders an unbroken life.
 """
 import copy
 import hashlib
@@ -36,6 +36,7 @@ PIN_MD5 = "c1e780f225968bf134ca5143dd0eb991"          # sheeprl 0.8.5 as install
 MODULE = "sheeprl.algos.dreamer_v3_5.dreamer_v3_5"
 ENV_FLAG = "JACK_UNBROKEN"
 KEY = "jack_unbroken"
+WORLD_ATTR = "jack_world_state"
 
 ANCHOR_INIT = ('    step_data["is_first"] = np.ones_like(step_data["terminated"])\n'
                '    player.init_states()\n')
@@ -125,12 +126,12 @@ def _set_rng(r: dict) -> None:
 
 
 def _world(envs):
-    """Per-env world blobs, or None while the env-side join is not built (see module doc)."""
-    if envs is None or not hasattr(envs, "call"):
+    """Per-env world blobs via the `_WorldSnap` layer `in_world.make` inserts under JACK_UNBROKEN=1."""
+    if envs is None or not hasattr(envs, "get_attr"):
         return None
     try:
-        return list(envs.call("jack_world_snapshot"))
-    except (AttributeError, NotImplementedError):
+        return list(envs.get_attr(WORLD_ATTR))
+    except AttributeError:
         return None
 
 
@@ -156,7 +157,9 @@ def restore(snap: dict, player, step_data: dict, envs=None, world_required: bool
         raise RuntimeError("unbroken_resume: snapshot has no world half (env-side join not built) — "
                            "resuming would put an old brain in a re-seeded world")
     if snap["world"] is not None:
-        envs.call("jack_world_restore", snap["world"])   # not reachable until the join is built
+        if len(snap["world"]) != envs.num_envs:
+            raise RuntimeError(f"unbroken_resume: {len(snap['world'])} saved worlds for {envs.num_envs} envs")
+        envs.set_attr(WORLD_ATTR, list(snap["world"]))
     dev = player.recurrent_state.device
     for attr, key in (("recurrent_state", "h"), ("stochastic_state", "z"), ("actions", "prev_action")):
         cur = getattr(player, attr)

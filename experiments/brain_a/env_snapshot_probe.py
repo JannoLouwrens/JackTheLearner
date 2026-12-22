@@ -54,6 +54,33 @@ def restore(blob: bytes):
     return env
 
 
+def _world_snap_cls():
+    import gymnasium as gym
+
+    class _WorldSnap(gym.Wrapper):
+        """J60 (c), ruling 240: the WORLD half of an unbroken life, joined to sheeprl's vector env.
+        `jack_world_state` is a property: reading it snapshots everything below this layer (between
+        decisions only); assigning a blob swaps in the restored world. sheeprl's envs live in
+        AsyncVectorEnv workers, so the brain half reaches it per env with `envs.get_attr` /
+        `envs.set_attr(name, [blob_0, blob_1, ...])` (gymnasium routes both through
+        `get_wrapper_attr` / `set_wrapper_attr` to the layer that defines it). Pass-through otherwise.
+        Inserted by `in_world.make` only when JACK_UNBROKEN=1."""
+
+        @property
+        def jack_world_state(self) -> bytes:
+            return snapshot(self.env)
+
+        @jack_world_state.setter
+        def jack_world_state(self, blob: bytes) -> None:
+            self.env = restore(blob)
+
+    return _WorldSnap
+
+
+def WorldSnap(env):
+    return _world_snap_cls()(env)
+
+
 def _stream(env, actions):
     out = []
     for a in actions:

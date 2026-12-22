@@ -139,6 +139,9 @@ def make(seed: int = 0, motor_frame: str = "body", render_mode=None, keys: str =
         raise ValueError(f"world must be one of {WORLDS}, got {world!r}")
     if world in ("s2", "e2", "e2nb", "e2h"):
         env = _s2_world(seed, {"s2": "S2-B", "e2": "E2-B", "e2nb": "E2NB-B", "e2h": "E2CM-H"}[world])
+        if _os.environ.get("JACK_UNBROKEN", "") == "1":   # J60 (c): world half of an unbroken life
+            from experiments.brain_a.env_snapshot_probe import WorldSnap   # (below LifeLog; opt-in)
+            env = WorldSnap(env)
         if life_log:                  # J37 pilot: one JSON line per life, the world's own meal count
             env = LifeLog(env, life_log)
         return _per_sense(env) if keys == "per_sense" else env
