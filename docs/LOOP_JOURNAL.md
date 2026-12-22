@@ -6368,3 +6368,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - The r3 waiter had run the frozen reader once per part unattended (M 22:32Z, side 23:52Z) and exited ALL DONE; nobody had written it up. Rung M at 1M × 10 seeds: P6 0.833 (late meals 37.9 a life) > C5 0.814 > B+K1 0.809 > P2 0.792; twin 0.009. P7 at 300k: 0.005, below its twin. Cost 281.6/310 kernel-h.
 - Board refused look 2: the waiter writes a `# r3_waiter: reader rc=2` trailer when the reader exits non-zero (its correct refusal to re-read M). Taught the board to skip exactly one trailer with empty stderr; planted tests + loose-trailer mutant. Also fixed the 'old board' mutant, red at every HEAD since 12-16 (it compared against HEAD itself).
 - One climber is outside J52's branches → K1 keeps the seat; INBOX line for the sitting. Served: 3 (the learning rule held only until something beat it at the length he lives) and 4 (read by its frozen rule, once, nothing edited by hand).
+
+## 2026-12-22 00:25Z · JACK · J61 — the last E4 seed no longer waits for a worker to seat it
+- Meters landed first (cpu_budget). J57/J58/J52 done, J60 waits on the sitting, Next-up 1–2 done (`b979083d`); J61's 3102 (T4) and 3105 (Kaggle CPU) RUNNING, checked on Kaggle.
+- Gap found: 3104 becomes a certain T4 leftover only once 3103 bills (≈ 06Z), and its CPU seat needed a hand launch. Built `e4_anf_chain cpu-wait` (`8d3da248`): polls `certain_leftover`, runs the existing `cpu` route once, stands down on home / prior CPU attempt / deadline. Tests 11/11, mutant red.
+- Armed PID 2784385 from clean worktree `/data/wt/jack-e4w` (JACK_WATCHER=cpu, waiter est 60 s), gives up 12-23 06:00Z. Seat queue reports 0/5 of its seats alive and spent — nothing frozen to fill them without the sitting (J60 case (c), A-H2, P6's rung).
+- Served: 4 (the five-seed reproduce row stays whole without a slot's attention) and 6 (a free CPU session taken the hour it is provably needed).
