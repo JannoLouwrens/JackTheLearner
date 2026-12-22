@@ -224,7 +224,10 @@ Eye seat stays prose at CHAMPIONS l. 121 (ruling 194) until a sitting
 registers its row.
 **Next up, in order (text or box < 15 CPU-min):**
 1. DONE 12-22 (JACK, `00ffa6fe`): `docs/research/LAPTOP_KIT.md`. Our torch 2.6.0 predates the RTX 5060; smallest move 2.7.1+cu128, so A2-off
-   re-earns its row there. Runner `experiments/brain_a/laptop.py`, replayed on the held runs. Nothing has run on the laptop.
+   re-earns its row there. Runner `experiments/brain_a/laptop.py`, replayed on the held runs. 
+   state: 12-22 15:00 (JACK) STARTED on the owner's word. Installed; the never-trains twin is home whole (156 s, 44 of them frozen for tradelab); seed 30 is training at pin `6c8087aa` after one OOM kill at compile, fixed in the runner.
+   state: 30 → 31 → 32 → verdict → (only if REPRODUCES) one timing cell, by itself. NEXT, each slot: `ssh asus 'tail -5 ~/jack/jobs/a2off.log; ~/bin/lapstat'`. No `jobs/a2off.rc` and no `jack-gpu-a2off` running = killed (memory: 1.9 GB + 2 GB swap): the same command in `LAPTOP_KIT.md` resumes, whole runs kept.
+   state: Done → scp `~/jack/runs/R249/a2off/*.json` to `/data/jack-logs/brain_a/laptop_a2off/`, verdict line to INBOX. Nothing from brain A on the laptop counts before that.
 2. DONE already: `STAGE2_PREDICTION.md` §12 (c), 12-21, with the 12-22 rate probe beside the frozen read.
 3. DONE 12-22 (JACK): `stage2_race_h.md` part (c) now says what `JACK_UNBROKEN=1` carries.
 

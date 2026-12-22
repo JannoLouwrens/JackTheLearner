@@ -74,3 +74,13 @@ second, 1,071 MiB.
   never scored; a wrong-size model is refused. Both lock files resolve for Linux x86-64, Python 3.13 (uv, 12-22).
 - **Not tested:** the install itself, WSL, this GPU, `torch.compile` under 2.7.1, heat on a laptop over a run of hours, 8 GB beside a
   Windows desktop (the T4 cell used 1,071 MiB). NVIDIA's guide warns that WSL limits pinned memory.
+
+## Installed 2026-12-22 (JACK, over `ssh asus`; replaces steps 2–4 for a worker on this box)
+- Install works: torch 2.7.1+cu128 names the RTX 5060 (`sm_120`), check `"ok": true`; ≈ 21 minutes, nearly all download.
+- Everything is under `~/jack`: `setup_a2off.sh` (env `v-a2off`), `setup_cc.sh` (env `envs/cc`: the laptop has no gcc, and
+  `torch.compile` needs a C compiler; `CC` points at zig's), `chain_a2off.sh PIN` (the row, then, only if it REPRODUCES, the world env and
+  the timing cell). Outputs `~/jack/runs/R249/a2off/`. Run: `ssh asus '~/bin/laprun a2off --gpu -- bash ~/jack/chain_a2off.sh PIN'`.
+- **Memory is the tight part.** Jack's jobs share 1.9 GB + 2 GB swap (tradelab first). Seed 30's first try was OOM-killed at compile;
+  the runner now holds 18 MB (was a second copy of torch) and compiles in line. The learner alone holds ≈ 1.8 GB.
+- Jobs are frozen while tradelab holds the GPU: the stop rule counts time awake, and `frozen_s` is printed. A timing cell with
+  `frozen_s` above 0 is not a timing.

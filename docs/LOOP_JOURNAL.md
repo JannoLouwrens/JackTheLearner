@@ -6537,3 +6537,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - J61 (b): the gate paper's settings were in our copy and its code is public; the draft said neither. Gate lr 1e-3 (was 3e-4), target critic reads the live gate (was a slow copy). Toy gap at 5k gradients 0.22 (was 0.08). Tests, mutants and the cut-and-carry identity pass.
 - J65: s3204 seated 13:53Z on the seat J63 freed. J62 4106 and E4 3104 were RUNNING at 13:37Z; neither read exists yet.
 - Served: 3 (the world is tested before a brain is raced in it), 4 (a gate that could fail, and did), 2 (a filter he learns himself, built as published).
+
+## 2026-12-22 15:00Z · JACK · J62 read (A eats through H, 2 of 2); the laptop's first job runs; V4 found to be a knife edge
+- J62: 4106 home 14:50Z, waiter read ONCE 14:54Z. Late meals per 1k: 0.558 / 0.470, bar 0.188, twin 0.094. DONE. A pilot; no A-vs-B claim.
+- Laptop (ruling 249, owner "start now"): installed, no sudo. Twin home whole; seed 30 training, no score yet. Three faults fixed on the way: no C compiler; an OOM kill at 1.9 GB (parent held a second torch); the stop rule would have counted time frozen for tradelab (shown with a real 6 s freeze).
+- J63 (`2a681a76`): (a) and (c) need planner ≥ 6 × blind; sight cannot move that. V2's window is empty on 2 of 5 seeds; R 2.18 at 1.5 m, 1.33 at 1.0 m (2 smoke seeds). Asked the sitting for spacing (V5) first.
+- J65 s3201–3204 and E4 3104 RUNNING at 14:23Z; s3205 waits (watcher cap, then a seat).
+- Served: 3 (both brains now shown to learn through his own eye; a venue checked before it is bought), 4 (a known answer before the new machine is believed), 6 (a free machine put to work, tradelab first).
