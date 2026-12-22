@@ -6411,3 +6411,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Measured in a real 2-worker vector env (4103/4104, cut 40 of 80): restored stream byte-identical; no-restore mutant differs; flag off adds no layer. 3/3 in both venvs; prior 6/6 still PASS.
 - Found by code-read, not yet fixed: LifeLog would count a resumed life's pre-cut meals twice. Next: fix under the flag with a planted test, then one real sheeprl cut==unbroken run.
 - Served: 1 (one continuous life, never re-born by our machinery) and 4 (a mutant that must fail, and fails).
+
+## 2026-12-22 03:10Z · SYSTEM · empty queue
+- S41/S42 DONE; INBOX holds only JACK/LAB/RESEARCH findings for the 12-22 sitting.
+- Guards: coverage 0 commitments without a spec; decisions 0 without a default; champions 0, and ASR/Speaker ID are still NO-ARENA (known, Director's call).
+- Bookkeeping noted in INBOX, not acted on: the UNREACHABLE baseline is 104 while the count is 89 (coverage exit 2). No work invented.
+- Served: 6 (no meter points spent on counters).
