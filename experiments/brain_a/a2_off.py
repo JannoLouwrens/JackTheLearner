@@ -166,10 +166,11 @@ def rate_verdict(elapsed_s: float, last_step: int) -> dict:
 
 
 def run_one(seed: int, twin: bool, out_dir: str, device: str = "cuda", deadline: float = None,
-            cmd_prefix: tuple = None, rate_check_s: float = RATE_CHECK_S) -> dict:
+            cmd_prefix: tuple = None, rate_check_s: float = RATE_CHECK_S, clock=None) -> dict:
     """One unmodified sheeprl process; killed at once on a failed unit check (no GPU time spent on a
     mis-counted axis); SIGINT at the deadline, the cut run kept and marked; SIGINT at the first-hour
-    rate check if it projects > 3 T4-h (rec["rate"]["stop"]). `cmd_prefix` = tests."""
+    rate check if it projects > 3 T4-h (rec["rate"]["stop"]). `cmd_prefix` = tests. `clock` = the rate
+    check's clock (default the wall): on a machine that freezes this job for a neighbour, time awake."""
     name = f"{TAG}_s{seed}" + ("_twin" if twin else "")
     logdir = _os.path.join(out_dir, "logs_" + name)
     cmd = list(cmd_prefix or [_sys.executable, "-m", "sheeprl"]) + overrides(seed, twin) + [
@@ -177,6 +178,8 @@ def run_one(seed: int, twin: bool, out_dir: str, device: str = "cuda", deadline:
     logf = _os.path.join(out_dir, name + ".log")
     print("RUN", name, " ".join(cmd), flush=True)
     t0 = _time.time()
+    clock = clock or _time.time
+    c0 = clock()
     rec = {"name": name, "row": "A2-off", "seed": seed, "twin": twin, "cmd": cmd, "cut": False, "unit": None,
            "rate": None}
     with open(logf, "w") as log:
@@ -194,9 +197,9 @@ def run_one(seed: int, twin: bool, out_dir: str, device: str = "cuda", deadline:
                     if not u[0]:
                         p.kill()
                         break
-            if rec["rate"] is None and _time.time() - t0 >= rate_check_s:
+            if rec["rate"] is None and clock() - c0 >= rate_check_s:
                 steps = [int(m.group(1)) for m in EP_RE.finditer(open(logf, errors="replace").read())]
-                rec["rate"] = rate_verdict(_time.time() - t0, max(steps, default=0))
+                rec["rate"] = rate_verdict(clock() - c0, max(steps, default=0))
                 print("RATE", name, _json.dumps(rec["rate"]), flush=True)
                 if rec["rate"]["stop"]:
                     rec["cut"] = True

@@ -2,7 +2,11 @@
 a2_off's. Replays the four A2-off records already on file; no GPU.   PYTHONPATH=. python tests/test_laptop_kit.py"""
 import json
 import os
+import signal
+import subprocess
+import sys
 import tempfile
+import time
 
 from experiments.brain_a import a2_off, laptop
 
@@ -18,7 +22,38 @@ def runner(calls, bad=()):
     return run_one
 
 
+# A real freeze: the runner and its child are stopped together for 6 s, as the laptop does for tradelab. The child
+# ends its first episodes at once, so awake time projects far under the stop line and frozen time does not.
+FROZEN = '''
+import sys
+from experiments.brain_a import a2_off, laptop
+a2_off.RATE_STOP_S = 150                       # 4,000 steps: 3 s awake -> 150 s
+out, use = sys.argv[1], sys.argv[2] == "awake"
+child = ("import time\\nfor i in range(4): print(f'policy_step=4000, reward_env_{i}=1.0', flush=True)\\ntime.sleep(8)")
+c = laptop.AwakeClock(gap=2.0, tick=0.2)
+r = a2_off.run_one(30, False, out, "cpu", cmd_prefix=(sys.executable, "-c", child), rate_check_s=2.0,
+                   clock=c if use else None)
+print("CUT" if r["cut"] else "RAN", round(c.frozen, 1), r["rate"])
+'''
+
+
+def frozen_run(d, which):
+    p = subprocess.Popen([sys.executable, "-c", FROZEN, d, which], stdout=subprocess.PIPE, text=True,
+                         start_new_session=True)
+    while not os.path.exists(f"{d}/A2off_s30.log") or not os.path.getsize(f"{d}/A2off_s30.log"):
+        time.sleep(0.05)
+    os.killpg(p.pid, signal.SIGSTOP)
+    time.sleep(6)
+    os.killpg(p.pid, signal.SIGCONT)
+    return p.communicate(timeout=60)[0].splitlines()[-1]
+
+
 if __name__ == "__main__":
+    for which, want in (("awake", "RAN"), ("wall", "CUT")):                   # the wall clock is the mutant
+        with tempfile.TemporaryDirectory(dir="/data/tmp") as d:
+            got = frozen_run(d, which)
+            print(which, got)
+            assert got.startswith(want) and 5 < float(got.split()[1]) < 8, (which, got)
     with tempfile.TemporaryDirectory(dir="/data/tmp") as d:
         calls = []
         v = laptop.a2off(d, runner(calls, bad={(31, False)}), SIZE)            # the lid closes during seed 31
