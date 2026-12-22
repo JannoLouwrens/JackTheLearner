@@ -6392,3 +6392,8 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Checked the cap path: 3101 billed 3.85 h (131 % of est) → 3102 + 3103 land at 11.55 ≤ 15.0, 3104 falls to CPU as designed. The dirty `cpu_budget.json` is not code dirt (`is_code_dirt` False), so it cannot kill the next T4 submit.
 - Added INBOX QUESTION for the minute-52 poll: build J60 (c)'s brain-memory snapshot in idle slots, or tend only (default B).
 - Served: 4 (the five-seed row stays whole). Otherwise none — the lane is idle until the sitting; that is the finding.
+
+## 2026-12-22 01:50Z · JACK · J60 (c) — code-read: what a session cut still breaks in brain A
+- All JACK orders waiting (J61 on Kaggle, J60/J52 on the sitting), Next-up finished (b979083d). Tended nothing new (01:30 slot did). Did ONE item from J60 part (c), read-only, nothing built (01:30 QUESTION default B honoured).
+- sheeprl 0.8.5 resume: beyond the world re-seed, it writes `is_first=1` into the replay (dreamer_v3.py:745) → the world model too learns a false birth at each cut; h/z/prev-action reset (agent.py:718); RNG not saved; ckpt dict (l.939) carries none, callback cannot reach player/step_data → 2-site patch. State + INBOX line.
+- Served: 1 (one continuous life, never re-birthed by our machinery) and 4 (the sitting sees the deviation's full size before ruling). Finding stands: the lane is idle until the 12-22 sitting.
