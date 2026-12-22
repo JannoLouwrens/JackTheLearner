@@ -52,6 +52,10 @@ ER_ONLY = ("H-bins16", "C-hind", "T-randlit", "T-noext", "F-blind")
 # cell + the race world's eye_blackout, 1M; the MF carry path (memfloor.pkl)
 # scores the dark, keyed on the cfg's eye_blackout as MF-bins16 is.
 S2_ONLY = ("S2-B", "S2-F-blind")
+# J63 DRAFT (prereg/stage2_race_h.md, ruling 242 (i)): the race's B arm and floor on eye H
+# (pilot_b2.PILOT_S2H_ARMS) — S2's carry path (memfloor.pkl, keyed on eye_blackout) plus the
+# MouthEye tables riding the pickled world as E2CM-H's do; late_from = S2's 500k.
+S2H_ONLY = ("S2H-B", "S2H-F-blind")
 # J43 forge r2 DRAFT (experiments/forge/drafts/r2_spec.json, NOT frozen): rung S's
 # arms (pilot_b2.PILOT_R2_ARMS). C5's batch/tau/warm-up ride make_b and SB3's
 # save/load; P2's life-reset callback re-derives its next mark from the carried
@@ -95,7 +99,8 @@ E2CM_ONLY = ("E2CM-Z", "E2CM-H", "E2CM-HY")
 # that forgets the ring or the clock differs).
 E3_ONLY = ("E3-A", "E3-X")
 CARRIED_ARMS = (J24_ONLY + J24K1_ONLY + B20_ONLY + MF_ONLY + ER_ONLY + S2_ONLY + R2_ONLY
-                + R3_ONLY + R3S_ONLY + E2_ONLY + K1B_ONLY + E2B_ONLY + E2CM_ONLY + E3_ONLY)
+                + R3_ONLY + R3S_ONLY + E2_ONLY + K1B_ONLY + E2B_ONLY + E2CM_ONLY + E3_ONLY
+                + S2H_ONLY)
 MF_FILE = "memfloor.pkl"
 ER_FILE = "racecount.json"
 ER_WINDOW = 50_000                # beside-table window (prereg "Beside")
@@ -264,7 +269,9 @@ S2_READER_ARM = {"S2-B": "B", "S2-F-blind": "F-blind",   # chain arm -> stage2_r
                  "E2B-Z": "Z", "E2B-N": "N", "E2B-NB": "NB", "E2B-S": "S",
                  "E2CM-Z": "Z", "E2CM-H": "H", "E2CM-HY": "HY",
                  # E3 (prereg e3_teacher_labels.md, ruling 228): its own reader, same contract
-                 "E3-A": "E3-A", "E3-X": "E3-X"}
+                 "E3-A": "E3-A", "E3-X": "E3-X",
+                 # J63 race on H (stage2_race_h.md): stage2_read's B / F-blind contract
+                 "S2H-B": "B", "S2H-F-blind": "F-blind"}
 S2_LATE_FROM = 500_000
 E3_LATE_TO = 300_000      # prereg/e3_teacher_labels.md: E3's late ends where the teacher leaves
 E2B_LATE_FROM = 150_000   # prereg/e2b_why_blind.md + e2c_mouth_eye.md "The bar": late = lives >= 150k
@@ -436,6 +443,12 @@ def run_cell_carried(arm: str, seed: int, T: int, *, carry_dir, resume_from=None
     from experiments import pilot_b as pb
     from experiments.pilot_b2 import PILOT_RULE, arm_cfg, pilot_world
     c = arm_cfg(arm)
+    if c.get("eye_blackout") is not None and c.get("eye", "bins16") != "bins16":
+        # J63 12-22: memory_floor.food_seen reads obs[FOOD_BINS] = bins16's food bins. On row128/H
+        # those slots are MouthEye outputs, so every dark window would open on noise. Refused
+        # until an eye-aware gate exists (tests/test_s2h_arms.py plants this refusal).
+        raise rr.Refused(f"j24_chain: {arm}'s dark-eye scorer gates on bins16 food bins; "
+                         f"eye {c.get('eye')!r} has none (build an eye-aware food_seen first)")
     kw = _learner_kw(c)
     lr = kw.pop("lr", 3e-4)
     trace = kw.pop("trace", False)

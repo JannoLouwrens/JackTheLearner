@@ -6493,3 +6493,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - `b_late_rate_probe` (J62's probe on B's single-env records; frozen value from `s2_cell` itself, equal to every stored cell; tests 2/2, mutant red 2/2). S1 drops 1.0–2.9 % of B's late meals at 1M (look 1), 2.5/0.8/1.0 % on H at 300k, ≤ 7.1 % on the blind twin — vs A's 85 %. Branch (2): θ_late keeps S1's form; table in `stage2_race_h.md` (`82b283d7`).
 - Not frozen this slot: no S2H variant exists in the launcher yet — building it (with a byte-unchanged test for S2) is the next step before the freeze and the five idle seats.
 - Served: 4 (checked the ruler before the race, not after) and 3 (B's side of the race on H can now be frozen on a rule shown fair to it).
+
+## 2026-12-22 07:45Z · JACK · J63 (2) — B's race arms on eye H built; a blind spot in the memory scorer found and fenced
+- J62 tended: waiter PID 3120166 alive, 4105 flying; nothing owed.
+- Built S2H-B / S2H-F-blind (S2's arms with the eye keys alone moved to e2c's H; dark eye kept; S2 golden unchanged), chain carry/read, launcher variant `stage2h` (9 units, own `**STATUS-B:` stamp, timing 954–956). `test_s2h_arms` PASS; mutants (floor with mouth eye; no dark eye) red. Draft job refuses.
+- Found: `memory_floor.food_seen` = obs[0:16] > 0 (bins16 food bins). On H those slots are MouthEye outputs → every dark window would be scored on noise. The chain now refuses a dark eye on any non-bins16 eye (planted). Not frozen, nothing seated.
+- Next: an eye-aware food_seen (world truth: a raw ray hit food), bins16 byte-unchanged, then freeze B's side and seat.
+- Served: 4 (a memory score that could not have failed honestly is stopped before a seed flies) and 3 (B's side of the race on H is one gate from frozen).

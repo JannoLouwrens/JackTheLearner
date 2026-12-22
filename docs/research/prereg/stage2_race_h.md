@@ -53,6 +53,24 @@ J63's branch (2), θ_late keeps S1's form for the whole race; the per-1k rate is
 read and decides nothing. (A's arm, when written, inherits the same rule; A's own length bias is
 J62's R2 question, not this table's.)
 
+## Built for the freeze (J63 (2), 12-22 07:40Z) — and why B's side is NOT frozen yet
+
+- `pilot_b2.PILOT_S2H_ARMS`: **S2H-B** = S2-B + {eye row128, paint namebits, mouth_eye H} (dark eye
+  kept); **S2H-F-blind** = S2-F-blind + {eye row128, paint namebits}. Measured key diff equals this
+  page's table exactly; S2's two arms byte-unchanged (golden). Obs width: S2H-B 298 (MouthEye),
+  S2H-F-blind 1194 zeros — the same shapes as e2c's H and Z.
+- `j24_launch --variant stage2h` (tag `s2h`): `s2_pack`'s 9 units with each arm swapped for its H twin
+  (7 × 3 S2H-B on 3001–3021, then S2H-F-blind 3001–3005), 1M, late_from 500k; stamp line
+  **`**STATUS-B:`** (this file's first STATUS line stays the A-and-B draft's); timing = 3 S2H-B cells on
+  954–956. A job at HEAD refuses (no STATUS-B stamp).
+- **Blocker found:** the dark-eye scorer (`memory_floor.DarkScorer`) opens a window only if
+  `food_seen(obs) = obs[0:16].max() > 0` — bins16's food bins. On H those 16 slots are MouthEye outputs,
+  so every dark window would be opened (or not) on noise and the race's memory score would be
+  meaningless. `j24_chain.run_cell_carried` now REFUSES any arm with a dark eye on a non-bins16 eye
+  (planted in `experiments/tests/test_s2h_arms.py`). Before STATUS-B can be stamped: an eye-aware
+  `food_seen` for H (the scorer is apparatus, so it may read the world's ground truth — e.g. whether any
+  ray of the raw row128 look hit a food geom), with a planted test that the bins16 gate is unchanged.
+
 ## The one open line (why this draft is not self-frozen, ruling 127(c))
 
 **The dark-eye condition (S4, the race's memory condition, `eye_blackout` ρ 1/500, D ∈ {8,16,32,64})

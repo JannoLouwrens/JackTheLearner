@@ -86,6 +86,16 @@ VARIANTS = {
                "out": Path("/data/jack-logs/stage2/chains"), "tag": "s2",
                "timing": Path("/data/jack-logs/stage2/timing_kernel.json"),
                "timing_cells": (("S2-B", 951), ("S2-B", 952), ("S2-B", 953))},
+    # J63 DRAFT (prereg/stage2_race_h.md, ruling 242 (i)): the race on eye H, B's side —
+    # S2H-B on 3001-3021 + S2H-F-blind on 3001-3005 (s2h_pack = s2_pack's shape, 9 units), 1M,
+    # S2's late_from 500k. Its own stamp line: A's arm stays an open section of the same file,
+    # so the file's first STATUS line is not B's; every job refuses until `**STATUS-B: FROZEN`.
+    # Timing: one unit's shape (3 S2H-B cells) on timing seeds 954-956 (no race seed).
+    "stage2h": {"prereg": "docs/research/prereg/stage2_race_h.md", "arms": jc.S2H_ONLY,
+                "out": Path("/data/jack-logs/stage2h/chains"), "tag": "s2h",
+                "timing": Path("/data/jack-logs/stage2h/timing_kernel.json"),
+                "timing_cells": (("S2H-B", 954), ("S2H-B", 955), ("S2H-B", 956)),
+                "stamp": "**STATUS-B:"},
     # J31 (2) DRAFT (same prereg; ruling 168): stage 2's memory arm S2-Bmem on S2-B's
     # own seeds 3001-3021 at S2-B's 1M (s2m_pack, 3 a unit -> 7 units), own folder.
     # Its SIZE is OPEN S17 (GPU / ratio / n / life): this variant is the draft's
@@ -264,6 +274,14 @@ def s2_pack() -> dict:
     return {i // 3 + 1: flat[i:i + 3] for i in range(0, len(flat), 3)}
 
 
+def s2h_pack() -> dict:
+    """{unit: [(arm, seed), ...]} — J63 race on H: s2_pack's units and seeds exactly, each S2
+    arm replaced by its H twin (S2-B -> S2H-B, S2-F-blind -> S2H-F-blind), so unit u on H pairs
+    with stage 2's unit u by seed."""
+    swap = {"S2-B": "S2H-B", "S2-F-blind": "S2H-F-blind"}
+    return {u: [(swap[a], s) for a, s in cells] for u, cells in s2_pack().items()}
+
+
 def e2_pack() -> dict:
     """{unit: [(arm, seed), ...]} — J49 E2: seed 3101+i and its blind twin, a unit -> 3 units."""
     from experiments.pilot_b2 import E2_SEEDS
@@ -316,7 +334,7 @@ def s2m_pack() -> dict:
 
 # Tags whose cells use stage2_read's contract (jc.s2_cell): stage 2's arms and
 # J49's E2 (same late-meals reader, seed + blind twin). Everything else: er_cell.
-S2_TAGS = ("s2", "s2m", "e2", "e2b", "e2c", "e3")   # e2b/e2c/e3: s2 contract, late >= 150k (jc.E2B_LATE_FROM)
+S2_TAGS = ("s2", "s2m", "e2", "e2b", "e2c", "e3", "s2h")   # s2h (J63): S2's 500k; e2b/e2c/e3: s2 contract, late >= 150k (jc.E2B_LATE_FROM)
 # e3 added 12-16 (J57, before its freeze): E3 records carry `lives`, not `race`, so under
 # er_cell `_whole` read EVERY E3 cell not whole and a chain would carry a finished unit.
 PACK = None          # {unit: cells} for a packed variant; None = one seed's ARMS a kernel
@@ -397,6 +415,10 @@ def set_variant(name: str) -> None:
     elif name == "stage2":
         from experiments.pilot_b2 import S2_T
         PACK, RUN_T = s2_pack(), S2_T
+        SEEDS = tuple(sorted(PACK))
+    elif name == "stage2h":
+        from experiments.pilot_b2 import S2_T
+        PACK, RUN_T = s2h_pack(), S2_T
         SEEDS = tuple(sorted(PACK))
     elif name == "stage2mem":
         from experiments.pilot_b2 import S2_T

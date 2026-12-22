@@ -719,6 +719,15 @@ PILOT_E3_ARMS = {"E3-A": {**PILOT_E2CM_ARMS["E2CM-H"], "teacher": "A", "critic":
                           "teacher_leaves_at": E3_LEAVES_AT},
                  "E3-X": {**PILOT_E2CM_ARMS["E2CM-H"], "teacher": "X", "critic": "teacher"}}
 
+# J63 (prereg/stage2_race_h.md, DRAFT; ruling 242 open line (i)): the race on eye H. S2H-B =
+# S2-B with ONLY the eye keys set to E2CM-H's (eye row128, paint namebits, mouth_eye H); the dark
+# eye (eye_blackout, built for row128 at 40ad8774) is KEPT, so the diff from S2-B is the eye alone.
+# S2H-F-blind = S2-F-blind with the same eye/paint (E2CM-Z's blind setting in the race's world).
+# SEPARATE dict; every dict above byte-identical (tests/test_s2h_arms.py).
+S2H_EYE = {"eye": "row128", "paint": "namebits"}
+PILOT_S2H_ARMS = {"S2H-B": {**PILOT_S2_ARMS["S2-B"], **S2H_EYE, "mouth_eye": "H"},
+                  "S2H-F-blind": {**PILOT_S2_ARMS["S2-F-blind"], **S2H_EYE}}
+
 # J55 (prereg/k1_bounded_buffer.md, DRAFT): S2-B + K1 exactly, ONE thing varied —
 # the replay memory. W = whole life (S2-B's own buffer, no key); F = 100k FIFO;
 # R = 100k FIFO + 200k Algorithm-R reservoir (reservoir_buffer.py, 50/50 batches);
@@ -820,7 +829,7 @@ def arm_cfg(arm: str) -> dict:
     for d in (PILOT_ARMS, E2C_ARMS, E2C_AUTO_ARMS, J17_ARMS, J17_HUNT_ARMS, J24_ARMS,
               J24K1_ARMS, PILOT_B20_ARMS, PILOT_MF_ARMS, PILOT_ER_ARMS,
               PILOT_S2_ARMS, PILOT_R2_ARMS, PILOT_R3_ARMS, PILOT_R3S_ARMS, PILOT_E2_ARMS, PILOT_E2NB_ARMS,
-              PILOT_E2B_ARMS, PILOT_K1B_ARMS, PILOT_E2CM_ARMS, PILOT_E3_ARMS):
+              PILOT_E2B_ARMS, PILOT_K1B_ARMS, PILOT_E2CM_ARMS, PILOT_E3_ARMS, PILOT_S2H_ARMS):
         if arm in d:
             return d[arm]
     raise KeyError(arm)
