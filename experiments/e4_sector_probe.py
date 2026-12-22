@@ -7,7 +7,7 @@ centred like D's, walking at the sector's centre. S = 16 is its own eye; S = 0 i
 wanders), the floor. World = B20-bins16's (the pilot world of e2b, kind paint so the hand rule
 can name food). A learner may do better: it can turn and use the edge between two sectors.
 
-    PYTHONPATH=. /data/venvs/jack-std/bin/python -m experiments.e4_sector_probe OUT.json N_DEC S [S ...]"""
+    PYTHONPATH=. /data/venvs/jack-std/bin/python -m experiments.e4_sector_probe OUT.json N_DEC [fresh] S [S ...]"""
 import json
 import sys
 import time
@@ -17,7 +17,8 @@ import numpy as np
 
 from experiments.j24_bins_forager import BinsForager
 
-SEEDS = (4491, 4492, 4493)          # no prereg uses them
+SEEDS = (4491, 4492, 4493)          # the first look; no prereg uses them
+FRESH = (4481, 4482, 4483, 4484, 4485, 4486)   # the draft's rule for D's sectors reads these
 
 
 def pool(row, s: int) -> np.ndarray:
@@ -57,9 +58,10 @@ def run(s: int, seed: int, n_dec: int) -> dict:
 
 if __name__ == "__main__":
     out, n = Path(sys.argv[1]), int(sys.argv[2])
-    rows = []
-    for seed in SEEDS:
-        for s in map(int, sys.argv[3:]):
+    rows, rest = [], sys.argv[3:]
+    fresh = rest[0] == "fresh"
+    for seed in FRESH if fresh else SEEDS:
+        for s in map(int, rest[fresh:]):
             rows.append(run(s, seed, n))
             print(json.dumps(rows[-1]), flush=True)
             out.write_text(json.dumps(rows) + "\n")

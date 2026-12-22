@@ -122,6 +122,13 @@ in place of the rays, own stream). The twin has nothing to see, so it isolates F
 SEEING (§35 E-T). Rows beside it, **not re-run**: e2b's E2B-Z / E2B-N / E2B-NB and e2c's E2CM-H
 (seeds 3101–3103, read 12-15).
 
+**Arm D's four sectors, checked with a hand creature (12-22, JACK; `experiments/e4_sector_probe.py`, no learner).**
+A forager that walks at the closest food, told only which SECTOR holds it, 10,000 decisions, floor meals per 1k on
+seeds 4491 / 4492 / 4493: 16 sectors 3.1 / 2.5 / 2.5 · 8 sectors 2.8 / 4.0 / 2.5 · 4 sectors 1.9 / 1.0 / 2.3 · no eye
+0.9 / 1.4 / 1.3. Four sectors throw away much of where the food is. **Rule, written before the fresh seeds ran:** on seeds
+4481–4486, D moves to 8 sectors × 8 features (still 64 numbers) iff 8 beats 4 on ≥ 5 of 6; otherwise it stays 4 × 16.
+A size choice for a draft arm; it says nothing about whether B eats.
+
 **Seeds, size, bar — taken from e2c unchanged:** seeds 3101–3103, T 300k, late life = starts at
 ≥ 150,000. An arm **eats**: late meals a life > 2 × Z's on ≥ 2 of 3 seeds; **harms** < 0.5 × Z
 on ≥ 2 of 3. An arm is **credited only if it eats AND its -N twin does not eat** (e2c's H/HY rule).
