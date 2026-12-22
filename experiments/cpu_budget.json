@@ -3969,12 +3969,12 @@
         "T2.08": 416.8,
         "VO.01": 146.38,
         "W.1": 21.1,
-        "detached:a_chain.log": 95.7,
-        "detached:a_cpu_3104.log": 3.64,
-        "detached:a_cpu_3105.log": 84.21,
-        "detached:a_read_waiter.log": 0.79
+        "detached:a_chain.log": 106.23,
+        "detached:a_cpu_3104.log": 4.51,
+        "detached:a_cpu_3105.log": 94.68,
+        "detached:a_read_waiter.log": 1.62
       },
-      "used_s": 1263.63
+      "used_s": 1286.33
     }
   },
   "last_child_s": {
