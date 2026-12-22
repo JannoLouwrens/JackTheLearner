@@ -584,49 +584,48 @@ Long form: `/data/jack-research/` — `research_notes/j8_lie_still/`, 11-16 text
 
 **Not verified:** Yoshida 2024 five-way (Neural Netw. 177:106379) and the claim trp_env adds an action cost (via 2401.08999); EVAAA steps, bars; UNREAL axis, RP-alone speed-up; Lample, Mirowski, Li 2022 per-task rows; SALE, Craftax (abstracts); zebrafish costs. 11-16's rows via a fetch summariser; trp_env's death charge. Not read: Lin 2019, SPR, Dreamer reward-head ablations.
 
-## 14. Smell: what learned to follow an odour, with which nose, in how many steps (2026-11-17; serves stage 3 "Other senses", seat `SM.02`; INBOX `RESEARCH:` 11-16 06:44)
+## 14. Smell: what learned to follow an odour, with which nose and encoding, in how many steps, and does it add to sight (re-checked 2026-12-22 vs 2025–26 work; written 11-17; serves stage 3 "Other senses", `SM.02` (parked), M5)
 
-*Re-check against 2025–26 work IN PROGRESS 2026-12-22 04:10 (RESEARCH slot, rule 4: oldest section); notes `/data/jack-research/smell_recheck_1222/`.*
-
-Long form: `/data/jack-research/research_notes/smell/`. [V] = read in paper or code.
+Long form: `/data/jack-research/research_notes/smell/`, `/data/jack-research/smell_recheck_1222/` (parts A–C, 11-17 text verbatim). [V] = read in primary.
 
 **Already known**
-- **OdorSpaces** (arXiv:2611.05738, CoRL 2026; [V, in full]): PPO, depth eye + nose + pose history into a recurrent core, start distance ramped 1.5 → 9 m over 30M steps, one seed. SPL %: learned 65.3 propane / 24.7 fire; best hand-written searcher 36.1 / 0. **Nose: 5 points on 0.5 m arms × 4 heights, raw samples over 1–2.5 s.** Centre point only: 65 → 12.9. One height: fire 0. No curriculum: 53.6. Reward pays each step for true distance closed; without it 51.6 / 0. Smell alone 49.5; no recurrence 54.0 / 28.7 (fire better). Given GPS + compass; starts inside the plume; fails by pushing into obstacles the odour crosses; **no no-smell control, no curve, no result under 30M, no code.** Nothing pretrained named.
-- **Our field form, the closest test** (Alonso & Kirkegaard 2024, arXiv:2310.10531 [V]; C0·exp(−λ|x|), 5 sensors, log(M+1), PPO, "millions of simulations", distance-shaped): a memoryless policy "performs poorly" when sensor baseline is small vs noise; a recurrent one reading change over time works there.
-- **Intermittent plumes: every published learner had memory AND a wind reference.** Singh 2023 (arXiv:2109.12434 [V]): 1 odour point + egocentric wind, PPO, RNN-64, 5M steps, "RNNs outperform MLPs for every plume tracking task", top 5 of 14 seeds shown. Rando 2024 (arXiv:2404.17495 [V]): tabular Q, wind-frame actions, 100k episodes: memory of 1 sniff 79% success at 0.14 path efficiency, 20 sniffs 95% at 0.5. Verano 2023: a reactive controller fails "in a large fraction of cases". Piro 2026 (arXiv:2605.21329): wind direction is "key to many proposed algorithms". Windless successes (Loisy 2022–23) carry a full Bayesian map.
-- **Learned smooth-gradient taxis on a body:** FlyGym's RL demo [V, code]: SAC [32,32], 500k decisions, 1-number turn action over a ready-made walker, reward = distance closed + heading; odour as 2 square-rooted numbers. Its hand-written taxis needs (L−R)/mean × 500 through tanh: "the asymmetry is subtle".
-- **Biology:** two-nostril smell is a near-field cue. Moles: nostril block matters "within 4–5 cm", not farther (Catania 2013). Mice at distance: "naris occlusion did not significantly impact performance"; they compare sniff to sniff (Findley 2021 [V]). Best human concentration resolution ~5% (Cain 1977).
-- **No published body learned to climb a static two-point gradient from eat-only reward**, at any budget. Every success: ≥ 500k decisions, pay for distance closed, a 1–4-way action (ours: a whole body).
+- **OdorSpaces** (2611.05738 [V]): PPO, depth eye + 5-point × 4-height nose + recurrence, 30M-step ramp 1.5→9 m, 1 seed. SPL 65.3 propane / 24.7 fire vs script 36.1 / 0; centre point only 12.9; one height fire 0; no ramp 53.6; no distance pay 51.6/0. Smell alone 14.6, + vision 19.1, + pose 24.7 (fire); **no vision-only row, no no-smell control, no code.**
+- **SoundSpaces**, the nearest "two raw numbers beside an eye" (1912.11474, App. Table 4 [V, PDF]): PPO+GRU-512, 30M/60M steps, nothing pretrained. Audio as only RMS left/right, SPL blind/RGB/depth: Replica .276/.177/.291, MP3D **.173/.003/.014**: with the raw pair, adding an eye made it *worse*; own audio CNN .673/.626/.756, .438/.479/.552. One run a cell.
+- **EVAAA** (NeurIPS 2025 D&B [V]): DreamerV3-S, ~100k steps a level; no-smell agent learns and generalises (smell "least useful"). Nose has no direction; bars only, seeds unstated.
+- **Memory:** every intermittent-plume learner had memory and a wind reference (Singh 2109.12434 RNN-64 5M; Rando 2404.17495: 1 sniff 79 %, 20 sniffs 95 %). 2605.18881 [V abs.]: recurrent SAC, wake flow, memory < 6 samples ≈ 0 % vs 84.7 % at ~10, shaped. Alonso 2310.10531 [V]: memoryless "performs poorly" when sensor gap is small vs noise.
+- **2025–26 small budgets, all shaped or windy:** Grow-Prune-Freeze (2605.25170 [V], code): 2 antennae log-binned + wind, MLP 22→64→6, 95.5 % by ~1,000 episodes (≤ 1.2M steps), whiff + distance pay. 2605.15938 [V]: tabular, near-sparse reward, 3×10⁶ episodes to ~90 %. FlyGym RL [V code]: SAC [32,32], 500k, 1-number turn, distance pay.
+- **Encoding:** Andrychowicz 2006.05990 [V], 250k PPO agents: obs normalisation "crucial" on 4 of 5 tasks. DreamerV3's symlog ≈ identity near 0 (2301.04104 [V]): it keeps our 0.004 cue at 0.004. Joint multimodal nets "learn only a subset of modalities" (Huang 2203.12221 [V], not RL); Sensor Dropout (1705.10422 [V], DDPG from scratch) makes a policy use every sensor (score table not read).
+- **Biology:** two nostrils "essential" for rats, 1–2 sniffs (Rajan 2006 [V abs.]); moles need them within 4–5 cm (Catania 2013); one larval neuron suffices, two raise SNR (Louis 2008 [V]); flies detect a 5 % L–R gap (Gaudry 2013 [V]); mice at distance compare sniff to sniff (Findley 2021 [V]); humans track a 10 m trail, worse with one nostril (Porter 2007, numbers press only). Smell use rises as sight falls (Melin 2019); memorised routes replace it (Gire 2016) [unverified].
+- **Not found anywhere:** a body learning a static two-point gradient from meals only; RL one-vs-two noses; an occluded/visible smell ablation; a placebo/shuffled control.
 
-**Ours (inf, from `odour.py:99-131`):** left–right contrast ≤ 8% (0.16 m / 2 m), ~5% over headings; best-heading signal/noise 7.6 / 4.6 / 2.8 at 4 / 5 / 6 m; cue is 0.004–0.011 between two raw inputs of 0.05–0.14. Raw, memoryless, 13k–52k decisions, eat-only: the weak end of every published axis. The sense suffices: a scripted nose-follower fed .375 = the perfect-map ceiling (`505f7ae8`); `steer` on rising log smell 14/40 vs babble 3/40.
+**Ours (unchanged since 11-17; no stage-2 world smells):** 2 pts 0.16 m (`odour.py:99`), field exp(−d/2 m) (`odour.py:103`), raw [L, R, d mean/dt] (`odour.py:453-455`); L–R ≤ 8 %, cue 0.004–0.011 on inputs 0.05–0.14, noise 1e-3 (`odour.py:131`); memoryless SAC/DQN, 13k/52k decisions, meals only (`smell_sense.py`): KILLED vs shuffled. Scripted follower hits the perfect-map ceiling (`505f7ae8`); SM.02 pilot 1 NON-LEARNING, parked (CHAMPIONS l.116).
 
 **Candidates** (for `SM.02`; none seats anything)
-- **A. Wide multi-point nose, raw history** (OdorSpaces). Proven at 30M, shaped, one seed. Strength: direction in one sniff. Weak: a 1 m nose is not a human head (END-FIT).
-- **B. Today's nose re-encoded + memory:** log per nostril, (L−R)/(L+R) with gain, d(log mean)/dt, into a recurrent brain (Alonso; FlyGym; biology). Smallest published: 500k decisions, 1-number action. Expect: nothing at 52k; first sign ≥ 500k.
-- **C. Head sweep (casting):** the animal's far-field answer. Evolved, not RL (Izquierdo 2010, 1 sensor); our klinotaxis script fed .21. Needs memory.
-- Not candidates: memoryless learner on the raw 12 numbers (three kills here); O2 puffs with no wind sense.
+- **A. Re-encoded nose + memory** (Alonso, FlyGym, biology, part B): c = (L−R)/(L+R) scaled to unit sd, ln(mean C) (linear in distance), d ln C/dt, own small encoder. Published ≥ 500k with distance pay; meals-only unknown, first sign predicted ≥ 500k.
+- **B. A + Sensor Dropout / smell-only episodes** (1705.10422; against SoundSpaces' collapse): forces use of the weak channel; RL evidence: one paper.
+- **C. Wide multi-point nose** (OdorSpaces): a 1 m nose is not a human head (END-FIT row 1). Out.
+- Not candidates: raw 12 numbers into a memoryless learner (3 kills here); casting without memory.
 
 **Ours beside theirs**
 
 | setting | published | ours (file:line) | cost |
 |---|---|---|---|
-| nose | 5 pts × 4 heights, 1.0 m span; or 4–5 on-body | 2 pts, 0.16 m (`odour.py:99`) | centre-only lost 52 SPL |
-| encoding | log, sqrt, normalised contrast × gain | raw (`odour.py:455`) | cue is 5% of the input |
-| memory | RNN / 10-sample history | one d/dt (`odour.py:453`); reactive learner | the weak arm in 3 papers |
-| start distance | 1.5 m, ramped to 9 | 4–6 m from birth | no ramp: −12 SPL |
-| reward | distance closed each step | meals only | stop-only: 0 on fire |
-| wind | given (plumes); none (CFD room) | no wind sense; O2 gusts 0.6 m/s (`odour.py:123`) | O2: no precedent |
-| steps | 500k – 30M | 13k, 52k (`smell_sense.py:40-51`) | 10–2,300× short |
+| nose | 2 (SoundSpaces, FlyGym, GPF) to 20 pts | 2 pts, 0.16 m (`odour.py:99`) | fine with encoding |
+| encoding | log / contrast / own CNN / obs-norm | raw beside 256 eye floats (`odour.py:455`) | SoundSpaces: raw pair + eye → .003 |
+| memory | RNN / ≥ 6–20 samples | one d/dt; reactive learner | weak arm in 4 papers |
+| reward | distance pay (all deep successes) | meals only | no precedent |
+| wind | given (plumes) | none; O2 gusts (`odour.py:123`) | O2: no precedent |
+| steps | 500k–30M | 13k, 52k | 10–2,300× short |
 
-**Known-answer check:** none fits. Closest: Alonso's exponential-field cell: code and step count not found. OTTO (`C0PEP0D/otto`, 1-D: mean arrival ≈ 7.15, "several hours" on a laptop) checks a pipeline, not a nose. Singh: 16 h/seed. Cheap check, ours: scripted follower on the new encoding must still reach the perfect-map ceiling (minutes, box).
+**Known-answer check:** Grow-Prune-Freeze (github `KordelFranceTech/Grow-Prune-Freeze-Neural-Networks`, 2026-06): ~95 % success by ~1,000 episodes, MLP, CPU-sized (wall-clock unpublished; est. hours, one free CPU kernel); checks a pipeline (wind, shaping), not our nose. Ours (box minutes): the scripted follower on encoding A must still hit the perfect-map ceiling.
 
-**What the record does NOT answer** (stage 3; a brain with memory, start-distance dial, ≥ 500k decisions, 5 seeds, shuffled-nose control; ~1 Kaggle CPU kernel per arm)
-- Encoding B vs raw, same nose: predicted B out-eats shuffled, raw does not.
-- Does smell add anything once the `row128` eye sees floor food (HIT .909)? Predicted no in the open, yes for hidden food (`SM.02`'s claim).
-- Nose span 0.16 vs 0.5 m: predicted to matter less with memory (Alonso).
-- O2 puffs with vs without a wind sense: predicted no learning without.
+**What the record does NOT answer** (stage 3, on the chosen brain; ~1 Kaggle CPU kernel an arm, 5 seeds, shuffled-nose + placebo controls)
+- Encoding A vs raw, same nose, ≥ 500k, meals only: A out-eats shuffled on ≥ 3 of 5, raw on ≤ 1.
+- Raw pair beside the eye vs smell alone: the eye predicted to suppress raw, not A (SoundSpaces).
+- SM.02's split: predicted gain when occluded, ~0 in sight, but with a null-for-both risk at 1M — read the occluded arm first and give "no gain in sight" an equivalence margin; randomise layouts (Gire).
+- As 11-17: span matters less with memory; O2 puffs unlearnable without wind.
 
-**Not verified:** OdorSpaces' total steps (30M is the ramp), net sizes, PPO settings, figures. Singh's success counts (plot). Verano's table; Alonso's step count (SI); FlyGym RL's score; EVAAA's smell ablation (secondary: "least useful sense"). Biology except Findley: abstracts. Not found: any RL test of one nose point vs two. Not searched: auxiliary losses for an ignored input.
+**Not verified:** OdorSpaces' nets/settings; 2605.18881 details (summariser); EVAAA numbers (bars); Porter (press); Sensor Dropout and no-symlog ablation sizes; Sinha & Singh NeurIPS-W 2025 (legged vs flying, abstract); Wang & Pang 2023 LSTM-TD3 (PDF 404). Not searched: bioRxiv, non-arXiv journals (arXiv API rate-limited).
 
 ## 15. The home-made brains on the two textbook rows: what each kind of learner is on record to need (2026-11-17; serves J3 (4), M3)
 
