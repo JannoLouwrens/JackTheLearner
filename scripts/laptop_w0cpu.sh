@@ -8,6 +8,7 @@
 #                                             held gate cell flown again: the same number, or the machine is not the gate's
 #   bash laptop_w0cpu.sh PIN v7 WORKERS       the next gate (stage2_venue_v7.md, 120 cells), into runs/J63/v7_gate/; the same
 #                                             command again flies only the cells that are missing
+#   bash laptop_w0cpu.sh PIN planner WORKERS  L, the told forager who plans (stage2_venue_planner.md), into runs/J63/planner/, then one held P cell again
 # Versions are the box's jack-std: python 3.12, mujoco 3.17.0. torch only because survival.py imports it.
 set -eu
 PIN=${1:?full sha}; CMD=${2:?test, gate or repeat}; W=${3:-2}
@@ -25,7 +26,7 @@ cd $R; git fetch -q; git checkout -q --detach "$PIN"
 [ "$(git rev-parse HEAD)" = "$PIN" ] && [ -z "$(git status --porcelain)" ] || { echo "not clean at $PIN"; exit 2; }
 export JACK_NATIVE_DIR=$E/native PATH=$E/bin:$PATH OMP_NUM_THREADS=1 PYTHONPATH=$R
 if [ "$CMD" != gate ]; then python tests/test_venue_v6.py; fi
-if [ "$CMD" != gate ] && [ "$CMD" != sitter ] && [ "$CMD" != v7 ]; then python tests/test_venue_own.py; fi   # the sitter uses none of it
+if [ "$CMD" != gate ] && [ "$CMD" != sitter ] && [ "$CMD" != v7 ] && [ "$CMD" != planner ]; then python tests/test_venue_own.py; fi   # the sitter uses none of it
 [ "$CMD" != test ] || exit 0
 if [ "$CMD" = v7 ]; then
   python tests/test_venue_sitter.py; python tests/test_venue_v7.py; S=$HOME/jack/runs/J63/v7_gate; mkdir -p $S
@@ -39,6 +40,18 @@ if [ "$CMD" = v7 ]; then
 "next":"If it holds, Jack's learning brains can be tried in this room."}
 J
   exec python -m experiments.stage2_venue_v7 run "$S" "$W"
+fi
+if [ "$CMD" = planner ]; then
+  python tests/test_venue_planner.py; S=$HOME/jack/runs/J63/planner; mkdir -p $S; echo "$PIN" > $S/PIN
+  cat > $S/ABOUT.json <<'J'
+{"title":"Does thinking ahead pay in this room?",
+"why":"We want to compare a brain that imagines the future with one that does not. That is only fair in a world where thinking ahead can help.",
+"how":"No learning here. A hand-written food seeker is told where all the food is and when it grows back, and plans its next five meals. It walks the same layouts as one that just goes to the nearest food.",
+"pass":"If planning eats at least a fifth more on four of five layouts, this room rewards thinking ahead. If not, it only rewards finding and remembering.",
+"next":"The answer goes to the Director, who chooses the room Jack's brains are compared in."}
+J
+  python -m experiments.stage2_venue_planner run "$S" "$W"
+  exec python -c "import json; from experiments import stage2_venue_v6 as v; g=json.load(open('$OUT/stage2_venue_v6.json'))['cells']['V6|P|4501']; r=v.gate_cell('V6','P',4501); print('SAME MACHINE' if r['lives']==g['lives'] else 'DIFFERENT', r['per_1k'], g['per_1k'])"
 fi
 if [ "$CMD" = sitter ]; then
   python tests/test_venue_sitter.py; S=$HOME/jack/runs/J63/sitter; mkdir -p $S; echo "$PIN" > $S/PIN
