@@ -1,0 +1,122 @@
+"""The owner's laptop (ruling 249, docs/research/LAPTOP_KIT.md): brain A's known-answer row and one timing
+cell, on one local NVIDIA GPU. Nothing here is a new rule: runs, unit check, stop rule and band are
+`a2_off`'s, the timing cell is `in_world`'s. No price table reads its output until a sitting has.
+
+    python -m experiments.brain_a.laptop check           is this GPU usable by this torch? versions
+    python -m experiments.brain_a.laptop a2off --out D   seeds 30-32 + the never-trains twin, then the band
+    python -m experiments.brain_a.laptop timing --out D  20,000 decisions of A in his world (rates only)
+
+`a2off` skips a run already whole in D, so a laptop that slept or was closed loses one run, not all;
+a cut run is never kept as a result (ruling 163): it is run again from its start, same seed.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import shutil
+import subprocess
+import sys
+
+from experiments.brain_a import a2_off
+
+PLAN = [(30, True)] + [(s, False) for s in a2_off.SEEDS]     # the twin first: minutes, and it tests the install
+
+
+def check() -> dict:
+    import importlib.metadata as md
+    import platform
+
+    import torch
+    v = {"python": platform.python_version(), "cpus": os.cpu_count()}
+    for p in ("torch", "sheeprl", "lightning", "dm_control", "mujoco", "gymnasium", "numpy"):
+        try:
+            v[p] = md.version(p)
+        except md.PackageNotFoundError:
+            v[p] = "missing"
+    v["cuda"] = torch.cuda.is_available()
+    if v["cuda"]:
+        arch = "sm_%d%d" % torch.cuda.get_device_capability(0)
+        v.update(gpu=torch.cuda.get_device_name(0), arch=arch, kernels=arch in torch.cuda.get_arch_list(),
+                 vram_mib=torch.cuda.get_device_properties(0).total_memory >> 20)
+        if v["kernels"]:
+            x = torch.ones(64, 64, device="cuda")
+            v["matmul_ok"] = float((x @ x).sum()) == 64.0 ** 3
+    v["ok"] = bool(v["cuda"] and v.get("kernels") and v.get("matmul_ok"))
+    return v
+
+
+def a2off(out: str, run_one=a2_off.run_one, size=a2_off.build_and_measure) -> dict:
+    os.makedirs(out, exist_ok=True)
+    runs = {}
+    for seed, twin in PLAN:
+        f = os.path.join(out, a2_off.fetch_name(seed, twin))
+        rec = json.load(open(f)) if os.path.exists(f) else None
+        if rec is None or a2_off.run_lost(rec):
+            sz = size(seed, twin)
+            if not sz["ok"]:
+                raise SystemExit("REFUSED: the built model is not size 1M:\n" + "\n".join(a2_off.size_report_lines(sz)))
+            shutil.rmtree(os.path.join(out, f"logs_{a2_off.TAG}_s{seed}" + ("_twin" if twin else "")), ignore_errors=True)
+            rec = run_one(seed, twin, out, "cuda", None)
+            with open(f + ".tmp", "w") as h:
+                json.dump(rec, h)
+            os.replace(f + ".tmp", f)
+        runs[(seed, twin)] = rec
+        print("HOME", seed, "twin" if twin else "", a2_off.run_lost(rec) or "whole", rec.get("wall_s"), "s", flush=True)
+        if a2_off.run_lost(rec):
+            break                                    # say so and stop; do not spend hours after a broken run
+    lost = {("twin" if t else s): a2_off.run_lost(r) for (s, t), r in runs.items() if a2_off.run_lost(r)}
+    eps = {k: [(e[0], e[1]) for e in r["episodes"]] for k, r in runs.items() if not a2_off.run_lost(r)}
+    v = a2_off.judge({s: e for (s, t), e in eps.items() if not t}, eps.get((30, True)), lost)
+    v["wall_s"] = {str(s) + ("_twin" if t else ""): r.get("wall_s") for (s, t), r in runs.items()}
+    return v
+
+
+def _peak_mib(stop, peak):
+    while not stop.wait(5):
+        try:
+            o = subprocess.run(["nvidia-smi", "--query-gpu=memory.used", "--format=csv,noheader,nounits"],
+                               capture_output=True, text=True, timeout=20).stdout.split()
+            peak.append(max(int(x) for x in o if x.isdigit()))
+        except Exception:                            # unknown is not zero: no reading, no number
+            pass
+
+
+def timing(out: str) -> dict:
+    import threading
+
+    from experiments.brain_a import in_world as iw
+    stop, peak = threading.Event(), []
+    threading.Thread(target=_peak_mib, args=(stop, peak), daemon=True).start()
+    r = iw.run(out, total=iw.TIMING_DECISIONS, seed=0, device="cuda", deadline_s=iw.TIMING_DEADLINE_S,
+               name=iw.TIMING_NAME, preset="a2off", world="s2")
+    stop.set()
+    return {"rc": r["rc"], "cut": r["cut"], "wall_s": r["wall_s"], "last_step": r["last_step"],
+            "decisions_per_s": r.get("reached_decisions_per_s"), "verdict": r["verdict"],
+            "gpu_mib_in_use_peak": max(peak) if peak else "not read", "T4": {"decisions_per_s": 15.21, "mib": 1071}}
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("cmd", choices=("check", "a2off", "timing"))
+    ap.add_argument("--out", default=os.path.expanduser("~/jack-out"))
+    a = ap.parse_args(argv)
+    v = check()
+    print("CHECK", json.dumps(v), flush=True)
+    if not v["ok"]:
+        print("REFUSED: this torch has no working kernels for this GPU. Nothing was run.")
+        return 3
+    if a.cmd == "check":
+        return 0
+    os.environ.setdefault("MUJOCO_GL", "disable")
+    os.makedirs(a.out, exist_ok=True)
+    res = a2off(a.out) if a.cmd == "a2off" else timing(a.out)
+    res["versions"] = v
+    with open(os.path.join(a.out, f"RESULT_{a.cmd}.json"), "w") as h:
+        json.dump(res, h, indent=1, default=str)
+    print(a.cmd.upper(), json.dumps(res, default=str), flush=True)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

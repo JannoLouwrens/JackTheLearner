@@ -1,0 +1,76 @@
+# The laptop kit — running brain A on the owner's own machine (ruling 249)
+
+Written 2026-12-22 (JACK). For one person at an ASUS TUF F16: RTX 5060 laptop GPU 8 GB, 16 cores, 16 GB RAM, Windows 11.
+**Nothing has run on it. No date and no price table depends on it.** Connecting it is the owner's act.
+
+## Does our pinned torch run on that GPU? No. The smallest move is 2.6.0 → 2.7.1
+- The A2-off row was earned on Kaggle T4s with `torch 2.6.0+cu126`, Python 3.13, `sheeprl 0.8.5` (kernel VERSIONS lines).
+- NVIDIA lists the GeForce RTX 5060 at compute capability 12.0, the Blackwell family ([CUDA GPUs](https://developer.nvidia.com/cuda-gpus)).
+- PyTorch 2.7 is the release that "introduces support for NVIDIA's new Blackwell GPU architecture and ships pre-built wheels for CUDA
+  12.8", with `torch.compile` through Triton 3.3 ([PyTorch 2.7](https://pytorch.org/blog/pytorch-2-7/)). 2.6.0+cu126 predates that.
+- The kit uses **2.7.1+cu128** (Linux, Python 3.13 wheels are on PyTorch's index). `sheeprl 0.8.5` asks for ≥ 2.6.
+- **A moved version means the row is earned again there** (ruling 249), which is what step 4 does. Ours on T4: 851.8, band 752.6–870.2.
+
+## Steps
+**1. Windows.** Install the newest NVIDIA GeForce driver for Windows. **Never install an NVIDIA driver inside Linux**: it overwrites the
+one Windows shares ([NVIDIA's WSL guide](https://docs.nvidia.com/cuda/wsl-user-guide/index.html)). No CUDA toolkit is needed; the wheels
+carry theirs. In PowerShell as administrator, then restart when asked:
+
+    wsl --install -d Ubuntu-24.04
+    wsl --update
+
+WSL takes half the machine's memory by default ([Microsoft](https://learn.microsoft.com/en-us/windows/wsl/wsl-config)), here 8 GB. To give
+it 12, put these two lines in `C:\Users\<you>\.wslconfig`, then run `wsl --shutdown`:
+
+    [wsl2]
+    memory=12GB
+
+Plug the charger in and set sleep to "Never" while plugged in. A laptop that sleeps loses the run in progress.
+
+**2. Linux** (open "Ubuntu 24.04"):
+
+    nvidia-smi                      # must name the RTX 5060
+    sudo apt update && sudo apt install -y git gcc curl
+    curl -LsSf https://astral.sh/uv/install.sh | sh && . ~/.local/bin/env
+    git clone https://github.com/JannoLouwrens/JackTheLearner ~/jack && cd ~/jack
+
+**3. Two environments**, because the row flew on mujoco 4.1.0 and his world is pinned to 3.17.0 (ruling 76):
+
+    uv venv -p 3.13 ~/v-a2off
+    uv pip sync -p ~/v-a2off --torch-backend cu128 experiments/brain_a/laptop_a2off.lock.txt
+    uv pip install -p ~/v-a2off --no-deps dm_control==1.0.53
+    uv venv -p 3.13 ~/v-world
+    uv pip sync -p ~/v-world --torch-backend cu128 experiments/brain_a/laptop_world.lock.txt
+    ~/v-a2off/bin/python -m experiments.brain_a.laptop check
+    ~/v-world/bin/python -m experiments.brain_a.laptop check
+
+Each check must end with `"ok": true`. If it prints REFUSED, stop and send the CHECK line. (`dm_control` goes in alone because its
+`labmaze` part did not install on Python 3.13; the kernels did the same.)
+
+**4. The known answer** (one command: the never-trains twin, then seeds 30, 31, 32):
+
+    ~/v-a2off/bin/python -m experiments.brain_a.laptop a2off
+
+On a Kaggle T4 this was 4 minutes for the twin and about 2.1 hours a seed. This GPU's speed is unknown. The same command after a stop
+keeps every finished run and starts the broken one again. A seed whose first hour projects to more than 3 hours stops itself, as on
+Kaggle; send that line.
+
+**5. One timing cell in his world** (at most 35 minutes; rates only, it says nothing about Jack):
+
+    ~/v-world/bin/python -m experiments.brain_a.laptop timing
+
+**6. Send back** `~/jack-out/RESULT_a2off.json`, `~/jack-out/RESULT_timing.json` and the `.log` files. T4 beside: 15.21 decisions a
+second, 1,071 MiB.
+
+## What each answer means
+| step 4 says | then |
+|---|---|
+| REPRODUCES | the machine and torch 2.7.1 are trusted for brain A; a sitting may price the timing cell |
+| MISS / VOID | not used for Jack. The same code on a T4 with 2.7.1 separates the version from the machine |
+| NOT JUDGED | a run was lost; run the same command again |
+
+## Tested, and not
+- Tested here: `tests/test_laptop_kit.py` replays the four runs on file through the kit: 851.8, REPRODUCES; a cut run is run again and
+  never scored; a wrong-size model is refused. Both lock files resolve for Linux x86-64, Python 3.13 (uv, 12-22).
+- **Not tested:** the install itself, WSL, this GPU, `torch.compile` under 2.7.1, heat on a laptop over a run of hours, 8 GB beside a
+  Windows desktop (the T4 cell used 1,071 MiB). NVIDIA's guide warns that WSL limits pinned memory.

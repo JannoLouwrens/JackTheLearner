@@ -240,6 +240,13 @@ Note: r3_waiter's read of the side line P7 (frozen r3_read UNPATCHED, once); run
 | control | 0 | 0 | — | the yardstick |
 | published | 2 | 1 | P7 FAILS | yes |
 
-### r4 — REFUSED
+### r4 — KEEP, on a base with headroom: at 500,000 decisions (B+K1 on file 0.449, floor twin 0.004), does a fixed temperature (P6), a bounded replay with a reservoir (K1-R) or the entropy boost on stall (EB) hold brain B's late-half eating strictly above B+K1, its never-trains twin and plain variation (C5)?
 
-Not read: /home/opc/jackthelearner/experiments/forge/rounds/r4/spec.json is not committed and clean in git
+Baseline `B+K1` · outcome `sustained_rate` (requires eating) · cost 0.00 of 680 core-h, 0.00 of 170 kernel-h
+
+Rule frozen; no rung read yet.
+
+| source | in | reached M | reached L | paying (beats plain variation's yield)? |
+|---|---|---|---|---|
+| published | 3 | 0 | 0 | not read yet |
+| control | 1 | 0 | 0 | the yardstick |
