@@ -3995,17 +3995,17 @@
         "detached:a_cpu_3104.log": 701.36,
         "detached:a_cpu_3105.log": 865.76,
         "detached:a_read_waiter.log": 57.02,
-        "detached:advance.log": 2.04,
-        "detached:chain_h1m_1.log": 675.13,
-        "detached:chain_h1m_2.log": 655.02,
-        "detached:chain_h1m_3.log": 653.15,
-        "detached:chain_h1m_4.log": 347.15,
-        "detached:chain_h1m_5.log": 244.27,
+        "detached:advance.log": 3.23,
+        "detached:chain_h1m_1.log": 696.9,
+        "detached:chain_h1m_2.log": 676.45,
+        "detached:chain_h1m_3.log": 674.64,
+        "detached:chain_h1m_4.log": 368.71,
+        "detached:chain_h1m_5.log": 265.76,
         "detached:cost.log": 619.98,
         "detached:launch.log": 468.85,
         "detached:launch_carry_probe.log": 272.9,
         "detached:launch_j62_pilot_h2_s4105.log": 831.81,
-        "detached:read_waiter.log": 32.11,
+        "detached:read_waiter.log": 33.03,
         "detached:sector_fresh_4.log": 619.48,
         "detached:sector_fresh_8.log": 618.15,
         "detached:smoke.log": 410.45,
@@ -4013,7 +4013,7 @@
         "detached:unbroken_run_learn.log": 924.09,
         "detached:waiter_a_h2_rest.log": 24.74
       },
-      "used_s": 13913.54
+      "used_s": 14023.39
     }
   },
   "last_child_s": {

@@ -6575,3 +6575,11 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - My mistake: a third job on the laptop while Jack's memory there was full (swap 2.0 of 2 GB). Stopped after about a minute; neither running job was killed. The new tests have not finished on the laptop; the repeat runs them first.
 - J65: s3203 carried over too; 5 chains alive. Laptop A2-off seed 30 is frozen by tradelab at 176k of 200k, as designed.
 - Served: 1 (what his own senses can carry), 3 (the world checked before a brain is raced in it), 4 (reading before data).
+
+## 2026-12-22 19:35Z · JACK · J63: own-senses check frozen and armed; the memory brain's old verdict had a hidden handicap
+- Frozen `4e163dad` (ruling 256): reader now prints each seed's ratio and narrows its own scope; planted tests pass. Waiter restarted on it (the old one held the old reader, had done nothing). Gate at 48 of 65 cells.
+- **Found:** B-mem lived in his world at discount 0.9, B at 0.995, in all 15 cells behind "memory costs 23 %". Checked at the flown pin. Two records annotated, the read untouched, INBOX.
+- Built the published water maze as B-mem's known answer (`watermaze.py`, one read, tested). Hand walkers: told 106.3 (paper's told learner 105.6), returns to where it was 86.6, no memory 41.4. No learner's score seen. DRAFT, ≈ 66 core-h; asked.
+- J65: 5 chains alive, s3201–3203 in their second session. Laptop A2-off: seed 30 home, seed 31 training; not judged until three are home.
+- A killed maze run resumes to the same curve (tested); `test_s2_mem` 7 of 7 after one opt-in hook in its loop.
+- Served: 4 (a verdict's meaning corrected, a known answer before a race), 3 (the learner checked, not only the world).
