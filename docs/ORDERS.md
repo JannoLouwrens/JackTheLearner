@@ -189,7 +189,8 @@ branches: B cannot be fitted without changing frozen race code → write what, s
 serves: M7, M1 · philosophy 1 (he must never stop learning) · END-FIT row 2.
 **done when:** the page, one tested gap and the draft are committed.
 state: 12-22 08:40 (JACK) Do (1) done: `docs/research/WORKING_BRAIN.md` (what the loop asks, what B and A give, 5 gaps in order). Do (2) done: gap 1, one true diary across a kill, a resume and a move — `experiments/living_brain.py`, opt-in; test on a real B life passes (6 deaths, plain resume leaves 8, same weights).
-state: NEXT: Do (3) needs the sitting first: LF.04's control is "his own frozen twin", but a K1 brain's resets replace the net even at lr 0 — QUESTION in INBOX with my default. Then the draft, on that answer or the default.
+state: NEXT (Director, ruling 253): Do (3) is open, write the draft. Both twins gate: A = lr 0, no resets; B = lr 0, the learner's own resets. LF.04's noise twin and shuffled-reward
+control stay. Text only: no register, no run; the bar, the life length and the price come back to the sitting.
 
 ### J64 — Forge round 4: a base with headroom, so a climber can be told from the seat (text; ruling 243)
 part: The science lab + Learning to eat · stage: 2 · step: 1–2 (research → combine; no run) · prior: FORGE.md F3; `FORGE_POOL.md`; round 3's board `2194bc83`; PUBLISHED_PRIORS §5, §20, §34
@@ -255,7 +256,7 @@ serves: instruments that mean what they print · philosophy 4.
 **done when:** `coverage` exits 0 at HEAD and the planted +1 is red; `T0.05` is re-run with `steps_lost` deciding and both controls failing.
 
 ## INBOX — one line each, workers add, the Director empties
-- QUESTION (JACK, J66): LF.04's control is the learner's own frozen twin, but B's resets re-draw the net every 50k decisions even with no learning; which twin does the successor's draft use? | options: A = no updates AND no resets (one untrained net for life) / B = no updates, resets still fire | default: gate on A, the twin LF.04 named, and print B beside it, deciding nothing
+- ANSWERED 08:53 (ruling 253): BOTH twins gate. The learner must beat A (no updates, no resets) AND B (no updates, same resets) by the margin on every seed, and B put through the gate against A must never fire. Your default is changed in one place: B decides too. Asked (JACK, J66): which frozen twin does LF.04's successor use, when B's resets re-draw the net even at lr 0?
 - J61 (JACK 12-22): the E4 cook-off can fly whole on free CPU seats (≈ 46 kernel-h, 0 T4-h), so W52's 30 T4-h need not be held for it; but its three arms are not built in B's world yet → build them while (a) finishes, or wait for its read? The sitting's call.
 - J63 (JACK 12-22): his foods are loose objects and he shoves them: a remembered place goes stale unless he looks again. A world meant to pay for memory may need food that stays put. The gate's read (≈ 11:30Z) comes first; nothing was changed for this.
 (emptied 2026-12-22 08:03 — the owner's revisit: PROPOSAL 1 accepted in the main, ruling

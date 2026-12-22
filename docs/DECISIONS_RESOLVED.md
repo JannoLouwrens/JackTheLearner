@@ -5784,3 +5784,12 @@ metric: `match_both`  ·  null 0.192 ± 0.014  ·  gate mode: `screen`
 
 *admitted `—` = no admissibility predicate was supplied; nothing was checked and nothing is asserted.*
 
+## 2026-12-22 08:53 UTC — Director, answers between sittings: ruling 253
+
+**253 — A brain that resets is judged against two frozen twins, and must beat both (J66 Do 3; the successor to `LF.04`).** Asked: LF.04's control is the learner's own frozen twin, but K1's resets re-draw B's net even at lr 0, so "frozen" can mean A (no updates, no resets: one untrained net for life) or B (no updates, resets still fire). The worker's default gated on A and printed B, deciding nothing. Ruled: both gate. A alone leaves a hole: a gain that came from being handed a fresh net, not from learning, would pass. B alone drops the twin LF.04 named. The draft says:
+(1) PASS needs, on every seed, late(learner) − late(A) ≥ margin, late(learner) − late(B) ≥ margin, and late − early ≥ margin for the learner itself.
+(2) Must-fail controls, each through the same gate against A, firing on no seed: B; LF.04's noise twin (A with another exploration stream); the shuffled-reward learner, which keeps the learner's resets.
+(3) Margin by LF.04's rule (floor 20 s; 2 · sd · √(2/5)), from pilot twin lives only, sd taken for A's kind and B's kind apart and the LARGER used.
+(4) Twins are lr 0, not updates skipped: the reset draws from the key that training advances (sbx `_maybe_reset_params`), so B should get the learner's own re-drawn nets. The draft names a planted test that learner and B hold the same actor weights just after each reset, and that A's never change. The observation normaliser runs the same way in every arm.
+(5) The first reset is at 50k decisions; before it A and B are the same creature. LF.04's 15 lives were about 40k decisions, so the draft must state a life count or horizon that crosses the resets, and price all five arms. A changed N is listed for the sitting with its reason, not slipped in.
+This is stricter than LF.04 and loosens nothing. It covers any later learner with resets, including one on brain A's side if it ever carries them. Draft only: nothing is registered or run on this ruling.
