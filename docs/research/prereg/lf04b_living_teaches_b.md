@@ -1,0 +1,86 @@
+# Pre-registration DRAFT — does living teach him? The successor to `LF.04`, on the working brain (ORDERS J66, ruling 253)
+
+**STATUS: DRAFT 2026-12-22 (JACK). Not registered, not frozen, no cell has run. The bar, the life length and
+the price below go to the sitting.** B with resets is a tool (ruling 248): a PASS says "this brain, living in this
+world, learns to live longer". It moves no seat and says nothing about brain A.
+
+## The question
+`LF.04` FAILED on the home-made learner (`LF_04_FAIL.md`): he never foraged, and a frozen twin that keeps still
+lives as long. Its own condition for a re-run was a learner that eats ≥ 5 floor meals a life. B+K1 does: 5.6–12.6 a
+life in his first 100k decisions, 30–38 late (K1B-W, 3 seeds). Does he outlive BOTH of his frozen twins, and his own youth?
+
+## Prior
+- Ours, already on file: 11 seeds of B+K1 beside twin B at 1M (`python -m experiments.lf04b_sizing`; forge r3 1461–1470,
+  K1B 3301). **So learner-over-B is close to known before a seed flies.** What is new here: twin A at 1M (never run), the
+  noise twin, the shuffled learner, fresh seeds, and a ledger row that could fail.
+- Published: SAC + full resets with the whole life kept, IQM 501 → 656 (Nikishin 2022 Tab. 2; PUBLISHED_PRIORS §10), paying
+  from replay ratio 9; at ratio 1, ours, 500 → 401 (Tab. 6; §5). So resets are not a free gain on the record. No published row is
+  known to us that compares a living learner with its own frozen twin across deaths.
+- Prediction: PASS, 3 of 3. The likeliest failure is "late − early" (reason under "Life length").
+
+## World and learner
+Forge r3's rung-L cell unchanged: `R3-BK1` (bins16 on the kind paint, body frames, d 0.75, floor food only, `terminal_obs`
+"dying", K1 resets 50k…950k, whole life in replay), 1,000,000 decisions, deaths real, one world a seed. No dark eye.
+
+## Arms (5, paired on every seed)
+| arm | what it is | role |
+|---|---|---|
+| learner | `R3-BK1` | the claim |
+| **A** | lr 0, no resets: one untrained net for life | gate |
+| **B** | lr 0, the learner's own resets | gate, and must-fail through the gate against A |
+| noise twin | A with another exploration stream (the policy's noise key moved after birth; same net) | must fail |
+| shuffled | the learner, resets kept, outcomes permuted (below) | must fail |
+
+Twins run their updates at lr 0; they do not skip them. `tests/test_frozen_twins.py` (new, passes): B holds the learner's exact
+actor weights at birth and just after each reset, A's never move, and a twin that skips updates gets other nets (caught). The
+observation normaliser runs in every arm on that arm's own life, so the same weights may still see slightly different numbers.
+
+**Shuffled, on a replay learner.** `LF.04` permuted rewards inside a rollout segment. Copied here (32 decisions = 6.4 s) that
+would leave most of the credit in place. So: permute (reward, death flag) TOGETHER across the whole 8,192-row draw of each
+training round. Permuting reward alone would leave "this look was followed by death" readable, and that is an outcome.
+
+## Gate (one function, all arms)
+early = mean life of the first third of an arm's lives, late = of its last third, at 1M decisions; the unfinished life is not a life.
+`fires(X, T)` ⇔ late(X) − late(T) ≥ M and late(X) − early(X) ≥ M.
+- **PASS** ⇔ on every seed `fires(learner, A)` and `fires(learner, B)`; and on no seed `fires(B, A)`, `fires(noise, A)`, `fires(shuffled, A)`.
+- **FAIL** otherwise. **VOID** ⇔ an arm is not home whole, or B's weights differ from the learner's just after any reset.
+- **M** = max(20 s, 2·sd·√(2/5)), sd = the larger of A's kind and B's kind, single lives, pilot seed only. On file sd is 261 (A's
+  stand-in: lives before the first reset) and 266 (B), so **M ≈ 336 s** (LF.04's was 273). The √(2/5) stays although a third is
+  now 43+ lives; the matching √(2/43) would give 115 s. Kept because it is the stricter one.
+
+## Life length: why not 15 lives
+| form | seeds of 11 that clear M ≈ 336 s | min gap over A's stand-in / B / own first third |
+|---|---|---|
+| LF.04's: 15 lives, first 5 vs last 5 | **0** | twins reach 53k decisions: one reset, so A ≈ B |
+| 45 lives, first 5 vs last 5 | 4 | |
+| 300k, thirds | 1 | 123 / 138 / −174 |
+| 500k, thirds | 6 | 287 / 171 / 86 |
+| 700k, thirds | 11 | 582 / 502 / 364 |
+| **1M, thirds (proposed)** | **11** | 759 / 820 / 371 |
+
+Twin B fires on 0 of 11 at every length. 15 lives would FAIL a brain that does learn. 1M is chosen on these records, so the claim
+seeds must be fresh. 11 of 11 bounds a seed's pass chance only at ≥ 0.76 (95 %), so 3 of 3 at ≥ 0.44.
+**The tight clause is late − early.** Lives are cut at 9,000 decisions (1,800 s), so a learner whose first third averages above
+≈ 1,464 s cannot pass however good he gets; the highest on file is 1,339. That error can only cost a PASS, never buy one.
+
+## What differs from LF.04 (for the sitting)
+1. **N:** equal decisions (1M; ≈ 130–180 learner lives, ≈ 270–290 twin) instead of 15 lives; thirds stay thirds. Reason: the table.
+2. **A capped life.** LF.04 stopped the arm at the cap and VOIDed on any capped twin. Here 28 of 3,042 twin lives reached it, on 9 of
+   11 seeds, so that rule would VOID almost every run. Instead he gets a new body and lives on, as in every run of this world. A
+   capped learner life counts at its cut length (against the claim); a capped A or B life, as the twin compared to, counts
+   DOUBLE, because its true length is unknown and cutting it would help the claim. The table already does this for B.
+3. Cap 9,000 decisions, not 12,000: what this world's records used.
+4. Shuffling, as above. 5. Two frozen twins, both gating (ruling 253). Items 4 and 5 are stricter; 1–3 are changes of form.
+
+## Seeds, pilot, price
+- Claim seeds **4501–4503**; pilot seed **4500** (no prereg, arm or forge spec names them, grep 12-22).
+- Pilot: A, B and the noise twin on 4500, one kernel; no learner in it. It sets M, once, before any claim cell runs.
+- 15 claim cells + 3 pilot = 6 Kaggle CPU kernels of 3 cells. The 16 r3 kernels of this shape took 12.4–16.3 kernel-h (mean 14.4),
+  2–3 sessions each → **≈ 86 kernel-h (75–98), 0 GPU-h**. lr-0 cells cost the same as learning ones.
+- Cheaper: 700k also cleared 11 of 11 (≈ 60 kernel-h), but its thinnest gap is 364 against 336. Not proposed.
+
+## Owed before a freeze (nothing below is built)
+1. Arms A, noise, shuffled in their own dict, every other dict byte-unchanged; the noise key's move and its test (same net, other actions).
+2. The outcome shuffle, with a test that a real reward signal does not survive it, and a mutant (32-row shuffle) that is caught.
+3. The reader: planted PASS, each control firing alone, a capped twin life counted single caught as a mutant; reads ONCE.
+4. The in-run record of actor weights (a hash) at each reset, for the VOID clause.

@@ -32,11 +32,11 @@ Deaths are written into the diary by the WORLD (`w0.py:535`), so a brain owes it
    resume leaves 8. A has not been put through it.
 2. **Nobody owns the loop but the library.** B can be cut only on a 20,000-decision chunk (≈ 67 minutes of his time).
    A person's machine can be closed at any moment. Needs a stepping form of B's collect / train round.
-3. **The frozen twin for a brain that resets.** At lr 0 a K1 reset still replaces the net, so "his own frozen twin"
-   changes four times in 250k decisions. The successor to `LF.04` must say which twin it means before it is drafted.
+3. **The frozen twin for a brain that resets.** **ANSWERED 12-22 (ruling 253): both twins gate** — A (lr 0, never reset)
+   and B (lr 0, the learner's resets). `tests/test_frozen_twins.py`: B is handed the learner's own re-drawn nets.
 4. **The small memory** (K1-R) is 2 of 3, not proven; forge round 4 (J64) carries it as an entrant.
 5. **Reading the diary.** No brain does. That is the Memory part's step, not plumbing.
 
 ## Not on this page
 
-The successor to `LF.04` (Do 3) waits on gap 3's answer, which is a choice of control and so the sitting's.
+The successor to `LF.04` (Do 3) is drafted, not registered: `prereg/lf04b_living_teaches_b.md`, sized by `experiments/lf04b_sizing.py`.
