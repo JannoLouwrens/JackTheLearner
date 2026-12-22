@@ -3986,10 +3986,10 @@
         "W.1": 21.1,
         "W0.PL": 91.12,
         "detached:a_chain.log": 775.06,
-        "detached:a_cpu_3104.log": 209.08,
+        "detached:a_cpu_3104.log": 216.89,
         "detached:a_cpu_3105.log": 865.76,
-        "detached:a_read_waiter.log": 29.42,
-        "detached:launch.log": 13.0,
+        "detached:a_read_waiter.log": 29.89,
+        "detached:launch.log": 23.73,
         "detached:launch_carry_probe.log": 35.13,
         "detached:launch_j62_pilot_h2_s4105.log": 98.98,
         "detached:read_waiter.log": 2.34,
@@ -3997,7 +3997,7 @@
         "detached:unbroken_run_learn.log": 924.09,
         "detached:waiter_a_h2_rest.log": 4.23
       },
-      "used_s": 5659.48
+      "used_s": 5678.49
     }
   },
   "last_child_s": {

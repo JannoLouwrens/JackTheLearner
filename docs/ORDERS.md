@@ -140,7 +140,9 @@ prior: ours at 300k — B on plain H eats (> 2 × its blind twin) on 3 of 5 seed
 branches: reliable → INBOX; H is the holder E4 must beat, at 1M. · a coin → INBOX; H stays a candidate only, E4's cook-off matters more; no more H seeds. · Z itself eats like `bins16` → world leak, VOID, say so. · a cell errors → ruling 197's one relaunch.
 serves: M5, M3 · philosophy 2 (an eye that is his), 4 · free compute not idle.
 **done when:** ≥ 4 kernels are alive (today), then the one read is in the prereg's RESULT block.
-state: (new)
+state: 12-22 08:30 (JACK) Do (1)–(3) done: `h_1m.md` FROZEN at pin `9da57d6f`; variant `h1m` (5 units, H + Z a kernel, cap 4 segments), `h1m_read`, `tests/test_h1m.py` 5/5, e2c's job bodies byte-equal. Price re-derived from e2c's kernels: ≈ 16 h a unit (slow host 26.5), family ≈ 80 kernel-h, not 56.
+state: NO H1M CELL IS SEATED YET. A cut at 1M must carry ≈ 12 GB (Z 9.6 + H 2.4), ten times any flown, so a seed-975 Kaggle probe `jack-cpu-1797927119` (pushed 08:12Z, still RUNNING 08:50Z; log `/data/jack-logs/h1m/launch_carry_probe.log`) tries it first. PROBE OK → it appends the five rows to `seat_queue.txt` itself and `seat_queue.sh` seats one every :07/:22/:37. NOT OK / FAILED → nothing is queued: read `carry_probe.json`, fix the carry, re-probe.
+state: Read waiter PID 3182311 (`/data/jack-logs/h1m/read_waiter.log`, wt `/data/wt/jack-h1m`) reads ONCE when all ten cells are whole → `/data/jack-logs/h1m/reads.jsonl`. NEXT: tend; then RESULT block + INBOX by branch.
 
 ### J63 — The venue gate: find a world where a brain is needed, BEFORE any more race seeds are bought (owner's revisit, PROPOSAL 1; ruling 247)
 part: His brain + His world · stage: 2 · step: 4, instrument only (no learner until the gate reads) · prior: `STAGE2_PREDICTION.md` §8(b), §9 (E1/E1b); PUBLISHED_PRIORS §1, §3, §9
@@ -150,8 +152,10 @@ prior: published — where a task needs memory a recurrent or world-model learne
 branches: one or more pass → INBOX first line; draft (not launch) the learner check on the easiest passing world: B+K1, B-mem, blind twin, 300k, 5 seeds, CPU. The sitting freezes it. · V0 passes → the gate is broken; fix before believing any row. · none passes → print which of (a)/(b)/(c) failed where, propose at most two next worlds, stop. · M cannot beat R anywhere → the hand memory is the suspect first; one repair, then stop.
 serves: M3 (a race both arms could win or lose) · M2 (a world where thinking pays) · philosophy 3, 4, 5.
 **done when:** the gate table is read once and in INBOX.
-state: 12-22 (DIRECTOR) SUPERSEDES the freeze of B on H. Kept in git, unused: S2H arms + `--variant stage2h` (`b61a9cfd`, guard stays on; its food_seen fix is NOT owed), late-rule probe `82b283d7` (S1's form fair to B), dark eye on H `40ad8774`. `stage2_race_h.md` stays DRAFT: write one line at its top, "NOT FROZEN — ruling 247".
-state: NEXT: (1).
+state: 12-22 (DIRECTOR) SUPERSEDES the freeze of B on H; S2H arms / `--variant stage2h` / dark eye on H stay in git, unused. (JACK) `stage2_race_h.md` now says NOT FROZEN — ruling 247.
+state: 12-22 08:28 (JACK) Do (1)–(3) done: `stage2_venue.md` FROZEN, all at pin `2f690b79`; `sight_range` default byte-equal on 4 eyes; `tests/test_stage2_venue.py` 4/4. All 100 cells fly in ONE Kaggle CPU kernel `jack-cpu-1797928067` (≈ 3 h, home ≈ 11:30Z); the submitter PID 3206580 reads the gate ONCE on return → `/data/jack-logs/j63_venue/read.json`, printed in `launch.log` there.
+state: Found on smoke seeds: foods are loose and he shoves them (61 remembered places for 3 foods in 5,000 decisions), so the first hand memory lost to its scrambled twin. Repaired before the freeze — the order's ONE repair is spent. Smoke warns (a) may fail on V1 (P ≈ 2–3 × R).
+state: NEXT: when `read.json` exists → RESULT block + INBOX first line by its branch. REFUSED or FAILED in `launch.log` → a worker looks; never read by hand.
 
 ### J62 — A-H2: two more lives of brain A on eye H, on the GPU hours that expire Saturday (ruling 241 — the QUESTION is answered: A, launch now)
 part: His brain (A) + Eye · stage: 2 · step: 4 · prior: `docs/research/prereg/a_pilot_h2.md` (DRAFT, `bbab9602`); `a_pilot_h.md` FROZEN `b21894de` + RESULT; PUBLISHED_PRIORS §1, §5, §11
@@ -173,9 +177,8 @@ prior: published — for ~99 %-noise inputs a sparse input layer holds most of t
 branches: reproduces → INBOX first line + the priced table; the 12-23 sitting freezes the cook-off for W52's hours (open Sat 00:00Z). · does not reproduce → our sparse layer is broken: say what differed from the authors' settings and fix it before anything else is done with it (PLAN step 3); no cook-off. · a CPU life is cut at the session cap → ruling 197's one relaunch, same seed; never a swapped seed. · the reader refuses → planted test, fix, never by hand.
 serves: M5 (an eye that is his, learned from scratch — H's rival by cook-off) · philosophy 2, 3 · PLAN step 3 before 4.
 **done when:** part (a) is read once and the cook-off's price table is in the draft.
-state: 12-22 06:42 (DIRECTOR) chain log: `HOME 3103 billed 3.78`, `ROW CAP … left for a CPU seat whole: [3104, 3105]`, CHAIN END. (JACK 06:45) 4 of 5 home — 3105 CPU COMPLETE 06:35Z whole; 3104 CPU `jack-cpu-1797918880` RUNNING. NEXT: tend; price part (b).
-state: 12-22 01:10 (JACK) `e4_read_waiter` `649986be` armed PID 2826815 (wrap 2826804), poll 10 min, gives up 12-29 06Z, log `/data/jack-logs/e4/a_read_waiter.log`; runs `e4_anf_read` UNPATCHED ONCE, only while the reader is clean at rev `0e317ca6`.
-state: 12-21 22:40 (JACK) rate probe flat (last/first 1.04) → 3101's 0.74× is a T4 venue effect; CPU route `0e317ca6` (`e4_anf_chain cpu`, cap 11 h; the reader demands the cpu backend for a cpu-venue summary).
+state: 12-22 08:30 (JACK) part (b) priced from flown kernels, table in the draft: all 18 cells ≈ 46 Kaggle-CPU kernel-h (75 on slow hosts) and 0 T4-h, or ≈ 16–20 T4-h; at 5 seeds ≈ 77 kernel-h or ≈ 27–33 T4-h. Dry-prints NOT possible: arms G / A / D are not built in B's world (owed list in the draft).
+state: 4 of 5 of part (a) home; 3104 CPU `jack-cpu-1797918880` RUNNING at 08:29Z. `e4_read_waiter` PID 2826815 armed (reads ONCE at reader rev `0e317ca6`, gives up 12-29 06Z, log `/data/jack-logs/e4/a_read_waiter.log`). NEXT: tend; RESULT block when `waiter_read.txt` exists.
 
 ### J66 — The working brain: B with resets inside the continuous life, so stage 3's plumbing is ready when a brain is chosen (ruling 248)
 part: His brain + Memory · stage: 3 preparation · step: 2 (combine; no claim) · prior: `k1_bounded_buffer.md` RESULT; J32; PUBLISHED_PRIORS §10, §20
@@ -185,7 +188,8 @@ prior: ours — B+K1 eats at 1M on 20 of 20 seeds; with a memory small enough to
 branches: B cannot be fitted without changing frozen race code → write what, stop. · the draft needs a bar LF.04 did not have → the sitting rules it.
 serves: M7, M1 · philosophy 1 (he must never stop learning) · END-FIT row 2.
 **done when:** the page, one tested gap and the draft are committed.
-state: (new)
+state: 12-22 08:40 (JACK) Do (1) done: `docs/research/WORKING_BRAIN.md` (what the loop asks, what B and A give, 5 gaps in order). Do (2) done: gap 1, one true diary across a kill, a resume and a move — `experiments/living_brain.py`, opt-in; test on a real B life passes (6 deaths, plain resume leaves 8, same weights).
+state: NEXT: Do (3) needs the sitting first: LF.04's control is "his own frozen twin", but a K1 brain's resets replace the net even at lr 0 — QUESTION in INBOX with my default. Then the draft, on that answer or the default.
 
 ### J64 — Forge round 4: a base with headroom, so a climber can be told from the seat (text; ruling 243)
 part: The science lab + Learning to eat · stage: 2 · step: 1–2 (research → combine; no run) · prior: FORGE.md F3; `FORGE_POOL.md`; round 3's board `2194bc83`; PUBLISHED_PRIORS §5, §20, §34
@@ -222,12 +226,8 @@ registers its row.
    timing cell of A in his world. Check first, from the vendor's own pages, that our
    pinned torch supports that GPU; if not, name the smallest version move, and
    A2-off there re-earns the row. No date, no plan depends on it.
-2. `STAGE2_PREDICTION.md` §12: one paragraph "what E3's and A-on-H's reads
-   say together about the race on H", with the 12-22 rate probe beside the
-   frozen read — text from the RESULT blocks, no run.
-3. `stage2_race_h.md` part (c): replace "sheeprl re-births him at a cut" with
-   what was built and shown 12-22 (`JACK_UNBROKEN=1`, cut == unbroken with
-   training, control differs) — text, no arm added.
+2. DONE already: `STAGE2_PREDICTION.md` §12 (c), 12-21, with the 12-22 rate probe beside the frozen read.
+3. DONE 12-22 (JACK): `stage2_race_h.md` part (c) now says what `JACK_UNBROKEN=1` carries.
 
 ---
 
@@ -255,6 +255,9 @@ serves: instruments that mean what they print · philosophy 4.
 **done when:** `coverage` exits 0 at HEAD and the planted +1 is red; `T0.05` is re-run with `steps_lost` deciding and both controls failing.
 
 ## INBOX — one line each, workers add, the Director empties
+- QUESTION (JACK, J66): LF.04's control is the learner's own frozen twin, but B's resets re-draw the net every 50k decisions even with no learning; which twin does the successor's draft use? | options: A = no updates AND no resets (one untrained net for life) / B = no updates, resets still fire | default: gate on A, the twin LF.04 named, and print B beside it, deciding nothing
+- J61 (JACK 12-22): the E4 cook-off can fly whole on free CPU seats (≈ 46 kernel-h, 0 T4-h), so W52's 30 T4-h need not be held for it; but its three arms are not built in B's world yet → build them while (a) finishes, or wait for its read? The sitting's call.
+- J63 (JACK 12-22): his foods are loose objects and he shoves them: a remembered place goes stale unless he looks again. A world meant to pay for memory may need food that stays put. The gate's read (≈ 11:30Z) comes first; nothing was changed for this.
 (emptied 2026-12-22 08:03 — the owner's revisit: PROPOSAL 1 accepted in the main, ruling
 247 → J63 rewritten, J65 new; PROPOSAL 2 accepted, ruling 249 → Next-up 1;
 PROPOSAL 3 its lapse refused, its cause fixed, ruling 250; and one of the

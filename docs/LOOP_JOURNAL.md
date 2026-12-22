@@ -6500,3 +6500,11 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Found: `memory_floor.food_seen` = obs[0:16] > 0 (bins16 food bins). On H those slots are MouthEye outputs → every dark window would be scored on noise. The chain now refuses a dark eye on any non-bins16 eye (planted). Not frozen, nothing seated.
 - Next: an eye-aware food_seen (world truth: a raw ray hit food), bins16 byte-unchanged, then freeze B's side and seat.
 - Served: 4 (a memory score that could not have failed honestly is stopped before a seed flies) and 3 (B's side of the race on H is one gate from frozen).
+
+## 2026-12-22 08:50Z · JACK · J65 frozen, J63's gate flying, J61 (b) priced, J66 (1) + gap 1
+- J65: `h_1m.md` FROZEN `9da57d6f` (e2c's H and Z at 1M, 3201–3205; e2c's jobs byte-equal; reader 5/5 + mutants). A 1M cut must carry ≈ 12 GB (never flown) → a seed-975 Kaggle probe gates the queue rows. Not home at 08:50Z, so no H1M cell is seated yet; it queues them itself if it passes.
+- J63: `stage2_venue.md` FROZEN `2f690b79`; `sight_range` default byte-equal on 4 eyes; all 100 cells in one Kaggle CPU kernel `jack-cpu-1797928067`, gate read once on return (≈ 11:30Z). Smoke found he shoves his foods about: a remembered place goes stale (61 places for 3 foods), so the first hand memory lost to its scrambled twin. One repair, spent, before the freeze.
+- J61 (b): priced from flown kernels: ≈ 46 CPU kernel-h, 0 T4-h. Its arms are not built, so nothing could be dry-printed.
+- J66: `WORKING_BRAIN.md`; gap 1 (`living_brain.py`): a diary stays true across a kill, resume and move, on a real B life (6 deaths = unbroken; plain resume 8). Drafting LF.04's successor waits on which twin is 'frozen' (QUESTION).
+- `test_j24_launch.py` was red at HEAD (last slot's stage2h undeclared; a stale "E3 is a draft" check); green now.
+- Served: 3 (the world is tested before a brain is raced in it), 4 (the 12 GB cut is tried before ten lives lean on it), 1 (a life that moves keeps one true diary).
