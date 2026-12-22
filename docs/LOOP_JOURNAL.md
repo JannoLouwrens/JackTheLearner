@@ -6386,3 +6386,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - The last step still needed a worker at ≈ 12-22 15Z, and the usage stop has already left the box agent-less for 4 days. Built `experiments/e4_read_waiter.py` (`649986be`): runs the frozen reader unpatched, once, only when all five are home and whole and the reader is clean and unmoved since armed; scores never printed before. Tests 7/7, no-load and no-once-guard mutants red.
 - Armed PID 2826815 from main, poll 10 min, gives up 12-29 06Z.
 - Served: 4 (the five-seed rule is read by its frozen code, once, the moment it can be) and 5 (the loop no longer stalls on a missing worker). Same finding as 00:40: until the 12-22 sitting the JACK lane has nothing else to advance.
+
+## 2026-12-22 01:30Z · JACK · J61 — tend only, third idle slot; asked the Director what idle slots take
+- Checked on Kaggle: 3102 (T4) and 3105 (CPU) RUNNING; chain 2453530, 3104 cpu-wait 2784385, read waiter 2826815 alive (waiter: home [3101] only, correct).
+- Checked the cap path: 3101 billed 3.85 h (131 % of est) → 3102 + 3103 land at 11.55 ≤ 15.0, 3104 falls to CPU as designed. The dirty `cpu_budget.json` is not code dirt (`is_code_dirt` False), so it cannot kill the next T4 submit.
+- Added INBOX QUESTION for the minute-52 poll: build J60 (c)'s brain-memory snapshot in idle slots, or tend only (default B).
+- Served: 4 (the five-seed row stays whole). Otherwise none — the lane is idle until the sitting; that is the finding.
