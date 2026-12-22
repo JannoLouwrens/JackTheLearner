@@ -3977,12 +3977,14 @@
         "VO.01": 146.38,
         "W.1": 21.1,
         "W0.PL": 91.12,
-        "detached:a_chain.log": 181.66,
-        "detached:a_cpu_3104.log": 8.67,
-        "detached:a_cpu_3105.log": 168.73,
-        "detached:a_read_waiter.log": 5.97
+        "detached:a_chain.log": 315.93,
+        "detached:a_cpu_3104.log": 16.29,
+        "detached:a_cpu_3105.log": 301.39,
+        "detached:a_read_waiter.log": 13.74,
+        "detached:unbroken_run.log": 758.02,
+        "detached:unbroken_run_learn.log": 924.09
       },
-      "used_s": 1624.79
+      "used_s": 3589.22
     }
   },
   "last_child_s": {
