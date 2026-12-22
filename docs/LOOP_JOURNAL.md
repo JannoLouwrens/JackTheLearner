@@ -6404,3 +6404,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Built `experiments/brain_a/unbroken_resume.py` (`d498cebd`): md5-pinned in-memory patch, site-packages untouched, both blocks behind `JACK_UNBROKEN=1`; flag-off source identical to the pin. Tests 6/6, mutants (no restore, no RNG) red.
 - Open: world join via env method in AsyncVectorEnv workers (restore refuses without it); then one real sheeprl cut==unbroken run on the box.
 - Served: 1 (one continuous life, never re-birthed by our machinery) and 4 (planted test + two red mutants).
+
+## 2026-12-22 02:45Z · JACK · J60 (c) — world half joined to the brain half of an unbroken A life (ruling 240)
+- Meters landed first (cpu_budget, twice). J61: E4 home [3101, 3102], waiter + chains alive — tending not owed. (NB the 02:25 slot's journal header said 02:50Z; its commits are 02:25Z.)
+- Built the join (`84754268`): `_WorldSnap` layer in `in_world.make` under `JACK_UNBROKEN=1`; `unbroken_resume` captures/restores one world blob per AsyncVectorEnv worker via get_attr/set_attr.
+- Measured in a real 2-worker vector env (4103/4104, cut 40 of 80): restored stream byte-identical; no-restore mutant differs; flag off adds no layer. 3/3 in both venvs; prior 6/6 still PASS.
+- Found by code-read, not yet fixed: LifeLog would count a resumed life's pre-cut meals twice. Next: fix under the flag with a planted test, then one real sheeprl cut==unbroken run.
+- Served: 1 (one continuous life, never re-born by our machinery) and 4 (a mutant that must fail, and fails).
