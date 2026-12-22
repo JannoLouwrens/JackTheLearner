@@ -18,7 +18,7 @@ the class below is written here, no line is theirs). prereg/watermaze.md holds t
   plain   sbx SAC (brain B's learner) at the authors' SAC settings
   mem-g90 B-mem at its default discount 0.9: what would have flown
 
-    python -m experiments.watermaze hand | time ARM | cell ARM SEED STEPS OUTDIR
+    python -m experiments.watermaze hand | time ARM | cell ARM SEED STEPS OUTDIR [CUT]
 """
 import contextlib
 import json
@@ -232,5 +232,5 @@ if __name__ == "__main__":
         if a[0] == "time":
             print(json.dumps(timing(a[1])))
         elif a[0] == "cell":
-            r = cell(a[1], int(a[2]), int(a[3]), a[4])
+            r = cell(a[1], int(a[2]), int(a[3]), a[4], cut=int(a[5]) if len(a) > 5 else 50_000)
             print(json.dumps({k: r[k] for k in ("arm", "seed", "complete", "cpu_s")}))

@@ -74,7 +74,12 @@ build is at fault. · 1 → fix the maze or the arm, new seeds.
 
 Measured on the box, one core, evals included: `mem` 148 ms a step = 8.2 core-h a cell, `wiped` 4.6, `plain` 0.5. All 15: **≈ 66
 core-h**, 0 GPU. Kaggle CPU: 5 kernels of one seed each (3 cells side by side), ≈ 8–9 h each if a Kaggle core matches the box's, or
-the laptop at two at a time. A killed `mem` or `wiped` cell goes on from its last 50,000 steps.
+the laptop at two at a time.
+
+**How it flies** (`experiments/watermaze_launch.py`, tested): one kernel a seed, stopped at 8.5 h; `mem` and `wiped` keep a carry every
+10,000 steps, and the seed's next kernel goes on from it, at most 3 kernels a seed. The one relaunch of a cell that errors also goes on
+from its carry. A seed not whole after that is lost, and then nothing is read. The chain takes a seat only while fewer than 5 Kaggle
+CPU chains are alive, and does the one read itself when all 15 cells are whole.
 
 ## Found on the way: the discount
 
