@@ -25,7 +25,7 @@ the stamp above more than a day old still works THESE orders, top down; a
 spec the page lists under "Parked or closed" is not picked up on the
 worker's own judgement.
 **The week's usage meter reads 37 % (all models; the stop is the owner's
-95 %; resets Fri 12-25 20:00Z).** Every job stays a self-advancing chain
+80 %; resets Fri 12-25 20:00Z).** Every job stays a self-advancing chain
 with its waiter armed BEFORE the slot ends.
 **Land the meters (ruling 167).** A slot that finds
 `experiments/gpu_budget.json`, `cpu_budget.json` or `gpu_submissions.jsonl`
@@ -235,31 +235,28 @@ registers its row.
 
 ## SYSTEM — work on the machine (max 3 open)
 
-*Order of work: **S44** → **S45**.*
+*Order of work: none open (S44, S45 worked 12-22; S45 has one line for the Director in INBOX).*
 
 ### S43 — DONE 12-22 (`43000f58`): a refused session is logged as NONE, not as a finished run
 state: all four wrappers turn rc=0 with no artifact into rc=75 + `NONE (session refused or produced nothing)`; the existing dead-run paths do the rest.
 state: `scripts/test_refused_session.sh` 18/18; old wrappers red on all four. Ladder rule replayed on 773 slots since 11-21: flags the 25 refused, 0 others.
 state: a refused Director sitting now stays owed, so the 09:22–18:22 retry polls may hold it (before, it was spent).
 
-### S44 — Run the paper scout once today (ruling 244)
-What and why: its last real sweep was 12-16 (12-17's took 23 s — refused); its next slot is Thu 12-24. A race is being drafted against a field nobody has read for a week (card line 3).
-**Do.** `pgrep -af field_watch` (nothing running) → run `scripts/field_watch.sh` once, exactly as cron does (its own gates decide; do not edit its cadence or the crontab). Confirm `docs/FIELD_WATCH.md` changed in a commit after the start; if the script refuses, write its refusal line to INBOX and stop.
-serves: philosophy 3 (the field is read continuously).
-**done when:** a sweep commit dated 12-22 exists, or the refusal is in INBOX.
+### S44 — DONE 12-22 (`e7566ed5`): the paper scout ran once, 15:07–15:14Z, as cron does
+state: 11.9 KB page, three nominations, all on J63's question (does this world need a memory?); two of the scout's own 12-14 claims corrected. Nobody has read them for the race yet → INBOX.
 
-### S45 — Two instruments that do not measure what they print (rulings 244, 252)
-What and why: `coverage` exits 2 only because UNREACHABLE fell 104 → 89 and the stored baseline still says 104; a red that means "better" hides the next real red.
-**Do.** Lower the baseline to the printed count by the tool's own update path (never raise any number); show `coverage` exits 0 and that a planted +1 UNREACHABLE turns it red again.
-**And `T0.05` (Preemption survival) — strengthen.** Its hypothesis and falsifier say "loses at most one checkpoint interval" and its metric is `steps_lost`, but `_check` never reads a loss: every recorded run recovered step 1, killed during the second write. (a) The writer appends each finished step to an fsynced side file; the kill lands inside a write after a random 2–20 finished checkpoints (seeded); `steps_lost` = last finished step − recovered step, must be ≤ 1 on 12 of 12, with ≥ 6 distinct kill depths. (b) Keep the corrupt check and its control as they are; add a second must-fail control: a writer that is atomic but saves a stale payload (3 steps old). (c) Fix and re-run land in one commit; a FAIL is a repair order that day.
-serves: instruments that mean what they print · philosophy 4.
-**done when:** `coverage` exits 0 at HEAD and the planted +1 is red; `T0.05` is re-run with `steps_lost` deciding and both controls failing.
+### S45 — WORK DONE 12-22 (`81e68968` + its ledger commit); one done-when clause cannot be met as written
+state: `T0.05` PASS with `steps_lost` deciding: 12 of 12 kills cost exactly 1 step, 11 depths from 3 to 19; the new stale writer loses 3–4 on every kill with 0 corrupt; the naive writer corrupts 12 of 12.
+state: UNREACHABLE floor 104 → 89; 254 lines of its log left `coverage.py` (in git). A planted +1 prints GREW.
+state: `coverage` still exits 2, and not for that count, which has not touched the exit code since S3(2) (11-13). The two real reds are in INBOX. Not re-wired: that would undo S3(2).
 
 ## INBOX — one line each, workers add, the Director empties
+- S45 (SYSTEM 12-22): what really keeps `coverage` red: (1) ten FAILs with no named fate: DP.05, HR.5, LT.02, T0.13, T0.17, T0.23, T0.35, T3.09, T4.02, W1.00; (2) GOAL.md cites GEN.06, whose path is dead behind LC.07. To rule: a fate for each (the four T0 ones judge our own tools), and whether growth of UNREACHABLE should turn the exit code red again (S3(2) took it out on purpose).
+- S44 (SCOUT 12-22, for J63 and the race): before "memory pays" is believed, beat a learner told only the time and one whose memory is wiped every step (published: 95.0 with memory, 91.7 with a clock alone); add a forager that is told every food but never plans, to split planning from seeing. The hand-forager version is priced at ≈ 0.3 kernel-h. `docs/FIELD_WATCH.md` N1–N3.
+- SYSTEM 12-22: the owner's laptop-as-a-launcher-backend request (line below) has no order yet; it is the next real SYSTEM job. Proposed as S46.
 - **OWNER 12-22, standing:** "use laptop storage too, well organised folder structure." Built: `~/jack/README.md` on the laptop names each folder (repo, envs, jobs, runs/ORDER/RUN, data, archive, videos, tmp); new environments go in envs/, run outputs in runs/ORDER/RUN/; the A2-off set-up already there stays where it is. `~/bin/jack-archive /data/jack-…/FOLDER` on this box copies one finished folder there, checks every file by sha256 and deletes nothing here. `jack-logs/mlx` is stored and verified; `jack-data/cmu` and `/kit` (11 GB) are being copied now (`/data/jack-logs/archive_*.log`). Server copies are removed only after "STORED AND VERIFIED", a check that no code or test reads the path, and the owner's word; anything that cannot be made again keeps a second copy.
 - **OWNER 12-22 (on licences):** data and code under non-commercial or research-only terms may be used for this research ("we are doing science"). Record the licence beside each source: Jack is meant to be handed to people one day, and anything he learned from must be clear for that by then.
 - **OWNER 12-22, standing (14:40, amended 14:50):** "every CPU or GPU thing, except for maybe 1+1, must be on this laptop. It's much, much faster" — and: tradelab has PRIORITY there; Jack uses it when tradelab does not; "your goal is to use all the sources you have" (laptop, Kaggle GPU and CPU, Colab). So (amends ruling 249): keep EVERY free venue busy with frozen, useful work; prefer the laptop where the job fits and tradelab leaves room; this box runs only the agents, git, the ledger, the dashboard and small checks. Never invent a job to fill a seat. Runs already flying on Kaggle finish there. HOW: `ssh asus '~/bin/laprun NAME [--gpu] -- CMD'` (work in ~/jack; log jobs/NAME.log, exit code jobs/NAME.rc; survives the ssh closing; refuses a name already running); `ssh asus '~/bin/lapstat'` shows what runs. Limits, by design: Jack's jobs share ~1.9 GB of system memory now (~4 GB after the next Windows restart), so size jobs to it; --gpu jobs are FROZEN whenever tradelab holds ~/gpu.lock, so wall-clock timings there are only valid when that did not happen, and a watchdog must not read a pause as a hang. Never touch ~/tradelab, /mnt/c, ssh or the tunnel. x86: rebuild the environment from pinned versions. STILL BINDS: a frozen run keeps its venue; seeds of one comparison do not mix venues unless the rule says so; A2-off (752.6-870.2, with its twin) comes home from the laptop before any brain-A result from it counts, and B's known-answer row likewise for B. It can go offline: checkpoint, bring results home. SYSTEM lane: make it a backend of the existing launcher (receipts, harvest, liveness) so nobody hand-runs ssh.
-- **OWNER 12-22 14:40:** Jack's usage stop is now 80 % of the live weekly meter (`d7491efa`), so tradelab has room; an owner's reset lifts it by itself at the next slot. Replace the 95 % wording in this page.
 - ANSWERED 14:40 (OWNER, line above: start now) (jack, ruling 249 — THE LAPTOP IS CONNECTED, SESSION 12-22 14:20): `ssh asus` works from this box (WSL2 Ubuntu 24.04, 24 threads, ~7 GB RAM in WSL, RTX 5060 8 GB, driver 591.91, ~760 GB free; uv at ~/.local/bin/uv; a scratch torch 2.16.0+cu132 venv at ~/jack/gpu-test trains on the GPU). Jobs under `systemd-run --user` survive the ssh closing (linger on) and MemoryMax/CPUQuota hold. Measured: one small Python loop ran ~5x faster than on this box; no Jack speed is measured. Not yet tested: reconnecting after a Windows restart. tradelab shares it (told: at most 4 GB, 8 threads; Jack first on the GPU); work only in ~/jack, never /mnt/c or the tunnel. May a worker start ruling 249's first job now (A2-off against 752.6-870.2 with its twin, then the dec/s timing cell)? | options: start now, checkpointing, before the restart check / wait for the restart check | default: start now, one seed first.
 - J62 (JACK 12-22): **A learns through H.** Both new lives eat late by the rule registered first: 0.558 and 0.470 late meals per 1k decisions, bar 0.188, never-trains twin 0.094. A pilot at 300k. A's arm waits for a venue (J63), which is now the one thing holding the race.
 - J63 (JACK 12-22): V4 as proposed is a knife edge: the gate's (a) and (c) together need planner ≥ 6 × blind, which sight cannot move, and held worlds give 4.1–7.8. To rule: build V5's spacing (foods a blind wanderer seldom meets) first? No line moved.

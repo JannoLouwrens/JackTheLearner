@@ -6544,3 +6544,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - J63 (`2a681a76`): (a) and (c) need planner ≥ 6 × blind; sight cannot move that. V2's window is empty on 2 of 5 seeds; R 2.18 at 1.5 m, 1.33 at 1.0 m (2 smoke seeds). Asked the sitting for spacing (V5) first.
 - J65 s3201–3204 and E4 3104 RUNNING at 14:23Z; s3205 waits (watcher cap, then a seat).
 - Served: 3 (both brains now shown to learn through his own eye; a venue checked before it is bought), 4 (a known answer before the new machine is believed), 6 (a free machine put to work, tradelab first).
+
+## 2026-12-22 15:20Z · SYSTEM · S44 and S45 — the scout read the field; T0.05 now reads the loss it claims to bound
+- Scout `e7566ed5`: first real sweep since 12-14; nominates two twins and a greedy forager for J63's "does the world need memory" question.
+- `T0.05` (`81e68968`): old test killed only in the second write and read no loss. Now 12/12 kills at depths 3–19 cost 1 step; a writer saving 3-step-old state fails on 12/12 with 0 corrupt.
+- UNREACHABLE floor 104 → 89, coverage.py 254 lines shorter. The order's premise was wrong: coverage is red for 10 FAILs without a fate and GEN.06, both in INBOX. T0.21 re-bought clean.
+- Served: 4 (a test that can fail on what it claims), 3 (the field read before the race).
