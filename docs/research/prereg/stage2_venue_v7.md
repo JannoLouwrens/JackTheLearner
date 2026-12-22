@@ -16,7 +16,7 @@ world passed. Three faults of the GATE came out of the read, each named here bef
 ## The gate
 
 - World **V7** = V6s as flown: room 18 m, anchored food, sight 1.5 m, d = 0.75, `bins16`, body, needs and motor as the race. **V0**, today's world,
-  is the control: it must FAIL. *If `stage2_venue_sitter.md` reads "NO PLACE NEEDED", this world is wrong and this line changes first.*
+  is the control: it must FAIL. `stage2_venue_sitter.md` read PLACES NEEDED at five seeds, so the world stands as it is.
 - Foragers P (told), R (reactive), M (remembers places), M-x (its places scrambled), W (blind), all unedited, and **S** (R, but stays where he ate).
 - Ten fresh paired seeds **4521–4530**, 40,000 decisions: 2 worlds × 6 × 10 = 120 cells, on ONE machine. By the held cells' time ≈ 6 h
   on the laptop with two workers, longer when tradelab works. 0 GPU.

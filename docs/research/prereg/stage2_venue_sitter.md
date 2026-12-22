@@ -32,3 +32,20 @@ by the gate's ruler (can clause (b) be met without a place?) and by all meals (i
 carry him off the food, or hunger may make one food too few.
 
 **Not shown either way:** what a learner would do; whether two foods far apart, or food that returns elsewhere, would need places.
+
+## RESULT
+
+**Read ONCE 2026-12-22 20:46Z by its waiter, ten whole cells from the laptop (pin `81c5f30f`). PLACES NEEDED, at both sights, by both rulers.**
+Records: `stage2_venue_sitter_result/`.
+
+| meals per 1k, mean of 5 | S stays | R | M | S ≥ 1.5 R | M ≥ 1.5 S |
+|---|---|---|---|---|---|
+| V6, gate's ruler | 1.84 | 1.91 | 4.21 | 1/5 | 4/5 |
+| V6, all meals | 2.79 | 2.84 | 6.19 | 0/5 | 5/5 |
+| V6s, gate's ruler | 1.35 | 1.41 | 4.17 | 0/5 | 5/5 |
+| V6s, all meals | 1.97 | 2.19 | 6.07 | 0/5 | 5/5 |
+
+**My prediction was wrong.** I said S would eat ≈ 3.3 and that no place would be needed. He eats no more than R. Why was not
+measured; the body topples and rolls, so "pushing nothing" may not keep him by the food. So this shows that THIS way of staying does
+not pay for THIS body, not that no cleverer way could (one that pushes against his own rolling would need to feel it).
+The V6 table keeps its meaning. It still passes nothing.
