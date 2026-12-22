@@ -23,7 +23,12 @@ gate's held cells: 10 cells, ≈ 25–50 min, 0 GPU.
 | yes | yes | **both**: staying pays, places pay more |
 | no | no | **NOT SETTLED** at five seeds |
 
-**Prediction:** NO PLACE NEEDED at both sights, S ≈ 3.3 per 1k. What would make it wrong: he topples and rolls, so "pushing nothing" may
+**Added 2026-12-22 20:30Z, the job flying, no cell home or seen: two rulers.** The gate counts meals from two foods (obj0, obj1). At d = 0.75 a third
+(obj2) is floor food as well, counted in `all_per_1k` of every cell. S may settle on that one and score 0 while fed. So the table is read twice:
+by the gate's ruler (can clause (b) be met without a place?) and by all meals (is HE fed as well by staying?). Both lines are reported;
+**if they differ, the all-meals line is the one that speaks about the room**, the other about the ruler.
+
+**Prediction (written before the lines above; it overlooked the third food):** NO PLACE NEEDED at both sights, S ≈ 3.3 per 1k. What would make it wrong: he topples and rolls, so "pushing nothing" may
 carry him off the food, or hunger may make one food too few.
 
 **Not shown either way:** what a learner would do; whether two foods far apart, or food that returns elsewhere, would need places.

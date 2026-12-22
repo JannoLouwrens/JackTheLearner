@@ -86,11 +86,12 @@ def judge(sit: dict, gate: dict) -> dict:
     if set(sit) != want or any(c["decisions"] != V.N_DEC for c in sit.values()):
         raise V.Refused("not the ten whole cells")
     out = {}
-    for w in WORLDS:
-        rows = [(sit[f"{w}|S|{s}"]["per_1k"], gate[f"{w}|R|{s}"]["per_1k"], gate[f"{w}|M|{s}"]["per_1k"]) for s in V6.SEEDS]
+    for w, ruler in ((w, r) for w in WORLDS for r in ("per_1k", "all_per_1k")):
+        # per_1k counts obj0 and obj1, the gate's ruler; at d = 0.75 obj2 is a floor food too, and he may settle on it
+        rows = [tuple(c[ruler] for c in (sit[f"{w}|S|{s}"], gate[f"{w}|R|{s}"], gate[f"{w}|M|{s}"])) for s in V6.SEEDS]
         stays = sum(S >= BAR * R for S, R, M in rows)
         places = sum(M >= BAR * S for S, R, M in rows)
-        out[w] = {"S_R_M": rows, "staying_pays_seeds": stays, "places_pay_over_staying_seeds": places,
+        out[w if ruler == "per_1k" else w + " all meals"] = {"S_R_M": rows, "staying_pays_seeds": stays, "places_pay_over_staying_seeds": places,
                   "line": ("both" if places >= NEED else "NO PLACE NEEDED") if stays >= NEED
                   else "PLACES NEEDED" if places >= NEED else "NOT SETTLED"}
     return out

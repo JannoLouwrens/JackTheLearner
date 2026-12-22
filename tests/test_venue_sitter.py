@@ -38,8 +38,8 @@ def test_sits_after_a_meal_then_gives_up():
 
 
 def cells(s, r, m, n=V.N_DEC):
-    sit = {f"{w}|S|{x}": {"per_1k": s, "decisions": n} for w, x in S.todo()}
-    gate = {f"{w}|{f}|{x}": {"per_1k": v} for w, x in S.todo() for f, v in (("R", r), ("M", m))}
+    sit = {f"{w}|S|{x}": {"per_1k": s, "all_per_1k": 9.0, "decisions": n} for w, x in S.todo()}
+    gate = {f"{w}|{f}|{x}": {"per_1k": v, "all_per_1k": 4.0} for w, x in S.todo() for f, v in (("R", r), ("M", m))}
     return sit, gate
 
 
@@ -49,6 +49,8 @@ def test_every_line_can_be_read():
     assert line(1.9, 1.9, 4.2) == "PLACES NEEDED"
     assert line(3.0, 1.9, 4.6) == "both"
     assert line(2.8, 1.9, 4.0) == "NOT SETTLED"
+    r = S.judge(*cells(0.5, 1.9, 4.2))                        # settled on the uncounted food: the two rulers part
+    assert (r["V6"]["line"], r["V6 all meals"]["line"]) == ("PLACES NEEDED", "NO PLACE NEEDED") and len(r) == 4
     sit, gate = cells(3.5, 1.9, 4.2)
     for x in (4501, 4502):                                    # 3 of 5 is not enough
         sit[f"V6|S|{x}"]["per_1k"] = 2.0
