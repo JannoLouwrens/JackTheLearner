@@ -4,7 +4,7 @@ Director sitting: 2026-12-22 08:03 UTC
 Workers: take the FIRST open order in your lane that you can advance. Update
 only your order's `state:` lines (≤ 5, **each ≤ 4 lines of text — replace,
 do not append; history is in git**). One state+journal commit per slot.
-Machine problems go under INBOX, one line each. Rulings 241–251 cited here
+Machine problems go under INBOX, one line each. Rulings 241–252 cited here
 are in `docs/DECISIONS_RESOLVED.md` under 2026-12-22.
 
 **`docs/PLAN.md` binds every order (owner, 11-15).** Research → combine →
@@ -247,11 +247,12 @@ What and why: its last real sweep was 12-16 (12-17's took 23 s — refused); its
 serves: philosophy 3 (the field is read continuously).
 **done when:** a sweep commit dated 12-22 exists, or the refusal is in INBOX.
 
-### S45 — Bring the coverage baseline down to today's count (a ratchet: tighten only)
+### S45 — Two instruments that do not measure what they print (rulings 244, 252)
 What and why: `coverage` exits 2 only because UNREACHABLE fell 104 → 89 and the stored baseline still says 104; a red that means "better" hides the next real red.
 **Do.** Lower the baseline to the printed count by the tool's own update path (never raise any number); show `coverage` exits 0 and that a planted +1 UNREACHABLE turns it red again.
+**And `T0.05` (Preemption survival) — strengthen.** Its hypothesis and falsifier say "loses at most one checkpoint interval" and its metric is `steps_lost`, but `_check` never reads a loss: every recorded run recovered step 1, killed during the second write. (a) The writer appends each finished step to an fsynced side file; the kill lands inside a write after a random 2–20 finished checkpoints (seeded); `steps_lost` = last finished step − recovered step, must be ≤ 1 on 12 of 12, with ≥ 6 distinct kill depths. (b) Keep the corrupt check and its control as they are; add a second must-fail control: a writer that is atomic but saves a stale payload (3 steps old). (c) Fix and re-run land in one commit; a FAIL is a repair order that day.
 serves: instruments that mean what they print · philosophy 4.
-**done when:** `coverage` exits 0 at HEAD and the planted +1 is red.
+**done when:** `coverage` exits 0 at HEAD and the planted +1 is red; `T0.05` is re-run with `steps_lost` deciding and both controls failing.
 
 ## INBOX — one line each, workers add, the Director empties
 (emptied 2026-12-22 08:03 — the owner's revisit: PROPOSAL 1 accepted in the main, ruling

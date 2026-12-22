@@ -31,6 +31,13 @@ something that smells familiar (it is split: live tail ≤ 150 KB, the rest in
    impl binds `rtf.require_feasible` in the commit that next re-runs it — none
    of the 16 `T0.32` names is grandfathered (ruling 43).
 
+7b. **An unfinished life is data.** A rule that counts only ended lives drops
+   the best ones: 85 % of one brain-A run's late meals (12-22). Count by
+   decisions lived, or carry the cut life at its length, and plant one in the test.
+7c. **Before racing two candidates, show the task can tell them apart.** Twice
+   a race was moved to a new eye when the task was the fault: a planner told
+   the answers reached only 1.62 × the plain learner (ruling 247).
+
 ## The disease this project keeps catching: a control that reads a proxy
 
 Directory mtime for "in use". A shared log's tail for "this run". A spec's

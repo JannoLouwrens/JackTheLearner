@@ -1,124 +1,133 @@
-# PROGRESS — for the owner (written by the Director, Tuesday 22 Dec 2026, 06:50 UTC)
+# PROGRESS — for the owner (written by the Director, Tuesday 22 Dec 2026, 08:05 UTC)
 
-Glossary: *brain A* = the Dreamer-style world model; *brain B* = the simple
-replay learner (public library code, trained from scratch); *a decision* =
-one action, 0.2 s of his life; *a twin* = the same run with the thing under
-test broken on purpose (a control that must fail); *the mouth-named eye (H)*
-= an eye whose names for things he learns himself, from what his mouth found
-when he bit them; *late meals* = what he eats in the second half of a run,
-after he has had time to learn; *the forge* = your science lab; *a seat* =
-one free Kaggle machine session (five CPU at a time); *frozen* = the pass
-rule is locked before any result exists; *a worker slot* = one hourly run of
-the cheaper model.
+This is the revisit you asked for, done on Opus 5.6, the model every desk now
+uses. It replaces this morning's page.
 
-## The short version
+Glossary: *brain A* = a brain that learns by predicting what happens next
+(Dreamer-style); *brain B* = a simpler brain that learns by replaying what it
+lived; *a decision* = one action, 0.2 seconds of his life; *a twin* = the same
+run with the tested thing broken on purpose; it must fail; *the labelled eye*
+= an eye that is told what kind of thing it looks at; *H* = an eye whose names
+he learns himself from what his mouth found; *late meals* = what he eats in
+the second half of a run; *frozen* = the pass rule is locked before any result
+exists; *the forge* = your science lab; *a seat* = one free Kaggle machine.
 
-**A full working day: everything that sat unread was read, and three reads
-came out as bad or mixed news and were written down as such.**
+## The honest answer: closer, or just busier?
 
-- **Can an adult's labels teach him to eat (E3)? No.** He ate on 3 of 5
-  runs, but the control that should have failed did just as well, so the
-  gain came from a wider network, not from the teacher. Closed.
-- **Does brain A eat through the eye that works? One run of two — by a rule
-  that turned out to be half blind.** The rule locked beforehand counts only
-  lives that have ENDED. A Jack who eats lives long, and his longest lives
-  were still running when the run stopped, so they were not counted: 85 % of
-  one run's late meals were dropped. Counted per decision instead, both runs
-  ate four to five times more than the twin. I have NOT re-read the old
-  result — it stands as read. Instead two NEW lives of brain A fly today,
-  with the fairer count written down before they launch; both must eat.
-- **Science lab round 3:** one challenger edged ahead (0.833 against the
-  holder's 0.809), but every entrant is near the top of the scale, so the
-  gap proves nothing. The holder keeps its seat; round 4 will be run on a
-  harder setting where a real difference can show.
-- **New and solid:** brain A's life can now be cut when a free machine
-  session ends and carried on exactly as if never cut — proven tensor for
-  tensor, with a control that differs. Without this, any long life of
-  brain A would have quietly been a different creature from brain B's.
+**Closer on the tools, but the main contest was pointed at the wrong
+question. I have stopped it before the next large batch of runs.**
+
+- We want to know which brain suits Jack. The contest was "who eats more food
+  lying in plain sight". Brain B is already close to the limit there: a
+  player told where all the food is eats only 1.6 times as much. Memory even
+  costs him about a quarter of his meals. So that world cannot show what
+  brain A is good at.
+- We had answered this by changing his eye. On eye H both brains eat on only
+  about half their runs, so a contest there mostly measures luck with a shaky
+  eye. Brain A's half would have cost about eight weeks of free GPU time.
+- **New first step:** find a world where remembering and searching pay. It is
+  checked with simple hand-written players, no learning, on free machines.
+  Today's world is included and must fail that check.
+- **Biggest step this week:** a life of brain A can be cut when a free machine
+  closes and carried on exactly as if it had never stopped.
+- **Worst drift:** twice we moved the contest to another eye without asking
+  whether the task could tell the brains apart. That question is now a written
+  part of the plan.
+
+## Your three proposals
+
+1. **Move the contest's difficulty into the world: accepted**, as above. Eye H
+   still gets its own test: five new long runs on machines that stood empty.
+2. **Your new laptop: accepted as a possible extra machine.** The workers will
+   write exact set-up steps. Its first job is to repeat a known result; only
+   then do we time it. Nothing depends on it and I give no dates.
+3. **Let old certificates lapse: refused, but the clutter is fixed.** Those
+   153 re-checks use no AI model, so they cost none of your weekly usage. They
+   did run far too often. Passing tests are now re-checked about every eight
+   days instead of every 15 hours.
+
+## One change to the plan that is mine, and yours to reverse
+
+The plan kept all of stage 3 (growing him) waiting for the brain verdict, which
+is February 2027 at the earliest. Some of that work is the same whichever brain
+wins: his diary, resuming a life, moving him to another computer. I now let
+workers build and test that part with brain B as a stand-in. It is not a
+verdict, and it ranks behind the contest. Tell me if you want it stopped.
 
 ## What Jack can do today
 
-Unchanged: the living Jack lives, senses, hungers, dies, is reborn, keeps a
-diary. On the bench, brain B eats for a million decisions from the labelled
-eye and on 2 of 3 short runs from the eye he names himself; brain A eats
-through that eye too, how reliably is today's question. No learner is inside
-the living Jack yet (stage 3). Test ladder: 113 of 270, unchanged by plan.
+Unchanged. The living Jack lives, senses, hungers, dies, is reborn and keeps a
+diary, but does not yet get better at living. On the test bench, brain B eats
+for a million decisions with the labelled eye. With eye H, B ate on 3 of 5
+shorter runs and A on 1 of 2. No bench brain is inside the living Jack yet.
+Tests passed: 113 of 270, the same as yesterday.
 
 ## Where he stands on the roadmap
 
-Milestone 1 (one whole life): met. Milestone 3 (his brain, chosen by
-evidence): stage 2, no brain chosen. The race now has its eye (H) and brain
-B's half is being locked and started today.
+Milestone 1 (one whole life) is met. Milestone 3 (his brain, chosen by
+evidence) is where we are, with no brain chosen.
 
-## Each part of the plan: the step it is on (0–5)
+## Each part of the plan: its step (0 to 5)
 
-- **His brain — 4.** Moved: A's trial read; two more lives ordered; the
-  unbroken-life tool built; B's half of the race on H goes to the free
-  machines today.
-- **Eye — 4.** Moved: E3 closed. The rival eye (a filter he learns, instead
-  of a hand-made name table) is on step 3: four of its five paired runs
-  are home, the fifth lands tonight and it reads itself.
-- **Learning to eat — 4.** Moved: E3 read (above).
-- **The science lab — 4.** Moved: round 3 read; round 4 being drafted.
-- **Memory and sleep — 1. Body — 4. World — 2. Ear — 3. Words — 1. Other
-  senses — 1.** Not moved; they wait for the brain. (The researcher
-  re-checked smell: when it returns, the nose gets its own small encoder.)
+- **His brain: 4.** Contest re-aimed; two more brain A lives on eye H, one
+  flying now and one to follow.
+- **Eye: 4.** H gets its million-decision test. A rival eye that learns its
+  own filter has four of five check runs home; the fifth is running.
+- **Learning to eat: 4.** A teacher's labels did not help him; closed.
+- **The forge: 4.** Round 3 was too easy to name a winner; round 4 is being
+  drafted on a harder setting.
+- **His world: 2.** Now part of the main question.
+- **Memory and sleep: 1. Body: 4. Ear: 3. Words: 1. Other senses: 1.** Not
+  moved.
 
 ## What moved since yesterday and what did not
 
-Moved: three reads (E3, brain A on H, forge round 3); the race draft on H;
-the unbroken life; the lab's "learn to distrust bitter food" bet read DEAD
-by its own rule (poison deaths fell 19 → 1, but it missed its bar; a retry
-must be a new rule on new runs). Did not move: the ladder count; anything
-in stage 3.
+Moved: three results were read (teacher's labels, brain A on H, forge round
+3); the exact cut-and-resume; the re-aimed contest. Did not move: the test
+count, and everything in stage 3.
 
-## What the workers are on next
+I also re-examined five passing tests. One (`T0.05`, surviving a sudden kill)
+claims that at most one save is lost, but never measured the loss. It is
+ordered fixed and re-run. The other four stand, two with a note on what they
+do not prove.
 
-1. Launch brain A's two new lives on the free GPU (today).
-2. Measure how much the "ended lives only" rule hides on brain B's own
-   records; if little, lock B's half of the race on H and fill the five
-   free CPU machines — they stood empty this morning.
-3. Tend the learned eye's last run; price its race against H for next
-   week's GPU hours.
-4. Draft forge round 4.
-5. Machine: three small truth repairs (below).
+## What the workers do next
+
+1. Fill the empty free machines with the eye H test.
+2. Run the check for a world that needs a brain.
+3. Tend brain A's two lives and the rival eye's last run.
+4. Build the parts that any brain will need.
+5. Machine: log refused sessions truthfully, run the paper scout once, fix two
+   instruments.
 
 ## The four machine numbers
 
-- Points per worker run: 0 new ladder points (expected in this stage);
-  about 42 % of yesterday's 106 commits were work on Jack himself.
-- Slots lost to budget: 0 since the machine came back. 17 worker slots in
-  24 h ended early with nothing to do — waiting on runs; today's orders
-  give them work.
-- Free GPU-hours: 18.6 of this week's 30 used; **11.4 left, expiring
-  Saturday 00:00 UTC.** 8 go to brain A's two lives today. The last ~3.5
-  fit no job we have locked and will probably expire; I will not invent a
-  job to burn them.
-- Oldest unrepaired blocker: the cold test `PS.02`, 131 days; the largest,
-  `T4.04`, 77 days. Both held for stage 3 by ruling.
+- New tests passed per worker run: 0, expected in this stage.
+- Worker slots lost to the usage limit since the machine came back: 0.
+  Another 15 in 24 hours were skipped because nothing could start.
+- Free GPU hours: 19.4 of 30 used. 10.6 are left until Saturday 00:00 UTC;
+  brain A's lives should use about 7 of those. The rest, about 3.5, will
+  probably expire, because no locked job fits.
+- Oldest unrepaired blocker: the cold test `PS.02`, 131 days, held for stage 3
+  on purpose.
 
 ## Dead or stuck in the machine
 
-- **Quiet fault found by the auditor.** On 17 Dec a usage-stop hook from
-  another of your projects ("tradelab") halted Jack's sessions after 20
-  seconds; our scripts logged those halted runs as normal ones — the
-  auditor's log even shows a verdict for an audit that never ran. Repair
-  ordered today.
-- The paper scout has not really read the field since 16 Dec; it runs once
-  today, off schedule.
-- **Main disk: 3.5 GB free; workers stop under 3.** Ours is under 0.1 GB of
-  it; the rest is other tenants and old Claude program versions.
-- Usage meter: 35 % of the week (all models), resets Friday 20:00 UTC.
-  About 82 % of this week's usage on the account so far was NOT this
-  project.
-- Pushes work. Data disk 26 GB free.
+- On 17 December a stop rule from your "tradelab" project halted Jack's
+  sessions, and our logs called them finished. The repair is ordered.
+- The paper scout has not really read the field since 16 December. One extra
+  run is ordered today.
+- Main disk: 3.5 GB free. Workers stop below 3.
+- Usage: 37 % of the week, resets Friday 20:00 UTC. About 80 % of the usage
+  so far was not this project.
+- Pushes work. The data disk has 25 GB free.
 
 ## FOR THE OWNER
 
-1. **The tradelab hook.** It lives in your user-level Claude settings and
-   stops every project's sessions at 90 %, Jack's included (your line for
-   Jack is 95 %). If you meant it for tradelab only, scope it there. If it
-   is intended, nothing to do.
-2. **Main disk.** If it drops 0.5 GB the workers stop. Clearing old Claude
-   versions (`scripts/prune_cli_versions.sh`) deletes outside the project,
-   so I have not run it; it is yours to run or allow.
+1. **The tradelab stop rule.** It is in your user-level Claude settings and
+   stops every project at 90 %; your line for Jack is 95 %. If you meant it for
+   tradelab only, limit it to that project.
+   NO-DECISION: outside this repo and only the owner can change it; Jack keeps working either way
+2. **Main disk.** `scripts/prune_cli_versions.sh` clears old Claude versions.
+   It deletes files outside the project, so I have not run it.
+   NO-DECISION: outside this repo; reported, and workers stop safely by themselves under 3 GB
