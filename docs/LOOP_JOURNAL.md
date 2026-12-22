@@ -6607,3 +6607,11 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - `seat_queue.sh` counts the water maze's kernels as seats. Test added; the old script seats a sixth and fails it. No maze kernel has flown yet, so shown on a planted process only.
 - Guards: decisions and champions rc 0; coverage rc 2 (its reds are the S45 line in INBOX). The laptop as a launcher backend still needs an order (S46 in INBOX).
 - Served: 4 (no old verdict read as a new one), 6 (free seats counted truly).
+
+## 2026-12-22 21:42Z · JACK · J63: does planning pay in the room? A told planner is flying against the told forager who does not plan
+- The gate's told forager walks to the nearest food that is up, so no gate shows what imagination could gain. Built L: the same walker, but he plans his next 5 meals. Reading and prediction (LITTLE) written before any cell.
+- Shown first: given the old choice of food he IS the old forager, life for life; on a planted trap he beats him by at least 1.5 ×. Sizing smoke, 6k decisions a seed: 8.67 against 8.33 and 6.50 against 6.83 meals per 1k. Decides nothing.
+- Laptop job `j63-planner`, 2 of 10 cells home at 21:40Z, not looked at beyond their times. No waiter: all 6 poller places are taken; the next slot reads it.
+- Also built: the clock control (told the time, nothing else) that a "memory pays" claim must beat; tested in the life logger, used by no run.
+- J65: 5 chains alive, s3204 in its second session. Laptop A2-off: seed 31 at 52k of 200k. V7 question still open. Water maze: no seat yet.
+- Served: 3 (is the world fair to both brains, asked before the race), 4 (a planner shown able to win before his result counts).
