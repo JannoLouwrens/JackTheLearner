@@ -6397,3 +6397,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - All JACK orders waiting (J61 on Kaggle, J60/J52 on the sitting), Next-up finished (b979083d). Tended nothing new (01:30 slot did). Did ONE item from J60 part (c), read-only, nothing built (01:30 QUESTION default B honoured).
 - sheeprl 0.8.5 resume: beyond the world re-seed, it writes `is_first=1` into the replay (dreamer_v3.py:745) → the world model too learns a false birth at each cut; h/z/prev-action reset (agent.py:718); RNG not saved; ckpt dict (l.939) carries none, callback cannot reach player/step_data → 2-site patch. State + INBOX line.
 - Served: 1 (one continuous life, never re-birthed by our machinery) and 4 (the sitting sees the deviation's full size before ruling). Finding stands: the lane is idle until the 12-22 sitting.
+
+## 2026-12-22 02:50Z · JACK · J60 (c) — brain half of an unbroken life built (ruling 240)
+- J57/J58/J52 done, J61 flying (E4 home [3101, 3102], waiter polling), so took ruling 240's build.
+- Found: A runs `dreamer_v3_5.py`, the 01:50 code-read cited `dreamer_v3.py`. Same two defects in v3_5 (l.701-708 false birth + zeroed h; l.901-914 ckpt holds none).
+- Built `experiments/brain_a/unbroken_resume.py` (`d498cebd`): md5-pinned in-memory patch, site-packages untouched, both blocks behind `JACK_UNBROKEN=1`; flag-off source identical to the pin. Tests 6/6, mutants (no restore, no RNG) red.
+- Open: world join via env method in AsyncVectorEnv workers (restore refuses without it); then one real sheeprl cut==unbroken run on the box.
+- Served: 1 (one continuous life, never re-birthed by our machinery) and 4 (planted test + two red mutants).
