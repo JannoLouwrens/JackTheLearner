@@ -91,32 +91,12 @@ Folded 2026-11-12 23:40 (was 20 KB): full text of every entry is in git
   reflex as exploration prior; no seat now, ruling 231). 12-16 **faced birth** (`lab_faced_birth.py`; the
   hand walks him into ONE food) **DEAD 1/5**: D5 earlier on 4/5 but halved on 2/5; UNNAMED failed 3/5; the
   2nd meal still took 492–3,007 decisions.
-- 12-21 · **Food tour** (Curriculum, `lab_food_tour.py`, long form at `40dbdd39`) **DEAD 1/5**: D3 TOUR
-  1,369/3,560/943/715/929 vs BORN 3,160/3,471/3,462/661/557; the erased-name twin TOURX ate most (88.2 vs 72.4)
-  — regrowth, not naming, sets the pace; a hand-bought name is diluted (lift = meal share ÷ sight share). Hand
-  line closed (0 of 3). Desk check 12-21 of its one unrun reason: on mouth_taxis H's late meals already equal
-  TOLD's (127 vs 129, food lifts end 1.5–2.6), so a non-diluting lift has nothing to win there — not built.
-- 12-21 · **Garcia eye — his own sickness un-names a look** (Taste, VACANT; TA.03 never built in his world;
-  `lab_garcia_eye.py`). **Bet:** mouth_taxis H + J40's toxic twin (obj1, dose .15 = Q_FIRST, 30 s delay) +
-  one innate fast path: at malaise ONSET, bitter-tasting meals of the last 500 decisions grudge their look;
-  latent inhibition (averse iff grudges ≥ .5 × that look's meals). Beats H because H names the poison as food.
-  **Kill:** placebo sickness (GR, G's onsets shifted in time, binds GN-style) as clean as G. **Prior:** §32 —
-  CTA one trial in rats/quail; no RL agent shows one-trial aversion over minutes; TA.02 fixture .983; E1/E3
-  open. Budget 18 × 3 CPU-min. **Rule (frozen before judge seeds 7381–7383; dev 7301 only):** CLEAN(X) iff
-  toxic T(X) ≤ .2×(T(H)+1) AND safe S(X) ≥ .8×S(H); seed wins iff CLEAN(G) AND NOT CLEAN(GR); ALIVE iff ≥ 2/3.
-  GN (no taste tag) and GY (grudge to a random look of his own meals) read only. **Dev 7301:** H toxic 43/72,
-  16 integrity deaths; G 3/39, 0 (2 energy); GR 43/72, 16 (= H); GN = G; GY 8/53; TOLD-safe 4/67. Two dev
-  repairs before the rule: one-strike grudge starved him (a misread look grudged the safe food), and a
-  random-RECENT-look control kept the information.
-  **READ: DEAD 1/3.** Toxic meals H 31/13/22 → **G 2/4/8**; placebo GR 31/13/34 (failed as required, 3/3);
-  integrity deaths H 8/4/7 → **G 0/0/1** (GR 8/4/10). Safe meals H 0/74/64, G 31/82/**26**. Lost seeds:
-  7382 G 4 > bar 2.8 — and TOLD-safe (5) misses the same bar: H ate poison only 13×, so .2×H sits under
-  the accidental-touch floor; 7383 G's safe meals fell to 26: the mouth names the NEAREST look, and there
-  the safe food's meals and three bitter ones imprinted wall-ish codes (245/247/254) — the grudge killed
-  the reflex's only pointers (safe look's lift ended 0, grudge 0). GN (no taste tag) = G on 2/3, better on
-  7383 (45 safe): taste did NOT potentiate here (foods already wear different looks). GY (random look of
-  his own meals) = G on 7381/7383: latent inhibition does most of the work with two foods. Unrun, one new
-  reason: imprint the look the MOUTH touched (forward hit at contact), not the nearest. Philosophy 1, 3, 4.
+- Folded 12-22 (long forms in git at `56cd7099`): 12-21 **food tour** (`lab_food_tour.py`) **DEAD 1/5**: the
+  erased-name twin ate most (88.2 vs 72.4); regrowth, not naming, sets the pace; hand line closed (0 of 3).
+  12-21 **Garcia eye** (Taste; `lab_garcia_eye.py`; at malaise onset, bitter meals of the last 500 decisions grudge
+  their look, on mouth_taxis H) **DEAD 1/3**: toxic meals H 31/13/22 → G 2/4/8, placebo sickness 31/13/34,
+  integrity deaths 19 → 1; lost 7382 (its bar 2.8 sat under TOLD-safe's accidental 5) and 7383 (safe meals 26 vs
+  64: the grudge killed the reflex's only pointers). Taste did not potentiate (GN = G).
 - 12-22 · **Mouthing — a look is worth what chasing it has PAID; an untried look is worth a try** (Curiosity /
   the want under the fast path; `lab_mouthing.py`). **Bet:** mouth_taxis's reflex, its lift replaced by V(look) =
   (meals + .2) / (decisions chasing it + 10), empty at birth, carried across death. Beats H because H's lift is 0
@@ -130,3 +110,9 @@ Folded 2026-11-12 23:40 (was 20 KB): full text of every entry is in git
   Settings M0/E0 were the first tried, untuned. **Dev:** M 77/68/67 meals, 1st at 98/128/157, 0 deaths; H 77/22/–,
   1st at 1,113/7,083/165; late M 40/38/37, MX 19/14, N 20/15. Found: he feeds on THREE ground foods (the ball
   `obj2` too); every earlier TOLD ceiling was told two.
+  **READ (inherited: 25 cells home 12:32Z, unread till 23:15Z): ALIVE.** A: 5th meal at M 840/1,842/1,849/877/1,413
+  vs H 1,417/9,650/999/3,187/5,273 (4/5; medians 1,413 vs 3,187). B: late meals M 51/46/33/42/40 vs MX 15/20/23/19/20
+  and N 23/21/22/19/20 (4/5 each; 7393 missed). C: late sum 212 vs H 199 (told 237). Deaths M 0, H 6. **What it does
+  not say:** the EARLY gain is not learning: N, which never learns what paid, reaches the 5th meal as soon (median
+  1,040). Trying everything buys the start, the payoff buys the second half. A count and a reflex, not yet a learned
+  part of him. Philosophy 1, 3, 4.
