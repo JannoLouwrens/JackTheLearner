@@ -1,6 +1,6 @@
 # A-H2 — brain A on H, two more seeds at 300k (J60 part (c), proposed in `stage2_race_h.md`)
 
-**STATUS: DRAFT 2026-12-22 (JACK).** Not frozen, nothing launched: J60 says "the sitting rules" A-H2.
+**STATUS: FROZEN 2026-12-22 (JACK, J62 / ruling 241 — the sitting's yes; rule R2 registered first). Frozen text + reader at `00b5686b`.** Differs from `a_pilot_h.md` in seeds and the R2 read alone.
 `stage2_race_h.md` §Branches: once accepted, a worker may freeze this file **only if it differs from
 `a_pilot_h.md` (FROZEN `b21894de`) in seeds alone** — it does (below), so a "yes" can fly the same slot.
 A **pilot**: no verdict, no ledger row, no KNOWN_ANSWERS row.
