@@ -728,6 +728,14 @@ S2H_EYE = {"eye": "row128", "paint": "namebits"}
 PILOT_S2H_ARMS = {"S2H-B": {**PILOT_S2_ARMS["S2-B"], **S2H_EYE, "mouth_eye": "H"},
                   "S2H-F-blind": {**PILOT_S2_ARMS["S2-F-blind"], **S2H_EYE}}
 
+# J65 (prereg/h_1m.md, ruling 247): does B eat RELIABLY through H at 1M? e2c's H and Z configs
+# byte-for-byte (they already carry K1's 1M resets); only T, the late window and the seeds move,
+# so the arms get their own names: e2c's 150k late rule is keyed on ITS names (j24_chain.s2_cell).
+H1M_T = 1_000_000
+H1M_SEEDS = (3201, 3202, 3203, 3204, 3205)
+PILOT_H1M_ARMS = {"H1M-Z": dict(PILOT_E2CM_ARMS["E2CM-Z"]),
+                  "H1M-H": dict(PILOT_E2CM_ARMS["E2CM-H"])}
+
 # J55 (prereg/k1_bounded_buffer.md, DRAFT): S2-B + K1 exactly, ONE thing varied —
 # the replay memory. W = whole life (S2-B's own buffer, no key); F = 100k FIFO;
 # R = 100k FIFO + 200k Algorithm-R reservoir (reservoir_buffer.py, 50/50 batches);
@@ -829,7 +837,8 @@ def arm_cfg(arm: str) -> dict:
     for d in (PILOT_ARMS, E2C_ARMS, E2C_AUTO_ARMS, J17_ARMS, J17_HUNT_ARMS, J24_ARMS,
               J24K1_ARMS, PILOT_B20_ARMS, PILOT_MF_ARMS, PILOT_ER_ARMS,
               PILOT_S2_ARMS, PILOT_R2_ARMS, PILOT_R3_ARMS, PILOT_R3S_ARMS, PILOT_E2_ARMS, PILOT_E2NB_ARMS,
-              PILOT_E2B_ARMS, PILOT_K1B_ARMS, PILOT_E2CM_ARMS, PILOT_E3_ARMS, PILOT_S2H_ARMS):
+              PILOT_E2B_ARMS, PILOT_K1B_ARMS, PILOT_E2CM_ARMS, PILOT_E3_ARMS, PILOT_S2H_ARMS,
+              PILOT_H1M_ARMS):
         if arm in d:
             return d[arm]
     raise KeyError(arm)

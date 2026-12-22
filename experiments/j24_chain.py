@@ -56,6 +56,8 @@ S2_ONLY = ("S2-B", "S2-F-blind")
 # (pilot_b2.PILOT_S2H_ARMS) — S2's carry path (memfloor.pkl, keyed on eye_blackout) plus the
 # MouthEye tables riding the pickled world as E2CM-H's do; late_from = S2's 500k.
 S2H_ONLY = ("S2H-B", "S2H-F-blind")
+# J65 (prereg/h_1m.md): e2c's Z and H at 1M; late_from = S2's 500k (not in E2CM_ONLY).
+H1M_ONLY = ("H1M-Z", "H1M-H")
 # J43 forge r2 DRAFT (experiments/forge/drafts/r2_spec.json, NOT frozen): rung S's
 # arms (pilot_b2.PILOT_R2_ARMS). C5's batch/tau/warm-up ride make_b and SB3's
 # save/load; P2's life-reset callback re-derives its next mark from the carried
@@ -100,7 +102,7 @@ E2CM_ONLY = ("E2CM-Z", "E2CM-H", "E2CM-HY")
 E3_ONLY = ("E3-A", "E3-X")
 CARRIED_ARMS = (J24_ONLY + J24K1_ONLY + B20_ONLY + MF_ONLY + ER_ONLY + S2_ONLY + R2_ONLY
                 + R3_ONLY + R3S_ONLY + E2_ONLY + K1B_ONLY + E2B_ONLY + E2CM_ONLY + E3_ONLY
-                + S2H_ONLY)
+                + S2H_ONLY + H1M_ONLY)
 MF_FILE = "memfloor.pkl"
 ER_FILE = "racecount.json"
 ER_WINDOW = 50_000                # beside-table window (prereg "Beside")
@@ -271,7 +273,9 @@ S2_READER_ARM = {"S2-B": "B", "S2-F-blind": "F-blind",   # chain arm -> stage2_r
                  # E3 (prereg e3_teacher_labels.md, ruling 228): its own reader, same contract
                  "E3-A": "E3-A", "E3-X": "E3-X",
                  # J63 race on H (stage2_race_h.md): stage2_read's B / F-blind contract
-                 "S2H-B": "B", "S2H-F-blind": "F-blind"}
+                 "S2H-B": "B", "S2H-F-blind": "F-blind",
+                 # J65: read by experiments.h1m_read
+                 "H1M-Z": "Z", "H1M-H": "H"}
 S2_LATE_FROM = 500_000
 E3_LATE_TO = 300_000      # prereg/e3_teacher_labels.md: E3's late ends where the teacher leaves
 E2B_LATE_FROM = 150_000   # prereg/e2b_why_blind.md + e2c_mouth_eye.md "The bar": late = lives >= 150k

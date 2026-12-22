@@ -1,5 +1,7 @@
 # Pre-registration — stage 2 on eye H: brain A against brain B, by the two reads of 12-21 (J60, ruling 238)
 
+**NOT FROZEN — ruling 247 (12-22): the race moves to a world that passes the venue gate (J63); this draft launches nothing.**
+
 **STATUS: DRAFT — 2026-12-21 (JACK, J60). NOT frozen by the worker: the diff from
 `stage2_a_vs_b.md` is more than the eye (see "The one open line"). Nothing below runs until a
 sitting freezes it.** No race seed of any arm has lived on H when this line was written.

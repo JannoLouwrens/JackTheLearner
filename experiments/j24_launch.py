@@ -163,6 +163,15 @@ VARIANTS = {
             # CPU timing 12-15 (jack-cpu-1797322820): Z binds at 22.82 dec/s -> 300k ~3.65 h,
             # one segment with 2x headroom; cap 2 = one carry for a slow host.
             "max_segments": 2},
+    # J65 (prereg/h_1m.md): e2c's Z and H at 1M on 3201-3205, one seed's pair a unit -> 5
+    # units. Rate priced from e2c / E3's kernels; the NEW thing is a ~12 GB carry, probed by
+    # experiments.h1m_carry_probe on seed 975 before a unit is seated. Cap 4: a slow host
+    # (Z 10.5 dec/s, e2c s3102) needs 26.5 h.
+    "h1m": {"prereg": "docs/research/prereg/h_1m.md", "arms": jc.H1M_ONLY,
+            "out": Path("/data/jack-logs/h1m/chains"), "tag": "h1m",
+            "timing": Path("/data/jack-logs/h1m/timing_kernel.json"),
+            "timing_cells": tuple((a, 975) for a in jc.H1M_ONLY),
+            "max_segments": 4},
     # E3 DRAFT (prereg/e3_teacher_labels.md, ruling 227, NOT frozen): E3-A / E3-X on e2c's
     # seeds 3101-3103, one seed's two cells a unit. Timing (ruling 227 (3)): both arms on
     # timing seed 974 (no prereg seed), its OWN file. E3-A's cell is 300k + the 60k tail and
@@ -314,6 +323,12 @@ def e2c_pack() -> dict:
     return {i + 1: [(a, s) for a in jc.E2CM_ONLY] for i, s in enumerate(E2_SEEDS)}
 
 
+def h1m_pack() -> dict:
+    """{unit: [(arm, seed), ...]} — J65: seed 3201+i's Z / H, a unit -> 5 units."""
+    from experiments.pilot_b2 import H1M_SEEDS
+    return {i + 1: [(a, s) for a in jc.H1M_ONLY] for i, s in enumerate(H1M_SEEDS)}
+
+
 def e3_pack() -> dict:
     """{unit: [(arm, seed), ...]} — E3 (ruling 228): units 1-5 = seed 3101+i's E3-A / E3-X;
     units 6-7 = E3's OWN comparison rows on 3104 / 3105 (E2CM-Z / H / HY at e2c's frozen
@@ -334,7 +349,7 @@ def s2m_pack() -> dict:
 
 # Tags whose cells use stage2_read's contract (jc.s2_cell): stage 2's arms and
 # J49's E2 (same late-meals reader, seed + blind twin). Everything else: er_cell.
-S2_TAGS = ("s2", "s2m", "e2", "e2b", "e2c", "e3", "s2h")   # s2h (J63): S2's 500k; e2b/e2c/e3: s2 contract, late >= 150k (jc.E2B_LATE_FROM)
+S2_TAGS = ("s2", "s2m", "e2", "e2b", "e2c", "e3", "s2h", "h1m")   # s2h (J63): S2's 500k; e2b/e2c/e3: s2 contract, late >= 150k (jc.E2B_LATE_FROM)
 # e3 added 12-16 (J57, before its freeze): E3 records carry `lives`, not `race`, so under
 # er_cell `_whole` read EVERY E3 cell not whole and a chain would carry a finished unit.
 PACK = None          # {unit: cells} for a packed variant; None = one seed's ARMS a kernel
@@ -445,6 +460,10 @@ def set_variant(name: str) -> None:
         SEEDS = tuple(sorted(PACK))
     elif name == "e2c":
         PACK, RUN_T = e2c_pack(), E2B_T
+        SEEDS = tuple(sorted(PACK))
+    elif name == "h1m":
+        from experiments.pilot_b2 import H1M_T
+        PACK, RUN_T = h1m_pack(), H1M_T
         SEEDS = tuple(sorted(PACK))
     elif name == "e3":
         from experiments.pilot_b2 import E3_LEAVES_AT, E3_TAIL
