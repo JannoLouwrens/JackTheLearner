@@ -6550,3 +6550,11 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - `T0.05` (`81e68968`): old test killed only in the second write and read no loss. Now 12/12 kills at depths 3–19 cost 1 step; a writer saving 3-step-old state fails on 12/12 with 0 corrupt.
 - UNREACHABLE floor 104 → 89, coverage.py 254 lines shorter. The order's premise was wrong: coverage is red for 10 FAILs without a fate and GEN.06, both in INBOX. T0.21 re-bought clean.
 - Served: 4 (a test that can fail on what it claims), 3 (the field read before the race).
+
+## 2026-12-22 15:54Z · JACK · J61: E4 part (a) reproduces; the third learned filter (A) is built
+- Part (a), read once by its waiter: sparse 9670 (published 9250), dense 5845 (6124), 5/5 pairs. Seed 3103 won by only × 1.20, the others × 1.71–1.80.
+- Arm A in B's world (`2bbbbd52`): masked after every update inside the compiled loop; prunes the same weights as the reproduced code; carry identity holds; plain-SAC mutants caught. Cost about × 1.1.
+- Caught before a seed flew: `s2_cell` had no name for A, so its cells would have come home unreadable.
+- My toy test missed its bar twice. Measured why: part (a)'s own code misses that per-seed 0.3 on 5 of 10 seeds. Same 0.3, now read on the ten-seed mean (0.342; part (a)'s code 0.322).
+- J65: 5 of 5 kernels RUNNING at 15:38Z. Laptop seed 30 at 136k of 200k decisions, no score yet.
+- Served: 2 (an eye filter he learns himself), 3 (three candidates ready to race), 4 (known answer first).

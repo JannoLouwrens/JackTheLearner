@@ -202,6 +202,9 @@ moves 5 %. **For the sitting:** that is the setting most likely to weaken A here
 **Found on the way:** the toy that guards part (a)'s SET passes its 0.3 bar on seeds 0–2 by luck; on seeds 0–9 the same code misses it 5
 times (mean 0.322, sd 0.071). A's layer reads 0.342, sd 0.056, on that toy. The new test reads the same 0.3 on the ten-seed mean. Part
 (a)'s verdict does not rest on the toy. The pack is now 18 cells, 6 units; the timing kernel holds D, G and A.
+Cut-and-carry identity holds for A-N (`test_e4b_chain.py A`); a carry loaded as plain SAC differs. Cost, box, one pinned core, seed 974, 1,024
+trained decisions twice: A 8.1 / 9.3 dec/s, plain net 9.7 / 9.5 (A's first run, beside another job of mine, 7.7 / 7.5). So A costs about
+× 1.1, and the cook-off stays ≈ 32–34 kernel-h on normal hosts (≈ 55 on slow ones), 0 T4-h. A Kaggle timing cell is still owed.
 
 ## Branches
 
