@@ -43,12 +43,13 @@ LIFE_ATTR = "jack_life_state"          # in_world's LifeLog (only when the run l
 ANCHOR_INIT = ('    step_data["is_first"] = np.ones_like(step_data["terminated"])\n'
                '    player.init_states()\n')
 INSERT_INIT = ('    if cfg.checkpoint.resume_from and _jack_unbroken.enabled() and "jack_unbroken" in state:\n'
-               '        obs = _jack_unbroken.restore(state["jack_unbroken"], player, step_data, envs)\n')
+               '        obs = _jack_unbroken.restore(state["jack_unbroken"], player, step_data, envs, rb=rb)\n'
+               '        counters = _jack_unbroken.counters(rb)\n')
 ANCHOR_SAVE = ('                "last_checkpoint": last_checkpoint,\n'
                '            }\n'
                '            ckpt_path = log_dir')
 INSERT_SAVE = ('            if _jack_unbroken.enabled():\n'
-               '                state["jack_unbroken"] = _jack_unbroken.capture(player, step_data, obs, envs)\n')
+               '                state["jack_unbroken"] = _jack_unbroken.capture(player, step_data, obs, envs, rb=rb)\n')
 IMPORT = "from experiments.brain_a import unbroken_resume as _jack_unbroken\n"
 
 
@@ -146,7 +147,23 @@ def _life(envs):
     return _attr(envs, LIFE_ATTR)
 
 
-def capture(player, step_data: dict, obs, envs=None) -> dict:
+def _last_rows(rb):
+    return [(b._pos - 1) % b.buffer_size for b in rb.buffer]
+
+
+def counters(rb) -> np.ndarray:
+    """sheeprl's `step_counters` over FILLED rows only. Its own reads `max` over the whole loaded buffer,
+    unfilled rows included (uninitialised after a checkpoint load): the 12-22 03:30Z real probe read
+    stepid ~2.8e14 from the first post-cut row, in the flagged AND the plain resume."""
+    out = np.zeros(rb.n_envs, dtype=np.int64)
+    for i, b in enumerate(rb.buffer):
+        n = b.buffer_size if b.full else b._pos
+        if n:
+            out[i] = int(np.asarray(b["stepid"])[:n, ..., 1].max()) + 1
+    return out
+
+
+def capture(player, step_data: dict, obs, envs=None, rb=None) -> dict:
     """Everything a resumed run needs, beyond the checkpoint, to continue the SAME life."""
     return {
         "version": 1,
@@ -158,10 +175,14 @@ def capture(player, step_data: dict, obs, envs=None) -> dict:
         "rng": _rng(),
         "world": _world(envs),
         "life": _life(envs),
+        # sheeprl's checkpoint callback marks each env's last row truncated=1 in the SAVED buffer (a false
+        # episode end at the cut, 03:30Z probe row 99); the live value is kept here, before it does
+        "last_truncated": (None if rb is None else
+                           [np.array(b["truncated"][j]) for b, j in zip(rb.buffer, _last_rows(rb))]),
     }
 
 
-def restore(snap: dict, player, step_data: dict, envs=None, world_required: bool = True):
+def restore(snap: dict, player, step_data: dict, envs=None, world_required: bool = True, rb=None):
     """Put the saved life back into a freshly reset run; returns the obs to act on next."""
     if snap.get("version") != 1:
         raise RuntimeError(f"unbroken_resume: snapshot version {snap.get('version')}")
@@ -184,6 +205,11 @@ def restore(snap: dict, player, step_data: dict, envs=None, world_required: bool
         setattr(player, attr, snap[key].to(dev).clone())
     step_data.clear()
     step_data.update(copy.deepcopy(snap["step_data"]))
+    if rb is not None and snap.get("last_truncated") is not None:
+        if len(snap["last_truncated"]) != len(rb.buffer):
+            raise RuntimeError("unbroken_resume: saved truncation rows do not match the buffer's envs")
+        for b, j, v in zip(rb.buffer, _last_rows(rb), snap["last_truncated"]):
+            b["truncated"][j] = v
     _set_rng(snap["rng"])
     return copy.deepcopy(snap["obs"])
 
