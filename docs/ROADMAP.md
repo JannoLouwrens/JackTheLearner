@@ -19,7 +19,7 @@ stage 2 chooses. `UnifiedBrain.py` re-enters only as a challenger.
 
 **M1 — One whole life.** World, needs, senses, diary, death and retry, end to end.
 needs: nothing. · stage: done before the plan.
-done when: `LF.03` PASS. · status (12-09): **MET, current** — `LF.03` re-bought
+done when: `LF.03` PASS. · status (12-22): **MET** — `LF.03` re-bought
 PASS on today's world (attempt 5, 2276 s, 3 seeds, 5 deaths each, all controls
 fail as they must). He lives, dies, resumes; he does not improve (`LF.04` FAIL).
 
@@ -30,7 +30,7 @@ stage 2); tree → wood → fire → shelter being USED — hands (M4).
 stage: mechanics repairs now; curriculum and W2 in stage 3, after research.
 done when: `W1.00`–`W1.04`, `W.1`–`W.8`, `NE.01` PASS; `DP.05`'s question
 passes in W1; the curriculum test has a winner; W2 exists as specs and PASSES.
-status (12-16): `W.1`, `W1.02` pass; `W.2`, `NE.01`, `W1.00`, `W1.04`, `CR.01` FAIL → stage 3.
+status (12-22): `W.1`, `W1.02` pass; `W.2`, `NE.01`, `W1.00`, `W1.04`, `CR.01` FAIL → stage 3.
 
 **M3 — His brain, by evidence.** First the instrument (stage 1): his world
 behind the standard interface; brain A (Dreamer-style world model) and B
@@ -41,11 +41,10 @@ against B, 1,000,000 decisions, rule written first. Then every other seat in
 needs: M1; research review 2. · stage: 1 now, then 2.
 done when: stage 2's rule names a brain; `D1.1`, `LC.07`, `UB.10`/`BO.01`,
 `DP.01`–`DP.03` and a size test are held by evidence; END-FIT's gates pass.
-status (12-15 23Z): **stage 2, race re-drafted; no brain before Feb 2027.** B:
-labelled eye 10/10 (ceiling, E1); unlabelled eyes worse than blind (E2,
-e2b 3/3: width/scale). e2c: mouth-named eye eats 2/3: candidate. Raw
-sight ~5e7 published, ours 300k. A's pilot VOID. B-mem: B ahead (−7.6).
-k1b, r3 flying; TPU unreachable.
+status (12-22): **stage 2; no brain chosen, none before Feb 2027 on free
+GPU.** B eats 10/10 at 1M on the labelled eye (near ceiling); on H, the eye
+he names himself, B 3/5 and A 1/2 at 300k. Race on H not frozen: a venue gate
+first (J63), H at 1M beside (J65), A's two more lives flying (J62). E3 VOID.
 K1, bins16 BY VERDICT; fusion UNDECIDED; control VACANT.
 
 **M4 — One body that moves.** He moves well in the same body he survives in;
@@ -61,7 +60,7 @@ passing hide-it, fake-sense and combination tests; nothing ready-made inside.
 needs: the chosen brain (M3); the eye first (the record: words need sight).
 stage: 3. · done when: `coverage` shows a passing CLAIM per sense in the
 seated brain and the unison gates pass.
-status (12-16): 1 of 22 passing claims lives in him (`PS.03`); eye bins16 BY VERDICT, H/E3 racing;
+status (12-16): 1 of 22 passing claims lives in him (`PS.03`); eye bins16 BY VERDICT, H and E4 its rivals;
 published ear reproduces (96.9), his own ear → stage 3.
 
 **M6 — Words.** The parent voice teaches him; he ties words to his own life,
@@ -79,7 +78,7 @@ death does not erase (`XL.01`, `NE.08`), hand-over (`LF.06`), the ladder and
 the apple unprompted (`LT.03`+). Its first gate, `LF.04` (living improves
 him), is stage 3's first job on the chosen brain.
 needs: a brain that eats (M3); `PS.02` for `XL.01`. · stage: 3, then 4.
-done when: those PASS. · status (12-06): `LF.04` FAIL; `LF.06` built, waits.
+done when: those PASS. · status (12-22): `LF.04` FAIL; `LF.06` built, waits; plumbing on B (J66).
 Bench: resets keep B eating late (10/10 vs 0/10); sleep bet 2 ALIVE.
 
 **M8 — A living Jack.** Hours-long lives, everything at once; remembered

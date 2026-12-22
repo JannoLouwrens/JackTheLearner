@@ -38,6 +38,7 @@ from __future__ import annotations
 import os
 import subprocess
 import sys
+from datetime import datetime, timezone
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PY = "/data/venvs/jackthelearner/bin/python"
@@ -58,6 +59,14 @@ CHEAP_NOMINAL_S = {"cpu<1min": 60.0, "cpu<10min": 600.0}
 # stretches: a standing PASS is not owed.
 STRETCH_S = 900.0
 STRETCH_PER_TICK = 1
+# Ruling 250 (12-22): 12 rotations a day re-bought each standing PASS every ~15 h.
+# One sweep a day rotates (the cron's 02:43 UTC); stale bills are bought at every sweep.
+ROTATE_HOUR_UTC = 2
+
+
+def rotation_due(hour_utc: int) -> bool:
+    return hour_utc == ROTATE_HOUR_UTC
+
 # A cap, because an unbounded clerical lane on a tenant box is a new background
 # service and this project is forbidden from adding one. Whatever is left is
 # still stale next tick; nothing is lost by stopping early.
@@ -348,6 +357,8 @@ def _selftest() -> int:
     q = build_queue([("C40", "PASS", "cpu<1min", 40.0, "planted")], planted, [])
     if [r[1] for r in q] != ["P650", "C40"] or q[0][0] != "stretch":
         fails.append(f"one tick must buy exactly ONE stretch row, first — got {q}")
+    if [h for h in range(24) if rotation_due(h)] != [ROTATE_HOUR_UTC] or ROTATE_HOUR_UTC % 2:
+        fails.append("the rotation must be due in exactly one (even-hour) sweep a day")
     for f in fails:
         print(f"  FAIL {f}")
     print(f"regate selftest: {len(fails)} failure(s)")
@@ -370,8 +381,10 @@ def main(argv: list[str]) -> int:
               f"{len(rotation)} in the standing-PASS rotation (oldest first)")
         return 0
 
+    if not rotation_due(datetime.now(timezone.utc).hour):
+        queue = build_queue(stale_rows, stretch_rows, [])
     if not queue:
-        print("nothing cheap is stale and the rotation is empty")
+        print("nothing cheap is stale and no rotation is due")
         return 0
     if lock_is_held():
         print("ladder lock held by the loop — yielding, these are still stale next tick")
