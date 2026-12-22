@@ -1,0 +1,176 @@
+"""J60 part (c), ruling 240: the BRAIN half of an unbroken life across a session cut (opt-in, default OFF).
+
+A's runner is `sheeprl==0.8.5`, `algo=dreamer_v3_5` (NOT dreamer_v3 — the 12-22 01:50 code-read cited
+dreamer_v3.py; the file A runs, dreamer_v3_5.py md5 c1e780f2…, has the same two defects at other lines):
+  l.701-708  a resumed run resets every env, writes `is_first=1` into the next replay row (the world model
+             learns a false birth at each cut) and zeroes the player's h / z / previous action;
+  l.901-914  the checkpoint dict holds none of: h, z, previous action, the pending step_data / obs, RNG.
+`on_checkpoint_coupled` never sees `player` / `step_data`, so a callback cannot fix it: two sites.
+
+How, without touching site-packages: `install()` reads the pinned file, refuses unless its md5 is the pin,
+inserts two guarded blocks at anchors that must each occur exactly once, compiles the result into the
+module object sheeprl's CLI imports (`importlib.import_module` returns the sys.modules entry) and swaps
+the registered `main`. Both blocks run only when `JACK_UNBROKEN=1`; with it unset the patched `main` does
+exactly what the pinned one does (the inserted code is two skipped `if`s).
+
+  save site    state["jack_unbroken"] = capture(player, step_data, obs, envs)
+  restore site after the reset and init_states: obs = restore(state["jack_unbroken"], player, step_data, envs)
+
+What `restore` puts back: h, z, previous action (player), step_data (so `is_first` is the saved 0, not 1),
+obs, torch (cpu + cuda) / numpy / python RNG. The WORLD half is `env_snapshot_probe.snapshot/restore`;
+joining it needs a method on the env inside the AsyncVectorEnv workers (`envs.call`), NOT BUILT YET —
+so `restore` refuses a snapshot without the world unless the caller says `world_required=False` (tests
+only). Nothing in a run uses this until a sitting orders an unbroken life.
+"""
+import copy
+import hashlib
+import os
+import random
+import sys
+import types
+
+import numpy as np
+
+PIN_FILE = "sheeprl/algos/dreamer_v3_5/dreamer_v3_5.py"
+PIN_MD5 = "c1e780f225968bf134ca5143dd0eb991"          # sheeprl 0.8.5 as installed in jack-a-probe
+MODULE = "sheeprl.algos.dreamer_v3_5.dreamer_v3_5"
+ENV_FLAG = "JACK_UNBROKEN"
+KEY = "jack_unbroken"
+
+ANCHOR_INIT = ('    step_data["is_first"] = np.ones_like(step_data["terminated"])\n'
+               '    player.init_states()\n')
+INSERT_INIT = ('    if cfg.checkpoint.resume_from and _jack_unbroken.enabled() and "jack_unbroken" in state:\n'
+               '        obs = _jack_unbroken.restore(state["jack_unbroken"], player, step_data, envs)\n')
+ANCHOR_SAVE = ('                "last_checkpoint": last_checkpoint,\n'
+               '            }\n'
+               '            ckpt_path = log_dir')
+INSERT_SAVE = ('            if _jack_unbroken.enabled():\n'
+               '                state["jack_unbroken"] = _jack_unbroken.capture(player, step_data, obs, envs)\n')
+IMPORT = "from experiments.brain_a import unbroken_resume as _jack_unbroken\n"
+
+
+def enabled() -> bool:
+    return os.environ.get(ENV_FLAG, "") == "1"
+
+
+def patched_source(src: str) -> str:
+    """The pinned file with the two guarded blocks. Refuses on any other file or a moved anchor."""
+    md5 = hashlib.md5(src.encode()).hexdigest()
+    if md5 != PIN_MD5:
+        raise RuntimeError(f"unbroken_resume: {PIN_FILE} md5 {md5} is not the pin {PIN_MD5}")
+    for name, a in (("init", ANCHOR_INIT), ("save", ANCHOR_SAVE)):
+        n = src.count(a)
+        if n != 1:
+            raise RuntimeError(f"unbroken_resume: anchor {name} occurs {n} times, need exactly 1")
+    out = src.replace(ANCHOR_INIT, ANCHOR_INIT + INSERT_INIT)
+    head = ANCHOR_SAVE[: -len("            ckpt_path = log_dir")]          # ends "            }\n"
+    out = out.replace(ANCHOR_SAVE, head + INSERT_SAVE + "            ckpt_path = log_dir")
+    # `from __future__` must stay first: the import goes after the module docstring/future line
+    fut = "from __future__ import annotations\n"
+    assert out.count(fut) == 1, "unbroken_resume: expected one __future__ import"
+    return out.replace(fut, fut + IMPORT)
+
+
+def _pinned_path() -> str:
+    import sheeprl
+    return os.path.join(os.path.dirname(os.path.dirname(sheeprl.__file__)), PIN_FILE)
+
+
+def install() -> types.ModuleType:
+    """Re-execute the patched source in the module sheeprl's CLI imports; returns that module."""
+    import importlib
+    import sheeprl  # noqa: F401  (imports and registers every algo, ours included)
+    from sheeprl.utils import registry
+    path = _pinned_path()
+    with open(path) as f:
+        src = patched_source(f.read())
+    mod = importlib.import_module(MODULE)
+    before = [dict(e) for e in registry.algorithm_registry.get(MODULE.rsplit(".", 1)[0], [])]
+    code = compile(src, path + " [jack_unbroken]", "exec")
+    exec(code, mod.__dict__)
+    # the decorator ran again: keep exactly one registry entry per algorithm (the entrypoint name is unchanged)
+    entries = registry.algorithm_registry.get(MODULE.rsplit(".", 1)[0], [])
+    dedup = []
+    for e in entries:
+        if e not in dedup:
+            dedup.append(e)
+    entries[:] = dedup
+    assert [dict(e) for e in entries] == before, "unbroken_resume: registry changed by install()"
+    mod.__jack_unbroken__ = True
+    return mod
+
+
+# ---------------------------------------------------------------- the state itself
+
+
+def _cpu(t):
+    return t.detach().to("cpu").clone()
+
+
+def _rng() -> dict:
+    import torch
+    out = {"torch": torch.get_rng_state(), "numpy": np.random.get_state(), "python": random.getstate()}
+    if torch.cuda.is_available():
+        out["cuda"] = torch.cuda.get_rng_state_all()
+    return out
+
+
+def _set_rng(r: dict) -> None:
+    import torch
+    torch.set_rng_state(r["torch"])
+    np.random.set_state(r["numpy"])
+    random.setstate(r["python"])
+    if "cuda" in r and torch.cuda.is_available():
+        torch.cuda.set_rng_state_all(r["cuda"])
+
+
+def _world(envs):
+    """Per-env world blobs, or None while the env-side join is not built (see module doc)."""
+    if envs is None or not hasattr(envs, "call"):
+        return None
+    try:
+        return list(envs.call("jack_world_snapshot"))
+    except (AttributeError, NotImplementedError):
+        return None
+
+
+def capture(player, step_data: dict, obs, envs=None) -> dict:
+    """Everything a resumed run needs, beyond the checkpoint, to continue the SAME life."""
+    return {
+        "version": 1,
+        "h": _cpu(player.recurrent_state),
+        "z": _cpu(player.stochastic_state),
+        "prev_action": _cpu(player.actions),
+        "step_data": copy.deepcopy(step_data),
+        "obs": copy.deepcopy(obs),
+        "rng": _rng(),
+        "world": _world(envs),
+    }
+
+
+def restore(snap: dict, player, step_data: dict, envs=None, world_required: bool = True):
+    """Put the saved life back into a freshly reset run; returns the obs to act on next."""
+    if snap.get("version") != 1:
+        raise RuntimeError(f"unbroken_resume: snapshot version {snap.get('version')}")
+    if snap["world"] is None and world_required:
+        raise RuntimeError("unbroken_resume: snapshot has no world half (env-side join not built) — "
+                           "resuming would put an old brain in a re-seeded world")
+    if snap["world"] is not None:
+        envs.call("jack_world_restore", snap["world"])   # not reachable until the join is built
+    dev = player.recurrent_state.device
+    for attr, key in (("recurrent_state", "h"), ("stochastic_state", "z"), ("actions", "prev_action")):
+        cur = getattr(player, attr)
+        if tuple(cur.shape) != tuple(snap[key].shape):
+            raise RuntimeError(f"unbroken_resume: {attr} shape {tuple(cur.shape)} != saved {tuple(snap[key].shape)}")
+        setattr(player, attr, snap[key].to(dev).clone())
+    step_data.clear()
+    step_data.update(copy.deepcopy(snap["step_data"]))
+    _set_rng(snap["rng"])
+    return copy.deepcopy(snap["obs"])
+
+
+if __name__ == "__main__":   # python -m experiments.brain_a.unbroken_resume <sheeprl hydra overrides>
+    install()
+    from sheeprl.cli import run
+    sys.argv = [sys.argv[0]] + sys.argv[1:]
+    run()
