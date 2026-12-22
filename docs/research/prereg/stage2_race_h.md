@@ -158,8 +158,14 @@ re-birth written as a named deviation. Offset + planted test + mutant BUILT `aa7
 snapshots A's E2CM-H world between decisions (cloudpickle; modules by name; the four C twins rebuilt on load —
 `_native_decide` writes all C-held state back to Python each decision). Seeds 4103/4104, 2,000 decisions then
 4,000 more including one death each: the resumed stream is byte-identical to the unbroken one; a re-seeded
-world (what sheeprl does) differs. ≈ 3.3 MB / < 10 ms a snapshot. Mutant (no C-twin rebuild) crashes. NOT built:
-the brain half (h, the player's recurrent state) and wiring snapshot/restore into the resume path.
+world (what sheeprl does) differs. ≈ 3.3 MB / < 10 ms a snapshot. Mutant (no C-twin rebuild) crashes. The brain
+half was still owed when this was written.
+**Superseded 12-22 (ruling 246): a cut A life is no longer re-born.** With `JACK_UNBROKEN=1`
+(`experiments/brain_a/unbroken_resume.py`) the world, h, z and the life log are carried across the cut. Shown on
+the box (`unbroken_run_probe --learn`, `cea2ed11`): a life cut at 400 of 480 decisions and resumed equals the unbroken one
+on every replay key and every tensor of nets, optimizers and moments, with training inside the window;
+the plain sheeprl resume (the control) differs on most. So "re-birth at every cut" is not a deviation an A arm must name.
+Shown at 480 decisions on CPU, not yet across two Kaggle sessions.
 21 seeds × 11.8 ≈ 248 T4-h ≈ **8.3 Kaggle weeks** of GPU for A's arm alone (ruling 187's n 21). With
 Welch t at a cut n (ruling 187), 10 seeds ≈ 118 T4-h ≈ 4 weeks.
 

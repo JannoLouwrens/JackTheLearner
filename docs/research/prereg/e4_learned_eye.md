@@ -134,6 +134,25 @@ cell-h ≈ **72 Kaggle-CPU kernel-h** at 4 cells a kernel. **On T4** (e2b's meas
 dec/s a cell, 2 cells a kernel): 300k ≈ 1.7–1.9 h a cell → 9 kernels ≈ **17–20 T4-h** — the GPU is
 the right venue for (b); D must be timed first (one ≤ 1 T4-h timing cell for G, A, D at 20k).
 
+**Price, re-derived 12-22 from kernels that flew (JACK, J61; replaces the guesses above; no arm, seed or bar
+moved).** Measured: 1152-wide cells on Kaggle CPU, 3 a kernel, 17.2–17.8 dec/s (e2c, E3; two slow hosts 10.5 and
+11.3); on T4, 4 a kernel, 22–30 dec/s with the conv cell slowest (e2b: 3.0–3.9 h a kernel). ANF over dense: wall
+× 1.10 on T4 (part (a), 3 seeds), × 1.04 on CPU (1 seed). INFERRED: G costs what ANF costs; D costs what e2b's conv cell S
+does, which on CPU is known only from the box (3.95 against 10.2 dec/s, × 2.6).
+
+| cells (300k, 3 seeds) | Kaggle CPU, 3 a kernel (slow host) | T4, 4 a kernel (worst) | CPU seat? |
+|---|---|---|---|
+| G, G-N, A, A-N — 12 | 4 kernels × 5.3 h = **21 kernel-h** (35; 2 segments) | 3 × 3.6 = 11 T4-h (13) | yes |
+| D, D-N — 6 | 2 kernels × 12.4 h = **25 kernel-h** (40; 2–3 segments) | 1.5 × 3.6 = 5.4 T4-h (6.5) | yes, after a timing cell |
+| all 18 | **≈ 46 kernel-h (75), 0 T4-h** | ≈ 16–20 T4-h | |
+
+At 5 seeds: ≈ 77 kernel-h (125) or ≈ 27–33 T4-h, which does not safely fit one 30 h week. So the whole cook-off CAN
+fly on free CPU seats and leave W52's T4 hours for something that needs them. One venue for every arm, chosen
+before the freeze: the Z / NB rows it reads beside flew on T4 (e2b), H and its Z on CPU (e2c).
+**No job could be dry-printed: G, A and D are not built in B's world yet** (`e4_anf_sac.py` is part (a)'s
+HalfCheetah learner). Owed after (a) reproduces and before a freeze: the three filters + `-N` twins as `pilot_b2`
+arms, a carry test each, a launcher variant, one timing cell for G, A, D.
+
 ## Branches
 
 - (a) does not reproduce (ANF not above dense, or outside the band) → no arm A in (b); find why

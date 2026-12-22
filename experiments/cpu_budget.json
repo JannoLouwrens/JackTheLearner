@@ -3986,17 +3986,18 @@
         "W.1": 21.1,
         "W0.PL": 91.12,
         "detached:a_chain.log": 775.06,
-        "detached:a_cpu_3104.log": 190.84,
+        "detached:a_cpu_3104.log": 203.18,
         "detached:a_cpu_3105.log": 865.76,
-        "detached:a_read_waiter.log": 28.34,
-        "detached:launch_carry_probe.log": 12.92,
-        "detached:launch_j62_pilot_h2_s4105.log": 76.69,
-        "detached:read_waiter.log": 1.42,
+        "detached:a_read_waiter.log": 29.08,
+        "detached:launch.log": 13.0,
+        "detached:launch_carry_probe.log": 24.28,
+        "detached:launch_j62_pilot_h2_s4105.log": 88.02,
+        "detached:read_waiter.log": 1.88,
         "detached:unbroken_run.log": 758.02,
         "detached:unbroken_run_learn.log": 924.09,
-        "detached:waiter_a_h2_rest.log": 3.25
+        "detached:waiter_a_h2_rest.log": 3.72
       },
-      "used_s": 5580.76
+      "used_s": 5630.46
     }
   },
   "last_child_s": {
