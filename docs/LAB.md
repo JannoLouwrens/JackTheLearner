@@ -52,10 +52,8 @@ Folded 2026-11-12 23:40 (was 20 KB): full text of every entry is in git
   untrained .082 — the label; food wears one of 4 colour sets by world);
   11-21 **one parent's voice, pitch-warped** DEAD (+2.2 points, bar +5.0).
 
-- Folded 12-02 (long forms in git at `bf55a099`): 11-21 **hindsight eye**
-  (`hindsight_eye.py`) ALIVE, ENTERED (ruling 84) → **CLOSED 12-05: the race (J38, `eye_race.md` READ) says NOT SHOWN at 500k — beat its random-table twin on 1/5 seeds, mean 3.35 vs holder 3.40**: imprint the nearest ray's
-  colour at each meal, count table .890 of looks on food, reflex 50 meals vs
-  babble 2; 11-22 **lit from empty** (`live_eye.py`) ALIVE, ENTERED: 70 vs
+- Folded 12-02 (long forms in git at `bf55a099`): 11-21 **hindsight eye** (imprint the nearest ray's
+  colour at each meal; `hindsight_eye.py`) ENTERED → **CLOSED 12-05 (J38): NOT SHOWN at 500k, 1/5 seeds**; 11-22 **lit from empty** (`live_eye.py`) ALIVE, ENTERED: 70 vs
   babble 12, yoked 27, unlearning NEEDED; 11-24 **fed once** (Curriculum)
   DEAD at pilot (1,038 vs 1,712, the name was wrong 7 of 15); 11-25
   **own bins** DEAD (own 65 = handed 65, yoked 17); 11-25 **name all in
@@ -95,28 +93,14 @@ Folded 2026-11-12 23:40 (was 20 KB): full text of every entry is in git
   erased-name twin ate most (88.2 vs 72.4); regrowth, not naming, sets the pace; hand line closed (0 of 3).
   12-21 **Garcia eye** (Taste; `lab_garcia_eye.py`; at malaise onset, bitter meals of the last 500 decisions grudge
   their look, on mouth_taxis H) **DEAD 1/3**: toxic meals H 31/13/22 → G 2/4/8, placebo sickness 31/13/34,
-  integrity deaths 19 → 1; lost 7382 (its bar 2.8 sat under TOLD-safe's accidental 5) and 7383 (safe meals 26 vs
-  64: the grudge killed the reflex's only pointers). Taste did not potentiate (GN = G).
-- 12-22 · **Mouthing — a look is worth what chasing it has PAID; an untried look is worth a try** (Curiosity /
-  the want under the fast path; `lab_mouthing.py`). **Bet:** mouth_taxis's reflex, its lift replaced by V(look) =
-  (meals + .2) / (decisions chasing it + 10), empty at birth, carried across death. Beats H because H's lift is 0
-  until a babbled first meal (165–7,083 decisions) and DILUTES as he eats (food lift ~20 → 1.7: it divides by how
-  often he sees food). **Kill:** the same optimism with payoffs credited to random looks (MX), or never (N), eats as
-  much late. **Prior:** great tits sample both patches, then keep the better, near-optimally (Krebs 1978, Nature
-  275:27, abstract); infants mouth new things and stop as they grow familiar (Ruff 1992, via reviews); optimism is
-  unlearned inside nets (DOIE, AAAI 2022; OPIQ 2002.12174) — here it is a count. No agent found that does this over
-  looks. **Rule (frozen before judge seeds 7391–7395; dev 7301–7303):** ALIVE iff A: 5th meal earlier than H's on
-  ≥ 4/5 and median ≤ half; B: late meals ≥ 1.5 × (X+1) on ≥ 4/5 for MX and for N; C: summed late meals ≥ .9 × H's.
-  Settings M0/E0 were the first tried, untuned. **Dev:** M 77/68/67 meals, 1st at 98/128/157, 0 deaths; H 77/22/–,
-  1st at 1,113/7,083/165; late M 40/38/37, MX 19/14, N 20/15. Found: he feeds on THREE ground foods (the ball
-  `obj2` too); every earlier TOLD ceiling was told two.
-  **READ (inherited: 25 cells home 12:32Z, unread till 23:15Z): ALIVE.** A: 5th meal at M 840/1,842/1,849/877/1,413
-  vs H 1,417/9,650/999/3,187/5,273 (4/5; medians 1,413 vs 3,187). B: late meals M 51/46/33/42/40 vs MX 15/20/23/19/20
-  and N 23/21/22/19/20 (4/5 each; 7393 missed). C: late sum 212 vs H 199 (told 237). Deaths M 0, H 6. **What it does
-  not say:** the EARLY gain is not learning: N, which never learns what paid, reaches the 5th meal as soon (median
-  1,040). Trying everything buys the start, the payoff buys the second half. A count and a reflex, not yet a learned
-  part of him. Philosophy 1, 3, 4.
-- 12-23 · **Two-sided ledger — a look's worth is what it paid minus what it cost him** (Taste, VACANT / the want under
+  integrity deaths 19 → 1; bar under TOLD's accidental floor, and the grudge starved him. Taste did not potentiate (GN = G).
+- 12-22 · **Mouthing — a look is worth what chasing it has PAID; an untried look is worth a try** (Curiosity / the want
+  under the fast path; `lab_mouthing.py`; full bet, prior, rule at `fbd41bcf`). mouth_taxis's reflex on V(look) = (meals
+  + .2) / (decisions chasing it + 10), carried across death. **ALIVE** on 7391–7395: 5th meal median 1,413 vs H 3,187
+  (4/5 earlier); late meals 212 vs H 199, told 237, random-credit MX 97, no-credit N 105; deaths 0 vs 6. The EARLY gain is
+  not learning (N's 5th meal: median 1,040): trying everything buys the start, the payoff the second half. Found: he
+  feeds on THREE ground foods (ball `obj2` too); every earlier TOLD ceiling was told two. Philosophy 1, 3, 4.
+- 12-22 · **Two-sided ledger — a look's worth is what it paid minus what it cost him** (Taste, VACANT / the want under
   the fast path; `lab_two_sided.py`). **Bet:** mouthing's V, with felt integrity loss charged in the same currency (.08 of
   a need = one meal), shared among the bitter meals of the last 500 decisions; V ≤ 0 is not chased. No grudge, onset
   or threshold. New reason over the dead Garcia eye: untried looks leave him something to chase; bar set above TOLD's
@@ -127,3 +111,8 @@ Folded 2026-11-12 23:40 (was 20 KB): full text of every entry is in git
   ALIVE iff B ≤ .2 × M's AND B < half of M on ≥ 6/8; BP ≥ .5 × M's; B's safe meals ≥ .8 × TOLD's. VOID if M's
   excess < 5 a seed. G, BN read only. **Dev:** toxic M 28/14/22, B 5/4/3, BP 36/3/14 (7302: the placebo hit the poison
   look by luck, so it is gated by sum), TOLD 3/–/4; safe M 50/62/46, B 64/49/54, TOLD 66/–/46.
+  **READ (48 cells, laptop): ALIVE.** Excess poison over 8 seeds: M 150 → **B 21** (.14; 7/8 seeds), BP 124 (.83, fails
+  as required). Safe meals B 532 vs TOLD 620 (.86), M 457, G 379. Deaths M 55, **B 4**, BP 46, G 21. **What it does not
+  say:** TASTE earned nothing: BN, no taste, did as well (excess 11, safe 501, 1 death), the second time (G = GN), so
+  this seats no sense of taste; it needs foods that look alike. 7403 stayed poor (16 poisoned meals; TOLD 9). One bite
+  is the lesson only when his eye names the right look. A count and a reflex, not a learned network. Philosophy 1, 3, 4.

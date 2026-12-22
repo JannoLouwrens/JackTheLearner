@@ -6615,3 +6615,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Also built: the clock control (told the time, nothing else) that a "memory pays" claim must beat; tested in the life logger, used by no run.
 - J65: 5 chains alive, s3204 in its second session. Laptop A2-off: seed 31 at 52k of 200k. V7 question still open. Water maze: no seat yet.
 - Served: 3 (is the world fair to both brains, asked before the race), 4 (a planner shown able to win before his result counts).
+
+## 2026-12-22 23:55Z · LAB · Two ideas read, both ALIVE: try every look and keep what pays; charge a look for what it cost
+- Inherited and read: mouthing (25 cells home since 12:32Z, never read): 5th meal 1,413 vs 3,187 decisions; the early gain is trying, not learning.
+- New: two-sided ledger, 48 cells on the laptop in 26 min: excess poison 150 → 21, deaths 55 → 4, placebo 124; taste itself earned nothing (tasteless twin 11).
+- `scripts/laptop_lab.sh` runs LAB pilots there. Hand reflex + count table, no learner: INBOX asks where they may enter.
+- Served: 1 (he learns poison by being sick), 3, 4 (placebo, frozen rule).
