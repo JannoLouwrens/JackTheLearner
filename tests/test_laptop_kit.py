@@ -49,6 +49,9 @@ def frozen_run(d, which):
 
 
 if __name__ == "__main__":
+    lean = subprocess.run([sys.executable, "-c", "import sys\nfrom experiments.brain_a import laptop\n"
+                           "assert 'torch' in laptop.apart(laptop.check)\nassert 'torch' not in sys.modules"])
+    assert lean.returncode == 0, "the runner holds torch while the learner runs"
     for which, want in (("awake", "RAN"), ("wall", "CUT")):                   # the wall clock is the mutant
         with tempfile.TemporaryDirectory(dir="/data/tmp") as d:
             got = frozen_run(d, which)

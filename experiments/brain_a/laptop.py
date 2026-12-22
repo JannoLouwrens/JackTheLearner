@@ -16,6 +16,7 @@ from __future__ import annotations
 import argparse
 import functools
 import json
+import multiprocessing
 import os
 import shutil
 import subprocess
@@ -57,6 +58,13 @@ class AwakeClock:
     __call__ = _step
 
 
+def apart(fn, *args):
+    """fn in a process that then ends, so this one never holds torch: the laptop gives all of Jack's jobs
+    1.9 GB, and seed 30's compile was killed there with a torch-laden parent beside it (12-22)."""
+    with multiprocessing.get_context("spawn").Pool(1) as p:
+        return p.apply(fn, args)
+
+
 def check() -> dict:
     import importlib.metadata as md
     import platform
@@ -80,7 +88,7 @@ def check() -> dict:
     return v
 
 
-def a2off(out: str, run_one=None, size=a2_off.build_and_measure) -> dict:
+def a2off(out: str, run_one=None, size=functools.partial(apart, a2_off.build_and_measure)) -> dict:
     clock = AwakeClock()
     run_one = run_one or functools.partial(a2_off.run_one, clock=clock)
     os.makedirs(out, exist_ok=True)
@@ -141,7 +149,7 @@ def main(argv=None) -> int:
     ap.add_argument("cmd", choices=("check", "a2off", "timing"))
     ap.add_argument("--out", default=os.path.expanduser("~/jack-out"))
     a = ap.parse_args(argv)
-    v = check()
+    v = apart(check)
     print("CHECK", json.dumps(v), flush=True)
     if not v["ok"]:
         print("REFUSED: this torch has no working kernels for this GPU. Nothing was run.")
@@ -149,6 +157,8 @@ def main(argv=None) -> int:
     if a.cmd == "check":
         return 0
     os.environ.setdefault("MUJOCO_GL", "disable")
+    # torch.compile starts a worker per core (24 here, 4 on the T4), each with its own torch: compile in line
+    os.environ.setdefault("TORCHINDUCTOR_COMPILE_THREADS", "1")
     os.makedirs(a.out, exist_ok=True)
     res = a2off(a.out) if a.cmd == "a2off" else timing(a.out)
     res["versions"] = v
