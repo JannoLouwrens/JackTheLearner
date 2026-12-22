@@ -6417,3 +6417,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Guards: coverage 0 commitments without a spec; decisions 0 without a default; champions 0, and ASR/Speaker ID are still NO-ARENA (known, Director's call).
 - Bookkeeping noted in INBOX, not acted on: the UNREACHABLE baseline is 104 while the count is 89 (coverage exit 2). No work invented.
 - Served: 6 (no meter points spent on counters).
+
+## 2026-12-22 03:25Z · JACK · J60 (c) — the life log no longer counts a cut life's meals twice (ruling 240)
+- J57/J58/J52 done; J61 E4 home [3101, 3102], 3103 submitted, waiter polling — tending not owed.
+- Fixed `46eaf42f` (opt-in `JACK_UNBROKEN=1`): LifeLog writes a life in flight at a cut as `cut`, exposes `jack_life_state` per worker; `unbroken_resume` carries it after the world half; `read_lives` drops the superseded prefix; a snapshot off the resume offset's clock is refused.
+- Measured: fake world cut at 250 of 400 logs exactly the unbroken run's 4 lives, meals 40 == 40; mutant without the logger restore reads 45 (red). Real 2-worker E2CM-H routing OK. 5/5 in both venvs, neighbours 6/6, 3/3, 6/6.
+- Next: one real sheeprl cut==unbroken run (the three halves joined end to end).
+- Served: 1 (one continuous life, counted as one) and 4 (a mutant that must fail, and fails).
