@@ -1,6 +1,6 @@
 # Does he need to remember a PLACE in the V6 room, or only to stay where he ate? (ORDERS J63, after the V6 read)
 
-**Written 2026-12-22 20:30Z (JACK worker), before any cell of S had run on any seed.** An added control on a gate that has been read. It can
+**Written 2026-12-22 20:25Z (JACK worker), before any cell of S had run on any seed.** An added control on a gate that has been read. It can
 take a meaning away from the V6 table; it cannot pass a venue, re-read the gate or move a bar. No learner, no new world.
 
 **Why.** In V6 food cannot be shoved and grows back where it was, d × 66.9 s = 251 decisions after a meal. A forager that eats and then

@@ -4,6 +4,8 @@
 #   bash laptop_w0cpu.sh PIN gate WORKERS     the J63 V6 gate, all 65 cells, into runs/J63/v6_gate/
 #   bash laptop_w0cpu.sh PIN repeat WORKERS WORLD [venue]   tests, then the candidate's repeat into runs/J63/repeat/
 #                                             (55 cells with M on his own senses; 'venue' = the repeat's 25 alone)
+#   bash laptop_w0cpu.sh PIN sitter WORKERS   S on the V6 gate's seeds (stage2_venue_sitter.md), into runs/J63/sitter/, then one
+#                                             held gate cell flown again: the same number, or the machine is not the gate's
 # Versions are the box's jack-std: python 3.12, mujoco 3.17.0. torch only because survival.py imports it.
 set -eu
 PIN=${1:?full sha}; CMD=${2:?test, gate or repeat}; W=${3:-2}
@@ -22,6 +24,18 @@ cd $R; git fetch -q; git checkout -q --detach "$PIN"
 export JACK_NATIVE_DIR=$E/native PATH=$E/bin:$PATH OMP_NUM_THREADS=1 PYTHONPATH=$R
 if [ "$CMD" != gate ]; then python tests/test_venue_v6.py; python tests/test_venue_own.py; fi
 [ "$CMD" != test ] || exit 0
+if [ "$CMD" = sitter ]; then
+  python tests/test_venue_sitter.py; S=$HOME/jack/runs/J63/sitter; mkdir -p $S; echo "$PIN" > $S/PIN
+  cat > $S/ABOUT.json <<'J'
+{"title":"Does he have to remember where food was, or only to wait there?",
+"why":"In the bigger room a food seeker with a memory ate twice as much as one without. But food grows back in the same spot, so perhaps standing still after a meal does as well.",
+"how":"No learning here. One hand-written food seeker eats, then waits. It remembers no place. It walks the same five layouts the others walked.",
+"pass":"If waiting does nearly as well as remembering, this room does not test memory and we must change it.",
+"next":"The answer goes to the Director, who chooses the room Jack's brains are compared in."}
+J
+  python -m experiments.stage2_venue_sitter run "$S" "$W"
+  exec python -c "import json; from experiments import stage2_venue_v6 as v; g=json.load(open('$OUT/stage2_venue_v6.json'))['cells']['V6s|R|4501']; r=v.gate_cell('V6s','R',4501); print('SAME MACHINE' if r['lives']==g['lives'] else 'DIFFERENT', r['per_1k'], g['per_1k'])"
+fi
 grep -q '^\*\*STATUS: FROZEN' docs/research/prereg/stage2_venue_v6.md || { echo "prereg is not FROZEN at $PIN"; exit 2; }
 if [ "$CMD" = repeat ]; then
   WORLD=${4:?V6 or V6s}; ONLY=${5:-}; OUT=$HOME/jack/runs/J63/repeat
