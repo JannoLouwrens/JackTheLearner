@@ -1,0 +1,65 @@
+{
+ "worlds": {
+  "V0": {
+   "seeds": {
+    "a": 0,
+    "b": 1,
+    "b_control": 5,
+    "c": 5
+   },
+   "a": false,
+   "b": false,
+   "c": true,
+   "passes": false,
+   "mean": {
+    "P": 5.18,
+    "R": 2.86,
+    "M": 3.47,
+    "M-x": 2.53,
+    "W": 0.85
+   }
+  },
+  "V6": {
+   "seeds": {
+    "a": 2,
+    "b": 5,
+    "b_control": 4,
+    "c": 5
+   },
+   "a": false,
+   "b": true,
+   "c": true,
+   "passes": false,
+   "mean": {
+    "P": 5.48,
+    "R": 1.905,
+    "M": 4.205,
+    "M-x": 1.735,
+    "W": 0.42
+   }
+  },
+  "V6s": {
+   "seeds": {
+    "a": 5,
+    "b": 5,
+    "b_control": 3,
+    "c": 5
+   },
+   "a": true,
+   "b": false,
+   "c": true,
+   "passes": false,
+   "mean": {
+    "P": 5.48,
+    "R": 1.405,
+    "M": 4.17,
+    "M-x": 1.555,
+    "W": 0.42
+   }
+  }
+ },
+ "gate_broken": false,
+ "venues": [],
+ "memory_beats_R_anywhere": true,
+ "read_at": "2026-12-22T20:09:21Z"
+}

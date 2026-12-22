@@ -38,11 +38,13 @@ def test_truth_gives_back_M():
     m, t = V.make_forager("M", env, 4497), Told("Mt", env, 4497)
     m.new_life(), t.new_life()
     recalls = 0
-    for i in range(1500):
+    for i in range(8000):                       # at least 1,500; the laptop's lives differ, there it takes longer
         a, b = m.act(o), t.act(o)
         assert np.allclose(a, b, atol=1e-6), (i, a, b)
         o, _, term, _, info = env.step(a)
         recalls = max(recalls, m.recalls)
+        if i >= 1499 and recalls >= 2 and info["meals"] >= 3 and not term:
+            break
         if term:
             o, info = env.reset()
             m.new_life(), t.new_life()

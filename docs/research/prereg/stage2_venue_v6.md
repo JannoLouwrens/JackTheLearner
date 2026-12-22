@@ -60,3 +60,26 @@ Floor meals per 1k decisions, sight 2.5 m, difficulty 0.75. 10,000 decisions a c
 A world passes → INBOX first line; the repeat flies; then the learner check, frozen by a sitting. ·
 V0 passes → the gate is broken. · None passes → print which clause failed where, beside P's share of
 the food cap, and stop: no third sight, room size or regrowth. A miss on (a) alone is reported as that, never as "nearly".
+
+## RESULT
+
+**Read ONCE 2026-12-22 20:09Z by `j63_advance`, from the laptop's 65 whole cells (pin `20f2e589`). NO WORLD PASSES. The control V0 fails, as
+it must.** Records: `stage2_venue_v6_result/`. No repeat flies, and the own-senses cells do not fly (their page: no candidate, nothing).
+
+| floor meals per 1k, mean of 5 | P | R | M | M-x | W | (a) P ≥ 3R | (b) M ≥ 1.5R | (b) M-x < 1.2R | (c) R ≥ 2W | P's share of the food cap (8.0) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| V0 today | 5.18 | 2.86 | 3.47 | 2.53 | 0.85 | 0/5 | 1/5 | 5/5 | 5/5 | 65 % |
+| V6 sight 2.5 m | 5.48 | 1.91 | 4.21 | 1.74 | 0.42 | **2/5** | 5/5 | 4/5 | 5/5 | 69 % |
+| V6s sight 1.5 m | 5.48 | 1.41 | 4.17 | 1.56 | 0.42 | 5/5 | 5/5 | **3/5** | 5/5 | 69 % |
+
+**Which clause failed where:** V6 on (a), headroom, alone. V6s on (b)'s control alone: on 3 of 5 seeds only, scrambled places stayed under
+1.2 × R (1.60, 1.35, 0.98, 0.91, 0.87). As registered: no third sight, room size or regrowth is tried by a worker.
+
+**Described after the read; decides nothing.**
+- True places against scrambled ones, M over M-x: 1.87 to 4.15 in V6, 2.17 to 3.02 in V6s, all ten pairs. Today's world: 1.05 to 2.55.
+- **The control clause is a coin at this size.** R in V6s is ≈ 56 meals a cell. If scrambled places were worth exactly R, chance alone would
+  fail "< 1.2 on ≥ 4 of 5" in 21 % (counts as Poisson) to 37 % (twice that spread) of gates; the spread seen in V6 is wider still (`stage2_venue_v6_result/control_noise.py`). So V6s's miss
+  does not show that scrambled places help, and V6's 4/5 does not show that they do not.
+- P walks to the nearest food that is up and plans nothing, so it already is the "told but greedy" forager of `FIELD_WATCH.md` N2. No gate has
+  measured what planning pays.
+- Food grows back where it was, and no forager here simply stayed put. That control is `stage2_venue_sitter.md`, written after this read.
