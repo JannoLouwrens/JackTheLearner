@@ -57,3 +57,26 @@ judge P6 fairly: P6 climbed on those very seeds. It also needs `climb()` fed row
 1. EB: the sbx subclass, then its known-answer row (their continuing Reacher, 1M, 10 runs: plain fails in most, the toggle recovers). If it
    does not reproduce, EB leaves the round.
 2. `PILOT_R4_ARMS`, the launcher variant and carry checks for K1-R and EB; a timing cell for each; `r4_read` with planted test; the judge lock.
+
+## What a climb would mean (FORGE 12-22, for the sitting; the rule above is unchanged)
+`python -m experiments.forge.r4_power --sims 3000`: the real `climb()` played on made-up rounds whose truth is known. Noise is the seat
+holder's own ten scores at 500k; no entrant's record at 500k was opened. "Test" = one-sided permutation on the means against B+K1, p ≤ 0.05
+split over the arms tested (three beside the round, the climbers in a rerun). "Rerun" = the climbers and B+K1 on fresh seeds, judged on those alone.
+
+| rule | names a no-better arm when all are equal | names an arm better by 0.06 / 0.12 / 0.18 / 0.24 | kernel-h, all equal (gap 0.18) |
+|---|---|---|---|
+| **`climb()` alone, 10 seeds (the draft)** | **60 %** | 0.74 / 0.95 / 1.00 / 1.00 | 144 |
+| `climb()` + test, 10 seeds | 4 % | 0.12 / 0.38 / 0.71 / 0.93 | 144 |
+| `climb()` + test, 20 seeds | 4 % | 0.21 / 0.70 / 0.98 / 1.00 | 288 |
+| `climb()` on 10, rerun on 10 fresh | 3 % | 0.13 / 0.51 / 0.83 / 0.97 | 180 (204) |
+| **`climb()` on 10, rerun on 20 fresh** | **3 %** | 0.23 / 0.77 / 0.99 / 1.00 | 215 (264), at most 288 |
+
+- The 60 % is plain counting, not a feature of these numbers: of five equal arms (three entrants, C5, B+K1) the best is an entrant three
+  times in five. More seeds do not lower it. Without EB it is one in two.
+- If the noise is half as wide again (ten seeds do not pin it), the last row finds a 0.12 gap 41 % of the time and 0.18 78 %; false names stay at 3 %.
+- Pairing by seed is no help: at r3's rung M the arms' same-seed correlation with B+K1 was +0.11 (P6), +0.36 (P2), −0.64 (C5).
+- r3's P6 climb (+0.024) came from a rule of this kind, so it is not evidence that P6 is better.
+
+**The forge proposes the last row:** a climb buys only the rerun; "better than the seat" needs the rerun's test. It is never dearer than 20 seeds
+for every arm and finds slightly more. It needs 20 more fresh seeds named and the budget line raised from 170 to ≈ 300 before the freeze. No rule of
+this size sees a gain of 0.06.
