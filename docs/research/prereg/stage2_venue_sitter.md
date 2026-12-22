@@ -49,3 +49,4 @@ Records: `stage2_venue_sitter_result/`.
 measured; the body topples and rolls, so "pushing nothing" may not keep him by the food. So this shows that THIS way of staying does
 not pay for THIS body, not that no cleverer way could (one that pushes against his own rolling would need to feel it).
 The V6 table keeps its meaning. It still passes nothing.
+Same machine as the gate: its cell V6s, R, 4501 was flown again after S and gave the same lives, 1.175 and 1.175.
