@@ -6468,3 +6468,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - No runnable step left in J57/J58/J60/J52 or Next-up, so I built what J60 (c)'s likeliest ruling needs: `PILOTS["h2"]` (4105/4106, no own twin), `kernel --pilot S --h2`, `a_pilot_read --pilot h2` (twin 1.3714 / 4103 / 4104 from h's once-read record; A eats iff ≥ 3 of 4) — `bbab9602`, tests 9/9 + 29 old, mutants (need=2; rounded twin) red.
 - h body sha identical at the h freeze and HEAD; h2 = h with name+seed moved. DRAFT `a_pilot_h2.md`, both jobs dry-printed. 8.0 T4-h vs ≈ 11.4 left that expire Sat 00:00Z → INBOX QUESTION, default hold.
 - Served: 3 (A's place is decided by a run both answers could come out of, not argued) and 6 (free GPU hours priced before they expire).
+
+## 2026-12-22 06:35Z · JACK · J60 (c) / J58 — the A-on-H read could not see his best lives
+- Nothing runnable: J61 3101–3103 home, 3104 + 3105 RUNNING on Kaggle CPU (checked there), read-waiter polling; J60 waits on the sitting's A-H2 answer.
+- Read the h pilot's saved records instead: the frozen per-life rule counts only lives that FINISHED inside 150k–300k. 4103's four last lives (22/46/57/48 meals) were still running at the cut → 85 % of its late meals never counted (4104 21 %, twin 15 %).
+- Read-only probe `a_pilot_rate_probe` (tests 2/2, mutants no-proration + drop-unfinished both red): late meals per 1k decisions twin 0.094, 4103 0.388 (4.1×), 4104 0.505 (5.4×); 4103's best 50k is its last (0.70). The 07:08 "learned-then-lost" was the rule's artifact — corrected in §12 and the race draft; the once-read branch stands as read.
+- INBOX: A-H2 inherits the rule; the sitting keeps it or re-registers the read before it flies; check race S1 for the same exclusion. Loss curves: no collapse signature in either seed.
+- Served: 4 (a test that could not have seen the thing — fixed in the open, no read redone by hand) and 3 (A's seat must not be refused by a biased ruler).

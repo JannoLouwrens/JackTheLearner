@@ -92,6 +92,10 @@ Two smaller lines, written so the sitting sees them, not chosen by the worker:
 - No published A run on a learned-name vector eye exists. The record does not answer when A is reliable
   here; ours is the only evidence: **A learns on H on 2 of 2 seeds by 100–150k** (4103 peaks 9.1, 4104
   7.0 meals a life per 50k vs twin 0.9–2.8) **and holds it on 1 of 2 at 300k** (4103 falls to 1.2 / 2.5).
+  *Correction 12-22 06:35 (JACK, `a_pilot_rate_probe`):* "learned then lost" is the per-life rule's artifact — it
+  counts finished lives only, and 4103's four end-of-run lives (22/46/57/48 meals) were unfinished (85 % of its
+  late meals dropped). Late meals per 1k decisions, all lives prorated: twin 0.094, 4103 0.388, 4104 0.505;
+  4103's last 50k is its best (0.70). The once-read branch stands as read; the sitting weighs the rule.
 
 **Cost at 1M, measured, not inferred** (`a_pilot_h_*.json`, 12-16 / 12-19):
 | venue | rate | wall a 1M life | T4-h a 1M life |

@@ -340,6 +340,10 @@ From the RESULT blocks of `e3_teacher_labels.md`, `a_pilot_h.md` and e2c (§11 (
 - **A on H: 1 of 2 seeds eats late (21.82, ×15.9 its twin), the other learned then lost (9.1 → 1.2).**
   A's best life out-ate every B life on H; its worst fell to B's floor. Different seeds, different
   bars (A against its twin, B against Z): **not a paired comparison — no ranking of A vs B follows.**
+  *Correction 12-22 06:35 (JACK, `a_pilot_rate_probe`):* "learned then lost" is the per-life rule's artifact — it
+  counts finished lives only, and 4103's four end-of-run lives (22/46/57/48 meals) were unfinished (85 % of its
+  late meals dropped). Late meals per 1k decisions, all lives prorated: twin 0.094, 4103 0.388, 4104 0.505;
+  4103's last 50k is its best (0.70). The once-read branch stands as read; the sitting weighs the rule.
 - **The strongest B arm on H was the control, not the teacher.** E3-X (actor = plain H; critic also sees
   80 mis-timed, deranged label numbers) 11.13 / 6.45 / 12.65 / 10.00 / 1.45 → × Z 3.8 / 5.3 / 7.7 / 5.2 /
   0.9 → 4 of 5 by the same "> 2 × Z" yardstick (a post-read observation, no clause was written for it).
