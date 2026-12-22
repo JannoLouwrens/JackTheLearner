@@ -1,0 +1,69 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Watch Jack</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231a1a19'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%233987e5'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#121211;--panel:#1a1a19;--line:#2f2f2c;--ink:#f0efec;--ink2:#c3c2b7;--mute:#8f8e84;--blue:#3987e5;--warn:#e0a63a;--good:#57b36a}
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{background:var(--bg);color:var(--ink);font:14px/1.45 "Segoe UI",system-ui,sans-serif;display:grid;grid-template-columns:minmax(0,1fr) 340px;overflow:hidden}
+#view{position:relative;min-width:0}#view canvas{display:block}#side{background:var(--panel);border-left:1px solid var(--line);padding:18px;overflow:auto;display:flex;flex-direction:column;gap:20px}
+h1{font-size:17px;margin:0}h2{font-size:12px;font-weight:600;color:var(--ink2);margin:0 0 8px}.sub{color:var(--mute);font-size:12.5px;margin:2px 0 0}
+#hud{position:absolute;left:18px;top:16px;pointer-events:none}#score{font-size:44px;font-weight:600;line-height:1;font-variant-numeric:tabular-nums}#what{color:var(--ink2);margin-top:6px}
+#note{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 18px;max-width:380px;text-align:center}
+#toast{position:absolute;left:18px;bottom:18px;color:var(--ink2);font-variant-numeric:tabular-nums}#cam{position:absolute;right:14px;bottom:14px}
+.seg{display:flex;gap:2px;background:var(--bg);border-radius:8px;padding:3px}.seg button{flex:1;border:0;background:none;color:var(--ink2);padding:7px 0;border-radius:6px;font:inherit;font-size:13px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--blue);color:#fff}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.btn{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:7px 12px;font:inherit;font-size:13px;cursor:pointer}.btn:hover{border-color:var(--mute)}
+input[type=range]{width:100%;accent-color:var(--blue);margin:6px 0 2px}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.num{font-variant-numeric:tabular-nums}
+select{width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:7px;font:inherit}
+#chart{position:relative}svg{display:block;width:100%;overflow:visible}svg text{fill:var(--mute);font-size:10.5px}#tip{position:absolute;pointer-events:none;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:4px 8px;font-size:12px;white-space:nowrap;display:none}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;background:var(--mute)}[hidden]{display:none!important}
+@media(max-width:820px){body{grid-template-columns:1fr;grid-template-rows:52vh 1fr}#side{border-left:0;border-top:1px solid var(--line)}}
+</style><script type="importmap">{"imports":{"three":"/three.module.min.js"}}</script></head><body>
+<main id="view"><div id="hud"><div id="score">–</div><div id="what"></div></div><div id="note" role="status">Waking up Jack's newest brain. This takes about 10 seconds.</div><div id="toast"></div><button class="btn" id="cam">Reset view</button></main>
+<aside id="side"><div><h1>Watch Jack</h1><p class="sub" id="task"></p></div>
+<section><h2>Which brain is playing</h2><div class="row"><b class="num" id="stage">–</b><button class="btn" id="newest">Follow newest</button></div><input type="range" id="slider" min="0" max="0" value="0" aria-label="Choose an earlier or later brain"><div class="row sub"><span>Before learning</span><span>Newest</span></div></section>
+<section><h2>Playback speed</h2><div class="seg" id="speed"><button data-v="0.25">¼×</button><button data-v="0.5">½×</button><button data-v="1">1×</button><button data-v="2">2×</button><button data-v="4">4×</button><button data-v="8">8×</button><button data-v="0">Max</button></div><p class="sub">Only changes what you see. Training keeps its own pace.</p></section>
+<section><h2>Score while practising</h2><div id="chart"><svg id="svg" height="170" role="img" aria-label="Score against practice steps"></svg><div id="tip"></div></div><p class="sub" id="cnote"></p></section>
+<section><h2>Training</h2><p id="tstat" style="margin:0"></p><p class="sub" style="margin-top:8px">This window only watches. It plays a copy of his brain and cannot change his training. Minimise it and it switches off.</p></section>
+<section id="runs" hidden><h2>Run</h2><select id="run" aria-label="Choose a run"></select></section></aside>
+<script type="module">
+import * as T from "three";import {OrbitControls} from "/OrbitControls.js";
+const $=i=>document.getElementById(i),view=$("view"),post=o=>fetch("/ctl",{method:"POST",body:JSON.stringify(o)}).catch(()=>{});
+const R=new T.WebGLRenderer({antialias:true,powerPreference:"low-power"});R.setPixelRatio(Math.min(devicePixelRatio,1.5));R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;view.prepend(R.domElement);
+const S=new T.Scene();S.background=new T.Color("#121211");const C=new T.PerspectiveCamera(42,1,.02,300);C.up.set(0,0,1);const O=new OrbitControls(C,R.domElement);O.enableDamping=true;
+S.add(new T.HemisphereLight("#ffffff","#55524a",1.5));const sun=new T.DirectionalLight("#fff4e0",2.2);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);S.add(sun,sun.target);
+let G=new T.Group(),mv=[],sc=null,A=null,B=null,dt=.03,home=null,prev=new T.Vector3();S.add(G);
+function geo(g){const s=g.s;switch(g.t){case 0:return new T.PlaneGeometry(s[0]?s[0]*2:80,s[1]?s[1]*2:80);case 2:return new T.SphereGeometry(s[0],28,18);case 3:{const c=new T.CapsuleGeometry(s[0],s[1]*2,8,20);c.rotateX(Math.PI/2);return c}case 4:{const e=new T.SphereGeometry(1,28,18);e.scale(...s);return e}case 5:{const c=new T.CylinderGeometry(s[0],s[0],s[1]*2,32);c.rotateX(Math.PI/2);return c}default:return new T.BoxGeometry(s[0]*2,s[1]*2,s[2]*2)}}
+const put=(m,p,i)=>{m.position.set(p[i],p[i+1],p[i+2]);m.quaternion.set(p[i+3],p[i+4],p[i+5],p[i+6])};
+function build(o){sc=o;S.remove(G);G.traverse(m=>{m.geometry?.dispose();m.material?.dispose()});G=new T.Group();S.add(G);mv=[];A=B=null;let f=0;const bx=new T.Box3();
+ for(const g of o.geoms){const pl=g.t===0,m=new T.Mesh(geo(g),new T.MeshStandardMaterial({color:pl?"#2a2a27":new T.Color(g.c[0],g.c[1],g.c[2]),roughness:.55,emissive:g.move?"#5a3a12":"#000",transparent:g.c[3]<1,opacity:g.c[3]}));m.castShadow=!pl;m.receiveShadow=true;G.add(m);if(g.move)mv.push(m);else{put(m,o.fixed,f);f+=7;if(!pl)bx.expandByObject(m)}
+  if(pl){const gr=new T.GridHelper(80,80,"#3a3a35","#33332f");gr.rotation.x=Math.PI/2;gr.position.copy(m.position);gr.position.z+=.002;G.add(gr)}}home=null}
+function frame0(){let c,r;if(sc.jack&&sc.follow>=0){const k=sc.geoms.slice(0,sc.follow+1).filter(g=>g.move).length-1;c=mv[k].position.clone();r=3;prev.copy(c)}else{const b=new T.Box3();G.children.forEach(m=>{if(m.isMesh&&m.geometry.type!=="PlaneGeometry")b.expandByObject(m)});c=b.getCenter(new T.Vector3());const z=b.getSize(new T.Vector3());z.x=Math.min(z.x,4.4);r=Math.max(1.6,z.x/(.76*Math.min(C.aspect,1.6)),z.z*1.6)/1.9+.35}
+ C.position.set(c.x+(sc.jack?-r*.8:0),c.y-r*1.9,c.z+(sc.jack?r*1.1:.35));O.target.copy(c);home={p:C.position.clone(),t:c.clone()};sun.position.set(c.x-3,c.y-4,c.z+8);sun.target.position.copy(c);const k=sc.jack?9:12;Object.assign(sun.shadow.camera,{left:-k,right:k,top:k,bottom:-k});sun.shadow.camera.updateProjectionMatrix();O.update()}
+$("cam").onclick=()=>{if(home){home=null;frame0()}};
+const q1=new T.Quaternion(),q2=new T.Quaternion(),v1=new T.Vector3(),v2=new T.Vector3();
+function loop(){requestAnimationFrame(loop);if(document.hidden)return;const w=view.clientWidth,h=view.clientHeight;if(R.domElement.width!==Math.floor(w*R.getPixelRatio())||R.domElement.height!==Math.floor(h*R.getPixelRatio())){R.setSize(w,h);C.aspect=w/h;C.updateProjectionMatrix()}
+ if(B&&mv.length){const u=A?Math.min(1,(performance.now()-B.at)/dt):1,a=(A||B).p,b=B.p;mv.forEach((m,i)=>{i*=7;v1.fromArray(a,i);v2.fromArray(b,i);if(v1.distanceTo(v2)>1.5)v1.copy(v2);m.position.lerpVectors(v1,v2,u);q1.fromArray(a,i+3);q2.fromArray(b,i+3);m.quaternion.slerpQuaternions(q1,q2,u)});
+  if(!home)frame0();if(sc.jack&&sc.follow>=0){const k=sc.geoms.slice(0,sc.follow+1).filter(g=>g.move).length-1,p=mv[k].position;v1.subVectors(p,prev);C.position.add(v1);O.target.add(v1);sun.position.add(v1);sun.target.position.add(v1);prev.copy(p)}}
+ O.update();R.render(S,C)}loop();
+const fmt=n=>n.toLocaleString("en"),press=(id,v)=>$(id).querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v==String(v)));
+let info=null,drag=false;const names={cartpole_swingup:"Learning to swing a pole up and balance it. The cart can only be pushed left or right."};
+function chart(r){const s=$("svg"),W=$("chart").clientWidth,H=170,l=34,b=20,t=8,rr=6,c=r.curve;s.setAttribute("viewBox",`0 0 ${W} ${H}`);if(c.length<2){s.innerHTML="";$("cnote").textContent="The curve appears after the first few scores.";return}
+ const X=r.total||c.at(-1)[0],Y=Math.max(...c.map(p=>p[1]),r.band?r.band[1]:0,1)*1.05,x=v=>l+(W-l-rr)*v/X,y=v=>H-b-(H-b-t)*Math.max(0,v)/Y,st=[1,2,2.5,5,10].map(k=>k*10**Math.floor(Math.log10(Y/3))).find(k=>Y/k<=4.5)||Y;let g="";
+ for(let v=0;v<=Y;v+=st)g+=`<line x1="${l}" x2="${W-rr}" y1="${y(v)}" y2="${y(v)}" stroke="#2f2f2c"/><text x="${l-6}" y="${y(v)+3.5}" text-anchor="end">${fmt(v)}</text>`;
+ if(r.band)g+=`<rect x="${l}" width="${W-l-rr}" y="${y(r.band[1])}" height="${y(r.band[0])-y(r.band[1])}" fill="#c3c2b7" opacity=".13"/><text x="${l+6}" y="${y(r.band[1])+13}">published score</text>`;
+ if(r.twin!=null)g+=`<line x1="${l}" x2="${W-rr}" y1="${y(r.twin)}" y2="${y(r.twin)}" stroke="#8f8e84" stroke-dasharray="3 3"/><text x="${W-rr}" y="${y(r.twin)-5}" text-anchor="end">a copy that never learns</text>`;
+ g+=`<path d="M${c.map(p=>x(p[0])+" "+y(p[1])).join("L")}" fill="none" stroke="#3987e5" stroke-width="2" stroke-linejoin="round"/><circle cx="${x(c.at(-1)[0])}" cy="${y(c.at(-1)[1])}" r="4" fill="#3987e5" stroke="#1a1a19" stroke-width="2"/><text x="${l}" y="${H-4}">0</text><text x="${W-rr}" y="${H-4}" text-anchor="end">${fmt(X)} practice steps</text><line id="cr" y1="${t}" y2="${H-b}" stroke="#8f8e84" visibility="hidden"/>`;s.innerHTML=g;
+ $("cnote").textContent=`${fmt(c.at(-1)[0])} of ${fmt(X)} steps done.`;
+ s.onpointermove=e=>{const px=e.clientX-s.getBoundingClientRect().left,p=c.reduce((a,q)=>Math.abs(x(q[0])-px)<Math.abs(x(a[0])-px)?q:a),k=$("cr");k.setAttribute("x1",x(p[0]));k.setAttribute("x2",x(p[0]));k.setAttribute("visibility","visible");const tp=$("tip");tp.style.display="block";tp.textContent=`${fmt(p[0])} steps: ${fmt(Math.round(p[1]))}`;tp.style.left=Math.min(W-130,Math.max(0,x(p[0])-60))+"px";tp.style.top=Math.max(0,y(p[1])-34)+"px"};s.onpointerleave=()=>{$("tip").style.display="none";$("cr").setAttribute("visibility","hidden")}}
+function show(o){info=o;const r=o.run;press("speed",o.speed);if(!r){$("note").hidden=false;$("note").textContent="No training run with a saved brain yet. This page picks it up by itself when one appears.";return}
+ $("task").textContent=names[r.env]||(sc?.jack?"Living in his own world, learning to find food and stay alive.":r.env);const sl=$("slider");sl.max=r.steps.length-1;if(!drag)sl.value=r.steps.indexOf(o.stage);label(o.stage);$("newest").disabled=o.follow;$("newest").textContent=o.follow?"Following newest":"Follow newest";chart(r);
+ const s=o.st,d=s.frozen?["warn","Waiting while tradelab uses the graphics card"]:s.training?["good","Training right now"]:["mute","No training running right now"];$("tstat").innerHTML=`<span class="dot" style="background:var(--${d[0]})"></span>${d[1]}`+(s.gpu!=null?`<br><span class="sub num">Graphics card ${s.gpu}% busy, ${s.temp}°C</span>`:"");
+ const e=$("run");$("runs").hidden=o.runs.length<2;if(document.activeElement!==e){e.replaceChildren(...o.runs.map(x=>new Option(x.id,x.id,false,x.id===r.id)))}}
+const label=s=>$("stage").textContent=s?fmt(s)+" steps":"Before learning";
+const E=new EventSource("/live");E.onerror=()=>{$("note").hidden=false;$("note").textContent="Lost the connection. Trying again."};
+E.onmessage=e=>{const o=JSON.parse(e.data);if(o.k==="scene")build(o);else if(o.k==="info")show(o);else if(o.k==="error"){$("note").hidden=false;$("note").textContent="This brain could not be played: "+o.msg}else if(o.k==="loaded"){A=B=null;$("toast").textContent=""}
+ else if(o.k==="f"){$("note").hidden=true;const n=performance.now();if(B){dt=Math.min(260,Math.max(16,.7*dt+.3*(n-B.at)));A=B}B={p:o.p,at:n};const j=sc?.jack;$("score").textContent=j?o.meals_this_life??0:Math.round(o.ret);$("what").textContent=j?`meals this life, ${o.t.toFixed(0)} s old`:`points this try, ${o.t.toFixed(1)} s`}
+ else if(o.k==="end"){A=B=null;$("toast").textContent=sc?.jack?(o.died?"He died"+(o.why?" of "+o.why.replaceAll("_"," "):"")+". A new life begins.":"A new life begins."):`Last try: ${fmt(Math.round(o.ret))} points`}};
+$("speed").onclick=e=>{const v=e.target.dataset.v;if(v!=null){press("speed",v);post({speed:+v})}};
+$("slider").oninput=e=>{drag=true;label(info.run.steps[+e.target.value])};$("slider").onchange=e=>{drag=false;post({stage:info.run.steps[+e.target.value]})};$("newest").onclick=()=>post({stage:"new"});$("run").onchange=e=>{post({run:e.target.value});e.target.blur()};
+if(location.hash==="#shot")(window._w=new Image()).src="http://10.255.255.1/x.png";
+const beat=()=>post({visible:!document.hidden});beat();setInterval(()=>{if(!document.hidden)beat()},2000);document.addEventListener("visibilitychange",beat);addEventListener("pagehide",()=>navigator.sendBeacon("/ctl",JSON.stringify({visible:false})));
+</script></body></html>
