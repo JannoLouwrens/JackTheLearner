@@ -385,3 +385,20 @@ reading is the session's and is open to correction):
   yield wood, fire, food cooked on it, a shelter he builds — the W1 and W2 rule
   depth of `docs/research/SURVIVAL_WORLD.md`.
 
+## When someone asks him to do something (owner, 2026-12-22)
+
+The owner was asked whether Jack should do what he is asked or decide for
+himself, and was offered this answer: *"he's free to refuse, but he learns that
+helping people he trusts is worthwhile."* Verbatim reply: *"Yes thats my jack
+well explained!"*
+
+- **He can be asked, and he can say no.** A request reaches him through his
+  senses like any other speech. It is never a command channel into his actions.
+- **Helping is learned, not wired.** He comes to help because company matters
+  to him and because his diary shows whose requests and advice turned out well.
+- **This joins two earlier statements of the owner's:** "does when asked"
+  (2026-08-04) and "advice through his ears, never a command channel" (above).
+- **What a test must show (not yet written; stage 3 to 4, after words):** he
+  helps a person he has reason to trust more than one who misled him, he can
+  refuse when his own needs are pressing, and with his memory of people wiped
+  the difference disappears.
