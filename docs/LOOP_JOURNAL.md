@@ -6362,3 +6362,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 ## 2026-12-21 23:47Z · LAB · Garcia eye (Taste seat) — DEAD 1/3 by its rule, poison deaths 19 → 1
 - Desk-killed the food tour's unrun lead (H's late meals already = TOLD's, 127 vs 129). Built `lab_garcia_eye.py`: mouth_taxis H + J40 toxic twin + malaise-onset grudge on bitter meals' looks with latent inhibition; rule frozen `7b04727f` before judge seeds.
 - Judge 7381–7383: toxic H 31/13/22 → G 2/4/8, placebo-sickness twin 31/13/34 (fails 3/3), integrity deaths 19 → 1. Lost 7382 on a bar under the accidental floor (TOLD misses it too) and 7383 on H's nearest-look naming (safe food's meals imprinted wall codes). Taste did not potentiate (GN = G). INBOX line for J60 on H's naming.
+
+## 2026-12-22 00:35Z · JACK · J52 — forge round 3 read and on the board: P6 climbs, P2 does not, P7 fails
+- Meters landed first. J57/J58 done, J60 waits on the sitting, J61's two chains alive (3102 on T4, 3105 on Kaggle CPU), so the slot went down to J52.
+- The r3 waiter had run the frozen reader once per part unattended (M 22:32Z, side 23:52Z) and exited ALL DONE; nobody had written it up. Rung M at 1M × 10 seeds: P6 0.833 (late meals 37.9 a life) > C5 0.814 > B+K1 0.809 > P2 0.792; twin 0.009. P7 at 300k: 0.005, below its twin. Cost 281.6/310 kernel-h.
+- Board refused look 2: the waiter writes a `# r3_waiter: reader rc=2` trailer when the reader exits non-zero (its correct refusal to re-read M). Taught the board to skip exactly one trailer with empty stderr; planted tests + loose-trailer mutant. Also fixed the 'old board' mutant, red at every HEAD since 12-16 (it compared against HEAD itself).
+- One climber is outside J52's branches → K1 keeps the seat; INBOX line for the sitting. Served: 3 (the learning rule held only until something beat it at the length he lives) and 4 (read by its frozen rule, once, nothing edited by hand).
