@@ -1517,3 +1517,7 @@ Long form: `/data/jack-research/j53_trunk_1215/` (`A_trunk.md`, `B_noise.md`, `C
 - VecNormalize makes each noise input as loud as a body number: an eye scaled ×0.2 is one cheap arm.
 
 **Not verified:** ANF's no-noise baselines and static-sparse curves, RLJ 2026, R2N, MaDi numbers (figures); the condition under 2506.00563's LayerNorm table; Udacity Banana's episode length and one-hot layout (inferred); Animal-AI scores (figure); ML-Agents step semantics (multi-agent); not read: Sample Factory, Crosby 2019/20; not found: MiniWorld/MiniGrid-pixels steps-to-solve, health gathering at 1–5M.
+
+## 36. The venue: what makes a foraging world pay for memory and for planning, and how to tell before buying seeds (2026-12-22; serves J63 / `prereg/stage2_venue.md` V4–V5, the brain race, M3; plan parts "His world" + "Memory and sleep")
+
+**SKELETON 12-22 16:15Z, being filled this slot.** Picked by rule 3: no `RESEARCH:` line is open, every race order has `prior:` lines, and M3's one blocker (no world passes J63's gate) has no section. Three parts out: (A) foraging theory and simulations: when remembering places beats searching; (B) learning benchmarks that proved a task needs memory, with the ablation; (C) where planning or a world model beats a memory learner, and told/greedy references. Notes: `/data/jack-research/sec36_venue/`.
