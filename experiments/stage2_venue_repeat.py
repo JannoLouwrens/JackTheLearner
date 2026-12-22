@@ -125,7 +125,20 @@ def judge_own(c: dict) -> dict:
             ("Mt", "THE PUBLISHED BALANCE SENSE IS NOT ENOUGH by adding up alone: he must know his turns better, "
                    "or fix his place by what he sees")) if own[k]["holds"]),
             "ADDING UP FELT SPEED IS NOT ENOUGH, even with his turns known")
-    return {"told_M": told, "own": own, "says": says, "mean": means(c, V.FORAGERS + O.ARMS)}
+    ratio = {k: [round(v(k, s) / v("R", s), 3) if v("R", s) else None for s in SEEDS] for k in ("M",) + O.ARMS}
+    n = own["Mg"]["seeds"]["pays"]
+    return {"told_M": told, "own": own, "says": says, "mean": means(c, V.FORAGERS + O.ARMS), "ratio_to_R": ratio,
+            "Mg_note": "did not reach the bar, close to it; not proof the balance sense is useless" if n in (2, 3)
+            else f"{n} of 5 seeds at the bar"}
+
+
+def scope(res: dict, world: str, venue_passed: bool) -> dict:
+    """Ruling 256, points 2 and 3: what this one read may be said to be about. It changes no answer."""
+    res["scope"] = [t for ok, t in (
+        (world != "V6s", "he sees food at 1.5 m here: the smoke and the drift table (2.5 m) predict nothing"),
+        (venue_passed, "the repeat FAILED the venue: this describes that room only; nothing is built on it "
+                       "before a sitting rules")) if not ok]
+    return res
 
 
 def read(which: str, out: Path = OUT, first: Path = V6.OUT, prereg=None) -> dict:
@@ -135,7 +148,9 @@ def read(which: str, out: Path = OUT, first: Path = V6.OUT, prereg=None) -> dict
         return door(out, "read_venue.json", prereg or V.ROOT / V6.PREREG, world, V.FORAGERS, judge_venue)
     if not (out / "read_venue.json").exists():
         raise V.Refused("the venue is read first")
-    return door(out, "read_own.json", prereg or V.ROOT / OWN_PREREG, world, V.FORAGERS + O.ARMS, judge_own)
+    passed = json.loads((out / "read_venue.json").read_text())["passes"]
+    return door(out, "read_own.json", prereg or V.ROOT / OWN_PREREG, world, V.FORAGERS + O.ARMS,
+                lambda c: scope(judge_own(c), world, passed))
 
 
 def door(out: Path, once: str, prereg: Path, world: str, arms, judger) -> dict:

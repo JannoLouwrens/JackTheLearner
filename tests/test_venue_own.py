@@ -172,6 +172,15 @@ def test_reads():
     assert own(Mo=3.0, Mo_x=2.9).startswith("THE PUBLISHED")            # its scrambled twin eats too
     assert own(Mt=2.0).startswith("ADDING UP")
     assert own(M=2.0, Mo=3.0).startswith("NOT ANSWERED")
+    near = table(0)                                                     # ruling 256 (4): Mg on the bar, 3 of 5
+    near.update({("Mg", s): 1.5 * near[("R", s)] for s in P.SEEDS[:3]})
+    r = P.judge_own(near)
+    assert r["says"].startswith("THE PUBLISHED") and r["Mg_note"].startswith("did not reach the bar, close")
+    assert r["ratio_to_R"]["Mg"][:3] == [1.5] * 3 and len(r["ratio_to_R"]["Mg"]) == 5
+    assert "close" not in P.judge_own(table(0))["Mg_note"] and "close" not in P.judge_own(table(0, Mg=3.0))["Mg_note"]
+    assert P.judge_own(table(0, R=0.0))["ratio_to_R"]["M"] == [None] * 5   # a seed where R ate nothing
+    for w, ok, n in (("V6", True, 0), ("V6s", True, 1), ("V6", False, 1), ("V6s", False, 2)):
+        assert len(P.scope({}, w, ok)["scope"]) == n
     assert P.judge_venue(table(0))["passes"]
     for m in ({"R": 1.9}, {"M": 2.2}, {"M_x": 1.9}, {"W": .8}, {"P": 4.4}):
         assert not P.judge_venue(table(0, **m))["passes"], m
@@ -222,7 +231,8 @@ def test_door():
         refused(lambda: rd("own"), "1 of 55 cells not whole")
         put(planted())
         refused(lambda: rd("own", draft), "not FROZEN")
-        assert rd("own")["told_M"]["holds"]
+        r = rd("own")
+        assert r["told_M"]["holds"] and r["scope"] == [] and len(r["ratio_to_R"]) == 7
         refused(lambda: rd("own"), "already read once")
 
 

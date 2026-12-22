@@ -1,6 +1,7 @@
 # Pre-registration — can the memory that pays be kept on his OWN senses? (ORDERS J63, ruling 255 point 5)
 
-**STATUS: DRAFT. No meal of any arm below had been counted when the reading was written (`0c0a59a8`).** An instrument: hand foragers, no
+**STATUS: FROZEN 2026-12-22 19:09Z (JACK worker, ruling 256). No gate cell of any arm below had run at the stamp.** The reading was
+written (`0c0a59a8`) before any meal was counted; the smoke seeds 4498 and 4499 are not gate seeds and are not pooled in. An instrument: hand foragers, no
 learner. It cannot fail or pass the venue. It decides one thing: does he need a felt turn before a memory race is run in it?
 
 ## Why
@@ -65,6 +66,18 @@ holds is the answer:
 3. Mt remembers → the published sense is not enough by adding up alone: he must feel his turns better, or fix his place by sight.
 4. None → adding up felt speed is not enough even with his turns known.
 
+**What the read may be said to be about (ruling 256, points 2–4; they move no bar, seed, arm or control):**
+
+- If the candidate is V6s he sees food at 1.5 m, not 2.5 m. The smoke, the drift table's comparison and the prediction below were
+  for 2.5 m, so they then predict nothing. The reading does not change.
+- If the repeat FAILS the venue, this read is still taken once, because line 0 asks only whether told memory pays on these seeds. It
+  then describes that room only: no sense and no landmark arm is built on it before a sitting rules.
+- Mg sat on the bar in the smoke. Its five seed ratios to R are printed whichever line holds, and 2 or 3 of 5 is written "did not
+  reach the bar, close to it", not as proof that the balance sense is useless. No seed is added to settle it.
+
+If the 23:00Z deadline is missed, the repeat flies alone and these cells wait for a sitting; they are never flown later against its R
+and M.
+
 Beside it, deciding nothing: each arm's mean, metres lost (median, 90th percentile), share of looks within 1 m, heading off.
 
 **Prediction:** 3. Mo and Mg eat like their own scrambled twins; Mt keeps most of M's gain.
@@ -77,5 +90,6 @@ Beside it, deciding nothing: each arm's mean, metres lost (median, 90th percenti
 
 ## Branches
 
-1 → the learner check needs no new sense. · 2 or 3 → INBOX: the sense is drafted as a `jack_env` option (default off), and M with
-landmarks from his eye is the rival to try first, because it adds nothing to his body. · 4 → INBOX, a sitting rules. · 0 → say so.
+1 → the learner check needs no new sense; neither thing below is built. · 2 or 3, with the repeat passed → INBOX: M with landmarks
+from his own eye, and its scrambled twin, is built first, because it adds nothing to his body; the sense is drafted beside it as a
+`jack_env` option (default off). Neither flies without its own reading written first. · 4 → INBOX, a sitting rules. · 0 → say so.
