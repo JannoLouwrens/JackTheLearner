@@ -477,6 +477,8 @@ SPAWN_CLEAR_R = 1.55  # m
 
 
 # J2 item 2, random layout each life (see OPTIONS).
+ANCHOR_KG = 2000.0         # J63 V6 anchor_food: his 600 N push creeps it ~5 mm/s
+ANCHOR_DAMP = 0.3          # share of momentum lost per 5 ms step (RK4 is stable here)
 LAYOUT_TRIES = 50          # random cells tried per food before it stays put
 FOOD_FLOOR_MARGIN = 0.175     # m: the largest floor food's bound (as SPAWN_CLEAR_R uses)
 LAYOUT_SEP = 0.5           # m between floor foods (no stacked foods)
@@ -540,7 +542,9 @@ class JackEnv(gym.Env):
                  toxic: Optional[tuple] = None,
                  relocate_after_meal: bool = False,
                  hindsight: Optional[str] = None,
-                 sight_range: Optional[float] = None):
+                 sight_range: Optional[float] = None,
+                 arena_size: Optional[float] = None,
+                 anchor_food: bool = False):
         # e0: birth AND respawn energy, exactly survival.run_survival's e0.
         if j0 is None or alpha is None:
             c = default_cal()
@@ -680,6 +684,17 @@ class JackEnv(gym.Env):
             if not 0.0 < float(sight_range) <= 8.0:
                 raise ValueError(f"sight_range must be in (0, 8] m, got {sight_range!r}")
         self.sight_range = None if sight_range is None else float(sight_range)
+        # J63 V6 (PUBLISHED_PRIORS §36), default None = today's 6.0 (a room 12 m a side), same
+        # call as before: half the room's side, in metres. Only the walls, the floor and the
+        # noise panel (it hangs on a wall) move; the furniture keeps its places, and births and
+        # foods are drawn over the bigger floor. Proof: tests/test_venue_v6.py.
+        if arena_size is not None and not 6.0 <= float(arena_size) <= 12.0:
+            raise ValueError(f"arena_size must be in [6, 12] m, got {arena_size!r}")
+        self.arena_size = None if arena_size is None else float(arena_size)
+        # J63 V6, default False = today (foods are loose, he shoves them). True: every floor food
+        # weighs ANCHOR_KG and is heavily damped, so a remembered place stays true. Same shape,
+        # look, meal and regrowth; it is still laid afresh each life.
+        self.anchor_food = bool(anchor_food)
         self._hind_rng = None
         self._hind_table: dict = {}
         self._hind_unfed: dict = {}
@@ -720,6 +735,34 @@ class JackEnv(gym.Env):
         self.observation_space = spaces.Box(-np.inf, np.inf, o.shape, np.float32)
         self._died = False
 
+    def _room(self, seed: int) -> dict:
+        """`arena_size`: W0's own seed -> world rule (its __init__), then the room's size."""
+        if self.arena_size is None:
+            return {}
+        import dataclasses
+        from playground import PlaygroundParams
+        p = PlaygroundParams(seed=seed)
+        if seed:
+            p = p.mutate(np.random.RandomState(seed))
+        return {"params": dataclasses.replace(p, arena_size=self.arena_size)}
+
+    def _anchor_foods(self) -> None:
+        """`anchor_food`: mass and inertia scaled to ANCHOR_KG, damping ANCHOR_DAMP per step of
+        the momentum on all six dofs (a ball would roll on friction alone)."""
+        m = self.w.model
+        for name in self.floor_foods:
+            if name not in self.w.drives._food:
+                continue
+            b = int(m.body(name).id)
+            k = ANCHOR_KG / float(m.body_mass[b])
+            m.body_mass[b] *= k
+            m.body_inertia[b] *= k
+            da = int(m.jnt_dofadr[int(m.body_jntadr[b])])
+            rate = ANCHOR_DAMP / float(m.opt.timestep)
+            m.dof_damping[da:da + 3] = rate * m.body_mass[b]
+            m.dof_damping[da + 3:da + 6] = rate * m.body_inertia[b]
+        self.w.mujoco.mj_setConst(m, self.w.mujoco.MjData(m))
+
     def _build(self, seed: int) -> None:
         from experiments.w0 import W0
         sampler = None
@@ -741,7 +784,7 @@ class JackEnv(gym.Env):
             self._hind_rng = np.random.RandomState([seed, 0x41D5])
             self._hind_table, self._hind_unfed, self._hind_vis = {}, {}, None
         self.w = W0(seed=seed, j0=self.j0, alpha=self.alpha, lethal=True,
-                    diary=self.diary, spawn_sampler=sampler)
+                    diary=self.diary, spawn_sampler=sampler, **self._room(seed))
         self.w.capture_dying_obs = self.terminal_obs == "dying"
         if self.lazy_contact_audio:
             from experiments.fast_sim import apply_lazy_contact_audio
@@ -785,6 +828,8 @@ class JackEnv(gym.Env):
         if self.difficulty is not None:
             # J2 item 1, food count: extras are food before birth is placed.
             self._add_extra_foods()
+        if self.anchor_food:                # after the dial's extra foods, before any birth
+            self._anchor_foods()
         if self.paint == "kind":
             # after the dial's extra foods are registered, before any look
             from experiments.fast_sim import set_kind_table
