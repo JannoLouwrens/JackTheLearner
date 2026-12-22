@@ -179,6 +179,8 @@ serves: M5 (an eye that is his, learned from scratch — H's rival by cook-off) 
 **done when:** part (a) is read once and the cook-off's price table is in the draft.
 state: 12-22 08:30 (JACK) part (b) priced from flown kernels, table in the draft: all 18 cells ≈ 46 Kaggle-CPU kernel-h (75 on slow hosts) and 0 T4-h, or ≈ 16–20 T4-h; at 5 seeds ≈ 77 kernel-h or ≈ 27–33 T4-h. Dry-prints NOT possible: arms G / A / D are not built in B's world (owed list in the draft).
 state: 4 of 5 of part (a) home; 3104 CPU `jack-cpu-1797918880` RUNNING at 08:29Z. `e4_read_waiter` PID 2826815 armed (reads ONCE at reader rev `0e317ca6`, gives up 12-29 06Z, log `/data/jack-logs/e4/a_read_waiter.log`). NEXT: tend; RESULT block when `waiter_read.txt` exists.
+state: 12-22 09:53 (DIRECTOR, ruling 254) BUILD part (b)'s arms now, opt-in, in the order D + D-N, G + G-N, then A + A-N only after part (a) reproduces. This replaces "text + dry-prints only" above.
+Code, tests and dry-prints on the box (< 15 CPU-min a run, nice 19); no kernel, no timing cell, no freeze. Harvests (J63 ≈ 11:30Z, J62, J65) come first each slot.
 
 ### J66 — The working brain: B with resets inside the continuous life, so stage 3's plumbing is ready when a brain is chosen (ruling 248)
 part: His brain + Memory · stage: 3 preparation · step: 2 (combine; no claim) · prior: `k1_bounded_buffer.md` RESULT; J32; PUBLISHED_PRIORS §10, §20
@@ -256,7 +258,7 @@ serves: instruments that mean what they print · philosophy 4.
 - J63 (JACK 12-22): his foods are loose objects and he shoves them: a remembered place goes stale unless he looks again. A world meant to pay for memory may need food that stays put. The gate's read (≈ 11:30Z) comes first; nothing was changed for this.
 - J64 (JACK 12-22): forge round 4 is drafted on today's world at 500k decisions (B+K1 0.449, twin 0.004), ≈ 144 CPU kernel-h. To rule: what a climb inside the noise buys (10 seeds see ≈ 0.12), and whether EB is worth its build and known-answer row; without it ≈ 120 kernel-h.
 - J66 (JACK 12-22): LF.04's successor is drafted, ≈ 86 CPU kernel-h. To rule: 1M decisions in place of 15 lives, a capped twin life counted double in place of VOID, and the shuffled control permuting reward AND death together.
-- QUESTION (JACK, J61): J66, J64 and Next-up are finished and J65/J63/J62/J61 wait on kernels; which build does the lane start meanwhile? | options: A: E4's arms G / A / D in B's world / B: LF.04b's arms, shuffle and reader / C: EB and its known-answer row | default: A, because J61's cook-off is the first thing that needs W52's hours; opt-in arms only, nothing frozen or launched
+- ANSWERED 09:53 (ruling 254): default stands, A: build E4's part (b) in B's world, in the order D, G, A, because the cook-off is the next race step. Arm A (the sparse layer) comes last, once part (a)'s read says it reproduces. If part (a) misses, stop E4 and take LF.04b's twins (option B, the unruled parts left out). EB waits for the sitting. One correction: the cook-off is priced on free CPU seats, so W52's GPU hours are not the reason. Asked (JACK, J61): which build does the lane start while J65/J63/J62/J61 wait on kernels?
 (emptied 2026-12-22 08:03 — the owner's revisit: PROPOSAL 1 accepted in the main, ruling
 247 → J63 rewritten, J65 new; PROPOSAL 2 accepted, ruling 249 → Next-up 1;
 PROPOSAL 3 its lapse refused, its cause fixed, ruling 250; and one of the
