@@ -1,6 +1,6 @@
 # Pre-registration — can the memory that pays be kept on his OWN senses? (ORDERS J63, ruling 255 point 5)
 
-**STATUS: DRAFT. No meal of any arm below had been counted when the reading was written.** An instrument: hand foragers, no
+**STATUS: DRAFT. No meal of any arm below had been counted when the reading was written (`0c0a59a8`).** An instrument: hand foragers, no
 learner. It cannot fail or pass the venue. It decides one thing: does he need a felt turn before a memory race is run in it?
 
 ## Why
@@ -34,6 +34,19 @@ to grow back is still told, as to M. No noise is put on any sense, so every arm 
 M calls two looks within 1 m one place, and food is seen at 2.5 m. The body topples within a few looks of birth and lives on its
 side (`body_probe.py` knew), rolling at up to 4 rad/s; five gyro readings a second miss much of that. So the turns are what is
 lost, not the speeds.
+
+## Smoke (sizing, after the reading was committed; seeds 4498 / 4499, not gate seeds; claims nothing, moves nothing)
+
+Floor meals per 1k decisions, V6 at 2.5 m, 10,000 decisions a cell, the box. P, R, M, M-x, W are the V6 smoke's own cells.
+
+| | R | M told | M-x | Mo | Mg | Mt |
+|---|---|---|---|---|---|---|
+| 4498 | 1.4 | 4.4 | 0.7 | 1.4 | 2.2 | 3.9 |
+| 4499 | 2.3 | 4.5 | 1.8 | 1.6 | 3.3 | 3.5 |
+| pooled | 1.85 | 4.45 | 1.25 | 1.50 | 2.75 | 3.70 |
+
+Pooled over R: Mo 0.8, Mg 1.5, Mt 2.0. The prediction below was written before these cells; Mg did better than it says. The
+own arms' scrambled twins were not flown. Mg sits on the bar, so five seeds may well read 2 or 3 by luck: say so at the read.
 
 ## Cells
 
