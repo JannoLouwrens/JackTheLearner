@@ -586,6 +586,8 @@ Long form: `/data/jack-research/` — `research_notes/j8_lie_still/`, 11-16 text
 
 ## 14. Smell: what learned to follow an odour, with which nose, in how many steps (2026-11-17; serves stage 3 "Other senses", seat `SM.02`; INBOX `RESEARCH:` 11-16 06:44)
 
+*Re-check against 2025–26 work IN PROGRESS 2026-12-22 04:10 (RESEARCH slot, rule 4: oldest section); notes `/data/jack-research/smell_recheck_1222/`.*
+
 Long form: `/data/jack-research/research_notes/smell/`. [V] = read in paper or code.
 
 **Already known**
