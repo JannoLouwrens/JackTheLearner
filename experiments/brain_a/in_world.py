@@ -653,11 +653,14 @@ PILOT_DEADLINE_S = int(8.2 * 3600)
 PILOTS = {"s2": {"world": "s2", "seeds": (4101, 4102), "twin": 4101},
           "e2": {"world": "e2nb", "seeds": (4103, 4104), "twin": 4103},
           # J58 (a_pilot_h.md, DRAFT): the e2 pilot with ONLY the eye moved to e2c's H (world e2h)
-          "h": {"world": "e2h", "seeds": (4103, 4104), "twin": 4103}}
+          "h": {"world": "e2h", "seeds": (4103, 4104), "twin": 4103},
+          # J60 (c) A-H2 (a_pilot_h2.md, DRAFT 12-22): the h pilot on two MORE seeds, nothing else moved.
+          # No twin of its own: the h twin (4103 lr 0) was read once at 1.37 and its floor stands.
+          "h2": {"world": "e2h", "seeds": (4105, 4106), "twin": None}}
 # The T4-h each pilot's life declares to the budget (a submit refuses when the week has less left).
 # s2/e2: 6.5 as launched. h (a_pilot_h.md §Price, J58 timing 12-16): H's paired rate 13.16-13.36
 # dec/s = e2's 13.13-13.20, and the three real e2nb lives billed 3.85-3.95 h -> worst case 4.0.
-PILOT_EST_H = {"s2": 6.5, "e2": 6.5, "h": 4.0}
+PILOT_EST_H = {"s2": 6.5, "e2": 6.5, "h": 4.0, "h2": 4.0}   # h2: h's life, the same price
 
 
 def pilot_name(seed: int, lr0: bool = False, pilot: str = "s2") -> str:
@@ -666,6 +669,8 @@ def pilot_name(seed: int, lr0: bool = False, pilot: str = "s2") -> str:
     P = PILOTS[pilot]
     if seed not in P["seeds"]:
         raise ValueError(f"A's {pilot} pilot runs seeds {P['seeds']} only; refused: {seed}")
+    if lr0 and P["twin"] is None:
+        raise ValueError(f"the {pilot} pilot has no lr-0 twin of its own (it reuses a read twin)")
     if lr0 and seed != P["twin"]:
         raise ValueError(f"the {pilot} pilot's lr-0 twin is seed {P['twin']} only")
     return f"a_pilot_{pilot}_s{seed}" + ("_lr0" if lr0 else "")
@@ -797,7 +802,8 @@ def main(argv) -> int:
         from experiments.gpu import build_job, result_json, submit
         # `--e2` (J54 (2), a_pilot_e2.md): the same life on the fixed eye -> OUT/a_pilot_e2_s<SEED>[_lr0].json
         seed, lr0 = int(argv[argv.index("--pilot") + 1]), "--lr0" in argv
-        pilot = "h" if "--h" in argv else ("e2" if "--e2" in argv else "s2")   # --h: J58 a_pilot_h.md
+        pilot = ("h2" if "--h2" in argv else "h" if "--h" in argv     # --h: J58 a_pilot_h.md; --h2: A-H2
+                 else ("e2" if "--e2" in argv else "s2"))
         name = pilot_name(seed, lr0, pilot)       # refuses a seed outside the prereg before any push
         fname = name + ".json"
         sub = submit(build_job(pilot_kernel_body(seed, lr0, pilot)), prefer="kaggle", est_hours=PILOT_EST_H[pilot],

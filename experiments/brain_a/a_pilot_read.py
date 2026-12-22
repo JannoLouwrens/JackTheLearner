@@ -69,7 +69,61 @@ PILOT_CFG = {
                      "A on bins16 s4101 (a_pilot_s2)": [8.0],
                      "A on namebits (a_pilot_e2, VOID) s4103/s4104/twin": [0.93, 1.49, 1.42]},
           "prereg": "docs/research/prereg/a_pilot_h.md (DRAFT until stamped)"},
+    # J60 (c) A-H2 — `a_pilot_h2.md` (DRAFT 12-22, built before any h2 life flew): the h pilot on seeds
+    # 4105/4106, nothing else moved. No twin of its own: the twin, 4103 and 4104 are taken from the h
+    # pilot's ONCE-read record (exact values; refused if it is missing or does not say what the text
+    # says). A seed eats late by ruling 182 against that twin; A eats on H iff >= 3 of the 4 seeds do.
+    "h2": {"lives": {"s4105": (4105, False), "s4106": (4106, False)},
+           "world": "e2h", "prior_read": Path("/data/jack-logs/brain_a/a_pilot_h/read/read.json"),
+           "prior_text": {"twin_s4103": 1.37, "s4103": 1.75, "s4104": 21.82}, "need": 3,
+           "read_dir": Path("/data/jack-logs/brain_a/a_pilot_h2/read"),
+           "beside": {"B on H (E2CM-H) s3101-3103": [9.54, 1.24, 10.92],
+                      "B blind (E2CM-Z) s3101-3103": [2.91, 1.21, 1.65]},
+           "prereg": "docs/research/prereg/a_pilot_h2.md (DRAFT until stamped)"},
 }
+
+
+def prior_h(C: dict) -> dict:
+    """The h pilot's once-read late meals a life (exact), checked against the numbers the h2 text names."""
+    f = C["prior_read"]
+    if not Path(f).exists():
+        raise ValueError(f"prior read {f} missing: h2 has no twin without it")
+    lives = json.loads(Path(f).read_text())["lives"]
+    out = {}
+    for k, want in C["prior_text"].items():
+        g = lives.get(k, {})
+        v = g.get("read", {}).get("late_meals_a_life") if g.get("state") == "home" else None
+        if v is None or round(v, 2) != want:
+            raise ValueError(f"prior read {k} = {v} != the text's {want}")
+        out[k] = v
+    return out
+
+
+_H2 = {"yes": "A eats on H at 300k ({n} of 4 seeds eat late, B's 2-of-3 rate or better) -> INBOX first "
+              "line; an A arm at 1M is worth pricing (the sitting)",
+       "coin": "A as reliable as a coin on H at 300k (2 of 4) — no arm",
+       "no": "A is not raced on H at 300k ({n} of 4 eat late)",
+       "short": "not answered — {miss} not readable (a_pilot_h2.md; not re-bought)"}
+
+
+def branches_h2(got: dict, C: dict) -> list:
+    """a_pilot_h2.md's rule. Each seed: ruling 182 against the h twin; count over 4103-4106."""
+    try:
+        pr = prior_h(C)
+    except ValueError as e:
+        return [f"{RULING}: REFUSED — {e}"]
+    tw = pr["twin_s4103"]
+    lab = {"s4103": seed_label(pr["s4103"], tw), "s4104": seed_label(pr["s4104"], tw)}
+    for k in C["lives"]:
+        g = got[k]
+        lab[k] = seed_label(g["read"]["late_meals_a_life"], tw) if g["state"] == "home" else "not readable"
+    each = ", ".join(f"{k} {v}" for k, v in lab.items())
+    miss = [k for k, v in lab.items() if v == "not readable"]
+    if miss:
+        return [f"{RULING}: " + _H2["short"].format(miss=miss) + f" ({each}; twin {tw:.2f})"]
+    n = sum(v == "eats late" for v in lab.values())
+    key = "yes" if n >= C["need"] else ("coin" if n == 2 else "no")
+    return [f"{RULING}: " + _H2[key].format(n=n) + f" ({each}; twin {tw:.2f})"]
 
 
 def _fname(seed: int, lr0: bool, pilot: str = "s2") -> str:
@@ -142,6 +196,8 @@ _SAYS = {
 def branches(got: dict, pilot: str = "s2") -> list:
     """Ruling 182's labels (set 20:56Z 12-05, before any pilot life was home). A reading, never a
     verdict: the frozen prereg's pilot decides nothing. pilot="e2": the same rule on 4103/4104/twin 4103."""
+    if "prior_read" in PILOT_CFG[pilot]:
+        return branches_h2(got, PILOT_CFG[pilot])
     C, say = PILOT_CFG[pilot], _SAYS[pilot]
     k1, k2, kt = C["first"], C["second"], C["twin"]
 
