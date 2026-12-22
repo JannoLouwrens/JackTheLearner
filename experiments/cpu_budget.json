@@ -3996,7 +3996,7 @@
         "detached:a_cpu_3105.log": 865.76,
         "detached:a_read_waiter.log": 57.02,
         "detached:advance.log": 6.02,
-        "detached:advance_wm.log": 2.12,
+        "detached:advance_wm.log": 2.62,
         "detached:chain_h1m_1.log": 772.62,
         "detached:chain_h1m_2.log": 763.3,
         "detached:chain_h1m_3.log": 761.23,
@@ -4012,10 +4012,10 @@
         "detached:smoke.log": 410.45,
         "detached:unbroken_run.log": 758.02,
         "detached:unbroken_run_learn.log": 924.09,
-        "detached:wait.log": 0.55,
+        "detached:wait.log": 1.35,
         "detached:waiter_a_h2_rest.log": 24.74
       },
-      "used_s": 14455.21
+      "used_s": 14456.51
     }
   },
   "last_child_s": {

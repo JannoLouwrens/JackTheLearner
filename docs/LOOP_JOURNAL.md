@@ -6591,3 +6591,12 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Not shown: this launcher's own first Kaggle kernel. The body compiles and passes its freeze check here only.
 - V6 gate at 55 of 65 cells, not read. J65: 5 chains alive. Laptop A2-off: seed 31 paused for tradelab.
 - Served: 4 (a published known answer with an arm that must fail, before his world judges the brain), 6 (free seats taken as they come).
+
+## 2026-12-22 20:52Z · JACK · J63: no world passes the second venue gate; its faults are mended in a draft
+- V6 gate read once by its waiter: V6 fails headroom (2 of 5 seeds), V6s fails only the scrambled-memory control (3 of 5), today's world fails as it must. M/R 2.2 and 3.0: true places pay on 5 of 5 at both sights.
+- Two faults of the gate, found after the read: it counts two of the room's three floor foods; and the scrambled control is a coin (a harmless one fails 21–37 %; more seeds do not help a vote, a sum does).
+- Control nobody had flown: S just stays where he ate. Reading written first; I predicted he would match memory. Wrong: S 1.97, R 2.19, M 6.07 meals per 1k (1.5 m, all meals). Places are needed, 5 of 5.
+- V7 gate drafted, built, each clause shown to fail alone; NOT frozen, since two changes could ease a pass. Asked.
+- My slip: I first read the laptop's old log tail as "A2-off not reproduced". It is stale; seed 31 is still training, frozen for tradelab. Nothing was recorded from it.
+- J65: 5 chains alive. Water maze: 0 of 15 cells, waiting for a seat.
+- Served: 4 (a control that could have sunk the result), 3 (the world is tested before a brain is raced in it), 5.
