@@ -239,3 +239,7 @@ Note: r3_waiter's read of the side line P7 (frozen r3_read UNPATCHED, once); run
 |---|---|---|---|---|
 | control | 0 | 0 | — | the yardstick |
 | published | 2 | 1 | P7 FAILS | yes |
+
+### r4 — REFUSED
+
+Not read: /home/opc/jackthelearner/experiments/forge/rounds/r4/spec.json is not committed and clean in git

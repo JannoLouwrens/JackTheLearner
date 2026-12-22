@@ -1,0 +1,192 @@
+{
+ "round": "r4",
+ "status": "DRAFT 2026-12-22 (JACK, J64; ruling 243). NOT frozen, nothing launches from it. Page: docs/research/prereg/forge_r4.md",
+ "question": "KEEP, on a base with headroom: at 500,000 decisions (B+K1 on file 0.449, floor twin 0.004), does a fixed temperature (P6), a bounded replay with a reservoir (K1-R) or the entropy boost on stall (EB) hold brain B's late-half eating strictly above B+K1, its never-trains twin and plain variation (C5)?",
+ "parent": {
+  "round": "r3",
+  "read": "experiments/forge/rounds/r3/reads.jsonl look 1",
+  "order": "ORDERS J64; ruling 243: P6 is not bought a rung L on r3's base"
+ },
+ "world": {
+  "arm": "J32's B20-bins16 world exactly: bins16 eye, paint 'kind', eye_frame body, motor_frame body, native_substep, terminal_obs 'dying' (ruling 138/171); NOT the relocated race world, no eye_blackout, NO handed sense",
+  "handed_sense": null,
+  "open_line_2": "ANSWERED: the round runs on his own eye with no handed sense, so ruling 138's handed-food-at-death option is not needed and is not built; a later spec that hands any sense builds it first.",
+  "venue": "Kaggle CPU kernels, mujoco 3.17.0 (ruling 76), 3 cells a kernel as J32 (J32's 1M shape is the price's source); no learner run on the box"
+ },
+ "base": "B+K1",
+ "baseline": "B+K1",
+ "candidates": [
+  {
+   "id": "P6",
+   "source": "published",
+   "prior": "r3 rung M 0.833 vs B+K1 0.809 (climbed on a base at its ceiling); FORGE_POOL P6 (as the fixed-α twin under ruling 171); §5 open item 3",
+   "twin": "B+K1-lr0",
+   "change": "fixed ent_coef 0.1 in place of 'auto', resets as K1 (alpha only)",
+   "settings": {
+    "ent_coef": 0.1
+   },
+   "authors_vs_ours": {
+    "authors": "SAC v1 (Haarnoja 2018, 1801.01290) fixed temperature via reward scale per task; SAC v2 (1812.05905) learns it toward target entropy -dim(A); every 2024-26 off-policy learner learns it (§5)",
+    "ours": "fixed ent_coef 0.1 (gSDE, §19's value; r1L's K1 0.92 ran it), K1 resets as base, alpha only; the base learns it ('auto', ruling 171)",
+    "necessary_and_missing": "the record does not support a fixed 0.1 off-world (§5 table 'unsupported off-world'); P6 asks whether OUR world prefers it, nothing more"
+   }
+  },
+  {
+   "id": "K1-R",
+   "source": "published",
+   "prior": "FORGE_POOL K1-R; PUBLISHED_PRIORS §10 (CLEAR 1811.11682; Isele & Cosgun 2018); k1b: r 1.04 / 0.91 / 0.50 of whole-life K1 at 1M",
+   "twin": "B+K1-lr0",
+   "change": "replay = 100k FIFO + 200k Algorithm-R reservoir, batches 50/50, in place of the whole life",
+   "settings": {
+    "buffer_size": 100000,
+    "replay_buffer": "fifo_reservoir",
+    "reservoir_size": 200000
+   },
+   "authors_vs_ours": {
+    "authors": "CLEAR: IMPALA, reservoir replay mixed 50/50 with new data; half-size buffers matched; no resets",
+    "ours": "sbx SAC with K1's full wipes; 100k + 200k; 50/50 per batch",
+    "necessary_and_missing": "never published with SAC + full resets; asks whether the memory a person's machine can hold COSTS him, so its expected place is at or below the base"
+   }
+  },
+  {
+   "id": "EB",
+   "source": "published",
+   "prior": "Farrahi & Mahmood 2025 (2512.06252), alpha-toggle, sec. 4 + App. A.2, A.3.4 (read from the PDF 12-22); PUBLISHED_PRIORS §5, §20",
+   "twin": "B+K1-lr0",
+   "change": "when the mean reward of the last whole 100-decision period is <= the one before, the actor uses a constant temperature 0.02 and the learned one is paused; otherwise the learned one, as the base; actor loss scaled as the authors do",
+   "settings": {
+    "alpha_tilde": 0.02,
+    "period": 100,
+    "q_scale": "eta <- 0.99 eta + 0.01 max(P95 - P5 of min-Q over the batch, 1), eta0 = 1",
+    "entropy_scale": "1/|A|"
+   },
+   "authors_vs_ours": {
+    "authors": "continuing SAC, 2x256 ReLU, LayerNorm variant (alpha-toggle-LN 0.02 worked on all their main tasks), batch 256, tau 0.005, gamma 0.99, buffer 1e6, actor lr 3e-4, critic lr 1e-4, temperature lr 1e-4 (App. A.2; the toggle's text says 1e-3), target entropy -|A|; no terminations, no wipes",
+    "ours": "2x256 with LayerNorm, lr 3e-4 everywhere, gamma 0.995, gSDE, deaths real, K1 wipes every 50k, 32 updates every 32 decisions (so the toggle is read once a round, not once a step)",
+    "necessary_and_missing": "NOT BUILT. Needs an sbx SAC subclass and its known-answer row FIRST (PLAN step 3): their continuing Reacher, 1M, 10 runs, plain fails in most, the toggle recovers it. The paper's failure is a robot left where it stopped; ours is reborn at death, and the base already wipes, so the record gives no size for the gain here"
+   }
+  },
+  {
+   "id": "C5",
+   "source": "control",
+   "prior": "FORGE_POOL C5; FORGE.md 'The machine' 5; Gideoni 2026",
+   "twin": "B+K1-lr0",
+   "change": "plain variation near B+K1, C1's box drawn by random.Random('forge-control-5') in r1.control_draw's order; resets as K1",
+   "settings": {
+    "lr": 0.000426691,
+    "batch_size": 256,
+    "tau": 0.00367271,
+    "learning_starts": 2500
+   },
+   "authors_vs_ours": {
+    "authors": "plain variation, no author (FORGE 'The machine' 5; Gideoni 2026)",
+    "ours": "C1's box drawn by random.Random('forge-control-5'), unchanged from r2",
+    "necessary_and_missing": "n/a"
+   }
+  }
+ ],
+ "twins": [
+  "B+K1-lr0"
+ ],
+ "outcome": {
+  "metric": "sustained_rate",
+  "requires_eating": true,
+  "late_frac": 0.5,
+  "metric_sha256": "ff3b46358c5b4b738f55cc665fd866a0ece9df780a640623a1b98e238bccc953",
+  "definition": "r3's judge metric unchanged: share of the run's LATE-half lives (ending after 250k of 500k) sustained by the harness mark; experiments/forge/metric.py",
+  "tiebreak": "late meals per life over the same late lives",
+  "crash": "a crashed, NaN or cut run scores 0 and counts against its arm"
+ },
+ "base_settings": {
+  "learner": "pilot_b.run_b (sbx SAC, J17 K-row128 settings, gamma make_b default, lr 3e-4, trace on)",
+  "ent_coef": "auto (ruling 171)",
+  "terminal_obs": "dying (ruling 171)",
+  "param_resets": [
+   50000,
+   100000,
+   150000,
+   200000,
+   250000,
+   300000,
+   350000,
+   400000,
+   450000
+  ],
+  "reset_note": "K1 at 500k: 9 full wipes, 50k..450k; replay and temperature kept"
+ },
+ "twin_settings": {
+  "B+K1-lr0": {
+   "lr": 0.0,
+   "seeds_S": [
+    1471,
+    1472,
+    1473,
+    1474,
+    1475,
+    1476,
+    1477,
+    1478,
+    1479,
+    1480
+   ],
+   "note": "never trains; on EVERY seed"
+  }
+ },
+ "rungs": {
+  "S": {
+   "decisions": 500000,
+   "seeds": [
+    1471,
+    1472,
+    1473,
+    1474,
+    1475,
+    1476,
+    1477,
+    1478,
+    1479,
+    1480
+   ],
+   "arms": [
+    "B+K1",
+    "P6",
+    "K1-R",
+    "EB",
+    "C5"
+   ],
+   "twin": {
+    "B+K1-lr0": [
+     1471,
+     1472,
+     1473,
+     1474,
+     1475,
+     1476,
+     1477,
+     1478,
+     1479,
+     1480
+    ]
+   },
+   "cells": 60,
+   "seed_note": "1471-1480 never lived in this repo (grep 12-22)"
+  }
+ },
+ "ruler": {
+  "rule": "if B+K1's mean on these seeds is < 0.225 (half of the 0.449 on file) the round is NOT JUDGED",
+  "measured": "experiments/forge/r4_base.py on r3's ten 1M B+K1 records cut at 500k: mean 0.449, sd 0.137, range 0.16-0.62; twin 0.004, max 0.01"
+ },
+ "judge": {
+  "rule": "climb() at rung S, unchanged and locked before the first raw file is opened; read ONCE",
+  "beside": [
+   "paired gap to B+K1 per seed with its 95 % interval, deciding nothing",
+   "late meals a life"
+  ]
+ },
+ "budget": {
+  "kernel_hours": 170,
+  "core_hours": 680,
+  "units_S": 20,
+  "derivation": "60 cells / 3 a unit = 20 units; r3's sixteen 3-cell 1M units took 12.4-16.3 kernel-h (mean 14.4), so 6.2-8.2 at half the length: 144 expected, 163 at the slowest"
+ }
+}
