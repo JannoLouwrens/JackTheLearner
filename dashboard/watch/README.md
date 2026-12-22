@@ -8,5 +8,11 @@ Owner, 2026-12-22: a window to watch him learn live, for any future training; it
 
 **For a run to appear:** `~/jack/runs/ORDER/RUN/logs_NAME/…/config.yaml` with `ckpt_STEP.ckpt` files of at most 60 MB
 (no replay inside), the first one early (say 2,000 decisions), and `~/jack/runs/ORDER/RUN/NAME.log` for the curve.
-Works today for the Dreamer learner (sheeprl `dreamer_v3_5`), tested on cartpole only. His own world is coded for but NOT yet
-tested. Brain B (SAC) and the walkers (PPO) need their own loader in `player.py`.
+**ABOUT.json** beside the log explains the run to the owner in plain words: `title`, `why`, `how`, `pass`, `next` (one or two sentences each).
+Every laptop run gets one.
+
+Works for the Dreamer learner (sheeprl `dreamer_v3_5`): tested on cartpole (a trained brain, live) and in his own world E2CM-H
+(untrained brain only). His world runs on its own env `~/jack/envs/watch-world` (mujoco 3.17.0) and its own code copy
+`~/jack/watch/repo`; pull that copy when the world changes, or a new brain may not load. NOT carried over: MouthEye's learned
+name tables are not in the checkpoint, so a brain trained on eye H would be shown with an empty table and may look worse than it
+is; save the tables beside the checkpoint and load them in `player.py`. Brain B (SAC) and the walkers (PPO) need their own loader.

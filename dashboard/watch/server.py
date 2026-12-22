@@ -53,7 +53,7 @@ def scan():
             try: about = {k: str(v)[:600] for k, v in json.loads(f.read_text()).items()}; break
             except Exception: pass
         out[rid] = dict(about=about, id=rid, env=g("id"), total=int(float(g("total_steps") or 0)), steps=[0] + have, curve=curve, band=band, twin=twin, upd=upd)
-    for x in sorted(out.values(), key=lambda x: -x["upd"])[RUNS_KEPT:]:
+    for x in sorted((x for x in out.values() if not x["id"].startswith("TEST-")), key=lambda x: -x["upd"])[RUNS_KEPT:]:
         shutil.rmtree(SNAPS / x["id"], ignore_errors=True); out.pop(x["id"])
     with L: runs.clear(); runs.update(out)
 def sh(*a): return subprocess.run(a, capture_output=True, text=True, timeout=8).stdout.strip()
