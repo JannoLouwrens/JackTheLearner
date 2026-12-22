@@ -1,11 +1,13 @@
-# The owner's usage stop (95 %, owner 2026-11-11; was 90 % from 2026-08-09).
+# The owner's usage stop: 80 % since 2026-12-22 (owner: "just make Jack stop when usage is at
+# 80% ... we want to give Trade Lab a lot"). Was 95 % from 2026-11-11, 90 % from 2026-08-09.
+# Read live from the CLI before every session, so an owner's reset is seen at the next slot.
 # Rules, each paid for once — the history is in git log of this file and in
 # docs/DECISIONS_RESOLVED.md:
 #  - UNKNOWN IS NOT ZERO: an unreadable meter aborts, override or not.
 #  - An owner resume (.usage-resumed: ceiling + expiry) is the only thing that
 #    lifts a KNOWN ceiling, and it expires at the weekly reset.
 #  - One retry separates a blink from an outage (2 failures in ~500 reads, Aug).
-#  - A read at or past 90 is confirmed by a second read; a disagreeing confirm
+#  - A read at or past the stop is confirmed by a second read; a disagreeing confirm
 #    is a blink, acted on fresh and witnessed by a "blink" ledger row (154th B3).
 #    This does NOT fix a persistent false reading (10-19/20) — that is
 #    usage_attribution.py's METER-NON-MONOTONE to report.
@@ -17,11 +19,11 @@ _usage_pct() {
     p=$(/data/venvs/jackthelearner/bin/python "$REPO/scripts/claude_usage.py" --pct 2>/dev/null);;
   esac
   case "$p" in ''|*[!0-9]*) :;; *)
-    if [ "$p" -ge 90 ]; then
+    if [ "$p" -ge "${USAGE_STOP:-80}" ]; then
       sleep "${JACK_USAGE_RETRY_SLEEP:-5}"
       p2=$(/data/venvs/jackthelearner/bin/python "$REPO/scripts/claude_usage.py" --pct 2>/dev/null)
       case "$p2" in ''|*[!0-9]*) :;; *)
-        [ "$p2" -lt 90 ] && usage_ledger "$organ" blink
+        [ "$p2" -lt "${USAGE_STOP:-80}" ] && usage_ledger "$organ" blink
         p="$p2";;
       esac
     fi;;
@@ -35,7 +37,7 @@ _usage_pct() {
 # "go to claude 95% then stop only then" — JACK_PACE=on restores it. It never
 # lifts the stop, fails OPEN on an unreadable week position, and an owner
 # resume suspends it.
-USAGE_STOP=${JACK_USAGE_STOP:-95}
+USAGE_STOP=${JACK_USAGE_STOP:-80}
 PACE_FLOOR=${JACK_PACE_FLOOR:-25}
 PACE_CAP=$USAGE_STOP
 
@@ -94,7 +96,7 @@ usage_gate() {
     usage_ledger "$organ" refused none
     "$say_fn" "ABORT: usage unreadable — refusing to run$(_meter_said)"
     return 1;; esac
-  if [ "$pct" -lt "${USAGE_STOP:-95}" ]; then return 0; fi
+  if [ "$pct" -lt "${USAGE_STOP:-80}" ]; then return 0; fi
 
   local f="$REPO/.usage-resumed"
   if [ -f "$f" ]; then
@@ -103,7 +105,7 @@ usage_gate() {
     now=$(date +%s)
     if [ -n "$override_until" ] && [ "$now" -ge "$override_until" ]; then
       usage_ledger "$organ" refused none
-      "$say_fn" "owner resume EXPIRED at $(date -d @"$override_until" -Iseconds) — back to the ${USAGE_STOP:-95}% stop at ${pct}%$(_meter_said)"
+      "$say_fn" "owner resume EXPIRED at $(date -d @"$override_until" -Iseconds) — back to the ${USAGE_STOP:-80}% stop at ${pct}%$(_meter_said)"
       rm -f "$f"
       return 1
     fi
