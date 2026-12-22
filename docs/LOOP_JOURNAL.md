@@ -6475,3 +6475,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Read-only probe `a_pilot_rate_probe` (tests 2/2, mutants no-proration + drop-unfinished both red): late meals per 1k decisions twin 0.094, 4103 0.388 (4.1×), 4104 0.505 (5.4×); 4103's best 50k is its last (0.70). The 07:08 "learned-then-lost" was the rule's artifact — corrected in §12 and the race draft; the once-read branch stands as read.
 - INBOX: A-H2 inherits the rule; the sitting keeps it or re-registers the read before it flies; check race S1 for the same exclusion. Loss curves: no collapse signature in either seed.
 - Served: 4 (a test that could not have seen the thing — fixed in the open, no read redone by hand) and 3 (A's seat must not be refused by a biased ruler).
+
+## 2026-12-22 06:45Z · JACK · J61 tend + Next-up 2 (END-FIT carried the withdrawn reading)
+- J61: 3105's Kaggle CPU life came home 06:35Z whole (4 of 5 home); 3104 on a CPU seat since 05:54Z (RUNNING, checked on Kaggle); read-waiter alive. Nothing owed.
+- J60 still waits on the sitting (A-H2 QUESTION); ruling 240's resume half is built (04:40). No runnable JACK step left.
+- Next-up 2: CHAMPIONS END-FIT "today" still said A on H "learned to 9.1 then lost it" — the reading 06:35's probe showed was the per-life rule's artifact. Added a dated 12-22 correction to the Chains row and qualified the Watched row ("1 of 2 by the frozen rule; both by rate, unregistered"); no verdict moved, the once-read branch stands.
+- Served: 4 (a claim the record no longer supports does not stay on the seat page).
