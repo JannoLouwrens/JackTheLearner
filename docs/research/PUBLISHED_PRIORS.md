@@ -1522,10 +1522,10 @@ Long form: `/data/jack-research/j53_trunk_1215/` (`A_trunk.md`, `B_noise.md`, `C
 
 Long form: `/data/jack-research/sec36_venue/{A,B,C}/notes.md` (theory; learners; planning), toy model `toy/toy.py`, `toy/dials.txt`. [E] read off a figure by eye, [F] taken from figure vector data, [T] text or table, (inf) ours.
 
-**Question.** No world passed J63's gate. Which dial opens it, and would a pass mean a learner can win there?
+**Question.** Which dial opens J63's gate, and would a pass mean a learner can win there?
 
 **Already known**
-- **Told where and when beats naive search 3.7–6×, but beats a forager with eyes or half the map only ≈ 1.3–1.4×.** Robira 2021 [T] ([PMC8456140](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8456140/)): places alone 1.4–1.9× naive, ripeness a further ≈ 3×. Bracis 2015 ([PMC4542208](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4542208/)): memory 0.43, reactive 0.27, random 0.18; recomputed from their files, median 1.28–1.44× reactive, ≥ 1.5× in 42 % of 360 worlds.
+- **Told where and when beats naive search 3.7–6×, but beats a forager with eyes or half the map only ≈ 1.3–1.4×.** Robira 2021 [T] ([PMC8456140](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8456140/)): places alone 1.4–1.9× naive, ripeness a further ≈ 3×. Bracis 2015 ([PMC4542208](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4542208/)): memory 0.43, reactive 0.27, random 0.18; recomputed from their files, median 1.28–1.44× reactive.
 - **Few sites = supply-limited.** Janson 2019 ([fevo.2019.00125](https://www.frontiersin.org/articles/10.3389/fevo.2019.00125)): timing adds 1.15× at 8 sites, 1.54× at 32.
 - **Closest learner result, Morris water maze** (Yang & Nguyen 2021, [2110.12628](https://arxiv.org/abs/2110.12628), 5 seeds) [E]: recurrent SAC / plain SAC 55 / 26 at 100k steps, 87 / 30 at 500k; told 106. Goal invisible, fixed, revisited many times; x, y GIVEN.
 - **A clock can pass for memory** ([2610.33816](https://arxiv.org/abs/2610.33816)) [T]: LSTM 95.0, none 65.1, none + clock 91.7.
@@ -1536,7 +1536,7 @@ Long form: `/data/jack-research/sec36_venue/{A,B,C}/notes.md` (theory; learners;
 
 **Our own records beside this (inf)**
 - **P is not a planner.** It walks to the nearest ready food it is told of (`e1_planner_ceiling.py:41`): it is already the scout's "N". P/R measures finding, so passing (a) says nothing about brain A's imagination.
-- Time to find a ready food, V1: P ≈ 24 s, R ≈ 116 s, W ≈ 410 s, each on top of 50 s of regrowth. That shared wait is what squeezes the ratios; **slower regrowth (V2) works against the gate.**
+- Time to find a ready food, V1: P ≈ 24 s, R ≈ 116 s, W ≈ 410 s, each on top of 50 s of regrowth. That shared wait squeezes the ratios; **slower regrowth (V2) works against the gate.**
 - Blind finding time = area / (2 × reach × speed). **Spacing foods inside the same room does not enter it.** Toy, fitted on P and W only: reactive at 2.5 / 1.5 / 1.0 m = 3.03 / 2.04 / 1.57 (measured 2.40 / 2.18 / 1.33); it fails at 8 m (6.35 against 3.18), so trust it for short sight only.
 
 | toy world | P/R | M/R | R/W | P/W |
@@ -1551,7 +1551,6 @@ A second fit (part A) is more cautious: P/W 8.4 at 14.7 m, 10.4 at 17 m. M here 
 **Candidates**
 1. **V6: a bigger room (≈ 18 m), sight 2.5 m, food that stays put, regrowth ≤ 50 s.** Strength: the dial that opens (a), (b), (c) together with room to spare; both fits agree on the direction. Weakness: first meals get rarer for a learner (blind rate halves). Needs a `jack_env` option for `arena_size` (`playground.py:127`) and re-checked spawn grid (`w0.py:113`, 25 points an axis).
 2. **V6 + one rich, slow food.** The supported way to pay for PLANNING (1.26–1.43× at 5× worth, inf); needs a worth ruler, not a meal count. No world-model learner has been run on such a world.
-3. **Water maze as the learner's check** (below).
 
 **Ours beside theirs**
 | Setting | Published | Ours | Cost |
@@ -1561,7 +1560,7 @@ A second fit (part A) is more cautious: P/W 8.4 at 14.7 m, 10.4 at 17 m. M here 
 | Goal | invisible until touched, fixed | seen at 2.5–8 m, shoved | looking replaces remembering |
 | Controls | clock; state erased each step | scrambled places | add both |
 
-**Known-answer check.** Water maze, 2-D point, B and B-mem: expect ≈ 26 / 55 at 100k, 30 / 87 at 500k. Theirs: 2.6 h / 13.5 h on an RTX 2080 at 500k; our CPU time is unmeasured, so a timing cell first, and stop at 200k (30 / 79). A miss means the learner is at fault, not his world.
+**Known-answer check.** Water maze, 2-D point, B and B-mem; expect ≈ 26 / 55 at 100k, 30 / 87 at 500k. Theirs: 2.6 h / 13.5 h on an RTX 2080 at 500k; our CPU time is unmeasured, so a timing cell first, and stop at 200k (30 / 79). A miss blames the learner, not his world.
 
 **What the record does NOT answer**
 - E1. Smoke V6: P, R, W × 2 seeds × 20k decisions, ≈ 0.2 kernel-h after the build. Predict P/W 8–11, P/R ≥ 3, R/W ≥ 2. P/W < 7 kills it. Then the gate, 25 cells ≈ 1.3.
