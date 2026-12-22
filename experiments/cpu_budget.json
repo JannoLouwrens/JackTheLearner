@@ -3978,13 +3978,13 @@
         "W.1": 21.1,
         "W0.PL": 91.12,
         "detached:a_chain.log": 775.06,
-        "detached:a_cpu_3104.log": 39.66,
-        "detached:a_cpu_3105.log": 402.61,
-        "detached:a_read_waiter.log": 19.51,
+        "detached:a_cpu_3104.log": 77.7,
+        "detached:a_cpu_3105.log": 865.76,
+        "detached:a_read_waiter.log": 21.57,
         "detached:unbroken_run.log": 758.02,
         "detached:unbroken_run_learn.log": 924.09
       },
-      "used_s": 4178.71
+      "used_s": 4681.96
     }
   },
   "last_child_s": {
