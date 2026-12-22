@@ -6424,3 +6424,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Measured: fake world cut at 250 of 400 logs exactly the unbroken run's 4 lives, meals 40 == 40; mutant without the logger restore reads 45 (red). Real 2-worker E2CM-H routing OK. 5/5 in both venvs, neighbours 6/6, 3/3, 6/6.
 - Next: one real sheeprl cut==unbroken run (the three halves joined end to end).
 - Served: 1 (one continuous life, counted as one) and 4 (a mutant that must fail, and fails).
+
+## 2026-12-22 03:40Z · JACK · J60 (c) — first real sheeprl cut==unbroken run: brain and world continue exactly; two bookkeeping columns do not
+- `unbroken_run_probe` (box CPU, ~4 min): unbroken 480 decisions vs. resume of its 400 checkpoint under `JACK_UNBROKEN=1`, vs. plain sheeprl resume as control.
+- Flagged resume == unbroken on obs, rewards, is_first, actions, h, z for all 4 envs × 80 post-cut steps; control differs on all of them from the first post-cut row. Verdict FAIL, honestly: `truncated`=1 on the last pre-cut row (sheeprl's save, a false episode end in his replay) and `stepid` garbage after the cut.
+- First try was refused by the LifeLog clock guard built this slot: a resumed run keeps the SAVED config, so its life log is the first segment's dir. Guard caught it; probe fixed.
+- Next: clear the cut-row truncation and find the stepid source under the flag; re-run → PASS.
+- Served: 1 (one continuous life — now shown in the real runner, not only in parts) and 4 (a control that must fail, and fails; a FAIL recorded as FAIL).
