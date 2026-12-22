@@ -22,7 +22,8 @@ fi
 cd $R; git fetch -q; git checkout -q --detach "$PIN"
 [ "$(git rev-parse HEAD)" = "$PIN" ] && [ -z "$(git status --porcelain)" ] || { echo "not clean at $PIN"; exit 2; }
 export JACK_NATIVE_DIR=$E/native PATH=$E/bin:$PATH OMP_NUM_THREADS=1 PYTHONPATH=$R
-if [ "$CMD" != gate ]; then python tests/test_venue_v6.py; python tests/test_venue_own.py; fi
+if [ "$CMD" != gate ]; then python tests/test_venue_v6.py; fi
+if [ "$CMD" != gate ] && [ "$CMD" != sitter ]; then python tests/test_venue_own.py; fi   # the sitter uses none of it
 [ "$CMD" != test ] || exit 0
 if [ "$CMD" = sitter ]; then
   python tests/test_venue_sitter.py; S=$HOME/jack/runs/J63/sitter; mkdir -p $S; echo "$PIN" > $S/PIN
