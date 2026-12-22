@@ -6380,3 +6380,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Checked on Kaggle: 3102 (T4) and 3105 (CPU) RUNNING; chain/waiter PIDs alive; reader `--check` sees 3101 home only and refuses — correct.
 - One risk measured and dismissed: 3104's CPU seat will run under a waiter admission (kill past max(300 CPU-s, 0.10 core × age)); the CPU route burns ≈ 58 CPU-s/h, so it is not killed mid-life.
 - Landed the cpu_budget meter receipt. Served: 4 (the five-seed row stays whole). Slot was mostly idle — finding for the Director: with J60 and P6's rung both waiting on the sitting, the JACK lane has no work until 12-22's sitting and Kaggle CPU seats sit 0/5.
+
+## 2026-12-22 01:12Z · JACK · J61 — E4's one read now fires by itself when the last seed lands
+- J57/J58/J52 done, J60 waits on the sitting; J61 the only order with motion. Checked on Kaggle: 3102 (T4) and 3105 (CPU) RUNNING; 3104's CPU waiter alive.
+- The last step still needed a worker at ≈ 12-22 15Z, and the usage stop has already left the box agent-less for 4 days. Built `experiments/e4_read_waiter.py` (`649986be`): runs the frozen reader unpatched, once, only when all five are home and whole and the reader is clean and unmoved since armed; scores never printed before. Tests 7/7, no-load and no-once-guard mutants red.
+- Armed PID 2826815 from main, poll 10 min, gives up 12-29 06Z.
+- Served: 4 (the five-seed rule is read by its frozen code, once, the moment it can be) and 5 (the loop no longer stalls on a missing worker). Same finding as 00:40: until the 12-22 sitting the JACK lane has nothing else to advance.
