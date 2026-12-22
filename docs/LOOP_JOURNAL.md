@@ -6450,3 +6450,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Next-up 1 already done (§12(c), b979083d). Next-up 2 was behind one read: forge round 3 (00:35) was in no END-FIT clause.
 - Wrote row 2's 12-22 clause: P6 (fixed α 0.1 under K1) 0.833 vs B+K1 0.809, +0.02 near the 1M ceiling; P2 0.792 no; P7 (decay, no wipes) 0.005 below the twin → nothing yet replaces the wipes; K1 keeps the seat, no verdict moved. `run champions` rc 0.
 - Served: 3 (a seat holds only until something beats it — the race result is now where END-FIT is judged) and 7 (row 2 is the "still learning" end). Small work: no runnable JACK step was open.
+
+## 2026-12-22 05:30Z · JACK · J61 tend (no runnable JACK step)
+- J57/J58/J52 DONE; J60 built-and-shown, waits on the 12-22 sitting; Next-up 1 and 2 already done (END-FIT rows 2 and 5 current to 12-22/12-21 reads).
+- J61: 3103 T4 + 3105 CPU RUNNING on Kaggle (checked there 05:28Z); all four local PIDs alive, read-waiter polling.
+- Re-derived the 3104 hand-off from the code rather than the 00:25 prediction: leftover = [3105] today (14.70 ≤ 15); after 3103 bills ≈3.95 h, 3104 becomes leftover (15.70) exactly when the T4 chain stops — no double run, no stranded seed.
+- Served: 4 (the five-seed read arrives whole, by the frozen rule) — tending only; small slot honestly spent.
