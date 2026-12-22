@@ -116,3 +116,14 @@ Folded 2026-11-12 23:40 (was 20 KB): full text of every entry is in git
   not say:** the EARLY gain is not learning: N, which never learns what paid, reaches the 5th meal as soon (median
   1,040). Trying everything buys the start, the payoff buys the second half. A count and a reflex, not yet a learned
   part of him. Philosophy 1, 3, 4.
+- 12-23 · **Two-sided ledger — a look's worth is what it paid minus what it cost him** (Taste, VACANT / the want under
+  the fast path; `lab_two_sided.py`). **Bet:** mouthing's V, with felt integrity loss charged in the same currency (.08 of
+  a need = one meal), shared among the bitter meals of the last 500 decisions; V ≤ 0 is not chased. No grudge, onset
+  or threshold. New reason over the dead Garcia eye: untried looks leave him something to chase; bar set above TOLD's
+  accidental poison. **Kill:** the same losses moved in time (BP) protect him as well, or he starves. **Prior:** one
+  need-based reward learns food from poison when harm is IMMEDIATE (arXiv 1606.05767; Yoshida, JAGI 2017; summaries only); a
+  sea slug weighs hunger, taste and pain in one sum (Gillette 2000, PNAS 97:3585); a 30 s delay in an agent: none
+  found (PRIORS §32). **Rule (frozen before judge seeds 7401–7408; dev 7301–7303):** excess = toxic meals − TOLD's, summed;
+  ALIVE iff B ≤ .2 × M's AND B < half of M on ≥ 6/8; BP ≥ .5 × M's; B's safe meals ≥ .8 × TOLD's. VOID if M's
+  excess < 5 a seed. G, BN read only. **Dev:** toxic M 28/14/22, B 5/4/3, BP 36/3/14 (7302: the placebo hit the poison
+  look by luck, so it is gated by sum), TOLD 3/–/4; safe M 50/62/46, B 64/49/54, TOLD 66/–/46.

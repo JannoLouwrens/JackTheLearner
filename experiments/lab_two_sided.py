@@ -40,7 +40,7 @@ from experiments.lab_mouthing import BACK, E0, M0, NEAR, edible_codes, nearest
 OUT = os.environ.get("LAB_OUT", "/data/jack-logs/lab/two_sided")
 ge.OUT = OUT                                     # G's cells beside ours
 ARMS = ("M", "B", "BP", "BN", "TOLD")
-JUDGE = (7401, 7402, 7403, 7404, 7405)
+JUDGE = tuple(range(7401, 7409))
 NU = 0.08                                        # drives.NU_FLOORFOOD: one meal, in fractions of a need
 
 
@@ -137,8 +137,9 @@ def verdict(tox: dict, safe: dict) -> dict:
     ex = {a: [t - f for t, f in zip(tox[a], tox["TOLD"])] for a in tox}       # poison beyond the accidental
     k = range(len(tox["M"]))
     cut = lambda a: sum(ex[a]) <= 0.2 * sum(ex["M"])
-    A = cut("B") and sum(tox["B"][i] < 0.5 * tox["M"][i] for i in k) >= 4
-    P = not cut("BP") and sum(tox["BP"][i] >= 2 * tox["B"][i] for i in k) >= 4
+    A = cut("B") and sum(tox["B"][i] < 0.5 * tox["M"][i] for i in k) >= 0.75 * len(k)
+    # By sum, no vote: a placebo charge lands on the poison look about one time in three, so one seed is a coin
+    P = sum(ex["BP"]) >= 0.5 * sum(ex["M"])
     S = sum(safe["B"]) >= 0.8 * sum(safe["TOLD"])
     venue = sum(ex["M"]) >= 5 * len(tox["M"])                                 # the holder must eat poison
     return {"excess": ex, "venue": venue, "A_poison_cut": A, "P_placebo_fails": P, "S_still_eats": S,
