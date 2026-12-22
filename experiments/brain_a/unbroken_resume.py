@@ -17,7 +17,8 @@ exactly what the pinned one does (the inserted code is two skipped `if`s).
   restore site after the reset and init_states: obs = restore(state["jack_unbroken"], player, step_data, envs)
 
 What `restore` puts back: h, z, previous action (player), step_data (so `is_first` is the saved 0, not 1),
-obs, torch (cpu + cuda) / numpy / python RNG. The WORLD half is `env_snapshot_probe.snapshot/restore`;
+obs, torch (cpu + cuda) / numpy / python RNG, and (when the run logs lives) each worker's LifeLog state
+(`jack_life_state`: the life in flight's start, meals, seed), so the cut life is logged once, whole. The WORLD half is `env_snapshot_probe.snapshot/restore`;
 joined 12-22 through the `_WorldSnap` layer (`envs.get_attr` / `set_attr("jack_world_state", [...])`,
 one blob per worker); `restore` still refuses a snapshot without the world unless the caller says
 `world_required=False` (tests only). Nothing in a run uses this until a sitting orders an unbroken life.
@@ -37,6 +38,7 @@ MODULE = "sheeprl.algos.dreamer_v3_5.dreamer_v3_5"
 ENV_FLAG = "JACK_UNBROKEN"
 KEY = "jack_unbroken"
 WORLD_ATTR = "jack_world_state"
+LIFE_ATTR = "jack_life_state"          # in_world's LifeLog (only when the run logs lives)
 
 ANCHOR_INIT = ('    step_data["is_first"] = np.ones_like(step_data["terminated"])\n'
                '    player.init_states()\n')
@@ -125,14 +127,23 @@ def _set_rng(r: dict) -> None:
         torch.cuda.set_rng_state_all(r["cuda"])
 
 
-def _world(envs):
-    """Per-env world blobs via the `_WorldSnap` layer `in_world.make` inserts under JACK_UNBROKEN=1."""
+def _attr(envs, name):
     if envs is None or not hasattr(envs, "get_attr"):
         return None
     try:
-        return list(envs.get_attr(WORLD_ATTR))
+        return list(envs.get_attr(name))
     except AttributeError:
         return None
+
+
+def _world(envs):
+    """Per-env world blobs via the `_WorldSnap` layer `in_world.make` inserts under JACK_UNBROKEN=1."""
+    return _attr(envs, WORLD_ATTR)
+
+
+def _life(envs):
+    """Per-env LifeLog state (start, meals, seed of the life in flight); None when no life_log."""
+    return _attr(envs, LIFE_ATTR)
 
 
 def capture(player, step_data: dict, obs, envs=None) -> dict:
@@ -146,6 +157,7 @@ def capture(player, step_data: dict, obs, envs=None) -> dict:
         "obs": copy.deepcopy(obs),
         "rng": _rng(),
         "world": _world(envs),
+        "life": _life(envs),
     }
 
 
@@ -160,6 +172,10 @@ def restore(snap: dict, player, step_data: dict, envs=None, world_required: bool
         if len(snap["world"]) != envs.num_envs:
             raise RuntimeError(f"unbroken_resume: {len(snap['world'])} saved worlds for {envs.num_envs} envs")
         envs.set_attr(WORLD_ATTR, list(snap["world"]))
+    if snap.get("life") is not None:          # after the world: the logger sits above it
+        if len(snap["life"]) != envs.num_envs:
+            raise RuntimeError(f"unbroken_resume: {len(snap['life'])} saved life logs for {envs.num_envs} envs")
+        envs.set_attr(LIFE_ATTR, list(snap["life"]))
     dev = player.recurrent_state.device
     for attr, key in (("recurrent_state", "h"), ("stochastic_state", "z"), ("actions", "prev_action")):
         cur = getattr(player, attr)

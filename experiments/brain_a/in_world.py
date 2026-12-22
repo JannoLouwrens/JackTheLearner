@@ -186,6 +186,10 @@ def _life_log_cls():
             # 2-segment life's segment-2 lives would read as EARLY (read_lives' window). The launcher
             # writes the checkpoint's env-local step here before the resumed run (write_resume_offset).
             self._segment = 0
+            # J60 (c), 12-22: under JACK_UNBROKEN=1 a life still running at close() is a CUT, not an
+            # end: written with cause "cut", carried across in `jack_life_state` (start, meals, seed),
+            # and recorded whole when it ends in the resumed segment; read_lives drops the cut prefix.
+            self._unbroken = _os.environ.get("JACK_UNBROKEN", "") == "1"
             off = _os.path.join(path, RESUME_OFFSET)
             if _os.path.isfile(off):
                 o = _json.load(open(off))
@@ -220,10 +224,23 @@ def _life_log_cls():
                 self._start, self._meals = self._t, 0
             return o, r, te, tr, info
 
+        @property
+        def jack_life_state(self) -> dict:
+            """J60 (c): the logger's half of an unbroken life (read between decisions, per worker)."""
+            return {"t": self._t, "start": self._start, "meals": self._meals, "seed": self._seed}
+
+        @jack_life_state.setter
+        def jack_life_state(self, s: dict) -> None:
+            # the resume offset (written before the segment) and the snapshot must name the same step
+            if int(s["t"]) != self._t:
+                raise RuntimeError(f"LifeLog: snapshot step {s['t']} != this segment's clock {self._t} "
+                                   f"(write_resume_offset missing or for another checkpoint)")
+            self._start, self._meals, self._seed = int(s["start"]), int(s["meals"]), s["seed"]
+
         def close(self):
             if self._t > self._start:
                 self._write({"start": self._start, "decisions": self._t - self._start,
-                             "meals": self._meals, "cause": "unfinished"})
+                             "meals": self._meals, "cause": "cut" if self._unbroken else "unfinished"})
                 self._start = self._t
             return self.env.close()
 
@@ -266,12 +283,19 @@ def read_lives(path: str, n_envs: int = NUM_ENVS, window=PILOT_LATE) -> dict:
     lives = [l for l in lives if l.get("train", True)]
     if not lives:
         raise ValueError(f"no training lives logged under {path}")
+    # J60 (c): a "cut" record is the pre-cut prefix of a life a later segment recorded whole (same seed,
+    # same start) -> dropped, else its meals count twice. A cut never resumed stays, like "unfinished".
+    whole = {(l.get("seed"), l["start"], l.get("segment", 0)) for l in lives if l["cause"] != "cut"}
+    superseded = [l for l in lives if l["cause"] == "cut" and any(
+        k[:2] == (l.get("seed"), l["start"]) and k[2] > l.get("segment", 0) for k in whole)]
+    lives = [l for l in lives if not any(l is x for x in superseded)]
     lo, hi = window
-    late = [l for l in lives if l["cause"] != "unfinished"
+    late = [l for l in lives if l["cause"] not in ("unfinished", "cut")
             and n_envs * l["start"] >= lo and n_envs * (l["start"] + l["decisions"]) <= hi]
     return {"lives": len(lives), "late_lives": len(late),
             "late_meals_a_life": (sum(l["meals"] for l in late) / len(late)) if late else None,
-            "meals_total": sum(l["meals"] for l in lives), "test_lives_excluded": len(test)}
+            "meals_total": sum(l["meals"] for l in lives), "test_lives_excluded": len(test),
+            **({"cut_prefixes_dropped": len(superseded)} if superseded else {})}
 
 
 def _register():
