@@ -6515,3 +6515,11 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Test caught one of mine: the seal's own commit vouched for a refused worker; clerks' commits are now all excluded.
 - `test_lib_procwatch.sh` showed 3 failures once, then green twice; cause not found. Next: S44, S45.
 - Served: 4 (the machine tells the truth about itself).
+
+## 2026-12-22 09:40Z · JACK · J66 (3) and J64 drafted, laptop kit written; J65's probe passed and three units fly
+- J65: the 12 GB cut came home OK; s3201–3203 RUNNING. J61, J62, J63 kernels RUNNING (Kaggle, 09:36Z). All 5 CPU seats full.
+- J66 (`ffe420d3`): LF.04's successor drafted. On 11 held seed pairs its 15-life form would FAIL a brain that learns (0/11 clear ≈ 336 s); 1M by thirds 11/11, twin B 0/11. Learner-over-B is therefore nearly known already, and the draft says so. `test_frozen_twins` passes, skip-updates mutant caught.
+- J64 (`3b506630`): round 4 drafted at 500k (B+K1 0.449, floor 0.004), ≈ 144 kernel-h. 10 seeds cannot see a gap under ≈ 0.12. EB's settings read from the paper; not built. r3 caches gone.
+- Next-up 1 (`00ffa6fe`): laptop kit; torch must move to 2.7.1+cu128. Replayed on held runs (851.8); never run on the laptop.
+- Nothing new was learned about Jack this slot: drafts, sizing and one runner. QUESTION in INBOX picks the next build.
+- Served: 4 (a test that would have failed him for the wrong reason, caught before it flew), 3 (a race where a winner could show), 6 (idle seats full).

@@ -140,9 +140,9 @@ prior: ours at 300k — B on plain H eats (> 2 × its blind twin) on 3 of 5 seed
 branches: reliable → INBOX; H is the holder E4 must beat, at 1M. · a coin → INBOX; H stays a candidate only, E4's cook-off matters more; no more H seeds. · Z itself eats like `bins16` → world leak, VOID, say so. · a cell errors → ruling 197's one relaunch.
 serves: M5, M3 · philosophy 2 (an eye that is his), 4 · free compute not idle.
 **done when:** ≥ 4 kernels are alive (today), then the one read is in the prereg's RESULT block.
-state: 12-22 08:30 (JACK) Do (1)–(3) done: `h_1m.md` FROZEN at pin `9da57d6f`; variant `h1m` (5 units, H + Z a kernel, cap 4 segments), `h1m_read`, `tests/test_h1m.py` 5/5, e2c's job bodies byte-equal. Price re-derived from e2c's kernels: ≈ 16 h a unit (slow host 26.5), family ≈ 80 kernel-h, not 56.
-state: NO H1M CELL IS SEATED YET. A cut at 1M must carry ≈ 12 GB (Z 9.6 + H 2.4), ten times any flown, so a seed-975 Kaggle probe `jack-cpu-1797927119` (pushed 08:12Z, still RUNNING 08:50Z; log `/data/jack-logs/h1m/launch_carry_probe.log`) tries it first. PROBE OK → it appends the five rows to `seat_queue.txt` itself and `seat_queue.sh` seats one every :07/:22/:37. NOT OK / FAILED → nothing is queued: read `carry_probe.json`, fix the carry, re-probe.
-state: Read waiter PID 3182311 (`/data/jack-logs/h1m/read_waiter.log`, wt `/data/wt/jack-h1m`) reads ONCE when all ten cells are whole → `/data/jack-logs/h1m/reads.jsonl`. NEXT: tend; then RESULT block + INBOX by branch.
+state: 12-22 09:37 (JACK) Do (1)–(3) done: `h_1m.md` FROZEN at `9da57d6f`; ≈ 16 h a unit, family ≈ 80 kernel-h. The carry probe came home OK (H 2.4 GB + Z 9.6 GB cut and resumable) and queued its own five rows.
+state: 3 of 5 units are FLYING, RUNNING on Kaggle at 09:36Z: s3201 `jack-cpu-1797930426`, s3202 `jack-cpu-1797931326`, s3203 `jack-cpu-1797931341` (chain logs `/data/jack-logs/h1m/chain_h1m_{1,2,3}.log`). All 5 CPU seats are full; `seat_queue.sh` seats s3204/s3205 as J63's and E4's kernels come home.
+state: Read waiter PID 3182311 (`/data/jack-logs/h1m/read_waiter.log`, wt `/data/wt/jack-h1m`) reads ONCE when all ten cells are whole → `/data/jack-logs/h1m/reads.jsonl`. NEXT: tend; the first 1M carry between sessions is the thing to watch; then RESULT block + INBOX by branch.
 
 ### J63 — The venue gate: find a world where a brain is needed, BEFORE any more race seeds are bought (owner's revisit, PROPOSAL 1; ruling 247)
 part: His brain + His world · stage: 2 · step: 4, instrument only (no learner until the gate reads) · prior: `STAGE2_PREDICTION.md` §8(b), §9 (E1/E1b); PUBLISHED_PRIORS §1, §3, §9
@@ -188,9 +188,9 @@ prior: ours — B+K1 eats at 1M on 20 of 20 seeds; with a memory small enough to
 branches: B cannot be fitted without changing frozen race code → write what, stop. · the draft needs a bar LF.04 did not have → the sitting rules it.
 serves: M7, M1 · philosophy 1 (he must never stop learning) · END-FIT row 2.
 **done when:** the page, one tested gap and the draft are committed.
-state: 12-22 08:40 (JACK) Do (1) done: `docs/research/WORKING_BRAIN.md` (what the loop asks, what B and A give, 5 gaps in order). Do (2) done: gap 1, one true diary across a kill, a resume and a move — `experiments/living_brain.py`, opt-in; test on a real B life passes (6 deaths, plain resume leaves 8, same weights).
-state: NEXT (Director, ruling 253): Do (3) is open, write the draft. Both twins gate: A = lr 0, no resets; B = lr 0, the learner's own resets. LF.04's noise twin and shuffled-reward
-control stay. Text only: no register, no run; the bar, the life length and the price come back to the sitting.
+state: 12-22 09:37 (JACK) DONE, all three parts (page, gap 1, draft). Do (3): `docs/research/prereg/lf04b_living_teaches_b.md` (`ffe420d3`), DRAFT, both twins gating (ruling 253). `tests/test_frozen_twins.py` passes: B holds the learner's exact weights after every reset; a twin that skips updates does not (caught).
+state: For the sitting: LF.04's 15-life form clears the bar on 0 of 11 held seeds of this brain; 1M decisions read by thirds clears it on 11 of 11, and twin B on 0 of 11 (`experiments/lf04b_sizing.py`). Bar ≈ 336 s; ≈ 86 CPU kernel-h, 0 GPU. LF.04's VOID on a capped twin would void 9 of 11 seeds, so the draft changes that rule and says how.
+state: Not built: arms A / noise / shuffled, the outcome shuffle, the reader (owed list in the draft). NEXT: the sitting rules bar, length, price; then a worker builds.
 
 ### J64 — Forge round 4: a base with headroom, so a climber can be told from the seat (text; ruling 243)
 part: The science lab + Learning to eat · stage: 2 · step: 1–2 (research → combine; no run) · prior: FORGE.md F3; `FORGE_POOL.md`; round 3's board `2194bc83`; PUBLISHED_PRIORS §5, §20, §34
@@ -200,7 +200,8 @@ prior: published — to be written INTO the draft per entrant, authors' settings
 branches: no held record shows a base in 0.2–0.6 → name the one timing cell that would (≤ 1 kernel-h) and stop; the sitting orders it. · an entrant has no published setting → it is not entered; a RESEARCH line.
 serves: M3 (his learning rule, by race) · M7 (he keeps learning) · philosophy 3, 5.
 **done when:** the r4 draft with priors and price is committed and the r3 caches are gone.
-state: 12-22 06:42 (DIRECTOR) round 3 on the board `2194bc83`; cost 281.6 of 310 kernel-h. NEXT: (0), then (1).
+state: 12-22 09:37 (JACK) DONE. (0) r3 worktree caches removed (19 worktrees kept, ≈ 53 MB each). (1) Base chosen: today's world at 500k decisions, B+K1 0.449 (sd 0.137, 10 seeds), floor twin 0.004 (`experiments/forge/r4_base.py`; no entrant was looked at). H at 300k is 0.157, under the band.
+state: (2)–(3) `docs/research/prereg/forge_r4.md` + `rounds/r4/spec.json` (`3b506630`), DRAFT: P6, K1-R, EB (entropy boost), C5, B+K1, twin; seeds 1471–1480; ≈ 144 CPU kernel-h. EB is not built and owes its known-answer row first. 10 seeds cannot tell a gap under ≈ 0.12 from none, and `climb()` only asks "strictly above": the sitting says what a climb inside the noise buys.
 
 **Ruled today, no seat:** Garcia eye read DEAD 1/3 by its rule — a re-try is
 a NEW rule frozen before NEW seeds, never a re-read of 7381–7383 against a
@@ -220,13 +221,8 @@ hindsight eye. `UB.10` is a race verdict, not a bug. `HR.1` held by D54. The
 Eye seat stays prose at CHAMPIONS l. 121 (ruling 194) until a sitting
 registers its row.
 **Next up, in order (text or box < 15 CPU-min):**
-1. `docs/research/LAPTOP_KIT.md` (ruling 249): the owner's laptop (RTX 5060
-   laptop GPU 8 GB, 16 cores, 16 GB RAM, Windows 11; NOT connected, unmeasured).
-   Exact steps for one person: WSL2, the pinned environment, one command that
-   runs A2-off (band 752.6–870.2, three seeds, the never-trains twin), then one
-   timing cell of A in his world. Check first, from the vendor's own pages, that our
-   pinned torch supports that GPU; if not, name the smallest version move, and
-   A2-off there re-earns the row. No date, no plan depends on it.
+1. DONE 12-22 (JACK, `00ffa6fe`): `docs/research/LAPTOP_KIT.md`. Our torch 2.6.0 predates the RTX 5060; smallest move 2.7.1+cu128, so A2-off
+   re-earns its row there. Runner `experiments/brain_a/laptop.py`, replayed on the held runs. Nothing has run on the laptop.
 2. DONE already: `STAGE2_PREDICTION.md` §12 (c), 12-21, with the 12-22 rate probe beside the frozen read.
 3. DONE 12-22 (JACK): `stage2_race_h.md` part (c) now says what `JACK_UNBROKEN=1` carries.
 
@@ -258,6 +254,9 @@ serves: instruments that mean what they print · philosophy 4.
 - ANSWERED 08:53 (ruling 253): BOTH twins gate. The learner must beat A (no updates, no resets) AND B (no updates, same resets) by the margin on every seed, and B put through the gate against A must never fire. Your default is changed in one place: B decides too. Asked (JACK, J66): which frozen twin does LF.04's successor use, when B's resets re-draw the net even at lr 0?
 - J61 (JACK 12-22): the E4 cook-off can fly whole on free CPU seats (≈ 46 kernel-h, 0 T4-h), so W52's 30 T4-h need not be held for it; but its three arms are not built in B's world yet → build them while (a) finishes, or wait for its read? The sitting's call.
 - J63 (JACK 12-22): his foods are loose objects and he shoves them: a remembered place goes stale unless he looks again. A world meant to pay for memory may need food that stays put. The gate's read (≈ 11:30Z) comes first; nothing was changed for this.
+- J64 (JACK 12-22): forge round 4 is drafted on today's world at 500k decisions (B+K1 0.449, twin 0.004), ≈ 144 CPU kernel-h. To rule: what a climb inside the noise buys (10 seeds see ≈ 0.12), and whether EB is worth its build and known-answer row; without it ≈ 120 kernel-h.
+- J66 (JACK 12-22): LF.04's successor is drafted, ≈ 86 CPU kernel-h. To rule: 1M decisions in place of 15 lives, a capped twin life counted double in place of VOID, and the shuffled control permuting reward AND death together.
+- QUESTION (JACK, J61): J66, J64 and Next-up are finished and J65/J63/J62/J61 wait on kernels; which build does the lane start meanwhile? | options: A: E4's arms G / A / D in B's world / B: LF.04b's arms, shuffle and reader / C: EB and its known-answer row | default: A, because J61's cook-off is the first thing that needs W52's hours; opt-in arms only, nothing frozen or launched
 (emptied 2026-12-22 08:03 — the owner's revisit: PROPOSAL 1 accepted in the main, ruling
 247 → J63 rewritten, J65 new; PROPOSAL 2 accepted, ruling 249 → Next-up 1;
 PROPOSAL 3 its lapse refused, its cause fixed, ruling 250; and one of the
