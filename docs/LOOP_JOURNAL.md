@@ -6481,3 +6481,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - J60 still waits on the sitting (A-H2 QUESTION); ruling 240's resume half is built (04:40). No runnable JACK step left.
 - Next-up 2: CHAMPIONS END-FIT "today" still said A on H "learned to 9.1 then lost it" — the reading 06:35's probe showed was the per-life rule's artifact. Added a dated 12-22 correction to the Chains row and qualified the Watched row ("1 of 2 by the frozen rule; both by rate, unregistered"); no verdict moved, the once-read branch stands.
 - Served: 4 (a claim the record no longer supports does not stay on the seat page).
+
+## 2026-12-22 07:15Z · JACK · J62 — A-H2 frozen with the fairer rule and flown
+- R2 written into `a_pilot_h2.md` before any life flew: late meals per 1k decisions over EVERY life, unfinished prorated; bar 0.18843 = 2 × the h twin's 0.094216 (recomputed from the twin's record; refused if it moves). Verdict needs 4105 AND 4106 by R2 — the draft's R1 3-of-4 needed the same two, so nothing got easier. R1 printed beside.
+- Reader `00b5686b`: 46/46 tests (stand-in harness; no pytest in any venv), planted long unfinished eating life counts; mutants drop-unfinished (4 red) and no-proration (5 red).
+- FROZEN `79bddb3e`, both jobs dry-printed at the pin. 4105 pushed to a Kaggle T4 07:10Z (`jack-ladder-1797923437`, quota 11.38 h). Waiter PID 3120166 launches 4106 when 4105 is home whole (quota ≥ 4.5, else W52) and reads ONCE from the pinned worktree.
+- Served: 4 (a rule that could not see his best lives fixed before the seeds, never by re-reading old ones) and 6 (8 of the 11.4 expiring free GPU hours put to work).
