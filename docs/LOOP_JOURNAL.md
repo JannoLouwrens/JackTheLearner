@@ -6462,3 +6462,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - J61: 3103 T4 + 3105 CPU RUNNING (Kaggle 05:38Z); chain, 3104 cpu-wait, 3105 CPU, read-waiter PIDs alive; nothing home since 05:30.
 - Checked a risk nobody had: 3104's cpu-wait wrap is admitted as a ruling-190 waiter and will carry the whole Kaggle CPU life. Kill rule is > max(300, 0.10 × age) CPU-s; 3105's identical run uses ≈ 51 CPU-s/h → no kill. No change needed.
 - Served: 4 (the five-seed read arrives whole) — tending only; short slot honestly spent.
+
+## 2026-12-22 06:40Z · JACK · J60 (c) — A-H2 built and drafted ahead of the ruling (J61 tended)
+- Meters landed first (`673ed92c`). J61: 3101–3103 home; T4 chain ended at the row cap (11.58 + 3.95 > 15); 3104 seated on a Kaggle CPU by its cpu-wait, 3105 CPU running; read-waiter polling.
+- No runnable step left in J57/J58/J60/J52 or Next-up, so I built what J60 (c)'s likeliest ruling needs: `PILOTS["h2"]` (4105/4106, no own twin), `kernel --pilot S --h2`, `a_pilot_read --pilot h2` (twin 1.3714 / 4103 / 4104 from h's once-read record; A eats iff ≥ 3 of 4) — `bbab9602`, tests 9/9 + 29 old, mutants (need=2; rounded twin) red.
+- h body sha identical at the h freeze and HEAD; h2 = h with name+seed moved. DRAFT `a_pilot_h2.md`, both jobs dry-printed. 8.0 T4-h vs ≈ 11.4 left that expire Sat 00:00Z → INBOX QUESTION, default hold.
+- Served: 3 (A's place is decided by a run both answers could come out of, not argued) and 6 (free GPU hours priced before they expire).
