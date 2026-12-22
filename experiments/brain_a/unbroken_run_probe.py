@@ -13,6 +13,7 @@ import json
 import os
 import shutil
 import sys
+import glob
 import time
 
 import numpy as np
@@ -56,7 +57,6 @@ def main() -> int:
     os.environ["JACK_UNBROKEN"] = "1"
     u = W.run(OUT_DIR, total=N2, name="u_unbroken", life_log=os.path.join(OUT_DIR, "lives_u"), **kw)
     ru, cu = _rows(u["logdir"])
-    import glob
     c400 = glob.glob(os.path.join(u["logdir"], "**", "checkpoint", f"ckpt_{N1}_0.ckpt"), recursive=True)
     rec["U"] = {"rc": u["rc"], "wall_s": u["wall_s"], "ckpt": cu, "ckpt_400": c400, "tail": u.get("log_tail")}
     if u["rc"] != 0 or ru is None or len(c400) != 1:
@@ -68,12 +68,16 @@ def main() -> int:
             os.environ["JACK_UNBROKEN"] = flag
         else:
             os.environ.pop("JACK_UNBROKEN", None)
-        ll = os.path.join(OUT_DIR, f"lives_{name}")
+        # a resume runs on the SAVED config: its life_log is U's dir whatever we pass (probe 03:29Z:
+        # B's LifeLog refused a snapshot at step 100 against clock 0 — the offset sat in lives_B)
+        ll = os.path.join(OUT_DIR, "lives_u")
         W.write_resume_offset(ll, N1, segment=1)
+        before = set(glob.glob(os.path.join(OUT_DIR, "**", f"ckpt_{N2}_buffer_rank_0.pt"), recursive=True))
         r = W.run(OUT_DIR, total=N2, name=f"{name}_resume", resume_from=c400[0], life_log=ll, **kw)
-        rr, cr = _rows(r["logdir"])
-        if cr and cu and cr[3] <= cu[3]:
-            rr, cr = None, ("stale: the resume did not write a newer buffer", cr)
+        # ... and logs into U's log_root under a new timestamp dir: take the one NEW N2 buffer
+        new = sorted(set(glob.glob(os.path.join(OUT_DIR, "**", f"ckpt_{N2}_buffer_rank_0.pt"),
+                                   recursive=True)) - before)
+        rr, cr = (W.buffer_rows(new[0]), new[0]) if len(new) == 1 else (None, ("new N2 buffers", new))
         rec[name] = {"rc": r["rc"], "wall_s": r["wall_s"], "ckpt": cr, "tail": r.get("log_tail"),
                      "vs_U": _cmp(ru, rr)}
     b, c = rec["B"]["vs_U"]["same"], rec["C"]["vs_U"]["same"]
