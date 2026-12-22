@@ -291,3 +291,21 @@ def test_timing_kernel_keeps_the_tested_preamble_and_names_its_fetch():
     assert 'preset="a2off"' in t and 'world="s2"' in t and "name=TIMING_NAME" in t
     assert w.TIMING_DECISIONS <= 20_000 and w.TIMING_DEADLINE_S <= 35 * 60   # <= 45 T4-min with install
     compile(t, "job", "exec")
+
+
+def test_extra_overrides_append_only_and_refuse_a_set_key():
+    """J60 (c) learn probe: `extra=None` leaves every preset's list byte for byte; extras append;
+    an extra that re-sets an existing key (a silent preset swap) is refused (planted: seed=)."""
+    from experiments.brain_a import in_world as w
+    kw = dict(device="cpu", compile_on=False, preset="a2off", world="e2h")
+    base = w.overrides(480, 4103, **kw)
+    assert w.overrides(480, 4103, extra=None, **kw) == base
+    ext = w.overrides(480, 4103, extra=["algo.learning_starts=280"], **kw)
+    assert ext[: len(base)] == base and ext[len(base):] == ["algo.learning_starts=280"]
+    for bad in ("seed=1", "algo.replay_ratio=0.5"):
+        try:
+            w.overrides(480, 4103, extra=[bad], **kw)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError(f"extra {bad!r} re-set a key silently")
