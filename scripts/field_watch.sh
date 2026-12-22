@@ -49,6 +49,7 @@ say "sweep start — model ${MODEL}, cli ${CLAUDE_CLI}"
 # The seal's sweep bound (74th audit B1): only dirty files whose mtime is at or
 # after this moment are this run's own acts. Captured before the agent starts.
 RUN_START=$(date +%s)
+PAGES_BEFORE=$(cat docs/FIELD_WATCH.md docs/FIELD_WATCH_LOG.md 2>/dev/null | cksum)
 mark_log
 usage_ledger field-watch start "$MODEL"    # D15 (d): attribution; model passed, not env-read (76th B1)
 # THE SCOUT IS THE ONE ORGAN THAT READS THE OPEN WEB, so it is the one organ that
@@ -78,6 +79,8 @@ if [ "$RC" -ne 0 ] && limit_hit && [ "$MODEL" != "$MANAGER_FALLBACK" ]; then   #
   run_scout "$MODEL"
   RC=$?
 fi
+# rc=0 with neither page changed is a refused session, not a sweep (S43; 12-17).
+[ "$RC" -eq 0 ] && [ "$(cat docs/FIELD_WATCH.md docs/FIELD_WATCH_LOG.md 2>/dev/null | cksum)" = "$PAGES_BEFORE" ] && RC=75
 if [ "$RC" -eq 0 ] && [ -n "$(git status --porcelain -- docs/FIELD_WATCH.md docs/FIELD_WATCH_LOG.md 2>/dev/null)" ]; then
   git add -- docs/FIELD_WATCH.md docs/FIELD_WATCH_LOG.md 2>/dev/null
   git commit -q -m "field watch: sweep of $(date -u +%F) ($(grep -c NOMINAT docs/FIELD_WATCH.md 2>/dev/null || echo 0) nomination lines, $(wc -c <docs/FIELD_WATCH.md) B$([ "$(wc -c <docs/FIELD_WATCH.md)" -gt 12288 ] && echo ' OVER 12 KB CAP'))
@@ -93,5 +96,6 @@ usage_ledger field-watch end "$MODEL"      # D15 (d): after any retry, one line 
 # still claims to be current (scripts/lib_seal.sh). 169 h = this organ's weekly
 # cadence plus an hour; below that the last report is still the current one.
 seal_output "$RC" docs/FIELD_WATCH.md field-watch say 169 "$RUN_START"
-say "sweep end rc=${RC} — $(grep -c NOMINAT docs/FIELD_WATCH.md 2>/dev/null || echo 0) nomination lines"
+if [ "$RC" -eq 75 ]; then say "sweep end rc=75 — NONE (session refused or produced nothing)"
+else say "sweep end rc=${RC} — $(grep -c NOMINAT docs/FIELD_WATCH.md 2>/dev/null) nomination lines"; fi
 exit 0

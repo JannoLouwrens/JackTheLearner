@@ -56,23 +56,10 @@ cd "$REPO" || exit 0
 # deliberately not paced: at 7/wk and 1/wk they are not the term that matters
 # (the DECIDE block's own arithmetic).
 #
-# WHICH audit is exempt was amended six hours after the firing (76th audit B2,
-# 2026-09-06). As fired, the exemption went to "the first completed audit of
-# each UTC day" — the 00:37 slot, the one audit that can only ever read
-# YESTERDAY'S Review page, while the two slots that could read today's (12:37,
-# 18:37) were first to be paced away. This desk's own prompt was amended
-# because "the Review reads you every morning and until now you did not read
-# it back" — and clause (c) as fired made that reading the first thing to go.
-# So the exemption now goes to the first COMPLETED audit AT OR AFTER the
-# Review's daily slot (06:37; REVIEW_SLOT_H below, from the crontab). Same
-# spend arithmetic — still exactly one unpaced audit per UTC day — and the
-# fired default is not reversed, only the guaranteed slot moves. Recorded in
-# DECISIONS_RESOLVED.md's D15 entry rather than done silently.
-#
-# The date stamp is written ONLY at the completion point at the bottom of this
-# script, beside NOOP_STATE — so an exempt audit that dies does NOT consume
-# the exemption, and the next eligible slot runs exempt again. The guard fails
-# toward MORE oversight, never less (same design as D13's no-op state).
+# WHICH audit: the first COMPLETED one at or after REVIEW_SLOT_H (76th audit B2).
+# The date stamp is written only at the completion points below, so an exempt
+# audit that dies does not consume the exemption: the guard fails toward MORE
+# oversight, never less.
 PACE_DATE_F="$LOGDIR/overseer_pace.date"
 REVIEW_SLOT_H=0    # 2026-11-11: ONE audit a day now (00:37, before the Director's
                    # 06:37 sitting so its findings are read the same morning). With
@@ -162,17 +149,8 @@ model_gate "$MODEL" say || { say "manager model ${MODEL} is at its own weekly fl
 MAXTURNS=150   # 6/min over the 25-minute clock, the rate review.sh moved to; at 75 (3/min) 6 of 168 audits died on turns with time left
 say "audit start — model ${MODEL}, cli ${CLAUDE_CLI}, $(git rev-parse --short HEAD)"
 
-# WATCH THE ORGAN NEXT DOOR, BEFORE AUDITING ANYTHING. The Review's own
-# instruments cannot see it fail to run — two of its three Sunday FULL slots
-# were refused by the usage gate before `review.sh` executed a line, and the
-# third died before writing. This runs 4x/day, takes no lock and only reads, so
-# it is the right place: an organ that is the destination of routed work must
-# have its liveness watched by something other than itself (27th audit's
-# corollary; scripts/lib_liveness.sh is where the scar is written up).
-#
-# It runs BEFORE the agent so the audit sees the banner in its own working tree,
-# and it is deliberately not gated on RC: a dead Review is a finding whether or
-# not this audit completes.
+# WATCH THE ORGAN NEXT DOOR first: the Review cannot see itself fail to run
+# (scripts/lib_liveness.sh). Before the agent, so the audit sees the banner.
 review_liveness say || true
 
 # The seal's sweep bound (74th audit B1): only dirty files whose mtime is at or
@@ -200,6 +178,11 @@ if [ "$RC" -ne 0 ] && limit_hit && [ "$MODEL" != "$MANAGER_FALLBACK" ]; then   #
 fi
 usage_ledger overseer end "$MODEL"      # D15 (d): one line whatever RC says
 
+# rc=0 IS NOT A REPORT (S43): on 12-17 a usage hook refused the session in 22 s,
+# it exited 0, and the previous page's verdict was logged as this audit's.
+# No report committed since RUN_START = rc 75, and the dead-run path below takes it.
+[ "$RC" -eq 0 ] && [ "$(git log -1 --format=%ct -- docs/OVERSIGHT.md 2>/dev/null || echo 0)" -lt "$RUN_START" ] && RC=75
+
 # Same credit-exhaustion trap the builder fell into: the CLI prints a message
 # and exits in ~3s, which looks identical to a clean fast run.
 if [ "$RC" -ne 0 ] && credits_out; then
@@ -207,20 +190,8 @@ if [ "$RC" -ne 0 ] && credits_out; then
   exit 0
 fi
 
-# OVERSIGHT.md is the PREVIOUS audit's file until this run rewrites it. A run
-# that died (rc!=0) did not write it, so grepping it publishes the STALE verdict
-# in the vocabulary of success — a dead audit logged "ON TRACK" on 2026-08-24
-# 12:37 after 2s on a session limit (Review 2026-08-25, FOR THE BUILDER 1).
-#
-# AND THE OTHER HALF, added 2026-08-30 because the sentence above is only true
-# of a run that dies EARLY. The 49th audit died at max turns AFTER writing the
-# whole file, so the log said UNKNOWN while docs/OVERSIGHT.md said ON TRACK and
-# nothing joined them. `seal_output` stamps the file itself and commits it.
-#
-# AND THE THIRD CASE, 2026-08-31: a run that dies before writing leaves a CLEAN
-# file, which the seal skipped. 7 h = this organ's 6-hourly cadence plus an
-# hour, so a 06:37 report is not stamped stale when the 12:37 run dies — only a
-# page that has actually outlived the schedule is.
+# OVERSIGHT.md is the PREVIOUS audit's page until this run rewrites it, so a dead
+# run's verdict is never read from it; seal_output stamps a draft or a stale page.
 if [ "$RC" -ne 0 ]; then
   # The first audit under the new brief wrote and committed its whole report,
   # then kept working until the 25-minute clock killed it — and this branch
@@ -238,7 +209,8 @@ if [ "$RC" -ne 0 ]; then
     exit 0
   fi
   seal_output "$RC" docs/OVERSIGHT.md overseer say 25 "$RUN_START"   # daily cadence since 2026-11-11 (was 6-hourly, 7)
-  say "audit end rc=${RC} — verdict: UNKNOWN (audit did not complete)"
+  if [ "$RC" -eq 75 ]; then say "audit end rc=75 — verdict: NONE (session refused or produced nothing)"
+  else say "audit end rc=${RC} — verdict: UNKNOWN (audit did not complete)"; fi
   exit 0
 fi
 VERDICT=$(grep -m1 -oE "ON TRACK|DRIFTING|INTEGRITY RISK" docs/OVERSIGHT.md 2>/dev/null || echo "no-verdict")

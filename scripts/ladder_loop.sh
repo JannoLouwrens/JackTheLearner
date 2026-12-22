@@ -203,6 +203,7 @@ if [ "$LANE" = jack ]; then
     say "SKIPPED-IDLE: ${IDLE_WHY}"; harvest_bookkeeping "SKIPPED-IDLE"; notice_exited_dispatches; exit 0
   fi
   say "idle pre-check: slot runs — ${IDLE_WHY}"
+  IDLE_STATE="${JACK_IDLE_STATE:-$LOGDIR/idle_skip.json}"; cp -f "$IDLE_STATE" "$IDLE_STATE.prev" 2>/dev/null
   ( cd "$REPO" && /data/venvs/jackthelearner/bin/python scripts/idle_skip.py mark start )
 fi
 cd "$REPO" || exit 0
@@ -220,15 +221,10 @@ if [ -s "$LOST" ]; then
   say "inheriting $(wc -l < "$LOST") iteration(s) lost to limits since the last success (see $LOST)"
 fi
 
-# SILENCE MUST NEVER READ AS SUCCESS. Two iterations on 2026-08-10 (17:07 and
-# 22:07 the day before) did their work, committed, and emitted no `iteration
-# end` line: the 50m `timeout` or an OOM kill took the shell before it got
-# there, so the Review counted them as neither success nor failure and had to
-# infer from the log body what the instrument should have said. The overseer
-# asked for this trap on 2026-08-09 18:48; it is the same principle the
-# organ-liveness check enforces one level up — an organ that stops reporting
-# must report that it stopped.
+# SILENCE MUST NEVER READ AS SUCCESS: a shell killed by `timeout` or OOM still
+# writes an end line (two slots vanished without one on 2026-08-10).
 ITER_ENDED=0
+RUN_START=$(date +%s); ORDERS_BEFORE=$(cksum < docs/ORDERS.md)
 on_exit() {
   [ "$ITER_ENDED" = 1 ] && return 0
   # A killed shell is the MOST likely way to strand compute — the agent's
@@ -239,14 +235,8 @@ on_exit() {
 }
 trap on_exit EXIT
 
-# SYSTEM.md: "leave no process running" and "stay under ~1.5 GB RAM" on a box
-# with paying tenants. Until 2026-08-31 that rule was enforced by nothing, and
-# an orphaned `python -c "while 1: x+=1"` burned 1.26 core-hours before a human
-# found it (52nd audit B2). The snapshot is taken BEFORE the agent starts so a
-# leak is defined as EXCESS — what is running now and was not then — because a
-# check that scans for one known pid provably cannot see an unknown one.
-# scripts/lib_procwatch.sh holds the scar; scripts/test_lib_procwatch.sh proves
-# the detector still works.
+# A leak is EXCESS over this snapshot, taken before the agent starts
+# (scripts/lib_procwatch.sh holds the scar; test_lib_procwatch.sh the proof).
 notice_exited_dispatches LIVE   # announce BEFORE the prune drops stamped rows (2026-09-19)
 proc_prune_declarations
 PROC_BEFORE=$(proc_snapshot)
@@ -300,12 +290,8 @@ run_claude() {
   # `timeout 50m` below, minus 60 s of margin). gpu.submit() refuses to start a
   # Colab job that cannot return before it — a Colab result dies with its
   # watcher, and the 2026-08-13 T2.03 pilot was lost to exactly that.
-  # The prompt travels on STDIN, never argv (D34 default (iii), fired
-  # 2026-09-25): argv is capped at MAX_ARG_STRLEN=131072 per argument, and on
-  # 2026-09-20 the steering page crossed it — every slot died `rc=126` in
-  # execve for 23 hours. printf is a bash builtin, so no exec sees the text.
-  # Verified in-slot before this change per the default's own precondition:
-  # stdin prompt -> non-empty response, rc=0 (builder, 2026-09-25 01:1x).
+  # The prompt travels on STDIN, never argv: one argument is capped at 131072
+  # bytes, and a longer prompt killed every slot rc=126 for 23 h (2026-09-20).
   printf '%s' "$PROMPT" | \
   nice -n 19 ionice -c3 env TMPDIR=/data/tmp XDG_CACHE_HOME=/data/caches/xdg OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 \
     PLAYWRIGHT_BROWSERS_PATH=/data/caches/ms-playwright \
@@ -327,13 +313,8 @@ MODEL="${JACK_LOOP_MODEL:-$LANE_MODEL}"
 # `model_chain` drops any model already at or past MODEL_FLOOR on its own
 # weekly line; empty output means every model is exhausted.
 CHAIN=$(model_chain say "$MODEL" $FALLBACK_MODELS)
-# D14's LITERAL reading, kept live and switchable in ONE LINE because the entry
-# promises exactly that ("If the owner prefers the other reading, one line
-# settles it") and because the builder took the other reading a day before the
-# default fired. Put JACK_MODEL_READING=literal in the crontab and the slot is
-# refused whenever the PRIMARY is capped, instead of walking to a fallback. The
-# 51st audit measured that reading at 19 aborts and 4 lost verdicts on
-# 2026-08-30; it is not the running default, and it is not gone either.
+# D14's literal reading (JACK_MODEL_READING=literal): refuse the slot when the
+# PRIMARY is capped instead of walking to a fallback. Not the running default.
 READING="${JACK_MODEL_READING:-effective}"
 CHAIN=$(chain_reading "$READING" "$MODEL" "$CHAIN")
 if [ -z "$CHAIN" ]; then
@@ -353,13 +334,8 @@ if [ -z "$CHAIN" ]; then
   exit 0
 fi
 
-# CREDIT EXHAUSTION IS NOT A CRASH, and it does not look like one: the CLI
-# prints "out of usage credits" and exits in ~3 seconds, so an hourly loop
-# burns every remaining slot doing nothing. It cost 8 dead iterations on
-# 2026-08-09 before anyone looked. Walk a fallback chain instead of idling.
-# A SESSION LIMIT gets the same walk (it cost 3 iterations on 2026-08-13
-# before anyone looked): a limit on the primary may not bind a fallback, and
-# a failed fallback attempt costs ~3 s.
+# A credit or session limit exits in ~3 s and looks like a crash; walk the
+# fallback chain instead of burning the hour (11 dead slots, 2026-08-09..13).
 RC=0
 RAN=""
 for M in $CHAIN; do
@@ -392,10 +368,23 @@ elif [ "$RC" -ne 0 ] && model_limited; then
   echo "$(date -Iseconds) model-limit model=${MODEL}" >> "$LOST"
 fi
 
+# rc=0 with no commit but the clerks' and ORDERS.md untouched is a refused session
+# (S43; 25 slots on 12-16/17, and 0 of the other 748 since 11-21). rc 75 keeps it
+# from reading as a finished run: the dead-man clock and failed-slot count see it.
+NONE=""
+if [ "$RC" -eq 0 ] && [ "$(cksum < docs/ORDERS.md)" = "$ORDERS_BEFORE" ] \
+   && [ -z "$(git log --since="@$RUN_START" --format=%s | grep -vE '^(regate sweep|skip bookkeeping|field watch: sweep|machine dark|(review|machine|overseer|field-watch): )')" ]; then
+  RC=75; NONE=" — NONE (session refused or produced nothing)"
+  echo "$(date -Iseconds) refused model=${MODEL}" >> "$LOST"
+fi
+
 AFTER=$(/data/venvs/jackthelearner/bin/python -c \
   "import json;d=json.load(open('experiments/ledger.json'))['results'];print(sum(1 for v in d.values() if v['status']=='PASS'))" 2>/dev/null || echo 0)
 
-[ "$LANE" = jack ] && /data/venvs/jackthelearner/bin/python "$REPO/scripts/idle_skip.py" mark end
+if [ "$LANE" = jack ]; then   # a refused slot is not "the last real slot": put its record back
+  if [ "$RC" -eq 75 ]; then mv -f "$IDLE_STATE.prev" "$IDLE_STATE" 2>/dev/null
+  else /data/venvs/jackthelearner/bin/python "$REPO/scripts/idle_skip.py" mark end; fi
+fi
 ITER_ENDED=1
 usage_ledger "$LEDGER_ORGAN" end "$MODEL"    # D15 (d): one line whatever RC says (KILLED path
                                # excepted — a dying shell cannot spawn the CLI).
@@ -411,7 +400,7 @@ usage_ledger "$LEDGER_ORGAN" end "$MODEL"    # D15 (d): one line whatever RC say
 # a live run (99th audit B3, third asking). The prune stamps it EXITED now.
 proc_prune_declarations
 leftover_report
-say "iteration end rc=${RC} — ${BEFORE} -> ${AFTER} demonstrated${LEFTOVER_NOTE}"
+say "iteration end rc=${RC}${NONE} — ${BEFORE} -> ${AFTER} demonstrated${LEFTOVER_NOTE}"
 
 if [ "$RC" = 0 ] && [ -s "$LOST" ] && ! limit_hit; then
   say "recovered — clearing $(wc -l < "$LOST") lost-iteration marker(s)"
