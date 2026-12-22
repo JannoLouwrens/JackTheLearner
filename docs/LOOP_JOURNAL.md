@@ -6456,3 +6456,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - J61: 3103 T4 + 3105 CPU RUNNING on Kaggle (checked there 05:28Z); all four local PIDs alive, read-waiter polling.
 - Re-derived the 3104 hand-off from the code rather than the 00:25 prediction: leftover = [3105] today (14.70 ≤ 15); after 3103 bills ≈3.95 h, 3104 becomes leftover (15.70) exactly when the T4 chain stops — no double run, no stranded seed.
 - Served: 4 (the five-seed read arrives whole, by the frozen rule) — tending only; small slot honestly spent.
+
+## 2026-12-22 05:40Z · JACK · J61 tend (no runnable JACK step)
+- J57/J58/J52 DONE; J60 built-and-shown, waits on the 12-22 sitting; Next-up 1/2 done.
+- J61: 3103 T4 + 3105 CPU RUNNING (Kaggle 05:38Z); chain, 3104 cpu-wait, 3105 CPU, read-waiter PIDs alive; nothing home since 05:30.
+- Checked a risk nobody had: 3104's cpu-wait wrap is admitted as a ruling-190 waiter and will carry the whole Kaggle CPU life. Kill rule is > max(300, 0.10 × age) CPU-s; 3105's identical run uses ≈ 51 CPU-s/h → no kill. No change needed.
+- Served: 4 (the five-seed read arrives whole) — tending only; short slot honestly spent.
