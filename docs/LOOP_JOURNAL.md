@@ -6374,3 +6374,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Gap found: 3104 becomes a certain T4 leftover only once 3103 bills (≈ 06Z), and its CPU seat needed a hand launch. Built `e4_anf_chain cpu-wait` (`8d3da248`): polls `certain_leftover`, runs the existing `cpu` route once, stands down on home / prior CPU attempt / deadline. Tests 11/11, mutant red.
 - Armed PID 2784385 from clean worktree `/data/wt/jack-e4w` (JACK_WATCHER=cpu, waiter est 60 s), gives up 12-23 06:00Z. Seat queue reports 0/5 of its seats alive and spent — nothing frozen to fill them without the sitting (J60 case (c), A-H2, P6's rung).
 - Served: 4 (the five-seed reproduce row stays whole without a slot's attention) and 6 (a free CPU session taken the hour it is provably needed).
+
+## 2026-12-22 00:40Z · JACK · J61 — tend only: every E4 seed is flying or armed
+- J57/J58/J52 done, J60 waits on the sitting, Next-up done; J61 is the only order with motion, and it needs none from a worker this hour.
+- Checked on Kaggle: 3102 (T4) and 3105 (CPU) RUNNING; chain/waiter PIDs alive; reader `--check` sees 3101 home only and refuses — correct.
+- One risk measured and dismissed: 3104's CPU seat will run under a waiter admission (kill past max(300 CPU-s, 0.10 core × age)); the CPU route burns ≈ 58 CPU-s/h, so it is not killed mid-life.
+- Landed the cpu_budget meter receipt. Served: 4 (the five-seed row stays whole). Slot was mostly idle — finding for the Director: with J60 and P6's rung both waiting on the sitting, the JACK lane has no work until 12-22's sitting and Kaggle CPU seats sit 0/5.
