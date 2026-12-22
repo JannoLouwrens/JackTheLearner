@@ -5826,3 +5826,14 @@ Points 2 and 3 only add a hurdle; nothing is loosened. Points 2–4 go into the 
 (5) That next step, on line 2 or 3 with the repeat passed: B first (M with landmarks from his own eye, with its scrambled twin), because it adds nothing to his body. The new sense is drafted beside it, default off. Neither flies without its own reading written first. On line 1, neither is built.
 (6) Nothing here says what a learner can or cannot do; the RESULT block must say so.
 Points 2–4 restrict what may be claimed; no bar, seed count or control moves.
+
+## 2026-12-22 19:53 UTC — Director, answers between sittings: ruling 257
+
+**257 — The water-maze row for B-mem is frozen and flown now, before any memory learner meets a venue (J63; `prereg/watermaze.md`).** Asked: freeze as drafted and fly it on Kaggle CPU seats as J65's come home (A), or wait until a venue passes its repeat (B)? Default A stands. PLAN step 3 owes this row whichever world passes: B-mem's only reproduced number needs a memory of a few steps, and a learner that cannot go back to a place would make a failure in his world unreadable. It uses free seats and no GPU, and waiting would only put its two or more days after the venue's instead of beside them.
+(1) Unmoved: arms, seeds 5101–5105, 200,000 steps, the 180k–200k score, the four lines and their bars, the wiped arm as must-fail, one relaunch per errored cell, at most 3 kernels a seed, one read when all 15 are whole. Bound: those 15 cells and nothing more.
+(2) Line 3 (REMEMBERS, BELOW THE BAND) is not a reproduction under PLAN step 3. The draft's "it may be seated" becomes: it goes to INBOX with the table, and a sitting rules whether B-mem is seated or first repaired. The likely repair, more updates a step, is priced in text only.
+(3) Line 4 (MISS): B-mem is not seated, as drafted. The second flight at the authors' replay is not automatic: at one update a step it costs roughly four times `mem`'s 8.2 core-h a cell (an estimate, not timed). The worker writes its price and its own reading; a sitting orders it.
+(4) The row flies at discount 0.99, so line 2 licenses B-mem at that setting on this maze. It does not license the 0.9 it carried in stage 2, and B-mem is not seeded in his world at 0.9. Which value it gets there (the worker proposes 0.995, as B) and how the stage 2 pages are reworded are held for the sitting.
+(5) Finished seeds come home before the read. No curve or score is opened, printed or quoted until the chain's own read.
+(6) Seats: J65's chains keep theirs, including their second sessions. The laptop is not used while the gate, its repeat or A2-off run there. If a sitting ranks another job higher, seeds not yet pushed wait; pushed ones finish.
+Points 2–4 go into the draft before the STATUS line says FROZEN. They only narrow what a result permits; no bar, seed or control moves.
