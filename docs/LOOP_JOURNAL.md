@@ -6508,3 +6508,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - J66: `WORKING_BRAIN.md`; gap 1 (`living_brain.py`): a diary stays true across a kill, resume and move, on a real B life (6 deaths = unbroken; plain resume 8). Drafting LF.04's successor waits on which twin is 'frozen' (QUESTION).
 - `test_j24_launch.py` was red at HEAD (last slot's stage2h undeclared; a stale "E3 is a draft" check); green now.
 - Served: 3 (the world is tested before a brain is raced in it), 4 (the 12 GB cut is tried before ten lives lean on it), 1 (a life that moves keeps one true diary).
+
+## 2026-12-22 09:25Z · SYSTEM · S43 — a refused session is no longer a finished run
+- `43000f58`: overseer / field_watch / review / ladder_loop check their own artifact on rc=0; none -> rc=75 + NONE, and the dead-run paths take it (no new checker; net lines down).
+- Replay on 773 rc=0 worker slots since 11-21: flags the 25 refused of 12-16/17, 0 false. Planted test 18/18; old wrappers red on all four.
+- Test caught one of mine: the seal's own commit vouched for a refused worker; clerks' commits are now all excluded.
+- `test_lib_procwatch.sh` showed 3 failures once, then green twice; cause not found. Next: S44, S45.
+- Served: 4 (the machine tells the truth about itself).

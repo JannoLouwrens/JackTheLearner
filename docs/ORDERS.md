@@ -234,13 +234,12 @@ registers its row.
 
 ## SYSTEM — work on the machine (max 3 open)
 
-*Order of work: **S43** → **S44** → **S45**.*
+*Order of work: **S44** → **S45**.*
 
-### S43 — A refused session must not be logged as a finished run (OVERSIGHT 12-22 finding 1; ruling 244)
-What and why: on 12-17 a usage hook from another project refused all four organs' sessions in ~20 s; each exited rc=0 and its wrapper logged success — the overseer logged "verdict: ON TRACK" for an audit that never ran (`scripts/overseer.sh:244-245` greps the previous page when rc=0). One refused run between healthy ones would read as a healthy day.
-**Do.** No new checker, no new cron line, net lines ≤ 0 where possible. In each of `overseer.sh`, `field_watch.sh`, `review.sh`, `ladder_loop.sh`: on rc=0, log a verdict / count / "wrote" line ONLY if the run produced its artifact at or after its own start (overseer: `docs/OVERSIGHT.md` committed ≥ RUN_START — the check the rc≠0 branch already has; field_watch: `docs/FIELD_WATCH.md` or its sweep stamp changed; review: the `Director sitting:` line of `docs/ORDERS.md` changed; ladder: a commit or a state line). Otherwise log `NONE (session refused or produced nothing)` and do NOT reset the no-op / dead-man state. One test with a planted refused transcript (rc=0, 20 s, no artifact) per wrapper; mutant: the old grep → red.
-serves: the loop tells the truth about itself while the owner is away · philosophy 4, 5.
-**done when:** the four wrappers pass the planted test and each mutant is red.
+### S43 — DONE 12-22 (`43000f58`): a refused session is logged as NONE, not as a finished run
+state: all four wrappers turn rc=0 with no artifact into rc=75 + `NONE (session refused or produced nothing)`; the existing dead-run paths do the rest.
+state: `scripts/test_refused_session.sh` 18/18; old wrappers red on all four. Ladder rule replayed on 773 slots since 11-21: flags the 25 refused, 0 others.
+state: a refused Director sitting now stays owed, so the 09:22–18:22 retry polls may hold it (before, it was spent).
 
 ### S44 — Run the paper scout once today (ruling 244)
 What and why: its last real sweep was 12-16 (12-17's took 23 s — refused); its next slot is Thu 12-24. A race is being drafted against a field nobody has read for a week (card line 3).
