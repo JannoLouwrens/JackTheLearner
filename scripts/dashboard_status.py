@@ -516,7 +516,7 @@ def team() -> dict:
     lad = read(LOGS / "ladder.log", 600_000)
     runs, cur = [], None
     for line in lad.splitlines():
-        m = re.match(r"(\S+) iteration start — lane (\w+), (\d+)/(\d+) demonstrated, model (\w+)", line)
+        m = re.match(r"(\S+) iteration start — lane (\w+), (\d+)/(\d+) demonstrated, model ([\w.-]+)", line)
         if m:
             cur = {"start": m.group(1), "lane": m.group(2), "model": m.group(5), "end": None, "rc": None}
             runs.append(cur)
@@ -527,7 +527,7 @@ def team() -> dict:
     worker_alive = _alive("scripts/ladder_loop.sh")
     day_ago = NOW - dt.timedelta(hours=24)
 
-    default_model = {"jack": "opus", "system": "opus", "lab": "opus", "outsider": "opus", "research": "opus", "forge": "opus"}
+    default_model = {"jack": "claude-opus-5-6", "system": "claude-opus-5-6", "lab": "claude-opus-5-6", "outsider": "claude-opus-5-6", "research": "claude-opus-5-6", "forge": "claude-opus-5-6"}
 
     def runs_text(n: int) -> str:
         return "No runs in the last day" if not n else f"{n} run{'s' if n != 1 else ''} in the last day"
@@ -556,9 +556,9 @@ def team() -> dict:
         return {"running": running, "since": s_ts if running else None,
                 "last_end": e_ts, "starts": starts, "ends": ends}
 
-    rev = simple("review.log", r"review start — mode (\w+), model (\w+)", r"sweep end rc=(\d+)", "scripts/review.sh")
-    aud = simple("overseer.log", r"audit start — model (\w+)", r"audit end rc=(\d+) — verdict: ([A-Z][A-Z ]*)", "scripts/overseer.sh")
-    sco = simple("field_watch.log", r"sweep start — model (\w+)", r"sweep end rc=(\d+) — (\d+) nomination", "scripts/field_watch.sh")
+    rev = simple("review.log", r"review start — mode (\w+), model ([\w.-]+)", r"sweep end rc=(\d+)", "scripts/review.sh")
+    aud = simple("overseer.log", r"audit start — model ([\w.-]+)", r"audit end rc=(\d+) — verdict: ([A-Z][A-Z ]*)", "scripts/overseer.sh")
+    sco = simple("field_watch.log", r"sweep start — model ([\w.-]+)", r"sweep end rc=(\d+) — (\d+) nomination", "scripts/field_watch.sh")
     reg_ts = re.findall(r"(?m)^(\S+) committed and pushed", read(LOGS / "regate.log", 60_000))
 
     def pack(d: dict, **kw) -> dict:
@@ -570,12 +570,12 @@ def team() -> dict:
     verdict = aud["ends"][-1][2].strip() if aud["ends"] else None
     members = [
         pack(rev, id="director", name="Director", role="Reads everything each morning, writes the orders and your progress page.",
-             model=(rev["starts"][-1][2] if rev["starts"] else "fable"),
+             model=(rev["starts"][-1][2] if rev["starts"] else "claude-opus-5-6"),
              last_ok=(rev["ends"][-1][1] == "0") if rev["ends"] else None,
              detail=("Full weekly sitting" if rev["starts"] and rev["starts"][-1][1] == "FULL" else "Daily sitting"),
              next=nxt("review.sh", skip="--retry")),
         pack(aud, id="auditor", name="Auditor", role="Checks the others' work against the goal every night.",
-             model=(aud["starts"][-1][1] if aud["starts"] else "fable"),
+             model=(aud["starts"][-1][1] if aud["starts"] else "claude-opus-5-6"),
              last_ok=(aud["ends"][-1][1] == "0") if aud["ends"] else None,
              detail=(f"Last verdict: {verdict.title()}" if verdict else ""), verdict=verdict,
              next=nxt("overseer.sh")),
@@ -591,7 +591,7 @@ def team() -> dict:
         pack(outsider, id="outsider", name="Outsider", role="Reads the goal and the results cold, and says what the team is getting wrong.",
              detail="Twice a week", next=nxt("ladder_loop.sh outsider")),
         pack(sco, id="scout", name="Paper scout", role="Reads new research twice a week and nominates challengers.",
-             model=(sco["starts"][-1][1] if sco["starts"] else "fable"),
+             model=(sco["starts"][-1][1] if sco["starts"] else "claude-opus-5-6"),
              last_ok=(sco["ends"][-1][1] == "0") if sco["ends"] else None,
              detail=(f"{sco['ends'][-1][2]} nominations last sweep" if sco["ends"] else ""),
              next=nxt("field_watch.sh")),

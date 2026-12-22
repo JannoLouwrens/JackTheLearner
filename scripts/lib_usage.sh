@@ -59,7 +59,7 @@ pace_gate() {
     # model meter can sit 20+ points hotter, ungated. The extra CLI read costs a
     # few seconds and only on the skip path — the path where no iteration runs.
     local mdl mpct extra attrib
-    mdl="${JACK_LOOP_MODEL:-opus}"; mdl="${mdl^}"
+    mdl="$(_meter_family "${JACK_LOOP_MODEL:-opus}")"; mdl="${mdl^}"
     mpct=$(/data/venvs/jackthelearner/bin/python "$REPO/scripts/claude_usage.py" --model "$mdl" --pct 2>/dev/null)
     case "$mpct" in ''|*[!0-9]*) extra="week:${mdl} unreadable";; *) extra="week:${mdl} ${mpct}% (not the gate)";; esac
     # D26's armed default (iv) MEASURE ONLY: the line carries this project's own
@@ -130,10 +130,17 @@ usage_gate() {
 # refuses more.
 MODEL_FLOOR=${JACK_MODEL_FLOOR:-95}
 
+# _meter_family <model> -> the word the weekly meter uses for it. The meter prints
+# "week:Opus", never a full id, so a pinned id (claude-opus-5-6) must be mapped back
+# or its own weekly line is never matched and the gate silently fails open.
+_meter_family() {
+  case "$1" in *opus*) echo opus;; *fable*) echo fable;; *sonnet*) echo sonnet;; *haiku*) echo haiku;; *) echo "$1";; esac
+}
+
 # model_gate <model> [say-fn]  -> 0 = this model may be attempted, 1 = refuse it
 model_gate() {
   local mdl="$1" say_fn="${2:-say}" cap mpct
-  cap="${mdl^}"                       # claude_usage.py labels are capitalised
+  cap="$(_meter_family "$mdl")"; cap="${cap^}"   # claude_usage.py labels are capitalised
   mpct=$(/data/venvs/jackthelearner/bin/python "$REPO/scripts/claude_usage.py" \
            --model "$cap" --pct 2>/dev/null)
   case "$mpct" in ''|*[!0-9]*) return 0;; esac   # no separate line -> fail open
@@ -194,7 +201,7 @@ usage_ledger() {
   out=$(/data/venvs/jackthelearner/bin/python "$REPO/scripts/claude_usage.py" 2>/dev/null)
   wk=$(printf '%s\n' "$out" | grep -im1 'week:all models')
   pct=$(printf '%s\n' "$wk" | grep -oE '[0-9]+%' | head -1 | tr -d '%')
-  mpct=$(printf '%s\n' "$out" | grep -im1 "week:${mdl}" | grep -oE '[0-9]+%' | head -1 | tr -d '%')
+  mpct=$(printf '%s\n' "$out" | grep -im1 "week:$(_meter_family "$mdl")" | grep -oE '[0-9]+%' | head -1 | tr -d '%')
   resets=$(printf '%s\n' "$wk" | sed -n 's/.*resets //p' | tr -d '"\\')
   USAGE_LAST_METER="$wk"                  # S14: the refusal line quotes this read
   raw=""                                  # S41: an unreadable read keeps what the CLI said

@@ -111,6 +111,12 @@ run_case "fable=94"
 model_gate fable say; chk "94% is attempted" "$?" "0"
 chk "an attempted model logs nothing" "$LOGLINE" ""
 
+# 2026-12-22: the lanes run a PINNED id; the meter still prints the family word.
+run_case "opus=100"
+model_gate claude-opus-5-6 say; chk "a pinned id is refused on its family's meter" "$?" "1"
+run_case "opus=94"
+model_gate claude-opus-5-6 say; chk "a pinned id under the floor is attempted" "$?" "0"
+
 # FAILING OPEN on an unreadable line is the deliberate departure from
 # usage_gate's UNKNOWN-IS-NOT-ZERO rule, and it is what keeps Opus runnable.
 # If this ever flips, the loop aborts every slot forever on the fallback model.
