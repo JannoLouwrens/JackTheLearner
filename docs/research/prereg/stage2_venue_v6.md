@@ -83,3 +83,7 @@ it must.** Records: `stage2_venue_v6_result/`. No repeat flies, and the own-sens
 - P walks to the nearest food that is up and plans nothing, so it already is the "told but greedy" forager of `FIELD_WATCH.md` N2. No gate has
   measured what planning pays.
 - Food grows back where it was, and no forager here simply stayed put. That control is `stage2_venue_sitter.md`, written after this read.
+- **The ruler leaves out a third of the floor food.** At d = 0.75 the room has three floor foods; the gate counts two (obj0, obj1), as every gate
+  here did. Counting all meals: V6 P 8.29, R 2.84, M 6.19, M-x 3.14, W 0.66: (a) on 1/5, the rest hold. V6s P 8.29, R 2.19, M 6.07, M-x 2.25,
+  W 0.66: (a) 5/5, (b) 5/5, control 4/5, (c) 5/5. **That is not a pass**: the ruler was chosen after seeing the cells. It says which ruler
+  a next registration should weigh, on fresh seeds.
