@@ -6566,3 +6566,12 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Gate for V6 built (five mutants caught), asked, ruled (255), FROZEN and flying on the laptop at `20f2e589`, his world's first job there: all venue tests pass, ≈ 1.6× the box. 20 CPU-min on the box in short jobs, 5 over the unnamed-job limit.
 - J65: first carries between sessions done at the launcher (s3201, s3202).
 - Served: 3 (the world is tested before a brain is raced in it), 4 (scrambled memory had to fail, and did), 5 (his world matters as much as he does).
+
+## 2026-12-22 18:25Z · JACK · J63: the memory that pays, tried on his own senses; a waiter carries the gate home
+- Built (`0c0a59a8`): the hand memory handed only a place he adds up himself: felt speed (today), + gravity and gyro, + turns known. M's code unedited; given the truth it repeats told M push for push over 1,500 decisions. Six mutants caught.
+- Drift, 2 seeds: speed alone 11–28 m lost at 50–100 s, gravity + gyro 4–6 m, turns known 0.6–0.7 m.
+- Smoke after the reading was committed (10k decisions a cell, sizing): 1.50 / 2.75 / 3.70 meals per 1k; R 1.85, told M 4.45. I predicted gravity + gyro would gain nothing; it gained some. Scrambled twins not flown.
+- `j63_advance` reads the V6 gate once and flies the repeat; tested against a planted laptop, not yet through a real landing.
+- My mistake: a third job on the laptop while Jack's memory there was full (swap 2.0 of 2 GB). Stopped after about a minute; neither running job was killed. The new tests have not finished on the laptop; the repeat runs them first.
+- J65: s3203 carried over too; 5 chains alive. Laptop A2-off seed 30 is frozen by tradelab at 176k of 200k, as designed.
+- Served: 1 (what his own senses can carry), 3 (the world checked before a brain is raced in it), 4 (reading before data).
