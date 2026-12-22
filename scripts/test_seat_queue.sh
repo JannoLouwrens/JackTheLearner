@@ -15,12 +15,15 @@ M=$(cd "$(dirname "$0")/.." && pwd); S="${SQ_SCRIPT:-$M/scripts/seat_queue.sh}";
 PIN=$(git -C "$M" rev-parse HEAD); git -C "$M" worktree add -q --detach "$T/wt" "$PIN"
 mkdir "$T/logs"; printf '#!/bin/sh\necho "STUB $*" > "$1"\nsleep 120 >/dev/null 2>&1 </dev/null &\necho $! >> %s/pids\n' "$T" > "$T/stub"
 printf '#!/bin/sh\n: > "$1"; echo "REFUSED by the CPU day budget" >&2; exit 3\n' > "$T/refuse"; chmod +x "$T/stub" "$T/refuse"
-LIVE=$(pgrep -fc 'experiments\.cpu_budget wrap detached:.* -m experiments\.(j24_launch|forge\.r1_run) chain' || true)
+LIVE=$(pgrep -fc 'experiments\.cpu_budget wrap detached:.* -m experiments\.(j24_launch|forge\.r1_run) chain|^[^ ]*python[^ ]* -m experiments\.watermaze_launch kernel ' || true)
 echo "taken" > "$T/logs/u1.log"
 printf '# comment\n%s\n%s\n%s\n' "$T/logs/u1.log|$T/wt|$PIN|r3|1" "$T/logs/u2.log|$T/wt|$PIN|r3|2" "$T/logs/u4.log|$T/wt|$PIN|r3|4" > "$T/q"
 run() { JACK_SEAT_LOCK=$T/lock JACK_SEAT_QUEUE=$T/q JACK_SEAT_LOGS=$T/logs JACK_SEAT_LAUNCH=${L:-$T/stub} JACK_SEATS=$1 bash "$S" 2>&1; }
 run "$LIVE" >/dev/null
 [ -e "$T/logs/u2.log" ] && { echo "FAIL control: seated with $LIVE/$LIVE seats full"; fail=1; }
+(exec -a "python -m experiments.watermaze_launch kernel --planted" sleep 120) >/dev/null 2>&1 & MZ=$!; sleep 1   # a maze kernel holds a seat too
+run $((LIVE+1)) >/dev/null; kill $MZ; wait $MZ 2>/dev/null
+[ -e "$T/logs/u2.log" ] && { echo "FAIL maze kernel not counted: seated over a full Kaggle"; fail=1; }
 echo "kaggle push x: rc=0" > "$T/logs/chain_dead.log"
 out=$(run $((LIVE+1)))
 echo "$out" | grep -q "UNSURE: $T/logs/chain_dead.log" && [ ! -e "$T/logs/u2.log" ] \

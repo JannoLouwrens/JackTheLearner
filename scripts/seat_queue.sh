@@ -1,11 +1,7 @@
 #!/bin/bash
 # seat_queue.sh — seat the next queued Kaggle-CPU chain whenever a seat is free.
 #
-# Replaces the one-off seat waiters (INBOX 12-16 16:40): each watched a pool of
-# named chain PIDs frozen when it was written, so a seat freed by a chain seated
-# LATER was seen by nobody — twice on 12-16 a free seat idled until a worker
-# seated it by hand, and every unit cost a slot ~40 lines of new waiter.
-# This counts live chains instead of naming them, so no seat can be unwatched.
+# It counts live chains instead of naming their PIDs, so no freed seat goes unwatched (12-16).
 #
 # Queue: $JACK_SEAT_QUEUE (default /data/jack-logs/seat_queue.txt), rank order,
 # one unit a line, the gap-filler's table:   OUT|WT|PIN|VARIANT|SEED
@@ -16,7 +12,8 @@
 #
 # Called by ladder_loop.sh (every slot, :07) and gap_fill.sh (:22/:37); one
 # seat per call. It refuses — and says why in its log — when
-#   * SEATS (5) chains are alive (`cpu_budget wrap … j24_launch|r1_run chain`);
+#   * SEATS (5) are in use: chains alive (`cpu_budget wrap … j24_launch|r1_run chain`)
+#     plus the water-maze chain's kernels (one process, one Kaggle session each);
 #   * a chain log written in the last 12 h has no live chain and does not end
 #     on an anchored "CHAIN DONE " line: Kaggle may still hold its session;
 #   * the unit's worktree is dirty or off its pin (a missing one is created
@@ -38,7 +35,8 @@ exec 9>"${JACK_SEAT_LOCK:-/tmp/jack-seat-queue-v2.lock}"; flock -n 9 || exit 0  
 [ -s "$Q" ] || exit 0
 
 wraps=$(pgrep -af 'experiments\.cpu_budget wrap detached:.* -m experiments\.(j24_launch|forge\.r1_run) chain' || true)
-alive=$(printf '%s' "$wraps" | grep -c . || true)
+maze=$(pgrep -fc '^[^ ]*python[^ ]* -m experiments\.watermaze_launch kernel ' || true)
+alive=$(( $(printf '%s' "$wraps" | grep -c .) + maze ))
 [ "$alive" -lt "$SEATS" ] || exit 0          # full: the quiet, common case
 for l in $(find "$LOGS" -name 'chain_*.log' -size +0 -mmin -720 2>/dev/null); do
   tail -n1 "$l" | grep -q '^CHAIN DONE ' && continue

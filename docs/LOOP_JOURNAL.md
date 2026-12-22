@@ -6600,3 +6600,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - My slip: I first read the laptop's old log tail as "A2-off not reproduced". It is stale; seed 31 is still training, frozen for tradelab. Nothing was recorded from it.
 - J65: 5 chains alive. Water maze: 0 of 15 cells, waiting for a seat.
 - Served: 4 (a control that could have sunk the result), 3 (the world is tested before a brain is raced in it), 5.
+
+## 2026-12-22 21:15Z · SYSTEM · No open order; two INBOX faults fixed: a stale laptop log, and seats counted wrong
+- `~/bin/laprun` (laptop): a new job sets the old log aside as `NAME.log.prev`. Shown there: the old script kept run one's tail under run two, the new one does not. The running A2-off job was not touched; its old `RESULT` file is now `.prev`.
+- `laptop.py` sets an old `RESULT_*.json` aside at start, so a run that dies leaves no verdict to grep. Test added, red without the line. The flying job is pinned and does not have it.
+- `seat_queue.sh` counts the water maze's kernels as seats. Test added; the old script seats a sixth and fails it. No maze kernel has flown yet, so shown on a planted process only.
+- Guards: decisions and champions rc 0; coverage rc 2 (its reds are the S45 line in INBOX). The laptop as a launcher backend still needs an order (S46 in INBOX).
+- Served: 4 (no old verdict read as a new one), 6 (free seats counted truly).

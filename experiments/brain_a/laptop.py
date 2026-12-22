@@ -144,6 +144,13 @@ def timing(out: str) -> dict:
             "gpu_mib_in_use_peak": max(peak) if peak else "not read", "T4": {"decisions_per_s": 15.21, "mib": 1071}}
 
 
+def aside(out: str, cmd: str) -> None:
+    """An earlier try's result is not this run's: chain_a2off.sh greps the file by name (12-22)."""
+    f = os.path.join(out, f"RESULT_{cmd}.json")
+    if os.path.exists(f):
+        os.replace(f, f + ".prev")
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("cmd", choices=("check", "a2off", "timing"))
@@ -160,6 +167,7 @@ def main(argv=None) -> int:
     # torch.compile starts a worker per core (24 here, 4 on the T4), each with its own torch: compile in line
     os.environ.setdefault("TORCHINDUCTOR_COMPILE_THREADS", "1")
     os.makedirs(a.out, exist_ok=True)
+    aside(a.out, a.cmd)
     res = a2off(a.out) if a.cmd == "a2off" else timing(a.out)
     res["versions"] = v
     with open(os.path.join(a.out, f"RESULT_{a.cmd}.json"), "w") as h:

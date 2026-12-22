@@ -73,4 +73,14 @@ if __name__ == "__main__":
             raise AssertionError("a wrong-size model was run")
         except SystemExit:
             pass
+    with tempfile.TemporaryDirectory(dir="/data/tmp") as d:                   # a run that dies leaves no old verdict
+        f = os.path.join(d, "RESULT_a2off.json")
+        open(f, "w").write('{"verdict": "REPRODUCES"}')
+        laptop.apart, laptop.a2off = (lambda fn, *a: {"ok": True}), (lambda out: 1 / 0)
+        try:
+            laptop.main(["a2off", "--out", d])
+            raise AssertionError("the planted crash did not happen")
+        except ZeroDivisionError:
+            pass
+        assert not os.path.exists(f) and os.path.exists(f + ".prev"), "a dead run left the old verdict standing"
     print("test_laptop_kit: ALL PASS")
