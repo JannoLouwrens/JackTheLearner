@@ -6437,3 +6437,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Re-ran the probe: flagged resume == unbroken on every replay key, 4 envs × 120 rows; plain-resume control differs on every key. Verdict PASS.
 - Limit stated: 0 gradient steps in all three runs (learning_starts > 480) — training continuity across a cut is NOT yet shown. Next: the same probe past learning_starts.
 - Served: 1 (one continuous life through the real runner) and 4 (control fails as it must; the claim sized to what was run).
+
+## 2026-12-22 04:40Z · JACK · J60 (c) — a cut A life now TRAINS exactly as the unbroken one (ruling 240)
+- J57/J58/J52 done; J61 E4 home [3101, 3102], waiter polling — tending not owed.
+- `unbroken_run_probe --learn` (`cea2ed11`): one appended override `algo.learning_starts=280` (in_world `extra`, None = byte-identical, re-set key refused, tested); weights read on the end checkpoints; VOID unless U's weights move between cut and end.
+- Measured (box CPU, ~16 min wall): U trained in the window (all 181 net tensors moved 400→480). Flagged resume == unbroken on every buffer key AND every tensor (nets, 246 optimizer, moments, ratio): 0 differ. Plain-resume control differs on 56/57 world-model, 11/11 actor, 158 optimizer tensors. Verdict PASS.
+- The 03:45 limit (acting only) is closed. Nothing more to build in (c) without a sitting's order for a long unbroken life.
+- Served: 1 (he never stops learning — a cut no longer re-births or re-trains him differently) and 4 (a control that must fail fails; VOID clause had to see training first).
