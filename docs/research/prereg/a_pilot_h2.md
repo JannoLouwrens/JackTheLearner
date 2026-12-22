@@ -31,18 +31,31 @@ read_lives / overrides, jack_env blackout) is opt-in (`JACK_UNBROKEN=1`, `extra=
 Serial, one session a life. Kaggle's week (W51 key in `gpu_budget.json`) shows 18.62 h used at
 12-22 06:30Z → ≈ 11.4 h left, expiring Sat 12-26 00:00Z: both lives fit with ≥ 0.5 h spare each.
 
-## Rule (fixed now, from `stage2_race_h.md`)
+## Rule (J62, ruling 241 — R2 decides; R1 printed beside)
 
-- Each seed "eats late" by ruling 182 against the exact twin: late meals a life ≥ 2 × 1.3714 (= 2.743)
-  AND ≥ 2.371 — so ≥ 2.743. (The draft's "2.74" is this bar rounded; the reader uses the exact value.)
-- **A eats on H at 300k iff ≥ 3 of the 4 seeds (4103–4106) eat late** — B's 2-of-3 rate or better →
-  INBOX first line; an A arm at 1M is worth pricing (the sitting).
-- 2 of 4 → "A as reliable as a coin on H at 300k" — no arm.
-- ≤ 1 of 4 → A is not raced on H at 300k.
-- A new life lost or cut with no complete late life → "not answered", not re-bought.
+Why two lines: the h pilot's per-life rule counts only lives that FINISHED inside 150k–300k. A creature
+that eats lives long, and a life still running at 300k is dropped: 85 % of 4103's late-window meals were
+never counted (`a_pilot_rate_probe`, 12-22). The h read stands as read ONCE; 4103 stays "does not eat" on
+the record and is never re-read.
 
-Printed beside, deciding nothing: each seed's late window and best 50k window ("learned then lost", as
-4103 did), B on H 9.54 / 1.24 / 10.92, B blind 2.91 / 1.21 / 1.65.
+- **R2 (decides).** Late meals per 1,000 decisions in 150k–300k total decisions, over EVERY training
+  life, each life's meals prorated to the decisions that fall in the window — unfinished lives included
+  (a "cut" prefix a later segment recorded whole is dropped, as `read_lives` does). Code:
+  `a_pilot_read.late_rate` (the probe's `rate`). A seed **eats late iff its rate ≥ 2 × the twin's rate**
+  by the same code on the twin's once-read record (`a_pilot_h_s4103_lr0.json`):
+  twin **0.094216** → **bar 0.18843** late meals per 1k decisions (the reader recomputes both and
+  refuses if they differ from these printed numbers).
+- **Verdict: "A eats on H at 300k" iff 4105 AND 4106 both eat late by R2** → INBOX first line; the next
+  slot writes A's arm into `stage2_race_h.md` as a priced table only (the sitting chooses the length).
+  One of two → "a coin on H at 300k": no A arm; the sitting weighs E4's eye for A. None → A is not raced
+  on H at 300k. A new life lost, or with no decision in the window → "not answered", not re-bought.
+- **R1 (printed beside, decides nothing)** — the draft's rule, unchanged: late meals a FINISHED life
+  ≥ 2 × 1.3714 (= 2.743, exact), A eats iff ≥ 3 of 4 (4103–4106). With 4103 "does not eat" on the
+  record, R1's 3-of-4 also needs both new seeds — no outcome is easier under R2 than under the draft.
+- Description only, counting for nothing: 4103 / 4104 / twin by R2 = 0.388 / 0.505 / 0.094.
+
+Printed beside, deciding nothing: each seed's R1 late meals a life and best 50k window, B on H
+9.54 / 1.24 / 10.92, B blind 2.91 / 1.21 / 1.65.
 
 ## What it cannot show
 
@@ -50,7 +63,8 @@ Anything at 1M; A against B (different seeds, venues and twins); whether 4103 re
 
 ## Owed before the freeze
 
-- the sitting's yes (J60 part (c));
-- dry-print both jobs at the freeze pin (done at `bbab9602`: `a_pilot_h2_s4105` / `_s4106`, est 4.0,
-  checkout pinned to the full sha);
+- the sitting's yes — given: ruling 241 (12-22 06:42, J62: "A, launch now", R2 registered first);
+- R2 wired into `a_pilot_read --pilot h2` with a planted test (a long unfinished eating life counts) and
+  mutants red (drop-unfinished; no proration) — committed before any h2 record exists;
+- dry-print both jobs at the freeze pin;
 - `kaggle quota` ≥ 4.5 before each life (`a_pilot_h.md`'s rule).

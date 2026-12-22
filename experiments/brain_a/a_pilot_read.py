@@ -35,6 +35,7 @@ import tempfile
 from pathlib import Path
 
 from experiments.brain_a import in_world as W
+from experiments.brain_a.a_pilot_rate_probe import rate as _rate
 
 B_BESIDE = {"late_meals_a_life": 13.5, "late_sustained": 0.352, "runs": 20,
             "src": "J32 B+K1 cut at 300k, experiments/forge/r2_ruler.py, metric ff3b46358c5b"}
@@ -76,6 +77,11 @@ PILOT_CFG = {
     "h2": {"lives": {"s4105": (4105, False), "s4106": (4106, False)},
            "world": "e2h", "prior_read": Path("/data/jack-logs/brain_a/a_pilot_h/read/read.json"),
            "prior_text": {"twin_s4103": 1.37, "s4103": 1.75, "s4104": 21.82}, "need": 3,
+           # J62 / ruling 241: R2 decides — late meals per 1k decisions in 150k-300k, EVERY training life
+           # prorated to the window (unfinished included); a seed eats iff >= 2 x the twin's rate by this
+           # code on the twin's once-read record. Bar printed in the frozen text: 0.18843 (2 x 0.094216).
+           "r2_twin_rec": Path("/data/jack-logs/brain_a/in_world/a_pilot_h_s4103_lr0.json"),
+           "r2_twin_text": 0.094216, "r2_bar_text": 0.18843,
            "read_dir": Path("/data/jack-logs/brain_a/a_pilot_h2/read"),
            "beside": {"B on H (E2CM-H) s3101-3103": [9.54, 1.24, 10.92],
                       "B blind (E2CM-Z) s3101-3103": [2.91, 1.21, 1.65]},
@@ -104,6 +110,55 @@ _H2 = {"yes": "A eats on H at 300k ({n} of 4 seeds eat late, B's 2-of-3 rate or 
        "coin": "A as reliable as a coin on H at 300k (2 of 4) — no arm",
        "no": "A is not raced on H at 300k ({n} of 4 eat late)",
        "short": "not answered — {miss} not readable (a_pilot_h2.md; not re-bought)"}
+
+
+def late_rate(lives: list):
+    """R2 (a_pilot_h2.md, J62): late meals per 1,000 decisions in PILOT_LATE over EVERY training life,
+    each life's meals prorated to the decisions that fall in the window — an unfinished life counts. A
+    "cut" prefix a later segment recorded whole is dropped (as read_lives does). None = no decision in
+    the window (not readable)."""
+    tr = [l for l in lives if l.get("train", True)]
+    whole = {(l.get("seed"), l["start"], l.get("segment", 0)) for l in tr if l["cause"] != "cut"}
+    tr = [l for l in tr if not (l["cause"] == "cut" and any(
+        k[:2] == (l.get("seed"), l["start"]) and k[2] > l.get("segment", 0) for k in whole))]
+    return _rate(tr, *W.PILOT_LATE, n=W.NUM_ENVS)
+
+
+def r2_bar(C: dict) -> tuple:
+    """(twin rate, bar) from the twin's once-read record, refused unless it says what the text prints."""
+    f = C["r2_twin_rec"]
+    if not Path(f).exists():
+        raise ValueError(f"twin record {f} missing: R2 has no bar without it")
+    tw = late_rate(json.loads(Path(f).read_text())["lives"])
+    if tw is None or round(tw, 6) != C["r2_twin_text"] or round(2 * tw, 5) != C["r2_bar_text"]:
+        raise ValueError(f"twin rate {tw} / bar {None if tw is None else 2 * tw} != the text's "
+                         f"{C['r2_twin_text']} / {C['r2_bar_text']}")
+    return tw, 2 * tw
+
+
+_R2 = {"yes": "A eats on H at 300k (R2: 4105 AND 4106 both eat late) -> INBOX first line; next slot "
+              "prices A's arm in stage2_race_h.md (the sitting chooses the length)",
+       "coin": "a coin on H at 300k (R2: 1 of 2 new seeds eats) — no A arm; the sitting weighs E4's eye",
+       "no": "A is not raced on H at 300k (R2: neither new seed eats)",
+       "short": "not answered — {miss} not readable by R2 (a_pilot_h2.md; not re-bought)"}
+
+
+def branches_r2(got: dict, C: dict) -> str:
+    try:
+        tw, bar = r2_bar(C)
+    except ValueError as e:
+        return f"R2 (decides): REFUSED — {e}"
+    lab = {}
+    for k in C["lives"]:
+        v = got[k].get("late_rate_per_1k") if got[k]["state"] == "home" else None
+        lab[k] = "not readable" if v is None else ("eats late" if v >= bar else "does not eat late")
+    each = ", ".join(f"{k} {got[k].get('late_rate_per_1k')} {v}" for k, v in lab.items())
+    miss = [k for k, v in lab.items() if v == "not readable"]
+    tail = f" ({each}; twin rate {tw:.6f}, bar {bar:.5f} late meals per 1k decisions)"
+    if miss:
+        return "R2 (decides): " + _R2["short"].format(miss=miss) + tail
+    n = sum(v == "eats late" for v in lab.values())
+    return "R2 (decides): " + _R2["yes" if n == 2 else ("coin" if n == 1 else "no")] + tail
 
 
 def branches_h2(got: dict, C: dict) -> list:
@@ -158,8 +213,11 @@ def read_one(src: Path, seed: int, lr0: bool, pilot: str = "s2") -> dict:
     emb = rec.get("read") or {}
     if "error" not in emb and emb and any(emb.get(k) != r[k] for k in r):
         return {"state": "refused", "why": f"recomputed read {r} != kernel's {emb}"}
-    return {"state": "home", "read": r, "cut": rec.get("cut"), "last_step": rec.get("last_step"),
-            "rc": rec.get("rc")}
+    out = {"state": "home", "read": r, "cut": rec.get("cut"), "last_step": rec.get("last_step"),
+           "rc": rec.get("rc")}
+    if "r2_twin_rec" in PILOT_CFG[pilot]:
+        out["late_rate_per_1k"] = late_rate(rec["lives"])
+    return out
 
 
 RULING = "branch (ruling 182)"
@@ -197,7 +255,11 @@ def branches(got: dict, pilot: str = "s2") -> list:
     """Ruling 182's labels (set 20:56Z 12-05, before any pilot life was home). A reading, never a
     verdict: the frozen prereg's pilot decides nothing. pilot="e2": the same rule on 4103/4104/twin 4103."""
     if "prior_read" in PILOT_CFG[pilot]:
-        return branches_h2(got, PILOT_CFG[pilot])
+        C = PILOT_CFG[pilot]
+        r1 = branches_h2(got, C)
+        if "r2_twin_rec" in C:           # J62: R2 decides; R1 printed beside, deciding nothing
+            return [branches_r2(got, C)] + ["R1 (beside, decides nothing): " + b for b in r1]
+        return r1
     C, say = PILOT_CFG[pilot], _SAYS[pilot]
     k1, k2, kt = C["first"], C["second"], C["twin"]
 
@@ -253,7 +315,9 @@ def _print(res: dict) -> None:
         if g["state"] == "home":
             r = g["read"]
             print(f"{k:11s} late meals a life {r['late_meals_a_life']}  (late lives {r['late_lives']}"
-                  f" of {r['lives']}; cut {g['cut']}, last_step {g['last_step']})")
+                  f" of {r['lives']}; cut {g['cut']}, last_step {g['last_step']})"
+                  + (f"  | R2 late meals per 1k decisions {g['late_rate_per_1k']}"
+                     if "late_rate_per_1k" in g else ""))
         else:
             print(f"{k:11s} {g['state'].upper()}: {g['why']}")
     if "beside" in res:
