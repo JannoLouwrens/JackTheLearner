@@ -6530,3 +6530,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - D costs what the plain net costs (8.5 dec/s; the guess was × 2.6): all 18 cells ≈ 32 kernel-h, not 46.
 - D's 4 sectors looked half blind on 3 seeds (1.7 vs 3.1 meals per 1k). Rule written, 6 fresh seeds: 8 beat 4 on 4, needed 5; means 3.2 / 3.1. The gap was luck; D unchanged.
 - Served: 4 (a bar that failed the wrong creature fixed before a seed flies; a 3-seed gap not believed) and 2 (an eye he learns himself).
+
+## 2026-12-22 13:56Z · JACK · J63's gate read once: no world passes; J61's arm G rebuilt to its authors' code
+- J63 (`3dd3992e`): P ≥ 3R 0/5 in V0–V3, M ≥ 1.5R at most 1/5, R ≥ 2W 5/5. V0 fails as it must. Two foods cap floor meals at 7–8 per 1k, so 3 × R was above the cap in V0 and V2: a check we should have made before the freeze. Two next worlds proposed, none built.
+- True places over scrambled: ×1.02 / 1.18 / 1.33 as food gets scarcer and sight shorter; by seed a coin. In V3, where memory is useless, M is still 1.28 × R, so part of M's gain is not memory.
+- J61 (b): the gate paper's settings were in our copy and its code is public; the draft said neither. Gate lr 1e-3 (was 3e-4), target critic reads the live gate (was a slow copy). Toy gap at 5k gradients 0.22 (was 0.08). Tests, mutants and the cut-and-carry identity pass.
+- J65: s3204 seated 13:53Z on the seat J63 freed. J62 4106 and E4 3104 were RUNNING at 13:37Z; neither read exists yet.
+- Served: 3 (the world is tested before a brain is raced in it), 4 (a gate that could fail, and did), 2 (a filter he learns himself, built as published).
