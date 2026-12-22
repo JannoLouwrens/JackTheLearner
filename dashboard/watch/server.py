@@ -4,7 +4,7 @@ import glob, json, os, queue, re, shutil, subprocess, threading, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 H = Path.home() / "jack"; APP = Path(__file__).resolve().parent; W = H / "watch"; SNAPS = W / "snaps"
-PORT = int(os.environ.get("WATCH_PORT", 8765)); PY = os.environ.get("WATCH_PY", str(H / "v-a2off/bin/python")); REPO = H / "repo"
+PORT = int(os.environ.get("WATCH_PORT", 8765)); PY = os.environ.get("WATCH_PY", str(H / "v-a2off/bin/python")); REPO = W / "repo"; WPY = str(H / "envs/watch-world/bin/python")   # own code copy and own env for his world
 MAXCK, KEEP, RUNS_KEPT = 60e6, 12, 2     # small brains only, 12 per run, 2 newest runs: about 200 MB at most
 L = threading.RLock(); clients = set(); S = dict(speed=1.0, stage="new", run="", seen=0.0); runs = {}; P = dict(p=None, run="", step=None, scene=None)
 def push(o):
@@ -48,7 +48,11 @@ def scan():
             try:
                 j = json.loads(f.read_text()); e = j.get("episodes") or j["runs"][0]["episodes"]; twin = round(sum(x[1] for x in e) / len(e), 1)
             except Exception: pass
-        out[rid] = dict(id=rid, env=g("id"), total=int(float(g("total_steps") or 0)), steps=[0] + have, curve=curve, band=band, twin=twin, upd=upd)
+        about = {}
+        for f in (top.parent / "ABOUT.json", SNAPS / rid / "ABOUT.json"):
+            try: about = {k: str(v)[:600] for k, v in json.loads(f.read_text()).items()}; break
+            except Exception: pass
+        out[rid] = dict(about=about, id=rid, env=g("id"), total=int(float(g("total_steps") or 0)), steps=[0] + have, curve=curve, band=band, twin=twin, upd=upd)
     for x in sorted(out.values(), key=lambda x: -x["upd"])[RUNS_KEPT:]:
         shutil.rmtree(SNAPS / x["id"], ignore_errors=True); out.pop(x["id"])
     with L: runs.clear(); runs.update(out)
@@ -58,7 +62,7 @@ def status():
     fr = bool(u) and sh("systemctl", "--user", "show", "-p", "FreezerState", "--value", u[0]) == "frozen"
     g = sh("/usr/lib/wsl/lib/nvidia-smi", "--query-gpu=utilization.gpu,temperature.gpu", "--format=csv,noheader,nounits").split(",")
     lock = subprocess.run(["flock", "-n", str(Path.home() / "gpu.lock"), "true"]).returncode != 0
-    return dict(training=bool(u), frozen=fr, tradelab=lock, gpu=int(g[0]) if len(g) == 2 else None, temp=int(g[1]) if len(g) == 2 else None)
+    return dict(jobs=[x.removeprefix("jack-gpu-").removesuffix(".service") for x in u], training=bool(u), frozen=fr, tradelab=lock, gpu=int(g[0]) if len(g) == 2 else None, temp=int(g[1]) if len(g) == 2 else None)
 def cur():
     r = runs.get(S["run"]) or (max(runs.values(), key=lambda x: x["upd"]) if runs else None)
     if not r: return None, None
@@ -80,8 +84,8 @@ def drive():
     if not on: send(run=False); return
     if not r: return
     if not p:
-        env = dict(os.environ, PYTHONPATH=str(REPO), PYTHONDONTWRITEBYTECODE="1", MUJOCO_GL="disabled")
-        p = subprocess.Popen(["nice", "-n", "19", PY, str(APP / "player.py"), str(SNAPS / r["id"] / "config.yaml")], cwd=W, env=env, text=True,
+        env = dict(os.environ, PYTHONPATH=str(REPO), PYTHONDONTWRITEBYTECODE="1", MUJOCO_GL="disabled", JACK_NATIVE_DIR=str(W / "native"), PATH=f"{W}/shim:{os.environ['PATH']}")
+        p = subprocess.Popen(["nice", "-n", "19", WPY if "JackWorld" in r["env"] else PY, str(APP / "player.py"), str(SNAPS / r["id"] / "config.yaml")], cwd=W, env=env, text=True,
                              stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=open(W / "player.log", "w"))
         P.update(p=p, run=r["id"], step=None); threading.Thread(target=pump, args=(p,), daemon=True).start(); send(speed=S["speed"])
     if P["step"] != st:

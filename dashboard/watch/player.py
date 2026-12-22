@@ -25,21 +25,27 @@ def handles(env):
         u, seen = n, seen + 1
     raise RuntimeError("no MuJoCo world found inside this environment")
 
-def scene(m, d, follow):
+def scene(m, d, follow, je=None):
+    food = je.w.drives._food if je is not None else {}
     G = []
     for g in range(m.ngeom):
         c = m.geom_rgba[g].copy(); mat = m.geom_matid[g]
         if mat >= 0: c = m.mat_rgba[mat].copy()
-        if c[3] == 0 or m.geom_group[g] > 2: continue
+        if c[3] == 0 or m.geom_group[g] > (3 if follow else 2): continue    # his own body is drawn in group 3
         t = int(m.geom_type[g]); s = m.geom_size[g].tolist()
         if t == mujoco.mjtGeom.mjGEOM_MESH: t, s = int(mujoco.mjtGeom.mjGEOM_BOX), m.geom_aabb[g][3:].tolist()
         G.append(dict(id=g, t=t, s=[round(x, 4) for x in s], c=[round(float(x), 3) for x in c], move=bool(m.body_weldid[m.geom_bodyid[g]] != 0),
                       name=mujoco.mj_id2name(m, mujoco.mjtObj.mjOBJ_GEOM, g) or ""))
+        G[-1]["food"] = G[-1]["name"] in food
+    foods = list(food)
     f = -1
     if follow:                                  # the tree with the most joints that is not a loose object
         dof = np.bincount(m.body_rootid[m.dof_bodyid], minlength=m.nbody); r = int(dof.argmax())
         f = next((i for i, x in enumerate(G) if m.body_rootid[m.geom_bodyid[x["id"]]] == r), -1)
-    return G, f
+    if f >= 0:
+        r = m.body_rootid[m.geom_bodyid[G[f]["id"]]]
+        for x in G: x["me"] = bool(m.body_rootid[m.geom_bodyid[x["id"]]] == r)
+    return G, f, foods
 
 def pose(d, ids):
     q = np.zeros(4); out = []
@@ -60,10 +66,10 @@ def main(cfg_path):
     if "life_log" in (cfg.env.wrapper or {}): cfg.env.wrapper.life_log = None
     cfg.algo.compile.enabled = False; cfg.env.capture_video = False
     fabric = Fabric(accelerator="cpu", devices=1, precision="32-true")
-    seed = int(time.time()) % 100000
+    seed = int(time.time()) % 900                      # his world multiplies the seed: keep it small
     env = make_env(cfg, seed, 0, None, "watch")()
     obs = env.reset(seed=seed)[0]
-    m, d, dt, je = handles(env); G, follow = scene(m, d, jack); ids = [g["id"] for g in G if g["move"]]
+    m, d, dt, je = handles(env); G, follow, foods = scene(m, d, jack, je); ids = [g["id"] for g in G if g["move"]]
     fixed = [g["id"] for g in G if not g["move"]]
     emit(k="scene", geoms=G, fixed=pose(d, fixed), dt=dt, follow=follow, jack=jack)
     cont = hasattr(env.action_space, "low"); dims = tuple(env.action_space.shape) if cont else (int(env.action_space.n),)
@@ -76,10 +82,10 @@ def main(cfg_path):
     def fresh():
         nonlocal obs, ret, n, info
         obs, info = env.reset(seed=int(np.random.randint(1 << 30))) if not jack else env.reset(); ret = 0.0; n = 0; player.init_states()
-        nonlocal m, d
-        m2, d2, _, _ = handles(env)
+        nonlocal m, d, je, foods
+        m2, d2, _, je = handles(env)
         if m2 is not m:
-            m, d = m2, d2; G2, f2 = scene(m, d, jack); ids[:] = [g["id"] for g in G2 if g["move"]]
+            m, d = m2, d2; G2, f2, foods = scene(m, d, jack, je); ids[:] = [g["id"] for g in G2 if g["move"]]
             emit(k="scene", geoms=G2, fixed=pose(d, [g["id"] for g in G2 if not g["move"]]), dt=dt, follow=f2, jack=jack)
     while True:
         while not Q.empty() or player is None or not run:
@@ -103,6 +109,9 @@ def main(cfg_path):
             last = time.perf_counter(); x = dict(k="f", p=pose(d, ids), t=round(n * dt, 2), ret=round(ret, 1), ep=ep, a=[round(float(v), 2) for v in np.ravel(a)[:8]])
             for key in ("meals_this_life", "life", "death_cause"):
                 if key in info: x[key] = info[key]
+            if je is not None:                                          # what he needs, and which food is there to eat
+                dr = je.w.drives; x["need"] = dict(e=round(float(dr.state.e), 3), i=round(float(dr.state.i), 3))
+                x["fd"] = {n: int(dr.t >= dr._respawn_at.get(n, 0)) for n in foods}
             emit(**x)
         if term or trunc:
             emit(k="end", ret=round(ret, 1), ep=ep, died=bool(term), why=str(info.get("death_cause", ""))); ep += 1
