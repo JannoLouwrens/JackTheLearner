@@ -3,93 +3,141 @@
 > Rewritten each sweep (Mon, Thu), ≤ 12 KB; history in `FIELD_WATCH_LOG.md`.
 > Nominates arms; adopts nothing, changes no spec, threshold or decision.
 
-**Sweep:** 2026-12-14 (Mon). Window: papers submitted 12-03 → 12-14. The log
-has no lines for Mon 12-07 or Thu 12-10. This desk cannot tell why. It is the
-third and fourth missed sweep since 11-23, so the window was widened to cover them.
+**Sweep:** 2026-12-22 (Tue, ordered by S44). Window: papers 12-11 → 12-22, plus a
+search back to May on one question, because J63 is stuck on it: *how do you show
+that a world needs memory or planning?* The last real sweep was 12-14: 12-17's
+session was refused, and the launcher log has no start for Mon 12-21.
 
-**Marks.** [V] relayed from the page's own text, quotes ≤ 120 chars ·
-[S] a fetch summariser's extraction of an HTML page cut at ~40k chars (weak:
-check the PDF table before citing) · [c] title or listing only · [R] read in
-this repo today. No abstract was read whole.
+**Marks.** [V] verbatim page text relayed by a fetch agent · [S] a summariser's
+extraction (weak: check the PDF before citing) · [c] title or abstract only ·
+[R] read in this repo today · [I] this desk's inference. No PDF was readable here.
 
 ## Coverage
 
-| Front | Queries (arXiv API, 12-03→12-14) | Rows | Opened |
+| Front | Query (arXiv API) | Rows seen / total | Opened |
 |---|---|---|---|
-| 1 Cores | "world model" cs.LG/AI (40 of **88**; 24 of the 40 from summary) · active inference / loss of plasticity / continual RL | 45 | 3 |
-| 2 Fusion, senses | multisensory / tactile / olfaction / interoception / homeostatic (30 of **38**) | 30 | 2 |
-| 3 Memory | "episodic memory" + agent | 2 | 0 |
-| 4 Curriculum, curiosity | curiosity / intrinsic motivation / learning progress / autotelic · UED / open-ended / curriculum | 23 | 1 |
-| 5 Worlds | survival / Crafter / Craftax / MuJoCo + agent; MuJoCo changelog (web search) | 24 | 1 |
-| 6 Adults, ears | KWS / vocal learning / language acquisition · VLM reward / LLM teacher (**0 rows**) | 6 | 1 |
-| Biology | q-bio.NC + learning / replay / critical period / infant | 12 | 0 |
+| 1 Cores | "world model" cs.LG/AI · plasticity, continual RL, active inference | ~45 / 107 · 5 / 5 | 2 |
+| 2 Fusion, senses, needs | multisensory, olfaction, interoception, homeostasis | 10 / 10 | 0 |
+| 3 Memory | episodic / spatial memory, cognitive map | 17 / 17 | 0 |
+| 4 Curriculum, curiosity | curiosity, learning progress, autotelic, UED | 6 / 6 | 0 |
+| 5 Worlds | Craftax, foraging, partially observable (from 12-01) · POMDP + RL (from 09-01) | ~48 / 76 · 29 / 29 | 5 |
+| 6 Adults, ears | keyword spotting, vocal learning · LLM teacher, reward model · two web searches (TTS, ASR) | 3 / 3 · 7 / 7 | 0 |
+| Biology | q-bio.NC foraging, replay, infant, navigation (from 11-25) | 6 / 6 | 0 |
 
-**Gaps (not "nothing found").** 48 world-model rows and 8 multisensory rows
-were never seen (page caps). The VLM-reward / LLM-teacher query returned zero,
-which is probably a query too narrow rather than an empty field. No ASR/TTS/LLM
-model-release check was run this sweep. MuJoCo: web search found no release
-after 3.11.0 (07-27), and GitHub was not fetched, so the 11-16
-`mujoco>=3.1.0` hazard is still un-rechecked (third sweep). dreamerv3 / MLX /
-Craftax repos were not checked. The export API returned **no 429s** this
-time, so front 6's 12-03 gap was a rate limit and not a pattern.
+**Gaps.** About 60 world-model rows and 28 partial-observability rows were never
+seen. Front 6 rests on blog roundups, with no model card opened.
 
 ---
 
 ## NOMINATIONS
 
-### N1 — Weight decay in place of the wipe: a round-2 line on `B+K1`, with a measured prior (Learning core; Death & persistence)
+### N1 — Two twins for any "memory pays" claim: a clock, and an erased memory (Working memory; World)
 
-**Source.** *Do Dead Units Stay Dead? A Unit-Level Study of Loss of
-Plasticity*, arXiv:2612.17786 (12-10). An analysis paper with no code. Its
-pre-registration scorecard is reported as 33 of 53 predictions held and 13 failed [V].
+**Source.** *Memory or a Clock?*, [2610.33816](https://arxiv.org/abs/2610.33816)
+(10-24, one author, preprint; code and checkpoints public).
 
-**Verified.** Continual ImageNet, 2,000 two-class tasks, 3,000 updates each,
-3 conv + 2×128 ReLU + linear head, SGD momentum 0.9 lr 0.01, 40 runs [V].
-- "after 98% of switch-offs, the unit is active again within ten tasks" [V]. Strictly dead units come back 61–71% within 100 tasks [V].
-- **Weight decay 1e-5: none of 10 runs fell in 2,000 tasks.** Under the original protocol, 38 of 40 fell (first fall at task 1,238–1,801) [V].
-- **Head never reset:** first fall at task 48–250, more than ten times sooner. A head redrawn each task falls at 481–1,109 [V].
-- A step-size ramp **halves switch-offs but does not delay the fall** (median −126 tasks, 99% CI −225 to +163). The predicted delay is excluded [V].
-- Under Adam, 2 of 10 fell and recovered, and none ended at chance [V].
+**Verified [V].** One 7×7 grid task seen through a 5×5 view, A2C, 200k–300k steps, **on one
+laptop CPU**. Success on maps never seen in training, 95% intervals:
 
-**Seat / arena.** Learning core (LC.03 holder) through the forge's round 2 on
-`B+K1` (`FORGE_POOL.md:41–71` [R]). That page lists "weight decay / spectral
-norm on the critic" under **"No prior in the files yet — a RESEARCH question"**
-(`FORGE_POOL.md:98–101` [R]). This supplies a prior, with a value, though
-weak in transfer. Proposed line, one change: **AdamW weight decay on actor
-and critics, no wipes**, judged beside P0–P6 and C5 on the late half. END-FIT 2
-(a Jack in people's hands cannot be wiped every 50k decisions,
-`FORGE_POOL.md:48` [R]) is the reason to want a guard that never fires. It
-also feeds `LF.06`, the hand-over gate.
+| Arm | Success | Seeds |
+|---|---|---|
+| LSTM | 95.0 [93.7, 96.3] | 20 |
+| same LSTM, state zeroed every step | 67.0 [65.1, 68.8] | 20 |
+| memoryless net, same size | 65.1 [62.6, 67.6] | 10 |
+| **memoryless net + the time step as one input** | **91.7 [89.7, 93.5]** | 20 |
 
-**Two readings for lines already in the pool:**
-- **P1 (ReDo):** the step-size result is a measured instance of LESSONS 8. Fewer dead units did not mean a later collapse, so dormancy is a proxy for plasticity. This supports §5's prediction, already on file, that P1 sits **below** K1.
-- **P5 (injection, fresh head):** a reset head buys ten times the life. That is direct support for P5's mechanism.
+The usual comparison (LSTM against a small memoryless net) read +25.1 points. Against a
+memoryless net that can tell the time, +3.3 [0.9, 6.0] was left.
+Also: whether a run "acquired" the task flipped for 8 of 30 LSTM runs when only the
+evaluation's sampling seed changed.
 
-**Cost.** One more P-line at round 2's rung (S ≥ 150k, the same seeds as the
-others). That is the price of any other P-line, CPU or Kaggle CPU. SBX's optimiser is optax.
-Swapping in `adamw` is likely a small code change rather than a knob [c, not checked].
+**Seat / arena.** Working memory (`WM.01`, `WM.02`); World, through J63's next venue.
+- **Hand foragers:** add **T**, which is R plus a timer since his last meal, with no
+  places. The gate already hints at the need: in V3, where remembered places are useless
+  by construction, M still made 1.28 × R and M-x 1.18 × R (`stage2_venue.md` [R]).
+  M-x scrambles *where* but keeps *when*. T asks whether *when* alone pays.
+- **Learners** (J63's owed check: B+K1, B-mem, blind twin): add **B + clock**
+  (decisions since birth and since the last meal) and **B-mem with its state zeroed each
+  decision**. "The world pays for memory" should need B-mem to beat both.
 
-**Might win:** it is the only guard in the pool that is continuous, cheap and
-zero-event, so no life can straddle it. That attacks the measured 20.5%
-straddle-failure rate (`FORGE_POOL.md:46` [R]) at its root. The record's
-"layer normalization and weight decay together" (Lyle 2024,
-`PUBLISHED_PRIORS.md:972` [R]) points the same way.
+**Cost.** T: 5 cells on one world. The gate's 100 cells took 5.2 kernel-h [R], so about
+0.3 kernel-h. B + clock at 300k × 5 seeds: about 15–25 core-h on Kaggle CPU at the
+forge's 3–5 h a run [R]. The erased twin costs what B-mem costs. No GPU.
 
+**Might win:** food that regrows on a fixed delay is the kind of world where timing can pass
+for memory. A venue passed without this twin could send GPU weeks into a race a timer wins.
 **Might lose:**
-1. Supervised continual ImageNet with SGD, not replay SAC with Adam. Under Adam the paper's own collapse dynamics differ.
-2. §5 says K1's rescue is a *collapse*, not dormancy, and Lyle 2023 finds plasticity loss "often occurs in the absence of saturated units" [R].
-3. J17's h1 (LN + weight decay) failed a *different* cure rule (eye runaway, one seed; ruling 77/92 [R]). That is not this question, but it is a loss on file.
-4. The value 1e-5 is SGD-coupled. AdamW's decoupled decay needs its own value, and none is on file.
-5. ≤ 10 runs per setting, medians and ranges, no CIs on the headline.
+1. Jack feels his hunger, and hunger is already a rough clock since the last meal [I]. B + clock may add nothing. That would be a clean, cheap null.
+2. Their reward falls with time (1 − 0.9t/32), which favours a clock. The authors did not test a reward that ignores time [V].
+3. One task, one algorithm, 32-step episodes; his lives run thousands of decisions.
 
+### N2 — Split the headroom clause: add a "told, but greedy" forager; let spacing exceed sight (World)
+
+**Source.** *Forager*, [2605.01131](https://arxiv.org/abs/2605.01131) (RLJ 2026, v2
+10-17; White lab; [CPU](https://github.com/steventango/forager) and
+[JAX](https://github.com/steventango/continual-foragax) code, licence not seen).
+
+**Verified [V].** A gridworld with two food patches and a dial on how far the agent sees.
+Two told references: **Search Oracle** (full state) and **Search Nearest** (goes to the
+closest food; definition [S]). DQN, 30 trials:
+- widest sight: DQN "performed similarly to the Search Oracle";
+- sight 7: it "resembled Search Nearest in behavior";
+- sight 3 and 5: "do not allow the agents to see across the gap", and it does worse than both.
+
+The scores exist only in a figure this desk could not read. Slow-returning food is worth +30,
+fast-returning food +1. Food returns to its old place or a random one, by option.
+
+**Seat / arena.** World (`W.1`–`W.8`), as a design prior for J63's **V5**. Two changes:
+1. **Add forager N:** told where every food is, walks to the nearest one that is up, plans nothing. Then P against N is what *planning* pays and N against R is what *seeing or remembering* pays. Today P ≥ 3 × R mixes the two, so a pass could not say which brain it favours.
+2. **Set the gap between foods by sight:** each food out of view from the others. This is published support for J63's own sizing: spacing is the dial, not short sight alone [R].
+
+**Cost.** N is 5 cells a world, about 0.3 kernel-h. Spacing is the build V5 already needs.
+Smoke P / W first, as the sizing note asks.
+
+**Might win:** if P ≈ N everywhere, his world pays for finding food and not for thinking
+ahead. That is worth knowing before brain A's arm is priced.
+**Might lose:**
+1. A grid with no body, needs or death; only the design idea transfers (LESSONS 4). Forager itself is not nominated as a venue.
+2. The sight sweep ran only DQN, no memory agent. It shows that short sight hurts, not that memory cures it.
+3. Foods of unequal worth would open planning headroom, but the gate counts meals, not worth. That is a new ruler, for a sitting to decide.
+
+### N3 — A frozen random memory core beside B-mem: does *learning* to remember pay? (Working memory) — SCORED, INELIGIBLE
+
+**Source.** *Does Learning Recurrent Networks Matter in Partially Observable RL?*,
+[2610.13197](https://arxiv.org/abs/2610.13197) (10-09,
+[code](https://github.com/Aphlios/FRN-POMDP), not opened).
+
+**Verified [V].** The recurrent core is random and never trained; the layers around it learn.
+- POPGym (18 settings, 10 seeds, 20M steps): frozen LRU 0.464, trained LRU 0.458; frozen GRU reaches 88.7% of the trained GRU.
+- Masked MuJoCo control (10 seeds, 60M steps): frozen LRU 791.8 against 831.9; frozen GRU 772.9 against 842.8.
+- One-bit recall: frozen LRU 100% up to 256 steps, trained LRU up to 512.
+
+**Seat / arena.** Working memory, beside B-mem. Plastic-only bars it from being a part of
+him, so it is a yardstick: B-mem must beat it or its learned core has not earned its
+place. It also tests a named fault. B-mem at chunk 64/32 gets gradient through ≤ 31 steps,
+too few for the 32- and 64-step dark spells (PRIORS §6 [R]). A frozen core needs no such
+gradient, and its stored states never go stale [I].
+
+**Cost.** One arm beside B-mem, on `B-7d`'s row first (9.89 core-h in all [R]). Likely
+cheaper per update, as the core needs no backward pass [I, unmeasured].
+
+**Might win:** a tie says the memory recipe (window, learning rate) is what is broken.
+**Might lose:** PPO and PQN at 10–60M steps, never SAC at 1M; no intervals in the text; no
+clock or erased-state control, so N1's objection applies to this paper too.
 ---
 
 ## EVIDENCE ON LIVE NOMINATIONS
 
-- **12-03 N1 (EFE known-answer for `wm-efe`)** and **12-03 N2 (CORA / fixed-rotation twin for `WM.02`):** no repo hit outside these two files [R]. Unentered. No new paper.
-- **11-26 N1 (stability gap → `LF.06`, ruling 129):** still held [R]. SPM 2612.08289 (below) is a *lifelong* plasticity method whose oracle needs the task boundary, so it does not answer the hand-over question.
-- **11-26 N2:** in the pool as K9/C4 [R]. The dead-units paper's "head never reset → ten times sooner" fits the K-family's premise that resets work, but it measures supervised learning, not SAC.
-- Still unentered, no repo hit [R]: 11-19 N1–N3, 11-12 N2, 11-11 N1–N3.
+- **12-14 N1 (weight decay, no wipes): raced and LOST.** P7 scored 0.005 against B+K1's 0.809 in forge round 3 (`2194bc83` [R]). Closed. PRIORS §34 explains it: the source's win was supervised learning with SGD.
+- **11-26 N1 (stability gap → `LF.06`):** new evidence on *what* forgets. [2612.22921](https://arxiv.org/abs/2612.22921) (PPO, 10 seeds, [code](https://github.com/KisungShin-SNU/compass)): protecting only the actor kept 0.98–1.17 of past-task return, only the critic −0.10–0.61, nothing −0.12–0.69 [V]. When `LF.06` is re-earned, print actor drift and critic error separately. It also leans towards A-M4 (actor-only) in `FORGE_POOL.md`. SAC was only a side test [S].
+- **Unentered, no new evidence:** 12-03 N1 and N2, 11-19 N1–N3, 11-12 N2, 11-11 N1–N3.
+
+**CORRECTION (front 5).** 12-14 said no MuJoCo release existed after 3.11.0. That was wrong,
+and this desk's own log already held 4.0.1. The changelog now shows **4.2.0 (12-16)** [V].
+`requirements.txt:23` is still `mujoco>=3.1.0`, unbounded [R]. Rows about his world are
+safe (pinned to 3.17.0, ruling 76); a fresh install from `requirements.txt` is not.
+
+**Records.** dreamerv3 head still `e01491f`; SBX 0.28.0; Craftax 1.7.0; MLX now 0.33.0, date unread.
 
 ---
 
@@ -97,34 +145,30 @@ straddle-failure rate (`FORGE_POOL.md:46` [R]) at its root. The record's
 
 | Item | What it is | Promote on |
 |---|---|---|
-| **BodyFutures** 2612.17733 | An interoceptive world model predicts future body state and "Future Action Capacity" (FeverAnt: MuJoCo Ant with heat, wear, energy). PPO from scratch with a preservation reward. 5 seeds × 50 episodes, hierarchical CIs: task reward 0.919 vs 0.824 (Δ 0.095 [0.065, 0.124]), effort/contact −0.060 [V]. Two confounds: the arms use **different learning rates** (1e-4 vs 3e-4), and **there is no component ablation**. The authors say the result "does not establish that the forecast term alone … causes the gains" [V]. The IWM is frozen after fitting, which would be ineligible inside him. The only interoception-in-an-agent paper in three sweeps (Interoception and Body schema seats, `NE.02` / `UB.14`). | An equal-LR rerun plus a forecast-term ablation; code. Then it becomes an arm: his own plastic forecast of his needs as an auxiliary target. |
-| **KWS-M33** 2612.18764 | A streaming, causal ear of **39,847 weights**: GSC v2 official test 94.27% on 3 seeds at 3.83 MMAC/s; DS-CNN-40K 92.53, BC-ResNet-causal-40K 93.41 [V/S]. It is a student distilled from a 583K teacher and a frozen openWakeWord teacher (an adult's outputs as targets, weights not inside the student). Runs on a Cortex-M33 MCU, hardware unlike ours. Sole author with patents pending, no code URL. Our N7-kws-2 BC-ResNet-1 row PASSED at 96.3–97.5 *non-streaming* [R], so this is a streaming reference, not a better ear. | A repro kit URL; an undistilled student number (what the adult's teaching buys). |
-| **Hear the Contact** 2612.09437 | An acoustic world model predicts the sound of the robot's contacts. Contact rate 13% (motion only) → 91% (with sound) [V]. Pretrained on ObjectFolder sim, 3 seeds, labelled "Preliminary". The idea of sound as a teacher of touch is a fusion arm idea (`UB.10`, Touch). | A from-scratch variant; anything beyond one demonstrator and one room. |
-| **SPM** 2612.08289 | Revives dead units and rescales gradients in rank-deficient layers. Tested on JellyBeanWorld, CW10, CartPole. Uses a task-boundary **oracle that baselines lack**. CW10 583.7 ± 163 vs 431.2 ± 120, **p = 0.135** [S]. The repo README describes a differently named method (PALR) [S]. | A boundary-free run; the dead-only / rank-only controls the authors list as "not yet run". |
-| Carried from 12-03 | ZeroHero 2611.34635; JEP-AV 2611.37579; M-TaSA 2612.00827; Stone Island 2612.03487; Tartar 2611.38733 [c]; VIBES; context encoders 2610.06651v2; RSSM uncertainty 2611.34830; spectral successor features 2611.26504; HaM-World 2605.05951. Not re-checked this sweep. | As 12-03. |
+| **ShiftBench** [2612.33029](https://arxiv.org/abs/2612.33029) | Continual RL on Craftax and MinAtar streams. "Method rankings do not transfer reliably across shift types" [V]. Replay leads on both Craftax streams scored. 20M frames a phase, L40S GPUs [S]. | A version at ≤ 1M steps. Then it informs `GEN.06` and `LF.06`: name the kind of change first. |
+| **Belief geometry** 2612.32546 | Reads an agent's beliefs out of its activations, and editing them changes its behaviour as aimed [c]. A causal test for memory. | The full text: tasks, seeds, sizes. |
+| **Pathwise vs REINFORCE** 2612.28750 | Claims the gradient estimator matters less than noise and coverage in imagination [c]. Bears on brain A. One author, 4–8 seeds [S]. | Code and a DMC table. |
+| **Stiefel plasticity** 2612.31800 | An optimiser that keeps PPO plastic over 100M frames; real robot 62% vs 37% for AdamW [V]. | SAC evidence, or code. |
+| **SlotWorld** 2612.32619 | A fast object-centric world model [S]. | Sizes and scores. |
+| **Phonon 31M** (Gradium) | An adult's voice: 64 MB, Apache-2.0 English, 30–100 ms to first audio on one M2 core [S]. | The model card, and a timing on ARM. |
+| Carried, not re-checked | BodyFutures 2612.17733; KWS-M33 2612.18764; Hear the Contact 2612.09437; SPM 2612.08289; ZeroHero 2611.34635; JEP-AV 2611.37579; M-TaSA 2612.00827; VIBES 2611.34641. | As 12-14 and 12-03. |
 
-**Biology, one line.** 2612.09229: nine numbers per neuron predict fly wiring
-(AUC 0.925 / 0.932), and the same rule defines a recurrent net that learns [c].
-2612.12218: a backprop-free local online rule with O(1) memory and a NumPy
-reference [c]. Neither is opened. They are plasticity rules, not learners.
+**Biology.** Marmoset and human infants develop their calls in stages, shaped by a
+parent who adapts too (2612.21430) [c]. A prior for Voice and for how the talkative
+parent should answer; not opened.
 
 ---
 
 ## NO-ACTION
 
-- **Learning core:** all 88 world-model rows are video/robot/LLM-scale or frozen (V-JEPA 2, Wan2.1). AMODE 2612.15008 (Atari100K/DMC, AAAI'27) gives no code or sizes [c]. ContactWM 2612.12429 reports 80.3% vs PPO 26.4% at equal steps [S], but it is manipulation, not a needs world.
-- **Deliberation / Fast-slow:** nothing at our size. Planners over frozen JEPAs (2612.11606, 2612.16738) are ineligible inside him.
-- **Sensory fusion:** WorldTriage 2612.18338 repairs frozen video+audio models, so it is ineligible. GUAVA 2612.10961 adapts foundation models to olfaction, also ineligible.
-- **Episodic retrieval:** 2 rows, both LLM harnesses.
-- **Curiosity:** empowerment through contacts 2612.09137 has no learning (greedy 16-action lookahead, walker summit 10/10 vs 0/10 [S]). `CURIOSITY_BAKEOFF.md:166` already skips empowerment for estimator cost [R], and this is not new evidence against that.
-- **Curriculum / UED:** 17 rows, all LLM / GNN / quantum. CoGrow 2612.18192 (Craftax +76.9%) uses an LLM planner, so it is a reference only.
-- **World:** NetHack+ 2612.06161 is an LLM harness that needs hosted credentials, and NLE is already priced in `SURVIVAL_WORLD.md` §1.4 [R].
-- **Smell, taste, voice, pain, temperature:** no from-scratch agent paper.
-- **Adults:** no release checked. HumanoidDojo 2612.11989 (40 tasks) [c] is a body benchmark to recheck when the rover gives way.
+- **Learning core:** nothing from scratch at our size in a needs world, in the rows seen. Moonwalk (2612.34362) and NavLWM (2612.27870) plan over frozen DINO features: ineligible inside him.
+- **Deliberation, Fast/slow:** no arm. N2 asks first whether his world pays for planning.
+- **Fusion, Smell, Taste, Touch, Pain, Temperature, Interoception:** 10 rows, no learning agent.
+- **Episodic retrieval:** 17 rows: robot imitation, video models, LLM agents.
+- **Curiosity, Curriculum:** 6 rows, none embodied from scratch. A thin window, not proof of an empty field.
+- **Vision encoder, Audio encoder, ASR, Speaker ID:** nothing from scratch. The search's December ASR lead named no model.
+- **Language, Person model, Told world:** no paper found on a small learner taught by a talking adult.
 
-**Philosophy served:** 3 (a research hole the forge named is answered with a
-dated prior, and two pool lines' priors are sharpened by measurement), 7
-(END-FIT 2: a guard a handed-over Jack can carry without being wiped), 4
-(a step-size ramp that moved the proxy and not the outcome is flagged as a
-LESSONS 8 instance), 2 (frozen IWMs, frozen JEPAs and distilled teachers are
-kept outside him).
+**Philosophy served:** 3 (published controls for the race's open question), 4 (twins that can
+catch a false "he remembers"), 5 (the world is tested before the brain), 2 (the frozen
+core stays outside him).
