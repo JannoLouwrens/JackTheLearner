@@ -2164,6 +2164,12 @@
       "ok": true,
       "week": "2026-W51"
     },
+    "jannolouwrens/jack-ladder-1797904789": {
+      "backend": "kaggle",
+      "hours": 3.7787,
+      "ok": true,
+      "week": "2026-W51"
+    },
     "jannolouwrens/jack-tpu-1795187561": {
       "backend": "kaggle-tpu",
       "hours": 0.0,
@@ -3010,6 +3016,15 @@
       "job_id": "jannolouwrens/jack-ladder-1797890535",
       "kind": "per_job",
       "week": "2026-W51"
+    },
+    {
+      "at": "2026-12-22T05:47:09",
+      "backend": "kaggle",
+      "billed_hours": 3.7787,
+      "est_hours": 2.95,
+      "job_id": "jannolouwrens/jack-ladder-1797904789",
+      "kind": "per_job",
+      "week": "2026-W51"
     }
   ],
   "projections": [
@@ -3301,7 +3316,7 @@
       "kaggle_failed": 0.0478
     },
     "2026-W51": {
-      "kaggle": 14.8442
+      "kaggle": 18.6229
     }
   }
 }
