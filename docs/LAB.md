@@ -117,3 +117,16 @@ Folded 2026-11-12 23:40 (was 20 KB): full text of every entry is in git
   7383 (45 safe): taste did NOT potentiate here (foods already wear different looks). GY (random look of
   his own meals) = G on 7381/7383: latent inhibition does most of the work with two foods. Unrun, one new
   reason: imprint the look the MOUTH touched (forward hit at contact), not the nearest. Philosophy 1, 3, 4.
+- 12-22 · **Mouthing — a look is worth what chasing it has PAID; an untried look is worth a try** (Curiosity /
+  the want under the fast path; `lab_mouthing.py`). **Bet:** mouth_taxis's reflex, its lift replaced by V(look) =
+  (meals + .2) / (decisions chasing it + 10), empty at birth, carried across death. Beats H because H's lift is 0
+  until a babbled first meal (165–7,083 decisions) and DILUTES as he eats (food lift ~20 → 1.7: it divides by how
+  often he sees food). **Kill:** the same optimism with payoffs credited to random looks (MX), or never (N), eats as
+  much late. **Prior:** great tits sample both patches, then keep the better, near-optimally (Krebs 1978, Nature
+  275:27, abstract); infants mouth new things and stop as they grow familiar (Ruff 1992, via reviews); optimism is
+  unlearned inside nets (DOIE, AAAI 2022; OPIQ 2002.12174) — here it is a count. No agent found that does this over
+  looks. **Rule (frozen before judge seeds 7391–7395; dev 7301–7303):** ALIVE iff A: 5th meal earlier than H's on
+  ≥ 4/5 and median ≤ half; B: late meals ≥ 1.5 × (X+1) on ≥ 4/5 for MX and for N; C: summed late meals ≥ .9 × H's.
+  Settings M0/E0 were the first tried, untuned. **Dev:** M 77/68/67 meals, 1st at 98/128/157, 0 deaths; H 77/22/–,
+  1st at 1,113/7,083/165; late M 40/38/37, MX 19/14, N 20/15. Found: he feeds on THREE ground foods (the ball
+  `obj2` too); every earlier TOLD ceiling was told two.
