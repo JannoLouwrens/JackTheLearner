@@ -1,6 +1,7 @@
 # Pre-registration — can the memory learner the race would seat learn to go BACK to a place? (ORDERS J63, pass branch; PLAN step 3)
 
-**STATUS: DRAFT 2026-12-22 (JACK worker). No learner's return on this maze has been seen: the timing cells printed cost only.**
+**STATUS: FROZEN 2026-12-22 (ruling 257; the pin is this file's last commit). No learner's return on this maze has been seen: the timing cells printed cost only.**
+Ruling 257's points 2–4 went in before this stamp: they narrow what a result permits. No bar, seed or control moved.
 
 ## Why
 
@@ -60,12 +61,18 @@ A seed's score is the mean of its 20 evals in 180k < step ≤ 200k. A win is a s
 
 ## Branches
 
-2 → B-mem may be seated in J63's learner check as it is. · 3 → it may be seated; its slowness is written beside every row. · 4 → B-mem
-is not seated; the same five seeds fly once at the authors' replay (whole episodes, 1 update a step) to say whether the shape or the
-build is at fault. · 1 → fix the maze or the arm, new seeds.
+- **2** → B-mem may be seated in J63's learner check, at discount 0.99 and as shaped here. Not at 0.9, the discount it carried in stage 2.
+- **3** → **not a reproduction** (PLAN step 3). INBOX with the table; a sitting rules whether B-mem is seated or first repaired. The likely
+  repair, more updates a step, is priced in text only.
+- **4** → B-mem is not seated. The worker writes the price of a flight at the authors' replay (whole episodes, 1 update a step; roughly four
+  times `mem`'s cost a cell, not timed) and its own reading; a sitting orders it or not. Nothing flies by itself.
+- **1** → fix the maze or the arm, new seeds.
+
+Until the one read, nobody opens, prints or quotes a curve or a score. The row is these 15 cells and nothing more.
 
 ## What it would NOT show
 
+- Anything at another discount. Which one B-mem gets in his world is held for the sitting.
 - That B-mem remembers in his world. Here he is GIVEN x and y, the trip back is about 10 steps, and an episode is 200. In V6 he has no
   place sense, and food takes 250 decisions to grow back, twice the window B-mem trains on.
 - Anything about brain A.
@@ -87,4 +94,4 @@ CPU chains are alive, and does the one read itself when all 15 cells are whole.
 a meal 10 decisions (2 s) away is worth 0.35 of one at his mouth, and one 50 decisions away 0.005; at 0.995 those are 0.95 and 0.78.
 **B-mem's half of stage 2 flew this way** (pin `10466c49`, seeds 3001–3015): its list of differences (S12–S16) does not name it. So
 "carrying a memory costs B 23 %" compares a brain that looks 2 s ahead with one that looks 40 s ahead. That read stands as read; what
-it was said to mean does not. A sitting rules what B-mem's discount is before he is seeded in any venue.
+it was said to mean does not. A sitting rules what B-mem's discount is before he is seeded in any venue; at 0.9 he is not (ruling 257).
