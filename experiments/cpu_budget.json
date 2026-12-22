@@ -3998,15 +3998,15 @@
         "detached:advance.log": 6.02,
         "detached:advance_wm.log": 8.05,
         "detached:chain_h1m_1.log": 902.18,
-        "detached:chain_h1m_2.log": 881.49,
-        "detached:chain_h1m_3.log": 880.01,
-        "detached:chain_h1m_4.log": 575.28,
-        "detached:chain_h1m_5.log": 470.87,
+        "detached:chain_h1m_2.log": 892.21,
+        "detached:chain_h1m_3.log": 890.71,
+        "detached:chain_h1m_4.log": 586.11,
+        "detached:chain_h1m_5.log": 481.58,
         "detached:cost.log": 619.98,
         "detached:launch.log": 468.85,
         "detached:launch_carry_probe.log": 272.9,
         "detached:launch_j62_pilot_h2_s4105.log": 831.81,
-        "detached:read_waiter.log": 41.67,
+        "detached:read_waiter.log": 42.12,
         "detached:sector_fresh_4.log": 619.48,
         "detached:sector_fresh_8.log": 618.15,
         "detached:smoke.log": 410.45,
@@ -4015,7 +4015,7 @@
         "detached:wait.log": 1.35,
         "detached:waiter_a_h2_rest.log": 24.74
       },
-      "used_s": 15071.59
+      "used_s": 15115.0
     }
   },
   "last_child_s": {
