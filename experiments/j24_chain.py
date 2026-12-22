@@ -100,9 +100,13 @@ E2CM_ONLY = ("E2CM-Z", "E2CM-H", "E2CM-HY")
 # (tests/test_e3_chain.py: cut == whole for A across the teacher leaving and for X; a carry
 # that forgets the ring or the clock differs).
 E3_ONLY = ("E3-A", "E3-X")
+# E4 part (b) (prereg/e4_learned_eye.md, part (b) DRAFT; J61): the learned filters D / G and
+# their noise twins (pilot_b2.PILOT_E4_ARMS). G needs its own SAC class on load too: a carry
+# loaded as plain SAC would stop handing the critic's gate to the actor (tests/test_e4b_chain.py).
+E4_ONLY = ("E4-D", "E4-D-N", "E4-G", "E4-G-N")
 CARRIED_ARMS = (J24_ONLY + J24K1_ONLY + B20_ONLY + MF_ONLY + ER_ONLY + S2_ONLY + R2_ONLY
                 + R3_ONLY + R3S_ONLY + E2_ONLY + K1B_ONLY + E2B_ONLY + E2CM_ONLY + E3_ONLY
-                + S2H_ONLY + H1M_ONLY)
+                + S2H_ONLY + H1M_ONLY + E4_ONLY)
 MF_FILE = "memfloor.pkl"
 ER_FILE = "racecount.json"
 ER_WINDOW = 50_000                # beside-table window (prereg "Beside")
@@ -270,6 +274,8 @@ S2_READER_ARM = {"S2-B": "B", "S2-F-blind": "F-blind",   # chain arm -> stage2_r
                  # J53 e2b / e2c (300k): read by experiments.e2b_read, files per variant dir
                  "E2B-Z": "Z", "E2B-N": "N", "E2B-NB": "NB", "E2B-S": "S",
                  "E2CM-Z": "Z", "E2CM-H": "H", "E2CM-HY": "HY",
+                 # E4 (b): read beside e2b's Z / N / NB and e2c's H; reader not built yet
+                 "E4-D": "D", "E4-D-N": "D-N", "E4-G": "G", "E4-G-N": "G-N",
                  # E3 (prereg e3_teacher_labels.md, ruling 228): its own reader, same contract
                  "E3-A": "E3-A", "E3-X": "E3-X",
                  # J63 race on H (stage2_race_h.md): stage2_read's B / F-blind contract
@@ -301,7 +307,7 @@ def s2_cell(rec: dict) -> dict:
     if not complete:
         return out
     arm = rec.get("pilot_arm")
-    late_from = E2B_LATE_FROM if arm in E2B_ONLY + E2CM_ONLY + E3_ONLY else S2_LATE_FROM
+    late_from = E2B_LATE_FROM if arm in E2B_ONLY + E2CM_ONLY + E3_ONLY + E4_ONLY else S2_LATE_FROM
     # E3 (prereg "The bar", ruling 228): late = lives STARTING in [150k, 300k) — the teacher
     # present; tail = lives starting in [300k, 360k) (E3-A only, labels zeroed).
     late_to = E3_LATE_TO if arm in E3_ONLY else None
@@ -464,10 +470,12 @@ def run_cell_carried(arm: str, seed: int, T: int, *, carry_dir, resume_from=None
         raise rr.Refused(f"j24_chain: {arm} carries a bounded replay but is not a K1B arm")
     pb.assert_buffer_args(buf["replay_buffer"], buf["reservoir_size"])
     life_every = kw.pop("life_reset_every", None)
-    critic = kw.pop("critic", None) if arm in E2B_ONLY + E3_ONLY else None
+    critic = kw.pop("critic", None) if arm in E2B_ONLY + E3_ONLY + E4_ONLY else None
     opt = ({k: kw.pop(k) for k in ("optimizer", "weight_decay") if k in kw}
            if arm in R3S_ONLY else {})
-    if critic not in (None, "conv_s", "teacher") or (critic == "teacher") != (arm in E3_ONLY):
+    if (critic not in (None, "conv_s", "teacher", "ray_dec", "gate")
+            or (critic == "teacher") != (arm in E3_ONLY)
+            or (critic in ("ray_dec", "gate")) != (arm in E4_ONLY)):
         raise rr.Refused(f"j24_chain: critic {critic!r} is not carried")
     if life_every is not None and param_resets is not None:
         raise rr.Refused("j24_chain: life_reset_every and param_resets are two reset arms")
@@ -499,7 +507,11 @@ def run_cell_carried(arm: str, seed: int, T: int, *, carry_dir, resume_from=None
         mst = _mf_fresh(world, seed) if mf else None
         est = _er_fresh(T) if er else None
     else:
-        model, tr, meta = rr._carry_load(src, venv, SAC, want, plant=plant)
+        algo = SAC
+        if arm in E4_ONLY and "plain_sac" not in plant:   # plant: tests only
+            from experiments.learned_eye import ALGO
+            algo = ALGO[critic]
+        model, tr, meta = rr._carry_load(src, venv, algo, want, plant=plant)
         if opt:
             _check_optimizer(model, opt, src)
         if int(model.num_timesteps) != meta["decisions"] or meta["decisions"] % chunk:
@@ -651,12 +663,12 @@ def run_cell_carried(arm: str, seed: int, T: int, *, carry_dir, resume_from=None
         rec["shuffled"] = True if c["shuffled"] is True else c["shuffled"]
     rec["paint"] = c["paint"]
     rec["segments"] = segs
-    if arm in R2_ONLY + R3_ONLY + R3S_ONLY + E2B_ONLY + E2CM_ONLY + E3_ONLY:   # as run_pilot_cell adds it
+    if arm in R2_ONLY + R3_ONLY + R3S_ONLY + E2B_ONLY + E2CM_ONLY + E3_ONLY + E4_ONLY:   # as run_pilot_cell adds it
         rec["terminal_obs"] = c.get("terminal_obs")
     if opt:                              # R3S-P7 only, as run_b records them
         rec["optimizer"] = opt["optimizer"]
         rec["weight_decay"] = float(opt["weight_decay"])
-    if critic is not None:               # E2B-S / E3 only, as run_b records it
+    if critic is not None:               # E2B-S / E3 / E4 only, as run_b records it
         rec["critic"] = critic
     if arm in K1B_ONLY:                  # as run_b + run_pilot_cell add them
         rec["terminal_obs"] = c.get("terminal_obs")

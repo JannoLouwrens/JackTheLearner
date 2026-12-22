@@ -719,6 +719,15 @@ PILOT_E3_ARMS = {"E3-A": {**PILOT_E2CM_ARMS["E2CM-H"], "teacher": "A", "critic":
                           "teacher_leaves_at": E3_LEAVES_AT},
                  "E3-X": {**PILOT_E2CM_ARMS["E2CM-H"], "teacher": "X", "critic": "teacher"}}
 
+# E4 part (b) (prereg e4_learned_eye.md, part (b) DRAFT; J61, ruling 254): a learned filter in
+# front of B on the namebits eye. D = the shared ray decoder, G = the learned gate
+# (experiments/learned_eye.py); each -N twin = the SAME filter on E2B-N's noise eye. ONE key
+# from E2B-NB / E2B-N each. Arm A (ANF) waits for part (a)'s read. SEPARATE dict.
+PILOT_E4_ARMS = {"E4-D": {**PILOT_E2B_ARMS["E2B-NB"], "critic": "ray_dec"},
+                 "E4-D-N": {**PILOT_E2B_ARMS["E2B-N"], "critic": "ray_dec"},
+                 "E4-G": {**PILOT_E2B_ARMS["E2B-NB"], "critic": "gate"},
+                 "E4-G-N": {**PILOT_E2B_ARMS["E2B-N"], "critic": "gate"}}
+
 # J63 (prereg/stage2_race_h.md, DRAFT; ruling 242 open line (i)): the race on eye H. S2H-B =
 # S2-B with ONLY the eye keys set to E2CM-H's (eye row128, paint namebits, mouth_eye H); the dark
 # eye (eye_blackout, built for row128 at 40ad8774) is KEPT, so the diff from S2-B is the eye alone.
@@ -838,7 +847,7 @@ def arm_cfg(arm: str) -> dict:
               J24K1_ARMS, PILOT_B20_ARMS, PILOT_MF_ARMS, PILOT_ER_ARMS,
               PILOT_S2_ARMS, PILOT_R2_ARMS, PILOT_R3_ARMS, PILOT_R3S_ARMS, PILOT_E2_ARMS, PILOT_E2NB_ARMS,
               PILOT_E2B_ARMS, PILOT_K1B_ARMS, PILOT_E2CM_ARMS, PILOT_E3_ARMS, PILOT_S2H_ARMS,
-              PILOT_H1M_ARMS):
+              PILOT_H1M_ARMS, PILOT_E4_ARMS):
         if arm in d:
             return d[arm]
     raise KeyError(arm)

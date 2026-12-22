@@ -13,6 +13,8 @@ once (the measured harness, `e4_anf_timing.render`), serial chain `experiments/e
 estimate (max of 2.95 h and the longest session seen) ≤ 15.0; a pair left over goes to a Kaggle CPU
 seat whole. A life still running at 4.5 h (1.55 × the measured 2.90 h) is CUT, scores nothing, and stops
 the chain (ruling 197's one relaunch is the next worker's). Part (b) stays DRAFT.**
+**STATUS-B: DRAFT 2026-12-22 (JACK worker, J61, ruling 254) — PART (b). Arms D, D-N, G, G-N are built, not
+frozen, not timed, not flown. The launcher (`--variant e4b`) reads THIS line and refuses until it says FROZEN.**
 
 Plan: part Eye, stage 2, steps 1 → 3 written here (step 4's cook-off drafted, not bought).
 Priors: PUBLISHED_PRIORS §35 (long form `/data/jack-research/j53_trunk_1215/B_noise.md`), §12.
