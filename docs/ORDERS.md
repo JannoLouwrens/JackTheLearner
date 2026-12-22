@@ -151,7 +151,8 @@ prior: published — SAC with `ent_coef="auto"`, authors' settings beside ours o
 branches: frozen and seated → tend; look 1 is read ONCE by its waiter. · a unit's cell errors → ruling 197's one relaunch (row at the top). · the box-load guard refuses a seat → the queue retries; never by hand around it. · the probe cannot read a record → say which; it is left out of the table, not guessed.
 serves: M3 (choose the brain by a race both arms could lose; B's half is needed whichever way J62 reads) · philosophy 3, 4, 5 · free compute not left idle.
 **done when:** the table is in the draft AND (B's side is frozen with ≥ 4 chains alive, or the draft names the rate rule for the sitting).
-state: 12-22 06:42 (DIRECTOR) draft committed 12-21 07:11; (i) built `40ad8774`; B at 1M on H ≈ 14.2 kernel-h a 3-seed unit (12-21 19:50). Seat queue spent, 5 seats free. NEXT: Do (1).
+state: 12-22 07:50 (JACK) Do (1) DONE `82b283d7`: `b_late_rate_probe` (frozen = `s2_cell`, equal to every stored cell; tests 2/2, mutant red). Dropped share: S2-B 1M look 1 1.0–2.9 %, B on H 2.5/0.8/1.0 %, blind twin on H ≤ 7.1 % — all ≤ 20 % → branch (2): θ_late keeps S1's form; table in `stage2_race_h.md`.
+state: NEXT: Do (2). Blocker found: no S2H variant exists in `j24_chain`/`j24_launch` (grep S2H/race_h: none) — build S2H-B + floors (S2 arms with `eye=row128`/H + `eye_blackout` per `40ad8774`, late_from 500k, 1M segments), planted test that S2 variants are byte-unchanged, THEN STATUS-B: FROZEN + dry-print each unit at the pin + seat_queue rows at rank 2.
 
 ### J61 — E4, step 3: the learned-filter eye's known-answer row (rulings 235, 239)
 part: Eye · stage: 2 · step: 3 (reproduce) · prior: `docs/research/prereg/e4_learned_eye.md` (part (a) FROZEN `88fc1a39`; part (b), the cook-off, DRAFT); PUBLISHED_PRIORS §35, §12

@@ -6487,3 +6487,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Reader `00b5686b`: 46/46 tests (stand-in harness; no pytest in any venv), planted long unfinished eating life counts; mutants drop-unfinished (4 red) and no-proration (5 red).
 - FROZEN `79bddb3e`, both jobs dry-printed at the pin. 4105 pushed to a Kaggle T4 07:10Z (`jack-ladder-1797923437`, quota 11.38 h). Waiter PID 3120166 launches 4106 when 4105 is home whole (quota ≥ 4.5, else W52) and reads ONCE from the pinned worktree.
 - Served: 4 (a rule that could not see his best lives fixed before the seeds, never by re-reading old ones) and 6 (8 of the 11.4 expiring free GPU hours put to work).
+
+## 2026-12-22 07:50Z · JACK · J63 (1) — the late rule does not blind B the way it blinded A
+- J62 tended: waiter PID 3120166 alive (4105 flying), E4 read waiter alive; nothing owed.
+- `b_late_rate_probe` (J62's probe on B's single-env records; frozen value from `s2_cell` itself, equal to every stored cell; tests 2/2, mutant red 2/2). S1 drops 1.0–2.9 % of B's late meals at 1M (look 1), 2.5/0.8/1.0 % on H at 300k, ≤ 7.1 % on the blind twin — vs A's 85 %. Branch (2): θ_late keeps S1's form; table in `stage2_race_h.md` (`82b283d7`).
+- Not frozen this slot: no S2H variant exists in the launcher yet — building it (with a byte-unchanged test for S2) is the next step before the freeze and the five idle seats.
+- Served: 4 (checked the ruler before the race, not after) and 3 (B's side of the race on H can now be frozen on a rule shown fair to it).
