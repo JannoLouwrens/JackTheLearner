@@ -6583,3 +6583,11 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - J65: 5 chains alive, s3201–3203 in their second session. Laptop A2-off: seed 30 home, seed 31 training; not judged until three are home.
 - A killed maze run resumes to the same curve (tested); `test_s2_mem` 7 of 7 after one opt-in hook in its loop.
 - Served: 4 (a verdict's meaning corrected, a known answer before a race), 3 (the learner checked, not only the world).
+
+## 2026-12-22 19:56Z · JACK · J63: the memory brain's known answer is frozen and waiting for a free machine
+- Launcher built and tested (`40b6da69`): one Kaggle CPU kernel a seed, carried every 10k steps, at most 3 kernels a seed, one relaunch for an error, one read. Six mutants of it caught.
+- A real B-mem cell cut at 5k steps and mounted into a new run ends on the unbroken curve (10.4k steps, same evals, same update count).
+- Ruling 257: go. Its three narrowing edits went in before the stamp (`7adbcfd6`); no bar moved. Chain armed, 0 of 15 cells flown: J65 holds all 5 seats.
+- Not shown: this launcher's own first Kaggle kernel. The body compiles and passes its freeze check here only.
+- V6 gate at 55 of 65 cells, not read. J65: 5 chains alive. Laptop A2-off: seed 31 paused for tradelab.
+- Served: 4 (a published known answer with an arm that must fail, before his world judges the brain), 6 (free seats taken as they come).
