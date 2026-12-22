@@ -387,7 +387,7 @@ def make_b(venv, seed: int, T: int, lr: float = 3e-4, use_sde: bool = True,
     elif critic == "teacher":  # E3: default critic on obs + labels; actor blind to the last 80
         from experiments.teacher_labels import policy_kwargs as _e3_pk
         policy_kwargs = dict(policy_kwargs, **_e3_pk())
-    elif critic in ("ray_dec", "gate"):  # E4 (b) arms D / G: a learned filter (learned_eye.py)
+    elif critic in ("ray_dec", "gate", "sparse"):  # E4 (b) arms D / G / A: a learned filter (learned_eye.py)
         from experiments.learned_eye import ALGO, POLICY_KWARGS
         policy_kwargs, algo = dict(policy_kwargs, **POLICY_KWARGS[critic]), ALGO[critic]
     elif critic is not None:

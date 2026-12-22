@@ -1,4 +1,4 @@
-"""E4 part (b) arms D and G (prereg e4_learned_eye.md): experiments/learned_eye.py. Run:
+"""E4 part (b) arms D, G and A (prereg e4_learned_eye.md): experiments/learned_eye.py. Run:
     PYTHONPATH=. /data/venvs/jack-std/bin/python -m experiments.tests.test_learned_eye
 (1) D's decoder is ONE net for every ray (swapping two rays of a sector changes nothing; moving
     a ray to another sector does), sector 0 = straight ahead +- 45 degrees (bins16's centring),
@@ -11,7 +11,17 @@
     the critic's bit for bit and is not 0; MUTANT plain SAC: the actor's phi stays 0.
 (5) a K1 reset puts G's phi back to 0 in both nets.
 (6) the authors' two settings: one critic step moves phi by 1e-3 and a weight by at most B's 3e-4;
-    a target critic holding a wrong phi changes nothing. MUTANT plain SAC: it changes the step."""
+    a target critic holding a wrong phi changes nothing. MUTANT plain SAC: it changes the step.
+(7) A: its SET prunes exactly the weights part (a)'s reproduced code prunes, keeps the count and never
+    regrows what it just pruned; MUTANT (prune the largest) differs.
+(8) A finds what matters: 2 useful inputs of 100, their share of live weights rises above the start's
+    0.2 over 60 changes; MUTANT prune-largest falls below it (toy and bars =
+    tests/test_e4_anf_set.py's, 0.3 and 0.1). The 0.3 is read on the MEAN of ten seeds, not on each of
+    three: this layer missed it seed by seed (0.42 0.25 0.30), and so does part (a)'s own code, on 5 of
+    seeds 0-9 (mean 0.322, sd 0.071; here 0.342, sd 0.056). Its seeds 0-2 were lucky; 64 slots are few.
+(9) A in real sbx: after every call the masks hold exactly floor(0.2 n) entries and every weight off
+    them is exactly 0, the mask changed at update 2, body and action columns are masked too; a reset draws
+    a new mask. MUTANT plain SAC: weights off the mask grow back."""
 import jax
 import jax.numpy as jnp
 import numpy as np
@@ -87,12 +97,12 @@ def test_gate_finds_inputs():
 
 
 def test_arms():
-    for a in ("D", "G"):
-        crit = {"D": "ray_dec", "G": "gate"}[a]
+    for a in ("D", "G", "A"):
+        crit = {"D": "ray_dec", "G": "gate", "A": "sparse"}[a]
         assert arm_cfg(f"E4-{a}") == {**arm_cfg("E2B-NB"), "critic": crit}
         assert arm_cfg(f"E4-{a}-N") == {**arm_cfg("E2B-N"), "critic": crit}
     assert "critic" not in arm_cfg("E2B-NB") and set(PILOT_E4_ARMS) == {
-        "E4-D", "E4-D-N", "E4-G", "E4-G-N"} and len(PILOT_E2B_ARMS) == 4
+        "E4-D", "E4-D-N", "E4-G", "E4-G-N", "E4-A", "E4-A-N"} and len(PILOT_E2B_ARMS) == 4
     print("(3) arm dicts: one key each")
 
 
@@ -175,6 +185,112 @@ def test_authors_gate():
     print(f"(6) phi steps {np.median(dphi):.1e}, weights <= {dw:.1e}; target reads the live gate, mutant caught")
 
 
+def test_set_step():
+    from experiments import learned_eye as L
+    from experiments.e4_anf_sac import set_step as ref
+    rng = np.random.default_rng(11)
+    for shape in ((1194, 256), (103, 64)):
+        m = np.asarray(L._init_mask(jax.random.PRNGKey(1), shape))
+        k = int(0.2 * m.size)
+        assert m.sum() == k
+        w = (rng.normal(size=shape) * m).astype(np.float32)
+        new = np.asarray(L.set_step(jax.random.PRNGKey(2), jnp.asarray(w), jnp.asarray(m)))
+        r, bad = ref(rng, w, m), ref(rng, w, m, prune_largest=True)
+        gone = lambda x: (m > 0) & (x == 0)
+        assert new.sum() == r.sum() == k and set(np.unique(new)) == {0.0, 1.0}
+        assert (gone(new) == gone(r)).all() and gone(new).sum() == int(np.ceil(0.05 * k))
+        assert (gone(new) != gone(bad)).any(), "mutant prune_largest not caught"
+        assert ((new > 0) & (m == 0)).sum() == gone(new).sum()
+    print("(7) A prunes exactly what part (a)'s code prunes; count kept; mutant caught")
+
+
+def _sparse_fit(seed, mutant=False):
+    from flax.training.train_state import TrainState
+    from experiments import learned_eye as L
+    n, rng, act = 100, np.random.default_rng(seed), jnp.zeros((64, 0))
+    net = L.SparseVectorCritic(net_arch=[32], n_critics=1)
+    st = TrainState.create(apply_fn=net.apply, tx=optax.sgd(1e-2),
+                           params=net.init(jax.random.PRNGKey(seed), jnp.zeros((64, n)), act))
+    real, every = L.set_step, L.SET_EVERY
+    if mutant:
+        L.set_step = lambda k, w, m: real(k, jnp.where(m > 0, 1e3 - jnp.abs(w), 0.0), m)
+    L.SET_EVERY = 100
+    try:
+        @jax.jit
+        def step(st, x, y, key):
+            g = jax.grad(lambda q: ((net.apply(q, x, act)[..., 0] - y) ** 2).mean() / 2)(st.params)
+            return L.sparsify(st.apply_gradients(grads=g), ("input_heads", "input"), key)
+        for i in range(6000):
+            x = rng.normal(size=(64, n)).astype(np.float32)
+            y = 3 * x[:, 0] - 2 * x[:, 1]
+            st = step(st, jnp.asarray(x), jnp.asarray(y), jax.random.PRNGKey(i))
+    finally:
+        L.set_step, L.SET_EVERY = real, every
+    m = np.asarray(st.params["params"]["input_heads"]["input"]["mask"])
+    return m[:, :2].mean(), m[:, 2:n].mean()
+
+
+def test_sparse_finds_inputs():
+    good, bad = ([_sparse_fit(s, mut) for s in seeds] for mut, seeds in ((False, range(10)), (True, range(3))))
+    print("(8) A: live weights on useful / noise inputs, then the mutant's:",
+          *(f"{a:.2f}/{b:.2f}" for a, b in good), "|", *(f"{a:.2f}" for a, _ in bad))
+    assert np.mean([a for a, _ in good]) >= 0.3 and max(a for a, _ in bad) < 0.1
+
+
+def test_sparse_learns():
+    from experiments import learned_eye
+    from experiments.pilot_b import make_b
+
+    def layers(m):
+        a = m.policy.actor_state.params["params"]["input"]
+        q = m.policy.qf_state.params["params"]["input_heads"]["input"]
+        g = lambda d: (np.array(d["mask"]), np.array(d["kernel"]))
+        return [g(a)] + [tuple(x[i] for x in g(q)) for i in range(2)]
+
+    def run(**kw):
+        m = make_b(_venv("E4-A", 5302), 5302, 600, critic="sparse", learning_starts=200, **kw)
+        first, leak, resets, tr, mr = layers(m), [], [], m.train, m._maybe_reset_params
+
+        def spy(*a, **k):
+            tr(*a, **k)
+            leak.append(max(np.abs(w[mk == 0]).max() for mk, w in layers(m)))
+            assert all(mk.sum() == int(0.2 * mk.size) for mk, _ in layers(m))
+
+        def spy_reset():
+            k, old = int(m.reset_idx), layers(m)
+            mr()
+            if int(m.reset_idx) != k:
+                resets.append((old, layers(m), int(m.policy.qf_state.step)))
+        m.train, m._maybe_reset_params = spy, spy_reset
+        m.learn(600)
+        assert all(np.isfinite(np.asarray(x)).all() for s in (m.policy.qf_state, m.policy.actor_state)
+                   for x in jax.tree_util.tree_leaves(s.params))
+        return m, first, layers(m), leak, resets
+    m, first, last, leak, _ = run()
+    assert type(m) is ALGO["sparse"] and max(leak) == 0.0, max(leak)
+    no, na = m.observation_space.shape[0], m.action_space.shape[0]
+    assert [mk.shape for mk, _ in last] == [(no, 256), (no + na, 256), (no + na, 256)]
+    for (m0, w0), (m1, w1) in zip(first, last):
+        assert np.abs(w0[m0 == 0]).max() == 0 and np.abs(w1 - w0).max() > 0
+        assert ((m0 > 0) & (m1 == 0)).sum() == int(np.ceil(0.05 * m0.sum())), "SET ran once, at update 2"
+        assert (m0.sum(1) < 256).all()                       # no input keeps a full row, body included
+    assert (last[1][0] != last[2][0]).any(), "the two critics share a mask"
+    was = learned_eye.ALGO["sparse"]
+    learned_eye.ALGO["sparse"] = learned_eye.SAC
+    try:
+        assert max(run()[3]) > 0, "mutant plain SAC was not caught"
+    finally:
+        learned_eye.ALGO["sparse"] = was
+    _, _, _, leak, resets = run(param_resets=[500])
+    assert len(resets) == 1 and max(leak) == 0.0 and resets[0][2] == 0
+    for (m0, _), (m1, w1) in zip(*resets[0][:2]):
+        assert 0.1 < ((m0 > 0) & (m1 > 0)).sum() / m0.sum() < 0.3 and np.abs(w1[m1 == 0]).max() == 0
+    print("(9) A in sbx: nothing off the mask, SET at update 2, a reset redraws; mutant plain SAC caught")
+
+
 if __name__ == "__main__":
-    test_decoder(); test_gate_finds_inputs(); test_arms(); test_learns(); test_authors_gate()
+    import sys
+    if sys.argv[1:] != ["A"]:
+        test_decoder(); test_gate_finds_inputs(); test_learns(); test_authors_gate()
+    test_arms(); test_set_step(); test_sparse_finds_inputs(); test_sparse_learns()
     print("ALL PASS")

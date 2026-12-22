@@ -13,7 +13,7 @@ once (the measured harness, `e4_anf_timing.render`), serial chain `experiments/e
 estimate (max of 2.95 h and the longest session seen) ≤ 15.0; a pair left over goes to a Kaggle CPU
 seat whole. A life still running at 4.5 h (1.55 × the measured 2.90 h) is CUT, scores nothing, and stops
 the chain (ruling 197's one relaunch is the next worker's). Part (b) stays DRAFT.**
-**STATUS-B: DRAFT 2026-12-22 (JACK worker, J61, ruling 254) — PART (b). Arms D, D-N, G, G-N are built, not
+**STATUS-B: DRAFT 2026-12-22 (JACK worker, J61, ruling 254) — PART (b). Arms D, G, A and their -N twins are built, not
 frozen, not timed on Kaggle, not flown; the once-reader is built (`experiments/e4b_read.py`). The launcher (`--variant e4b`) reads THIS line and refuses until it says FROZEN.**
 
 Plan: part Eye, stage 2, steps 1 → 3 written here (step 4's cook-off drafted, not bought).
@@ -106,6 +106,21 @@ toy 2-real + 98-noise regression, SET drives the fraction of active input weight
 columns well above 0.2 within a few topology changes; mutant: prune by LARGEST abs value must fail
 that test. Timing cell (step 2) only after the test passes.
 
+## Part (a) — RESULT: REPRODUCES (read ONCE by its waiter, 2026-12-22 15:20:08Z, pin `88fc1a39`)
+
+| seed | sparse (ANF) | dense | venue |
+|---|---|---|---|
+| 3101 | 10346 | 5905 | T4 |
+| 3102 | 10815 | 5996 | T4 |
+| 3103 | 6444 | 5388 | T4 |
+| 3104 | 10118 | 5916 | Kaggle CPU |
+| 3105 | 10628 | 6020 | Kaggle CPU |
+| **mean** | **9670** (published 9250.4, × 1.05; band 6938–11563) | **5845** (published 6124.3, × 0.95; band 4593–7655) | |
+
+All three clauses hold: sparse beats dense on 5 of 5 pairs (needed 4), both means in band. Our sparse input layer does what the
+published one does on the published task. Seed 3103 won by only × 1.20, the others by × 1.71–1.80; nothing is made of it. This says
+nothing yet about Jack's world: a cheetah's 17 useful inputs carry signal at every step, his rays mostly do not. Each pair ran whole on one venue.
+
 ## Part (b) — step 4, the cook-off (drafted, NOT to be bought before (a) reproduces)
 
 Base: B exactly as e2b's `E2B-NB` (`paint="namebits"`, `eye="row128"`, `eye_frame="body"`, 1152
@@ -175,8 +190,18 @@ At 5 seeds: ≈ 77 kernel-h (125) or ≈ 27–33 T4-h, which does not safely fit
 fly on free CPU seats and leave W52's T4 hours for something that needs them. One venue for every arm, chosen
 before the freeze: the Z / NB rows it reads beside flew on T4 (e2b), H and its Z on CPU (e2c).
 **No job could be dry-printed: G, A and D are not built in B's world yet** (`e4_anf_sac.py` is part (a)'s
-HalfCheetah learner). Owed after (a) reproduces and before a freeze: the three filters + `-N` twins as `pilot_b2`
+HalfCheetah learner). (12-22: all three are now built; a job dry-prints only in the launcher test, with the stamp frozen in memory.) Owed after (a) reproduces and before a freeze: the three filters + `-N` twins as `pilot_b2`
 arms, a carry test each, a launcher variant, one timing cell for G, A, D.
+
+**Arm A built (12-22, J61, after part (a)'s read; `learned_eye.SparseSAC`, `critic: "sparse"`).** Same prune rule as the code that
+reproduced (test (7): the two drop the same weights). Two of part (a)'s own differences are gone: the mask is applied after every
+optimiser step inside the update, and a regrown weight starts at exactly 0. Ours, not theirs: B's Adam 3e-4 with no weight decay (theirs
+1e-3, 2e-4), LayerNorm in the critic, batch 256, learned temperature, after VecNormalize, and K1's resets, which draw a new mask and restart
+the 1000-update clock. At 50k decisions between resets SET changes a mask about 50 times, against ≈ 975 in part (a)'s life; each change
+moves 5 %. **For the sitting:** that is the setting most likely to weaken A here, and it is stated before any seed.
+**Found on the way:** the toy that guards part (a)'s SET passes its 0.3 bar on seeds 0–2 by luck; on seeds 0–9 the same code misses it 5
+times (mean 0.322, sd 0.071). A's layer reads 0.342, sd 0.056, on that toy. The new test reads the same 0.3 on the ten-seed mean. Part
+(a)'s verdict does not rest on the toy. The pack is now 18 cells, 6 units; the timing kernel holds D, G and A.
 
 ## Branches
 

@@ -1,6 +1,6 @@
 """E4 part (b) (J61, ruling 254; prereg e4_learned_eye.md, part (b) DRAFT): the learned
-filters in front of brain B on the namebits eye. Built 12-22: arm D (ray decoder) and arm G
-(gate). Learned from scratch inside him; only the DESIGNS are published. Never a claim alone.
+filters in front of brain B on the namebits eye. Built 12-22: arm D (ray decoder), arm G
+(gate) and, after part (a) reproduced (5 of 5 seeds), arm A (sparse input layer). Learned from scratch inside him; only the DESIGNS are published. Never a claim alone.
 
 D  `ray_dec` — vision obs[:, :1152] -> (128 rays, 9 ch) -> ONE small MLP 9 -> 32 -> 16 (ReLU),
    the same weights on every ray -> pooled over 4 sectors of 32 rays -> 64 numbers,
@@ -30,6 +30,19 @@ G  `gate` — one logit per input (ALL of them, eye and body: the paper gates th
    Ours, not theirs: B's critic stays at 3e-4 with LayerNorm (theirs 1e-3, no norm); the gate is applied
    after VecNormalize (theirs: raw state); K1's resets put phi back to 0 with the rest.
 
+A  `sparse` — ANF (2302.06548): the FIRST layer of the actor and of each critic is 80 % sparse, the
+   rest dense; SET every 1000 updates (at update % 1000 == 2) prunes the 5 % of active weights with the
+   smallest |w| and regrows as many at random places among those inactive before it. Settings and
+   the prune rule are part (a)'s (`e4_anf_sac.py`, the code that reproduced the published row); the
+   test holds the two prunes equal. Each critic has its own mask over ALL its inputs, action
+   columns too; the target critic is the soft average of the masked one, with no mask of its own.
+   The mask is stored beside the kernel as a parameter that no output reads (its gradient is 0), so it is
+   saved, carried and redrawn by a K1 reset with everything else. `SparseSAC` re-masks after EVERY
+   optimiser step, inside the update: B does 32 updates a call, so part (a)'s once-a-call mask would
+   leak. A regrown weight starts at exactly 0. "Update" counts from the last reset.
+   Ours, not theirs: B's Adam 3e-4, no weight decay, LayerNorm in the critic, batch 256, learned
+   temperature, K1's resets; applied after VecNormalize.
+
 Proof: experiments/tests/test_learned_eye.py; carry identity: tests/test_e4b_chain.py."""
 from __future__ import annotations
 
@@ -44,6 +57,7 @@ from sbx.common.policies import ContinuousCritic, Flatten, SquashedGaussianActor
 N_RAYS, N_CH = 128, 9          # jack_env row128 + paint="namebits"
 VISION_DIMS = N_RAYS * N_CH    # vision is first in jack_env's SENSES order
 HIDDEN, FEAT, SECTORS = 32, 16, 4
+DENSITY, ZETA, SET_EVERY, SET_AT = 0.2, 0.05, 1000, 2   # ANF, as e4_anf_sac.py
 GATE_K = 1e-3 / 3e-4           # the authors' gate lr over B's lr
 
 
@@ -157,6 +171,117 @@ class GateSAC(SAC):
             observations, target_entropy, key)
 
 
-POLICY_KWARGS = {"ray_dec": dict(actor_class=FilterActor, vector_critic_class=FilterVectorCritic),
+class SparseDense(nn.Module):
+    """Dense whose kernel starts with exactly floor(DENSITY * size) entries; `mask` says which."""
+    features: int
+
+    @nn.compact
+    def __call__(self, x: jnp.ndarray) -> jnp.ndarray:
+        shape = (x.shape[-1], self.features)
+        mask = self.param("mask", _init_mask, shape)
+        kernel = self.param("kernel", lambda k, s: nn.initializers.lecun_normal()(k, s) * mask, shape)
+        return x @ kernel + self.param("bias", nn.initializers.zeros_init(), (self.features,))
+
+
+def _init_mask(key, shape):
+    n = shape[0] * shape[1]
+    on = jax.random.permutation(key, n)[:int(DENSITY * n)]
+    return jnp.zeros(n, jnp.float32).at[on].set(1.0).reshape(shape)
+
+
+class SparseActor(nn.Module):
+    net_arch: Sequence[int]
+    action_dim: int
+    log_std_min: float = -20
+    log_std_max: float = 2
+    activation_fn: Callable[[jnp.ndarray], jnp.ndarray] = nn.relu
+
+    def get_std(self):
+        return jnp.array(0.0)
+
+    @nn.compact
+    def __call__(self, x: jnp.ndarray):
+        x = Flatten()(x) if x.ndim > 2 else x
+        h = self.activation_fn(SparseDense(self.net_arch[0], name="input")(x))
+        return SquashedGaussianActor(net_arch=self.net_arch[1:], action_dim=self.action_dim,
+                                     log_std_min=self.log_std_min, log_std_max=self.log_std_max,
+                                     activation_fn=self.activation_fn, name="head")(h)
+
+
+class SparseCritic(nn.Module):
+    """sbx's ContinuousCritic with a sparse first layer."""
+    net_arch: Sequence[int]
+    use_layer_norm: bool = False
+    activation_fn: Callable[[jnp.ndarray], jnp.ndarray] = nn.relu
+    output_dim: int = 1
+
+    @nn.compact
+    def __call__(self, x: jnp.ndarray, action: jnp.ndarray) -> jnp.ndarray:
+        x = jnp.concatenate([Flatten()(x), action], -1)
+        for i, n in enumerate(self.net_arch):
+            x = SparseDense(n, name="input")(x) if i == 0 else nn.Dense(n)(x)
+            x = self.activation_fn(nn.LayerNorm()(x) if self.use_layer_norm else x)
+        return nn.Dense(self.output_dim)(x)
+
+
+class SparseVectorCritic(nn.Module):
+    net_arch: Sequence[int]
+    use_layer_norm: bool = False
+    dropout_rate: float | None = None
+    n_critics: int = 2
+    activation_fn: Callable[[jnp.ndarray], jnp.ndarray] = nn.relu
+    output_dim: int = 1
+
+    @nn.compact
+    def __call__(self, obs: jnp.ndarray, action: jnp.ndarray):
+        if self.dropout_rate:
+            raise ValueError("arm A has no dropout")
+        heads = nn.vmap(SparseCritic, variable_axes={"params": 0}, split_rngs={"params": True},
+                        in_axes=None, out_axes=0, axis_size=self.n_critics)
+        return heads(net_arch=self.net_arch, use_layer_norm=self.use_layer_norm,
+                     activation_fn=self.activation_fn, output_dim=self.output_dim,
+                     name="input_heads")(obs, action)
+
+
+def set_step(key, kernel: jnp.ndarray, mask: jnp.ndarray) -> jnp.ndarray:
+    """One SET change of one mask (e4_anf_sac.set_step, jitted): the new mask, same count."""
+    w, m = jnp.abs(kernel).reshape(-1), mask.reshape(-1) > 0
+    n = -(-int(DENSITY * m.size) * int(100 * ZETA) // 100)      # ceil(ZETA * active)
+    drop = jax.lax.top_k(jnp.where(m, -w, -jnp.inf), n)[1]
+    grow = jax.lax.top_k(jnp.where(m, -1.0, jax.random.uniform(key, m.shape)), n)[1]
+    return mask.reshape(-1).at[drop].set(0.0).at[grow].set(1.0).reshape(mask.shape)
+
+
+def sparsify(state, path: tuple, key):
+    """After an optimiser step: re-mask the input layer; at SET's updates, change the mask."""
+    p = state.params["params"]
+    lay = p[path[0]] if len(path) == 1 else p[path[0]][path[1]]
+    mask, kernel = lay["mask"], lay["kernel"] * lay["mask"]
+    one = set_step if kernel.ndim == 2 else lambda k, w, m: jax.vmap(set_step)(
+        jax.random.split(k, w.shape[0]), w, m)
+    mask = jax.lax.cond(state.step % SET_EVERY == SET_AT, one, lambda k, w, m: m, key, kernel, mask)
+    lay = {**lay, "mask": mask, "kernel": kernel * mask}
+    p = {**p, path[0]: lay if len(path) == 1 else {**p[path[0]], path[1]: lay}}
+    return state.replace(params={**state.params, "params": p})
+
+
+class SparseSAC(SAC):
+    """sbx's SAC; each optimiser step ends with `sparsify` on the net it moved."""
+
+    @staticmethod
+    def update_critic(actor_state, qf_state, *args):
+        qf_state, info, key = SAC.update_critic(actor_state, qf_state, *args)
+        key, k = jax.random.split(key)
+        return sparsify(qf_state, ("input_heads", "input"), k), info, key
+
+    @staticmethod
+    def update_actor(actor_state, *args):
+        actor_state, qf_state, loss, key, entropy = SAC.update_actor(actor_state, *args)
+        key, k = jax.random.split(key)
+        return sparsify(actor_state, ("input",), k), qf_state, loss, key, entropy
+
+
+POLICY_KWARGS = {"sparse": dict(actor_class=SparseActor, vector_critic_class=SparseVectorCritic),
+                 "ray_dec": dict(actor_class=FilterActor, vector_critic_class=FilterVectorCritic),
                  "gate": dict(actor_class=GateActor, vector_critic_class=GateVectorCritic)}
-ALGO = {"ray_dec": SAC, "gate": GateSAC}
+ALGO = {"ray_dec": SAC, "gate": GateSAC, "sparse": SparseSAC}

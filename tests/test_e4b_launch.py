@@ -1,7 +1,7 @@
 """E4 part (b) (J61, ruling 254): the launcher variant, on the real prereg file.
   refuses   while STATUS-B says DRAFT, although STATUS-A on the same file is FROZEN
   mutant    the variant reading STATUS-A's stamp would build a job: the guard is the stamp
-  jobs      with STATUS-B frozen (in memory) all four units build and compile; 12 cells, once each
+  jobs      with STATUS-B frozen (in memory) all six units build and compile; 18 cells, once each
   late      a planted E4 record is read by e2c's 150k late rule; S2's 500k would give nan
     PYTHONPATH=. /data/venvs/jack-std/bin/python tests/test_e4b_launch.py [print]"""
 import math
@@ -42,7 +42,7 @@ def main(show=False):
         body(1, DRAFT)                                   # mutant: part (a)'s stamp unlocks it
         jl.set_variant("e4b")
         flat = [c for u in jl.SEEDS for c in jl.cells(u)]
-        assert len(flat) == len(set(flat)) == 12 and len(jl.SEEDS) == 4
+        assert len(flat) == len(set(flat)) == 18 and len(jl.SEEDS) == 6
         assert set(flat) == {(a, s) for a in jc.E4_ONLY for s in (3101, 3102, 3103)}
         assert (jl.RUN_T, jl.VENUE) == (300_000, "kaggle-cpu")
         for u in jl.SEEDS:

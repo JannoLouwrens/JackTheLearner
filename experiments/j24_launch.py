@@ -172,16 +172,16 @@ VARIANTS = {
             "timing": Path("/data/jack-logs/h1m/timing_kernel.json"),
             "timing_cells": tuple((a, 975) for a in jc.H1M_ONLY),
             "max_segments": 4},
-    # E4 part (b) DRAFT (prereg/e4_learned_eye.md; J61, ruling 254): the learned filters D / G
-    # and their noise twins on e2c's seeds 3101-3103, 300k, three cells a unit (seed-major) ->
-    # 4 units; arm A joins after part (a) reproduces. The file's own STATUS lines are the whole
+    # E4 part (b) DRAFT (prereg/e4_learned_eye.md; J61, ruling 254): the learned filters D / G /
+    # A and their noise twins on e2c's seeds 3101-3103, 300k, three cells a unit (seed-major) ->
+    # 6 units. The file's own STATUS lines are the whole
     # draft's and part (a)'s, so this race has its own stamp and refuses until it reads FROZEN.
     # Timing on seed 976 (no prereg seed), one kernel, its OWN file.
     "e4b": {"prereg": "docs/research/prereg/e4_learned_eye.md", "arms": jc.E4_ONLY,
             "stamp": "**STATUS-B:",
             "out": Path("/data/jack-logs/e4/b/chains"), "tag": "e4b",
             "timing": Path("/data/jack-logs/e4/b/timing_kernel.json"),
-            "timing_cells": (("E4-D", 976), ("E4-G", 976), ("E4-G-N", 976))},
+            "timing_cells": (("E4-D", 976), ("E4-G", 976), ("E4-A", 976))},
     # E3 DRAFT (prereg/e3_teacher_labels.md, ruling 227, NOT frozen): E3-A / E3-X on e2c's
     # seeds 3101-3103, one seed's two cells a unit. Timing (ruling 227 (3)): both arms on
     # timing seed 974 (no prereg seed), its OWN file. E3-A's cell is 300k + the 60k tail and
@@ -350,8 +350,8 @@ def e3_pack() -> dict:
 
 
 def e4b_pack() -> dict:
-    """{unit: [(arm, seed), ...]} — E4 (b): seed 3101+i's D / D-N / G / G-N, seed-major, three
-    a unit -> 4 units. Paired with e2b's and e2c's rows by seed (not re-run)."""
+    """{unit: [(arm, seed), ...]} — E4 (b): seed 3101+i's D / D-N / G / G-N / A / A-N, seed-major,
+    three a unit -> 6 units. Paired with e2b's and e2c's rows by seed (not re-run)."""
     from experiments.pilot_b2 import E2_SEEDS
     flat = [(a, s) for s in E2_SEEDS for a in jc.E4_ONLY]
     return {i // 3 + 1: flat[i:i + 3] for i in range(0, len(flat), 3)}

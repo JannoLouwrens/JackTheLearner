@@ -100,10 +100,11 @@ E2CM_ONLY = ("E2CM-Z", "E2CM-H", "E2CM-HY")
 # (tests/test_e3_chain.py: cut == whole for A across the teacher leaving and for X; a carry
 # that forgets the ring or the clock differs).
 E3_ONLY = ("E3-A", "E3-X")
-# E4 part (b) (prereg/e4_learned_eye.md, part (b) DRAFT; J61): the learned filters D / G and
+# E4 part (b) (prereg/e4_learned_eye.md, part (b) DRAFT; J61): the learned filters D / G / A and
 # their noise twins (pilot_b2.PILOT_E4_ARMS). G needs its own SAC class on load too: a carry
 # loaded as plain SAC would stop handing the critic's gate to the actor (tests/test_e4b_chain.py).
-E4_ONLY = ("E4-D", "E4-D-N", "E4-G", "E4-G-N")
+# So does A: on plain SAC its pruned weights would grow back.
+E4_ONLY = ("E4-D", "E4-D-N", "E4-G", "E4-G-N", "E4-A", "E4-A-N")
 CARRIED_ARMS = (J24_ONLY + J24K1_ONLY + B20_ONLY + MF_ONLY + ER_ONLY + S2_ONLY + R2_ONLY
                 + R3_ONLY + R3S_ONLY + E2_ONLY + K1B_ONLY + E2B_ONLY + E2CM_ONLY + E3_ONLY
                 + S2H_ONLY + H1M_ONLY + E4_ONLY)
@@ -276,6 +277,7 @@ S2_READER_ARM = {"S2-B": "B", "S2-F-blind": "F-blind",   # chain arm -> stage2_r
                  "E2CM-Z": "Z", "E2CM-H": "H", "E2CM-HY": "HY",
                  # E4 (b): read by experiments.e4b_read, against e2b's and e2c's Z
                  "E4-D": "D", "E4-D-N": "D-N", "E4-G": "G", "E4-G-N": "G-N",
+                 "E4-A": "A", "E4-A-N": "A-N",
                  # E3 (prereg e3_teacher_labels.md, ruling 228): its own reader, same contract
                  "E3-A": "E3-A", "E3-X": "E3-X",
                  # J63 race on H (stage2_race_h.md): stage2_read's B / F-blind contract
@@ -473,9 +475,9 @@ def run_cell_carried(arm: str, seed: int, T: int, *, carry_dir, resume_from=None
     critic = kw.pop("critic", None) if arm in E2B_ONLY + E3_ONLY + E4_ONLY else None
     opt = ({k: kw.pop(k) for k in ("optimizer", "weight_decay") if k in kw}
            if arm in R3S_ONLY else {})
-    if (critic not in (None, "conv_s", "teacher", "ray_dec", "gate")
+    if (critic not in (None, "conv_s", "teacher", "ray_dec", "gate", "sparse")
             or (critic == "teacher") != (arm in E3_ONLY)
-            or (critic in ("ray_dec", "gate")) != (arm in E4_ONLY)):
+            or (critic in ("ray_dec", "gate", "sparse")) != (arm in E4_ONLY)):
         raise rr.Refused(f"j24_chain: critic {critic!r} is not carried")
     if life_every is not None and param_resets is not None:
         raise rr.Refused("j24_chain: life_reset_every and param_resets are two reset arms")
