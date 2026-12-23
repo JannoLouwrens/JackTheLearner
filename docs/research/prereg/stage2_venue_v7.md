@@ -48,3 +48,33 @@ Runner, reader: `experiments/stage2_venue_v7.py` (refuses while this is a DRAFT;
 
 That he can learn there; that he can know where he is; that planning pays: it was measured and hardly does (a told planner eats 1.10 × P in this room,
 `stage2_venue_planner.md` RESULT).
+
+## For the sitting (text asked for by the Director, 12-23 00:53; no bar, seed or arm above is touched)
+
+**1. What each result of a race here would mean.** By the reads this room is for ONE question: *who learns to find food and come back to it, in the fewest
+decisions?* It is not for "does imagining pay": told foragers gain nothing by looking past the next meal. A remembers by his build, B does not, so
+A against B alone mixes memory with everything else that differs; **B-mem must fly beside them, and every arm needs its own blind twin.**
+
+| late meals, seeds as the race rules | may be said | may not be said |
+|---|---|---|
+| A > B, A ≈ B-mem | memory pays here; A has no edge of his own | that a world model or imagining helped |
+| A > B-mem | A learns this room sooner | that he *plans*: predicting the next look may be the whole gain (R2D2 0.48 → 0.92 with that loss alone, PRIORS §36). B-mem + that loss is the rival to fly next |
+| B-mem > A | at this length a memory on a plain learner is enough; B-mem is the cheaper build | that A is worse where thinking ahead pays, or at more decisions |
+| A ≈ B ≈ B-mem, all above their blind twins | nobody learned to use memory here at this length. First suspect: he cannot tell where he is | that memory does not pay (M shows it does, for one who is told) |
+| any arm ≈ its blind twin | that arm did not use its eye; its row says nothing of memory | "through his eye" |
+
+**2. Prices, to choose from** (≈ 335 CPU-s a cell, the 65 held cells' mean; laptop, two workers, longer when tradelab works; 0 GPU).
+
+| choice | cells | hours | what it buys |
+|---|---|---|---|
+| the gate as drafted | 120 | ≈ 5.6 | is the room right for a forager who is TOLD where he is |
+| his own senses FIRST, all of `stage2_venue_own.md` in V7's room, with R and M | 40 | ≈ 1.9 | can he know the way back at all: today's senses, a balance sense, perfect turns, each with a scrambled twin |
+| the same, only today's senses and perfect turns | 30 | ≈ 1.4 | the two ends: does he need a new sense, and would even a perfect one do |
+| every clause under BOTH rulers (two foods, all meals) | 0 more | 0 | both come from the same cells; the pass must hold under each |
+| the scrambled vote printed beside the sum | 0 more | 0 | the old clause stays visible, deciding nothing |
+
+- Own senses would fly on seeds 4511–4515 (never flown), so no gate seed is seen early. That page is frozen to fly beside a *candidate's repeat*, so
+  flying it first is a new ruling, not a worker's step. Its smoke was at 2.5 m sight; this room is 1.5 m.
+- **My recommendation: the 40 first, both rulers, the vote printed.** If neither today's senses nor a balance sense brings him back, no learner can win by memory
+  here, and the 120 cells would certify a room nobody can use yet. On V6s's held cells the two-ruler rule changes little: summed
+  scrambled / plain is 1.11 by two foods and 1.03 by all meals, both under 1.2 (seen cells, so this counts for nothing).

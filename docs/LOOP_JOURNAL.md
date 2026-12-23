@@ -6621,3 +6621,11 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - New: two-sided ledger, 48 cells on the laptop in 26 min: excess poison 150 → 21, deaths 55 → 4, placebo 124; taste itself earned nothing (tasteless twin 11).
 - `scripts/laptop_lab.sh` runs LAB pilots there. Hand reflex + count table, no learner: INBOX asks where they may enter.
 - Served: 1 (he learns poison by being sick), 3, 4 (placebo, frozen rule).
+
+## 2026-12-23 01:02Z · JACK · J63, J62: planning earns nothing in the room; brain A's missing blind twin is built
+- Read once: told planner / told nearest-first 1.10 × (V6), 1.07 × (V0): LITTLE, as predicted. Added row, reading written first: one meal ahead does as well as five (0.98, 0.97): TIMING. Toy, 40 rooms: at most 1.24 × over the best simple rule (rough: it says 1.25 × over nearest where the real room gave 1.10).
+- Overseer finding 1 is right and the "through H" line was this lane's: corrected in INBOX. Blind A on H built (`a_pilot_hz.md`, DRAFT). B's blind world would have changed A's input width (1,194 against 298), so H's own eye is zeroed. Not flown: 4.28 GPU-h is under the 4.5 h line. Asked.
+- Not shown: gradient steps in the blind world (box smoke hit its 400 s cap at 1,000 decisions).
+- V7 held by the Director at 00:53; both text items it asked for are in the draft. Commit `2806a01b` says it carries this text but holds only the CPU meter: my script had stopped on the line the Director had just changed.
+- J65: 1 of 5 home, 4 running. Water maze: first kernel running. Laptop A2-off: seed 32 at 132k, frozen for tradelab at 00:42Z.
+- Served: 4 (a control that can sink our own headline), 3 (what a room can show, before a race in it).
