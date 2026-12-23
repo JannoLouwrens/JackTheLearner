@@ -58,4 +58,21 @@ T 300k → 1M; late from 150k → 500k; seeds; HY not run; two cells a kernel, n
 
 ## RESULT
 
-(not read)
+**Read ONCE 2026-12-23 11:12Z by `h1m_read`, ten whole cells on one pin. RELIABLE at 1M: H eats on 4 of 5 (4 needed).** No seed was VOID-like
+(Z ≥ 20.18 on 0 of 5). Record: `h_1m_result/read.jsonl`.
+
+| seed | H late meals a life (lives) | Z, blind (lives) | × | eats | per 1k, beside |
+|---|---|---|---|---|---|
+| 3201 | 27.06 (65) | 11.01 (71) | 2.46 | yes | 3.55 / 1.58 |
+| 3202 | 16.60 (75) | 8.04 (79) | 2.07 | yes, barely | 2.51 / 1.28 (1.96 ×) |
+| 3203 | 21.17 (66) | 5.51 (98) | 3.84 | yes | 2.87 / 1.10 |
+| 3204 | 24.00 (68) | 7.20 (81) | 3.33 | yes | 3.30 / 1.18 |
+| 3205 | 17.04 (75) | 13.80 (70) | 1.23 | **no** | 2.58 / 1.94 |
+
+**What it says:** the eye whose food names come only from his own mouth feeds this learner on 4 of 5 fresh seeds, given 1M decisions. H is the
+holder E4's eye must beat, at 1M.
+
+**What it does not say.** (1) The pass is exactly at the bar and one of the four is thin: s3202 is 2.07 × by the ruler and 1.96 × by the
+count beside it. (2) "Slow, not stuck" is not shown: these are new seeds, not the flat 300k ones flown longer, and 3 of 5 against 4 of 5 is no
+measured difference. (3) On s3205 the blind twin did well (13.80, inside the 4.47–14.85 of blind twins on file) and H was ordinary, so that miss
+is the floor's as much as the eye's. (4) Nothing about credit (no yoked twin here) and nothing about any brain race.

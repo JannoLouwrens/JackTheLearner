@@ -98,3 +98,23 @@ A against B alone mixes memory with everything else that differs; **B-mem must f
   "add the summed arm" needs no new cells: line 3 of `stage2_venue_own.md`'s reading, "the published sense is not enough by adding up alone",
   should read "a sense read five times a second is not enough; one that reports the whole turn is, if it makes no error". Only an arm WITH error (noise,
   a steady bias) would be new.
+
+## RESULT
+
+**Read ONCE 2026-12-23 11:38Z by the laptop waiter, 120 of 120 cells whole (pin `df4754dc`). V7 DOES NOT PASS, on one clause: (a) headroom.
+The control V0 fails, as it must.** Records: `stage2_venue_v7_result/`. L7 did not start (its waiter read "GATE NO").
+
+| V7, meals per 1k, mean of 10 | P | R | M | M-x | W | S | (a) P ≥ 3R | M ≥ 1.5R | M ≥ 1.5S | M ≥ 1.5 M-x | sum M-x / R | R ≥ 2W |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| two foods | 5.57 | 1.67 | 3.92 | 1.64 | 0.52 | 1.63 | **7/10** | 8/10 | 9/10 | 9/10 | 0.98 | 10/10 |
+| all meals | 8.18 | 2.26 | 5.72 | 2.39 | 0.72 | 2.21 | **7/10** | 10/10 | 10/10 | 9/10 | 1.06 | 10/10 |
+
+**Which seeds:** the same three by both counts, 4521, 4527, 4530: P / R = 2.99, 2.80, 2.58 (two foods), 2.90, 2.99, 2.95 (all). Eight were needed.
+As registered: no other sight or size is tried by a worker, and no seed is added.
+
+**Described after the read; decides nothing.**
+- Every clause about MEMORY holds by both counts: true places pay 2.3 × (two foods) and 2.5 × (all) over none; scrambled places and staying put pay nothing.
+- The clause that missed is about the best possible eater, not about memory. Over the ten seeds P eats 3.3 × R (two foods) and 3.6 × (all).
+- The vote is not sharp there. With the seed-to-seed spread seen here (sd of log ratio 0.21 / 0.20), a room whose true ratio IS 3.3 passes
+  "≥ 8 of 10" in ≈ 37 % of gates, one at 3.6 in ≈ 73 %, one at 4.0 in ≈ 95 %; one at exactly 3.0 in ≈ 5 %. So the miss says "headroom is near 3, not well
+  above it"; it does not say the room is without headroom. That is no pass, and no reason for one: the bar stood before the seeds flew.

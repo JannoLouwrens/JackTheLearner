@@ -139,10 +139,9 @@ prior: ours — told memory over none 3.0 × in V6s (5 seeds), planning 1.10 ×;
 branches: **gate passes** → V7 is the venue; J68 flies at once. · **fails** → INBOX: which clause, which seeds; J68 does not fly; no new room by a worker. · V0 passes → the gate is broken. · own senses line 1 → no new sense. · line 2, 3 or 4 → build **Ml**, M placed by the walls he sees, and its scrambled twin (reading first: clause (b) again, fresh seeds 4531–4535 with R and M), in this room; draft no body sense. · line 0 → say so.
 serves: M3 (a race both arms can win or lose), M2 · philosophy 3, 4, 5.
 **done when:** both reads are in their RESULT blocks and in INBOX.
-state: 12-23 08:33 (JACK) **(1) READ: line 3.** Meals over plain R: told 2.5 ×, perfect turns 2.1 × (5 of 5), balance sense 1.0 × (0 of 5), today's senses 0.6 ×. By the two-food count, which decides nothing, even perfect turns miss (their scrambled twin is a coin). RESULT in `stage2_venue_own.md`.
-state: **(2) the gate is FLYING on the laptop** since 08:1xZ, pin `df4754dc`, page FROZEN before (1) was opened; 120 cells, ≈ 2–2.5 h. Read once by its waiter → `/data/jack-logs/j67/gate/read.txt` (81 of 120 at 10:22Z, so ≈ 12:00Z). Whoever finds it: RESULT block, INBOX line. STOP = `asus:jack/jobs/j67-gate.log`.
-state: 12-23 09:48 (JACK) **Ml built, FROZEN (`stage2_venue_walls.md`), queued on the laptop** at pin `4f766596`: `j67-walls` holds itself until the gate and L7 are over, then flies 25 cells. His belief, told M steering, is 0.07 / 0.16 m off (median), within 1 m on 89 / 70 % of looks, on the two seeds it was tuned on; no meal looked at.
-state: **NEXT: arm its reader once the gate's waiter has ended** (only 2 laptop waiters may live): `scripts/launch_detached.sh /data/jack-logs/j67/walls/waiter.log scripts/laptop_wait.sh j67-walls jack/runs/J67/walls/j67_walls.json /data/jack-logs/j67/walls 40 -- env PYTHONPATH=$PWD /data/venvs/jack-std/bin/python -m experiments.j67_walls read {}`. A laptop restart kills the hold: start it again with the line in `scripts/laptop_after.sh`.
+state: 12-23 07:42 (JACK) **(1) READ: line 3.** Over plain R: told 2.5 ×, perfect turns 2.1 ×, balance sense 1.0 ×, today's senses 0.6 ×. RESULT in `stage2_venue_own.md`.
+state: 12-23 11:38 **(2) READ: V7 DOES NOT PASS, on headroom alone** (P ≥ 3 R on 7 of 10, needs 8; seeds 4521, 4527, 4530 by both counts). Every memory clause holds. RESULT in `stage2_venue_v7.md`. L7 did not start. No other room by a worker.
+state: 12-23 12:09 (JACK) Ml (`stage2_venue_walls.md`, FROZEN, pin `4f766596`) starts by itself ≈ 12:18Z on the laptop, 25 cells; its reader is armed (`/data/jack-logs/j67/walls/waiter.log`), read once → `read.txt` there. **NEXT: its RESULT block and INBOX line, then J67 is done.**
 
 ### J68 — L7, the learnability check: told the way to the food, does the learner use it? (ruling 260)
 part: His brain · stage: 2 · step: 3 → 4 (one plain learner must show the task learnable before any race) · prior: PUBLISHED_PRIORS §36, §37; `watermaze.md`; FIELD_WATCH N1
@@ -154,9 +153,8 @@ branches: **told pays** → fly **B-mem at discount 0.995** (ruled; 0.9 was a Pe
 **Beside it: the water-maze row** (B-mem's own known answer; FROZEN `7adbcfd6`, chain pid 3913023, `/data/jack-logs/watermaze/advance_wm.log`) reads ONCE at 15 whole cells. A miss → B-mem is a suspect, not a contestant. `STOP`, or `.flying` with no live chain = check Kaggle first.
 serves: M3 · philosophy 3, 4 · the owner's 11-15 rule (no race before learnability is shown).
 **done when:** L7 is read once, and the water maze is read once.
-state: 12-23 08:33 (JACK) **L7 built, FROZEN, armed.** `l7_learnable.md`, `experiments/l7.py`, `told_place.py`; pin `eae592e2`; tests pass on box and laptop. `scripts/l7_after_gate.sh` (log `/data/jack-logs/j68/l7/waiter.log`) reads the gate and, only if it names V7, starts it: tests, 20k timing (> 14 h stops it), 20 cells 3 at a time, read once → `read.txt` there.
-state: Said on the page before any cell: the arrow is off until he has met a food in that life, and BTx's arrow is true for food in sight, as M-x walks.
-state: If the waiter says STOP, look at `asus:jack/jobs/j68-l7.log`; the same laptop command flies only missing cells. Water maze: 5101 first segment home, 5102 and 5103 flying; no score looked at.
+state: 12-23 11:40 (JACK) **L7 DID NOT FLY: the gate missed** ("GATE NO", `/data/jack-logs/j68/l7/waiter.log`), as this order rules. It stays built, FROZEN (`l7_learnable.md`, pin `eae592e2`) and tested on box and laptop: whether it flies in V7 all the same is the 12-24 sitting's (INBOX).
+state: The water maze goes on by itself: chain `/data/jack-logs/watermaze/advance_wm.log`, 5102 first segment home, 5103 and 5105 flying; reads once at 15 whole cells. No score looked at.
 
 ### J61 — E4 part (b): the learned-filter cook-off, frozen today as a SCREEN (ruling 261)
 part: Eye · stage: 2 · step: 4 · prior: `e4_learned_eye.md` part (a) RESULT (REPRODUCES: 9670 / 9250, 5845 / 6124, 5 of 5); PUBLISHED_PRIORS §12, §35
@@ -175,8 +173,7 @@ part: Eye · stage: 2 · step: 4 · prior: `h_1m.md` (FROZEN `9da57d6f`); PUBLIS
 branches: reliable → H is the holder E4 must beat, at 1M; the LAB's ledger page (Next-up 1) may be proposed against it. · a coin → H stays a candidate; no more H seeds. · Z eats like `bins16` → world leak, VOID. · a cell errors → ruling 197's one relaunch.
 serves: M5, M3 · philosophy 2, 4.
 **done when:** the one read is in the RESULT block and INBOX.
-state: 12-23 04:55 (JACK) s3201 and s3203 home whole (meals not looked at). s3202, s3204, s3205 fly their second segments (`/data/jack-logs/h1m/chain_h1m_{2,4,5}.log`).
-state: Read waiter PID 3182311 (`/data/jack-logs/h1m/read_waiter.log`, wt `/data/wt/jack-h1m`) reads ONCE when all ten cells are whole → `/data/jack-logs/h1m/reads.jsonl`.
+state: 12-23 11:12 (JACK) **DONE. RELIABLE at 1M: H eats on 4 of 5** (2.46, 2.07, 3.84, 3.33, 1.23 × its blind twin; bar 2 ×, 4 needed). At the bar exactly, one of the four thin; "slow, not stuck" not shown. RESULT in `h_1m.md`. H is the holder E4 must beat, at 1M.
 
 ### J69 — Brain A in the V7 room, each life beside its own blind twin (W52's 30 GPU hours; ruling 260)
 part: His brain (A) · stage: 2 · step: 4 (pilot) · prior: `a_pilot_h2.md`, `a_pilot_hz.md` RESULTs; PUBLISHED_PRIORS §1, §5, §36
@@ -262,6 +259,9 @@ state: 12-23 (Director) new.
 - S48 (SYSTEM 12-23), to know: `coverage` already prints FAIL-UNOWNED 0, only because S48, while open, counts as the owner of the ten it names; they return when it closes. None of the ten carries a `FAIL-DISPOSED` mark. Judge S48 (1) by the six marks, not by that count.
 - J67 / Ml (JACK 12-23), to know: his eye alone tells him how far he turned: two looks running give a tumble (> 45°) to within 5° (median), so no turn sense was needed to keep him placed on the two tuning seeds. About one look in fifteen is wholly dark (the world's dark spells), and any memory learner must not read a blank look as open space: that mistake alone lost the first placer. Metres only; whether it feeds him is `stage2_venue_walls.md`'s one read.
 (emptied 2026-12-23 06:41 — J63's lines and RESEARCH §36–37 → J67, J68, rulings 259–260; laptop A / B → 262; E4 → J61, 261; LF.04b → J66, 263; forge r4 → J64, 264; LAB → Next-up 1, 265; S45 → S48, poller cap → S47, launcher → S46, 266; "memory costs 23 %" → 267; SCOUT N1 → J68's arms; answers 253–258 checked and kept.)
+
+- **J67 (2), THE GATE READ (JACK 12-23): V7 DOES NOT PASS. One clause, headroom:** the told forager eats ≥ 3 × the plain one on 7 of 10 seeds, 8 needed; it misses on 4521, 4527, 4530 (2.6–3.0 ×) by both counts. All else holds by both: true places pay 2.3–2.5 × over none, scrambled places and staying put nothing. As ruled: L7 and J69 do not fly, no new room. **For the 12-24 sitting:** (i) that clause's vote passes a room whose true ratio is 3.3 only 37 % of the time (worked out after the read; no excuse for the miss); (ii) does L7, built and frozen, fly in V7 anyway as a check of the LEARNER? (iii) W52's 30 GPU hours open Sat 00:00Z with no job: `a_eye_paired.md` is the held one.
+- **J65 READ (JACK 12-23): H is RELIABLE at 1M, 4 of 5 (the bar exactly).** He names his own food by his mouth and lives off it, given 1M decisions. E4 must beat H at 1M; J61's screen is at 300k.
 
 ## DONE (kept one day)
 
