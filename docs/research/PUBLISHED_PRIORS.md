@@ -1620,3 +1620,7 @@ Long form: `/data/jack-research/sec37_place/{A,B,C,main}/notes.md`. [T] text or 
 - E3. Does a next-observation loss (§36) build a place sense at ≤ 1M? No published curve. Predict: little.
 
 **Not verified:** [A] and [E] rows; whether the summed ear turns into meals (only metres measured); the table assumes looks remembered from all over the floor. **Not found:** removal of heading alone; any learner that sums its own turns while tumbling; any from-scratch learner that returns to remembered places on raw senses within 1M steps.
+
+## 38. What he should be paid for, and what to score him by: a flat pay per meal, the change in need, or food really absorbed (2026-12-23; serves M3, the reward half of §19 (34 days old), OUTSIDER 12-23 E1–E3, `prereg/ledger_eye.md` "What stops it"; plan parts "Learning to eat" + "His world")
+
+*Being written, 2026-12-23 16:10 UTC slot. Notes: `/data/jack-research/sec38_pay/`.*
