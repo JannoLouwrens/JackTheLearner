@@ -127,7 +127,7 @@ def _per_sense(env):
 
 
 def make(seed: int = 0, motor_frame: str = "body", render_mode=None, keys: str = "flat",
-         world: str = "pilot", life_log: str = None, **_ignored):
+         world: str = "pilot", life_log: str = None, eye_log: str = None, eye_every: int = 0, **_ignored):
     """One pilot-world JackEnv (arm K). `render_mode` is accepted and ignored: sheeprl's gym config
     passes render_mode="rgb_array" and vectors-only needs no renderer. `keys="per_sense"` hands
     sheeprl a Dict of one Box per sense (vision, audio, touch, proprio, needs) instead of one flat
@@ -145,6 +145,8 @@ def make(seed: int = 0, motor_frame: str = "body", render_mode=None, keys: str =
         if _os.environ.get("JACK_UNBROKEN", "") == "1":   # J60 (c): world half of an unbroken life
             from experiments.brain_a.env_snapshot_probe import WorldSnap   # (below LifeLog; opt-in)
             env = WorldSnap(env)
+        if eye_log:                   # the owner's window: what eye H has learned, beside each saved brain
+            env = EyeLog(env, eye_log, eye_every)
         if life_log:                  # J37 pilot: one JSON line per life, the world's own meal count
             env = LifeLog(env, life_log)
         return _per_sense(env) if keys == "per_sense" else env
@@ -276,6 +278,50 @@ def _life_log_cls():
 
 def LifeLog(env, path):
     return _life_log_cls()(env, path)
+
+
+def mouth_eye(env):
+    """The MouthEye inside `env`, or None when this world has no such eye."""
+    from experiments.mouth_eye import MouthEye
+    for _ in range(20):
+        if env is None or isinstance(env, MouthEye):
+            return env
+        env = getattr(env, "env", None)
+    return None
+
+
+def EyeLog(env, path, every, n_envs: int = NUM_ENVS):
+    """Eye H's name tables are part of what he learned but live in the env, not in sheeprl's checkpoint. This
+    writes them as `<path>/eye_<policy_step>_<env seed>.json` by sheeprl's own checkpoint rule (step - last >=
+    every), so each saved brain has its eye beside it. Watching only: nothing passing through is touched."""
+    import gymnasium as gym
+    import multiprocessing as _mp
+    eye = mouth_eye(env)
+    if eye is None or every <= 0:
+        raise ValueError("eye_log needs a world with MouthEye and eye_every > 0")
+
+    class _EyeLog(gym.Wrapper):
+        _t = _last = 0
+        _seed = None
+        _on = _mp.current_process().name != "MainProcess"      # not sheeprl's end-of-run test episode (LifeLog)
+
+        def reset(self, *, seed=None, options=None):
+            self._seed = seed if self._seed is None else self._seed
+            return self.env.reset(seed=seed, options=options)
+
+        def step(self, action):
+            out = self.env.step(action)
+            self._t += n_envs
+            if self._on and self._t - self._last >= every:
+                self._last = self._t
+                _os.makedirs(path, exist_ok=True)
+                f = _os.path.join(path, f"eye_{self._t}_{self._seed or 0}.json")
+                with open(f + ".tmp", "w") as h:
+                    _json.dump({"meal": eye.meal.tolist(), "base": eye.base.tolist()}, h)
+                _os.replace(f + ".tmp", f)
+            return out
+
+    return _EyeLog(env)
 
 
 RESUME_OFFSET = "resume_offset.json"
@@ -445,6 +491,9 @@ def run(out_dir: str, total: int = SMOKE_DECISIONS, seed: int = 0, motor: str = 
     _os.makedirs(out_dir, exist_ok=True)
     name = name or f"inworld_s{seed}_{motor}" + ("" if keys == "flat" else "_" + keys)
     logdir = _os.path.join(out_dir, "logs_" + name)
+    if watch_every and world in ("e2h", "e2hz"):
+        extra = list(extra or []) + [f"+env.wrapper.eye_log={_os.path.join(logdir, 'eyes')}",
+                                     f"+env.wrapper.eye_every={int(watch_every)}"]
     cmd = list(cmd_prefix or [_sys.executable, "-m", "sheeprl"]) + overrides(
         total, seed, motor, device, compile_on, keys, ckpt_every, resume_from,
         buffer_size, preset, world, lr0, life_log, extra, watch_every) + [f"log_root={logdir}"]

@@ -24,6 +24,8 @@ def scan():
             dst.mkdir(parents=True, exist_ok=True)
             if not (dst / "config.yaml").exists(): shutil.copy(c, dst / "config.yaml")
             for st, f in cks.items():
+                e = sorted(glob.glob(str(top / "eyes" / f"eye_{st}_*.json")), key=lambda x: int(x[:-5].rsplit("_", 1)[1]))   # lowest env seed = env 0
+                if e and not (dst / f"eye_{st}.json").exists(): shutil.copy(e[0], dst / f"eye_{st}.json")
                 t = dst / f"ckpt_{st}.ckpt"
                 try:
                     z = os.stat(f)
@@ -33,7 +35,7 @@ def scan():
         if not dst.exists(): continue
         have = sorted(int(re.search(r"(\d+)\.ckpt$", x.name).group(1)) for x in dst.glob("ckpt_*.ckpt"))
         while len(have) > KEEP:                                   # drop the closest-spaced middle brain
-            i = min(range(1, len(have) - 1), key=lambda j: have[j + 1] - have[j - 1]); (dst / f"ckpt_{have.pop(i)}.ckpt").unlink()
+            i = min(range(1, len(have) - 1), key=lambda j: have[j + 1] - have[j - 1]); st = have.pop(i); (dst / f"ckpt_{st}.ckpt").unlink(); (dst / f"eye_{st}.json").unlink(missing_ok=True)
         log = top.parent / f"{name}.log"; curve, upd = [], 0
         if log.exists():
             upd = log.stat().st_mtime; d = {}

@@ -13,6 +13,7 @@ Every laptop run gets one.
 
 Works for the Dreamer learner (sheeprl `dreamer_v3_5`): tested on cartpole (a trained brain, live) and in his own world E2CM-H
 (untrained brain only). His world runs on its own env `~/jack/envs/watch-world` (mujoco 3.17.0) and its own code copy
-`~/jack/watch/repo`; pull that copy when the world changes, or a new brain may not load. NOT carried over: MouthEye's learned
-name tables are not in the checkpoint, so a brain trained on eye H would be shown with an empty table and may look worse than it
-is; save the tables beside the checkpoint and load them in `player.py`. Brain B (SAC) and the walkers (PPO) need their own loader.
+`~/jack/watch/repo`; pull that copy when the world changes, or a new brain may not load. Eye H's learned name tables are
+not in the checkpoint: `laptop.py life` writes them beside it (`logs_NAME/eyes/eye_STEP_SEED.json`, `in_world.EyeLog`), the server
+copies env 0's next to each brain and the player loads them. A brain saved without its table plays with an empty one and the page
+says so (`tests/test_watch_eye.py`). Brain B (SAC) and the walkers (PPO) need their own loader; neither flies on the laptop yet.

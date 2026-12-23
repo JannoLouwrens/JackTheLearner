@@ -150,7 +150,7 @@ def test_h_pilot_body_moves_only_name_and_world():
 
 def test_pilot_est_hours_priced():
     # a_pilot_h.md §Price: 4.0 T4-h a life (fits W50's 4.77 + 0.5 rule); s2/e2 keep their 6.5
-    assert iw.PILOT_EST_H == {"s2": 6.5, "e2": 6.5, "h": 4.0}
+    assert iw.PILOT_EST_H == {"s2": 6.5, "e2": 6.5, "h": 4.0, "h2": 4.0, "hz": 4.2}   # h2, hz: added with their preregs
     assert set(iw.PILOT_EST_H) == set(iw.PILOTS)
     import inspect
     assert "est_hours=PILOT_EST_H[pilot]" in inspect.getsource(iw.main)

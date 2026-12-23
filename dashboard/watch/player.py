@@ -5,13 +5,13 @@ os.environ["CUDA_VISIBLE_DEVICES"] = ""
 import numpy as np, torch, mujoco
 from omegaconf import OmegaConf
 torch.set_num_threads(1)
-OUT = os.fdopen(os.dup(1), "w", buffering=1); os.dup2(2, 1)          # library prints must not enter the stream
+OUT = os.fdopen(os.dup(1), "w", buffering=1)
+if __name__ == "__main__": os.dup2(2, 1)                             # library prints must not enter the stream
 def emit(**k): OUT.write(json.dumps(k, separators=(",", ":")) + "\n")
 Q = queue.Queue()
 def reader():
     for l in sys.stdin: Q.put(json.loads(l))
     os._exit(0)
-threading.Thread(target=reader, daemon=True).start()
 
 def handles(env):
     u, seen = env, 0
@@ -54,6 +54,20 @@ def pose(d, ids):
         out += [round(float(x), 4) for x in (p[0], p[1], p[2], q[1], q[2], q[3], q[0])]
     return out
 
+def find_eye(env):
+    """Eye H inside this world: the wrapper that keeps name tables. None elsewhere."""
+    for _ in range(20):
+        if env is None or type(env).__name__ == "MouthEye": return env
+        env = getattr(env, "env", None)
+
+def load_eye(eye, ckpt):
+    """What his mouth had named when this brain was saved. Always sets the tables: a brain never plays with another's."""
+    if eye is None: return "none"
+    f = os.path.join(os.path.dirname(ckpt), os.path.basename(ckpt).replace("ckpt_", "eye_").replace(".ckpt", ".json")) if ckpt else ""
+    t = json.load(open(f)) if f and os.path.exists(f) else None
+    eye.meal[:] = t["meal"] if t else 0; eye.base[:] = t["base"] if t else 0; eye.prev_code = -1
+    return "loaded" if t else "missing" if ckpt else "newborn"
+
 def main(cfg_path):
     from lightning import Fabric
     from sheeprl.utils.utils import dotdict
@@ -63,7 +77,8 @@ def main(cfg_path):
     cfg = dotdict(OmegaConf.to_container(OmegaConf.load(cfg_path), resolve=True))
     jack = "jack" in str(cfg.env.id).lower()
     if jack: import experiments.brain_a.in_world                       # noqa: F401 registers his world
-    if "life_log" in (cfg.env.wrapper or {}): cfg.env.wrapper.life_log = None
+    for k in ("life_log", "eye_log"):
+        if k in (cfg.env.wrapper or {}): cfg.env.wrapper[k] = None
     cfg.algo.compile.enabled = False; cfg.env.capture_video = False
     fabric = Fabric(accelerator="cpu", devices=1, precision="32-true")
     seed = int(time.time()) % 900                      # his world multiplies the seed: keep it small
@@ -93,7 +108,7 @@ def main(cfg_path):
             if "speed" in c: speed = float(c["speed"])
             if "run" in c: run = bool(c["run"]); due = time.perf_counter()
             if "load" in c:
-                try: player = load(c["load"]); fresh(); emit(k="loaded", step=c.get("step", 0))
+                try: player = load(c["load"]); eye = load_eye(find_eye(env), c["load"]); fresh(); emit(k="loaded", step=c.get("step", 0), eye=eye)
                 except Exception as e: emit(k="error", msg=f"{type(e).__name__}: {e}"[:300])
             if c.get("restart") and player is not None: fresh()
         with torch.no_grad():
@@ -117,4 +132,5 @@ def main(cfg_path):
             emit(k="end", ret=round(ret, 1), ep=ep, died=bool(term), why=str(info.get("death_cause", ""))); ep += 1
             if speed > 0 and not jack: time.sleep(min(1.0, .7 / speed))
             fresh(); due = time.perf_counter()
-main(sys.argv[1])
+if __name__ == "__main__":
+    threading.Thread(target=reader, daemon=True).start(); main(sys.argv[1])
