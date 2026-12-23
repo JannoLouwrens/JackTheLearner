@@ -49,7 +49,9 @@ def test_truth_gives_back_M():
             o, info = env.reset()
             m.new_life(), t.new_life()
     assert recalls >= 2 and info["meals"] >= 3, "the walk must use the memory"
-    assert t.felt.meals == info["meals"], "felt meals are the meals"
+    seen = t.felt.meals
+    t.feel(o)                                   # the last look: a meal on the last step (the laptop's walk) is felt in it
+    assert t.felt.meals == info["meals"] and t.felt.meals - seen <= 1, ("felt meals are the meals", seen, t.felt.meals, info["meals"])
 
 
 def test_he_cannot_peek():
