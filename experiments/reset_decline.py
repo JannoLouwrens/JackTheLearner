@@ -9,7 +9,9 @@ Written before the numbers below were seen (the phase medians of the trace HAD b
   2 STAYS     a cycle that starved him in 30-40k starves him in 40-50k more often than chance: a brain that broke, not bad luck.
   3 MARKED    the trace at a window's START tells the windows he then starves in from the same seed's same phase in other cycles.
 2 and 3 shuffle cycles inside seed x phase (10,000 times), so neither the seed nor the phase can make them true. Six marks are tried in 3:
-only p < .008 counts. The never-trained twin must show nothing in 3 but may in 2 (it cannot learn, yet every redraw is another brain)."""
+only p < .008 counts.
+Added after the first read: 3 again with each seed x phase's straight-line drift over the cycles removed, because a constant mark still
+"told" (ties fall in cycle order, and he starves less with age); and the last line of each arm. The never-trained twin must show nothing in 3 but may in 2 (it cannot learn, yet every redraw is another brain)."""
 import glob
 import json
 
@@ -52,6 +54,22 @@ def marked(S, X, rng):
     return round(float(real), 3), (1 + (abs(fake - .5) >= abs(real - .5) - 1e-12).sum()) / (N + 1)
 
 
+def unaged(X):
+    """X with its straight-line drift over the ten cycles taken out, inside each seed x phase."""
+    c = np.arange(X.shape[1])[None, :, None] - (X.shape[1] - 1) / 2
+    return X - (X * c).sum(1, keepdims=True) / (c ** 2).sum() * c
+
+
+def tied(S, X, rng):
+    """Correlation of mark and starving, both with the drift out; cycles shuffled inside seed x phase. Two-sided p."""
+    S, X = unaged(S[:, :, 1:]), unaged(X[:, :, 1:].argsort(1).argsort(1).astype(float))
+    S, X = S - S.mean(1, keepdims=True), X - X.mean(1, keepdims=True)
+    k = np.sqrt((S ** 2).sum() * (X ** 2).sum()) + 1e-12
+    fake = np.array([(X * rng.permuted(S, axis=1)).sum() for _ in range(N)]) / k
+    real = (X * S).sum() / k
+    return round(float(real), 3), (1 + (abs(fake) >= abs(real) - 1e-12).sum()) / (N + 1)
+
+
 def main(pats=("/data/jack-logs/forge/r3/chains/*.json", "/data/jack-logs/h1m/chains/*.json")):
     arms = {}
     for f in sorted(x for p in pats for x in glob.glob(p)):
@@ -68,7 +86,13 @@ def main(pats=("/data/jack-logs/forge/r3/chains/*.json", "/data/jack-logs/h1m/ch
         print("  1 value", val.round(1).tolist(), "real return", pay.round(1).tolist(), "ratio", (val / pay).round(2).tolist())
         print("  2 both of the last two windows: %d, by chance %.1f, p %.4f" % stays(S, rng))
         for m in MARKS:
-            print("  3 %-12s rank %.3f p %.4f" % (m, *marked(S, np.stack([c["start"][m] for c in C]), rng)))
+            X = np.stack([c["start"][m] for c in C])
+            print("  3 %-12s rank %.3f p %.4f; drift with age removed: r %.3f p %.4f" % (m, *marked(S, X, rng), *tied(S, X, rng))
+                  if np.ptp(X) else f"  3 {m:12s} never changes")
+        P = np.stack([c["pay"] for c in C]).mean(1) * 200
+        good = P[:, 1:3].mean(1)
+        print(f"  seen after: income 40-50k below 10-30k on {(P[:, 4] < good).sum()} of {len(C)} seeds, {100 * (P[:, 4].mean() / good.mean() - 1):+.0f} %; "
+              f"a cycle earns {P.mean():.1f}, all of it at the 10-30k level {good.mean():.1f}")
 
 
 def planted():
@@ -80,6 +104,9 @@ def planted():
     assert stays(broke, rng)[2] < .001 and stays(luck, rng)[2] > .01
     seedy = (rng.random((10, 10, 5)) < np.linspace(0, .8, 10)[:, None, None]).astype(float)      # a bad seed is not a cycle that broke
     assert stays(seedy, rng)[2] > .01
+    age = np.arange(10)[None, :, None] + .5 * X                 # drifts with age and tells nothing else; starving fades with age too
+    fades = (rng.random((10, 10, 5)) < np.linspace(.9, .1, 10)[None, :, None]).astype(float)
+    assert marked(fades, age, rng)[1] < .001 and tied(fades, age, rng)[1] > .01 and tied((X > 1).astype(float), X, rng)[1] < .001
     w = windows(dict(lives=[dict(decisions=545_000, reward=0, cause="capped"), dict(decisions=1_000, reward=500, cause="energy")], trace=[]))
     assert w["starved"].sum() == 1 and w["starved"][0, 4] == 1 and abs(w["pay"][0, 4] * W - 500) < 1e-6
 
