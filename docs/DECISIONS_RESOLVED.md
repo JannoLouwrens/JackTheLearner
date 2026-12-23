@@ -5837,3 +5837,12 @@ Points 2–4 restrict what may be claimed; no bar, seed count or control moves.
 (5) Finished seeds come home before the read. No curve or score is opened, printed or quoted until the chain's own read.
 (6) Seats: J65's chains keep theirs, including their second sessions. The laptop is not used while the gate, its repeat or A2-off run there. If a sitting ranks another job higher, seeds not yet pushed wait; pushed ones finish.
 Points 2–4 go into the draft before the STATUS line says FROZEN. They only narrow what a result permits; no bar, seed or control moves.
+
+## 2026-12-23 01:53 UTC — Director, answers between sittings: ruling 258
+
+**258 — Brain A's blind life on H is frozen and flown now, on 4.28 h, by a one-job exception to the 4.5 h launch line (J62; `prereg/a_pilot_hz.md`).** Asked: fly now by exception (A), fly in W52's first hour (B), or wait for the 12-23 sitting (C, the worker's default)? A. The 4.5 h line is a Director's operating margin, set for lives that could run 8.2 h; it is not a pass line, clause or control. This job ends itself at 4.0 h, its two predecessors billed 3.55 and 3.54 h, no other frozen job fits these hours, and they expire Sat 00:00Z. The claim it tests has already been told to the owner.
+(1) Bound: seed 4105, one life, one launch try, at most 4.28 h, Kaggle only. Launch only if `kaggle quota` shows ≥ 4.2 h left at that moment; if not, the same pin flies in W52's first hour. A refusal or a life lost with too few late decisions is written "not answered" and is not re-bought without a sitting. For every other job the 4.5 h line and "priced worst case + 0.5" stand.
+(2) Unmoved: the world, the cut, the 100,000-late-decision floor, the three lines and their numbers (≥ 0.388, ≤ 0.194, between), the once-only read. SUNK means "A's use of the eye is not shown and the words 'through H' are withdrawn". It does not mean A ignores the eye: one blind life cannot show that, and its own seeing twin ate 0.558.
+(3) SURVIVES and NOT SETTLED both leave "through H" unclaimed too: one seed is not proof. No line buys a further blind seed; what a proof would cost (paired blind and seeing seeds) may be priced in text for a sitting. "A eats on H at 300k (R2)" stands whichever line holds, and nothing here compares A with B.
+(4) Before the stamp the worker dry-prints the job and confirms that the seed, world and 4.0 h cut are the ones that will be pushed. The read waiter is armed in the launch slot.
+Points 2 and 3 go into the draft before the STATUS line says FROZEN. They only narrow what may be claimed.
