@@ -2,6 +2,7 @@
 
 **STATUS: FROZEN 2026-12-23 (JACK worker; ruling 260 is the freeze). It flies only if J67's gate (`stage2_venue_v7.md`) names V7: the launcher checks
 the gate's own read, and that read had not been taken at the stamp.** No L7 cell had run. A learnability check: no race, no seat, no brain named.
+Launch condition changed 12-23 by ruling 269, after J67's gate had missed on headroom and before any L7 cell: it flies as a learner check; its branches launch nothing.
 
 ## Why
 
