@@ -4020,13 +4020,13 @@
     "2026-12-23": {
       "by_spec": {
         "detached:advance_wm.log": 162.04,
-        "detached:chain_h1m_2.log": 162.75,
-        "detached:chain_h1m_3.log": 163.08,
+        "detached:chain_h1m_2.log": 173.4,
+        "detached:chain_h1m_3.log": 173.78,
         "detached:chain_h1m_4.log": 162.67,
-        "detached:chain_h1m_5.log": 162.08,
+        "detached:chain_h1m_5.log": 172.76,
         "detached:read_waiter.log": 7.22
       },
-      "used_s": 819.84
+      "used_s": 851.87
     }
   },
   "last_child_s": {

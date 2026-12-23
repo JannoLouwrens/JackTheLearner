@@ -84,3 +84,10 @@ second, 1,071 MiB.
   the runner now holds 18 MB (was a second copy of torch) and compiles in line. The learner alone holds ≈ 1.8 GB.
 - Jobs are frozen while tradelab holds the GPU: the stop rule counts time awake, and `frozen_s` is printed. A timing cell with
   `frozen_s` above 0 is not a timing.
+
+## RESULT: the known answer, read 2026-12-23 (JACK; pin `6c8087aa`)
+**REPRODUCES.** Seeds 30 / 31 / 32 score 850.7 / 846.3 / 852.4 (band 752.6–870.2; mean 849.8, on the T4 851.8); the never-trains twin 34.0
+(T4 34.3). By the table above the machine and torch 2.7.1 are trusted for brain A. Records: `/data/jack-logs/brain_a/laptop_a2off/`.
+- Time: 3,256–4,253 s awake a seed, and 5,415–11,354 s frozen for tradelab: a job here takes 2.7–4.5 × its own running time at these hours.
+- The timing cell that followed died in 10 s: his world compiles its C physics into `/data`, which this user cannot write. It printed
+  `timing_valid: true` and 1,941 decisions a second all the same. Both fixed (`8505b6f8`); `scripts/laptop_brain_a.sh PIN world|timing` is the way in.
