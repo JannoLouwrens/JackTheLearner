@@ -172,6 +172,15 @@ VARIANTS = {
             "timing": Path("/data/jack-logs/h1m/timing_kernel.json"),
             "timing_cells": tuple((a, 975) for a in jc.H1M_ONLY),
             "max_segments": 4},
+    # J66 LF.04b (prereg/lf04b_living_teaches_b.md): the pilot (A / B / N on 4600, one unit, sets the margin) and the
+    # claim (4601-4603, five arms, 15 cells). The claim has its OWN stamp: it stays shut until the pilot's margin is on the
+    # page. L / B / S of a seed share a kernel (their nets are compared), A / N fill the other two. Shape and price: r3's.
+    "lf4p": {"prereg": "docs/research/prereg/lf04b_living_teaches_b.md", "arms": ("LF4-A", "LF4-B", "LF4-N"),
+             "out": Path("/data/jack-logs/lf04b/chains"), "tag": "lf4p",
+             "timing": Path("/data/jack-logs/lf04b/timing_kernel.json"), "max_segments": 4},
+    "lf4": {"prereg": "docs/research/prereg/lf04b_living_teaches_b.md", "arms": jc.LF4_ONLY, "stamp": "**STATUS-CLAIM:",
+            "out": Path("/data/jack-logs/lf04b/chains"), "tag": "lf4",
+            "timing": Path("/data/jack-logs/lf04b/timing_kernel.json"), "max_segments": 4},
     # E4 part (b) DRAFT (prereg/e4_learned_eye.md; J61, ruling 254): the learned filters D / G /
     # A and their noise twins on e2c's seeds 3101-3103, 300k, three cells a unit (seed-major) ->
     # 6 units. The file's own STATUS lines are the whole
@@ -339,6 +348,14 @@ def h1m_pack() -> dict:
     return {i + 1: [(a, s) for a in jc.H1M_ONLY] for i, s in enumerate(H1M_SEEDS)}
 
 
+def lf4_pack() -> dict:
+    """{unit: [(arm, seed), ...]} — J66 LF.04b's claim: units 1-3 = a seed's L / B / S, units 4-5 = the A / N cells."""
+    from experiments.pilot_b2 import LF4_SEEDS
+    units = [[(a, s) for a in ("LF4-L", "LF4-B", "LF4-S")] for s in LF4_SEEDS]
+    rest = [(a, s) for s in LF4_SEEDS for a in ("LF4-A", "LF4-N")]
+    return {i + 1: u for i, u in enumerate(units + [rest[:3], rest[3:]])}
+
+
 def e3_pack() -> dict:
     """{unit: [(arm, seed), ...]} — E3 (ruling 228): units 1-5 = seed 3101+i's E3-A / E3-X;
     units 6-7 = E3's OWN comparison rows on 3104 / 3105 (E2CM-Z / H / HY at e2c's frozen
@@ -367,7 +384,7 @@ def s2m_pack() -> dict:
 
 # Tags whose cells use stage2_read's contract (jc.s2_cell): stage 2's arms and
 # J49's E2 (same late-meals reader, seed + blind twin). Everything else: er_cell.
-S2_TAGS = ("s2", "s2m", "e2", "e2b", "e2c", "e3", "s2h", "h1m", "e4b")   # s2h (J63): S2's 500k; e2b/e2c/e3: s2 contract, late >= 150k (jc.E2B_LATE_FROM)
+S2_TAGS = ("s2", "s2m", "e2", "e2b", "e2c", "e3", "s2h", "h1m", "e4b", "lf4", "lf4p")   # s2h (J63): S2's 500k; e2b/e2c/e3: s2 contract, late >= 150k (jc.E2B_LATE_FROM)
 # e3 added 12-16 (J57, before its freeze): E3 records carry `lives`, not `race`, so under
 # er_cell `_whole` read EVERY E3 cell not whole and a chain would carry a finished unit.
 PACK = None          # {unit: cells} for a packed variant; None = one seed's ARMS a kernel
@@ -481,6 +498,10 @@ def set_variant(name: str) -> None:
         SEEDS = tuple(sorted(PACK))
     elif name == "e4b":
         PACK, RUN_T = e4b_pack(), E2B_T
+        SEEDS = tuple(sorted(PACK))
+    elif name in ("lf4", "lf4p"):
+        from experiments.pilot_b2 import LF4_PILOT_SEED, LF4_T
+        PACK, RUN_T = (lf4_pack() if name == "lf4" else {1: [(a, LF4_PILOT_SEED) for a in ARMS]}), LF4_T
         SEEDS = tuple(sorted(PACK))
     elif name == "h1m":
         from experiments.pilot_b2 import H1M_T

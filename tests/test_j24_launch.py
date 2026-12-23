@@ -754,6 +754,7 @@ def test_segment_cap_is_per_variant_and_no_variant_moves_it_today():
              "k1b": 4,                 # J55 12-14: 1M 3-cell units ~15.6 h (never flown)
              "r3": 4,                  # J52 12-15: J32's 1M units took 2-3 of 3 (never flown)
              "h1m": 4,                 # J65 12-22: slow host 26.5 h at 1M (never flown)
+             "lf4": 4, "lf4p": 4,      # J66 12-23: r3's 1M 3-cell units took 2-3 (never flown)
              "e3": 2}                  # E3 12-15: 300k(+50k) pilot = e2c's shape (never flown)
     assert {k: v["max_segments"] for k, v in jl.VARIANTS.items()
             if "max_segments" in v} == MOVED, "only the named variants move the cap"
@@ -1507,7 +1508,7 @@ def test_ruling_217_e2b_race_venue_is_the_variants_kaggle_t4_and_cpu_bodies_byte
     # variants born after the snapshot have no pre-change body; named, so a new one is
     # a visible edit here and never a silent skip (r3s: J52's P7 side line, 12-15;
     # e3: E3's draft variant, 12-15 — its job_body refuses outright, so no body to compare)
-    AFTER = {"r3s", "e3", "stage2h", "h1m", "e4b"}   # J63, J65 and J61, 12-22
+    AFTER = {"r3s", "e3", "stage2h", "h1m", "e4b", "lf4", "lf4p"}   # J66; J63, J65 and J61, 12-22
     assert set(jl.VARIANTS) - set(old.VARIANTS) == AFTER, set(jl.VARIANTS) - set(old.VARIANTS)
     try:
         for name in sorted(jl.VARIANTS):

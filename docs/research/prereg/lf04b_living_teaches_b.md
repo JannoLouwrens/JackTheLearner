@@ -1,8 +1,9 @@
-# Pre-registration DRAFT — does living teach him? The successor to `LF.04`, on the working brain (ORDERS J66, ruling 253)
+# Pre-registration — does living teach him? The successor to `LF.04`, on the working brain (ORDERS J66, ruling 253)
 
-**STATUS: DRAFT 2026-12-22 (JACK). Not registered, not frozen, no cell has run. The bar, the life length and
-the price below go to the sitting.** B with resets is a tool (ruling 248): a PASS says "this brain, living in this
-world, learns to live longer". It moves no seat and says nothing about brain A.
+**STATUS: FROZEN 2026-12-23 (JACK, by ruling 263): built, its tests pass, no cell has run.** This line opens the pilot only.
+**STATUS-CLAIM: SHUT** until the pilot has been read once and its margin M stands below. Then a worker stamps it; nothing else may change.
+B with resets is a tool (ruling 248): a PASS says "this brain, living in this world, learns to live longer". It moves no seat and says nothing
+about brain A. `LF.04` stays FAIL.
 
 ## The question
 `LF.04` FAILED on the home-made learner (`LF_04_FAIL.md`): he never foraged, and a frozen twin that keeps still
@@ -36,14 +37,16 @@ actor weights at birth and just after each reset, A's never move, and a twin tha
 observation normaliser runs in every arm on that arm's own life, so the same weights may still see slightly different numbers.
 
 **Shuffled, on a replay learner.** `LF.04` permuted rewards inside a rollout segment. Copied here (32 decisions = 6.4 s) that
-would leave most of the credit in place. So: permute (reward, death flag) TOGETHER across the whole 8,192-row draw of each
+would leave most of the credit in place (on a toy world the pay is still readable from the look, correlation > 0.5; dealt over the draw, < 0.05). So: permute (reward, death flag) TOGETHER across the whole 8,192-row draw of each
 training round. Permuting reward alone would leave "this look was followed by death" readable, and that is an outcome.
 
 ## Gate (one function, all arms)
 early = mean life of the first third of an arm's lives, late = of its last third, at 1M decisions; the unfinished life is not a life.
-`fires(X, T)` ⇔ late(X) − late(T) ≥ M and late(X) − early(X) ≥ M.
+Read by `experiments/lf04b_read.py`, once. `fires(X, T)` ⇔ late(X) − late(T) ≥ M and late(X) − early(X) ≥ M.
 - **PASS** ⇔ on every seed `fires(learner, A)` and `fires(learner, B)`; and on no seed `fires(B, A)`, `fires(noise, A)`, `fires(shuffled, A)`.
-- **FAIL** otherwise. **VOID** ⇔ an arm is not home whole, or B's weights differ from the learner's just after any reset.
+- **FAIL** otherwise. **VOID** ⇔ an arm is not home whole after its one relaunch (ruling 197), or the nets are not what the arms are said to be:
+  all five born one net; B and shuffled handed the learner's at each of the 19 resets; A, B and noise never moving otherwise; learner and shuffled
+  moving. Compared by four projections of the weights, tolerance 1e-4 of their size, because two kinds of host may round a draw differently.
 - **M** = max(20 s, 2·sd·√(2/5)), sd = the larger of A's kind and B's kind, single lives, pilot seed only. On file sd is 261 (A's
   stand-in: lives before the first reset) and 266 (B), so **M ≈ 336 s** (LF.04's was 273). The √(2/5) stays although a third is
   now 43+ lives; the matching √(2/43) would give 115 s. Kept because it is the stricter one.
@@ -69,18 +72,28 @@ seeds must be fresh. 11 of 11 bounds a seed's pass chance only at ≥ 0.76 (95 %
    11 seeds, so that rule would VOID almost every run. Instead he gets a new body and lives on, as in every run of this world. A
    capped learner life counts at its cut length (against the claim); a capped A or B life, as the twin compared to, counts
    DOUBLE, because its true length is unknown and cutting it would help the claim. The table already does this for B.
+   **Added before the freeze, stricter:** a control (B, noise, shuffled) fires if it fires under ANY of the four counts, its own capped lives and
+   A's each once or double. A control cut short would otherwise be spared. On the 11 held seeds B's best is +108 s over its youth, so 336 is far.
 3. Cap 9,000 decisions, not 12,000: what this world's records used.
 4. Shuffling, as above. 5. Two frozen twins, both gating (ruling 253). Items 4 and 5 are stricter; 1–3 are changes of form.
 
 ## Seeds, pilot, price
-- Claim seeds **4501–4503**; pilot seed **4500** (no prereg, arm or forge spec names them, grep 12-22).
-- Pilot: A, B and the noise twin on 4500, one kernel; no learner in it. It sets M, once, before any claim cell runs.
+- Claim seeds **4601–4603**; pilot seed **4600** (ruling 263; 4501–4505 went to J63's foragers).
+- Pilot: A, B and the noise twin on 4600, one kernel; no learner in it. It sets M, once, before any claim cell runs.
 - 15 claim cells + 3 pilot = 6 Kaggle CPU kernels of 3 cells. The 16 r3 kernels of this shape took 12.4–16.3 kernel-h (mean 14.4),
   2–3 sessions each → **≈ 86 kernel-h (75–98), 0 GPU-h**. lr-0 cells cost the same as learning ones.
 - Cheaper: 700k also cleared 11 of 11 (≈ 60 kernel-h), but its thinnest gap is 364 against 336. Not proposed.
 
-## Owed before a freeze (nothing below is built)
-1. Arms A, noise, shuffled in their own dict, every other dict byte-unchanged; the noise key's move and its test (same net, other actions).
-2. The outcome shuffle, with a test that a real reward signal does not survive it, and a mutant (32-row shuffle) that is caught.
-3. The reader: planted PASS, each control firing alone, a capped twin life counted single caught as a mutant; reads ONCE.
-4. The in-run record of actor weights (a hash) at each reset, for the VOID clause.
+## Built (12-23)
+- Arms: `pilot_b2.PILOT_LF4_ARMS`; marks, deal and noise move: `experiments/lf04b.py`; variants `lf4p` (pilot, 1 unit) and `lf4` (claim, 5 units:
+  a seed's learner / B / shuffled share a kernel, A and noise fill the other two) in `experiments/j24_launch.py`.
+- The noise twin shares A's 5,000 warm-up decisions (uniform acts from the world's own stream); its exploration differs from there on.
+- `tests/test_lf04b.py`: the noise twin has A's net and other acts; a real reward signal does not survive the deal, the 32-decision deal is caught
+  leaving it; a toy learner learns and a dealt one does not; every clause and every control turns the reader alone; a capped twin counted once is
+  caught. `… chain`: the learner cut twice IS forge r3's `R3-BK1` unbroken; the deal crosses a cut; a carry that forgets it is caught.
+
+## Margin
+(pilot not flown)
+
+## RESULT
+(not read)

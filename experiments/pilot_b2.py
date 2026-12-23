@@ -894,12 +894,22 @@ def r4_cells() -> list:
     return cells
 
 
+# ---- J66 LF.04b (prereg/lf04b_living_teaches_b.md, rulings 253 / 263): does living teach him? ----
+# r3's rung-M cell (B+K1, 1M) and its frozen twins. A = lr 0 and never reset, B = lr 0 with the learner's resets,
+# N = A on another exploration stream, S = the learner with its outcomes dealt to other rows (experiments/lf04b.py).
+LF4_T = R3_T
+LF4_SEEDS, LF4_PILOT_SEED = (4601, 4602, 4603), 4600
+_LF4_A = {k: v for k, v in _R3_BASE.items() if k != "param_resets"}
+PILOT_LF4_ARMS = {"LF4-L": dict(_R3_BASE), "LF4-A": dict(_LF4_A, lr=0.0), "LF4-B": dict(_R3_BASE, lr=0.0),
+                  "LF4-N": dict(_LF4_A, lr=0.0, noise_moved=True), "LF4-S": dict(_R3_BASE, outcomes="draw")}
+
+
 def arm_cfg(arm: str) -> dict:
     for d in (PILOT_ARMS, E2C_ARMS, E2C_AUTO_ARMS, J17_ARMS, J17_HUNT_ARMS, J24_ARMS,
               J24K1_ARMS, PILOT_B20_ARMS, PILOT_MF_ARMS, PILOT_ER_ARMS,
               PILOT_S2_ARMS, PILOT_R2_ARMS, PILOT_R3_ARMS, PILOT_R3S_ARMS, PILOT_E2_ARMS, PILOT_E2NB_ARMS,
               PILOT_E2B_ARMS, PILOT_K1B_ARMS, PILOT_E2CM_ARMS, PILOT_E3_ARMS, PILOT_S2H_ARMS,
-              PILOT_H1M_ARMS, PILOT_E4_ARMS, PILOT_R4_ARMS, PILOT_L7_ARMS):
+              PILOT_H1M_ARMS, PILOT_E4_ARMS, PILOT_R4_ARMS, PILOT_L7_ARMS, PILOT_LF4_ARMS):
         if arm in d:
             return d[arm]
     raise KeyError(arm)

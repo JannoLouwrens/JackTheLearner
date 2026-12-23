@@ -108,9 +108,12 @@ E4_ONLY = ("E4-D", "E4-D-N", "E4-G", "E4-G-N", "E4-A", "E4-A-N")
 # J68 L7 (prereg/l7_learnable.md): B+K1 in J67's room, plain / told / wrongly told / blind. The room keeps the gate's dark
 # spells, but no DarkScorer or shadow body is flown (no `memfloor` in the record): nothing here reads the dark.
 L7_ONLY = ("L7-B", "L7-BT", "L7-BTx", "L7-Z")
+# J66 LF.04b (prereg/lf04b_living_teaches_b.md): r3's cell and its twins on lf04b.LivingSAC, which marks the nets at every
+# reset and deals S's outcomes. A carry loaded as plain SAC would lose both, so the load takes the class (tests/test_lf04b.py).
+LF4_ONLY = ("LF4-L", "LF4-A", "LF4-B", "LF4-N", "LF4-S")
 CARRIED_ARMS = (J24_ONLY + J24K1_ONLY + B20_ONLY + MF_ONLY + ER_ONLY + S2_ONLY + R2_ONLY
                 + R3_ONLY + R3S_ONLY + E2_ONLY + K1B_ONLY + E2B_ONLY + E2CM_ONLY + E3_ONLY
-                + S2H_ONLY + H1M_ONLY + E4_ONLY + L7_ONLY)
+                + S2H_ONLY + H1M_ONLY + E4_ONLY + L7_ONLY + LF4_ONLY)
 MF_FILE = "memfloor.pkl"
 ER_FILE = "racecount.json"
 ER_WINDOW = 50_000                # beside-table window (prereg "Beside")
@@ -508,6 +511,9 @@ def run_cell_carried(arm: str, seed: int, T: int, *, carry_dir, resume_from=None
                           **({} if critic is None else {"critic": critic}), **opt,
                           buffer_size=buf["buffer_size"],
                           **pb._replay_kw(buf["replay_buffer"], buf["reservoir_size"], seed))
+        if arm in LF4_ONLY:
+            from experiments.lf04b import adopt
+            adopt(model, c.get("outcomes"), bool(c.get("noise_moved")))
         tr, meta = [], dict(want, wall_s=0.0, cpu_s=0.0, segments=[])
         mst = _mf_fresh(world, seed) if mf else None
         est = _er_fresh(T) if er else None
@@ -516,6 +522,8 @@ def run_cell_carried(arm: str, seed: int, T: int, *, carry_dir, resume_from=None
         if arm in E4_ONLY and "plain_sac" not in plant:   # plant: tests only
             from experiments.learned_eye import ALGO
             algo = ALGO[critic]
+        if arm in LF4_ONLY and "plain_sac" not in plant:
+            from experiments.lf04b import LivingSAC as algo
         model, tr, meta = rr._carry_load(src, venv, algo, want, plant=plant)
         if opt:
             _check_optimizer(model, opt, src)
@@ -675,6 +683,11 @@ def run_cell_carried(arm: str, seed: int, T: int, *, carry_dir, resume_from=None
         rec["weight_decay"] = float(opt["weight_decay"])
     if critic is not None:               # E2B-S / E3 / E4 only, as run_b records it
         rec["critic"] = critic
+    if arm in LF4_ONLY:
+        from experiments.lf04b import net_mark
+        rec["terminal_obs"] = c.get("terminal_obs")
+        rec["outcomes"], rec["noise_moved"] = c.get("outcomes"), bool(c.get("noise_moved"))
+        rec["net_marks"], rec["net_end"] = model.net_marks, net_mark(model)
     if arm in L7_ONLY:
         rec["terminal_obs"], rec["room"] = c["terminal_obs"], c["room"]
         rec["eye_blackout"] = c["eye_blackout"]

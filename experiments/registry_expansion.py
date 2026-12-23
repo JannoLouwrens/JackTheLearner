@@ -8594,6 +8594,27 @@ EXPANSION: list[Spec] = [
                "only: claim, seeds, gate, controls, MARGIN_S byte-same); "
                "the arm lives run in Kaggle CPU kernels, the gate here."),
 
+    Spec("LF.04b", 2, "Does living teach him, on the working brain? B with resets outlives both his frozen twins",
+         hypothesis="Brain B with resets (B+K1), living 1,000,000 decisions with real deaths, lives longer in the last third "
+                    "of his lives than in his own first third, than a frozen twin that keeps one untrained net (A), and than "
+                    "a frozen twin handed the learner's own redrawn nets (B), each by at least M seconds, on EVERY claim "
+                    "seed (4601, 4602, 4603).",
+         falsified_by="Any claim seed on which one of the three differences is below M; or any control firing the same gate "
+                      "on any seed.",
+         null_baseline="His two frozen twins: the same creature, world seed and exploration stream, updates run at learning "
+                       "rate 0, one never reset and one reset as he is.",
+         venue="forge r3's rung-M world (bins16 eye, d 0.75, floor food, deaths real) | axis: B+K1 learning vs two frozen twins | 1,000,000 decisions an arm, life cap 9,000, first vs last third of lives, claim seeds 4601-4603",
+         metric="late_life_gain_vs_two_frozen_twins", budget=Budget.CPU_FAST, seeds=3, depends_on=["XL.00"],
+         control="MUST FAIL, all RUN through the same gate against twin A: (1) twin B, which is reset but learns nothing; "
+                 "(2) a noise twin, A on another exploration stream; (3) the learner with reward and death flag dealt "
+                 "together to other rows of each training draw.",
+         kills="'This brain learns to live longer by living' for B with resets in this world; the order then becomes why.",
+         notes="REGISTERED 2026-12-23 (ORDERS J66, rulings 253 and 263), before any of its cells had run. Prereg: "
+               "docs/research/prereg/lf04b_living_teaches_b.md. Not a retry of LF.04, which stays FAIL on the home-made "
+               "learner: other brain, 1M decisions in place of 15 lives. M = max(20, 2 sd sqrt(2/5)) from pilot seed 4600's "
+               "frozen twins only. A PASS says nothing of brain A and moves no seat. The lives fly on Kaggle CPU; the row "
+               "itself only reads them, hence cpu<1min."),
+
     Spec("LF.06", 2, "The hand-over: a Jack trained here still learns on another machine",
          hypothesis="The seated learning core (wm-latent), after N_HERE = 10 "
                     "lives in lethal W0 on ONE machine, is saved as ONE checkpoint "
