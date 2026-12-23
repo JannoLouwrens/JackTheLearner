@@ -6706,3 +6706,11 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - My mistake: I ran LF.04b before any read existed; the runner wrote an ERROR row. Left as written.
 - J69's seeds spaced (268). Ml (placed by his eye) is flying on the laptop, reader armed; its RESULT block is owed.
 - Not done: no LF.04b life has flown. Served: 1 (does living teach him), 4 (two reads taken as they fell), 3.
+
+## 2026-12-23 13:33Z · JACK · his own eye can place him; "told the way" is flying; forge round 4 frozen and queued
+- J67 (3), read once: line 1. The hand memory placed only by the walls he sees eats 2.0 × the plain forager on 5 of 5 seeds (told his place 2.3 ×); its scrambled twin fails on 4 of 5, the bar exactly. On one seed he was lost half the time. A hand tool, not a learner; the room itself is still not passed. J67 done.
+- J68: L7 started by hand as ruling 269 says, its dated line pushed first; timing 8.2 h for 20 cells; reader armed. No meal looked at.
+- J64: round 4 frozen without the entropy boost, judge locked, 17 units last in the queue, read-once waiter armed. K1-R cut twice equals the unbroken run; an emptied memory, a lost count and a wrong arm are caught.
+- With equal arms the climb rule alone names a no-better one 53 % of the time, with the rerun 2 %; a true gain of 0.12 is found 83 %.
+- Corrected: round 4's price, 120 → 105–165 kernel-h; K1-R's own timing had been on file since 12-15. A rerun on slow hosts could pass the line of 300 by one.
+- Not done: the rerun's launcher variant (needed only if an arm climbs). Served: 4 (a control beside every read), 3, 6 (the free seats have work after J66).

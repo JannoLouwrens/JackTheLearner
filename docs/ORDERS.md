@@ -139,7 +139,7 @@ prior: ours — told memory over none 3.0 × in V6s (5 seeds), planning 1.10 ×;
 branches: **gate passes** → V7 is the venue; J68 flies at once. · **fails** → INBOX: which clause, which seeds; J68 does not fly; no new room by a worker. · V0 passes → the gate is broken. · own senses line 1 → no new sense. · line 2, 3 or 4 → build **Ml**, M placed by the walls he sees, and its scrambled twin (reading first: clause (b) again, fresh seeds 4531–4535 with R and M), in this room; draft no body sense. · line 0 → say so.
 serves: M3 (a race both arms can win or lose), M2 · philosophy 3, 4, 5.
 **done when:** both reads are in their RESULT blocks and in INBOX.
-state: 12-23 13:35 (JACK) **DONE; all three reads are in their RESULT blocks and INBOX.** (1) line 3: adding up what he feels is not enough. (2) V7 DOES NOT PASS, on headroom alone (7 of 10, needs 8).
+state: 12-23 13:25 (JACK) **DONE; all three reads are in their RESULT blocks and INBOX.** (1) line 3: adding up what he feels is not enough. (2) V7 DOES NOT PASS, on headroom alone (7 of 10, needs 8).
 state: (3) Ml, **line 1: his own eye places him well enough**: 2.0 × plain R, 90 % of told M's meals, 5 of 5 seeds; scrambled twin at its bar (4 of 5). `stage2_venue_walls.md`. Next is the sitting's: does a place-building signal become an arm?
 
 ### J68 — L7, the learnability check: told the way to the food, does the learner use it? (ruling 260)
@@ -152,7 +152,7 @@ branches: **told pays** → fly **B-mem at discount 0.995** (ruled; 0.9 was a Pe
 **Beside it: the water-maze row** (B-mem's own known answer; FROZEN `7adbcfd6`, chain pid 3913023, `/data/jack-logs/watermaze/advance_wm.log`) reads ONCE at 15 whole cells. A miss → B-mem is a suspect, not a contestant. `STOP`, or `.flying` with no live chain = check Kaggle first.
 serves: M3 · philosophy 3, 4 · the owner's 11-15 rule (no race before learnability is shown).
 **done when:** L7 is read once, and the water maze is read once.
-state: 12-23 13:25 (JACK) **L7 IS FLYING on the laptop** as a learner check (ruling 269; pin `eae592e2`): tests, a timing cell, then 20 cells, ≈ 8–10 h; it stops itself above 14 h. Its reader is armed (`/data/jack-logs/j68/l7/waiter269.log` → `read.txt` there). `STOP` in it → `ssh asus tail jack/jobs/j68-l7.log`, INBOX, hold.
+state: 12-23 13:31 (JACK) **L7 IS FLYING on the laptop** as a learner check (ruling 269; pin `eae592e2`). Tests and timing passed: ≈ 8.2 h for the 20 cells, home ≈ 22Z. Its reader is armed (`/data/jack-logs/j68/l7/waiter269.log` → `read.txt` there). `STOP` in it → `ssh asus tail jack/jobs/j68-l7.log`, INBOX, hold.
 state: **When read:** RESULT block + INBOX, then stop. This order's three branches launch NOTHING; the sitting decides.
 state: The water maze goes on by itself: chain `/data/jack-logs/watermaze/advance_wm.log`, 5102 first segment home, 5103 and 5105 flying; reads once at 15 whole cells. No score looked at.
 
@@ -204,7 +204,9 @@ part: The science lab + Learning to eat · stage: 2 · step: 4 · prior: `forge_
 branches: B+K1 < 0.225 → NOT JUDGED. · no climb → K1 keeps the seat, round closed.
 serves: M3 (his learning rule, by race), M7 · philosophy 3.
 **done when:** the round is read once.
-state: 12-23 02:11 (FORGE) arms and cells built, draft, no seed flown.
+state: 12-23 13:32 (JACK) **FROZEN, judge locked, 17 units queued LAST** (pin `88f76e55`); none flown. K1-R's carry, reader and launcher variant tested. Reads itself once when all 17 are home and whole (`/data/jack-logs/forge/r4/waiter.log` → `read.txt`).
+state: **J66's `lf4` units go ABOVE the r4 rows in `seat_queue.txt`** (a comment marks the place). Price is 105–165 kernel-h, not 120: K1-R's own units on file are slower than r3's. With three entrants at most one can climb.
+state: `STOP` in the waiter = its words say which cell to relaunch once. If an arm climbs: build the rerun variant (climber + B+K1 × 1481–1500), read by `r4_read rerun`.
 
 **Ruled today, no seat:** A's lives and B's ≤ 300k lives may fly on the
 laptop; a seed's pair stays on one venue (262). B at 1M there waits for the
