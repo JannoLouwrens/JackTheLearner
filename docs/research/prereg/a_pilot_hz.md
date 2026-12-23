@@ -22,17 +22,22 @@ Prior: B's blind twins eat (above): smell, touch and wandering feed a blind lear
 
 | blind life's late meals per 1k decisions | line |
 |---|---|
-| ≥ 0.388 (the lowest seeing life) | **SUNK**: "through H" is withdrawn; A's use of any eye is unshown |
-| ≤ 0.194 (every seeing life ≥ 2 × it, B's own bar) | **SURVIVES**: consistent with seeing; one seed is not proof |
-| between | **NOT SETTLED** |
+| ≥ 0.388 (the lowest seeing life) | **SUNK**: A's use of the eye is not shown and the words "through H" are withdrawn |
+| ≤ 0.194 (every seeing life ≥ 2 × it, B's own bar) | **SURVIVES**: consistent with seeing; one seed is not proof, "through H" stays unclaimed |
+| between | **NOT SETTLED**: "through H" stays unclaimed |
+
+**What no line may claim (ruling 258, points 2–3, added before the freeze; they only narrow).** SUNK does not mean A ignores the eye: one blind
+life cannot show that, and its own seeing twin ate 0.558. No line buys a further blind seed; what a proof would cost (paired blind and seeing seeds)
+may be priced in text for a sitting. "A eats on H at 300k (R2)" stands whichever line holds. Nothing here compares A with B. A refused launch, or a
+life lost with fewer than 100,000 late decisions, is written "not answered" and is not re-bought without a sitting.
 
 Whatever it says, A's arm in any race carries a blind twin per seed from here on, as B's does.
 
 ## Price, and the exception it needs
 
 3.55 T4-h by the last two lives, at most ≈ 4.1. `kaggle quota` 12-23 00:43Z: **4.28 h left, expiring Sat 12-26 00:00Z.** The orders ask for
-4.5 h before a life launches, so a worker may not fly it this week. **Two choices for the sitting:** fly now on 4.28 h (the 4.0 h cut is what makes
-that safe), or in W52's first hour.
+4.5 h before a life launches. **Ruling 258: this one job flies on ≥ 4.2 h by `kaggle quota` at the moment of launch** (the 4.0 h cut is what makes that
+safe); with less, the same pin flies in W52's first hour. One life, one launch try, one read, Kaggle only.
 
 Launch, once FROZEN and pushed: `scripts/launch_detached.sh LOG` with `JACK_NO_FAILOVER=1 … -m experiments.brain_a.in_world kernel --pilot 4105 --hz`, as h2 flew.
 
