@@ -6,7 +6,7 @@
 #                                             (55 cells with M on his own senses; 'venue' = the repeat's 25 alone)
 #   bash laptop_w0cpu.sh PIN sitter WORKERS   S on the V6 gate's seeds (stage2_venue_sitter.md), into runs/J63/sitter/, then one
 #                                             held gate cell flown again: the same number, or the machine is not the gate's
-#   bash laptop_w0cpu.sh PIN v7 WORKERS       the next gate (stage2_venue_v7.md, 120 cells), into runs/J63/v7_gate/; the same
+#   bash laptop_w0cpu.sh PIN v7 WORKERS       J67 (2), the gate (stage2_venue_v7.md, 120 cells), into runs/J67/gate/; the same
 #                                             command again flies only the cells that are missing
 #   bash laptop_w0cpu.sh PIN planner WORKERS  L, the told forager who plans (stage2_venue_planner.md), into runs/J63/planner/, then one held P cell again
 #   bash laptop_w0cpu.sh PIN ahead1 WORKERS   the same forager looking ONE meal ahead, into runs/J63/ahead1/, then the same held P cell
@@ -65,14 +65,14 @@ J
   exec python -m experiments.j67_own run "$S" "$W"
 fi
 if [ "$CMD" = v7 ]; then
-  python tests/test_venue_sitter.py; python tests/test_venue_v7.py; S=$HOME/jack/runs/J63/v7_gate; mkdir -p $S
+  python tests/test_venue_sitter.py; python tests/test_venue_v7.py; S=$HOME/jack/runs/J67/gate; mkdir -p $S
   [ ! -e $S/PIN ] || [ "$(cat $S/PIN)" = "$PIN" ] || { echo "begun at another pin: $(cat $S/PIN)"; exit 2; }
   echo "$PIN" > $S/PIN
   cat > $S/ABOUT.json <<'J'
 {"title":"Is this the room where a good memory pays?",
 "why":"We want a world where remembering where food is really helps, so that two kinds of brain can be told apart. The last try came close but its test had weak spots; they are mended here.",
 "how":"No learning here. Six hand-written food seekers walk ten new layouts: one is told where food is, one only sees, one remembers, one remembers wrongly, one waits where he ate, one is blind.",
-"pass":"The one that remembers must eat at least half as much again as the one that only sees and the one that waits, on eight of ten layouts. Wrong memories must not help.",
+"pass":"The one that remembers must eat at least half as much again as the one that only sees, the one that waits and the one that remembers wrongly, on eight of ten layouts. Wrong memories must not help.",
 "next":"If it holds, Jack's learning brains can be tried in this room."}
 J
   exec python -m experiments.stage2_venue_v7 run "$S" "$W"

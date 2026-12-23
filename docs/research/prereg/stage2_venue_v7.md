@@ -1,6 +1,7 @@
-# Pre-registration — the venue gate with a control for staying put (ORDERS J63, V7)
+# Pre-registration — the venue gate with a control for staying put (ORDERS J67 (2); drafted under J63)
 
-**STATUS: DRAFT 2026-12-22 (JACK worker). A sitting freezes it; nothing has flown on its seeds.** An instrument: hand foragers measure a WORLD.
+**STATUS: FROZEN 2026-12-23 (JACK worker, by ruling 259, with the edits it orders). Nothing has flown on its seeds.** An instrument: hand foragers measure a WORLD.
+Stamped after J67 (1) came home (07:42Z) and before anyone in this lane opened its read; this page depends on nothing in it: ruling 259 flies the gate whatever (1) says.
 No learner runs, no brain is named.
 
 ## Why again
@@ -15,27 +16,30 @@ world passed. Three faults of the GATE came out of the read, each named here bef
 
 ## The gate
 
-- World **V7** = V6s as flown: room 18 m, anchored food, sight 1.5 m, d = 0.75, `bins16`, body, needs and motor as the race. **V0**, today's world,
+- World **V7** = the food-only short-sight room (`j67_own.ROOM`): 18 m, anchored food, FOOD seen at 1.5 m, walls and water at 8 m, d = 0.75,
+  `bins16`, body, needs and motor as the race. These foragers read only the food bins, so they live the same lives as in V6s (section 3 below). **V0**, today's world,
   is the control: it must FAIL. `stage2_venue_sitter.md` read PLACES NEEDED at five seeds, so the world stands as it is.
 - Foragers P (told), R (reactive), M (remembers places), M-x (its places scrambled), W (blind), all unedited, and **S** (R, but stays where he ate).
-- Ten fresh paired seeds **4521–4530**, 40,000 decisions: 2 worlds × 6 × 10 = 120 cells, on ONE machine. By the held cells' time ≈ 6 h
-  on the laptop with two workers, longer when tradelab works. 0 GPU.
-- Ruler: **all meals** per 1k decisions.
+- Ten fresh paired seeds **4521–4530**, 40,000 decisions: 2 worlds × 6 × 10 = 120 cells, on ONE machine. J67 (1)'s 45 cells took 53 min
+  on the laptop with two workers, so ≈ 2.5 h, longer when tradelab works. 0 GPU.
+- Rulers: meals per 1k decisions, counted **both** ways: two foods (V6's ruler) and all meals. **A clause holds only if it holds by both.**
 
 | clause | bar | read on | moved from V6? |
 |---|---|---|---|
 | (a) headroom | P ≥ 3 R | ≥ 8 of 10 seeds | no (4 of 5) |
 | (b) memory pays | M ≥ 1.5 R | ≥ 8 of 10 | no |
 | (b) staying does not | M ≥ 1.5 S | ≥ 8 of 10 | **new, stricter** |
+| (b) true places beat wrong ones | M ≥ 1.5 M-x | ≥ 8 of 10 | **new, stricter** (ruling 259) |
 | (b) wrong memories do not | M-x < 1.2 R | the ten seeds' summed meals | same bar; sum in place of a vote |
 | (c) alive | R ≥ 2 W | ≥ 8 of 10 | no |
 
-**The two changes that could make a pass easier, said plainly:** the all-meals ruler (V6s's held cells clear every old clause by it, which was SEEN
-before this page), and the sum (a harmless control passes 99–100 %, one worth 1.4 R is caught ≥ 98 %, one worth just 1.1 R passes 86–94 %;
+Printed beside, deciding nothing: on how many seeds M-x < 1.2 R (the old vote), and each world by each ruler alone.
+
+**The one change that could make a pass easier, said plainly:** the sum (a harmless control passes 99–100 %, one worth 1.4 R is caught ≥ 98 %, one worth just 1.1 R passes 86–94 %;
 `stage2_venue_v6_result/control_size.py`). That is why the seeds are new and none of the 65 old cells is pooled in.
 
 Runner, reader: `experiments/stage2_venue_v7.py` (refuses while this is a DRAFT; whole cells kept, a cut run goes on; one read).
-`tests/test_venue_v7.py`: each of the five clauses fails the gate alone; V0 passing breaks it; a missing or short cell refuses.
+`tests/test_venue_v7.py`: each of the six clauses fails the gate alone, also when only one ruler shows the fault; V0 passing breaks it; a missing or short cell refuses.
 
 ## Branches
 
