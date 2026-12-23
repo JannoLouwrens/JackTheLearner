@@ -4021,18 +4021,19 @@
       "by_spec": {
         "T0.33": 2.72,
         "T0.34": 31.28,
-        "detached:advance_wm.log": 1364.97,
+        "detached:advance.log": 0.36,
+        "detached:advance_wm.log": 1386.78,
         "detached:chain_h1m_2.log": 560.2,
         "detached:chain_h1m_3.log": 778.61,
-        "detached:chain_h1m_4.log": 547.93,
+        "detached:chain_h1m_4.log": 558.62,
         "detached:chain_h1m_5.log": 558.88,
         "detached:launch_j62_pilot_hz_s4105.log": 773.67,
-        "detached:read_waiter.log": 23.46,
+        "detached:read_waiter.log": 23.95,
         "detached:s7test_231834.log": 0.09,
-        "detached:waiter.log": 15.5,
+        "detached:waiter.log": 16.25,
         "detached:waiter_hz_read.log": 9.64
       },
-      "used_s": 4666.95
+      "used_s": 4701.05
     }
   },
   "last_child_s": {
