@@ -1,7 +1,24 @@
 # Forge round 4 DRAFT — a base with room above it (ORDERS J64, ruling 243)
 
-**STATUS: DRAFT 2026-12-22 (JACK). Not frozen; nothing has run. Rule file: `experiments/forge/rounds/r4/spec.json`
-(passes `validate_spec`; planted rows name a climber). The sitting freezes it.**
+**STATUS: FROZEN 2026-12-23 (JACK; ruling 264 orders the freeze once the owed items pass). No seed of 1471–1500 has lived. Rule file:
+`experiments/forge/rounds/r4/spec.json`; reader `experiments/forge/r4_read.py`; judge lock beside the spec.**
+What ruling 264 changed in the draft below: the entropy boost (EB) is out; a climb buys only a rerun on 20 fresh seeds; budget line 170 → 300.
+
+## As frozen (this section wins over the draft text under it)
+- **Rung S:** B+K1, P6 (temperature fixed at 0.1), K1-R (100k recent + 200k reservoir), C5 (plain variation), B+K1's lr-0 twin × seeds 1471–1480 ×
+  500,000 decisions = 50 cells, 17 units, Kaggle CPU. B+K1 < 0.225 → NOT JUDGED. `climb()` unchanged, read once.
+- With three entrants the top third is ONE arm, so at most one arm climbs. If C5 is that arm, nothing is bought and the round is closed.
+- **A climb names nothing.** It buys the climber + B+K1 × 1481–1500 (40 cells), judged on those seeds alone: one-sided permutation test on the means,
+  p ≤ 0.05 / climbers. Only that names an arm. B+K1 < 0.225 there → NOT JUDGED.
+- **What it can show** (`r4_power --sims 2000`, three entrants): when all arms are equal, `climb()` alone names a no-better arm 53 % of the time, the
+  whole rule 2 %. A true gain of 0.06 / 0.12 / 0.18 / 0.24 is named 26 / 83 / 99 / 100 % of the time (noise half as wide again: 0.12 → 46 %, 0.18 → 83 %).
+  So a "no climb" does not show that an arm is no better by less than ≈ 0.12.
+- **Price, corrected:** the draft's 120 kernel-h came from r3's units alone. K1-R has been timed since 12-15: 20.5 decisions a second beside the
+  whole-life arm's 19.7, and its three 1M units took 14.5–19.4 kernel-h against r3's 12.4–16.3. So 17 half-length units ≈ 105–165 kernel-h, a rerun 87–136
+  more. On slow hosts all through that is 301, one over the line of 300; the reader prints it.
+- **Shown before the stamp:** each arm's one change is the raced one (`tests/test_pilot_r4_arms.py`); K1-R cut twice and carried on equals the unbroken run,
+  and three broken carries are caught (`tests/test_r4_chain.py`); the reader on planted rounds, two mutants (`tests/test_forge_r4_read.py`).
+- Not built: the launcher's rerun variant. It is needed only if an arm climbs.
 
 ## Which base (1)
 `python -m experiments.forge.r4_base`, from records on file. A 1M run of B+K1 cut at T is the run of length T: K1's marks are

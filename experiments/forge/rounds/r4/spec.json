@@ -1,7 +1,7 @@
 {
  "round": "r4",
- "status": "DRAFT 2026-12-22 (JACK, J64; ruling 243). NOT frozen, nothing launches from it. Page: docs/research/prereg/forge_r4.md",
- "question": "KEEP, on a base with headroom: at 500,000 decisions (B+K1 on file 0.449, floor twin 0.004), does a fixed temperature (P6), a bounded replay with a reservoir (K1-R) or the entropy boost on stall (EB) hold brain B's late-half eating strictly above B+K1, its never-trains twin and plain variation (C5)?",
+ "status": "FROZEN 2026-12-23 (JACK, J64; rulings 243, 264). Page: docs/research/prereg/forge_r4.md",
+ "question": "KEEP, on a base with headroom: at 500,000 decisions (B+K1 on file 0.449, floor twin 0.004), does a fixed temperature (P6) or a bounded replay with a reservoir (K1-R) hold brain B's late-half eating strictly above B+K1, its never-trains twin and plain variation (C5)?",
  "parent": {
   "round": "r3",
   "read": "experiments/forge/rounds/r3/reads.jsonl look 1",
@@ -46,24 +46,6 @@
     "authors": "CLEAR: IMPALA, reservoir replay mixed 50/50 with new data; half-size buffers matched; no resets",
     "ours": "sbx SAC with K1's full wipes; 100k + 200k; 50/50 per batch",
     "necessary_and_missing": "never published with SAC + full resets; asks whether the memory a person's machine can hold COSTS him, so its expected place is at or below the base"
-   }
-  },
-  {
-   "id": "EB",
-   "source": "published",
-   "prior": "Farrahi & Mahmood 2025 (2512.06252), alpha-toggle, sec. 4 + App. A.2, A.3.4 (read from the PDF 12-22); PUBLISHED_PRIORS §5, §20",
-   "twin": "B+K1-lr0",
-   "change": "when the mean reward of the last whole 100-decision period is <= the one before, the actor uses a constant temperature 0.02 and the learned one is paused; otherwise the learned one, as the base; actor loss scaled as the authors do",
-   "settings": {
-    "alpha_tilde": 0.02,
-    "period": 100,
-    "q_scale": "eta <- 0.99 eta + 0.01 max(P95 - P5 of min-Q over the batch, 1), eta0 = 1",
-    "entropy_scale": "1/|A|"
-   },
-   "authors_vs_ours": {
-    "authors": "continuing SAC, 2x256 ReLU, LayerNorm variant (alpha-toggle-LN 0.02 worked on all their main tasks), batch 256, tau 0.005, gamma 0.99, buffer 1e6, actor lr 3e-4, critic lr 1e-4, temperature lr 1e-4 (App. A.2; the toggle's text says 1e-3), target entropy -|A|; no terminations, no wipes",
-    "ours": "2x256 with LayerNorm, lr 3e-4 everywhere, gamma 0.995, gSDE, deaths real, K1 wipes every 50k, 32 updates every 32 decisions (so the toggle is read once a round, not once a step)",
-    "necessary_and_missing": "NOT BUILT. Needs an sbx SAC subclass and its known-answer row FIRST (PLAN step 3): their continuing Reacher, 1M, 10 runs, plain fails in most, the toggle recovers it. The paper's failure is a robot left where it stopped; ours is reborn at death, and the base already wipes, so the record gives no size for the gain here"
    }
   },
   {
@@ -151,7 +133,6 @@
     "B+K1",
     "P6",
     "K1-R",
-    "EB",
     "C5"
    ],
    "twin": {
@@ -168,7 +149,7 @@
      1480
     ]
    },
-   "cells": 60,
+   "cells": 50,
    "seed_note": "1471-1480 never lived in this repo (grep 12-22)"
   }
  },
@@ -177,16 +158,46 @@
   "measured": "experiments/forge/r4_base.py on r3's ten 1M B+K1 records cut at 500k: mean 0.449, sd 0.137, range 0.16-0.62; twin 0.004, max 0.01"
  },
  "judge": {
-  "rule": "climb() at rung S, unchanged and locked before the first raw file is opened; read ONCE",
+  "rule": "climb() at rung S, unchanged; read ONCE by experiments/forge/r4_read.py under judge_lock.json; a climb buys the rerun, which is read ONCE by the same file",
   "beside": [
-   "paired gap to B+K1 per seed with its 95 % interval, deciding nothing",
+   "paired gap to B+K1 per seed with its 95 % t interval, deciding nothing",
    "late meals a life"
   ]
  },
  "budget": {
-  "kernel_hours": 170,
-  "core_hours": 680,
-  "units_S": 20,
-  "derivation": "60 cells / 3 a unit = 20 units; r3's sixteen 3-cell 1M units took 12.4-16.3 kernel-h (mean 14.4), so 6.2-8.2 at half the length: 144 expected, 163 at the slowest"
+  "kernel_hours": 300,
+  "core_hours": 1200,
+  "units_S": 17,
+  "derivation": "ruling 264: 170 -> 300. 50 cells = 17 units; r3's 1M units took 12.4-16.3 kernel-h and k1b's three-arm units (K1-R among them) 14.5-19.4, so 6.2-9.7 at half the length: 105-165 for rung S. A rerun of one climber is 40 cells = 14 units, 87-136 more"
+ },
+ "rerun": {
+  "when": "climb() names a new arm at rung S (C5 may top the table; it is the yardstick, never a winner, and buys nothing)",
+  "arms": "the climbers and B+K1, nothing else",
+  "decisions": 500000,
+  "seeds": [
+   1481,
+   1482,
+   1483,
+   1484,
+   1485,
+   1486,
+   1487,
+   1488,
+   1489,
+   1490,
+   1491,
+   1492,
+   1493,
+   1494,
+   1495,
+   1496,
+   1497,
+   1498,
+   1499,
+   1500
+  ],
+  "rule": "judged on these 20 seeds alone: one-sided permutation test on the means against B+K1 (r4_power.perm_p, 20,000 shuffles, rng seed 0), p <= 0.05 / number of climbers names the arm; NOT JUDGED if B+K1 < 0.225 here too",
+  "names": "only this read names anything; rung S's climb says 'worth a rerun' and no more",
+  "seed_note": "1481-1500 never lived in this repo (grep 12-23)"
  }
 }

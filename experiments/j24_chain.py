@@ -83,6 +83,10 @@ E2_ONLY = ("E2-B", "E2-F-blind")
 # (tests/test_k1b_chain.py).
 K1B_ONLY = ("K1B-W", "K1B-F", "K1B-R", "K1B-W-lr0")
 K1B_KEYS = ("buffer_size", "replay_buffer", "reservoir_size")
+# J64 forge r4 (experiments/forge/rounds/r4/spec.json): rung S's arms at 500k, the changes r3 and K1B already carried. R4-K1R is
+# K1B-R's bounded replay without the dark eye, so it takes the same buffer path and checks (tests/test_r4_chain.py).
+R4_ONLY = ("R4-BK1", "R4-BK1-lr0", "R4-P6", "R4-K1R", "R4-C5")
+BOUNDED = K1B_ONLY + ("R4-K1R",)
 # J53 DRAFT (prereg/e2b_why_blind.md, NOT frozen): E2-B's world on the namebits
 # eye, four arms (pilot_b2.PILOT_E2B_ARMS): Z eye zeroed, N NoiseEye (its own
 # stream rides the pickled world in the carry), NB the eye, S NB + the conv_s
@@ -113,7 +117,7 @@ L7_ONLY = ("L7-B", "L7-BT", "L7-BTx", "L7-Z")
 LF4_ONLY = ("LF4-L", "LF4-A", "LF4-B", "LF4-N", "LF4-S")
 CARRIED_ARMS = (J24_ONLY + J24K1_ONLY + B20_ONLY + MF_ONLY + ER_ONLY + S2_ONLY + R2_ONLY
                 + R3_ONLY + R3S_ONLY + E2_ONLY + K1B_ONLY + E2B_ONLY + E2CM_ONLY + E3_ONLY
-                + S2H_ONLY + H1M_ONLY + E4_ONLY + L7_ONLY + LF4_ONLY)
+                + S2H_ONLY + H1M_ONLY + E4_ONLY + L7_ONLY + LF4_ONLY + R4_ONLY)
 MF_FILE = "memfloor.pkl"
 ER_FILE = "racecount.json"
 ER_WINDOW = 50_000                # beside-table window (prereg "Beside")
@@ -474,7 +478,7 @@ def run_cell_carried(arm: str, seed: int, T: int, *, carry_dir, resume_from=None
     param_resets = kw.pop("param_resets", None)
     c5 = {k: kw.pop(k) for k in ("batch_size", "tau", "learning_starts") if k in kw}
     buf = {k: kw.pop(k, None) for k in K1B_KEYS}
-    if any(v is not None for v in buf.values()) and arm not in K1B_ONLY:
+    if any(v is not None for v in buf.values()) and arm not in BOUNDED:
         raise rr.Refused(f"j24_chain: {arm} carries a bounded replay but is not a K1B arm")
     pb.assert_buffer_args(buf["replay_buffer"], buf["reservoir_size"])
     life_every = kw.pop("life_reset_every", None)
@@ -535,7 +539,7 @@ def run_cell_carried(arm: str, seed: int, T: int, *, carry_dir, resume_from=None
         if (list(getattr(model, "param_resets", None) or []) != want_resets
                 or int(getattr(model, "reset_idx", 0)) != meta.get("param_resets_done", 0)):
             raise rr.Refused(f"j24_chain: the carry at {src} lost its reset schedule")
-        if arm in K1B_ONLY:
+        if arm in BOUNDED:
             rb = model.replay_buffer
             if "drop_seen" in plant:             # tests only: a carry that forgot its count
                 rb.n_seen = 0
@@ -676,7 +680,7 @@ def run_cell_carried(arm: str, seed: int, T: int, *, carry_dir, resume_from=None
         rec["shuffled"] = True if c["shuffled"] is True else c["shuffled"]
     rec["paint"] = c["paint"]
     rec["segments"] = segs
-    if arm in R2_ONLY + R3_ONLY + R3S_ONLY + E2B_ONLY + E2CM_ONLY + E3_ONLY + E4_ONLY:   # as run_pilot_cell adds it
+    if arm in R2_ONLY + R3_ONLY + R3S_ONLY + E2B_ONLY + E2CM_ONLY + E3_ONLY + E4_ONLY + R4_ONLY:   # as run_pilot_cell adds it
         rec["terminal_obs"] = c.get("terminal_obs")
     if opt:                              # R3S-P7 only, as run_b records them
         rec["optimizer"] = opt["optimizer"]
@@ -693,7 +697,7 @@ def run_cell_carried(arm: str, seed: int, T: int, *, carry_dir, resume_from=None
         rec["eye_blackout"] = c["eye_blackout"]
         if c.get("told"):
             rec["told"] = dict(w.env.told, arrow=c["told"])
-    if arm in K1B_ONLY:                  # as run_b + run_pilot_cell add them
+    if arm in BOUNDED:                   # as run_b + run_pilot_cell add them
         rec["terminal_obs"] = c.get("terminal_obs")
         if buf["buffer_size"] is not None:
             rec["buffer_size"] = int(buf["buffer_size"])

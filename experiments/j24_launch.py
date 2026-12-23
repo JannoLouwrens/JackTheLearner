@@ -236,6 +236,12 @@ VARIANTS = {
     "r3s": {"prereg": "experiments/forge/rounds/r3/spec.json", "arms": jc.R3S_ONLY,
             "out": Path("/data/jack-logs/forge/r3/side_S/chains"), "tag": "r3s",
             "timing": Path("/data/jack-logs/forge/r3/side_S/timing_kernel.json")},
+    # J64 forge r4 (rounds/r4/spec.json, ruling 264): rung S's 50 cells (pilot_b2.r4_cells: 4 arms + the lr-0 twin on 1471-1480)
+    # three a unit -> 17 units (the last holds 2), 500k. No timing kernel owed: r3's and k1b's 1M units, halved, are 6-10 h, so a
+    # unit may take a second segment (SEG_WALL_S 7.5 h); r1_run's cap of 3 stands.
+    "r4": {"prereg": "experiments/forge/rounds/r4/spec.json", "arms": jc.R4_ONLY,
+           "out": Path("/data/jack-logs/forge/r4/chains"), "tag": "r4",
+           "timing": Path("/data/jack-logs/forge/r4/timing_kernel.json")},
 }
 
 
@@ -243,6 +249,13 @@ def r2_pack() -> dict:
     """{unit: [(arm, seed), ...]} — pilot_b2.r2_cells() three a unit -> 10 units."""
     from experiments.pilot_b2 import r2_cells
     flat = r2_cells()
+    return {i // 3 + 1: flat[i:i + 3] for i in range(0, len(flat), 3)}
+
+
+def r4_pack() -> dict:
+    """{unit: [(arm, seed), ...]} — pilot_b2.r4_cells() three a unit -> 17 units (16 x 3 + 1 x 2)."""
+    from experiments.pilot_b2 import r4_cells
+    flat = r4_cells()
     return {i // 3 + 1: flat[i:i + 3] for i in range(0, len(flat), 3)}
 
 
@@ -481,6 +494,10 @@ def set_variant(name: str) -> None:
     elif name == "r3":
         from experiments.pilot_b2 import R3_T
         PACK, RUN_T = r3_pack(), R3_T
+        SEEDS = tuple(sorted(PACK))
+    elif name == "r4":
+        from experiments.pilot_b2 import R4_T
+        PACK, RUN_T = r4_pack(), R4_T
         SEEDS = tuple(sorted(PACK))
     elif name == "r3s":
         from experiments.pilot_b2 import R3S_T

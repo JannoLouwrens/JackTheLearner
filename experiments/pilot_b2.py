@@ -861,10 +861,9 @@ def r3_cells() -> list:
 # absolute, so this is the first half of r3's 1M schedule) and ONLY each arm's
 # named change: P6 and C5 as in r2/r3, K1-R as J55's K1B-R (100k FIFO + 200k
 # reservoir, 50/50 batches) but in THIS world, without J55's dark eye. SEPARATE
-# dict; every dict above byte-identical. EB (entropy boost) is in the spec and
-# NOT here: it needs its own SAC class and its known-answer row first, or the
-# sitting drops it (tests/test_pilot_r4_arms.py: a frozen spec that still names
-# an arm in R4_NOT_BUILT fails).
+# dict; every dict above byte-identical. EB (entropy boost) left the round by
+# ruling 264 (tests/test_pilot_r4_arms.py: a frozen spec that names an arm in
+# R4_NOT_BUILT fails).
 R4_T = 500_000
 R4_RESETS = tuple(range(50_000, R4_T, 50_000))          # 50k..450k = 9 (K1)
 R4_SEEDS = tuple(range(1471, 1481))
@@ -880,11 +879,11 @@ PILOT_R4_ARMS = {
                   tau=0.00367271, learning_starts=2500),        #   (the yardstick)
 }
 R4_ARMS = ("R4-BK1", "R4-P6", "R4-K1R", "R4-C5")
-R4_NOT_BUILT = ("EB",)
+R4_NOT_BUILT = ()        # EB left the round (ruling 264)
 
 
 def r4_cells() -> list:
-    """Rung S's cells for the arms that exist: 50 (60 with EB), seed-major, the
+    """Rung S's 50 cells, seed-major, the
     twin right after its seed's arms, so every 3-cell unit mixes arms."""
     cells = []
     for s in R4_SEEDS:
