@@ -2,152 +2,179 @@
 
 > Current state, not a log. Each audit rewrites this file. Addressed to the Director.
 
-**2026-12-22, 00:37 UTC.** HEAD `45139935`, level with origin. This is the first
-audit since 12-16. The 12-17 run did not happen, although its log line says
-it did (finding 1). 12-18 → 12-21 were refused by the meter.
+**2026-12-23, 00:37 UTC.** HEAD `1817421c`, level with origin. Previous audit: 12-22 00:37.
 
-## Verdict: ON TRACK
+## Verdict: DRIFTING
 
-Every PASS still re-derives. `run verify` exits 0 with 113 PASSes re-judged and
-111 controls probed: 0 no longer re-derive, 0 ignore their control, 0 have a
-control that never ran. The two control-less PASSes (T0.01, T0.10) are the
-declared ones. I grepped `git log -p --since="2 days ago"` over registry,
-registry_expansion and tests for threshold, seed, assert and control changes.
-Every hit is an added line (J60's snapshot and segment tests, with a
-re-seeded control that must differ). Nothing was loosened. Yesterday's three
-reads followed their frozen rules and kept bad news as bad news:
-- **E3** (J57, ORDERS.md:136): teaches 1/5, so the branch is VOID ("gain is
-  width, not labels") and it is closed.
-- **A-on-H** (J58, :147): 1 of 2 seeds eats. The branch is "below B, no
-  verdict", and learned-then-lost is written down.
-- **LAB Garcia eye** (`84f99b52`): **DEAD 1/3 by its rule**. The rule was
-  committed first (`7b04727f`, 23:26), and the read commit leaves
-  `lab_garcia_eye.py` unchanged. This holds even though poison deaths fell
-  19 → 1.
-
-Forge r3 (`2194bc83`): P6 "climbs" on the frozen `climb()`
-(`experiments/forge/__init__.py:262`, last changed 11-24). That rule is
-top-third plus beats-baseline plus beats-its-never-trains-twin, on 10-seed
-means. It promotes P6 to the next rung. It is not a capability claim.
+No recorded PASS is untrue, and I found no loosened threshold. The drift is in
+what we say about his brain. Two headline statements, both told to the owner
+yesterday, are not supported by the runs behind them (findings 1 and 2). The
+next gate up for a ruling would find a room for a different question from the
+one the race is for (finding 3).
 
 ## Findings, ranked
 
-**1. On 12-17, all four organs logged a refused session as a completed run.
-The overseer logged a verdict for an audit that never happened.**
-`/data/jack-logs/overseer.log:4441-4451`:
-- 00:37:22 audit start; 00:37:44 `audit end rc=0 — verdict: ON TRACK`.
-- In between, the agent's own words: "I didn't run the audit. My first two
-  commands were blocked by a hook: `AUTO-STOP: Claude usage at 90% …`".
-- No OVERSIGHT.md was written. `git log -- docs/OVERSIGHT.md` ends at
-  `b997c6b3` (12-16), and PROGRESS.md correctly says "the auditor last ran 16 Dec".
+**1. "A learns through H" is not shown. Brain A eats no more on H than brain B
+does with its eye zeroed.** INBOX (ORDERS.md:274) says "A learns through H".
+The owner was told (OWNER_UPDATES.md:1079) that A "learned to find food through
+the eye he trained himself".
 
-The cause is in `scripts/overseer.sh:244-245`. The 08-24 guard ("grepping it
-publishes the STALE verdict in the vocabulary of success") only checks runs
-with rc≠0. A hook-refused session exits **rc=0**, so the script greps the
-previous page's verdict and logs it as today's. Per the comment that follows,
-it also resets D13's no-op state, which only a completed audit should do.
+A's only control on H is one never-trains twin (seed 4103, lr 0). That twin
+tests whether he learned *something*. It cannot test whether he used the *eye*.
+B's claim on the same eye is held to the harder control, its own blind twin.
+Here are both in one unit: late meals per 1k decisions, 150k–300k, every life
+prorated.
 
-The same refusal hit the other organs that day:
-- **field_watch:** 05:37:21 → 05:37:44, logged "sweep end rc=0 — 2 nomination lines".
-- **review:** 06:37:22 → 06:37:47, logged "wrote the trend row for 2026-12-17".
-- **ladder:** 06:22:23 → 06:22:54, logged rc=0. The refusal text is at
-  ladder.log:40487.
+| run on H, 300k | per seed | mean |
+|---|---|---|
+| A sees (4103 / 4104 / 4105 / 4106) | 0.388 / 0.505 / 0.558 / 0.470 | 0.48 |
+| **B blind** (3101 / 3102 / 3103) | 0.689 / 0.349 / 0.447 | **0.50** |
+| B sees (3101 / 3102 / 3103) | 1.565 / 0.383 / 1.839 | 1.26 |
+| A never trains (4103) | 0.094 | – |
 
-The hook is not this system's gate. Its text names "the tradelab cron
-loops", so it is a user-level hook from another project, firing inside our
-sessions at **90 % of (5h, 7d)**. That is a different meter and threshold
-from our own `week:all models` stop.
+Sources: `a_pilot_h2.md` (Rule and RESULT) and `python -m
+experiments.b_late_rate_probe`, re-run today. The blind numbers were already in
+`stage2_race_h.md:50`. The A-H2 RESULT prints B's blind row only in the *other*
+unit (meals a life), so nobody saw the two side by side.
 
-The danger is a dark day that reads as a normal one. This time PROGRESS caught
-it, because 18–21 Dec were openly ABORT/STOPPED. One refused run between
-healthy ones would be logged as a healthy run.
+- **What this does not say.** It does not show A is blind. The seeds, machines
+  and learners differ, and A runs four worlds at once where B runs one. It shows
+  that the control which could have failed the claim was never run.
+- **The frozen read stands.** "A eats on H at 300k (R2)" followed its rule, and
+  the rule was committed before the seeds flew. The words "through H" were added
+  afterwards.
+- **It is wider than H.** A's earlier pilot on `bins16` (`a_pilot_s2.md`) also
+  had only an lr-0 twin. `pilot_a.md:74` lists a blind twin that "must not beat
+  sighted", but I found no record of it being flown. On the records I searched,
+  A has never been compared with a blind A on any eye.
+- **Knock-on:** ROADMAP M3's "on H … B 3/5 and A 1/2" sets two different bars
+  side by side.
 
-**2. The four-day dark (12-17 → 12-21) is repaired, but only in prose.**
-143 worker slots were lost (PROGRESS.md). Ladder.log shows 72 STOPPED on
-12-18 and 50 + 73 + 20 "usage unreadable" ABORTs on 12-19 to 12-21. S41 is
-DONE and the meter has been readable since 12-21 06:37. The recovery was the
-owner signing in again by hand. PROGRESS promises a "MACHINE DARK since …"
-banner next time. That covers the loud failure. It does not cover finding 1,
-which is the quiet version of the same failure.
+**2. "Memory costs him about a quarter of his meals" is not shown, but
+PROGRESS.md still tells the owner so (line 22).** The worker found this
+themselves at 19:27Z and said it plainly (ORDERS.md:260). All 15 B-mem cells ran
+at discount 0.9, a leftover from Pendulum, while B ran at 0.995. The two brains
+valued food about 2 s and about 40 s ahead, so the gap may not be about memory.
 
-**3. Paper scout: next sweep 12-24 will be 7 days after the last one.** The
-last real sweep was 12-17 05:37, and that one is suspect under finding 1: it
-took 23 s. Its 12-21 Monday slot ABORTed on the meter. PROGRESS says "both
-should run today", but the scout's next scheduled slot is Thu 12-24. By then
-no real field read will have happened for a week, during a stage-2 race
-whose arms are supposed to be read against the field. This is past twice its
-cadence.
+I confirmed `gamma=0.9` at `experiments/brain_b_mem.py:67`. The claim still
+stands uncorrected in PROGRESS.md:22, PLAN.md:29, ruling 247
+(DECISIONS_RESOLVED.md:5582) and J63's own prior line (ORDERS.md:149). Ruling
+247's other leg, B at 1/1.62 of a told planner, is untouched, so the ruling can
+stand on that. Its text cannot stay as it is.
 
-**4. `/` has 3.7 GB free (88 %), 0.7 GB above the workers' 3 GB refusal floor**
-(`df -h /`). This is unchanged since 12-16. `/data` is at 84 % (26 GB free,
-down from 31). It is standing, not new. If it is not closed it becomes the
-next dark day.
+**3. The V7 venue gate cannot find a world that shows what brain A is for, and
+two of its changes make a pass easier.** V7 is a DRAFT awaiting your ruling.
+- **It does not test planning.** The planner row, read 00:07Z, came out LITTLE:
+  a told planner eats 1.10 × a told nearest-first walker in this room and 1.07 ×
+  today's. In the toy with three equal foods, planning beats the best simple
+  rule by 1.00–1.01 ×. By the line written first, an A-over-B win here "could
+  not be put down to planning".
+- **He cannot use the room today.** The memory forager is *told* where it is. On
+  Jack's own senses the smoke gave 1.50, against 1.85 with no memory at all and
+  4.45 told (two sizing seeds only).
+- **It moves the ruler after a miss.** V6s failed on the scrambled control (3 of
+  5). V7 reads that control on a sum instead of a vote, and counts all meals
+  where V6 counted two foods. V6s's held cells were seen to clear the old
+  clauses by the all-meals ruler.
 
-No finding makes a PASS untrue or drifts from the card.
+The worker did this honestly: the draft names both changes, uses new seeds,
+adds a stricter control, and was left for a sitting as ruling 114 requires. The
+reasons given are sound. It must still be ruled as a moved line, not a repair.
+
+**4. Free Kaggle machines stood empty behind our own limit on waiting
+scripts.** H-at-1M unit 4 was refused from 09:37 to 13:53Z, and unit 5 from
+14:07 to 15:22Z. That is about 10 free machine-hours by the queue's own count
+(`seat_queue.log`). Of the 24 refusals in that log, 20 read "6 cpu pollers
+waiting (max 6 per kind, ruling 5)". A poller uses almost no CPU: tonight's
+billed 11–12 s each per heartbeat. The same limit left the planner job on the
+laptop without a waiter (INBOX, SYSTEM line). The six places are still full, and
+the E4 cook-off's six units come next.
+
+**5. `/` has 3.5 GB free, 0.5 GB above the floor where workers stop** (3.7
+yesterday). `/data` has 23 GB free (26 yesterday). Reported before; the margin
+is shrinking.
+
+## Is every PASS true?
+
+- `run verify` exits 0. 113 PASSes were re-judged and 111 controls probed: 0 no
+  longer re-derive, 0 ignore their control, 0 have a control that never ran.
+- Two days of diffs over the registries and tests contain one changed gate:
+  `T0.05`, and it got **stricter**. It now needs the lost steps read out of the
+  weights (≤ 1), at least 6 kill depths, and a stale-writer control that must
+  fail. The row agrees: 12 of 12 kills lose 1 step, the stale writer loses 3–4,
+  and the naive writer corrupts 12 of 12.
+- Both LAB reads re-derive from their cells. For the two-sided ledger I get
+  excess poisoned meals of 150 → 21 with the placebo at 124. Mouthing's tally
+  prints ALIVE. Both rules were committed before their judge seeds, and LAB says
+  itself that taste earned nothing and that no learner was involved.
+- Yesterday's finding 1 (a refused session logged as a finished run) is
+  **fixed**: `43000f58`, all four wrappers.
 
 ## Is the work reaching Jack?
 
-The ladder logged 106 commits since 12-21 00:00. Of these:
-- 44 are J- or LAB-lane work on Jack, the E4 eye chain or the forge. These
-  are reads, fixes to how his lives are recorded across segment cuts, and the
-  world snapshot.
-- 41 are mechanical: meters, regate, skip bookkeeping.
-- 7 are SYSTEM.
+Yes. Of about 170 commits in 24 h, 85 are J-lane, LAB or forge work, 47 are
+mechanical (meters, regate, skips) and 6 are SYSTEM. Eight reads landed, and bad
+news was kept as bad news: two venue gates passed no world. Among the good news,
+E4's sparse layer reproduces its published number (9670 against 9250).
 
-So 42 % of commits reach Jack, against October's 5 %. M3 stage 2 is the
-earliest moving milestone. Its two reads (E3, A-on-H) landed and fed J60's
-race draft (ROADMAP.md:45). The oldest blockers (PS.02 at 130 d, T4.04 at 76 d,
-NE.01 at 36 d) are held by ruling 213 for stage 3, not forgotten. NE.01's gate 4
-got a read-only heat-death diagnosis yesterday (forager dies asleep under a
-roof at T 40 °C).
+The earliest unfinished milestone that is moving is M3, stage 2. The oldest
+blockers (PS.02 132 d, HR.5 110 d, T4.04 77 d, NE.01 37 d) are unchanged. PS.02,
+T4.04 and NE.01 are parked by ruling for stage 3. HR.5 has no named fate, which
+S45's INBOX line already asks you to give it.
 
-Free compute: W50 ended 28.72/30 Kaggle-h (1.2 h expired; that is less than one
-A unit, and no job was invented to use it, which is correct). W51
-(Sat-start week key, `gpu.py:609`) is at 10.89 h used. The rest expires Sat
-12-26 00:00Z. The Director assigned it on 12-21 (J61 ≤ 15 T4-h, 13 h held for A
-until Wednesday evening).
+## Is the machine alive, and was free compute used?
+
+- Every organ ran inside its cadence. The ladder logged 42 starts on 12-22: 40
+  ended rc=0 and 2 timed out. The Director's stamp is 16 h old.
+- Kaggle GPU: 25.72 of 30 h used, and 4.28 h expire Sat 12-26 00:00Z. All W51
+  jobs were A lives or E4 runs that came home. The waste risk is those last
+  4.28 h; finding 1 has a use for them.
+- H-at-1M: s3201 is home whole. The other four units are flying their next
+  segments, and the read-waiter is alive.
+- Laptop: A2-off seeds 30 and 31 have finished, and 32 is running. Not judged.
 
 ## The four mandated checks
 
-- `coverage`: the 4 CLAIM-DEAD commitments (shelter, advised, tree-fire-shelter
-  world, thermal) are unchanged and sit behind the SH.01/SH.02 foreclosure.
-  These are known.
-- `decisions --check`: EXIT 0. 35/35 firings transcribed, and every ratchet is 0.
-- `champions --check`: the same 9 standing violations. Learning core is
-  VERDICT-IS-A-VOID (LC.03). Fast/slow is ARENA- and TRIGGER-UNREACHABLE behind
-  LC.03. Vision and the plastic-only decree are UNCONTESTED. ASR and Speaker ID
-  have NO-ARENA. World is VERDICT- and TRIGGER-UNDECLARED. All were routed
-  before; none is new since 12-16.
-- `run verify`: EXIT 0, as above. VENUE UNDECLARED 256/256 is shrink-only
-  bookkeeping.
-
-END-FIT: nothing adopted or ordered since 12-16 closes a row. The Garcia
-eye's grudge is learned from his own malaise, and E4's filter eye learns from
-scratch. No pretrained part has entered him.
+- `coverage` exits 2. It shows the same 4 CLAIM-DEAD commitments (shelter,
+  advised, tree-fire-shelter world, thermal). S45's two reds are already in
+  INBOX. The owner's 12-22 addition to GOAL.md (he can be asked, and may refuse)
+  has no spec yet, and GOAL.md itself says so (stage 3–4, after words).
+- `decisions --check` exits 0. Nothing is deadlocked or past its date.
+- `champions --check` exits 0. ASR and Speaker ID still have no arena, World's
+  verdict is still undeclared, and Learning core still rests on a VOID. All are
+  known.
+- `run verify` exits 0, as above.
+- END-FIT: nothing adopted or ordered since yesterday closes a row, and I found
+  no pretrained part entering him.
 
 ## FOR THE DIRECTOR
 
-1. **Order the SYSTEM lane to close finding 1 in the four wrappers, with no
-   new checker.** The rc=0 path should log a verdict or count only if the run
-   actually produced its artifact. For the overseer, that means the same check
-   the rc≠0 branch already uses: OVERSIGHT.md committed at or after
-   `RUN_START`. Otherwise log `verdict: NONE (session refused)`. Do the same
-   for field_watch's nomination count and review's trend row. It is one test
-   with a planted "refused" transcript. The 08-24 lesson was fixed for one
-   exit code. This finishes it.
-2. **Decide whether the scout runs before Thursday.** The stage-2 race is
-   being drafted now (J60). A field sweep 7 days stale while the arms are
-   drafted goes against card line 3.
-3. **Garcia eye:** it died on a bar its own note calls "under the accidental
-   floor". A re-try must be a new rule, frozen before its seeds. It must not
-   be a re-read of 7381–7383 against a moved bar.
-4. Counters: unchanged, bookkeeping only.
+1. **Fly one blind life of brain A on H before Saturday, and withdraw "through
+   H" until it is read.** The last two A lives billed 3.55 h each and 4.28 h are
+   left. The price rule asks for 4.5 h, so the sitting must say the exception
+   aloud. Write the rule first: same code, same window. One blind seed can sink
+   the claim but cannot prove it, so A's arm should carry a blind twin per seed
+   from here on, as B's does. If the build is not ready in time, let the hours
+   expire and fly it in W52. Correct the INBOX line, ROADMAP M3 and the owner's
+   line.
+2. **Correct the 23 % sentence** in PROGRESS, PLAN, ruling 247 and J63's prior
+   line. Rule B-mem's discount before it is seeded again.
+3. **On V7: before freezing it, write down what an A win and an A loss in that
+   room would mean.** If the race is meant to credit imagination, this room is
+   the wrong one, however the gate reads. If the question is memory, his missing
+   sense of turning comes first, because no learner can win there without it. I
+   would hold the 120 cells until that is written.
+4. **Rule on the poller limit** (ruling 5): count waiting scripts separately from
+   computing ones. This changes a number and needs no new checker.
 
 ## FOR THE OWNER
 
-A usage-stop hook from another of your projects ("tradelab", 90 % of the
-5-hour or 7-day meter) also fires inside JackTheLearner's sessions and halts
-them. The machine logged those halted runs as normal ones (finding 1). If you
-did not mean that hook to govern Jack, scope it to tradelab. It lives in your
-user-level Claude settings, outside this repo, and only you should change it.
-No decision is needed if this is intended.
+Two things you were told yesterday were stated too strongly:
+- **The second brain "learned to find food through the eye he trained
+  himself".** He did learn to eat more than a copy that never learns. We have
+  not shown that he uses his eyes to do it, because the test with his eye
+  switched off was never run.
+- **"Memory costs him about a quarter of his meals".** That comparison was
+  unfair: the version with memory was also set to look much less far ahead.
+
+You do not need to decide anything.
