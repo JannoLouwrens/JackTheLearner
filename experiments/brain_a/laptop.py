@@ -130,6 +130,16 @@ def _peak_mib(stop, peak):
             pass
 
 
+def timing_answer(r: dict, frozen: float, peak: list) -> dict:
+    """A rate only from a cell that lived its decisions, never frozen. The first try died at start and still
+    said timing_valid and 1,941 decisions a second (planned decisions over ten seconds, 12-23)."""
+    done = bool(r["verdict"]["done"])
+    return {"rc": r["rc"], "cut": r["cut"], "wall_s": r["wall_s"], "last_step": r["last_step"],
+            "decisions_per_s": r.get("reached_decisions_per_s") if done else None, "clauses": r["verdict"]["clauses"],
+            "done": done, "frozen_s": round(frozen, 1), "timing_valid": done and frozen == 0,
+            "gpu_mib_in_use_peak": max(peak) if peak else "not read", "T4": {"decisions_per_s": 15.21, "mib": 1071}}
+
+
 def timing(out: str) -> dict:
     from experiments.brain_a import in_world as iw
     clock = AwakeClock()
@@ -138,10 +148,7 @@ def timing(out: str) -> dict:
     r = iw.run(out, total=iw.TIMING_DECISIONS, seed=0, device="cuda", deadline_s=iw.TIMING_DEADLINE_S,
                name=iw.TIMING_NAME, preset="a2off", world="s2")
     stop.set()
-    return {"rc": r["rc"], "cut": r["cut"], "wall_s": r["wall_s"], "last_step": r["last_step"],
-            "decisions_per_s": r.get("reached_decisions_per_s"), "verdict": r["verdict"],
-            "frozen_s": round(clock.frozen, 1), "timing_valid": clock.frozen == 0,
-            "gpu_mib_in_use_peak": max(peak) if peak else "not read", "T4": {"decisions_per_s": 15.21, "mib": 1071}}
+    return timing_answer(r, clock.frozen, peak)
 
 
 def aside(out: str, cmd: str) -> None:
@@ -173,7 +180,7 @@ def main(argv=None) -> int:
     with open(os.path.join(a.out, f"RESULT_{a.cmd}.json"), "w") as h:
         json.dump(res, h, indent=1, default=str)
     print(a.cmd.upper(), json.dumps(res, default=str), flush=True)
-    return 0
+    return 0 if a.cmd == "a2off" or res["timing_valid"] else 1
 
 
 if __name__ == "__main__":

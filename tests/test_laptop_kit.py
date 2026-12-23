@@ -83,4 +83,11 @@ if __name__ == "__main__":
         except ZeroDivisionError:
             pass
         assert not os.path.exists(f) and os.path.exists(f + ".prev"), "a dead run left the old verdict standing"
+    ok = {"rc": 0, "cut": False, "wall_s": 1000.0, "last_step": 20000, "reached_decisions_per_s": 20.0,
+          "verdict": {"done": True, "clauses": {}, "decisions_per_s": 20.0}}
+    dead = {"rc": 1, "cut": False, "wall_s": 10.3, "last_step": 0,                  # the laptop's first try, 12-23
+            "verdict": {"done": False, "clauses": {}, "decisions_per_s": 1941.7}}
+    for r, frozen, valid, rate in ((ok, 0.0, True, 20.0), (ok, 40.0, False, 20.0), (dead, 0.0, False, None)):
+        v = laptop.timing_answer(r, frozen, [])
+        assert (v["timing_valid"], v["decisions_per_s"]) == (valid, rate) and "1941" not in json.dumps(v), v
     print("test_laptop_kit: ALL PASS")
