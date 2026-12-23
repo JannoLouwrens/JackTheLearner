@@ -844,12 +844,50 @@ def r3_cells() -> list:
     return cells
 
 
+# ---- J64 forge r4 DRAFT (experiments/forge/rounds/r4/spec.json, NOT frozen) --
+# r3's base cell at 500,000 decisions (K1's resets 50k..450k: the marks are
+# absolute, so this is the first half of r3's 1M schedule) and ONLY each arm's
+# named change: P6 and C5 as in r2/r3, K1-R as J55's K1B-R (100k FIFO + 200k
+# reservoir, 50/50 batches) but in THIS world, without J55's dark eye. SEPARATE
+# dict; every dict above byte-identical. EB (entropy boost) is in the spec and
+# NOT here: it needs its own SAC class and its known-answer row first, or the
+# sitting drops it (tests/test_pilot_r4_arms.py: a frozen spec that still names
+# an arm in R4_NOT_BUILT fails).
+R4_T = 500_000
+R4_RESETS = tuple(range(50_000, R4_T, 50_000))          # 50k..450k = 9 (K1)
+R4_SEEDS = tuple(range(1471, 1481))
+R4_TWIN_SEEDS = R4_SEEDS   # forge.climb() reads a twin complete only on every rung seed
+_R4_BASE = dict(PILOT_B20_ARMS["B20-bins16"], param_resets=list(R4_RESETS))
+PILOT_R4_ARMS = {
+    "R4-BK1": dict(_R4_BASE),                                   # base = B+K1
+    "R4-BK1-lr0": dict(_R4_BASE, lr=0.0),                       # never-trains twin
+    "R4-P6": dict(_R4_BASE, ent_coef=0.1),                      # fixed temperature
+    "R4-K1R": dict(_R4_BASE, buffer_size=100_000,               # bounded replay
+                   replay_buffer="fifo_reservoir", reservoir_size=200_000),
+    "R4-C5": dict(_R4_BASE, lr=0.000426691, batch_size=256,     # plain variation
+                  tau=0.00367271, learning_starts=2500),        #   (the yardstick)
+}
+R4_ARMS = ("R4-BK1", "R4-P6", "R4-K1R", "R4-C5")
+R4_NOT_BUILT = ("EB",)
+
+
+def r4_cells() -> list:
+    """Rung S's cells for the arms that exist: 50 (60 with EB), seed-major, the
+    twin right after its seed's arms, so every 3-cell unit mixes arms."""
+    cells = []
+    for s in R4_SEEDS:
+        cells += [(a, s) for a in R4_ARMS]
+        if s in R4_TWIN_SEEDS:
+            cells.append(("R4-BK1-lr0", s))
+    return cells
+
+
 def arm_cfg(arm: str) -> dict:
     for d in (PILOT_ARMS, E2C_ARMS, E2C_AUTO_ARMS, J17_ARMS, J17_HUNT_ARMS, J24_ARMS,
               J24K1_ARMS, PILOT_B20_ARMS, PILOT_MF_ARMS, PILOT_ER_ARMS,
               PILOT_S2_ARMS, PILOT_R2_ARMS, PILOT_R3_ARMS, PILOT_R3S_ARMS, PILOT_E2_ARMS, PILOT_E2NB_ARMS,
               PILOT_E2B_ARMS, PILOT_K1B_ARMS, PILOT_E2CM_ARMS, PILOT_E3_ARMS, PILOT_S2H_ARMS,
-              PILOT_H1M_ARMS, PILOT_E4_ARMS):
+              PILOT_H1M_ARMS, PILOT_E4_ARMS, PILOT_R4_ARMS):
         if arm in d:
             return d[arm]
     raise KeyError(arm)
@@ -924,7 +962,7 @@ def run_pilot_cell(arm: str, seed: int, food_floor_only: bool,
                   "param_resets",   # J17_HUNT_ARMS / J24K1_ARMS only
                   "batch_size", "tau", "learning_starts",  # forge r2 C5 only
                   "life_reset_every",                      # forge r2 P2 only
-                  "buffer_size", "replay_buffer", "reservoir_size",  # J55 K1B only
+                  "buffer_size", "replay_buffer", "reservoir_size",  # J55 K1B, forge r4 K1R
                   "weight_decay"):                         # forge r3 rung-S P7 only
             if k in c:
                 kw[k] = c[k]

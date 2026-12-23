@@ -113,6 +113,18 @@ def test_rung_s_round_with_parent_is_not_routed_as_continuation():
     assert "Continuation of" in F.render_round(rounds / "r1L")[2]
 
 
+def test_a_draft_round_is_not_called_frozen():
+    # FORGE 12-23: r4's DRAFT spec was printed as "Rule frozen; no rung read yet."
+    for st in ("DRAFT 2026-12-22 (JACK)", "NOT frozen", ""):
+        assert "NOT frozen" in F.rule_line({"status": st}, "x"), st
+    for spec in ({}, {"status": "FROZEN 2026-12-15 16:55 UTC"}):
+        assert F.rule_line(spec, "no run read yet.") == "Rule frozen; no run read yet."
+    spec = json.loads((R1L.parent / "r4" / "spec.json").read_text())
+    page = "\n".join(F.render_round(R1L.parent / "r4"))
+    if not spec["status"].startswith("FROZEN"):
+        assert "Rule frozen" not in page and "DRAFT" in page
+
+
 def test_scoreboard_is_current():
     assert F.OUT.read_text() == F.render()
 

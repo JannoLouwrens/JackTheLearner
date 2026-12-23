@@ -72,7 +72,7 @@ reset together — two changes at once.
 
 ## Sources, counted
 
-published 15 (8 on base B, 7 on base B+K1) · recombine 1 (empty until a survivor exists) ·
+published 16 (8 on base B, 8 on base B+K1) · recombine 1 (empty until a survivor exists) ·
 inventor 0 · machine 0 (stage 2) · control 3 (C3, C4 on B; C5 on B+K1). Raced in round 1 and out
 of the count: 7 (K1, K2, K3, K5, K6, C1, C2). `inventor` is 0 on purpose: `LAB.md`'s one ALIVE arm (run-and-tumble steer, 14/40
 with the want given) is a hand controller, not a setting of brain B.
@@ -155,7 +155,7 @@ the first claim on A's GPU hours. A round opening any A line is a sitting's act.
 
 ## Entered by k1b's read (12-16, J55's branch "F FALLS, R HOLDS"; NOT ranked, no round opened)
 
-- **K1-R** · source: published · wall: keep · base: B+K1 · change: replay bounded to a 100k FIFO + 200k Algorithm-R reservoir, batches 50/50 (`experiments/reservoir_buffer.py`, arm `K1B-R`) in place of the whole-life buffer · prior: PUBLISHED_PRIORS §10 — CLEAR (1811.11682) FIFO + reservoir; AltNet 2025 / Nikishin 2022: resets on a small FIFO lose progress · measured: k1b 1M, seeds 3301–3303 — r vs whole-life K1 1.04 / 0.91 / 0.50 (HOLDS 2 of 3), the 100k FIFO alone 0.25 / 0.34 / 0.29 (FALLS 3 of 3) · note: size vs composition not separated (no 300k-FIFO arm); the line a forge round on a person's-machine memory starts from.
+- **K1-R** · source: published · wall: keep · base: B+K1 · change: replay bounded to a 100k FIFO + 200k Algorithm-R reservoir, batches 50/50 (`experiments/reservoir_buffer.py`, arm `K1B-R`) in place of the whole-life buffer · prior: PUBLISHED_PRIORS §10 — CLEAR (1811.11682) FIFO + reservoir; AltNet 2025 / Nikishin 2022: resets on a small FIFO lose progress · ready: knob · note: measured: k1b 1M, seeds 3301–3303 — r vs whole-life K1 1.04 / 0.91 / 0.50 (HOLDS 2 of 3), the 100k FIFO alone 0.25 / 0.34 / 0.29 (FALLS 3 of 3); size vs composition not separated (no 300k-FIFO arm); the line a forge round on a person's-machine memory starts from.
 
 ## What the forge would run first (a suggestion; the Director ranks)
 

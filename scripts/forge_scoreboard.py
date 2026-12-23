@@ -35,6 +35,16 @@ ONE_NUMBER = REPO / "experiments" / "forge" / "one_number.json"
 OUT = REPO / "docs" / "FORGE_SCOREBOARD.md"
 
 
+def rule_line(spec: dict, rest: str) -> str:
+    """The line of a round with nothing read. "Rule frozen" is said only of a spec
+    whose own `status` begins FROZEN, or that has no `status` (r1, r1L, r1M predate
+    the key: their commit was the freeze). Any other status is a draft."""
+    st = spec.get("status")
+    if st is None or str(st).startswith("FROZEN"):
+        return f"Rule frozen; {rest}"
+    return "**DRAFT — the rule is NOT frozen**; no seed may run from it and nothing has been read."
+
+
 def render_continuation(round_dir: Path, *, require_committed: bool = True) -> list:
     """A continuation round (ruling 123): routed by rungs == {L}, not by the
     `parent` key (r2 is a rung-S round carrying `parent` as lineage). No
@@ -66,7 +76,7 @@ def render_continuation(round_dir: Path, *, require_committed: bool = True) -> l
         return out + reads
     res = round_dir / "results.jsonl"
     out += [("Rows present; the verdict is its own reader's, not this board's."
-             if res.is_file() else "Rule frozen; no run read yet."), ""]
+             if res.is_file() else rule_line(spec, "no run read yet.")), ""]
     return out
 
 
@@ -428,7 +438,7 @@ def render_round(round_dir: Path, *, require_committed: bool = True) -> list:
            f"(requires eating) · cost {cost['core_hours']:.2f} of {bud['core_hours']:g} core-h, "
            f"{cost['kernel_hours']:.2f} of {bud['kernel_hours']:g} kernel-h", ""]
     if not y["rungs"]:
-        out += ["Rule frozen; no rung read yet.", ""]
+        out += [rule_line(spec, "no rung read yet."), ""]
     for rung, got in y["rungs"].items():
         size = spec["rungs"][rung]
         head = (f"**Rung {rung}** ({size['decisions']:,} decisions × {len(size['seeds'])} seeds): "
@@ -533,7 +543,7 @@ def render_ruler_round(spec: dict, reads: list) -> list:
             last = d
         out += ["```", *lines, "```", "", f"Note: {r['note']}", ""]
     if not reads:
-        out += ["Rule frozen; no run read yet.", ""]
+        out += [rule_line(spec, "no run read yet."), ""]
     out += ["| source | in | climbed S | reached L | paying (beats plain variation's yield)? |",
             "|---|---|---|---|---|"]
     table = {}
@@ -633,7 +643,7 @@ def render_parts_round(spec: dict, reads: list) -> list:
             last_side = d
         out += ["", "```", *lines, "```", "", f"Note: {r['note']}", ""]
     if not reads:
-        out += ["Rule frozen; no part read yet.", ""]
+        out += [rule_line(spec, "no part read yet."), ""]
     judged = last_m is not None and last_m["status"] == "OK"
     out += ["| source | in at M | climbed M | side line | paying at M (an entrant beat the yardstick)? |",
             "|---|---|---|---|---|"]

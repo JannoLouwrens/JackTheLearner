@@ -244,7 +244,7 @@ Note: r3_waiter's read of the side line P7 (frozen r3_read UNPATCHED, once); run
 
 Baseline `B+K1` · outcome `sustained_rate` (requires eating) · cost 0.00 of 680 core-h, 0.00 of 170 kernel-h
 
-Rule frozen; no rung read yet.
+**DRAFT — the rule is NOT frozen**; no seed may run from it and nothing has been read.
 
 | source | in | reached M | reached L | paying (beats plain variation's yield)? |
 |---|---|---|---|---|
