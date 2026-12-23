@@ -44,6 +44,7 @@ from __future__ import annotations
 import fcntl
 import json
 import os
+import re
 import time
 from dataclasses import dataclass
 from pathlib import Path
@@ -413,19 +414,24 @@ def detached_used_s(path: Path | None = None) -> float:
 # Ruling 5 (2026-11-15): a job whose session has averaged under
 # IDLE_CORES_BILL cores since launch is a POLLER (a Kaggle watcher) — it does
 # not hold one of the DETACHED_MAX_ALIVE seats. Younger than POLLER_MIN_AGE_S
-# it counts busy (safe side). S15 (2): pollers are counted per KIND, GPU and
-# CPU apart (11-21: five CPU watchers refused a GPU seed), and the cap binds
-# only a launch that declares itself a watcher (`JACK_WATCHER=gpu|cpu|laptop`) — a
-# box job is never refused by it (11-21: a 2-CPU-min twin was). A live
-# poller's kind is its declared JACK_WATCHER, else `cpu` when its log names a
-# `jack-cpu-` kernel, else `gpu`.
-DETACHED_MAX_POLLERS = 6          # per kind
-# A laptop waiter (scripts/laptop_wait.sh) has its own small count: on 12-22
-# six Kaggle watchers left a laptop job to be read by hand.
-LAPTOP_MAX_POLLERS = 2
-POLLER_KINDS = ("gpu", "cpu", "laptop")
+# it counts busy (safe side). S15 (2): each KIND has its own cap, which binds
+# only a launch declaring itself a watcher (`JACK_WATCHER`), never a box job.
+# A live poller's kind is its declared JACK_WATCHER, else `cpu` when its log
+# names a `jack-cpu-` kernel, else `gpu`. cpu 6 -> 12: ruling 266.
+POLLER_CAPS = {"gpu": 6, "cpu": 12, "laptop": 2}
+POLLER_KINDS = tuple(POLLER_CAPS)
+MIN_FREE_GB = 3.0                 # ruling 266: under this, no detached launch
 ENV_WATCHER = "JACK_WATCHER"
 POLLER_MIN_AGE_S = 60.0
+
+
+def _mem_free_gb() -> float:
+    """MemAvailable; unreadable is 0, so the gate fails closed."""
+    try:
+        return int(re.search(r"MemAvailable:\s+(\d+)",
+                             Path("/proc/meminfo").read_text())[1]) / 2**20
+    except Exception:
+        return 0.0
 
 
 def is_poller(cpu_s: float, age_s: float) -> bool:
@@ -512,18 +518,22 @@ def admit_detached(label: str, *, path: Path | None = None,
                    pollers: dict | None = None,
                    watcher: str | None = None,
                    seat: bool = True,
-                   waiter_est: str | None = None) -> CpuDecision:
-    """Admit or refuse a detached launch BEFORE setsid. The gate asks whether
-    TODAY has headroom, the detached share (`DETACHED_DAY_CAP_S`, plus the
-    caller's optional estimate) and the concurrency cap have room, and the
-    box is calm; the ceiling binds a running child through `charge`'s
-    overrun marks, never through a kill. `seat=False` (the sub-second
+                   waiter_est: str | None = None,
+                   free_gb: float | None = None) -> CpuDecision:
+    """Admit or refuse a detached launch BEFORE setsid: free memory, seats,
+    the detached day share (plus the caller's estimate), load and TODAY's
+    headroom; a running child is never killed by it. `seat=False` (the sub-second
     read-only `run lane` probe only, S7(4)) skips the concurrency cap.
     `watcher` (default: $JACK_WATCHER) is the new job's poller kind; None
     means a box job, which the poller cap never refuses."""
     load = _loadavg() if loadavg is None else loadavg
     if watcher is None:
         watcher = os.environ.get(ENV_WATCHER) or None
+    free_gb = _mem_free_gb() if free_gb is None else free_gb
+    if free_gb < MIN_FREE_GB:
+        return CpuDecision(False, est_s, 0.0, load,
+                           f"memory {free_gb:.1f} GB free, under {MIN_FREE_GB} "
+                           f"— leaving the box to the tenants (ruling 266)")
     if alive is None:
         alive, live_pollers, _ = detached_jobs()
         pollers = live_pollers if pollers is None else pollers
@@ -532,12 +542,12 @@ def admit_detached(label: str, *, path: Path | None = None,
         return CpuDecision(False, est_s, 0.0, load,
                            f"detached cap: {alive} busy detached jobs alive "
                            f"(max {DETACHED_MAX_ALIVE}, ruling 3)")
-    cap = LAPTOP_MAX_POLLERS if watcher == "laptop" else DETACHED_MAX_POLLERS
+    cap = POLLER_CAPS.get(watcher, POLLER_CAPS["gpu"])
     if seat and watcher and pollers.get(watcher, 0) >= cap:
         return CpuDecision(False, est_s, 0.0, load,
                            f"detached cap: {pollers.get(watcher, 0)} "
                            f"{watcher} pollers waiting (max "
-                           f"{cap} per kind, ruling 5)")
+                           f"{cap}, rulings 5 and 266)")
     if waiter_est is None:
         waiter_est = os.environ.get("JACK_DETACHED_EST_S")
     if is_waiter(watcher, waiter_est):

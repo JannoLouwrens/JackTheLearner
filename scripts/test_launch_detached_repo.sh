@@ -6,12 +6,15 @@
 #   (c) S31: the launch log carries its admission line (line 2, `ADMIT `);
 #   (d) a launch the CPU budget refuses leaves the previous log untouched
 #       (pre-fix, `: > LOG` ran before admission and wiped it).
+#   All of it with a gate in the worktree that would refuse everything.
 # Run: sh scripts/test_launch_detached_repo.sh   (exit 0 = green; ~20 s)
 set -u
 MAIN=/home/opc/jackthelearner; PY=/data/venvs/jackthelearner/bin/python
 WT=/data/tmp/wt_s7test_$$; LOG=/data/tmp/s7test_$$.log; fail=0
 git -C "$MAIN" worktree add -q --detach "$WT" HEAD || exit 1
 trap 'git -C "$MAIN" worktree remove --force "$WT"; rm -f "$LOG" "$LOG.b" "$LOG.d" "$LOG.j"' EXIT
+# a worktree pinned at older caps: MAIN's gate must decide (S47), so this plant refuses nothing
+sed -i 's/^MIN_FREE_GB = .*/MIN_FREE_GB = 1e9/' "$WT/experiments/cpu_budget.py"; grep -q '^MIN_FREE_GB = 1e9' "$WT/experiments/cpu_budget.py" || exit 1
 JACK_REPO="$WT" sh "$MAIN/scripts/launch_detached.sh" "$LOG" "$PY" -c \
   "import os,time; from experiments import cpu_budget as c; print('CWD', os.getcwd()); print('BUDGET', c._budget_path(), flush=True); time.sleep(17)" >/dev/null
 sleep 1

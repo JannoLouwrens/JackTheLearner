@@ -39,7 +39,8 @@ case " $* " in *" -m experiments.forge.r1_run "*" chain "*|*" -m experiments.for
     export JACK_WATCHER=laptop JACK_DETACHED_EST_S="${JACK_DETACHED_EST_S:-0}" ;; esac
 LABEL="${JACK_AWAITING_SPEC:-detached:$(basename "$LOG")}"
 SEAT=; [ "$*" = "$PYBIN -m experiments.run lane" ] && SEAT=--no-seat
-admit_msg=$("$PYBIN" -m experiments.cpu_budget admit "$LABEL" "${JACK_DETACHED_EST_S:-0}" $SEAT 2>&1) || {
+# MAIN's gate, not the worktree's: a pinned worktree carries the caps of its pin.
+admit_msg=$( (cd "$MAIN" && "$PYBIN" -m experiments.cpu_budget admit "$LABEL" "${JACK_DETACHED_EST_S:-0}" $SEAT) 2>&1) || {
     echo "REFUSED by the CPU day budget (T0.34): $admit_msg" >&2
     exit 3
 }

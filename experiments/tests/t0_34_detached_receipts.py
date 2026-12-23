@@ -94,10 +94,11 @@ import subprocess
 import sys
 import tempfile
 import time
+from functools import partial
 from pathlib import Path
 
 from ..cpu_budget import (CPU_DAY_CEILING_S, DETACHED_DAY_CAP_S,
-                          DETACHED_MAX_ALIVE, DETACHED_MAX_POLLERS,
+                          DETACHED_MAX_ALIVE, POLLER_CAPS,
                           ENV_HEARTBEAT, ENV_OVERRIDE,
                           ENV_WRAPPED, HEARTBEAT_S, LOAD_CEILING, CpuBudget,
                           _loadavg, admit_detached, bill_interval,
@@ -140,6 +141,7 @@ def _busy(sec: float, tag: str = "t0_34") -> list:
 
 def _experiment(seed: int) -> dict:
     live_load = _loadavg()
+    admit = partial(admit_detached, free_gb=8.0)   # planted, not the live box's
 
     with tempfile.TemporaryDirectory() as td:
         td = Path(td)
@@ -171,55 +173,44 @@ def _experiment(seed: int) -> dict:
 
         # ── 2. admission ──────────────────────────────────────────────────
         fresh = td / "fresh.json"
-        d = admit_detached("t0_34_probe", path=fresh, loadavg=0.0, alive=0)
+        d = admit("t0_34_probe", path=fresh, loadavg=0.0, alive=0)
         fresh_admits = d.admitted
 
         # ruling 3: a planted over-cap launch and a third concurrent job
         capped = td / "capped.json"
         CpuBudget(capped).charge("detached:t0_34_plant", DETACHED_DAY_CAP_S - 10)
-        under = admit_detached("detached:p", path=capped, loadavg=0.0,
+        under = admit("detached:p", path=capped, loadavg=0.0,
                                est_s=5.0, alive=0).admitted
-        over = admit_detached("detached:p", path=capped, loadavg=0.0,
+        over = admit("detached:p", path=capped, loadavg=0.0,
                               est_s=20.0, alive=0)
-        crowd = admit_detached("detached:p", path=fresh, loadavg=0.0,
+        crowd = admit("detached:p", path=fresh, loadavg=0.0,
                                alive=DETACHED_MAX_ALIVE)
         cap_refused = (under and not over.admitted
                        and "detached cap" in over.reason
                        and not crowd.admitted and "alive" in crowd.reason)
 
-        # ruling 5 + S15 (2): pollers hold no busy seat; a watcher at its
-        # OWN kind's cap is refused while the other kind is admitted, a box
-        # job ("" = undeclared) is admitted with both kinds full, and a
-        # fresh or busy session is never classed a poller
-        full = DETACHED_MAX_POLLERS
-        waiting = admit_detached("detached:p", path=fresh, loadavg=0.0,
-                                 alive=DETACHED_MAX_ALIVE - 1, watcher="gpu",
-                                 pollers={"gpu": full - 1, "cpu": full}
-                                 ).admitted
-        seventh = admit_detached("detached:p", path=fresh, loadavg=0.0,
-                                 alive=0, watcher="cpu",
-                                 pollers={"gpu": 0, "cpu": full})
-        box = admit_detached("detached:p", path=fresh, loadavg=0.0,
-                             alive=0, watcher="",
-                             pollers={"gpu": full, "cpu": full}).admitted
-        # 12-23: laptop waiters have their own count, apart both ways
-        def lap(watcher, n):
-            return admit_detached("detached:p", path=fresh, loadavg=0.0,
-                                  alive=0, watcher=watcher,
-                                  pollers={"gpu": full, "laptop": n,
-                                           "cpu": 0 if watcher == "cpu"
-                                           else full}).admitted
-        laptop_ok = (lap("laptop", cb.LAPTOP_MAX_POLLERS - 1)
-                     and not lap("laptop", cb.LAPTOP_MAX_POLLERS)
-                     and lap("cpu", cb.LAPTOP_MAX_POLLERS)
-                     and poller_kind(b"JACK_WATCHER=laptop", b"") == "laptop")
+        # rulings 5 and 266: a watcher at its OWN kind's cap (gpu 6, cpu 12,
+        # laptop 2) is refused, one below it admitted, whatever the other
+        # kinds hold; a box job ("") is never refused by these caps; a fresh
+        # or busy session is never classed a poller; low memory refuses all
+        def seat(watcher, n, **kw):
+            return admit("detached:p", path=fresh, loadavg=0.0,
+                         alive=DETACHED_MAX_ALIVE - 1, watcher=watcher,
+                         pollers={**POLLER_CAPS, watcher: n}, **kw)
+        caps_ok = all(seat(k, n - 1).admitted and not seat(k, n).admitted
+                      and f"{k} pollers" in seat(k, n).reason
+                      for k, n in {"gpu": 6, "cpu": 12, "laptop": 2}.items())
+        low = [seat(w, 0, free_gb=2.9, waiter_est="0") for w in ("cpu", "")]
+        memory_ok = (seat("cpu", 6, free_gb=3.1).admitted
+                     and not any(d.admitted for d in low)
+                     and all("memory" in d.reason for d in low))
+        box = seat("", 0).admitted
         kinds_ok = (poller_kind(b"A=1\0JACK_WATCHER=cpu\0", b"") == "cpu"
                     and poller_kind(b"", b"pushed jack-cpu-1795620207") == "cpu"
                     and poller_kind(b"", b"pushed jack-ladder-17") == "gpu"
+                    and poller_kind(b"JACK_WATCHER=laptop", b"") == "laptop"
                     and poller_kind(b"JACK_WATCHER=gpu", b"jack-cpu-1") == "gpu")
-        poller_cap_ok = (waiting and not seventh.admitted
-                         and "cpu pollers" in seventh.reason
-                         and box and kinds_ok and laptop_ok
+        poller_cap_ok = (caps_ok and memory_ok and box and kinds_ok
                          and is_poller(5.0, 6600.0)
                          and not is_poller(5.0, 30.0)
                          and not is_poller(700.0, 6600.0))
@@ -227,12 +218,12 @@ def _experiment(seed: int) -> dict:
         drained = td / "drained.json"
         CpuBudget(drained).charge("t0_34_drain", CPU_DAY_CEILING_S)
         before = drained.read_bytes()
-        d = admit_detached("t0_34_probe", path=drained, loadavg=0.0, alive=0)
+        d = admit("t0_34_probe", path=drained, loadavg=0.0, alive=0)
         exhausted_refused = ((not d.admitted)
                             and "day budget" in d.reason
                             and drained.read_bytes() == before)
 
-        d = admit_detached("t0_34_probe", path=td / "calm.json",
+        d = admit("t0_34_probe", path=td / "calm.json",
                            loadavg=LOAD_CEILING + 1.0, alive=0)
         load_refused = (not d.admitted) and "load" in d.reason
 
@@ -240,7 +231,7 @@ def _experiment(seed: int) -> dict:
         # past both day caps; a computing job, an undeclared watcher and a
         # 61-s "waiter" are not
         def adm(f, watcher, est):
-            return admit_detached("detached:p", path=f, loadavg=0.0, alive=0,
+            return admit("detached:p", path=f, loadavg=0.0, alive=0,
                                   watcher=watcher, pollers={},
                                   est_s=float(est or 0), waiter_est=est
                                   ).admitted
@@ -329,6 +320,7 @@ def _experiment(seed: int) -> dict:
         m = re.search(r"^setsid .*$", src, re.M)
         setsid_at, setsid_line = (m.start(), m.group(0)) if m else (-1, "")
         wiring_ok = (0 <= admit_at < setsid_at
+                     and '(cd "$MAIN" && "$PYBIN" -m experiments.cpu_budget admit' in src
                      and "cpu_budget wrap" in setsid_line
                      and "exit 3" in src[admit_at:setsid_at])
 

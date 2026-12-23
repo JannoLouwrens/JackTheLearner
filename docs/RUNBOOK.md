@@ -1826,7 +1826,7 @@ Start the job with `laprun NAME`, then, while it runs, from MAIN:
 `scripts/launch_detached.sh DIR/waiter.log scripts/laptop_wait.sh NAME jack/runs/ORDER/RUN/x.json DIR HOURS -- env PYTHONPATH=$PWD /data/venvs/jack-std/bin/python -m experiments.MODULE read {}`
 (`{}` = the copy brought home). It reads ONCE, after the job's exit code is 0, into
 `DIR/read.txt`; every other ending says STOP or REFUSED. Two such waiters may live
-beside the Kaggle ones (`LAPTOP_MAX_POLLERS`). Do not write another by hand.
+beside the Kaggle ones (`POLLER_CAPS`). Do not write another by hand.
 
 ## The owner's dashboard (2026-11-15)
 
