@@ -1571,4 +1571,52 @@ A second fit (part A) is more cautious: P/W 8.4 at 14.7 m, 10.4 at 17 m. M here 
 
 ## 37. Knowing where he is: how a learner that is told neither place nor heading finds its way back to food (2026-12-23; serves J63 / `prereg/stage2_venue_own.md`, `stage2_venue_v7.md`, `watermaze.md`, M3; plan parts "Memory and sleep" + "Other senses" + "Eye")
 
-**Question.** Told where he is, a remembered place pays 2–3 × (J63). He is told neither place nor heading, feels no turn, and adding up his felt speed loses him by 11–28 m in 50–100 s. What do published learners and animals use, how well does it work, and what is the cheapest thing to give him? *(Skeleton, being filled this slot; notes in `/data/jack-research/sec37_place/`.)*
+Long form: `/data/jack-research/sec37_place/{A,B,C,main}/notes.md`. [T] text or table read in the source, [A] abstract only, [E] off a figure by eye, **[P]** measured by us today (no learner, no meals counted), (inf) reasoning.
+
+**Question.** Told his place and heading, remembering pays 2–3 × (J63). His own senses lose him by 11–28 m in 50–100 s. What fixes that, cheapest first?
+
+**Already known**
+- **Without a sense of place, learners fail.** Datta 2020 ([2009.03231](https://arxiv.org/abs/2009.03231)) [T], success at walking to a given point: place + heading told 0.948; learned odometry, summed and fed in, 0.535; a fixed action-to-motion table, summed, 0.311; nothing 0.099 (≤ 60M steps, on an eye pre-trained ≈ 2.5B).
+- **Helper losses: the target matters.** "My last motion" added nothing (0.090); "where the goal is from me" 0.192 [T, Datta]. Memory Maze, 100M: the same kind 21.4 → 37.3 ([2210.13383](https://arxiv.org/abs/2210.13383)) [T]. Both use true places as labels.
+- **A plain GRU is a weak place memory.** Given exact motion, it loses landmarks after ≈ 8 looks [E]; one extra multiplicative term: navigation success 61.0 → 75.2 % ([2506.05997](https://arxiv.org/abs/2506.05997)) [T].
+- **A turn sense must report the whole turn since the last look.** At 3.9 rad/s, 20 Hz snapshots leave 5.4–10.9° of tilt error, 120 Hz 2.8–3.1° ([PMC6163690](https://pmc.ncbi.nlm.nih.gov/articles/PMC6163690/)) [T]. Turns merged down to 10 Hz equal 1600 Hz ([PMC11991382](https://pmc.ncbi.nlm.nih.gov/articles/PMC11991382/)) [T].
+- **Coarse eyes suffice if they see FAR.** Best at 100–1,000 pixels, distant things help more than near ones ([PMC4722065](https://pmc.ncbi.nlm.nih.gov/articles/PMC4722065)) [T].
+- **Walls that look alike confuse.** PPO + GRU, 12 rays, 3M steps: distinct walls → straight to a fixed hidden goal; look-alike walls → tries corners ([2306.01066](https://arxiv.org/abs/2306.01066)) [T].
+- Biology: rats without a working inner ear home in light, not in the dark ([PMC6757817](https://pmc.ncbi.nlm.nih.gov/articles/PMC6757817)) [A]; one look at the room resets a hamster ([jeb.00906](https://doi.org/10.1242/jeb.00906)) [A].
+
+**Measured today [P]**
+- **The short-sight option blinds him to the ROOM, not only to food.** `sight_range` turns every ray past the limit into a miss, walls and furniture too (`fast_sim.py:165-167`). One `bins16` look in the V6 room, matched over all turns to 1,000 remembered looks, food left out, 4 seeds:
+
+| sight | sees nothing | found within 1 m | median error |
+|---|---|---|---|
+| 1.5 m (V6s, V7) | 57 % | 6 % (chance ≈ 1 %) | 8.6 m |
+| 2.5 m (V6) | 26 % | 13 % | 8.1 m |
+| 8 m (his normal eye) | 0 | **77 %** (four walls told apart 89 %) | **0.52 m** (0.48) |
+
+  Along his own path (2 seeds, second script): 17–21 % at 1.5 m, 58–76 % at 8 m.
+- **`Mg` lost him because it was read five times a second, not because an inner ear is too weak.** First life of seeds 4498 / 4499, metres lost at 50–100 s: no turn 19 / 26; `Mg` 18 / 15 (over several lives the frozen page has 6.3 / 3.9); 8 readings a look 3.9 / 0.7; **all 40 summed 0.8 / 0.8**, equal to perfect turns (0.8 / 0.7); summed with noise 1.3 / 1.2, with a steady 0.02 rad/s bias 2.6 / 5.4 and growing.
+
+**Candidates**
+1. **Short-sighted for food only; walls and furniture to 8 m.** Nothing new in his body. Rays must pass THROUGH far food and report what is behind, or the hole gives it away. Weakness: a new world, so the gate is read again (R wanders better too); needs many remembered looks (with 30, only 22 %).
+2. **An inner ear that reports the turn since the last look** (3 numbers) + gravity 3. Should reach `Mt` (3.70 meals per 1k against 1.85 without memory, 2-seed smoke). Weakness: drifts with bias; the network must still learn to add it up, which reward alone taught nobody cheaply.
+3. **Both**, as animals: the ear between looks, the room to correct it.
+- The learned place key (`experiments/place_key.py`; parked) is a from-scratch signal for 1: 93 % within 1 m in the 12 m room, no place label. No beacon at the food: that ends the need to remember.
+- END-FIT: a summed place handed in as a number would be an answer, not a sense.
+
+**Ours beside theirs**
+| Setting | Published | Ours | Cost |
+|---|---|---|---|
+| Turn sense | ≥ 50 Hz, or summed | none (`w0.py:303`); `Mg` 5 Hz snapshots (`stage2_venue_own.py:58`) | lost, against 0.8 m |
+| Landmarks | far, wide | cut at 1.5–2.5 m (`fast_sim.py:165`) | he cannot tell where he is |
+| Walls | distinct | one kind, `wall` (`fast_sim.py:223`) | 1 look in 10 is ≈ 10 m wrong |
+| Memory | gated by motion, or a table | GRU 128, 128-decision window (`s2_mem.py:42`) | shorter than one regrowth (≈ 250) |
+| Steps | 3M–2.5B | 0.3–1M | below any record |
+
+**Known-answer check.** The summed ear must equal `Mt` to 0.2 m (passed today, scratch script). The water maze now flying GIVES him his place, so a pass there says nothing about this.
+
+**What the record does NOT answer**
+- E1. The hand table, place fixed only by sight at 8 m with food at 1.5 m, and with the summed ear, each with its scrambled twin, beside R and told M. 6 arms × 5 seeds = 30 cells ≈ 1.4 h on the laptop, 0 GPU, after a small `jack_env` option. Predict: ear ≥ 1.5 × R; sight alone ≥ 1.5 × R on ≥ 3 of 5.
+- E2. Before any race seed: B-mem fed the TRUE vector to its last meal, against B-mem as he is, 300k. If the told one also fails, the learner is the limit, not the sense. Predict: told wins, plain ≈ no memory.
+- E3. Does a next-observation loss (§36) build a place sense at ≤ 1M? No published curve. Predict: little.
+
+**Not verified:** [A] and [E] rows; whether the summed ear turns into meals (only metres measured); the table assumes looks remembered from all over the floor. **Not found:** removal of heading alone; any learner that sums its own turns while tumbling; any from-scratch learner that returns to remembered places on raw senses within 1M steps.
