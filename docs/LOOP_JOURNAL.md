@@ -6637,3 +6637,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Drafted: what proving "he eats better for seeing" costs (8 pairs, ≈ 29 h awake). Five pairs would miss a halving 4 times in 10 at blind B's scatter. Papers found by search, not opened.
 - J65: s3201's carry checked (1,000,000 decisions, resets on schedule), 4 units running. Water maze: first kernel running.
 - Served: 4 (the control that can sink our own headline is in the air), 6 (hours that expire Saturday are used; a second free machine is trusted).
+
+## 2026-12-23 03:16Z · SYSTEM · No open order; one waiter for every laptop job, with its own two places
+- `scripts/laptop_wait.sh` replaces three hand-written waiters; two of them read as soon as the file appeared, which is wrong for a job that writes cells as it goes (V7 does). It reads once, after exit code 0; a failed job, a lost job, an older run's exit code or a second waiter each stop it by name.
+- Shown: 9 planted cases, a mutant red on two; one real 75-second laptop job launched, waited for and read once. It counts apart from the 6 Kaggle places (12 → 14 waiters at most on the box). `T0.33` and `T0.34` PASS again on the changed code.
+- Removed: `scripts/ladder_prompt_archive.md` (264 lines of old steering text; in git at `fbfc4600`).
+- Guards: decisions and champions rc 0; coverage rc 2, the same ten unowned FAILs as S45's INBOX line. Not done: the rest of the laptop as a launcher backend (receipts, harvest) still needs an order (S46).
+- Served: 4 (a half-written result cannot be read as a whole one), 5 (JACK slots stop writing and babysitting waiters).
