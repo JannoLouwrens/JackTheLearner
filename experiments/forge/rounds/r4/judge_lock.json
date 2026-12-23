@@ -1,0 +1,11 @@
+{
+ "locked_at": "fb12f9900133210f13863c022896df7dc1c6dbbe",
+ "files": {
+  "experiments/forge/__init__.py": "959ad4631105788b322f21b245780d2c5fb6c05df427d5ed2930e5d0ed2bb601",
+  "experiments/forge/metric.py": "097ef7ee95f4da950740104e2865f2331b9ced5f56459a93b2fc5f445939f208",
+  "experiments/forge/r3_read.py": "db86b42dd4b7c63ebb0b68a1ddfb9e7fdc48471aec4f835c659ed72ac9c141ce",
+  "experiments/forge/r4_power.py": "6c3375fa3d875a3c626012f3598491813247a3a07288a07add269f38277ca13b",
+  "experiments/forge/r4_read.py": "7a9f9ee5da88b92b2920a91cb758c3c73535c1ab152c7953c0a6d99762330448",
+  "experiments/forge/rounds/r4/spec.json": "28c582bae367aa5658dbd887534f8ddcbdf18d1593463c088fd13e2698c21848"
+ }
+}
