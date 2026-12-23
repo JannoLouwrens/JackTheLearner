@@ -544,7 +544,8 @@ class JackEnv(gym.Env):
                  hindsight: Optional[str] = None,
                  sight_range: Optional[float] = None,
                  arena_size: Optional[float] = None,
-                 anchor_food: bool = False):
+                 anchor_food: bool = False,
+                 food_sight_range: Optional[float] = None):
         # e0: birth AND respawn energy, exactly survival.run_survival's e0.
         if j0 is None or alpha is None:
             c = default_cal()
@@ -684,6 +685,18 @@ class JackEnv(gym.Env):
             if not 0.0 < float(sight_range) <= 8.0:
                 raise ValueError(f"sight_range must be in (0, 8] m, got {sight_range!r}")
         self.sight_range = None if sight_range is None else float(sight_range)
+        # J63 (PUBLISHED_PRIORS §37), default None = today, nothing patched: short sight for FLOOR
+        # FOOD only. A ray whose food is farther than this many metres passes through it and reports
+        # what is behind; walls, furniture and water keep today's 8 m, so he can still tell where he
+        # is. No other sense and no world draw changes. Proof: tests/test_food_sight.py.
+        if food_sight_range is not None:
+            if eye == "rays16" or paint != "kind":
+                raise ValueError("food_sight_range is built for the row eyes on paint='kind' only")
+            if sight_range is not None:
+                raise ValueError("give sight_range or food_sight_range, not both")
+            if not 0.0 < float(food_sight_range) <= 8.0:
+                raise ValueError(f"food_sight_range must be in (0, 8] m, got {food_sight_range!r}")
+        self.food_sight_range = None if food_sight_range is None else float(food_sight_range)
         # J63 V6 (PUBLISHED_PRIORS §36), default None = today's 6.0 (a room 12 m a side), same
         # call as before: half the room's side, in metres. Only the walls, the floor and the
         # noise panel (it hangs on a wall) move; the furniture keeps its places, and births and
@@ -797,6 +810,8 @@ class JackEnv(gym.Env):
             apply_row_vision(self.w, "row128")
             if self.sight_range is not None:
                 self.w._sight_range = self.sight_range
+            if self.food_sight_range is not None:
+                self.w._food_sight = self.food_sight_range
             if self.paint == "kind":
                 from experiments.fast_sim import apply_kind_paint
                 apply_kind_paint(self.w)

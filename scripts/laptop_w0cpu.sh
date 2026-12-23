@@ -10,6 +10,7 @@
 #                                             command again flies only the cells that are missing
 #   bash laptop_w0cpu.sh PIN planner WORKERS  L, the told forager who plans (stage2_venue_planner.md), into runs/J63/planner/, then one held P cell again
 #   bash laptop_w0cpu.sh PIN ahead1 WORKERS   the same forager looking ONE meal ahead, into runs/J63/ahead1/, then the same held P cell
+#   bash laptop_w0cpu.sh PIN foodsight        three held V6s gate cells flown again with short sight for FOOD ONLY: the same lives, or not
 # Versions are the box's jack-std: python 3.12, mujoco 3.17.0. torch only because survival.py imports it.
 set -eu
 PIN=${1:?full sha}; CMD=${2:?test, gate or repeat}; W=${3:-2}
@@ -27,8 +28,25 @@ cd $R; git fetch -q; git checkout -q --detach "$PIN"
 [ "$(git rev-parse HEAD)" = "$PIN" ] && [ -z "$(git status --porcelain)" ] || { echo "not clean at $PIN"; exit 2; }
 export JACK_NATIVE_DIR=$E/native PATH=$E/bin:$PATH OMP_NUM_THREADS=1 PYTHONPATH=$R
 if [ "$CMD" != gate ]; then python tests/test_venue_v6.py; fi
-if [ "$CMD" != gate ] && [ "$CMD" != sitter ] && [ "$CMD" != v7 ] && [ "$CMD" != planner ] && [ "$CMD" != ahead1 ]; then python tests/test_venue_own.py; fi   # the sitter uses none of it
+if [ "$CMD" != gate ] && [ "$CMD" != sitter ] && [ "$CMD" != v7 ] && [ "$CMD" != planner ] && [ "$CMD" != ahead1 ] && [ "$CMD" != foodsight ]; then python tests/test_venue_own.py; fi   # the sitter uses none of it
 [ "$CMD" != test ] || exit 0
+if [ "$CMD" = foodsight ]; then
+  S=$HOME/jack/runs/J63/foodsight; mkdir -p $S; echo "$PIN" > $S/PIN
+  cat > $S/ABOUT.json <<'J'
+{"title":"Seeing food only when near, but the walls from afar.",
+"why":"In the test room Jack could see nothing beyond a step and a half, so he could not know where he was. Now only food is hidden when far. We check that this leaves the earlier results standing.",
+"how":"No learning here. Three hand-written food seekers walk a layout they walked before.",
+"pass":"They must live exactly the same lives as before, meal for meal.",
+"next":"If so, earlier results count for the new room and Jack's own brains can be tried in it."}
+J
+  for f in R M M-x; do python -c "
+import json,sys; from experiments import stage2_venue as v, stage2_venue_v6 as v6
+f=sys.argv[1]; g=json.load(open('$OUT/stage2_venue_v6.json'))['cells']['V6s|%s|4501'%f]
+kw=dict(v6.V6, food_sight_range=1.5); kw.pop('sight_range')
+with v6.world('V6s', kw): r=v.run_cell('V6s', f, 4501, v.N_DEC)
+json.dump({'forager':f,'same_lives':r['lives']==g['lives'],'lives':len(g['lives']),'decisions':r['decisions'],'meals':r['all_per_1k'],'held':g['all_per_1k']}, open('$S/%s.json'%f,'w'))" $f & done; wait
+  cat $S/R.json $S/M.json $S/M-x.json > $S/all.txt; [ "$(grep -o '"decisions": 40000' $S/all.txt | wc -l)" = 3 ]; cat $S/all.txt; exit 0
+fi
 if [ "$CMD" = v7 ]; then
   python tests/test_venue_sitter.py; python tests/test_venue_v7.py; S=$HOME/jack/runs/J63/v7_gate; mkdir -p $S
   [ ! -e $S/PIN ] || [ "$(cat $S/PIN)" = "$PIN" ] || { echo "begun at another pin: $(cat $S/PIN)"; exit 2; }

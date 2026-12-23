@@ -105,3 +105,14 @@ second, 1,071 MiB.
   nothing about his world, where a frozen page still names its venue. A miss → not used for B; the versions are the first suspect, and
   the same packages on Kaggle separate them from the machine. No second seed set.
 - How: `scripts/laptop_brain_b.sh PIN check`, then `PIN row1b`; three at a time in Jack's 1.9 GB.
+
+## RESULT: brain B's known answer, read 2026-12-23 (JACK; each file read once by its waiter, 04:10Z and 04:13Z)
+**REPRODUCES, both.** Mean of 15 seeds, band [-314.7, -282.1]: the library -309.3 (sd 13.7), ours -301.3 (sd 25.1); the never-learns control -1227.7,
+outside the band as it must be. On Kaggle: -309.3 / -302.0 / -1227.7. The library's and the control's scores equal Kaggle's seed for seed to the
+printed decimal; ours differ seed by seed and agree in the mean. By the rule above, brain B's results from this laptop may count, on the CPU and these
+packages. It says nothing about his world. ≈ 207 s a cell, three at a time. Records: `/data/jack-logs/brain_b/laptop_row1b/`.
+- **Speed in his world** (B on eye H, 20,000 decisions, alone on the machine): 105.6 decisions a second, about 3.2 cores busy, 0.94 GB. A Kaggle CPU
+  seat gave 31.2 with three cells side by side. The job was frozen 12.4 s for tradelab, so by this page's own rule this is an
+  estimate, not a timing. At that speed 300,000 decisions take ≈ 0.8 h and 1,000,000 ≈ 2.6 h, awake.
+- **Not shown:** the speed with several cells side by side, and the memory of a long life. A 1M-decision cell's saved state was 2.4 GB on eye H and 9.6 GB blind
+  (J65), and Jack's share of memory here is about 1.9 GB, so a 1M cell may not fit; a 300,000 one has not been tried.

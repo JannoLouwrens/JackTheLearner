@@ -147,6 +147,33 @@ def apply_lazy_contact_audio(w) -> None:
 # per panel ray, in ray order). With n_az = 128, rays 8j are today's ray j's
 # direction, so on the same body state they read the same numbers.
 ROW_EYES = {"row128": 128}
+FOOD_UNSEEN_GROUP = 3        # a geom group his rays never hit (his own body's; w0._RAY_GROUPS)
+
+
+def _past_far_food(self, pos, d, miss):
+    """Rays whose nearest hit is FLOOR FOOD farther than `_food_sight` report what stands behind it, so
+    far food leaves no hole that would give it away. Whatever is behind is farther still, so any other
+    food there is out of sight too: one more look at a world without floor food answers every such ray.
+    `_row_dist`/`_row_gid` are corrected in place (they are what he saw). No world draw."""
+    from experiments import w0 as W
+    dist, gid = self._row_dist, self._row_gid
+    food = self._kind_of == KINDS.index("food")
+    far = np.flatnonzero((gid >= 0) & food[np.maximum(gid, 0)] & (dist > self._food_sight))
+    if not len(far):
+        return d, miss
+    dist1, gid1 = np.zeros_like(dist), np.zeros_like(gid)
+    group = self.model.geom_group
+    held = group[food].copy()
+    group[food] = FOOD_UNSEEN_GROUP
+    try:
+        _multi_ray(self.model, self.data, pos, self._row_vec, W._RAY_GROUPS, gid1, dist1, len(dist))
+    finally:
+        group[food] = held
+    dist[far], gid[far] = dist1[far], gid1[far]
+    d, miss = d.copy(), miss.copy()
+    miss[far] = (dist[far] < 0) | (dist[far] > W.RAY_MAX_RANGE) | (gid[far] < 0)
+    d[far] = np.where(miss[far], 1.0, dist[far] / W.RAY_MAX_RANGE)
+    return d, miss
 
 
 def _row_vision(self) -> np.ndarray:
@@ -176,6 +203,8 @@ def _row_vision(self) -> np.ndarray:
             u = float(self._rng.uniform())
             if not miss[k]:
                 t[k] = 0.5 + amp * (u - 0.5)
+    if self.__dict__.get("_food_sight") is not None:    # J63: JackEnv(food_sight_range=...)
+        d, miss = _past_far_food(self, pos, d, miss)
     if self.__dict__.get("_namebits") is not None:
         # J53 (eye fix): [distance, NAMEBITS 0/1 hashed-name bits] per ray, all
         # zero on a miss. Panel draws above are still taken (and thrown away).
