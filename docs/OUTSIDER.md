@@ -1,95 +1,54 @@
-# OUTSIDER — 2026-12-16 (cold read)
+# THE OUTSIDER: a cold read, 2026-12-23
 
-## 1. The one thing most likely wrong
+Nothing was flown. "Mine" = my arithmetic today on life records already on disk, chosen after seeing them: grounds for a test, not a verdict.
 
-**The assumption is that his learner will find out *what food looks like* from the value
-error alone, and that the fix is a better eye.** Each time he has eaten from sight, something
-outside the learner had already linked how things look to food:
-- the labelled eye: the world hands him each object's kind;
-- the mouth-named eye H: a hand-written count table, P(meal|code)/P(code)
-  (`mouth_eye.py:1-12`), in front of SAC;
-- the taxis reflex: 55–78 meals against random's 4–14.
+## 1. The one thing most likely wrong: you reward and judge gluttony, not living
 
-Without such a link he does worse than blind: unlabelled eyes give 10–48 % of blind
-(PROGRESS). In the forager race, all learners ate about half of random's floor meals over 60
-lives, 13–17 against 22–27 (`FORAGER_RACE.md`).
+**The pay ignores hunger.** `jack_env.py:1357` adds a flat +100 for every meal, on an empty or a full stomach. `drives.py:387` clips energy at 1, so a meal eaten full does nothing for him and still pays 100. The hunger part of the same meal (0.31 of a bar) is worth 0 when full, 21 at half, 40 at one fifth. Both brains train on this reward (`pilot_b.py:145`, `brain_a/in_world.py:18`).
 
-The eye gives him little to grip. A ray's "material" is one number hashed from the geom
-index, `(gid*0.37 % 0.8)+0.1` (`w0.py:225`), so foods share no visual feature. The flat MLP
-shares no weights across 128 rays, so it must learn a narrow "≈0.47 = food" bump on each ray
-separately. The only signal is a TD error from a meal about every 500 decisions.
+**The score ignores it too.** Resting costs one bar per 600 s, so he needs about 1.1 meals per 1,000 decisions. Late halves of the 1M runs (mine):
 
-Your priors put raw-sight learning near 5e7 decisions; you run 3e5 (ROADMAP M3). At 28/s,
-5e7 is about 500 Kaggle CPU-hours per seed. So the eye races (E2, e2b, e2c, the
-learned-filter rival) mostly measure which hand-made front end does the linking — no brain
-can be picked from them. H proves the link can be learned from his own meals. **What learns
-it belongs inside him, as a trained head,** not as a count table on his eye.
+| runs | food eaten / food burned | starvations per 100k decisions |
+|---|---|---|
+| B, labelled eye (21 seeds) | 3.7 × | 2.4 |
+| B, eye H (5) | 2.8 × | 6.0 |
+| blind twins of H (5) | 1.3 × | 11.6 |
+| forge P6 / K1 (10 each) | 4.2 × / 3.6 × | 1.9 / 2.3 |
+
+B takes in 3.7 times what he burns, wastes most of it, and still starves in 20 % of his late lives. "Meals" cannot see that. Two readings change:
+- **Eye H "eats" on 4 of 5 seeds** by twice the blind twin's meals. It *halves starvation* on only 2 of 5 (3203, 3204).
+- **V7 failed on headroom, in meals.** There the plain forager eats 2.3 per 1k, already twice his need. Starvations in 400,000 decisions: plain 11, scrambled memory 9, stays put 5, **true memory 0, told 0**. Memory looks like what keeps him alive there. The gate never asked. Its miss stands; its ruler is wrong.
+
+**Plan against record.** `PLAN.md:30` lists "Pay him when he eats" as known. `PUBLISHED_PRIORS.md` §13 says the worlds with needs that taught agents paid the *change in need*, and that EVAAA's +100 branch is off by default. If I am right, the brain race, the forge and the eye trials all pick the best glutton, and hunger, his first need, may not be used at all.
 
 ## 2. Is the first job the right job?
 
-Partly. E3 (labels to the critic only, Pinto/Baisero) is sound, and its twin is good. But it
-still asks "how do we get kind information to him". A strong group would spend this week on:
-- **(a)** a self-supervised "will I eat soon" head inside B (E-a);
-- **(b)** a world fast enough to reach the published budgets (E-c).
+Half. Asking whether a room can reward memory before racing brains is what a strong group would do. Asking it in meals is not. I would stop looking for rooms, fix the pay and the score, then re-ask in V7.
 
-Brain A on H is the right instinct, because Dreamer's reward head is itself a meal predictor.
-But behind H, A is handed what that head should have to earn.
+`LF.04b` (does living lengthen life?) is the right question and deserves the first seat. But lives are cut at 9,000 decisions (`pilot_b.py:146`), and 79 % of B's late lives reach the cut (mine): its ruler is nearly full. Print starvations per 100k beside it.
 
-## 3. Three experiments
+## 3. Three experiments next (28 decisions/s; 1M = 10 h)
 
-**E-a: a meal-prediction head in B (UNREAL-style).**
-- *Setup:* a head on the critic's input predicts "a meal within 25 decisions". Batches are
-  half windows before a meal, half other windows. Input is the raw row128 eye only.
-- *Arms:* B+aux, plain B, and a yoked twin whose targets come from random decisions
-  (`YokedMouthEye` logic; it must fail).
-- *Cost:* 3 arms × 3 seeds × 300k = 2.7M decisions, about 27 CPU-h (9 kernels of ~3 h).
-- *Prediction:* B+aux eats late on ≥2/3 seeds, within 2× of H; twin and plain B stay below
-  blind.
-- *If it holds:* H moves inside him, and A vs B is raced on a raw eye.
-- *If it fails:* the link is out of reach at 3e5, and E-c decides.
+**E1. Does he use his hunger?** Take 3 saved, trained B brains. Play each frozen with the energy inputs (energy, drive, energy change) true, held at "full", held at "nearly empty". 3 × 3 × 40k = 360k decisions, **3.6 h**.
+*Predict:* meals per 1k move by less than 15 %.
+*If so:* hunger is not load-bearing; no claim about needs may rest on this brain. *If meals drop when he feels full:* section 1 is weaker than I think; keep the pay, change only the score.
 
-**E-b: the shared-weight conv eye, without the roll.**
-- *Why:* the conv eye was read NOT SHOWN on one seed at 100k (`conv_eye.py:50-53`), with a
-  roll that turns the view but not the action. You diagnosed this yourselves; it was never
-  re-run.
-- *Setup:* conv1d with no roll (or the drive rotated with the view) against flat. Same raw eye.
-- *Cost:* 2 × 3 × 300k = 1.8M decisions, about 18 CPU-h.
-- *Prediction:* conv wins ≥2/3 seeds, since one detector shared by 128 rays is 128× less to
-  learn.
-- *If it holds:* "wide eyes hurt" becomes "unshared wide eyes hurt", and the learned-filter
-  rival is the wrong rival.
+**E2. Pay for food his body absorbed.** Replace the flat 100 by 100 × (energy really gained / 0.31). A full stomach then earns 0, a hungry meal the same as today. B+K1, 1M, seeds 1461–1465, against the flat-pay runs already on file. 5M decisions, **50 h** (about 10 h on five kernels). Judge: starvations per 100k late, then waste.
+*Predict:* meals fall by a third or more; starvations fall on at least 4 of 5.
+*If so:* this becomes the reward for both brains before any race. *If he learns to eat later or not at all:* flat pay is a useful first lesson; try fading it out. *If starvations do not move:* the limit is finding food or the 40 s horizon (`pilot_b.py:148`), which cannot see a death 600 s away; test discount 0.999 next.
 
-**E-c: a known-answer JAX port of the forage task.**
-- *Setup:* a JAX copy of the forage task (point-mass rover, row128 eye, `drives.py` energy,
-  floor food, no arms or audio), with PureJaxRL PPO on 1–4k copies on the free T4.
-- *Known answer first:* on seeds 241–250 the port's `HandForager2` must eat within ±15 % of
-  what it eats in W0.
-- *Cost:* about 2 days of building, 0 W0 decisions, 1–2 T4-h.
-- *Prediction:* ≥1e5 decisions/s, so 5e7 in under 10 minutes; PPO on the raw eye eats by
-  1e7–5e7.
-- *If it does:* the unlabelled-eye failures were a budget artefact. MuJoCo becomes the
-  transfer target, not where brain and curriculum questions are first asked.
-- *If it does not:* `w0.py:225` is the defect, and materials need real visual features.
-- *END-FIT:* untouched; the same weights keep learning on a person's machine.
+**E3. V7 again, judged by staying alive.** L7's arms B and BT (told the way to food), with E2's pay if it won, 5 new seeds, 300k. 3M decisions, **30 h**. Judge: starvations summed over the late halves. Bar written first; add the scrambled-arrow arm (+15 h) before claiming anything.
+*Predict:* BT starves at most half as often as B.
+*If so:* the room can test memory; memory learners may fly. *If not:* he cannot use a place even when handed one, and no memory learner or brain A should fly there. Free today: print starvations beside L7's own read.
 
-## 4. What the field already knows that this code ignores
+## 4. What the field knows that this code ignores
 
-- **UNREAL** (Jaderberg 2016, arXiv 1611.05397): reward prediction from a balanced replay;
-  about 10× faster on 3D Labyrinth. It is `MouthEye`, learned and inside him.
-- **Horde / general value functions** (Sutton 2011): many small learned predictions ("will I
-  eat / be hurt / get warm this way"), one per need, from scratch.
-- **Craftax** (Matthews, ICML 2024, arXiv 2402.16801): 1e9 PPO steps in under an hour on one
-  GPU; PureJaxRL and MJX do the same for control. The record's results come from 1e7–1e9
-  steps, not from smarter learners at 1e6.
-- **Retina equivariance:** DrQ's shift works because it leaves the best action unchanged
-  (Kostrikov 2020). For a ring of rays, use a circular conv, or rotate the action with the
-  view.
-- **Biology:** conditioned taste aversion (Garcia & Koelling 1966) gives a cue its meaning
-  through an association learned inside the animal, not through a labelled front end.
+- **Drive reduction as the reward** (Keramati & Gutkin, eLife 2014): food is worth what it does for the body *now*. Your code has this term, then drowns it with the bonus.
+- **Shaping that cannot change the goal** (Ng, Harada & Russell 1999): only bonuses built as a difference of potentials are safe. A flat pay per meal is not one. If it is needed to get started, fade it out.
+- **Too much can hurt.** Your own §3 and §13 cite Yoshida's two-resource ant, where being overfull also ends a life (`jack_env.py:151`). Here gorging is free.
+- **Place is not learned from reward cheaply.** Datta 2020 (your §37): 10 % success untold, 95 % told. He has no sense of turning (`w0.py:303`). An inner ear that reports the whole turn since the last look is a human sense he is owed; build it before racing memory.
 
 ## 5. What they are doing right
 
-Rules are frozen first, with must-fail twins (yoked mouth, deranged labels), and B had to
-reproduce published SAC numbers before it was trusted. That is stricter than most RL papers.
-Nulls are reported plainly ("learners eat less than random"), which is why this finding
-could be read off your own files.
+Blind, never-trained and scrambled twins, rules frozen before seeds, and public withdrawals of their own claims: better discipline than most published work.
+The life records are complete enough that an outsider could re-ask the question in minutes.

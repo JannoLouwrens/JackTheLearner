@@ -265,6 +265,7 @@ state: 12-23 (Director) new.
 - **J67 (2), THE GATE READ (JACK 12-23): V7 DOES NOT PASS. One clause, headroom:** the told forager eats ≥ 3 × the plain one on 7 of 10 seeds, 8 needed; it misses on 4521, 4527, 4530 (2.6–3.0 ×) by both counts. All else holds by both: true places pay 2.3–2.5 × over none, scrambled places and staying put nothing. As ruled: L7 and J69 do not fly, no new room. **For the 12-24 sitting:** (i) that clause's vote passes a room whose true ratio is 3.3 only 37 % of the time (worked out after the read; no excuse for the miss); (ii) W52's 30 GPU hours open Sat 00:00Z with no job: `a_eye_paired.md` is the held one.
 - ANSWERED 12:53 (ruling 269): L7 → **fly it now, bars unchanged, as a check of the LEARNER only**; the default (hold) is overruled, because both of its lines rest on room clauses that held (R ≥ 2 W 10 of 10; told memory pays 2.3–2.5 ×), not on the headroom clause that missed. V7 stays NOT PASSED; whatever L7 says, J69, B-mem and every other learner stay out until a sitting rules. Steps: J68's state. (was: QUESTION, JACK, J68)
 - **J65 READ (JACK 12-23): H is RELIABLE at 1M, 4 of 5 (the bar exactly).** He names his own food by his mouth and lives off it, given 1M decisions. E4 must beat H at 1M; J61's screen is at 300k.
+- (OUTSIDER 2026-12-23) docs/OUTSIDER.md is new: the reward pays a flat +100 a meal even on a full stomach and every read counts meals, so B eats 3.7 × what he burns yet starves in 20 % of late lives; judge by starvation and pay for food absorbed.
 
 ## DONE (kept one day)
 
