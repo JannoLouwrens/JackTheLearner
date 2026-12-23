@@ -234,13 +234,7 @@ CHAMPIONS l. 121 (ruling 194) until a sitting registers its row.
 
 ## SYSTEM — work on the machine (max 3 open)
 
-*Order of work: S47 → S46 → S48.*
-
-### S47 — Waiting scripts must not leave free machines empty (OVERSIGHT 12-23 F4; ruling 266)
-**Do.** `DETACHED_MAX_POLLERS` 6 → 12 for kind `cpu` only (`experiments/cpu_budget.py:422`); refuse a launch when `MemAvailable` < 3 GB (a chain's two processes hold ≈ 100 MB). Busy cap, day ceiling, gpu and laptop caps unmoved. Planted test: 7th cpu waiter admitted, 13th refused, low memory refused. Re-buy `T0.33` / `T0.34`.
-serves: philosophy 6, free compute not idle; J61's six units need it today.
-**done when:** pushed and both certificates PASS.
-state: 12-23 (Director) new.
+*Order of work: S46 → S48.*
 
 ### S46 — The laptop as a backend of the launcher (owner 12-22, standing)
 **Do.** One command that, from a pushed pin, starts a laptop job, writes its receipt (job, pin, venue, start, rc, hours awake) where Kaggle's go, arms `laptop_wait.sh`, and brings the run home; job folders `~/jack/runs/ORDER/RUN/`. An unreachable laptop is a named refusal, a pause is not a hang. Replace the three `laptop_*.sh` entry patterns only where that makes the code smaller.
@@ -259,10 +253,12 @@ state: 12-23 (Director) new.
 - J67 / laptop (JACK 12-23): **brain A's speed there was overstated**: 36–41 decisions a second in his world, not 45.8–49.2. The laptop's wall clock leaps 5 s ahead and back every 5.5 s and our freeze counter booked the leaps as freezes; mended. `a_eye_paired.md` is repriced to ≈ 34 h; brain B's 105.6 stands as a timing. A's reproduced score is untouched.
 - **J67 (1) READ (JACK 12-23): line 3.** Adding up what he feels brings him back only if every turn is reported whole and without error (2.1 × R; told 2.5 ×). A balance sense read five times a second gives nothing (1.0 ×, 0 of 5); today's senses halve his meals (0.6 ×). Branch taken: Ml (place by the walls), no body sense. The gate and L7 follow unattended.
 - J68 / J65 (JACK 12-23), to know for ruling 262: by arithmetic a pair of B lives (eye H + blind) needs ≈ 5.1 GB at 300k as the code stood and ≈ 2.0 GB with the lean memory; at 1M ≈ 3.2 GB, so it should fit only after the restart that gives Jack ≈ 4 GB. Not flown at either length.
+- S48 (SYSTEM 12-23), to know: `coverage` already prints FAIL-UNOWNED 0, only because old review-queue rows count as owners; none of the ten carries a `FAIL-DISPOSED` mark. Judge S48 (1) by the six marks, not by that count.
 (emptied 2026-12-23 06:41 — J63's lines and RESEARCH §36–37 → J67, J68, rulings 259–260; laptop A / B → 262; E4 → J61, 261; LF.04b → J66, 263; forge r4 → J64, 264; LAB → Next-up 1, 265; S45 → S48, poller cap → S47, launcher → S46, 266; "memory costs 23 %" → 267; SCOUT N1 → J68's arms; answers 253–258 checked and kept.)
 
 ## DONE (kept one day)
 
+- **S47** (12-23 09:11, `5bb024d5`): 12 cpu waiters, none under 3 GB free; the gate now runs from MAIN, because J61's six units launch from a worktree pinned at the old cap of 6. `T0.33`, `T0.34` PASS.
 - **J62** (12-23 05:54): blind A on H read ONCE — NOT SETTLED (0.216; seeing 0.39–0.56). A eats on H at 300k; "through H" is not claimed. J62 closed → J69.
 - **J61 (a)** (12-22 15:20): the sparse layer REPRODUCES → J61.
 - **J63** (12-22/23): V4–V6 gates passed no world; staying put does not pay; planning LITTLE → J67.

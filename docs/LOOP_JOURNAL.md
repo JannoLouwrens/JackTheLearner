@@ -6676,3 +6676,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - J61 (b): frozen as a screen that seats nobody; one script waits for a seat, times, prices, queues, reads.
 - Not done: Ml, J69's page. No learner number exists from any of this yet.
 - Served: 3 and 4 (show the task can be learned before racing brains in it), 5 (a world he can find his way in), 6 (free machines booked through the thin days).
+
+## 2026-12-23 09:20Z · SYSTEM · S47: twelve places for waiting CPU scripts, and the new number reaches old pins
+- `cpu` waiters 6 → 12 (gpu 6, laptop 2 unmoved); any detached launch is refused under 3 GB free memory, or if memory cannot be read.
+- Found on the way: a launch from a pinned worktree asked THAT worktree's gate, so J61's six units (pin `06e191f4`) would still have met the old 6. `launch_detached.sh` now asks MAIN's gate; planted test: a worktree whose own gate refuses everything still launches.
+- `T0.33`, `T0.34` PASS at `5bb024d5`; three mutants (cpu 6, gpu 12, no memory check) each red. Removed `scripts/life_video.py` (212 lines, no caller; the live window replaced it).
+- Guards: decisions and champions rc 0, coverage rc 2 (not chased). Not done: S46, S48. Served: 6 (free machines not left empty by our own cap).
