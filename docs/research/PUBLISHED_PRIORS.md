@@ -805,7 +805,7 @@ Long form: `/data/jack-research/research_notes/senses_together/` (parts A, B, C)
 
 **Not verified.** Yoshida 2024 full text; EVAAA's steps and effect sizes (figures); Dulberg, the robot ant (summariser); MIMo, M3L, CoRAL scores (curves); MuMMI's and sensor dropout's step counts; Seymour 2019, Safety Gym, Crafter health: not read.
 
-## 19. A learner that ends below its untrained twin: entropy against reward size, the survival traps, and what published foragers were set to (2026-11-19; serves J11 (6), J15 (4) E2c, M3)
+## 19. A learner that ends below its untrained twin: entropy against reward size, the survival traps, and what published foragers were set to (2026-11-19; reward half re-checked 12-23 in §38; serves J11 (6), J15 (4) E2c, M3)
 
 **Question.** In J11's partial (20/40) every learning arm of brain B eats LESS than its learning-rate-0 twin (late meals/life 0.08–0.16 vs 0.82). B is SAC with a FIXED entropy coefficient 0.1 on 8 action dims, rewards un-normalised (`pilot_b.py:294-299`). What causes this on record, and what were published foragers set to? Picked because J11's prior ("arm K eats inside 300k") is contradicted and E2c runs the same setting. Long form: `/data/jack-research/research_notes/sec19/`.
 
@@ -1621,6 +1621,55 @@ Long form: `/data/jack-research/sec37_place/{A,B,C,main}/notes.md`. [T] text or 
 
 **Not verified:** [A] and [E] rows; whether the summed ear turns into meals (only metres measured); the table assumes looks remembered from all over the floor. **Not found:** removal of heading alone; any learner that sums its own turns while tumbling; any from-scratch learner that returns to remembered places on raw senses within 1M steps.
 
-## 38. What he should be paid for, and what to score him by: a flat pay per meal, the change in need, or food really absorbed (2026-12-23; serves M3, the reward half of §19 (34 days old), OUTSIDER 12-23 E1–E3, `prereg/ledger_eye.md` "What stops it"; plan parts "Learning to eat" + "His world")
+## 38. What he should be paid for, and what to score him by: a flat pay per meal, the change in need, or food really absorbed (2026-12-23; serves M3, the reward half of §19 (34 days old), OUTSIDER 12-23 E1–E3, `prereg/ledger_eye.md` "What stops it")
 
-*Being written, 2026-12-23 16:10 UTC slot. Notes: `/data/jack-research/sec38_pay/`.*
+Long form: `/data/jack-research/sec38_pay/` — `A/` pay forms, `B/` shaping, fading, horizon, `C/` biology, scoring, late harm; `ours/` = our arithmetic and life-file counts, made after seeing them.
+
+**Question.** He is paid 100·(drive before − after) + 100 a meal, even when full. Drop the flat 100? For what? Will he then starve less?
+
+**Already known**
+- **One head-to-head exists.** Yoshida 2024 (Neural Netw. 177:106379; [code + stored plots](https://github.com/ugo-nama-kun/homeostatic_agents_pfrl), body paywalled), MuJoCo ant, two foods, PPO, γ 0.99, 150M steps, 5 seeds, life in steps (±2k, off plots): change in drive ~50k by 27M; drive level ~50k by 69M; death only ~7.5k, flat; **+1 a food peaks ~12k at 12M, then < 1k** (over-eating kills there; ours is clipped, so waste) (inf). Reward scales differed; at 3M all were alike.
+- **Our reward is the published model of bingeing.** Keramati & Gutkin 2014 ([eLife 04811](https://doi.org/10.7554/eLife.04811) Eq. 11): drive reduction + constant T a meal lifts the settling point by T/2K; ours: from 1 to 2.6, above the clip, so eating never stops paying (inf).
+- **Only γΦ(s′) − Φ(s) is safe shaping** ([Ng 1999](https://people.eecs.berkeley.edu/~russell/papers/icml99-shaping.pdf)); a flat event pay is not.
+- **Sensing his own fullness is not enough:** Sokoloski 2024 ([2402.05266](https://arxiv.org/abs/2402.05266), PPO, 8×10⁹ frames, paid the satiety level) still wastes 12–27 % of food.
+- **Longer horizon:** SAC γ 0.99 → 0.999, 3M, 10 runs ([2501.06937](https://arxiv.org/abs/2501.06937) T4, T15): Humanoid −68 %, Walker2d −16 %, Swimmer +685 %; with reward centering −9 / +5 / +63 %.
+- **Switching pay mid-run** ([2410.16790](https://arxiv.org/abs/2410.16790), SAC 2×256, 2M, 4 seeds): finger-spin −118 → 545, finger-turn-easy 384 → 28; resetting the nets at the switch hurt. Nobody found removes a term. Relabelling the replay's old rewards helps ([2106.05091](https://arxiv.org/abs/2106.05091)).
+- **Biology pays in three parts:** the mouth at once, even unabsorbed (sham-fed rats: dopamine 121–146 %, Hajnal 2004, abstract); scaled by need (Aitken 2016: need × cue p = 0.04, need alone p = 0.11); the gut later (Grove 2022, minutes 10–60).
+- **Late harm:** Köster 2022 ([PMC8784148](https://pmc.ncbi.nlm.nih.gov/articles/PMC8784148), LSTM actor-critic, ~10⁹ steps): a berry that harms from 100 steps on is **never avoided**; a penalty soon after eating teaches it. Mice bind a novel flavour to sickness 30 min later in ONE trial (Zimmerman 2025).
+
+**Ours, counted today** (late halves, 1M)
+
+| arm | eaten / burned | starvations per 100k | starved lives with no meal at all |
+|---|---|---|---|
+| B+K1, bins16 (10) | 3.55 | 2.27 | 27 of 114 |
+| B on H (5) | 2.75 | 6.09 | 51 of 153 |
+| blind (5) | 1.31 | 11.68 | 18 of 294 |
+
+If B+K1's meals fell at random at his own mean rate he would starve **0.0** per 100k (simulated). His starvations are long dry spells, not thin eating.
+
+**Candidates**
+1. **Absorbed pay** (E2): 100 × absorbed / 0.31. Published nowhere we found. **Same as today for every meal eaten at energy ≤ 0.69** (152 at 0, 110 at 0.69), 0 when full. He is born at 0.83–1 (`random_needs`), so a newborn's first meals pay 0–55, a risk to early learning: start some lives hungry. It cuts waste; **nothing in it targets dry spells.** It also cuts the worth of living on from ~82 to ~22, so death costs less. Where moving costs energy, it pays for burning.
+2. **Drive change only:** the record's winner; exists (`eat_pay=0`). But 52 at empty, 9.6 at 0.69: 3–11× weaker; expect slow learning at ≤ 1M (inf).
+3. **Flat, then faded:** insurance if 1 fails to start. Store energy absorbed, recompute pay at sampling, no reset inside the fade.
+4. Not alone: γ 0.999.
+
+**Ours beside theirs**
+
+| setting | published | ours (file:line) | cost |
+|---|---|---|---|
+| food pay | drive change | + flat 100 (`jack_env.py:1357`) | DIFFERS: gorging pays |
+| fullness | over-eating can kill (Yoshida) | clipped at 1 (`drives.py:387`) | DIFFERS: waste is free |
+| drive shape | each need squared, summed (Yoshida's code) | quartics summed, then rooted (`drives.py:118`) | same for hunger alone; losing 0.2 of health costs 4.1 fed, 0.2 hungry |
+| starving to death | — | 0 at that step (`survival.py:70`) | only the lost future counts |
+| γ | 0.99, meals close | 0.995; one meal lasts 930 decisions = weight 0.009 | cannot plan the next meal |
+
+**Known-answer check.** None published for a pay change under SAC. Cheapest: Keramati's tabular eater (T = 0 settles at the set point, T > 0 above it), seconds on a CPU.
+
+**What the record does NOT answer**
+- **First, nearly free: why does he starve?** Play 3 saved brains, log energy at each meal and the last 3,000 decisions of each starved life; with E1, ≈ 4 h. Predict (inf): > 80 % of meals above 0.69; starved lives are stuck or searching, not refusing food.
+- **E2, B+K1, 1M, seeds 1461–1470** beside the ten flat runs on file, same venue; ≈ 100 h (50 h for five). Predict: waste falls by half or more; **starvations fall by < 30 %**, against the OUTSIDER's "4 of 5".
+- **Its bar.** "Fewer starvations on ≥ 4 of 5" passes a no-effect arm **14–16 %** of the time and catches a true halving 66–93 %. Ten seeds, total ≤ 0.67 ×: 1.5 % and 93 % (our spread).
+- **Score:** deaths per 100k by cause, beside meals. Mean capped life moves only 6 % when starvation halves.
+- **Poison:** absorbed pay does not cure it. A fed-by-poison meal is worth ≤ 0 only if health is priced ≈ 500 a bar at the meal, ≈ 1,350 if it lands 200 decisions later. Charging at the meal keeps the best policy only if discounted and the later charge is removed (RUDDER, [1806.07857](https://arxiv.org/abs/1806.07857)), but then the simulator, not he, found the poison.
+
+**Not verified.** Yoshida's text; Hajnal (abstract); Rolls 1981; Neural MMO; EVAAA's main text says drive change, its App. D a level penalty (§13 and §20 each quote one). "Nobody tested absorbed pay" = not found in ~20 min.
