@@ -36,7 +36,7 @@ if [ "$CMD" = timing ] || [ "$CMD" = fit ] || [ "$CMD" = lean ]; then
     exec $E/bin/python -m experiments.b_side_by_side "$F" "$OUT/fit.json"
   fi
   if [ "$CMD" = lean ]; then
-    L=$HOME/jack/tmp/brain_b_lean; rm -rf "$L"; mkdir -p "$L"
+    L=$OUT/lean; rm -rf "$L"; mkdir -p "$L"
     exec $E/bin/python -m experiments.tests.test_lean_replay life "$L"
   fi
   T=$HOME/jack/tmp/brain_b_timing; rm -rf "$T"; mkdir -p "$T" $OUT

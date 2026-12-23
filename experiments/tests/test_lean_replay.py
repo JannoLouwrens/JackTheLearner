@@ -100,7 +100,7 @@ def one_life(arm, out):
                    "life": {k: v for k, v in rec.items() if k not in clocks}}, f, sort_keys=True, default=str)
 
 
-def life(out_dir, workers=3):
+def life(out_dir, workers=2):
     """Eye H and its blind twin, each with SB3's memory and with the lean one: the whole records must be equal
     (every life, meal count and the losses traced every 5,000 decisions). Meals are compared, never printed."""
     os.makedirs(out_dir, exist_ok=True)
@@ -114,13 +114,18 @@ def life(out_dir, workers=3):
                                              env=dict(os.environ, JACK_LEAN_REPLAY=j[1]))))
         j, p = live.pop(0)
         assert p.wait() == 0, j
+    summary = {}
     for arm in ("E2CM-Z", "E2CM-H"):
         a, b = (json.load(open(files[(arm, k)])) for k in ("0", "1"))
         assert (a["kind"], b["kind"]) == ("ReplayBuffer", "LeanReplay"), (a["kind"], b["kind"])
         assert a["life"]["decisions"] == 40_000 and len(a["life"]["lives"]) > 1 and len(a["life"]["trace"]) == 8
         print("LIFE", arm, "SAME" if a["life"] == b["life"] else "DIFFERENT", "lives", len(a["life"]["lives"]), "saved bytes",
               a["saved_bytes"], "->", b["saved_bytes"], "clocks", a["clocks"], b["clocks"], flush=True)
-        assert a["life"] == b["life"], arm
+        summary[arm] = {"same": a["life"] == b["life"], "lives": len(a["life"]["lives"]), "saved_bytes": [a["saved_bytes"], b["saved_bytes"]],
+                        "clocks": [a["clocks"], b["clocks"]]}
+    with open(os.path.join(out_dir, "summary.json"), "w") as f:
+        json.dump(summary, f, indent=1)
+    assert all(v["same"] for v in summary.values()), summary
 
 
 if __name__ == "__main__":
