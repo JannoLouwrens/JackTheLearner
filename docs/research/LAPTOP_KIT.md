@@ -130,7 +130,9 @@ Four at once was not finished: I stopped it, because three already use the swap.
 - **Length is what does not fit.** SB3 keeps every look twice, zeros included. By arithmetic (looks × width, on top of the measured base), an H + blind
   pair needs ≈ 5.1 GB at 300,000 decisions and ≈ 13.6 GB at 1,000,000. So as the code stood, no H + blind pair of brain B could live here.
 - **`experiments/lean_replay.py`** (opt-in, `JACK_LEAN_REPLAY=1`) keeps each look once and gives always-zero numbers no room. Samples are
-  the same bytes (test; two broken versions caught). By the same arithmetic a pair needs ≈ 2.0 GB at 300,000 and ≈ 3.2 GB at 1,000,000:
+  the same bytes (test; two broken versions caught), and **two whole learning lives were the same life** (12-23, pin `e4ae3673`): eye H and its blind
+  twin, 40,000 decisions cut and carried at 20,000, every life and every traced loss equal. The saved memory fell from 480 to 10.6 MB blind and
+  from 121 to 61.8 MB on H, at the same speed. By the same arithmetic a pair needs ≈ 2.0 GB at 300,000 and ≈ 3.2 GB at 1,000,000:
   the first at the edge of today's share, the second only after the restart that gives Jack ≈ 4 GB. Neither length has been flown here.
 - **The laptop's wall clock leaps** 5.2 s ahead and 5.7 s back every 5.5 s (22 leaps in one minute watched), right on average: 90.6 s against this
   box's 90.6. `time.monotonic()` runs 10 % fast (99.6 s); the raw hardware clock is right and steady (90.6). A length timed with `time.time()`

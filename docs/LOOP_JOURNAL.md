@@ -6659,3 +6659,11 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Brain B on the laptop REPRODUCES: ours -301.3, library -309.3, control -1227.7. ≈ 105.6 decisions a second in his world, an estimate (12.4 s frozen).
 - J65: 2 of 5 units home; five Kaggle CPU seats and the GPU busy at 04:38Z. J62's blind life still flying. The laptop is idle until the sitting freezes something.
 - Served: 5 (a world he can find his way in), 4 (the earlier reads shown to carry over, not assumed), 6.
+
+## 2026-12-23 06:52Z · JACK · J62 read, J67 (1) flying, Next-up 3: blind A is not settled; the laptop's clock fooled us; B's memory fits in less room
+- Blind A on H, read once: 0.216 late meals per 1k decisions, NOT SETTLED (lines 0.194 and 0.388). "Through H" stays unclaimed. RESULT in `a_pilot_hz.md`.
+- `LeanReplay`: two whole learning lives of B identical with it, saved memory 480 → 10.6 MB blind, 121 → 61.8 MB on H. Off by default. Three B cells fit side by side at 20k; long lives by arithmetic only.
+- Laptop wall clock leaps +5.2 / -5.7 s; our freeze counter made 31–56 s of false freezes in 240 s, mended to 0.0. Brain A's speed there corrected to 36–41 a second.
+- The Director's new page landed mid-slot (06:41); took its first order: 45 own-senses cells flying since 06:49Z. The first launch stopped on its own test (off by one on the last look; 46 meals checked there, none missed), fixed.
+- Not done: V7's gate page (J67 (2)). It must be stamped before the own-senses read is opened.
+- Served: 4 (a read that settles nothing said so; a false number of ours withdrawn), 6, 5 (his next room is being tested).
