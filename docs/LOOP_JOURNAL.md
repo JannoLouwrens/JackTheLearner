@@ -6651,3 +6651,11 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - `tests/test_in_world_e2.py` was red since h2/hz were added (a price list written out by hand); brought up to date.
 - J65: s3201 home, 4 chains alive. J62: blind life due ≈ 06:00–06:30Z. Water maze: first kernel running.
 - Served: 1 (he can be watched as he is), 4 (B's laptop results count only after a test that can fail), 6 (a second free machine for both brains).
+
+## 2026-12-23 04:55Z · JACK · J63 + Next-up 1: far food can be hidden without hiding the room; brain B passes its exam on the laptop
+- Built `food_sight_range` (default off): rays pass through far food and report what is behind. Checked against a one-ray-at-a-time judge on 1,694 such rays; a version that leaves a hole is caught.
+- It needs no new gate: the hand foragers read food bins only. R / M / M-x of held seed 4501, 40,000 decisions each on the laptop: the same lives. RESEARCH had expected the plain one to wander better.
+- `Mt` in the own-senses page equals an error-free inner ear that sums its turns: gap 0.00° over 2,400 looks. No new arm needed.
+- Brain B on the laptop REPRODUCES: ours -301.3, library -309.3, control -1227.7. ≈ 105.6 decisions a second in his world, an estimate (12.4 s frozen).
+- J65: 2 of 5 units home; five Kaggle CPU seats and the GPU busy at 04:38Z. J62's blind life still flying. The laptop is idle until the sitting freezes something.
+- Served: 5 (a world he can find his way in), 4 (the earlier reads shown to carry over, not assumed), 6.

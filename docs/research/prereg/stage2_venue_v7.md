@@ -78,3 +78,19 @@ A against B alone mixes memory with everything else that differs; **B-mem must f
 - **My recommendation: the 40 first, both rulers, the vote printed.** If neither today's senses nor a balance sense brings him back, no learner can win by memory
   here, and the 120 cells would certify a room nobody can use yet. On V6s's held cells the two-ruler rule changes little: summed
   scrambled / plain is 1.11 by two foods and 1.03 by all meals, both under 1.2 (seen cells, so this counts for nothing).
+
+**3. Two facts for the ruling on PRIORS §37 (JACK, 12-23 04:50; nothing above is touched).**
+
+- **Short sight for food only is built, and it does not need the gate afresh.** `JackEnv(food_sight_range=...)`, default off (`tests/test_food_sight.py`):
+  a ray passes through food farther than the limit and reports what is behind; walls, furniture and water keep 8 m. Every hand
+  forager here, told or on his own senses, reads only the 16 food bins, and those are the same numbers in both rooms. So their lives are the
+  same lives: R, M, M-x, S, Mg over 1,200 decisions, and again with noise in every non-food look; and three held
+  V6s cells of seed 4501 flown again whole on the laptop (40,000 decisions each: R 1.975, M 7.75, M-x 2.525 meals per 1k), life for life the same. RESEARCH expected R to wander better with the walls in sight; he never looks
+  at them. The 120 cells would therefore certify BOTH rooms, and the held V6s cells already describe the food-only one. What changes is what a
+  LEARNER can see: in the food-only room he can tell where he is. My advice: name the food-only room as the venue. The exception is a forager that
+  fixes his place by the walls (not built): his cells must be flown in the room they are about.
+- **`Mt` already IS the inner ear that reports the whole turn since the last look, without error.** Three numbers a look (the turn vector in his own frame),
+  added up from birth, give `Mt`'s heading exactly: largest gap 0.00° over 1,200 looks on each of seeds 4498 and 4499, turns of up to 1 rad a look. So
+  "add the summed arm" needs no new cells: line 3 of `stage2_venue_own.md`'s reading, "the published sense is not enough by adding up alone",
+  should read "a sense read five times a second is not enough; one that reports the whole turn is, if it makes no error". Only an arm WITH error (noise,
+  a steady bias) would be new.
