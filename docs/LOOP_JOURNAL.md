@@ -6714,3 +6714,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - With equal arms the climb rule alone names a no-better one 53 % of the time, with the rerun 2 %; a true gain of 0.12 is found 83 %.
 - Corrected: round 4's price, 120 → 105–165 kernel-h; K1-R's own timing had been on file since 12-15. A rerun on slow hosts could pass the line of 300 by one.
 - Not done: the rerun's launcher variant (needed only if an arm climbs). Served: 4 (a control beside every read), 3, 6 (the free seats have work after J66).
+
+## 2026-12-23 14:35Z · JACK · the water maze is read: a miss, but not for want of memory
+- J68's side row, read once by its chain: MISS (56.4 against 58.4; 3 of 5 wins, 4 needed; memory wiped 24.7). B-mem is not seated.
+- Looked at after the read, so it moves nothing: led to the place once and let go, he goes back from memory on 0.48–1.00 of places; with the memory emptied 0.07–0.25. One seed lost its search at step 187k and stands at a wall while its critic expects four times what it earns; why is unknown, no brain was kept from before.
+- My first version of that look counted trips and could not tell memory from a habit of leaving one way; replaced by the led walk, with a planted habit walker that must fail.
+- Priced, not flown: the authors' replay ≈ 90 kernel-h. Advice: wait for L7.
+- J61 5 of 6 units flying, J66 and J64 queued behind it; L7 due ≈ 22Z. Served: 4 (a miss read as it fell, and its headline corrected), 3.

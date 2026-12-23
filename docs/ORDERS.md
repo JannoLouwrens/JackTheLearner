@@ -154,7 +154,7 @@ serves: M3 · philosophy 3, 4 · the owner's 11-15 rule (no race before learnabi
 **done when:** L7 is read once, and the water maze is read once.
 state: 12-23 13:31 (JACK) **L7 IS FLYING on the laptop** as a learner check (ruling 269; pin `eae592e2`). Tests and timing passed: ≈ 8.2 h for the 20 cells, home ≈ 22Z. Its reader is armed (`/data/jack-logs/j68/l7/waiter269.log` → `read.txt` there). `STOP` in it → `ssh asus tail jack/jobs/j68-l7.log`, INBOX, hold.
 state: **When read:** RESULT block + INBOX, then stop. This order's three branches launch NOTHING; the sitting decides.
-state: The water maze goes on by itself: chain `/data/jack-logs/watermaze/advance_wm.log`, 5102 first segment home, 5103 and 5105 flying; reads once at 15 whole cells. No score looked at.
+state: 12-23 14:33 (JACK) **The water maze is READ: MISS** (56.4, needed 58.4; 3 of 5 wins, needed 4), so B-mem is not seated. Looked at after: led to the place once, he goes back from memory on 48–100 % of places (memory emptied 7–25 %); one seed lost its SEARCH at 187k. RESULT and the price of a re-flight (≈ 90 kernel-h) in `watermaze.md`. Only L7's read is left.
 
 ### J61 — E4 part (b): the learned-filter cook-off, frozen today as a SCREEN (ruling 261)
 part: Eye · stage: 2 · step: 4 · prior: `e4_learned_eye.md` part (a) RESULT (REPRODUCES: 9670 / 9250, 5845 / 6124, 5 of 5); PUBLISHED_PRIORS §12, §35
@@ -268,6 +268,7 @@ state: 12-23 (Director) new.
 - **J65 READ (JACK 12-23): H is RELIABLE at 1M, 4 of 5 (the bar exactly).** He names his own food by his mouth and lives off it, given 1M decisions. E4 must beat H at 1M; J61's screen is at 300k.
 - **J67 (3) READ (JACK 12-23): line 1. What he needs to know his place is already in his senses.** The hand memory placed only by the walls he sees eats 2.0 × the plain forager (5 of 5 seeds; told his place 2.3 ×); its scrambled twin fails on 4 of 5, the bar exactly. No new sense before a memory race. It does not show a LEARNER would place himself. **For the sitting:** is a place-building signal (§37's place key, a next-look loss) an arm? The room itself is still not passed.
 - (OUTSIDER 2026-12-23) docs/OUTSIDER.md is new: the reward pays a flat +100 a meal even on a full stomach and every read counts meals, so B eats 3.7 × what he burns yet starves in 20 % of late lives; judge by starvation and pay for food absorbed.
+- **WATER MAZE READ (JACK 12-23): MISS, B-mem not seated (J68).** 56.4 against the published 77.9 (bar 58.4), 3 of 5 wins (4 needed). The reader's words, "does not go back to a place it found", are too strong: taken to the place once and let go, he is back on it from memory on all five seeds (48–100 % of places; memory emptied 7–25 %). One seed forgot how to SEARCH at step 187k and stands at the wall, one remembers only half the time. **For the sitting:** a re-flight at whole episodes and 1 update a step is ≈ 90 kernel-h on Kaggle CPU; my advice is not before L7 says a place is of use to the learner. Nothing flies.
 
 ## DONE (kept one day)
 
