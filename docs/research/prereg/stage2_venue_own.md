@@ -111,3 +111,23 @@ named no candidate, so the cells above never flew. They fly now in the room the 
 - **V7's page is not stamped in this commit** (the order asked for one commit): its new clauses need code and tests. It is to be stamped before this read is
   opened, so that this read cannot shape it.
 - Prediction, unchanged: line 3.
+
+## RESULT (read ONCE by the waiter 12-23 07:42Z, opened 08:2xZ after V7's gate page was stamped and pushed `df4754dc`; pin `14cb4fdb`, laptop, 45 of 45 cells)
+
+**Line 3: a sense read five times a second is not enough by adding up alone; one that reports the whole turn is, if it makes no error.** The prediction held.
+
+| all meals per 1k | mean | ratio to R, seeds 4511–4515 | seeds ≥ 1.5 R | its scrambled twin < 1.2 R | remembers |
+|---|---|---|---|---|---|
+| R | 2.33 | | | | |
+| M (told) | 5.78 | 2.07 2.32 1.93 3.82 2.54 | 5 | 4 | yes |
+| Mt (perfect turns) | 4.99 | 1.71 2.16 1.60 3.46 2.03 | 5 | 4 | yes |
+| Mg (balance sense) | 2.30 | 0.85 1.11 0.89 1.14 0.99 | **0** | 5 | no |
+| Mo (today's senses) | 1.29 | 0.76 0.34 0.49 0.63 0.56 | 0 | 5 | no |
+
+- Mg is not a near miss here: no seed reached the bar, the best is 1.14. It eats more than its own scrambled twin (2.30 / 1.51), but no more than R.
+- Mo eats HALF of what R eats: trusting a wrong map costs him food. He is 18–39 m off (median) in an 18 m room.
+- Mt is 1.4–5.6 m off, within 1 m on only 4–21 % of looks, and still keeps 86 % of told M's meals. Why was not measured.
+- **By the two-food count, beside it and deciding nothing, the answer would be line 4:** Mt pays on 4 of 5 but its scrambled twin is under 1.2 R on only 3
+  (1.35 and 1.20). All meals was named the ruler before the flight. So Mt's yes is less sure than Mg's and Mo's no, which both counts give.
+- **Branch taken (ruling 259):** Ml, M placed by the walls he sees, and its scrambled twin; reading first; seeds 4531–4535 with R and M. No body sense is drafted.
+- Raw cells and read: `stage2_venue_own_result/`.

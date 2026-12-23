@@ -1,0 +1,332 @@
+{
+ "told_M": {
+  "seeds": {
+   "pays": 5,
+   "scrambled_fails": 4
+  },
+  "holds": true
+ },
+ "own": {
+  "Mo": {
+   "seeds": {
+    "pays": 0,
+    "scrambled_fails": 5
+   },
+   "holds": false
+  },
+  "Mg": {
+   "seeds": {
+    "pays": 0,
+    "scrambled_fails": 5
+   },
+   "holds": false
+  },
+  "Mt": {
+   "seeds": {
+    "pays": 5,
+    "scrambled_fails": 4
+   },
+   "holds": true
+  }
+ },
+ "says": "A SENSE READ FIVE TIMES A SECOND IS NOT ENOUGH by adding up alone; one that reports the whole turn is, if it makes no error",
+ "mean": {
+  "R": 2.325,
+  "M": 5.78,
+  "M-x": 2.465,
+  "Mo": 1.285,
+  "Mg": 2.3,
+  "Mt": 4.985,
+  "Mo-x": 0.99,
+  "Mg-x": 1.505,
+  "Mt-x": 2.495
+ },
+ "ratio_to_R": {
+  "M": [
+   2.073,
+   2.315,
+   1.932,
+   3.815,
+   2.538
+  ],
+  "Mo": [
+   0.76,
+   0.337,
+   0.485,
+   0.63,
+   0.559
+  ],
+  "Mg": [
+   0.854,
+   1.109,
+   0.893,
+   1.136,
+   0.989
+  ],
+  "Mt": [
+   1.708,
+   2.163,
+   1.602,
+   3.457,
+   2.032
+  ],
+  "Mo-x": [
+   0.375,
+   0.467,
+   0.456,
+   0.432,
+   0.398
+  ],
+  "Mg-x": [
+   0.521,
+   0.587,
+   0.854,
+   0.642,
+   0.613
+  ],
+  "Mt-x": [
+   1.24,
+   1.141,
+   0.883,
+   1.136,
+   0.989
+  ]
+ },
+ "Mg_note": "0 of 5 seeds at the bar",
+ "beside_two_food_count": {
+  "says": "ADDING UP FELT SPEED IS NOT ENOUGH, even with his turns known",
+  "ratio_to_R": {
+   "M": [
+    2.107,
+    1.97,
+    1.972,
+    3.782,
+    1.971
+   ],
+   "Mo": [
+    0.68,
+    0.358,
+    0.278,
+    0.709,
+    0.571
+   ],
+   "Mg": [
+    0.64,
+    1.0,
+    1.014,
+    0.982,
+    0.5
+   ],
+   "Mt": [
+    1.413,
+    1.746,
+    1.722,
+    3.291,
+    1.614
+   ],
+   "Mo-x": [
+    0.333,
+    0.433,
+    0.444,
+    0.436,
+    0.414
+   ],
+   "Mg-x": [
+    0.453,
+    0.582,
+    0.736,
+    0.582,
+    0.529
+   ],
+   "Mt-x": [
+    1.347,
+    0.94,
+    0.903,
+    1.2,
+    0.871
+   ]
+  }
+ },
+ "lost": {
+  "Mo|4511": {
+   "median_m": 25.41,
+   "p90_m": 62.48,
+   "within_merge": 0.002,
+   "heading_off_deg_median": 90.0
+  },
+  "Mg|4511": {
+   "median_m": 17.48,
+   "p90_m": 43.39,
+   "within_merge": 0.019,
+   "heading_off_deg_median": 80.3
+  },
+  "Mt|4511": {
+   "median_m": 3.32,
+   "p90_m": 4.12,
+   "within_merge": 0.046,
+   "heading_off_deg_median": 0.0
+  },
+  "Mo-x|4511": {
+   "median_m": 12.86,
+   "p90_m": 32.66,
+   "within_merge": 0.012,
+   "heading_off_deg_median": 90.0
+  },
+  "Mg-x|4511": {
+   "median_m": 11.03,
+   "p90_m": 18.82,
+   "within_merge": 0.011,
+   "heading_off_deg_median": 69.7
+  },
+  "Mt-x|4511": {
+   "median_m": 1.25,
+   "p90_m": 3.29,
+   "within_merge": 0.45,
+   "heading_off_deg_median": 0.0
+  },
+  "Mo|4512": {
+   "median_m": 18.51,
+   "p90_m": 52.88,
+   "within_merge": 0.008,
+   "heading_off_deg_median": 104.7
+  },
+  "Mg|4512": {
+   "median_m": 23.72,
+   "p90_m": 32.91,
+   "within_merge": 0.001,
+   "heading_off_deg_median": 79.0
+  },
+  "Mt|4512": {
+   "median_m": 4.02,
+   "p90_m": 5.42,
+   "within_merge": 0.084,
+   "heading_off_deg_median": 0.0
+  },
+  "Mo-x|4512": {
+   "median_m": 13.09,
+   "p90_m": 22.1,
+   "within_merge": 0.006,
+   "heading_off_deg_median": 90.0
+  },
+  "Mg-x|4512": {
+   "median_m": 8.9,
+   "p90_m": 17.44,
+   "within_merge": 0.018,
+   "heading_off_deg_median": 92.6
+  },
+  "Mt-x|4512": {
+   "median_m": 1.59,
+   "p90_m": 3.88,
+   "within_merge": 0.236,
+   "heading_off_deg_median": 0.0
+  },
+  "Mo|4513": {
+   "median_m": 22.47,
+   "p90_m": 45.01,
+   "within_merge": 0.004,
+   "heading_off_deg_median": 90.0
+  },
+  "Mg|4513": {
+   "median_m": 21.19,
+   "p90_m": 40.22,
+   "within_merge": 0.003,
+   "heading_off_deg_median": 102.4
+  },
+  "Mt|4513": {
+   "median_m": 5.57,
+   "p90_m": 6.14,
+   "within_merge": 0.035,
+   "heading_off_deg_median": 0.0
+  },
+  "Mo-x|4513": {
+   "median_m": 13.69,
+   "p90_m": 27.92,
+   "within_merge": 0.018,
+   "heading_off_deg_median": 90.0
+  },
+  "Mg-x|4513": {
+   "median_m": 11.76,
+   "p90_m": 15.54,
+   "within_merge": 0.006,
+   "heading_off_deg_median": 59.3
+  },
+  "Mt-x|4513": {
+   "median_m": 0.9,
+   "p90_m": 1.8,
+   "within_merge": 0.542,
+   "heading_off_deg_median": 0.0
+  },
+  "Mg|4514": {
+   "median_m": 10.75,
+   "p90_m": 20.37,
+   "within_merge": 0.014,
+   "heading_off_deg_median": 76.5
+  },
+  "Mo|4514": {
+   "median_m": 38.84,
+   "p90_m": 57.81,
+   "within_merge": 0.005,
+   "heading_off_deg_median": 84.6
+  },
+  "Mt|4514": {
+   "median_m": 3.33,
+   "p90_m": 5.39,
+   "within_merge": 0.139,
+   "heading_off_deg_median": 0.0
+  },
+  "Mo-x|4514": {
+   "median_m": 11.98,
+   "p90_m": 20.79,
+   "within_merge": 0.008,
+   "heading_off_deg_median": 90.0
+  },
+  "Mg-x|4514": {
+   "median_m": 9.64,
+   "p90_m": 12.9,
+   "within_merge": 0.013,
+   "heading_off_deg_median": 50.1
+  },
+  "Mt-x|4514": {
+   "median_m": 1.88,
+   "p90_m": 3.17,
+   "within_merge": 0.21,
+   "heading_off_deg_median": 0.0
+  },
+  "Mo|4515": {
+   "median_m": 23.18,
+   "p90_m": 75.45,
+   "within_merge": 0.002,
+   "heading_off_deg_median": 90.0
+  },
+  "Mg|4515": {
+   "median_m": 13.53,
+   "p90_m": 24.23,
+   "within_merge": 0.006,
+   "heading_off_deg_median": 81.8
+  },
+  "Mt|4515": {
+   "median_m": 1.4,
+   "p90_m": 2.34,
+   "within_merge": 0.212,
+   "heading_off_deg_median": 0.0
+  },
+  "Mo-x|4515": {
+   "median_m": 11.16,
+   "p90_m": 31.32,
+   "within_merge": 0.006,
+   "heading_off_deg_median": 89.9
+  },
+  "Mg-x|4515": {
+   "median_m": 8.63,
+   "p90_m": 16.92,
+   "within_merge": 0.019,
+   "heading_off_deg_median": 71.1
+  },
+  "Mt-x|4515": {
+   "median_m": 0.91,
+   "p90_m": 3.83,
+   "within_merge": 0.527,
+   "heading_off_deg_median": 0.0
+  }
+ }
+}
