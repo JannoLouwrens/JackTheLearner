@@ -13,8 +13,13 @@ once (the measured harness, `e4_anf_timing.render`), serial chain `experiments/e
 estimate (max of 2.95 h and the longest session seen) ≤ 15.0; a pair left over goes to a Kaggle CPU
 seat whole. A life still running at 4.5 h (1.55 × the measured 2.90 h) is CUT, scores nothing, and stops
 the chain (ruling 197's one relaunch is the next worker's). Part (b) stays DRAFT.**
-**STATUS-B: DRAFT 2026-12-22 (JACK worker, J61, ruling 254) — PART (b). Arms D, G, A and their -N twins are built, not
-frozen, not timed on Kaggle, not flown; the once-reader is built (`experiments/e4b_read.py`). The launcher (`--variant e4b`) reads THIS line and refuses until it says FROZEN.**
+**STATUS-B: FROZEN 2026-12-23 (JACK worker, ruling 261) — PART (b), A SCREEN: IT SEATS NOBODY.** No cell of D, G, A or their -N twins
+on seeds 3101–3103 had run at the stamp. Frozen: 18 cells (300k, 3 a kernel, 6 units, Kaggle CPU), the arms as built, and the reader's rule as the draft proposed it:
+"eats" beats 2 × the HIGHER of the two blind rows and "harms" is under half the LOWER; a twin "eats" and "filters" against the LOWER; ≥ 2 of 3 seeds.
+- **Three seeds are enough only because this seats nobody.** An arm it credits must repeat on five fresh seeds 3111–3115 beside its own fresh Z, its own twin and
+  H, ≥ 4 of 5, on its own page, before any claim.
+- K1's resets keep redrawing A's mask every 50k: one base for every arm. If A loses, the words are "A loses with resets every 50k".
+- Order of flight: a timing kernel (D, G, A; seed 976; 20,000 decisions; speed only). More than 70 kernel-h for the six units → nothing is queued, a sitting is asked.
 
 Plan: part Eye, stage 2, steps 1 → 3 written here (step 4's cook-off drafted, not bought).
 Priors: PUBLISHED_PRIORS §35 (long form `/data/jack-research/j53_trunk_1215/B_noise.md`), §12.
