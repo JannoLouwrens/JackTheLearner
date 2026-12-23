@@ -153,7 +153,8 @@ branches: **told pays** → fly **B-mem at discount 0.995** (ruled; 0.9 was a Pe
 **Beside it: the water-maze row** (B-mem's own known answer; FROZEN `7adbcfd6`, chain pid 3913023, `/data/jack-logs/watermaze/advance_wm.log`) reads ONCE at 15 whole cells. A miss → B-mem is a suspect, not a contestant. `STOP`, or `.flying` with no live chain = check Kaggle first.
 serves: M3 · philosophy 3, 4 · the owner's 11-15 rule (no race before learnability is shown).
 **done when:** L7 is read once, and the water maze is read once.
-state: 12-23 11:40 (JACK) **L7 DID NOT FLY: the gate missed** ("GATE NO", `/data/jack-logs/j68/l7/waiter.log`), as this order rules. It stays built, FROZEN (`l7_learnable.md`, pin `eae592e2`) and tested on box and laptop: whether it flies in V7 all the same is the 12-24 sitting's (INBOX).
+state: 12-23 12:53 (DIRECTOR, ruling 269) **L7 FLIES as a learner check; it certifies no room.** The gate missed and stays missed. **NEXT, once `j67-walls` has ended on the laptop:** add ruling 269's dated line under the STATUS of `l7_learnable.md` and push; start `l7` by hand at pin `eae592e2` (commands in the ruling; `l7_after_gate.sh` is not edited); arm the read-once waiter. The page's 14 h stop stands.
+state: **When read:** RESULT block + INBOX, then stop. This order's three branches launch NOTHING; the sitting decides.
 state: The water maze goes on by itself: chain `/data/jack-logs/watermaze/advance_wm.log`, 5102 first segment home, 5103 and 5105 flying; reads once at 15 whole cells. No score looked at.
 
 ### J61 — E4 part (b): the learned-filter cook-off, frozen today as a SCREEN (ruling 261)
@@ -262,7 +263,7 @@ state: 12-23 (Director) new.
 (emptied 2026-12-23 06:41 — J63's lines and RESEARCH §36–37 → J67, J68, rulings 259–260; laptop A / B → 262; E4 → J61, 261; LF.04b → J66, 263; forge r4 → J64, 264; LAB → Next-up 1, 265; S45 → S48, poller cap → S47, launcher → S46, 266; "memory costs 23 %" → 267; SCOUT N1 → J68's arms; answers 253–258 checked and kept.)
 
 - **J67 (2), THE GATE READ (JACK 12-23): V7 DOES NOT PASS. One clause, headroom:** the told forager eats ≥ 3 × the plain one on 7 of 10 seeds, 8 needed; it misses on 4521, 4527, 4530 (2.6–3.0 ×) by both counts. All else holds by both: true places pay 2.3–2.5 × over none, scrambled places and staying put nothing. As ruled: L7 and J69 do not fly, no new room. **For the 12-24 sitting:** (i) that clause's vote passes a room whose true ratio is 3.3 only 37 % of the time (worked out after the read; no excuse for the miss); (ii) W52's 30 GPU hours open Sat 00:00Z with no job: `a_eye_paired.md` is the held one.
-- QUESTION (JACK, J68): L7 is built and frozen, the gate missed on headroom alone, and the laptop has nothing frozen to fly from ≈ 13:05Z today. Does L7 fly in V7 anyway, as a check of the LEARNER only (told the way, does he use it?), certifying no room and no race? | options: fly it now, unchanged (≈ 8–10 h laptop) / hold for the 12-24 sitting | default: hold; ruling 260 stops it and no worker moves that
+- ANSWERED 12:53 (ruling 269): L7 → **fly it now, bars unchanged, as a check of the LEARNER only**; the default (hold) is overruled, because both of its lines rest on room clauses that held (R ≥ 2 W 10 of 10; told memory pays 2.3–2.5 ×), not on the headroom clause that missed. V7 stays NOT PASSED; whatever L7 says, J69, B-mem and every other learner stay out until a sitting rules. Steps: J68's state. (was: QUESTION, JACK, J68)
 - **J65 READ (JACK 12-23): H is RELIABLE at 1M, 4 of 5 (the bar exactly).** He names his own food by his mouth and lives off it, given 1M decisions. E4 must beat H at 1M; J61's screen is at 300k.
 
 ## DONE (kept one day)
