@@ -366,8 +366,14 @@ def make_b(venv, seed: int, T: int, lr: float = 3e-4, use_sde: bool = True,
     key handed); a value needs optimizer="adamw" and is handed to sbx as
     policy_kwargs["optimizer_kwargs"] = {"weight_decay": value} -- actor AND
     critics, no mask (sbx builds both from one optimizer_class/kwargs pair;
-    tests/test_make_b_weight_decay.py checks the shrink on zero gradients)."""
+    tests/test_make_b_weight_decay.py checks the shrink on zero gradients).
+    Env JACK_LEAN_REPLAY=1 (12-23; unset = unchanged): SB3's own buffer is swapped for
+    `lean_replay.LeanReplay`, the same memory bit for bit in less room; a named buffer is refused."""
     from sbx import SAC
+    if os.environ.get("JACK_LEAN_REPLAY") == "1":
+        if replay_buffer_class is not None:
+            raise ValueError("JACK_LEAN_REPLAY=1 replaces SB3's own buffer only, not a named one")
+        from experiments.lean_replay import LeanReplay as replay_buffer_class
     if policy_kwargs is None:
         policy_kwargs = dict(layer_norm=True, net_arch=[256, 256])
     if optimizer is not None:
