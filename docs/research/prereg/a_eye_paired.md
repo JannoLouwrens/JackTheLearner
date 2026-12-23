@@ -39,14 +39,14 @@ Five pairs would miss even a halving 4 times in 10 if blind A scatters as blind 
 
 ## Price
 
-Laptop: 45.8 decisions a second awake on the `bins16` world (two tries, 436.9 and 437.0 s awake for 20,000; both frozen part of the time, so by our own
+Laptop: 45.8 decisions a second awake on the `bins16` world (three tries: 45.8, 45.8, 49.2; all frozen part of the time, so by our own
 rule an estimate, not a timing; H not timed there). A life ≈ 1.8 h awake, 16 lives ≈ **29 h awake**; at the freezes seen on 12-22 (× 2.7–4.5) ≈ 80–130 h of
 clock. 0 Kaggle hours. The same 16 lives on Kaggle: 3.55 × 16 ≈ 57 T4-h, two whole weeks.
 
 ## Before a freeze
 0. The two papers above opened and read, not their summaries.
 1. A reader for 16 records with a planted test (it does not exist).
-2. The smoke's word on memory: 300,000 decisions of replay on H add about 0.36 GB to a learner that already holds 1.9 GB, the whole of Jack's share there.
+2. Memory: the 5,000-decision smoke ran, but 300,000 decisions of replay on H add about 0.36 GB to a learner that already holds 1.9 GB, the whole of Jack's share there.
 3. The sitting's answer to a cheaper question first: is this worth flying in today's world at all, when J63 is choosing another? My view: **no, unless
    the race is run on H.** Each race arm carries a blind twin per seed already, and answers this in the world that counts.
 

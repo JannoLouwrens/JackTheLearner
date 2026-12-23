@@ -91,6 +91,7 @@ second, 1,071 MiB.
 - Time: 3,256–4,253 s awake a seed, and 5,415–11,354 s frozen for tradelab: a job here takes 2.7–4.5 × its own running time at these hours.
 - The timing cell that followed died in 10 s: his world compiles its C physics into `/data`, which this user cannot write. It printed
   `timing_valid: true` and 1,941 decisions a second all the same. Both fixed (`8505b6f8`); `scripts/laptop_brain_a.sh PIN world|timing` is the way in.
-- **Speed in his world (s2, 20,000 decisions):** two tries, 436.9 and 437.0 s awake: 45.8 decisions a second, 3.0 × the T4's 15.21, 460–472 MiB of GPU.
-  Tradelab froze both (118 and 56 s), so by this page's own rule neither is a timing. The third and last: `~/jack/runs/R249/timing/RESULT_timing.json`.
-- **A whole life:** `laptop_brain_a.sh PIN life SEED WORLD ORDER/RUN` flies the Kaggle pilots' job here (tested with a fake learner; the real one is `smoke`).
+- **Speed in his world (s2, 20,000 decisions):** three tries, 45.8 / 45.8 / 49.2 decisions a second awake, ≈ 3 × the T4's 15.21, 440–472 MiB of GPU.
+  Tradelab froze all three (118, 56, 99 s), so by this page's own rule none is a timing: use ≈ 46 as an estimate.
+- **A whole life:** `laptop_brain_a.sh PIN life SEED WORLD ORDER/RUN` flies the Kaggle pilots' job here Smoke 12-23: a blind
+  life of 5,000 decisions (seed 976) ran whole, lives logged, world-model loss 26.2 → 4.1, brain copies of 8.5 MB. Not shown: memory at 300,000 decisions.

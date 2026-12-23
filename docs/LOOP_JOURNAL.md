@@ -6633,7 +6633,7 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 ## 2026-12-23 02:47Z · JACK · J62: brain A's blind life is flying; the laptop passes brain A's exam
 - Ruling 258 carried out: claims narrowed first, then `a_pilot_hz.md` FROZEN, dry-printed against h2's job (name, world, cut differ), launched 02:24Z on 4.28 h. Read-once waiter armed, its gate tried on planted logs.
 - Laptop: A2-off REPRODUCES, 850.7 / 846.3 / 852.4 (band 752.6–870.2), twin 34.0. The timing cell after it had died at start and still said "valid"; both mended, mutant red.
-- In his world there: 45.8 decisions a second awake, twice, 3 × a T4; tradelab froze both tries, so not a timing yet. Third flying, then a smoke of a whole-life job (new `life` command; Kaggle job bodies byte-identical).
+- In his world there: 45.8 / 45.8 / 49.2 decisions a second awake, ≈ 3 × a T4; tradelab froze all three tries, so an estimate, not a timing. New `life` command: a 5,000-decision blind life ran whole (Kaggle job bodies byte-identical).
 - Drafted: what proving "he eats better for seeing" costs (8 pairs, ≈ 29 h awake). Five pairs would miss a halving 4 times in 10 at blind B's scatter. Papers found by search, not opened.
 - J65: s3201's carry checked (1,000,000 decisions, resets on schedule), 4 units running. Water maze: first kernel running.
 - Served: 4 (the control that can sink our own headline is in the air), 6 (hours that expire Saturday are used; a second free machine is trusted).
