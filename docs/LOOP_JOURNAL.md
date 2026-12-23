@@ -6738,7 +6738,7 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Not done: L7 began before this and saves no brains; the page was not seen in a browser; no brain past 2,000 decisions was played.
 - Served: 5 and 7 only thinly (the owner can see him learn); no evidence about him came from this slot.
 
-## 2026-12-23 16:45Z · JACK · why he starves, read from the lives he already lived
+## 2026-12-23 16:38Z · JACK · why he starves, read from the lives he already lived
 - Every order waits on a machine (J61 5 of 6 units flying, L7 3 of 20 cells home, J66 and J64 queued) and Next-up is done, so I took §38's "nearly free" question, which the pay sitting needs. No order names it.
 - No life flown: finished kernels still hold each brain's replay, 960,000 decisions of what he felt. Five B+K1 lives streamed, only the needed columns kept; starvations match the life records on the three seeds checked (9, 13, 17), meals within 5.
 - 51 starvations: 0.08 m/s, pushing as hard as ever, mostly against a wall, food in sight 76 % of the time and near 3 %. 98 % of meals are eaten above energy 0.69; the median meal is 73 % wasted.
