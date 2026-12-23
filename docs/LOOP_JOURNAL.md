@@ -6698,3 +6698,11 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Also: A's four worlds take neighbouring seeds, so the ordered 5201–5204 overlap; QUESTION in INBOX.
 - Not done: Ml's reader is still unarmed (the gate's waiter holds the place). No gradient step of A in this room was run.
 - Served: 4 (a wrong number of ours withdrawn; a control beside every life), 3, 6 (the week's GPU hours have a job ready).
+
+## 2026-12-23 12:33Z · JACK · the new room misses its gate; the mouth-named eye is reliable at 1M; "does living teach him?" is built and queued
+- J67 (2), read once: V7 fails on headroom alone (told ≥ 3 × plain on 7 of 10, 8 needed; same three seeds by both counts). Memory clauses all hold (2.3–2.5 ×). So L7 and J69 do not fly, as ordered. QUESTION on L7 in INBOX.
+- J65, read once: B on eye H eats on 4 of 5 at 1M, the bar exactly, one of the four thin (2.07 ×). Slow-not-stuck is not shown.
+- J66: LF.04b built, registered, frozen; pilot queued behind J61. The learner cut twice equals forge r3's; dealt outcomes leave 0.006 of a signal that reads 1.00 (0.88 if dealt inside 32 decisions, LF.04's own way). One rule made stricter: a control fires under any of four counts of capped lives.
+- My mistake: I ran LF.04b before any read existed; the runner wrote an ERROR row. Left as written.
+- J69's seeds spaced (268). Ml (placed by his eye) is flying on the laptop, reader armed; its RESULT block is owed.
+- Not done: no LF.04b life has flown. Served: 1 (does living teach him), 4 (two reads taken as they fell), 3.

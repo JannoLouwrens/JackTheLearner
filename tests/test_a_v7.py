@@ -62,6 +62,14 @@ def test_the_job_is_h2s():
         raise AssertionError(bad)
 
 
+def test_no_two_lives_share_a_room():
+    """A run of A lives in the rooms s, s+1, s+2, s+3 at once (ruling 268), so seeds nearer than its four worlds share rooms."""
+    apart = lambda seeds: min(b - a for a, b in zip(sorted(seeds), sorted(seeds)[1:])) >= W.NUM_ENVS
+    over = W.overrides(300_000, 5201, preset="a2off", world="v7", life_log="/x")
+    assert [x for x in over if x.startswith("env.num_envs=")] == [f"env.num_envs={W.NUM_ENVS}"]
+    assert A.SEEDS == W.V7_SEEDS and len(A.SEEDS) == 4 and apart(A.SEEDS) and not apart((5201, 5202, 5203, 5204))
+
+
 def rec(p, s, rate, per_env=75_000, **over):
     """Four lives, one an env, cut by the end of the run; `rate` meals per 1k from 150,000 on and a feast before it, which must not count."""
     half = W.PILOT_LATE[0] // 4

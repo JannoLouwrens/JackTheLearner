@@ -4024,7 +4024,7 @@
         "T0.31": 5.48,
         "T0.33": 5.32,
         "T0.34": 62.25,
-        "detached:advance.log": 112.58,
+        "detached:advance.log": 112.71,
         "detached:advance_wm.log": 3032.07,
         "detached:chain_e4b_1.log": 174.32,
         "detached:chain_e4b_2.log": 142.75,
@@ -4037,10 +4037,10 @@
         "detached:read_waiter.log": 34.72,
         "detached:s7test_231834.log": 0.09,
         "detached:s7test_996272.log": 0.09,
-        "detached:waiter.log": 46.95,
+        "detached:waiter.log": 47.1,
         "detached:waiter_hz_read.log": 9.64
       },
-      "used_s": 8088.6
+      "used_s": 8088.88
     }
   },
   "last_child_s": {

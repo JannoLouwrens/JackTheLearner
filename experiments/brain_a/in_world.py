@@ -733,7 +733,7 @@ PILOT_DEADLINE_S = int(8.2 * 3600)
 
 # J54 (2) PILOT ON THE FIXED EYE (`docs/research/prereg/a_pilot_e2.md`): a_pilot_s2's shape and bar,
 # only the world differs (e2nb = E2-B + paint "namebits"); seeds 4103, 4104 + an lr-0 twin on 4103.
-V7_SEEDS = (5201, 5202, 5203, 5204)
+V7_SEEDS = (5201, 5205, 5209, 5213)      # 4 apart: A lives in worlds s .. s+3 at once (ruling 268)
 PILOTS = {"s2": {"world": "s2", "seeds": (4101, 4102), "twin": 4101},
           "e2": {"world": "e2nb", "seeds": (4103, 4104), "twin": 4103},
           # J58 (a_pilot_h.md, DRAFT): the e2 pilot with ONLY the eye moved to e2c's H (world e2h)

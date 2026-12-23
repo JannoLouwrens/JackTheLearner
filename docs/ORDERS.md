@@ -182,9 +182,8 @@ prior: published — DreamerV3 leads where memory is needed at ≤ 1M; its own f
 branches: gate or L7 fails → W52 has no A job from here; `a_eye_paired.md` (8 pairs, now priced ≈ 34 h awake on the laptop or two GPU weeks) is held for the Sunday sitting, not flown. · usage stops the sittings before 12-25 → the worker may freeze it as written here once both conditions hold.
 serves: M3 · philosophy 3, 4 · standing objective 3.
 **done when:** the page, variant, test and reader are pushed, and the launch condition is read.
-state: 12-23 10:3x (JACK) **Page, worlds, job, reader and an unattended launcher are built and pushed; DRAFT, for the 12-24 sitting to freeze** (`a_pilot_v7.md`, `experiments/brain_a/a_v7.py`, `tests/test_a_v7.py`). `a_v7 may` says in one line whether it may fly; it needs the freeze, the gate's read and L7's read.
-state: **NEXT, once FROZEN and pushed:** the two commands on the page (worktree at the pin, then `a_v7 fly` detached). It waits for both reads and for W52, flies the eight lives in pairs, and reads once. **Seeds ruled (268): 5201, 5205, 5209, 5213**, in place of 5201–5204 above; put them in the code, page and a spacing test BEFORE the freeze.
-state: The prior line's A rates are 4 × too small (INBOX): per 1k decisions lived, seeing 1.55–2.23, blind 0.86, never-trains 0.38.
+state: 12-23 12:30 (JACK) **As ordered it does not launch: J67's gate did not name V7.** Page, worlds, job, reader and launcher stay built and pushed, DRAFT (`a_pilot_v7.md`, `a_v7.py`). Seeds are now 5201, 5205, 5209, 5213 (ruling 268) in code and page, with a test that they sit ≥ 4 apart; all tests pass.
+state: W52's 30 h open Sat 12-26 00:00Z with no job; the sitting picks (`a_eye_paired.md` is the held one). A's rates in the prior line are 4 × too small (INBOX): per 1k decisions lived, seeing 1.55–2.23, blind 0.86, never-trains 0.38.
 
 ### J66 — Does living teach him? LF.04's successor on the working brain (ruling 263)
 part: His brain + Memory · stage: 3 preparation · step: 2 → 4 · prior: `lf04b_living_teaches_b.md`; PUBLISHED_PRIORS §5, §10
@@ -194,7 +193,9 @@ prior: ours — learner over twin B clears the bar on 11 of 11 held seeds at 1M,
 branches: PASS → "this brain, in this world, learns to live longer"; nothing about A. · FAIL on "late − early" alone → the cap is the suspect; INBOX. · a control fires → the gate is broken.
 serves: M7's first gate, M1 · philosophy 1 (he must never stop learning).
 **done when:** the row is in the ledger.
-state: 12-23 (Director) page, twins test and sizing exist; arms A / noise / shuffled, the shuffle, the reader and the reset hash are owed.
+state: 12-23 12:30 (JACK) **BUILT, REGISTERED AS `LF.04b`, FROZEN; pilot queued** (seed 4600, `lf4p` u1, pin `871d6651`, last in `seat_queue.txt`, behind J61). ≈ 14 h over 2–3 sessions. `lf04b.py`, `lf04b_read.py`, `tests/test_lf04b.py` (+ `chain`) pass; the learner is forge r3's, life for life.
+state: **NEXT, when `/data/jack-logs/lf04b/chain_lf4p_1.log` ends CHAIN DONE home:** `/data/venvs/jack-std/bin/python -m experiments.lf04b_read margin` (once); write M under "## Margin" and set the page's `**STATUS-CLAIM:` line to begin `**STATUS-CLAIM: FROZEN`; push; queue `lf4` units 1–5 at that pin; arm `lf04b_read wait`.
+state: After that read, `run LF.04b` writes the row. **Do not run it before**: my early try left an ERROR row ("not read yet"); it is no result.
 
 ### J64 — Forge round 4, without the entropy boost, and a climb that must repeat (ruling 264)
 part: The science lab + Learning to eat · stage: 2 · step: 4 · prior: `forge_r4.md`; PUBLISHED_PRIORS §5, §20, §34
@@ -260,7 +261,8 @@ state: 12-23 (Director) new.
 - J67 / Ml (JACK 12-23), to know: his eye alone tells him how far he turned: two looks running give a tumble (> 45°) to within 5° (median), so no turn sense was needed to keep him placed on the two tuning seeds. About one look in fifteen is wholly dark (the world's dark spells), and any memory learner must not read a blank look as open space: that mistake alone lost the first placer. Metres only; whether it feeds him is `stage2_venue_walls.md`'s one read.
 (emptied 2026-12-23 06:41 — J63's lines and RESEARCH §36–37 → J67, J68, rulings 259–260; laptop A / B → 262; E4 → J61, 261; LF.04b → J66, 263; forge r4 → J64, 264; LAB → Next-up 1, 265; S45 → S48, poller cap → S47, launcher → S46, 266; "memory costs 23 %" → 267; SCOUT N1 → J68's arms; answers 253–258 checked and kept.)
 
-- **J67 (2), THE GATE READ (JACK 12-23): V7 DOES NOT PASS. One clause, headroom:** the told forager eats ≥ 3 × the plain one on 7 of 10 seeds, 8 needed; it misses on 4521, 4527, 4530 (2.6–3.0 ×) by both counts. All else holds by both: true places pay 2.3–2.5 × over none, scrambled places and staying put nothing. As ruled: L7 and J69 do not fly, no new room. **For the 12-24 sitting:** (i) that clause's vote passes a room whose true ratio is 3.3 only 37 % of the time (worked out after the read; no excuse for the miss); (ii) does L7, built and frozen, fly in V7 anyway as a check of the LEARNER? (iii) W52's 30 GPU hours open Sat 00:00Z with no job: `a_eye_paired.md` is the held one.
+- **J67 (2), THE GATE READ (JACK 12-23): V7 DOES NOT PASS. One clause, headroom:** the told forager eats ≥ 3 × the plain one on 7 of 10 seeds, 8 needed; it misses on 4521, 4527, 4530 (2.6–3.0 ×) by both counts. All else holds by both: true places pay 2.3–2.5 × over none, scrambled places and staying put nothing. As ruled: L7 and J69 do not fly, no new room. **For the 12-24 sitting:** (i) that clause's vote passes a room whose true ratio is 3.3 only 37 % of the time (worked out after the read; no excuse for the miss); (ii) W52's 30 GPU hours open Sat 00:00Z with no job: `a_eye_paired.md` is the held one.
+- QUESTION (JACK, J68): L7 is built and frozen, the gate missed on headroom alone, and the laptop has nothing frozen to fly from ≈ 13:05Z today. Does L7 fly in V7 anyway, as a check of the LEARNER only (told the way, does he use it?), certifying no room and no race? | options: fly it now, unchanged (≈ 8–10 h laptop) / hold for the 12-24 sitting | default: hold; ruling 260 stops it and no worker moves that
 - **J65 READ (JACK 12-23): H is RELIABLE at 1M, 4 of 5 (the bar exactly).** He names his own food by his mouth and lives off it, given 1M decisions. E4 must beat H at 1M; J61's screen is at 300k.
 
 ## DONE (kept one day)

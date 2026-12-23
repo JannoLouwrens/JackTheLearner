@@ -18,7 +18,7 @@ it as written once both launch conditions hold.** A pilot: no verdict on brains,
 | learner | brain A as every pilot flew it (`a2off`, 300,000 decisions, four worlds at once) |
 | world | `v7` = J68's `L7-B`, byte for byte: 18 m, anchored food, food seen at 1.5 m, walls and water at 8 m, `bins16`, dark spells |
 | blind twin | `v7z` = J68's `L7-Z`: the eye's numbers are zeros, all else identical, same input width, so the same nets |
-| seeds | **5201–5204**, a seeing and a blind life on each = 8 lives, pair by pair, who flies first alternating |
+| seeds | **5201, 5205, 5209, 5213** (ruling 268), a seeing and a blind life on each = 8 lives, pair by pair, who flies first alternating |
 | venue | Kaggle T4 only, one life a session, cut at 3.9 h; W52's 30 h (opens Sat 12-26 00:00Z) |
 | number | meals per 1,000 decisions lived in 150k–300k, all four worlds together, every life prorated, unfinished ones too |
 
@@ -42,7 +42,7 @@ So a yes can be trusted; a no is weak: a true doubling is missed about two times
 
 ## It launches only if
 
-`a_v7 may` says so, from the once-only read records: this page is FROZEN, J67's gate names V7, and L7 says B eats or told pays. Each life also needs
+(12-23 11:38: J67's gate did NOT name V7, so as written this page does not launch.) `a_v7 may` says so, from the once-only read records: this page is FROZEN, J67's gate names V7, and L7 says B eats or told pays. Each life also needs
 4.5 h left by `kaggle quota` (priced 4.0 + 0.5). A meter that cannot be read counts as no hours.
 `a_v7 fly`, detached from a clean worktree at the frozen pin, does all eight and the read unattended. A life that is not whole stops it.
 
@@ -59,10 +59,10 @@ Brain A's rates in `a_pilot_h2.md`, `a_pilot_hz.md` and the pages that quote the
 where he lived 150,000 decisions. Every line on those pages compares A with A, so no line moves. Every comparison with brain B's rates was wrong. This reader counts decisions lived,
 as B's do, and a known-answer test holds it there.
 
-## For the sitting, before the freeze
+## The seeds (ruled 12-23, 268)
 
-**The four seeds are not four separate worlds.** sheeprl gives A's four worlds the seeds s, s+1, s+2, s+3 (`dreamer_v3_5.py:537`; the h lives' own logs show it). So 5201 and 5202 share three of
-four rooms and their order of layouts. **I recommend 5201, 5205, 5209, 5213**: 16 different rooms, same price, one line in the code (`in_world.V7_SEEDS`). The older A pilots
+**As ordered, 5201–5204, the four seeds were not four separate worlds.** sheeprl gives A's four worlds the seeds s, s+1, s+2, s+3 (`dreamer_v3_5.py:537`; the h lives' own logs show it). So 5201 and 5202 share three of
+four rooms and their order of layouts. Ruled: **5201, 5205, 5209, 5213**, 16 different rooms at the same price; a test holds them at least 4 apart. The older A pilots
 (4103–4106) had the same overlap.
 
 ## What it cannot show
