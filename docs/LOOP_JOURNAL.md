@@ -6667,3 +6667,12 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - The Director's new page landed mid-slot (06:41); took its first order: 45 own-senses cells flying since 06:49Z. The first launch stopped on its own test (off by one on the last look; 46 meals checked there, none missed), fixed.
 - Not done: V7's gate page (J67 (2)). It must be stamped before the own-senses read is opened.
 - Served: 4 (a read that settles nothing said so; a false number of ours withdrawn), 6, 5 (his next room is being tested).
+
+## 2026-12-23 08:34Z · JACK · J67 (1) read, the gate flying, J68 and J61 frozen and armed
+- J67 (2): V7's page stamped before I opened (1): food-only room, every clause by both meal counts, M ≥ 1.5 × M-x on 8 of 10; each of six clauses shown to fail the gate alone. 120 cells flying on the laptop.
+- J67 (1), read once: line 3. Over plain R: told 2.5 ×, perfect turns 2.1 ×, balance sense 1.0 ×, today's senses 0.6 ×. By the two-food count perfect turns would miss too.
+- J68: L7 built: B told where the hand memory would walk, wrongly told, plain, blind. The arrow equals M's: 584 of 584 remembered places hold food, 0 of 354 scrambled. It starts by itself only if the gate names V7.
+- The laptop walks other lives than the box from the same seed (67 remembered looks against 445 in my test), so my test's "enough looks" line went 100 → 30. A test's own count, not a page's bar.
+- J61 (b): frozen as a screen that seats nobody; one script waits for a seat, times, prices, queues, reads.
+- Not done: Ml, J69's page. No learner number exists from any of this yet.
+- Served: 3 and 4 (show the task can be learned before racing brains in it), 5 (a world he can find his way in), 6 (free machines booked through the thin days).

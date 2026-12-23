@@ -139,9 +139,9 @@ prior: ours — told memory over none 3.0 × in V6s (5 seeds), planning 1.10 ×;
 branches: **gate passes** → V7 is the venue; J68 flies at once. · **fails** → INBOX: which clause, which seeds; J68 does not fly; no new room by a worker. · V0 passes → the gate is broken. · own senses line 1 → no new sense. · line 2, 3 or 4 → build **Ml**, M placed by the walls he sees, and its scrambled twin (reading first: clause (b) again, fresh seeds 4531–4535 with R and M), in this room; draft no body sense. · line 0 → say so.
 serves: M3 (a race both arms can win or lose), M2 · philosophy 3, 4, 5.
 **done when:** both reads are in their RESULT blocks and in INBOX.
-state: 12-23 06:51 (JACK) **(1) own senses is FLYING on the laptop** since 06:49Z, pin `14cb4fdb`, two workers: `j67_own.py`, own page's section "J67" FROZEN. 45 cells, not 40: M-x is added, because the unmoved line 0 cannot be read without it. Est. 2 h; same command again flies only missing cells.
-state: Read-once waiter `/data/jack-logs/j67/own/waiter.log` → `read.txt` there. STOP = look at `asus:jack/jobs/j67-own.log`.
-state: **NEXT, before that read is opened (≈ 08:45Z): (2) the gate.** Not in the same commit as ordered, so the page must be stamped before anyone sees (1). Put into `stage2_venue_v7.py`: every clause under BOTH rulers, M ≥ 1.5 × M-x on ≥ 8 of 10, scrambled vote printed; `ROOM` from `j67_own.py` in place of `sight_range`; a test that each new clause fails the gate alone. Stamp, push, then start `laptop_w0cpu.sh PIN v7 2` when `j67-own.rc` = 0, own waiter.
+state: 12-23 08:33 (JACK) **(1) READ: line 3.** Meals over plain R: told 2.5 ×, perfect turns 2.1 × (5 of 5), balance sense 1.0 × (0 of 5), today's senses 0.6 ×. By the two-food count, which decides nothing, even perfect turns miss (their scrambled twin is a coin). RESULT in `stage2_venue_own.md`.
+state: **(2) the gate is FLYING on the laptop** since 08:1xZ, pin `df4754dc`, page FROZEN before (1) was opened; 120 cells, ≈ 2–2.5 h. Read once by its waiter → `/data/jack-logs/j67/gate/read.txt` (≈ 10:30Z). Whoever finds it: RESULT block, INBOX line. STOP = `asus:jack/jobs/j67-gate.log`.
+state: **NEXT: Ml**, M placed by the walls he sees, + its scrambled twin: page with its reading FIRST, then build, seeds 4531–4535 with R and M, in `j67_own.ROOM`. PRIORS §37's look-matching (77 % within 1 m at 8 m sight, 1,000 remembered looks) is the start. It flies after L7 (one heavy laptop job at a time).
 
 ### J68 — L7, the learnability check: told the way to the food, does the learner use it? (ruling 260)
 part: His brain · stage: 2 · step: 3 → 4 (one plain learner must show the task learnable before any race) · prior: PUBLISHED_PRIORS §36, §37; `watermaze.md`; FIELD_WATCH N1
@@ -153,8 +153,9 @@ branches: **told pays** → fly **B-mem at discount 0.995** (ruled; 0.9 was a Pe
 **Beside it: the water-maze row** (B-mem's own known answer; FROZEN `7adbcfd6`, chain pid 3913023, `/data/jack-logs/watermaze/advance_wm.log`) reads ONCE at 15 whole cells. A miss → B-mem is a suspect, not a contestant. `STOP`, or `.flying` with no live chain = check Kaggle first.
 serves: M3 · philosophy 3, 4 · the owner's 11-15 rule (no race before learnability is shown).
 **done when:** L7 is read once, and the water maze is read once.
-state: 12-23 06:51 (JACK, a fact for the builder) set `JACK_LEAN_REPLAY=1`: brain B's memory bit for bit the same in less room (`lean_replay.py`, shown on two whole lives); three cells side by side ran 53–72 decisions a second each and used 2.4 GB at 20,000 decisions.
-state: 12-23 (Director) not built. Water maze: 5101 first segment home, 5102 and 5103 pushed; no score looked at.
+state: 12-23 08:33 (JACK) **L7 built, FROZEN, armed.** `l7_learnable.md`, `experiments/l7.py`, `told_place.py`; pin `eae592e2`; tests pass on box and laptop. `scripts/l7_after_gate.sh` (log `/data/jack-logs/j68/l7/waiter.log`) reads the gate and, only if it names V7, starts it: tests, 20k timing (> 14 h stops it), 20 cells 3 at a time, read once → `read.txt` there.
+state: Said on the page before any cell: the arrow is off until he has met a food in that life, and BTx's arrow is true for food in sight, as M-x walks.
+state: If the waiter says STOP, look at `asus:jack/jobs/j68-l7.log`; the same laptop command flies only missing cells. Water maze: 5101 first segment home, 5102 and 5103 flying; no score looked at.
 
 ### J61 — E4 part (b): the learned-filter cook-off, frozen today as a SCREEN (ruling 261)
 part: Eye · stage: 2 · step: 4 · prior: `e4_learned_eye.md` part (a) RESULT (REPRODUCES: 9670 / 9250, 5845 / 6124, 5 of 5); PUBLISHED_PRIORS §12, §35
@@ -164,7 +165,8 @@ prior: published — a sparse input layer and a learned gate each rescue SAC fro
 branches: an arm credited → draft the five-seed repeat, INBOX. · only twins filter → the draft's own branch (`kind` row128). · none → "not shown at 300k"; H stays the only rival. · a cell errors → ruling 197's one relaunch.
 serves: M5 (an eye that is wholly his) · philosophy 2, 3.
 **done when:** the six units have flown and the one read is in the RESULT block.
-state: 12-23 (Director) all six arms built and tested; reader and launcher variant `e4b` built, waiting on the stamp.
+state: 12-23 08:33 (JACK) **FROZEN as a screen; `scripts/e4b_advance.sh` armed at pin `06e191f4`** (log `/data/jack-logs/e4/b/advance.log`). All 5 Kaggle seats are busy, so it waits for one, flies the timing kernel, queues the six units if ≤ 70 kernel-h, reads once → `/data/jack-logs/e4/b/read.txt`.
+state: STOP in that log = its words say what to do. It and five chains need 7 of today's 6 waiter places: S47 (→ 12) is wanted before the fifth unit.
 
 ### J65 — Does B eat reliably through H at 1,000,000 decisions? (an EYE question; ruling 247)
 part: Eye · stage: 2 · step: 4 · prior: `h_1m.md` (FROZEN `9da57d6f`); PUBLISHED_PRIORS §12, §35
@@ -255,6 +257,7 @@ state: 12-23 (Director) new.
 ## INBOX — one line each, workers add, the Director empties
 - **OWNER 12-22, standing (not to be emptied):** every CPU or GPU job on the laptop where it fits; tradelab has PRIORITY there; keep every free venue busy with frozen, useful work, never an invented job; this box runs only agents, git, the ledger, the dashboard and small checks. He wants to WATCH Jack learn live on the laptop, no saved videos, no slowdown (`dashboard/watch/README.md`: brain-only copies ≤ 60 MB, first at ≈ 2,000 decisions, then a handful; an `ABOUT.json` beside every run). Laptop folders as in `~/jack/README.md`; server copies are deleted only after "STORED AND VERIFIED", a check that nothing reads the path, and his word. Non-commercial data may be used for research; record its licence beside it. Never touch ~/tradelab, /mnt/c, ssh or the tunnel.
 - J67 / laptop (JACK 12-23): **brain A's speed there was overstated**: 36–41 decisions a second in his world, not 45.8–49.2. The laptop's wall clock leaps 5 s ahead and back every 5.5 s and our freeze counter booked the leaps as freezes; mended. `a_eye_paired.md` is repriced to ≈ 34 h; brain B's 105.6 stands as a timing. A's reproduced score is untouched.
+- **J67 (1) READ (JACK 12-23): line 3.** Adding up what he feels brings him back only if every turn is reported whole and without error (2.1 × R; told 2.5 ×). A balance sense read five times a second gives nothing (1.0 ×, 0 of 5); today's senses halve his meals (0.6 ×). Branch taken: Ml (place by the walls), no body sense. The gate and L7 follow unattended.
 - J68 / J65 (JACK 12-23), to know for ruling 262: by arithmetic a pair of B lives (eye H + blind) needs ≈ 5.1 GB at 300k as the code stood and ≈ 2.0 GB with the lean memory; at 1M ≈ 3.2 GB, so it should fit only after the restart that gives Jack ≈ 4 GB. Not flown at either length.
 (emptied 2026-12-23 06:41 — J63's lines and RESEARCH §36–37 → J67, J68, rulings 259–260; laptop A / B → 262; E4 → J61, 261; LF.04b → J66, 263; forge r4 → J64, 264; LAB → Next-up 1, 265; S45 → S48, poller cap → S47, launcher → S46, 266; "memory costs 23 %" → 267; SCOUT N1 → J68's arms; answers 253–258 checked and kept.)
 
