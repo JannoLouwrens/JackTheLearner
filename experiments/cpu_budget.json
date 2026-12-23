@@ -4019,16 +4019,16 @@
     },
     "2026-12-23": {
       "by_spec": {
-        "detached:advance_wm.log": 172.99,
+        "detached:advance_wm.log": 183.86,
         "detached:chain_h1m_2.log": 184.13,
         "detached:chain_h1m_3.log": 184.42,
         "detached:chain_h1m_4.log": 183.65,
         "detached:chain_h1m_5.log": 183.36,
-        "detached:launch_j62_pilot_hz_s4105.log": 11.22,
+        "detached:launch_j62_pilot_hz_s4105.log": 21.98,
         "detached:read_waiter.log": 8.15,
-        "detached:waiter_hz_read.log": 0.43
+        "detached:waiter_hz_read.log": 0.88
       },
-      "used_s": 928.35
+      "used_s": 950.43
     }
   },
   "last_child_s": {
