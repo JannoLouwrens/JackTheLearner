@@ -95,3 +95,13 @@ second, 1,071 MiB.
   Tradelab froze all three (118, 56, 99 s), so by this page's own rule none is a timing: use ≈ 46 as an estimate.
 - **A whole life:** `laptop_brain_a.sh PIN life SEED WORLD ORDER/RUN` flies the Kaggle pilots' job here Smoke 12-23: a blind
   life of 5,000 decisions (seed 976) ran whole, lives logged, world-model loss 26.2 → 4.1, brain copies of 8.5 MB. Not shown: memory at 300,000 decisions.
+
+## Brain B's known answer here — THE RULE, written 2026-12-23 before any run (owner 12-22: B's row must come home too)
+- **Row:** `experiments/brain_b.py` row 1b, unedited: Pendulum-v1, 20,000 steps, the library's SAC and ours on seeds 5–19, a never-learns
+  control on 5–9. Band [-314.7, -282.1] on each 15-seed mean (published -298.4); ours counts only if the library reproduces; VOID if the
+  control reaches the band. On Kaggle: library -309.3, ours -302.0, control -1227.7. The code that judges is `verdict_row1`, as it was.
+- **Differs from Kaggle:** Python 3.12.x, torch 2.15.0, jax 0.11.2, numpy 2.5.5 (the box's jack-std, where his world runs) and the machine.
+- **One flight, one read.** Both reproduce → brain B's results from this laptop may count, on the CPU and these packages only; it says
+  nothing about his world, where a frozen page still names its venue. A miss → not used for B; the versions are the first suspect, and
+  the same packages on Kaggle separate them from the machine. No second seed set.
+- How: `scripts/laptop_brain_b.sh PIN check`, then `PIN row1b`; three at a time in Jack's 1.9 GB.
