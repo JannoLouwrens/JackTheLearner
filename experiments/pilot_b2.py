@@ -122,7 +122,7 @@ def make_world(seed: int, move_cost_dial: bool = False,
                paint: str | None = None, terminal_obs: str | None = None,
                eye_blackout: tuple | None = None,
                relocate_after_meal: bool | None = None,
-               hindsight: str | None = None):
+               hindsight: str | None = None, room: dict | None = None):
     """The pilot's world. `eye` (J17): None = JackEnv's own default eye, the
     call below unchanged; only J17's arms name one. eye_frame / motor_frame default "world" = the f-card's
     world byte for byte (the floor cards never pass them); the pilot's runs get
@@ -141,6 +141,8 @@ def make_world(seed: int, move_cost_dial: bool = False,
         kw["relocate_after_meal"] = bool(relocate_after_meal)
     if hindsight is not None:            # J38 eye-race arms only; None = the old call
         kw["hindsight"] = hindsight
+    if room is not None:                 # J68's L7 arms only (the V7 room); None = the old call
+        kw.update(room)
     return JackEnv(seed=seed, difficulty=DIFFICULTY, reward=reward,
                    random_needs=NEEDS_S_TRP, random_layout=True,
                    lazy_contact_audio=True, spawn_clear=SPAWN_CLEAR_R,
@@ -783,6 +785,16 @@ PILOT_R2_ARMS = {
 }
 R2_ARMS = ("R2-BK1", "R2-P0", "R2-P2", "R2-P6", "R2-C5")
 
+# J68 L7 (prereg/l7_learnable.md, ruling 260): told the way to the food, does the learner use it? S2-B (B+K1 as
+# seated, the venue gate's own body, eye and dark spells) in J67's food-only short-sight room, 300k decisions; BT = + the
+# hand memory's arrow, BTx = + the scrambled memory's arrow, Z = the eye zeroed. SEPARATE dict.
+L7_T = 300_000
+L7_SEEDS = (5201, 5202, 5203, 5204, 5205)
+L7_ROOM = {"arena_size": 9.0, "anchor_food": True, "food_sight_range": 1.5}
+_L7_BASE = dict(PILOT_S2_ARMS["S2-B"], param_resets=list(R2_RESETS), room=dict(L7_ROOM))
+PILOT_L7_ARMS = {"L7-B": dict(_L7_BASE), "L7-BT": dict(_L7_BASE, told="M"),
+                 "L7-BTx": dict(_L7_BASE, told="M-x"), "L7-Z": dict(_L7_BASE, blind=True)}
+
 
 def r2_cells() -> list:
     """Rung S's 30 cells, seed-major; each twin sits right after its own seed's
@@ -887,7 +899,7 @@ def arm_cfg(arm: str) -> dict:
               J24K1_ARMS, PILOT_B20_ARMS, PILOT_MF_ARMS, PILOT_ER_ARMS,
               PILOT_S2_ARMS, PILOT_R2_ARMS, PILOT_R3_ARMS, PILOT_R3S_ARMS, PILOT_E2_ARMS, PILOT_E2NB_ARMS,
               PILOT_E2B_ARMS, PILOT_K1B_ARMS, PILOT_E2CM_ARMS, PILOT_E3_ARMS, PILOT_S2H_ARMS,
-              PILOT_H1M_ARMS, PILOT_E4_ARMS, PILOT_R4_ARMS):
+              PILOT_H1M_ARMS, PILOT_E4_ARMS, PILOT_R4_ARMS, PILOT_L7_ARMS):
         if arm in d:
             return d[arm]
     raise KeyError(arm)
@@ -911,7 +923,12 @@ def pilot_world(arm: str, food_floor_only: bool, eye_frame: str = "world",
                          eye_blackout=(None if c.get("eye_blackout") is None else
                                        (c["eye_blackout"][0], tuple(c["eye_blackout"][1]))),
                          relocate_after_meal=c.get("relocate_after_meal"),
-                         hindsight=c.get("hindsight"))
+                         hindsight=c.get("hindsight"), room=c.get("room"))
+        if c.get("told"):                                    # J68's L7 arms BT / BTx only
+            from experiments.told_place import ToldPlace
+            if c["told"] not in ("M", "M-x"):
+                raise ValueError(f"told {c['told']!r}")
+            return ToldPlace(env, seed, scramble=c["told"] == "M-x")
         if c.get("shuffled") == "bins":
             from experiments.blind_eye import ShuffledBins   # J24's bins twin
             return ShuffledBins(env, seed)

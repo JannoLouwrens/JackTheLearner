@@ -6,9 +6,12 @@
 #   PIN timing  20,000 decisions of B on eye H in his own world (E2CM-H, timing seed 973), alone: a speed and a memory peak, no meals
 #   PIN fit     2, 3, then 4 cells of B side by side (eye H and its blind twin): speed and memory of each (b_side_by_side.py), no meals
 #   PIN lean    is lean_replay.py the same memory? B on eye H and its blind twin, 40,000 decisions cut and carried, with SB3's memory and the lean one
+#   PIN l7      J68's L7 (prereg/l7_learnable.md): a timing cell, then 20 lives of B in J67's room, 3 at a time, into runs/J68/l7/; the
+#               same command again flies only the cells that are missing. Its own checkout.
 set -eu
-PIN=${1:?full sha}; CMD=${2:?check, row1b, timing, fit or lean}
+PIN=${1:?full sha}; CMD=${2:?check, row1b, timing, fit, lean or l7}
 E=$HOME/jack/envs/brainb; R=$HOME/jack/tmp/brain_b; OUT=$HOME/jack/runs/R249/brain_b
+[ "$CMD" != l7 ] || R=$HOME/jack/tmp/j68_l7
 export UV_CACHE_DIR=$HOME/jack/uv-cache PATH=$HOME/.local/bin:$PATH OMP_NUM_THREADS=1 JAX_PLATFORMS=cpu PYTHONPATH=$R
 export XLA_FLAGS="--xla_cpu_multi_thread_eigen=false intra_op_parallelism_threads=1"
 [ -d $R ] || git clone -q https://github.com/JannoLouwrens/JackTheLearner $R
@@ -28,9 +31,24 @@ for a in ("lib", "ours"):
     assert c["episodes"] == 2, c
     print("RUNS", a, c["wall_s"], "s", flush=True)
 P
-if [ "$CMD" = timing ] || [ "$CMD" = fit ] || [ "$CMD" = lean ]; then
+if [ "$CMD" = timing ] || [ "$CMD" = fit ] || [ "$CMD" = lean ] || [ "$CMD" = l7 ]; then
   [ -x $E/bin/gcc ] || { printf '#!/bin/sh\nexec %s "$@"\n' "$HOME/jack/envs/cc/bin/jack-cc" > $E/bin/gcc; chmod +x $E/bin/gcc; }
   export JACK_NATIVE_DIR=$E/native PATH=$E/bin:$PATH
+  if [ "$CMD" = l7 ]; then
+    S=$HOME/jack/runs/J68/l7; mkdir -p $S; export JACK_LEAN_REPLAY=1
+    [ ! -e $S/PIN ] || [ "$(cat $S/PIN)" = "$PIN" ] || { echo "begun at another pin: $(cat $S/PIN)"; exit 2; }
+    echo "$PIN" > $S/PIN
+    cat > $S/ABOUT.json <<'J'
+{"title":"If Jack is told where the food is, does he learn to go there?",
+"why":"In the bigger room it pays to remember where food was. Before we ask which brain learns to remember, we check that a brain can learn to use the answer when it is simply given.",
+"how":"Jack's brain learns from nothing, 20 times. In some lives an arrow points to food a perfect memory would choose, in some the arrow is wrong, in some there is none, and in some he is blind.",
+"pass":"With the true arrow he must eat at least half as much again as without, on four of five layouts, and wrong arrows must not help.",
+"next":"If he uses the arrow, brains that must remember by themselves are tried next. If not, more memory would not help him yet."}
+J
+    $E/bin/python tests/test_l7.py learn
+    [ -s $S/timing.json ] || $E/bin/python -m experiments.l7 timing "$S"
+    exec $E/bin/python -m experiments.l7 run "$S" 3
+  fi
   if [ "$CMD" = fit ]; then
     F=$HOME/jack/tmp/brain_b_fit; rm -rf "$F"; mkdir -p "$F" $OUT
     exec $E/bin/python -m experiments.b_side_by_side "$F" "$OUT/fit.json"

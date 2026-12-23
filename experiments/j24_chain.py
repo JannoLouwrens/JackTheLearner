@@ -105,9 +105,12 @@ E3_ONLY = ("E3-A", "E3-X")
 # loaded as plain SAC would stop handing the critic's gate to the actor (tests/test_e4b_chain.py).
 # So does A: on plain SAC its pruned weights would grow back.
 E4_ONLY = ("E4-D", "E4-D-N", "E4-G", "E4-G-N", "E4-A", "E4-A-N")
+# J68 L7 (prereg/l7_learnable.md): B+K1 in J67's room, plain / told / wrongly told / blind. The room keeps the gate's dark
+# spells, but no DarkScorer or shadow body is flown (no `memfloor` in the record): nothing here reads the dark.
+L7_ONLY = ("L7-B", "L7-BT", "L7-BTx", "L7-Z")
 CARRIED_ARMS = (J24_ONLY + J24K1_ONLY + B20_ONLY + MF_ONLY + ER_ONLY + S2_ONLY + R2_ONLY
                 + R3_ONLY + R3S_ONLY + E2_ONLY + K1B_ONLY + E2B_ONLY + E2CM_ONLY + E3_ONLY
-                + S2H_ONLY + H1M_ONLY + E4_ONLY)
+                + S2H_ONLY + H1M_ONLY + E4_ONLY + L7_ONLY)
 MF_FILE = "memfloor.pkl"
 ER_FILE = "racecount.json"
 ER_WINDOW = 50_000                # beside-table window (prereg "Beside")
@@ -494,7 +497,7 @@ def run_cell_carried(arm: str, seed: int, T: int, *, carry_dir, resume_from=None
     venv = VecNormalize(DummyVecEnv([lambda: rr.carried_lives_cls()(
                             world(seed), partial_path=partial_path)]),
                         norm_obs=True, norm_reward=False, clip_obs=10.0)
-    mf = c.get("eye_blackout") is not None
+    mf = c.get("eye_blackout") is not None and arm not in L7_ONLY
     er = arm in ER_ONLY
     want = {"j24_arm": arm, "seed": int(seed), "T": int(T), "cfg": json.loads(json.dumps(c)),
             "chunk": int(chunk), "warmup": int(pb.WARMUP), "trace_every": int(pb.TRACE_EVERY)}
@@ -672,6 +675,11 @@ def run_cell_carried(arm: str, seed: int, T: int, *, carry_dir, resume_from=None
         rec["weight_decay"] = float(opt["weight_decay"])
     if critic is not None:               # E2B-S / E3 / E4 only, as run_b records it
         rec["critic"] = critic
+    if arm in L7_ONLY:
+        rec["terminal_obs"], rec["room"] = c["terminal_obs"], c["room"]
+        rec["eye_blackout"] = c["eye_blackout"]
+        if c.get("told"):
+            rec["told"] = dict(w.env.told, arrow=c["told"])
     if arm in K1B_ONLY:                  # as run_b + run_pilot_cell add them
         rec["terminal_obs"] = c.get("terminal_obs")
         if buf["buffer_size"] is not None:
