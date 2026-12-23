@@ -1,5 +1,5 @@
 #!/bin/bash
-# RUNS ON THE LAPTOP under ~/bin/laprun. LAB pilots in his world, envs/w0cpu (built by laptop_w0cpu.sh), no learner.
+# RUNS ON THE LAPTOP under ~/bin/laprun. LAB pilots in his world, envs/w0cpu (built by laptop_job.sh), no learner.
 #   bash laptop_lab.sh PIN MODULE WORKERS "ARM ARM ..." "SEED SEED ..."   arms in order within a seed; seeds in parallel
 # Cells already home are skipped. Results: ~/jack/runs/LAB/MODULE/
 set -eu

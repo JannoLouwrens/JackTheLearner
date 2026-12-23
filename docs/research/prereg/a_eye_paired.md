@@ -9,7 +9,7 @@ Written before the one blind life (`a_pilot_hz.md`) was read. That life can with
 |---|---|
 | arms | A on H (`e2h`) and A on H with the 256 eye numbers zeroed (`e2hz`), as `a_pilot_h2.md` / `a_pilot_hz.md` froze them: same nets, body numbers, needs, rewards; 300,000 decisions |
 | seeds | **4111–4118**, both arms on each (searched for: used nowhere). 4103–4106 are not reused: their seeing rates are known |
-| venue | the laptop, all 16 lives there, a seed's two lives back to back (`scripts/laptop_brain_a.sh PIN life SEED WORLD ORDER/RUN`) |
+| venue | the laptop, all 16 lives there, a seed's two lives back to back (`scripts/laptop_run.sh ORDER/RUN world HOURS PAGE FILE 'python -u -m experiments.brain_a.laptop life --world W --seed S --out $RUN'`) |
 | number | late meals per 1,000 decisions in 150k–300k, every life prorated (`a_pilot_read.late_rate`, unchanged) |
 
 Prior: published — two searches (12-23, result summaries only, papers not opened) found no blind twin of a world-model learner in a foraging world. Near it:

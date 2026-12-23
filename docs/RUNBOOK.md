@@ -1821,12 +1821,12 @@ To switch it off: remove the `gap_fill.sh` line from the crontab.
   JACK_LOOP_FALLBACK=opus`. To undo: put hours 7 and 19 back on the plain jack
   line and delete the fable line.
 
-## Waiting for a laptop job (2026-12-23)
-Start the job with `laprun NAME`, then, while it runs, from MAIN:
-`scripts/launch_detached.sh DIR/waiter.log scripts/laptop_wait.sh NAME jack/runs/ORDER/RUN/x.json DIR HOURS -- env PYTHONPATH=$PWD /data/venvs/jack-std/bin/python -m experiments.MODULE read {}`
-(`{}` = the copy brought home). It reads ONCE, after the job's exit code is 0, into
-`DIR/read.txt`; every other ending says STOP or REFUSED. Two such waiters may live
-beside the Kaggle ones (`POLLER_CAPS`). Do not write another by hand.
+## A laptop job (2026-12-23)
+One command, `scripts/laptop_run.sh ORDER/RUN ENV HOURS PAGE FILE CMD [READER...]` (its header has an example):
+it checks the pin is pushed and PAGE is frozen there, starts the job, waits, brings FILE home to
+`/data/jack-logs/order/run/`, reads it ONCE into `read.txt`, and writes both receipts (backend `laptop`: pin, exit
+code, hours awake). Every other ending says REFUSED or STOP in `waiter.log`. If this box restarted meanwhile, give
+the same command again: it attaches to the running job. Two may wait at a time (`POLLER_CAPS`). Write no other by hand.
 
 ## The owner's dashboard (2026-11-15)
 

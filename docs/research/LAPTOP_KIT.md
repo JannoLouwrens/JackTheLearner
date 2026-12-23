@@ -90,10 +90,10 @@ second, 1,071 MiB.
 (T4 34.3). By the table above the machine and torch 2.7.1 are trusted for brain A. Records: `/data/jack-logs/brain_a/laptop_a2off/`.
 - Time: 3,256–4,253 s awake a seed, and 5,415–11,354 s frozen for tradelab: a job here takes 2.7–4.5 × its own running time at these hours.
 - The timing cell that followed died in 10 s: his world compiles its C physics into `/data`, which this user cannot write. It printed
-  `timing_valid: true` and 1,941 decisions a second all the same. Both fixed (`8505b6f8`); `scripts/laptop_brain_a.sh PIN world|timing` is the way in.
+  `timing_valid: true` and 1,941 decisions a second all the same. Both fixed (`8505b6f8`); `scripts/laptop_run.sh` (ENV `world`) is the way in.
 - **Speed in his world (s2, 20,000 decisions):** three tries, **36.0 / 40.6 / 39.6 decisions a second**, ≈ 2.5 × the T4's 15.21, 440–472 MiB of GPU.
   (Corrected 12-23: this line said 45.8 / 45.8 / 49.2 "awake", taking off 118, 56 and 99 s of freezing that our own clock most likely made up; see "Clocks" below.)
-- **A whole life:** `laptop_brain_a.sh PIN life SEED WORLD ORDER/RUN` flies the Kaggle pilots' job here Smoke 12-23: a blind
+- **A whole life:** `laptop_run.sh` with ENV `world` and CMD `python -u -m experiments.brain_a.laptop life --world W --seed S --out $RUN` flies the Kaggle pilots' job here Smoke 12-23: a blind
   life of 5,000 decisions (seed 976) ran whole, lives logged, world-model loss 26.2 → 4.1, brain copies of 8.5 MB. Not shown: memory at 300,000 decisions.
 
 ## Brain B's known answer here — THE RULE, written 2026-12-23 before any run (owner 12-22: B's row must come home too)
