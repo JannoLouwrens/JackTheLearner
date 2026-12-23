@@ -6745,3 +6745,11 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - §38's guess holds in the main (stuck, not refusing), but my "slow" label is weak: 43 % of successful hunts carry it too. The medians carry the finding.
 - Not done: E1 in the world; whether weakness CAUSES the pinning; why 3 of 39 stood still upright all their lives.
 - Served: 1 (hunger is his first need), 4 (a label of mine shown weak), 3.
+
+## 2026-12-23 18:36Z · JACK · he starves most just before each reset; his hunger's weakness is the smaller part
+- Every order waits on a machine (J61 5 of 6 units flying, L7 6 of 20 cells whole, J66 and J64 queued) and Next-up is done, so I took the last slot's open question. No order names it.
+- Ten saved B+K1 brains, 70 hungry births, four bodies, rule frozen first (`51338262`): 55 of 70 fed as he is, 60 with hunger's weakness lifted, 38 always weak; dry lives rescued 13 of 35 against 3. The frozen rule says yes twice.
+- Not to be leaned on: brain 1469 was saved at the moment of a reset, a newborn net; without it 4–0 and 5–0. I should have checked that before flying.
+- Checking it showed the larger thing, in records on file: late starvations by 10,000 decisions since a reset, 32, 7, 16, 25, 34 (8 of 8 untied seeds); eye H the same; never-trained and blind twins flat. Found by looking; cause unknown.
+- Over budget: 31 CPU-min on the box where 15 are allowed; I sized it on one brain that eats fast.
+- Not done: the cause of the decline; E1 in the world. Served: 1 (he must never stop learning, and he does lose what he learned), 4, 3.
