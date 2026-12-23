@@ -4019,21 +4019,23 @@
     },
     "2026-12-23": {
       "by_spec": {
+        "T0.28": 91.37,
+        "T0.31": 5.48,
         "T0.33": 2.72,
         "T0.34": 31.28,
-        "detached:advance.log": 0.36,
-        "detached:advance_wm.log": 1386.78,
-        "detached:chain_h1m_2.log": 560.2,
+        "detached:advance.log": 0.91,
+        "detached:advance_wm.log": 1408.17,
+        "detached:chain_h1m_2.log": 571.32,
         "detached:chain_h1m_3.log": 778.61,
-        "detached:chain_h1m_4.log": 558.62,
-        "detached:chain_h1m_5.log": 558.88,
+        "detached:chain_h1m_4.log": 569.63,
+        "detached:chain_h1m_5.log": 569.53,
         "detached:launch_j62_pilot_hz_s4105.log": 773.67,
-        "detached:read_waiter.log": 23.95,
+        "detached:read_waiter.log": 24.43,
         "detached:s7test_231834.log": 0.09,
-        "detached:waiter.log": 16.25,
+        "detached:waiter.log": 17.37,
         "detached:waiter_hz_read.log": 9.64
       },
-      "used_s": 4701.05
+      "used_s": 4854.22
     }
   },
   "last_child_s": {
@@ -4097,10 +4099,10 @@
     "T0.25": 10.03,
     "T0.26": 229.12,
     "T0.27": 3.18,
-    "T0.28": 174.74,
+    "T0.28": 91.37,
     "T0.29": 200.37,
     "T0.30": 40.62,
-    "T0.31": 5.25,
+    "T0.31": 5.48,
     "T0.32": 8.03,
     "T0.33": 2.72,
     "T0.34": 31.28,
