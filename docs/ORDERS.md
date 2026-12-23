@@ -240,7 +240,9 @@ CHAMPIONS l. 121 (ruling 194) until a sitting registers its row.
 **Do.** One command that, from a pushed pin, starts a laptop job, writes its receipt (job, pin, venue, start, rc, hours awake) where Kaggle's go, arms `laptop_wait.sh`, and brings the run home; job folders `~/jack/runs/ORDER/RUN/`. An unreachable laptop is a named refusal, a pause is not a hang. Replace the three `laptop_*.sh` entry patterns only where that makes the code smaller.
 serves: J67, J68 · philosophy 5.
 **done when:** one real J67 or J68 job has gone through it end to end.
-state: 12-23 (Director) new; the waiter half exists (`765b924d`).
+state: 12-23 15:30 (SYSTEM) **DONE** (`7de0cb20`). `scripts/laptop_run.sh` (header = example; RUNBOOK "A laptop job"). A real J67 cell went through whole in 12 min: the same life as this morning's (40,000 decisions, 6.05 meals per 1k), receipts in `gpu_submissions.jsonl`, 0.193 h awake.
+state: HOURS count the job's time awake, so tradelab's freezes and sleep are no hang. Old launchers for brain A and the foragers are deleted.
+state: LEFT, after L7 is read: delete `laptop_brain_b.sh` and `l7_after_gate.sh` with its test (ruling 269 holds the latter; L7's recovery uses the former). Untried for real: ENV `world` (GPU) and `brainb`.
 
 ### S48 — Ten failed tests with no named fate (S45's line; ruling 266)
 **Do.** (1) Write the fates in the registry's own form (`FAIL-DISPOSED`, ruling 266): `DP.05`, `HR.5`, `LT.02`, `T3.09`, `T4.02`, `W1.00` → stage 3. (2) `T0.13`, `T0.17`, `T0.23`, `T0.35` judge our own tools: read each one's failing clause and REPAIR the fault it names, one a slot, `T0.13` first (`T0.18`, `T0.19` rest on it). Never touch the clause. (3) The UNREACHABLE count stays reporting-only.

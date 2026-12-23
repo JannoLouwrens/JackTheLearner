@@ -7,7 +7,7 @@ set -eu
 JOB=$1 PIN=$2 ENV=$3 CMD=$5; J=$HOME/jack; E=$J/envs/$ENV; R=$J/tmp/co_$JOB; export RUN=$J/runs/$4
 export UV_CACHE_DIR=$J/uv-cache PATH=$HOME/.local/bin:$PATH
 [ ! -s "$RUN/PIN" ] || [ "$(cat "$RUN/PIN")" = "$PIN" ] || { echo "REFUSED: begun at another pin: $(cat "$RUN/PIN")"; exit 2; }
-[ -d "$R" ] || git clone -q --reference-if-able "$J/repo" https://github.com/JannoLouwrens/JackTheLearner "$R"
+[ -d "$R" ] || git clone -q https://github.com/JannoLouwrens/JackTheLearner "$R"
 cd "$R"; git fetch -q; git checkout -q --detach "$PIN"
 [ "$(git rev-parse HEAD)" = "$PIN" ] && [ -z "$(git status --porcelain)" ] || { echo "REFUSED: not clean at $PIN"; exit 2; }
 if [ ! -x "$E/bin/gcc" ]; then

@@ -606,7 +606,7 @@ def team() -> dict:
 
 
 # ── running now: this box and the free cloud ────────────────────────────────
-WHERE = {"kaggle": "Kaggle GPU", "kaggle-cpu": "Kaggle processor", "colab": "Colab GPU"}
+WHERE = {"kaggle": "Kaggle GPU", "kaggle-cpu": "Kaggle processor", "colab": "Colab GPU", "laptop": "The laptop"}
 KAGGLE = "/data/venvs/kaggle/bin/kaggle"
 KAGGLE_RECHECK_S = 540          # ask Kaggle about a running job at most every ~10 minutes
 LIVE, GONE = ("running", "queued"), ("complete", "error", "cancel")

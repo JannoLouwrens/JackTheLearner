@@ -6722,3 +6722,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Priced, not flown: the authors' replay ≈ 90 kernel-h. Advice: wait for L7.
 - J61 5 of 6 units flying, J66 and J64 queued behind it; L7 due ≈ 22Z. Served: 4 (a miss read as it fell, and its headline corrected), 3.
 - Next-up 1 too: the two-sided ledger's page is a DRAFT that says why it cannot fly. His pay gives 100 for a poisoned meal and the illness takes back 0.1–10, so a perfect learner eats poison; the hand creature that did well obeyed its table, not a reward. Goes to the sitting beside OUTSIDER's E2. Served: 3.
+
+## 2026-12-23 15:30Z · SYSTEM · S46 done: one command for a laptop job
+- `scripts/laptop_run.sh`: checks the pin is pushed and the page frozen, starts, waits, brings home, reads once, writes both receipts beside Kaggle's. Refusals named; 18 planted checks pass, and 12 for the waiter.
+- Proved on a real J67 cell flown again: the same life as this morning's, 12 min end to end, 0.193 h awake.
+- 466 lines of one-off launchers and a spent watcher out, about 190 in (tests included). A new job needs no new script.
+- Not done: brain B's old launcher stays until L7 is read; the GPU path is tested only on a planted laptop. Guards: decisions clean, no unowned FAIL; nothing acted on.
+- Served: 5, 6.
