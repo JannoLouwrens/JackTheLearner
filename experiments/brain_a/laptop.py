@@ -151,6 +151,30 @@ def timing(out: str) -> dict:
     return timing_answer(r, clock.frozen, peak)
 
 
+def life(out: str, seed: int, world: str, total: int = 0) -> dict:
+    """One life of A as Kaggle flies it (in_world._PILOT_TAIL: a2off preset, life log, raw lives in the record),
+    here. Differences: no wall deadline short of 40 h (tradelab's freezes are not his running time) and the brain
+    alone saved 12 times for the owner's window. Reads nothing: meals are the prereg's reader's."""
+    from experiments.brain_a import in_world as iw
+    total = total or iw.PILOT_N
+    name, clock = f"life_{world}_s{seed}", AwakeClock()
+    rec, lives = os.path.join(out, name + ".json"), os.path.join(out, "lives_" + name)
+    if os.path.exists(rec) or os.path.exists(lives):
+        raise SystemExit(f"REFUSED: {name} was begun in {out}; a life is flown once, a worker looks first")
+    r = iw.run(out, total=total, seed=seed, device="cuda", deadline_s=40 * 3600, name=name, preset="a2off",
+               world=world, life_log=lives, watch_every=max(1000, total // 12))
+    raw = [json.loads(x) for f in sorted(os.listdir(lives)) for x in open(os.path.join(lives, f)) if x.strip()]
+    with open(rec) as h:
+        d = json.load(h)
+    d.update(lives=raw, lr0=False, seed=seed, frozen_s=round(clock.frozen, 1), venue="laptop")
+    with open(rec, "w") as h:
+        json.dump(d, h, default=str)
+    awake = r["wall_s"] - clock.frozen
+    return {"name": name, "rc": r["rc"], "cut": r["cut"], "last_step": r["last_step"], "wall_s": r["wall_s"],
+            "frozen_s": d["frozen_s"], "lives_logged": len(raw),
+            "decisions_per_awake_s": round(r["last_step"] / awake, 2) if r["last_step"] and awake > 0 else None}
+
+
 def aside(out: str, cmd: str) -> None:
     """An earlier try's result is not this run's: chain_a2off.sh greps the file by name (12-22)."""
     f = os.path.join(out, f"RESULT_{cmd}.json")
@@ -160,9 +184,14 @@ def aside(out: str, cmd: str) -> None:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=("check", "a2off", "timing"))
+    ap.add_argument("cmd", choices=("check", "a2off", "timing", "life"))
+    ap.add_argument("--seed", type=int)
+    ap.add_argument("--world", choices=("e2h", "e2hz"))
+    ap.add_argument("--total", type=int, default=0, help="life: decisions, 0 = the pilots' 300,000")
     ap.add_argument("--out", default=os.path.expanduser("~/jack-out"))
     a = ap.parse_args(argv)
+    if a.cmd == "life" and (a.seed is None or a.world is None):
+        ap.error("life needs --seed and --world")
     v = apart(check)
     print("CHECK", json.dumps(v), flush=True)
     if not v["ok"]:
@@ -175,11 +204,14 @@ def main(argv=None) -> int:
     os.environ.setdefault("TORCHINDUCTOR_COMPILE_THREADS", "1")
     os.makedirs(a.out, exist_ok=True)
     aside(a.out, a.cmd)
-    res = a2off(a.out) if a.cmd == "a2off" else timing(a.out)
+    res = (life(a.out, a.seed, a.world, a.total) if a.cmd == "life" else
+           a2off(a.out) if a.cmd == "a2off" else timing(a.out))
     res["versions"] = v
     with open(os.path.join(a.out, f"RESULT_{a.cmd}.json"), "w") as h:
         json.dump(res, h, indent=1, default=str)
     print(a.cmd.upper(), json.dumps(res, default=str), flush=True)
+    if a.cmd == "life":
+        return 0 if res["rc"] == 0 and not res["cut"] else 1
     return 0 if a.cmd == "a2off" or res["timing_valid"] else 1
 
 

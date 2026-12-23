@@ -90,4 +90,28 @@ if __name__ == "__main__":
     for r, frozen, valid, rate in ((ok, 0.0, True, 20.0), (ok, 40.0, False, 20.0), (dead, 0.0, False, None)):
         v = laptop.timing_answer(r, frozen, [])
         assert (v["timing_valid"], v["decisions_per_s"]) == (valid, rate) and "1941" not in json.dumps(v), v
+    from experiments.brain_a import in_world as iw                             # a life here = Kaggle's life
+    kw = dict(total=300_000, seed=4105, preset="a2off", world="e2h", life_log="/x")
+    a, b = iw.overrides(**kw), iw.overrides(**kw, watch_every=25_000)
+    assert [(x, y) for x, y in zip(a, b) if x != y] == [("checkpoint.every=1000000000", "checkpoint.every=25000")]
+    assert len(a) == len(b) and "buffer.checkpoint=False" in b, "the watch copy must hold no replay"
+    seen = []
+
+    def fake(out, **k):
+        seen.append(k)
+        os.makedirs(k["life_log"])
+        open(k["life_log"] + "/lives_1.jsonl", "w").write('{"start": 0, "decisions": 9, "meals": 1, "cause": "energy"}\n')
+        json.dump({"rc": 0, "world": k["world"]}, open(os.path.join(out, k["name"] + ".json"), "w"))
+        return {"rc": 0, "cut": False, "last_step": k["total"], "wall_s": 100.0}
+    iw.run = fake
+    with tempfile.TemporaryDirectory(dir="/data/tmp") as d:
+        v = laptop.life(d, 4105, "e2hz")
+        rec = json.load(open(d + "/life_e2hz_s4105.json"))
+        assert "meals" not in json.dumps(v) and rec["lives"][0]["meals"] == 1 and rec["seed"] == 4105, (v, rec)
+        assert (seen[0]["total"], seen[0]["world"], seen[0]["preset"]) == (300_000, "e2hz", "a2off"), seen
+        try:
+            laptop.life(d, 4105, "e2hz")
+            raise AssertionError("the same life was flown twice")
+        except SystemExit:
+            assert len(seen) == 1
     print("test_laptop_kit: ALL PASS")

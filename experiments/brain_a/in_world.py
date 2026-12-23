@@ -338,7 +338,7 @@ def overrides(total: int = SMOKE_DECISIONS, seed: int = 0, motor: str = "body",
               device: str = "cuda", compile_on: bool = True, keys: str = "flat",
               ckpt_every: int = 0, resume_from: str = None, buffer_size: int = None,
               preset: str = "rows", world: str = "pilot", lr0: bool = False,
-              life_log: str = None, extra: list = None) -> list:
+              life_log: str = None, extra: list = None, watch_every: int = 0) -> list:
     """rows.BASE with the DMC-only keys swapped for his world. The runner is never edited.
     keys="per_sense": the encoder AND decoder mlp keys become the five senses (the decoder is
     named explicitly though the preset defaults it to the encoder, so the arm cannot silently
@@ -379,6 +379,11 @@ def overrides(total: int = SMOKE_DECISIONS, seed: int = 0, motor: str = "body",
                 "checkpoint.every=1000000000": f"checkpoint.every={int(ckpt_every)}",
                 "checkpoint.save_last=False": "checkpoint.save_last=True"}
         out = [swap.get(o, o) for o in out] + ["checkpoint.memmap_buffer=copy"]
+    if watch_every:
+        # the owner's window (dashboard/watch): the brain alone every N decisions, no replay, never resumed from
+        if ckpt_every or resume_from:
+            raise ValueError("watch_every is not a resume: use it without ckpt_every / resume_from")
+        out = [f"checkpoint.every={int(watch_every)}" if o == "checkpoint.every=1000000000" else o for o in out]
     if world != "pilot":
         out.append(f"+env.wrapper.world={world}")
     if resume_from:
@@ -435,14 +440,14 @@ def run(out_dir: str, total: int = SMOKE_DECISIONS, seed: int = 0, motor: str = 
         cmd_prefix: tuple = None, keys: str = "flat", ckpt_every: int = 0,
         resume_from: str = None, buffer_size: int = None, name: str = None,
         preset: str = "rows", world: str = "pilot", lr0: bool = False,
-        life_log: str = None, extra: list = None) -> dict:
+        life_log: str = None, extra: list = None, watch_every: int = 0) -> dict:
     from experiments.brain_a.rows import EP_RE
     _os.makedirs(out_dir, exist_ok=True)
     name = name or f"inworld_s{seed}_{motor}" + ("" if keys == "flat" else "_" + keys)
     logdir = _os.path.join(out_dir, "logs_" + name)
     cmd = list(cmd_prefix or [_sys.executable, "-m", "sheeprl"]) + overrides(
         total, seed, motor, device, compile_on, keys, ckpt_every, resume_from,
-        buffer_size, preset, world, lr0, life_log, extra) + [f"log_root={logdir}"]
+        buffer_size, preset, world, lr0, life_log, extra, watch_every) + [f"log_root={logdir}"]
     repo = _os.path.dirname(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
     env = dict(_os.environ, PYTHONPATH=repo + _os.pathsep + _os.environ.get("PYTHONPATH", ""),
                MUJOCO_GL="disable")

@@ -4,10 +4,13 @@
 #   PIN world     build the world once and step it: seconds, no learner
 #   PIN timing    that, then the 20,000-decision timing cell into runs/R249/timing/ (rates only, says nothing about him).
 #                 A try that was frozen for tradelab is no timing and is flown again, three tries at most.
+#   PIN smoke     5,000 decisions of a throwaway life (seed 976, eye H zeroed) into tmp/: does the life path run here?
+#   PIN life SEED WORLD ORDER/RUN   one whole life (300,000 decisions; e2h = he sees, e2hz = eye zeroed) into runs/ORDER/RUN/.
+#                 Only for a FROZEN prereg that names this seed; put its ABOUT.json there first. A begun life is refused, not re-flown.
 # What the first try lacked (12-23): his world compiles its C physics into /data, which only the box and Kaggle can
 # write. JACK_NATIVE_DIR moves it; `gcc` is zig's, as in laptop_w0cpu.sh.
 set -eu
-PIN=${1:?full sha}; CMD=${2:?world or timing}
+PIN=${1:?full sha}; CMD=${2:?world, timing, smoke or life}
 E=$HOME/jack/envs/world; R=$HOME/jack/tmp/brain_a; OUT=$HOME/jack/runs/R249/timing
 [ -x $E/bin/gcc ] || { printf '#!/bin/sh\nexec %s "$@"\n' "$HOME/jack/envs/cc/bin/jack-cc" > $E/bin/gcc; chmod +x $E/bin/gcc; }
 [ -d $R ] || git clone -q https://github.com/JannoLouwrens/JackTheLearner $R
@@ -24,6 +27,15 @@ for _ in range(50):
         e.reset()
 print("WORLD OK", e.observation_space, flush=True)
 P
+if [ "$CMD" = smoke ]; then
+  S=$HOME/jack/tmp/brain_a_smoke; rm -rf "$S"
+  exec python -u -m experiments.brain_a.laptop life --world e2hz --seed 976 --total 5000 --out "$S"
+fi
+if [ "$CMD" = life ]; then
+  SEED=${3:?seed}; WORLD=${4:?e2h or e2hz}; O=$HOME/jack/runs/${5:?ORDER/RUN}
+  [ -f "$O/ABOUT.json" ] || { echo "REFUSED: no $O/ABOUT.json (the owner reads it)"; exit 2; }
+  exec python -u -m experiments.brain_a.laptop life --world "$WORLD" --seed "$SEED" --out "$O"
+fi
 [ "$CMD" = timing ] || exit 0
 mkdir -p $OUT
 cat > $OUT/ABOUT.json <<'J'
