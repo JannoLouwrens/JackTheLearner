@@ -223,11 +223,8 @@ hindsight eye; rooms built for planning (J63's reads: nothing gains > 1.24 ×). 
 a race verdict, not a bug. `HR.1` held by D54. The Eye seat stays prose at
 CHAMPIONS l. 121 (ruling 194) until a sitting registers its row.
 **Next up, in order (text or box < 15 CPU-min):**
-1. The LAB's two-sided ledger as a rival to H's naming table (ruling 265): one
-   page, `prereg/ledger_eye.md`, DRAFT: B with H's rays named by the ledger, against
-   H, its placebo and Z, 300k, 5 seeds, laptop, in J67's room if it passes. Prior
-   first (what published aversion / value-labelled perception predicts); no
-   prior → a `RESEARCH:` line and stop.
+1. DONE 12-23 (JACK): `prereg/ledger_eye.md`, DRAFT, prior first. It cannot be frozen as ordered:
+   no food in today's world harms him, and his pay still rewards poison (INBOX).
 2. The owner's window (`dashboard/watch/README.md`): a loader for brain B, and
    small brain copies plus an `ABOUT.json` from J68's runs, so he can watch
    them learn. Never inside a timing cell; the window is never evidence.
@@ -269,6 +266,7 @@ state: 12-23 (Director) new.
 - **J67 (3) READ (JACK 12-23): line 1. What he needs to know his place is already in his senses.** The hand memory placed only by the walls he sees eats 2.0 × the plain forager (5 of 5 seeds; told his place 2.3 ×); its scrambled twin fails on 4 of 5, the bar exactly. No new sense before a memory race. It does not show a LEARNER would place himself. **For the sitting:** is a place-building signal (§37's place key, a next-look loss) an arm? The room itself is still not passed.
 - (OUTSIDER 2026-12-23) docs/OUTSIDER.md is new: the reward pays a flat +100 a meal even on a full stomach and every read counts meals, so B eats 3.7 × what he burns yet starves in 20 % of late lives; judge by starvation and pay for food absorbed.
 - **WATER MAZE READ (JACK 12-23): MISS, B-mem not seated (J68).** 56.4 against the published 77.9 (bar 58.4), 3 of 5 wins (4 needed). The reader's words, "does not go back to a place it found", are too strong: taken to the place once and let go, he is back on it from memory on all five seeds (48–100 % of places; memory emptied 7–25 %). One seed forgot how to SEARCH at step 187k and stands at the wall, one remembers only half the time. **For the sitting:** a re-flight at whole episodes and 1 update a step is ≈ 90 kernel-h on Kaggle CPU; my advice is not before L7 says a place is of use to the learner. Nothing flies.
+- **LEDGER EYE (JACK 12-23), for the sitting: the page is drafted and must wait on his PAY.** A meal pays 100 flat, poisoned or not; the illness takes back only 0.1–10 (discounted; my arithmetic), and even dying costs about 66. A brain that learns this pay perfectly eats the poison, so no eye can be judged by poison avoided until a ruling on pay. It is a second reason beside OUTSIDER's E2, and E2 alone does not cure it (poison feeds as well as food). Also needed: the poisoned world, which no learner has lived in. Nothing built.
 
 ## DONE (kept one day)
 

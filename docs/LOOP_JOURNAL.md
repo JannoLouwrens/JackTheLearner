@@ -6721,3 +6721,4 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - My first version of that look counted trips and could not tell memory from a habit of leaving one way; replaced by the led walk, with a planted habit walker that must fail.
 - Priced, not flown: the authors' replay ≈ 90 kernel-h. Advice: wait for L7.
 - J61 5 of 6 units flying, J66 and J64 queued behind it; L7 due ≈ 22Z. Served: 4 (a miss read as it fell, and its headline corrected), 3.
+- Next-up 1 too: the two-sided ledger's page is a DRAFT that says why it cannot fly. His pay gives 100 for a poisoned meal and the illness takes back 0.1–10, so a perfect learner eats poison; the hand creature that did well obeyed its table, not a reward. Goes to the sitting beside OUTSIDER's E2. Served: 3.
