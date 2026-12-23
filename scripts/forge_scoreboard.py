@@ -303,6 +303,87 @@ def _check_side(d: dict, spec: dict | None) -> None:
                       f"{spec['side_S']['P7']['seeds']}")
 
 
+# Round 4's reader (`r4_read`, ORDERS J64, ruling 264) prints ONE JSON a run: read "S"
+# (ruler, then the locked climb(); a climb only BUYS a rerun) or read "rerun" (the climbers
+# and the seat on fresh seeds; only this names an arm).
+_RR_HEAD = {"S": {"read", "seat_mean", "ruler", "zero_scored", "status", "buys_rerun", "read_at"},
+            "rerun": {"read", "means", "zero_scored", "kernel_hours_round", "over_budget",
+                      "beside_paired_gap", "status", "better_than_the_seat", "read_at"}}
+_RR_JUDGED = {"S": {"says", "climbers", "means", "late_meals", "reasons", "spent", "beside_paired_gap"},
+              "rerun": {"p", "line"}}
+
+
+def is_rerun_read(text: str) -> bool:
+    try:
+        d = json.loads("\n".join(reader_lines(text)))
+    except ValueError:
+        return False
+    return isinstance(d, dict) and "read" in d
+
+
+def rerun_read(text: str, spec: dict, bought: list | None = None) -> dict:
+    """Parse and check one `r4_read` output. `bought` = the arms the S read before it sent to
+    a rerun (None: no S read). Refuses what the reader could not have printed."""
+    from experiments.forge.r4_power import ALPHA
+    from experiments.forge.r4_read import RULER
+    d = json.loads("\n".join(reader_lines(text)))
+    kind, st = d["read"], d.get("status")
+    if kind not in _RR_HEAD or st not in ("NOT HOME", "NOT JUDGED (ruler)", "OK", "STOPPED") \
+            or (kind == "rerun" and st == "STOPPED"):
+        raise Refused(f"r4 read: unknown read {kind!r} / status {st!r}")
+    want = {"read", "status", "home", "of"} if st == "NOT HOME" else \
+        _RR_HEAD[kind] | (_RR_JUDGED[kind] if st in ("OK", "STOPPED") else set())
+    if set(d) != want:
+        raise Refused(f"r4 read {kind}: status {st!r} with keys {sorted(d)}")
+    if kind == "rerun" and not bought:
+        raise Refused("r4 read: a rerun with no rung-S read before it that bought one")
+    if st == "NOT HOME":
+        if not 0 <= d["home"] < d["of"]:
+            raise Refused(f"r4 read: NOT HOME with {d['home']} of {d['of']} home")
+        return d
+    base, src = spec["baseline"], {c["id"]: c["source"] for c in spec["candidates"]}
+    seat = d["seat_mean"] if kind == "S" else d["means"].get(base, math.nan)
+    if not (seat < RULER if st == "NOT JUDGED (ruler)" else seat >= RULER):
+        raise Refused(f"r4 read {kind}: {st} with the seat at {seat:.4g}, ruler {RULER}")
+    up = d["buys_rerun"] if kind == "S" else d["better_than_the_seat"]
+    if kind == "S":
+        if d["ruler"] != RULER:
+            raise Refused(f"r4 read S: ruler {d['ruler']} is not the frozen {RULER}")
+        if st != "OK":
+            if up or d.get("climbers"):
+                raise Refused(f"r4 read S: {st} yet arms climb or buy a rerun")
+            return d
+        m, cl, why = d["means"], d["climbers"], d["reasons"]
+        if set(m) != {base, *spec["twins"], *src} or set(why) != set(src) or not _close(m[base], seat):
+            raise Refused("r4 read S: its arms, reasons or seat mean are not the spec's")
+        if cl != [c for c, w in why.items() if w == "CLIMBS"] or len(cl) > math.ceil(len(src) / 3):
+            raise Refused(f"r4 read S: climbers {cl} disagree with the reasons, or are too many")
+        ctrl = [m[c] for c in src if src[c] == "control"]
+        for c in cl:
+            if not m[c] > max(m[base], *(m[t] for t in spec["twins"]), *(ctrl if src[c] != "control" else [])):
+                raise Refused(f"r4 read S: {c} climbs without beating the seat, its twin and plain variation")
+        if up != [c for c in cl if src[c] != "control"]:
+            raise Refused(f"r4 read S: buys a rerun for {up}, climbers {cl} (plain variation buys nothing)")
+    else:
+        m = d["means"]
+        if set(m) != {base, *bought}:
+            raise Refused(f"r4 read rerun: arms {sorted(m)}, rung S bought {sorted(bought)}")
+        if d["over_budget"] != (d["kernel_hours_round"] > spec["budget"]["kernel_hours"]):
+            raise Refused("r4 read rerun: over_budget disagrees with its own hours")
+        if st != "OK":
+            if up:
+                raise Refused("r4 read rerun: NOT JUDGED yet names an arm")
+            return d
+        if set(d["p"]) != set(bought) or not _close(d["line"], ALPHA / len(bought)):
+            raise Refused(f"r4 read rerun: the line {d['line']} is not {ALPHA} / {len(bought)} arms")
+        if set(up) != {a for a, p in d["p"].items() if p <= d["line"]}:
+            raise Refused(f"r4 read rerun: names {up}, but p {d['p']} against {d['line']}")
+    gap = d["beside_paired_gap"]
+    if set(gap) != set(m) - {base} or any(abs(g["mean"] - (m[a] - m[base])) > 1e-4 for a, g in gap.items()):
+        raise Refused(f"r4 read {kind}: the paired gaps are not the means' differences")
+    return d
+
+
 def load_reads(round_dir: Path) -> list:
     """`reads.jsonl`: one row per time a continuation round's reader was run,
     carrying the reader's printed output VERBATIM and its sha256. The board
@@ -311,7 +392,7 @@ def load_reads(round_dir: Path) -> list:
     p = round_dir / "reads.jsonl"
     if not p.is_file():
         return []
-    rows = []
+    rows, bought = [], None
     for n, line in enumerate(p.read_text().splitlines(), 1):
         if not line.strip():
             continue
@@ -331,6 +412,19 @@ def load_reads(round_dir: Path) -> list:
             if not _PRIMARY2.match(second):
                 raise Refused(f"reads.jsonl line {n}: PRIMARY 1 without PRIMARY 2 on the next line "
                               "(ruling 153: both primaries come from one command)")
+        elif is_rerun_read(r["text"]):
+            sp = round_dir / "spec.json"
+            spec = json.loads(sp.read_text()) if sp.is_file() else {}
+            if "rerun" not in spec:
+                raise Refused(f"reads.jsonl line {n}: a rung-S / rerun read, but the round's rule has no rerun")
+            try:
+                d = rerun_read(r["text"], spec, bought)
+            except Refused as e:
+                raise Refused(f"reads.jsonl line {n}: {e}") from e
+            if d["read"] == "S" and d["status"] != "NOT HOME":
+                if bought is not None:
+                    raise Refused(f"reads.jsonl line {n}: rung S read twice")
+                bought = d["buys_rerun"]
         elif first.startswith("{"):
             try:
                 ruler_read(r["text"])
@@ -419,6 +513,12 @@ def render_round(round_dir: Path, *, require_committed: bool = True) -> list:
         reads = load_reads(round_dir)
     except (Refused, ValueError) as e:
         return [f"### {round_dir.name} — REFUSED", "", f"Reads not read: {e}", ""]
+    if "rerun" in spec:
+        if rows:
+            return [f"### {round_dir.name} — REFUSED", "",
+                    "Not read: rows in results.jsonl beside a round read by its own ruler reader — "
+                    "the board's climb() applies no ruler, so it would rank arms the reader may not judge.", ""]
+        return render_rerun_round(spec, reads)
     if spec.get("side_S") or any(is_parts_read(r["text"]) for r in reads):
         if rows:
             return [f"### {round_dir.name} — REFUSED", "",
@@ -663,6 +763,91 @@ def render_parts_round(spec: dict, reads: list) -> list:
         else:
             pay = "yes" if up else "**NO**"
         out.append(f"| {s} | {len(ins) if judged else '—'} | {len(up) if judged else '—'} | {sl} | {pay} |")
+    return out + [""]
+
+
+def render_rerun_round(spec: dict, reads: list) -> list:
+    """A rung-S round whose climb names nothing and only buys a rerun on fresh seeds (r4).
+    A source pays only when the RERUN names one of its arms (ruling 264)."""
+    from experiments.forge.r4_read import RULER
+    src = {c["id"]: c["source"] for c in spec["candidates"]}
+    base, S, R, bud = spec["baseline"], spec["rungs"]["S"], spec["rerun"], spec["budget"]
+    out = [f"### {spec['round']} — {spec['question']}", "",
+           f"Baseline `{base}` · outcome `{spec['outcome'].get('metric')}` (requires eating) · rung S "
+           f"{S['decisions']:,} decisions × {len(S['seeds'])} seeds · budget {bud['core_hours']:g} core-h, "
+           f"{bud['kernel_hours']:g} kernel-h · read by its own reader, ruler first (base mean ≥ {RULER} or no "
+           f"arm is read). **A climb names nothing**: it buys a rerun of the climber and `{base}` on "
+           f"{len(R['seeds'])} fresh seeds, and only that test names an arm.", ""]
+    s = rr = bought = None
+    for r in reads:
+        tag = f"**Look {r['look']}, attempt {r['attempt']}** ({r['at']} UTC, reader output sha256 `{r['sha256'][:12]}`)"
+        lines = reader_lines(r["text"])
+        note = [f"Note: {r['note']}", ""]
+        if not is_rerun_read(r["text"]):
+            out += [f"{tag}: not a read — shown verbatim.", "", "```", *lines, "```", "", *note]
+            continue
+        d = rerun_read(r["text"], spec, bought)
+        st, name = d["status"], "Rung S" if d["read"] == "S" else "Rerun"
+        if st == "NOT HOME":
+            out += [f"{tag}: {name} NOT HOME — {d['home']} of {d['of']} cells; nothing read.", "", *note]
+            continue
+        if d["read"] == "S":
+            s, bought = d, d["buys_rerun"]
+        else:
+            rr = d
+        seat = d["seat_mean"] if d["read"] == "S" else d["means"][base]
+        if st == "NOT JUDGED (ruler)":
+            out += [f"{tag}: {name} **NOT JUDGED** — base `{base}` {seat:.4g} is below the ruler {RULER}; "
+                    "no arm is judged.", ""]
+        elif st == "STOPPED":
+            out += [f"{tag}: {name} **STOPPED** — over budget ({d['spent']['kernel_hours']:.2f} of "
+                    f"{bud['kernel_hours']:g} kernel-h); nothing is judged and no rerun is bought.", ""]
+        else:
+            m, gap = d["means"], d["beside_paired_gap"]
+            if d["read"] == "S":
+                verdict = (f"**worth a rerun, nothing named**: {', '.join(f'`{a}`' for a in bought)}" if bought
+                           else f"**no new arm climbs**; `{base}` keeps the seat and the round is closed")
+                out += [f"{tag}: Rung S, ruler passed (base {seat:.4g} ≥ {RULER}) → judged by `climb()`: {verdict}. "
+                        f"Cost {d['spent']['kernel_hours']:.2f} of {bud['kernel_hours']:g} kernel-h.", ""]
+                last, tb = {**d["reasons"], **{t: "the twin to beat" for t in spec["twins"]}}, d["late_meals"]
+                head, val = "late meals a life (tiebreak)", {a: f"{tb[a]:.4g}" for a in m}
+            else:
+                named = d["better_than_the_seat"]
+                verdict = (f"**better than the seat: {', '.join(f'`{a}`' for a in named)}**" if named else
+                           f"**nothing named**; `{base}` keeps the seat")
+                out += [f"{tag}: Rerun on {len(R['seeds'])} fresh seeds, judged on those alone: {verdict}. Cost of "
+                        f"the whole round {d['kernel_hours_round']:g} of {bud['kernel_hours']:g} kernel-h"
+                        + (" — **OVER BUDGET**" if d["over_budget"] else "") + ".", ""]
+                last = {a: "NAMED" if a in named else "not named" for a in bought}
+                head, val = f"p (named at ≤ {d['line']:.4g})", {a: f"{p:.4g}" for a, p in d["p"].items()}
+            out += [f"| arm | source | mean | {head} | same-seed gap to base, 95 % (decides nothing) | result |",
+                    "|---|---|---|---|---|---|",
+                    f"| `{base}` | baseline | {m[base]:.4g} | {val.get(base, '—')} | — | the thing to beat |"]
+            out += [f"| `{a}` | {src.get(a, 'never trains')} | {m[a]:.4g} | {val[a]} | {gap[a]['mean']:+.4f} "
+                    f"({gap[a]['ci95'][0]:+.4f} to {gap[a]['ci95'][1]:+.4f}) | {last[a]} |"
+                    for a in sorted(gap, key=lambda a: -m[a])]
+            out.append("")
+        if d["zero_scored"]:
+            out += ["Scored 0 by the spec's crash line: " + "; ".join(map(str, d["zero_scored"])), ""]
+        out += ["```", *lines, "```", "", *note]
+    if not reads:
+        out += [rule_line(spec, "no run read yet."), ""]
+    out += ["| source | in | climbed S (buys a rerun) | named by the rerun | paying? |", "|---|---|---|---|---|"]
+    for k in dict.fromkeys(src.values()):
+        arms = [c for c in src if src[c] == k]
+        up = [c for c in arms if s and c in s.get("climbers", [])]
+        won = [c for c in arms if rr and c in rr["better_than_the_seat"]]
+        if k == "control":
+            pay = "the yardstick"
+        elif s is None:
+            pay = "not read yet"
+        elif s["status"] != "OK" or (rr and rr["status"] != "OK"):
+            pay = "no verdict (not judged)"
+        elif up and rr is None:
+            pay = "waits for the rerun"
+        else:
+            pay = "yes" if won else "**NO**"
+        out.append(f"| {k} | {len(arms)} | {len(up)} | {len(won) if rr else '—'} | {pay} |")
     return out + [""]
 
 

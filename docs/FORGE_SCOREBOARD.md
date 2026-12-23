@@ -240,13 +240,13 @@ Note: r3_waiter's read of the side line P7 (frozen r3_read UNPATCHED, once); run
 | control | 0 | 0 | — | the yardstick |
 | published | 2 | 1 | P7 FAILS | yes |
 
-### r4 — KEEP, on a base with headroom: at 500,000 decisions (B+K1 on file 0.449, floor twin 0.004), does a fixed temperature (P6), a bounded replay with a reservoir (K1-R) or the entropy boost on stall (EB) hold brain B's late-half eating strictly above B+K1, its never-trains twin and plain variation (C5)?
+### r4 — KEEP, on a base with headroom: at 500,000 decisions (B+K1 on file 0.449, floor twin 0.004), does a fixed temperature (P6) or a bounded replay with a reservoir (K1-R) hold brain B's late-half eating strictly above B+K1, its never-trains twin and plain variation (C5)?
 
-Baseline `B+K1` · outcome `sustained_rate` (requires eating) · cost 0.00 of 680 core-h, 0.00 of 170 kernel-h
+Baseline `B+K1` · outcome `sustained_rate` (requires eating) · rung S 500,000 decisions × 10 seeds · budget 1200 core-h, 300 kernel-h · read by its own reader, ruler first (base mean ≥ 0.225 or no arm is read). **A climb names nothing**: it buys a rerun of the climber and `B+K1` on 20 fresh seeds, and only that test names an arm.
 
-**DRAFT — the rule is NOT frozen**; no seed may run from it and nothing has been read.
+Rule frozen; no run read yet.
 
-| source | in | reached M | reached L | paying (beats plain variation's yield)? |
+| source | in | climbed S (buys a rerun) | named by the rerun | paying? |
 |---|---|---|---|---|
-| published | 3 | 0 | 0 | not read yet |
-| control | 1 | 0 | 0 | the yardstick |
+| published | 2 | 0 | — | not read yet |
+| control | 1 | 0 | — | the yardstick |
