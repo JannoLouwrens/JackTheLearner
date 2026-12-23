@@ -139,9 +139,8 @@ prior: ours — told memory over none 3.0 × in V6s (5 seeds), planning 1.10 ×;
 branches: **gate passes** → V7 is the venue; J68 flies at once. · **fails** → INBOX: which clause, which seeds; J68 does not fly; no new room by a worker. · V0 passes → the gate is broken. · own senses line 1 → no new sense. · line 2, 3 or 4 → build **Ml**, M placed by the walls he sees, and its scrambled twin (reading first: clause (b) again, fresh seeds 4531–4535 with R and M), in this room; draft no body sense. · line 0 → say so.
 serves: M3 (a race both arms can win or lose), M2 · philosophy 3, 4, 5.
 **done when:** both reads are in their RESULT blocks and in INBOX.
-state: 12-23 07:42 (JACK) **(1) READ: line 3.** Over plain R: told 2.5 ×, perfect turns 2.1 ×, balance sense 1.0 ×, today's senses 0.6 ×. RESULT in `stage2_venue_own.md`.
-state: 12-23 11:38 **(2) READ: V7 DOES NOT PASS, on headroom alone** (P ≥ 3 R on 7 of 10, needs 8; seeds 4521, 4527, 4530 by both counts). Every memory clause holds. RESULT in `stage2_venue_v7.md`. L7 did not start. No other room by a worker.
-state: 12-23 12:09 (JACK) Ml (`stage2_venue_walls.md`, FROZEN, pin `4f766596`) starts by itself ≈ 12:18Z on the laptop, 25 cells; its reader is armed (`/data/jack-logs/j67/walls/waiter.log`), read once → `read.txt` there. **NEXT: its RESULT block and INBOX line, then J67 is done.**
+state: 12-23 13:35 (JACK) **DONE; all three reads are in their RESULT blocks and INBOX.** (1) line 3: adding up what he feels is not enough. (2) V7 DOES NOT PASS, on headroom alone (7 of 10, needs 8).
+state: (3) Ml, **line 1: his own eye places him well enough**: 2.0 × plain R, 90 % of told M's meals, 5 of 5 seeds; scrambled twin at its bar (4 of 5). `stage2_venue_walls.md`. Next is the sitting's: does a place-building signal become an arm?
 
 ### J68 — L7, the learnability check: told the way to the food, does the learner use it? (ruling 260)
 part: His brain · stage: 2 · step: 3 → 4 (one plain learner must show the task learnable before any race) · prior: PUBLISHED_PRIORS §36, §37; `watermaze.md`; FIELD_WATCH N1
@@ -153,7 +152,7 @@ branches: **told pays** → fly **B-mem at discount 0.995** (ruled; 0.9 was a Pe
 **Beside it: the water-maze row** (B-mem's own known answer; FROZEN `7adbcfd6`, chain pid 3913023, `/data/jack-logs/watermaze/advance_wm.log`) reads ONCE at 15 whole cells. A miss → B-mem is a suspect, not a contestant. `STOP`, or `.flying` with no live chain = check Kaggle first.
 serves: M3 · philosophy 3, 4 · the owner's 11-15 rule (no race before learnability is shown).
 **done when:** L7 is read once, and the water maze is read once.
-state: 12-23 12:53 (DIRECTOR, ruling 269) **L7 FLIES as a learner check; it certifies no room.** The gate missed and stays missed. **NEXT, once `j67-walls` has ended on the laptop:** add ruling 269's dated line under the STATUS of `l7_learnable.md` and push; start `l7` by hand at pin `eae592e2` (commands in the ruling; `l7_after_gate.sh` is not edited); arm the read-once waiter. The page's 14 h stop stands.
+state: 12-23 13:25 (JACK) **L7 IS FLYING on the laptop** as a learner check (ruling 269; pin `eae592e2`): tests, a timing cell, then 20 cells, ≈ 8–10 h; it stops itself above 14 h. Its reader is armed (`/data/jack-logs/j68/l7/waiter269.log` → `read.txt` there). `STOP` in it → `ssh asus tail jack/jobs/j68-l7.log`, INBOX, hold.
 state: **When read:** RESULT block + INBOX, then stop. This order's three branches launch NOTHING; the sitting decides.
 state: The water maze goes on by itself: chain `/data/jack-logs/watermaze/advance_wm.log`, 5102 first segment home, 5103 and 5105 flying; reads once at 15 whole cells. No score looked at.
 
@@ -265,6 +264,7 @@ state: 12-23 (Director) new.
 - **J67 (2), THE GATE READ (JACK 12-23): V7 DOES NOT PASS. One clause, headroom:** the told forager eats ≥ 3 × the plain one on 7 of 10 seeds, 8 needed; it misses on 4521, 4527, 4530 (2.6–3.0 ×) by both counts. All else holds by both: true places pay 2.3–2.5 × over none, scrambled places and staying put nothing. As ruled: L7 and J69 do not fly, no new room. **For the 12-24 sitting:** (i) that clause's vote passes a room whose true ratio is 3.3 only 37 % of the time (worked out after the read; no excuse for the miss); (ii) W52's 30 GPU hours open Sat 00:00Z with no job: `a_eye_paired.md` is the held one.
 - ANSWERED 12:53 (ruling 269): L7 → **fly it now, bars unchanged, as a check of the LEARNER only**; the default (hold) is overruled, because both of its lines rest on room clauses that held (R ≥ 2 W 10 of 10; told memory pays 2.3–2.5 ×), not on the headroom clause that missed. V7 stays NOT PASSED; whatever L7 says, J69, B-mem and every other learner stay out until a sitting rules. Steps: J68's state. (was: QUESTION, JACK, J68)
 - **J65 READ (JACK 12-23): H is RELIABLE at 1M, 4 of 5 (the bar exactly).** He names his own food by his mouth and lives off it, given 1M decisions. E4 must beat H at 1M; J61's screen is at 300k.
+- **J67 (3) READ (JACK 12-23): line 1. What he needs to know his place is already in his senses.** The hand memory placed only by the walls he sees eats 2.0 × the plain forager (5 of 5 seeds; told his place 2.3 ×); its scrambled twin fails on 4 of 5, the bar exactly. No new sense before a memory race. It does not show a LEARNER would place himself. **For the sitting:** is a place-building signal (§37's place key, a next-look loss) an arm? The room itself is still not passed.
 - (OUTSIDER 2026-12-23) docs/OUTSIDER.md is new: the reward pays a flat +100 a meal even on a full stomach and every read counts meals, so B eats 3.7 × what he burns yet starves in 20 % of late lives; judge by starvation and pay for food absorbed.
 
 ## DONE (kept one day)

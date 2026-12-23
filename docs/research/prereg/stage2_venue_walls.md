@@ -77,3 +77,23 @@ an arm. · 2 → INBOX with the metres lost: if the median is over 1 m the place
 reports the whole turn (§37 candidate 2) goes to the sitting. Nothing is built by a worker. · 0 → say so.
 
 **Prediction:** line 1, Ml near Mt's 2.1 × R.
+
+## RESULT (read ONCE by the waiter 12-23 13:10Z; pin `4f766596`, laptop, 25 of 25 cells, rc 0)
+
+**Line 1: what he needs to know his place is already in his senses.** No new sense is needed before a memory race. The prediction held.
+
+| all meals per 1k | mean | ratio to R, seeds 4531–4535 | seeds ≥ 1.5 R | its scrambled twin < 1.2 R | remembers |
+|---|---|---|---|---|---|
+| R | 2.29 | | | | |
+| M (told) | 5.19 | 2.23 2.15 1.71 2.54 2.83 | 5 | 5 | yes |
+| Ml (placed by his own eye) | 4.65 | 2.42 1.70 1.84 1.88 2.30 | 5 | 4 (1.26 on 4534) | yes |
+
+- Ml keeps 90 % of told M's meals and eats 2.0 × R. The scrambled half of the clause is met at its bar exactly (4 of 5).
+- The two-food count, deciding nothing, gives the same line, also at the bar: Ml pays on 4 of 5 (1.17 on 4532), its scrambled twin is under 1.2 R on 4 (1.51 on 4535).
+- Metres lost by Ml, seeds in order: median 0.10, 0.71, 0.11, 0.25, 0.07 m; within 1 m on 92, 53, 90, 76, 93 % of looks. On 4532 he is lost almost half
+  the time (90th percentile 12.5 m), and there he pays least. The tuning seeds had said 89 and 70 %.
+- Not shown, as said before the flight: that a learner would find this by itself. The placer is an adult's ruler, told the room is an 18 m square and how
+  long food takes to grow back. Nor is it shown how much is owed to the walls and how much to the looks he kept.
+- The room it was flown in has NOT passed its own gate (`stage2_venue_v7.md`, headroom). This says something about his senses there, not about the room.
+- **Branch taken:** INBOX; whether a place-building signal becomes an arm of the memory race is the sitting's. Nothing is built.
+- Raw cells and read: `stage2_venue_walls_result/`.
