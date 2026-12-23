@@ -4022,11 +4022,11 @@
         "detached:advance_wm.log": 43.63,
         "detached:chain_h1m_2.log": 55.36,
         "detached:chain_h1m_3.log": 55.28,
-        "detached:chain_h1m_4.log": 43.45,
+        "detached:chain_h1m_4.log": 54.09,
         "detached:chain_h1m_5.log": 54.28,
         "detached:read_waiter.log": 2.46
       },
-      "used_s": 254.46
+      "used_s": 265.1
     }
   },
   "last_child_s": {
