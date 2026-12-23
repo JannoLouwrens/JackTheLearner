@@ -67,6 +67,21 @@ def test_every_line_can_be_read():
         raise AssertionError("a short or missing cell was read")
 
 
+def test_one_meal_ahead_is_the_food_he_can_eat_soonest():
+    r = np.random.RandomState(1)
+    for _ in range(50):
+        me, f, up = r.uniform(-8, 8, 2), r.uniform(-8, 8, (3, 2)), list(r.uniform(-200, 250, 3).clip(0))
+        soon = [max(math.dist(me, x) / L.SPEED, u) for x, u in zip(f, up)]
+        assert L.Ahead(1)(me, f, up) == int(np.argmin(soon))
+        assert L.Ahead(L.DEPTH)(me, f, up) == L.best_first(me, f, up, L.REGROW, L.SPEED)
+
+
+def test_the_split_can_say_every_line():
+    (a, p), line = cells(9.0, 8.0), lambda one: L.split(one, a, p)["V6"]["line"]
+    assert line(cells(9.0, 8.0)[0]) == "TIMING" and line(cells(8.2, 8.0)[0]) == "LOOKING FURTHER ADDS"
+    assert L.split(cells(8.1, 8.0)[0], cells(8.2, 8.0)[0], p)["V6"]["line"] == "NEITHER"
+
+
 if __name__ == "__main__":
     for k, t in list(globals().items()):
         if k.startswith("test_"):

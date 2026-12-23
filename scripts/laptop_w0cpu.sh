@@ -9,6 +9,7 @@
 #   bash laptop_w0cpu.sh PIN v7 WORKERS       the next gate (stage2_venue_v7.md, 120 cells), into runs/J63/v7_gate/; the same
 #                                             command again flies only the cells that are missing
 #   bash laptop_w0cpu.sh PIN planner WORKERS  L, the told forager who plans (stage2_venue_planner.md), into runs/J63/planner/, then one held P cell again
+#   bash laptop_w0cpu.sh PIN ahead1 WORKERS   the same forager looking ONE meal ahead, into runs/J63/ahead1/, then the same held P cell
 # Versions are the box's jack-std: python 3.12, mujoco 3.17.0. torch only because survival.py imports it.
 set -eu
 PIN=${1:?full sha}; CMD=${2:?test, gate or repeat}; W=${3:-2}
@@ -26,7 +27,7 @@ cd $R; git fetch -q; git checkout -q --detach "$PIN"
 [ "$(git rev-parse HEAD)" = "$PIN" ] && [ -z "$(git status --porcelain)" ] || { echo "not clean at $PIN"; exit 2; }
 export JACK_NATIVE_DIR=$E/native PATH=$E/bin:$PATH OMP_NUM_THREADS=1 PYTHONPATH=$R
 if [ "$CMD" != gate ]; then python tests/test_venue_v6.py; fi
-if [ "$CMD" != gate ] && [ "$CMD" != sitter ] && [ "$CMD" != v7 ] && [ "$CMD" != planner ]; then python tests/test_venue_own.py; fi   # the sitter uses none of it
+if [ "$CMD" != gate ] && [ "$CMD" != sitter ] && [ "$CMD" != v7 ] && [ "$CMD" != planner ] && [ "$CMD" != ahead1 ]; then python tests/test_venue_own.py; fi   # the sitter uses none of it
 [ "$CMD" != test ] || exit 0
 if [ "$CMD" = v7 ]; then
   python tests/test_venue_sitter.py; python tests/test_venue_v7.py; S=$HOME/jack/runs/J63/v7_gate; mkdir -p $S
@@ -51,6 +52,18 @@ if [ "$CMD" = planner ]; then
 "next":"The answer goes to the Director, who chooses the room Jack's brains are compared in."}
 J
   python -m experiments.stage2_venue_planner run "$S" "$W"
+  exec python -c "import json; from experiments import stage2_venue_v6 as v; g=json.load(open('$OUT/stage2_venue_v6.json'))['cells']['V6|P|4501']; r=v.gate_cell('V6','P',4501); print('SAME MACHINE' if r['lives']==g['lives'] else 'DIFFERENT', r['per_1k'], g['per_1k'])"
+fi
+if [ "$CMD" = ahead1 ]; then
+  python tests/test_venue_planner.py; S=$HOME/jack/runs/J63/ahead1; mkdir -p $S; echo "$PIN" > $S/PIN
+  cat > $S/ABOUT.json <<'J'
+{"title":"Was it planning, or just knowing when food is ready?",
+"why":"A food seeker that plans five meals ahead ate about a tenth more than one that walks to the nearest food. Perhaps it only gained by knowing when food grows back.",
+"how":"No learning here. The same hand-written food seeker walks the same layouts, but looks only one meal ahead.",
+"pass":"If it eats as much as the five-meal planner, thinking further ahead earns nothing in this room.",
+"next":"The answer goes to the Director, who chooses the room Jack's brains are compared in."}
+J
+  python -m experiments.stage2_venue_planner run "$S" "$W" 1
   exec python -c "import json; from experiments import stage2_venue_v6 as v; g=json.load(open('$OUT/stage2_venue_v6.json'))['cells']['V6|P|4501']; r=v.gate_cell('V6','P',4501); print('SAME MACHINE' if r['lives']==g['lives'] else 'DIFFERENT', r['per_1k'], g['per_1k'])"
 fi
 if [ "$CMD" = sitter ]; then

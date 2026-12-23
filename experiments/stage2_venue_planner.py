@@ -8,6 +8,8 @@ ineligible. `docs/research/prereg/stage2_venue_planner.md` says how it is read; 
     python -m experiments.stage2_venue_planner smoke SEED N          P and L on a sizing seed
     python -m experiments.stage2_venue_planner run OUTDIR WORKERS
     python -m experiments.stage2_venue_planner read PLANNER.json GATE.json
+    python -m experiments.stage2_venue_planner run OUTDIR WORKERS 1        L1: looks ONE meal ahead (goes to what he can eat soonest)
+    python -m experiments.stage2_venue_planner split L1.json PLANNER.json GATE.json
 """
 from __future__ import annotations
 
@@ -24,6 +26,7 @@ from experiments.e1b_unstuck_ceiling import (ESC_MAX, ESC_N, PROG_M, SKIP_N, STU
 
 DEPTH = 5                     # meals looked ahead
 GAMMA = 0.995                 # a meal later is worth less: brain B's own discount in this world
+REGROW = 0.75 * V.FULL_REGROW_S / V.DECISION_S   # d = 0.75, both worlds
 SPEED = 0.07                  # m a decision, closing on a food: P on sizing seeds 4497, 4498 (0.053, 0.080)
 NEAR = 1.0                    # m: waiting beside a food that is not up is not being stuck
 BAR, NEED = V.CONTROL, V.NEED # 1.2 x on 4 of 5: the gate's own "no better than" line
@@ -127,11 +130,21 @@ def todo() -> list:
     return [(w, s) for s in V6.SEEDS for w in WORLDS]
 
 
+class Ahead:
+    """`best_first` at another depth."""
+
+    def __init__(self, depth: int):
+        self.depth = depth
+
+    def __call__(self, me, f, r):
+        return best_first(me, f, r, REGROW, SPEED, self.depth)
+
+
 def _one(a):
     return cell(*a)
 
 
-def run(outdir: str, workers: int, n: int = V.N_DEC) -> dict:
+def run(outdir: str, workers: int, depth: int = DEPTH, n: int = V.N_DEC) -> dict:
     import multiprocessing as mp
     out, cells = Path(outdir), {}
     f = out / SUMMARY
@@ -139,10 +152,10 @@ def run(outdir: str, workers: int, n: int = V.N_DEC) -> dict:
         raise SystemExit(f"already flown: {f}")
     out.mkdir(parents=True, exist_ok=True)
     with mp.get_context("spawn").Pool(workers) as p:
-        for r in p.imap_unordered(_one, [(w, s, n) for w, s in todo()]):
+        for r in p.imap_unordered(_one, [(w, s, n, None if depth == DEPTH else Ahead(depth)) for w, s in todo()]):
             cells[f"{r['world']}|L|{r['seed']}"] = r
             print("CELL", r["world"], r["seed"], r["decisions"], "decisions", r["cpu_s"], "cpu-s", flush=True)
-    f.write_text(json.dumps({"cells": cells}))              # whole or not at all
+    f.write_text(json.dumps({"cells": cells, "depth": depth}))              # whole or not at all
     return cells
 
 
@@ -159,6 +172,17 @@ def judge(mine: dict, gate: dict) -> dict:
     return out
 
 
+def split(one: dict, mine: dict, gate: dict) -> dict:
+    """Is L's gain over P knowing WHEN food is ripe (one meal ahead) or looking further? Summed meals, 1.05 x: described, no gate."""
+    judge(one, gate), judge(mine, gate)                     # whole or refused
+    out = {}
+    for w in WORLDS:
+        a, b, p = (sum(c[f"{w}|{k}|{s}"]["all_per_1k"] for s in V6.SEEDS) for c, k in ((one, "L"), (mine, "L"), (gate, "P")))
+        out[w] = {"L1_P": round(a / p, 3), "L_L1": round(b / a, 3),
+                  "line": "LOOKING FURTHER ADDS" if b >= 1.05 * a else "TIMING" if a >= 1.05 * p else "NEITHER"}
+    return out
+
+
 if __name__ == "__main__":
     a = sys.argv[1:]
     if a[0] == "smoke":
@@ -166,6 +190,10 @@ if __name__ == "__main__":
             r = cell("V6", int(a[1]), int(a[2]), ch)
             print(nm, r["all_per_1k"], r["cpu_s"], flush=True)
     elif a[0] == "run":
-        run(a[1], int(a[2]))
+        run(a[1], int(a[2]), *map(int, a[3:]))
+    elif a[0] == "split":
+        one = json.loads(Path(a[1]).read_text())
+        assert one["depth"] == 1
+        print(json.dumps(split(one["cells"], *(json.loads(Path(x).read_text())["cells"] for x in a[2:4])), indent=1))
     else:
         print(json.dumps(judge(*(json.loads(Path(x).read_text())["cells"] for x in a[1:3])), indent=1))

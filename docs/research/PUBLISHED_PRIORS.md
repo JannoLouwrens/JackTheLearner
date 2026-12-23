@@ -1550,7 +1550,7 @@ A second fit (part A) is more cautious: P/W 8.4 at 14.7 m, 10.4 at 17 m. M here 
 
 **Candidates**
 1. **V6: a bigger room (≈ 18 m), sight 2.5 m, food that stays put, regrowth ≤ 50 s.** Strength: the dial that opens (a), (b), (c) together with room to spare; both fits agree on the direction. Weakness: first meals get rarer for a learner (blind rate halves). Needs a `jack_env` option for `arena_size` (`playground.py:127`) and re-checked spawn grid (`w0.py:113`, 25 points an axis).
-2. **V6 + one rich, slow food.** The supported way to pay for PLANNING (1.26–1.43× at 5× worth, inf); needs a worth ruler, not a meal count. No world-model learner has been run on such a world.
+2. **V6 + one rich, slow food.** The supported way to pay for PLANNING (1.26–1.43× at 5× worth, inf); needs a worth ruler, not a meal count. No world-model learner has been run on such a world. **12-23: those are over nearest-first; over the best simple RULE a told planner gains at most 1.24× in 36 such rooms (toy; `prereg/stage2_venue_planner.md`).**
 
 **Ours beside theirs**
 | Setting | Published | Ours | Cost |

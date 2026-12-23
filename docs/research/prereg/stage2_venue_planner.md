@@ -30,3 +30,35 @@ a planner for using the third). Per world:
 
 **Not shown either way:** that a better planner than this could not do more (L assumes a steady walk; the body rolls and sticks); anything about a learner; what
 planning is worth to a forager who must also find the food; A's other possible gain, learning from fewer decisions.
+
+## RESULT
+
+**Read ONCE 2026-12-23 00:07Z (`stage2_venue_planner_result/`). LITTLE in both worlds, as predicted.** All meals per 1k, five seeds, L against P:
+V6 9.14 / 8.29 = **1.10 ×** (1.2 × on 1 of 5 seeds); V0 8.25 / 7.69 = **1.07 ×** (0 of 5). L eats more than P on all ten pairs, so the gain is
+real and small. Same machine: the held P cell came out the same. By the line written first: this room asks for finding and remembering; an A-over-B win in it could not be put
+down to planning.
+
+## After the read: would another room of this kind pay for planning? (arithmetic, no physics; `experiments/venue_planning_toy.py`)
+
+A point that walks at P's speed among foods it is told of. 40 rooms: 3 or 5 foods, 12, 18 or 27 m, one food worth 1–12 × the others and growing back 1–10 ×
+slower (PRIORS §36, candidate 2). 20 layouts each. The planner against nearest-first, and against the **best simple rule** (such as "worth per decision
+of waiting", picked in hindsight per room), because a learner that cannot imagine can still learn a rule.
+
+| room | planner / nearest | planner / best rule |
+|---|---|---|
+| 3 equal foods, 12–18 m (V0, V6, V7) | 1.24–1.26 | **1.00–1.01** |
+| 5 equal foods, 18 m | 1.17 | 1.10 |
+| 3 foods, one rich, 18–27 m (18 rooms) | 1.14–1.95 | 1.00–1.15 |
+| 5 foods, one rich, 18–27 m (18 rooms) | 1.17–2.25 | 1.08–**1.24** |
+
+- **The published 1.84 × is mostly a poor yardstick.** Most of what a planner wins over nearest-first, one line of arithmetic wins too.
+- Looking 5 to 8 meals ahead ties with looking 2 ahead (in the one 5-food room tried), and with 1 ahead when the foods are equal: depth was not the limit where it was tried (5 rooms, 6 layouts).
+- The instrument can show a gain: on single layouts the planner beats every rule by up to 1.33 × (planted test).
+- **The toy is rough:** for V6 it says 1.25 × over nearest where the real room gave 1.10 (its nearest-first stands still when nothing is up; P wanders). It covers food
+  alone: no danger, no second need, no satiety, no learner.
+
+## Added row: was L's gain planning, or knowing WHEN? (written 2026-12-23 before any cell ran; describes, decides nothing)
+
+**L1** = L looking ONE meal ahead: he goes to the food he can eat soonest. Same 10 cells, same machine. Summed all meals, per world:
+L ≥ 1.05 × L1 → LOOKING FURTHER ADDS; else L1 ≥ 1.05 × P → **TIMING**; else NEITHER. The noise of such a ratio is about 3–4 %, so 5 % is a coarse line.
+**Prediction** (from the toy): TIMING in both. If looking further adds, the toy is wrong about this room and its table above is withdrawn as a guide.
