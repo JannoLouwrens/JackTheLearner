@@ -129,6 +129,28 @@ def rec(arm, seed, ret, **k):
                      evals=[[n, ret if n > R.LO else 999.0] for n in range(1000, 200_001, 1000)]), **k)
 
 
+def test_look_tells_memory_from_habit():
+    """The after-read look: a walker who remembers is back in time, one who always leaves the same way is not, and the
+    first one with his memory erased is not."""
+    from experiments import watermaze_look as wl
+    from experiments.watermaze import steer
+    n, kept = 200, {}
+
+    def recall(a, r, o, envs):
+        for i in range(len(envs)):
+            if r[i, 0] and np.any(envs[i].p):            # on it, not just put back in the middle
+                kept.setdefault(i, envs[i].plat.copy())      # what his touch told him, kept
+        return np.stack([steer(e, kept.get(i, np.zeros(2))) for i, e in enumerate(envs)])
+
+    habit = lambda a, r, o, envs: np.stack([steer(e, np.array([0.7, 0.0])) for e in envs])
+    assert wl.led(recall, n=n) == 1.0
+    kept.clear()
+    assert wl.led(recall, empty=lambda i: kept.pop(i), n=n) == 0.0
+    assert wl.led(habit, n=n) < 0.3                          # serves about a seventh of the places
+    got = wl.search(habit)
+    assert got["found"] < 0.3 and got["steps_to_find"] == 200 and wl.search(wl.told)["found"] == 1.0
+
+
 def test_read():
     j = lambda m, w=28.0, p=29.0: R.judge({"mem": dict(zip(R.SEEDS, m)), "wiped": dict.fromkeys(R.SEEDS, w),
                                           "plain": dict.fromkeys(R.SEEDS, p)})["says"].split(":")[0]

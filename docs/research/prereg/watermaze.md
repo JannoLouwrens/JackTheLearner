@@ -95,3 +95,71 @@ a meal 10 decisions (2 s) away is worth 0.35 of one at his mouth, and one 50 dec
 **B-mem's half of stage 2 flew this way** (pin `10466c49`, seeds 3001–3015): its list of differences (S12–S16) does not name it. So
 "carrying a memory costs B 23 %" compares a brain that looks 2 s ahead with one that looks 40 s ahead. That read stands as read; what
 it was said to mean does not. A sitting rules what B-mem's discount is before he is seeded in any venue; at 0.9 he is not (ruling 257).
+
+## RESULT
+
+**Read ONCE 2026-12-23 13:54Z by `watermaze_read`, 15 whole cells on one pin (`7adbcfd6`). Line 4: MISS.** The mean is 56.4 where 58.4 was
+needed, and `mem` wins on 3 of 5 seeds where 4 were needed. No arm is VOID. B-mem is not seated. Records: `watermaze_result/`.
+
+| seed | `mem` | `wiped` | × | win | `plain` |
+|---|---|---|---|---|---|
+| 5101 | 80.1 | 33.8 | 2.4 | yes | 34.2 |
+| 5102 | 27.7 | 12.8 | 2.2 | **no** (under 41.4) | 37.4 |
+| 5103 | 55.0 | 22.3 | 2.5 | yes | 37.8 |
+| 5104 | 74.5 | 23.4 | 3.2 | yes | 28.8 |
+| 5105 | 45.0 | 31.4 | 1.4 | **no** (under 1.5 ×) | 35.0 |
+| mean | **56.4** | 24.7 | | 3 of 5 | 34.6 |
+| published | 77.9 | none | | | 29.1 |
+
+The prediction (line 3, about 50) had the mean about right and the vote wrong.
+
+## Looked at after the read (exploratory: chosen with the scores open, it moves nothing above)
+
+The reader's words for line 4 are "does not go back to a place it found". **Those words are wrong about what happened; the MISS is not.** The
+kernels kept each brain as it stood at step 190,000. `experiments/watermaze_look.py` plays them, without training, on fresh mazes:
+
+- **search**: he plays alone. In what share of 100 episodes does he ever touch the platform?
+- **led**: a walker who is told the place takes him there once, and he is let go in the middle. In what share of 200 places is he back on it
+  within 15 steps?
+- **emptied**: the same, with his memory erased at the moment he is let go.
+
+| seed | return | finds it alone | led, goes back | led, memory emptied | `wiped`: finds it / led |
+|---|---|---|---|---|---|
+| 5101 | 81.8 | 1.00 | **1.00** | 0.07 | 1.00 / 0.29 |
+| 5102 | 18.3 | **0.20** | **0.96** | 0.25 | 0.66 / 0.18 |
+| 5103 | 52.8 | 1.00 | 0.70 | 0.20 | 0.94 / 0.15 |
+| 5104 | 73.8 | 1.00 | **1.00** | 0.23 | 0.52 / 0.12 |
+| 5105 | 43.4 | 1.00 | 0.48 | 0.16 | 0.88 / 0.21 |
+
+1. **He goes back from memory on every seed**, and stops doing so when the memory is erased. On three seeds it is nearly perfect; on 5105 it
+   works half the time, which is why that seed misses.
+2. **Seed 5102 lost the search, not the memory.** It scored 59 to 72 (20k-step means) from step 100,000 to 180,000, then fell to near 0 at step 187,000 and
+   had not recovered by 200,000. At 190,000 he walks one way into the wall and stands there, so he meets only the platforms on that side
+   (14 % of all angles). His critic still expects 28.8 over the first hundred steps where he earns 7.2. This is a learner losing a skill it had
+   (PUBLISHED_PRIORS §21), on one seed of five. **Why** it fell is not known: no brain was kept from before the fall.
+3. In the window before (160k to 180k) the same rule would have read 62.6 and 4 of 5. That is not a pass: the window was fixed beforehand, and
+   a learner that can drop a skill at 187k is what the row found.
+
+**What it does not say.** Nothing about his world, where he is not told x and y and food takes longer to grow back than the window he trains
+on. Nothing about whether resets every 50k, which brain B carries and this row did not, would have prevented the fall or caused more.
+
+## The price of a flight at the authors' replay (branch 4: text only, nothing flies)
+
+Cost of one step, timed on the box today, one core, twice within 7 % where repeated. Kaggle's hours are the box's × 0.55, the ratio the five
+flown `mem` cells give (4.6 h a cell against 8.2 estimated).
+
+| shape | box, ms a step | a 200k cell on Kaggle | `mem` + `wiped`, 5 seeds |
+|---|---|---|---|
+| as flown (0.25 updates a step, windows 128/32, batch 32) | 144–154 | 4.6 h | flown |
+| as flown, 1 update a step | 585 | ≈ 18 h | ≈ 90 kernel-h |
+| **whole episodes, batch 10, 1 update a step, the race's nets** | 600 | ≈ 18 h | **≈ 90 kernel-h**, 3 sessions a seed |
+| the same with LSTM 256, heads 256-256 (one layer; theirs has two) | 1935 | ≈ 60 h | ≈ 300 kernel-h |
+
+Their own nets cost too much on free CPU. On a GPU they report 13.5 h for 500k steps (RTX 2080), so about 5.4 h a 200k cell and 27 h for five
+`mem` cells with no control beside them; our port has not been timed on one.
+
+**The worker's reading.** Do not buy it yet. The row asked whether this learner can keep a place, and the look says it can. What separates it
+from the published curve is slow learning on two seeds and one lost skill, and four times the updates may help the first and worsen the second.
+It is worth 90 kernel-h only if L7 (J68) shows the learner can use a place in his world; if it cannot, no memory learner flies there. If a
+sitting does order it: the row in bold, both arms, fresh seeds, this page's rule unmoved, with the brain kept every 10,000 steps rather than
+only the last, so that a fall can be explained.

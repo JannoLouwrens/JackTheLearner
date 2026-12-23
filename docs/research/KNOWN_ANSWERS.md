@@ -1217,6 +1217,10 @@ Frozen before any seed (rulings 33, 70, 106). N7-kws stays VOID; this is the one
 - **Beside B-7c (LSTM, ratio 1.0, chunk 64/32, −175.32) and B-7 (whole window, −172.63):** a quarter of the updates and a GRU core lose nothing on the mean; the gradient now spans 96 steps, past the race's longest dark spell D 64 (the record's reason for this row: R2I/Memoroids — a window bounds what memory learns).
 - **Cost:** 2.566 / 2.512 / 2.401 / 2.416 core-h a seed, **9.89 total** (est in the prereg < 5; its "est > 8 after the first seed → stop" branch was missed at 10:10Z and waived by ruling 179, cap 11 — kept). His 1M life at this shape INFERRED ≈ 49–64 core-h (S17).
 
+## Row WM — the memory arm on the water maze (J68; `prereg/watermaze.md` FROZEN `7adbcfd6`)
+- **READ 12-23 13:54Z — MISS** (Yang & Nguyen 2021, 77.9 at 200k steps; bar 58.4 and 4 of 5 wins). B-mem at the race's shape, discount 0.99: **56.4, 3 of 5**; memory wiped 24.7; plain SAC 34.6 (theirs 29.1, seeds 8–44). B-mem is a suspect, not a contestant.
+- Beside it, exploratory: led to the platform once and let go, he is back on it from memory on 0.48–1.00 of places (memory emptied 0.07–0.25), so the memory works; one seed lost its search at 187k, one goes back only half the time. Cost 4.6 kernel-h a `mem` cell.
+
 ## Row J30 — his world: brain B with K1 resets EATS on the kind eye (11-27 14:25, Kaggle CPU `jack-cpu-1795764111/-132/-177`)
 - Not a record row (no published number): his own known answer, held to J24's frozen bar unchanged (`prereg/eye_bins16_k1.md`, FROZEN `21a45857`, read once by `j24_read --variant k1`).
 - Late meals a life (lives starting ≥ 250k), sighted / blind / shuffled-bin: s941 32.03 / 3.43 / 2.59 · s942 17.74 / 4.84 / 1.78 · s943 32.45 / 1.75 / 2.70; means **27.41** / 3.34 / 2.36 → above both 3/3, 27.41 ≥ 6.68 → **EATS**.

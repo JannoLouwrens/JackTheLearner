@@ -1,0 +1,11 @@
+{"arm": "told", "return": 105.9, "found": 1.0, "steps_to_find": 5, "led": 1.0}
+{"arm": "mem", "seed": 5101, "at": 190000, "return": 81.8, "found": 1.0, "steps_to_find": 32, "led": 1.0, "emptied": 0.07}
+{"arm": "mem", "seed": 5102, "at": 190000, "return": 18.3, "found": 0.2, "steps_to_find": 200, "led": 0.96, "emptied": 0.25}
+{"arm": "mem", "seed": 5103, "at": 190000, "return": 52.8, "found": 1.0, "steps_to_find": 34, "led": 0.7, "emptied": 0.2}
+{"arm": "mem", "seed": 5104, "at": 190000, "return": 73.8, "found": 1.0, "steps_to_find": 25, "led": 1.0, "emptied": 0.23}
+{"arm": "mem", "seed": 5105, "at": 190000, "return": 43.4, "found": 1.0, "steps_to_find": 29, "led": 0.48, "emptied": 0.16}
+{"arm": "wiped", "seed": 5101, "at": 190000, "return": 32.2, "found": 1.0, "steps_to_find": 26, "led": 0.29, "emptied": 0.29}
+{"arm": "wiped", "seed": 5102, "at": 190000, "return": 16.1, "found": 0.66, "steps_to_find": 131, "led": 0.18, "emptied": 0.18}
+{"arm": "wiped", "seed": 5103, "at": 190000, "return": 18.8, "found": 0.94, "steps_to_find": 51, "led": 0.15, "emptied": 0.15}
+{"arm": "wiped", "seed": 5104, "at": 190000, "return": 17.4, "found": 0.52, "steps_to_find": 139, "led": 0.12, "emptied": 0.12}
+{"arm": "wiped", "seed": 5105, "at": 190000, "return": 24.1, "found": 0.88, "steps_to_find": 22, "led": 0.21, "emptied": 0.21}
