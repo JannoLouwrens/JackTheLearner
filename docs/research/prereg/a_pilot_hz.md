@@ -50,3 +50,19 @@ Launch, once FROZEN and pushed: `scripts/launch_detached.sh LOG` with `JACK_NO_F
 ## What it cannot show
 
 That A sees, from one seed; anything about another eye, 1M decisions, or A against B.
+
+## RESULT — read ONCE by the waiter, 2026-12-23 05:54Z, pin `f2ab5559` (reader rc 0, the life whole to 300,000)
+
+**NOT SETTLED.** Blind, A eats 0.216 late meals per 1k decisions. The line for SURVIVES was ≤ 0.194, for SUNK ≥ 0.388. "Through H" stays unclaimed.
+
+| life | late meals per 1k decisions |
+|---|---|
+| A blind, 4105 | **0.216** (211 meals in 70 lives; 3.65 late meals a finished life) |
+| A seeing, 4103 / 4104 / 4105 / 4106 | 0.388 / 0.505 / 0.558 / 0.470 |
+| A never trains, 4103 | 0.094 |
+| B blind, 3101 / 3102 / 3103 | 0.689 / 0.349 / 0.447 |
+
+- The predicted line held (SUNK or NOT SETTLED), but the number is below the predicted 0.3–0.5.
+- Description, decides nothing: the blind life is under all four seeing ones, and its own seeing twin ate 2.6 × as much. That is one pair.
+- "A eats on H at 300k (R2)" stands. Nothing here compares A with B. No further blind seed is bought by this read (ruling 258).
+- Cost 3.48 T4-h; 0.80 h of W51's quota is left, below every priced job. Raw read: `/data/jack-logs/brain_a/a_pilot_hz/read/`.
