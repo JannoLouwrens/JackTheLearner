@@ -40,13 +40,13 @@ def whole(r, f, s) -> bool:
     return bool(r) and not r.get("error") and (r.get("world"), r.get("forager"), r.get("seed"), r.get("decisions")) == (WORLD, f, s, V.N_DEC)
 
 
-def run(outdir: str, workers: int) -> int:
-    out_f = Path(outdir, SUMMARY)
+def run(outdir: str, workers: int, mod: str = "experiments.j67_own", cells=cells, summary: str = SUMMARY) -> int:
+    out_f = Path(outdir, summary)
     out = json.loads(out_f.read_text())["cells"] if out_f.exists() else {}
     todo, t0 = [c for c in cells() if not whole(out.get("%s|%d" % c), *c)], time.time()
 
     def go(c):
-        p = subprocess.run([sys.executable, "-m", "experiments.j67_own", "cell", *map(str, c)], cwd=V.ROOT,
+        p = subprocess.run([sys.executable, "-m", mod, "cell", *map(str, c)], cwd=V.ROOT,
                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
         try:
             return json.loads(p.stdout.strip().splitlines()[-1])

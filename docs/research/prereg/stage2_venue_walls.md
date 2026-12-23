@@ -1,6 +1,7 @@
 # Pre-registration — can he know where he is from the WALLS he sees? (ORDERS J67, ruling 259's branch of line 3)
 
-**STATUS: DRAFT 2026-12-23 (JACK). This reading was written before the placer existed and before any meal of it was counted.**
+**STATUS: FROZEN 2026-12-23 (JACK, ORDERS J67; the branch is ruling 259's). The reading was committed (draft, this file's first version) before the
+placer existed. No meal of Ml has been looked at on any seed, and no cell on seeds 4531–4535 has run, at the stamp.**
 An instrument: hand foragers, no learner. It cannot pass or fail the room, whose own gate is `stage2_venue_v7.md`.
 
 ## Why
@@ -14,7 +15,10 @@ question without them.
 
 **Ml** = the gate's hand memory M, its table unedited, handed a BELIEVED pose (`stage2_venue_own.Felt`, the same wall between him and
 the world). The belief comes from Monte Carlo localisation (Dellaert, Fox, Burgard, Thrun 1999): a cloud of guesses, each moved by
-his two felt speeds and turned by chance (he feels no turn), kept or dropped by how well the 16 wall bins he sees fit that guess.
+his two felt speeds, kept or dropped by how well the 16 wall bins he sees fit that guess. He feels no turn, so each guess is turned as
+far as his last two looks say the room swung round him. (Settled while building, on metres lost only:) he also keeps up to a few hundred
+looks of this life with the place he believed he had, and a guess must fit the kept look nearest to it. So furniture helps him, but
+only what he has seen himself in this life. A blank look is the dark (this world has dark spells) and counts as no evidence.
 
 - **What he is told:** the room is a square of 18 m. It is the same in every life, so it could be learned; the furniture is dealt anew
   each life and he is told nothing of it. And how long food takes to grow back, as M is told.
@@ -25,6 +29,20 @@ his two felt speeds and turned by chance (he feels no turn), kept or dropped by 
 
 An adult's ruler, never a part of him. No setting of the placer may be chosen by meals: it is tuned on metres lost, seeds 4498 and
 4499, while told M steers, and fixed before the stamp.
+
+## Metres lost, before the stamp (told M steers, no meals counted; tuning seeds 4498 / 4499, 5,000 looks each, the box)
+
+| | median | 90 % of looks | within 1 m | heading off, median |
+|---|---|---|---|---|
+| Ml's belief | 0.07 / 0.16 m | 1.1 / 5.8 m | 89 / 70 % | 1 / 3° |
+| walls and turns by sight, no kept looks (one run) | 0.06 / 2.85 m | 5.3 / 15.5 m | 71 / 32 % | |
+| same bins, bearings scrambled each look (4498, 2,500 looks) | 2.9 m | 15 m | 19 % | 92° |
+
+- Turns by sight: on looks where he tumbled more than 45°, two looks running gave the turn to within 5° (median), over 90 % of them within 74 / 14°.
+- About one look in fifteen is wholly dark. The first version read darkness as "no wall near" and was lost most of the time
+  (within 1 m on 28 %); that was a fault of the placer, not of his eye.
+- These settings were chosen on these two seeds (about 25 variants), so the true figures on new seeds may be worse. Between runs of
+  chance alone the share within 1 m moved from 0.69 to 0.92.
 
 ## Cells
 
@@ -49,7 +67,8 @@ quarter turn a life that fits best; heading off.
 
 - Line 1: that a LEARNER places himself. The filter keeps hundreds of guesses and is told the room's shape; no learner here is, and
   reward alone has taught nobody this cheaply (§37). It shows the information is there, not that he will find it.
-- Line 2: that his senses are too poor. This is one placer, and it does not use the furniture as landmarks.
+- Line 2: that his senses are too poor. This is one placer.
+- Either way: how much is owed to the walls and how much to the looks he kept. No arm here parts them.
 
 ## Branches
 

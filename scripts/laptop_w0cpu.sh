@@ -13,6 +13,8 @@
 #   bash laptop_w0cpu.sh PIN foodsight        three held V6s gate cells flown again with short sight for FOOD ONLY: the same lives, or not
 #   bash laptop_w0cpu.sh PIN own67 WORKERS    J67 (1): M on his own senses in the food-only room (45 cells), into runs/J67/own/; the
 #                                             same command again flies only the cells that are missing
+#   bash laptop_w0cpu.sh PIN walls67 WORKERS  J67, Ml: M placed by the walls he sees (stage2_venue_walls.md, 25 cells), into runs/J67/walls/;
+#                                             the same command again flies only the cells that are missing
 # Versions are the box's jack-std: python 3.12, mujoco 3.17.0. torch only because survival.py imports it.
 set -eu
 PIN=${1:?full sha}; CMD=${2:?test, gate or repeat}; W=${3:-2}
@@ -20,6 +22,7 @@ export UV_CACHE_DIR=$HOME/jack/uv-cache
 E=$HOME/jack/envs/w0cpu; R=$HOME/jack/tmp/j63_v6; OUT=$HOME/jack/runs/J63/v6_gate
 [ "$CMD" = gate ] || R=$HOME/jack/tmp/j63_repeat     # never the checkout a flying gate reads
 [ "$CMD" != own67 ] || R=$HOME/jack/tmp/j67_own       # its own, so V7's gate can be started while this flies
+[ "$CMD" != walls67 ] || R=$HOME/jack/tmp/j67_walls
 if [ ! -x $E/bin/gcc ]; then
   uv venv -q --allow-existing -p 3.12 $E
   uv pip install -q -p $E mujoco==3.17.0 numpy==2.5.5 gymnasium==1.4.0 scipy==1.18.1 cffi
@@ -63,6 +66,19 @@ if [ "$CMD" = own67 ]; then
 "next":"If one does, we know which sense he needs. If none does, he must find his place by the walls he sees."}
 J
   exec python -m experiments.j67_own run "$S" "$W"
+fi
+if [ "$CMD" = walls67 ]; then
+  python tests/test_j67_own.py; python tests/test_j67_walls.py; S=$HOME/jack/runs/J67/walls; mkdir -p $S
+  [ ! -e $S/PIN ] || [ "$(cat $S/PIN)" = "$PIN" ] || { echo "begun at another pin: $(cat $S/PIN)"; exit 2; }
+  echo "$PIN" > $S/PIN
+  cat > $S/ABOUT.json <<'J'
+{"title":"Can he tell where he is from the walls he sees?",
+"why":"In the bigger room it pays to remember where food was, if you know where you are. Adding up what he feels was not enough. Animals look at the room.",
+"how":"No learning here. A hand-written food seeker works out his place only from what Jack's own eye shows him and how fast he feels himself move. He walks five new layouts beside one with no memory and one who is told his place.",
+"pass":"He must eat at least half as much again as the one with no memory, on four of five layouts, and wrong memories must not help.",
+"next":"If he does, Jack's senses already hold what he needs, and no new sense is built before his brains are compared."}
+J
+  exec python -m experiments.j67_walls run "$S" "$W"
 fi
 if [ "$CMD" = v7 ]; then
   python tests/test_venue_sitter.py; python tests/test_venue_v7.py; S=$HOME/jack/runs/J67/gate; mkdir -p $S
