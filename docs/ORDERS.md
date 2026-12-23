@@ -152,7 +152,7 @@ branches: **told pays** → fly **B-mem at discount 0.995** (ruled; 0.9 was a Pe
 **Beside it: the water-maze row** (B-mem's own known answer; FROZEN `7adbcfd6`, chain pid 3913023, `/data/jack-logs/watermaze/advance_wm.log`) reads ONCE at 15 whole cells. A miss → B-mem is a suspect, not a contestant. `STOP`, or `.flying` with no live chain = check Kaggle first.
 serves: M3 · philosophy 3, 4 · the owner's 11-15 rule (no race before learnability is shown).
 **done when:** L7 is read once, and the water maze is read once.
-state: 12-23 13:31 (JACK) **L7 IS FLYING on the laptop** as a learner check (ruling 269; pin `eae592e2`). Tests and timing passed: ≈ 8.2 h for the 20 cells, home ≈ 22Z. Its reader is armed (`/data/jack-logs/j68/l7/waiter269.log` → `read.txt` there). `STOP` in it → `ssh asus tail jack/jobs/j68-l7.log`, INBOX, hold.
+state: 12-23 13:31 (JACK) **L7 IS FLYING on the laptop** as a learner check (ruling 269; pin `eae592e2`). Tests and timing passed. At 15:50Z 3 of 20 cells home whole, 1.8 h each (three at a time, slower than timed), so home ≈ 02Z on 12-24, not 22Z. Its reader is armed (`/data/jack-logs/j68/l7/waiter269.log` → `read.txt` there). `STOP` in it → `ssh asus tail jack/jobs/j68-l7.log`, INBOX, hold.
 state: **When read:** RESULT block + INBOX, then stop. This order's three branches launch NOTHING; the sitting decides.
 state: 12-23 14:33 (JACK) **The water maze is READ: MISS** (56.4, needed 58.4; 3 of 5 wins, needed 4), so B-mem is not seated. Looked at after: led to the place once, he goes back from memory on 48–100 % of places (memory emptied 7–25 %); one seed lost its SEARCH at 187k. RESULT and the price of a re-flight (≈ 90 kernel-h) in `watermaze.md`. Only L7's read is left.
 
@@ -225,9 +225,9 @@ CHAMPIONS l. 121 (ruling 194) until a sitting registers its row.
 **Next up, in order (text or box < 15 CPU-min):**
 1. DONE 12-23 (JACK): `prereg/ledger_eye.md`, DRAFT, prior first. It cannot be frozen as ordered:
    no food in today's world harms him, and his pay still rewards poison (INBOX).
-2. The owner's window (`dashboard/watch/README.md`): a loader for brain B, and
-   small brain copies plus an `ABOUT.json` from J68's runs, so he can watch
-   them learn. Never inside a timing cell; the window is never evidence.
+2. DONE 12-23 (JACK, `b92185ae`): the window plays brain B, tried on the laptop on a 2,000-decision brain.
+   Every new `brainb` job saves small copies by itself. L7 began before this and saves none, so there is
+   nothing of brain B to watch until the next one flies. The page itself was not looked at in a browser.
 3. DONE 12-23 (JACK): the lean-replay read is in `LAPTOP_KIT.md`: the same lives, 45 × less room blind, 2 × less on eye H.
 
 ---

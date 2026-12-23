@@ -6729,3 +6729,11 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - 466 lines of one-off launchers and a spent watcher out, about 190 in (tests included). A new job needs no new script.
 - Not done: brain B's old launcher stays until L7 is read; the GPU path is tested only on a planted laptop. Guards: decisions clean, no unowned FAIL; nothing acted on.
 - Served: 5, 6.
+
+## 2026-12-23 15:52Z · JACK · the owner's window can play brain B
+- Every order waits on a running machine: J61 5 of 6 units flying (all 5 Kaggle seats), L7 3 of 20 cells home (≈ 02Z, not 22Z), J66 and J64 queued. So Next-up 2.
+- `experiments/watch_b.py`: 0.6 MB copies of his actor at 2k, 20k, then 5k before each 50k, one life of a run at a time, on for every laptop `brainb` job.
+- Watching changes nothing: the same lives and learning trace over 2,560 decisions of B on eye H. The window's actor gives the learner's own push; one with its senses scaled wrongly is caught.
+- Tried on the laptop: B on eye H (his learned table loaded), B in the V7 room (newborn), and brain A's world still play. Deployed.
+- Not done: L7 began before this and saves no brains; the page was not seen in a browser; no brain past 2,000 decisions was played.
+- Served: 5 and 7 only thinly (the owner can see him learn); no evidence about him came from this slot.
