@@ -46,4 +46,5 @@ Runner, reader: `experiments/stage2_venue_v7.py` (refuses while this is a DRAFT;
 
 ## What a pass would NOT show
 
-That he can learn there; that he can know where he is; that planning pays (P walks to the nearest food and plans nothing).
+That he can learn there; that he can know where he is; that planning pays: it was measured and hardly does (a told planner eats 1.10 × P in this room,
+`stage2_venue_planner.md` RESULT).

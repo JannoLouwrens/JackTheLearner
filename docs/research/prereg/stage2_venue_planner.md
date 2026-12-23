@@ -62,3 +62,13 @@ of waiting", picked in hindsight per room), because a learner that cannot imagin
 **L1** = L looking ONE meal ahead: he goes to the food he can eat soonest. Same 10 cells, same machine. Summed all meals, per world:
 L ≥ 1.05 × L1 → LOOKING FURTHER ADDS; else L1 ≥ 1.05 × P → **TIMING**; else NEITHER. The noise of such a ratio is about 3–4 %, so 5 % is a coarse line.
 **Prediction** (from the toy): TIMING in both. If looking further adds, the toy is wrong about this room and its table above is withdrawn as a guide.
+
+**Read ONCE 2026-12-23 00:40Z (laptop, same machine, pin `1817421c`): TIMING in both, as predicted.**
+
+| all meals per 1k, mean of 5 | P nearest that is up | L1 one meal ahead | L five meals ahead | L1 / P | L / L1 |
+|---|---|---|---|---|---|
+| V6 | 8.29 | 9.35 | 9.14 | 1.13 | 0.98 |
+| V0 | 7.69 | 8.55 | 8.25 | 1.11 | 0.97 |
+
+L1 beats P on 10 of 10 pairs. So the 7–10 % was knowing when food is ripe again. **Looking past the next meal earned nothing here (0.97–0.98 ×).** This is
+about foragers told everything; whether a brain that imagines learns *faster* is a different question, and this room can still ask it.
