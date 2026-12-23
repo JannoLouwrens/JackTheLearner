@@ -86,7 +86,45 @@ PILOT_CFG = {
            "beside": {"B on H (E2CM-H) s3101-3103": [9.54, 1.24, 10.92],
                       "B blind (E2CM-Z) s3101-3103": [2.91, 1.21, 1.65]},
            "prereg": "docs/research/prereg/a_pilot_h2.md (DRAFT until stamped)"},
+    # A blind on H (`a_pilot_hz.md`, DRAFT 12-23, built before it flew): one life, 4105, eye zeroed; read by
+    # late_rate against the four SEEING lives' rates as printed in a_pilot_h2.md (recomputed or refused).
+    "hz": {"lives": {"z4105": (4105, False)}, "world": "e2hz", "min_late_decisions": 100_000,
+           "sighted": {"a_pilot_h_s4103.json": 0.388, "a_pilot_h_s4104.json": 0.505,
+                       "a_pilot_h2_s4105.json": 0.558, "a_pilot_h2_s4106.json": 0.470},
+           "sighted_dir": Path("/data/jack-logs/brain_a/in_world"),
+           "read_dir": Path("/data/jack-logs/brain_a/a_pilot_hz/read"),
+           "beside": {"late meals per 1k, B blind on E2CM-Z s3101-3103": [0.689, 0.349, 0.447],
+                      "late meals per 1k, A never trains s4103": [0.094]},
+           "prereg": "docs/research/prereg/a_pilot_hz.md (DRAFT until stamped)"},
 }
+
+
+def late_decisions(lives: list) -> int:
+    """Decisions lived inside PILOT_LATE, all envs, by late_rate's own window."""
+    n, (lo, hi) = W.NUM_ENVS, W.PILOT_LATE
+    return sum(max(0, min(n * (l["start"] + l["decisions"]), hi) - max(n * l["start"], lo))
+               for l in lives if l.get("train", True) and l["cause"] != "cut")
+
+
+def branches_hz(got: dict, C: dict) -> list:
+    """a_pilot_hz.md: can the claim "A eats THROUGH H" survive a blind A? One life can sink it, never prove it."""
+    see = {}
+    for f, want in C["sighted"].items():
+        p = Path(C["sighted_dir"]) / f
+        v = late_rate(json.loads(p.read_text())["lives"]) if p.exists() else None
+        if v is None or round(v, 3) != want:
+            return [f"REFUSED — {f}: {v} is not the text's {want}"]
+        see[f] = v
+    g = got["z4105"]
+    if g["state"] != "home" or g["late_decisions"] < C["min_late_decisions"]:
+        return ["not answered — the blind life is not readable (a_pilot_hz.md)"]
+    z, low = g["late_rate_per_1k"], min(see.values())
+    tail = f" (blind {z:.3f} late meals per 1k decisions; seeing {', '.join(f'{v:.3f}' for v in see.values())})"
+    if z >= low:
+        return ["SUNK: a blind A eats like a seeing one -> 'through H' is withdrawn" + tail]
+    if 2 * z <= low:
+        return ["SURVIVES: all four seeing lives eat >= 2 x the blind one; one seed, not proof" + tail]
+    return ["NOT SETTLED: blind below every seeing life, but not by 2 x" + tail]
 
 
 def prior_h(C: dict) -> dict:
@@ -217,6 +255,9 @@ def read_one(src: Path, seed: int, lr0: bool, pilot: str = "s2") -> dict:
            "rc": rec.get("rc")}
     if "r2_twin_rec" in PILOT_CFG[pilot]:
         out["late_rate_per_1k"] = late_rate(rec["lives"])
+    if "sighted" in PILOT_CFG[pilot]:
+        out["late_rate_per_1k"] = late_rate(rec["lives"])
+        out["late_decisions"] = late_decisions(rec["lives"])
     return out
 
 
@@ -254,6 +295,8 @@ _SAYS = {
 def branches(got: dict, pilot: str = "s2") -> list:
     """Ruling 182's labels (set 20:56Z 12-05, before any pilot life was home). A reading, never a
     verdict: the frozen prereg's pilot decides nothing. pilot="e2": the same rule on 4103/4104/twin 4103."""
+    if "sighted" in PILOT_CFG[pilot]:
+        return branches_hz(got, PILOT_CFG[pilot])
     if "prior_read" in PILOT_CFG[pilot]:
         C = PILOT_CFG[pilot]
         r1 = branches_h2(got, C)

@@ -90,7 +90,8 @@ NUM_ENVS = 4
 
 
 KEYS = ("flat", "per_sense")
-WORLDS = ("pilot", "s2", "e2", "e2nb", "e2h")  # "s2" = stage 2's race world (J37 timing cell); default unchanged
+WORLDS = ("pilot", "s2", "e2", "e2nb", "e2h", "e2hz")  # "s2" = stage 2's race world (J37 timing cell); default unchanged
+# "e2hz" (a_pilot_hz.md, 12-23) = e2h with every eye number zeroed: A's blind twin on H
 # "e2nb" (J54 (2), a_pilot_e2.md) = E2-B with J53's eye fix, paint "namebits" (pilot_b2.PILOT_E2NB_ARMS)
 # "e2" (J54, ruling 210) = E2's world: S2-B with ONE change, the eye is row128 on the name paint
 # (pilot_b2.PILOT_E2_ARMS["E2-B"]; E2's deviation 2 — no dark eye, jack_env's blackout is bins16-only)
@@ -137,8 +138,10 @@ def make(seed: int = 0, motor_frame: str = "body", render_mode=None, keys: str =
         raise ValueError(f"keys must be one of {KEYS}, got {keys!r}")
     if world not in WORLDS:
         raise ValueError(f"world must be one of {WORLDS}, got {world!r}")
-    if world in ("s2", "e2", "e2nb", "e2h"):
-        env = _s2_world(seed, {"s2": "S2-B", "e2": "E2-B", "e2nb": "E2NB-B", "e2h": "E2CM-H"}[world])
+    if world in ("s2", "e2", "e2nb", "e2h", "e2hz"):
+        env = _s2_world(seed, {"s2": "S2-B", "e2": "E2-B", "e2nb": "E2NB-B", "e2h": "E2CM-H", "e2hz": "E2CM-H"}[world])
+        if world == "e2hz":
+            env = _blind_h(env)
         if _os.environ.get("JACK_UNBROKEN", "") == "1":   # J60 (c): world half of an unbroken life
             from experiments.brain_a.env_snapshot_probe import WorldSnap   # (below LifeLog; opt-in)
             env = WorldSnap(env)
@@ -165,6 +168,30 @@ def _s2_world(seed: int, arm: str = "S2-B"):
         raise ValueError(f"A's stage-2 worlds are S2-B, E2-B, E2NB-B and E2CM-H only, got {arm!r}")
     return pilot_world(arm, PILOT_RULE["food_floor_only"], PILOT_RULE["eye_frame"],
                        PILOT_RULE["motor_frame"], PILOT_RULE["native_substep"])(seed)
+
+
+def _blind_h(env):
+    """A's blind twin on H (a_pilot_hz.md): H's own env, its eye numbers handed over as zeros, nothing else.
+    NOT B's E2CM-Z: that one is the raw 1,152-wide eye zeroed, so A's nets would change size with the sight."""
+    import gymnasium as gym
+    import numpy as np
+    # MouthEye swaps the raw eye (n_vision numbers) for its own block; the body numbers behind it are untouched
+    n = env.observation_space.shape[0] - (env.env.observation_space.shape[0] - env.n_vision)
+    if n != 256:
+        raise RuntimeError(f"H's eye is 256 numbers wide; found {n}")
+
+    class _BlindH(gym.ObservationWrapper):
+        def observation(self, o):
+            o = np.array(o, dtype=np.float32, copy=True)
+            o[:n] = 0.0
+            return o
+
+        def __getattr__(self, name):              # the world's own attributes (w, counters) read through
+            if name == "env" or name.startswith("__"):
+                raise AttributeError(name)
+            return getattr(self.env, name)
+
+    return _BlindH(env)
 
 
 def _life_log_cls():
@@ -357,8 +384,8 @@ def overrides(total: int = SMOKE_DECISIONS, seed: int = 0, motor: str = "body",
     if resume_from:
         out.append(f"checkpoint.resume_from={resume_from}")
     if life_log:
-        if world not in ("s2", "e2", "e2nb", "e2h"):
-            raise ValueError("life_log is the stage-2 pilots' (J37 s2, J54 e2/e2nb, J58 e2h), worlds s2/e2/e2nb/e2h only")
+        if world not in ("s2", "e2", "e2nb", "e2h", "e2hz"):
+            raise ValueError("life_log is the stage-2 pilots' (J37 s2, J54 e2/e2nb, J58 e2h), worlds s2/e2/e2nb/e2h/e2hz only")
         out.append(f"+env.wrapper.life_log={life_log}")
     if lr0:
         # a_pilot_s2.md twin: EVERY optimiser's lr = 0 — same decisions, same gradient cost, no change.
@@ -656,11 +683,13 @@ PILOTS = {"s2": {"world": "s2", "seeds": (4101, 4102), "twin": 4101},
           "h": {"world": "e2h", "seeds": (4103, 4104), "twin": 4103},
           # J60 (c) A-H2 (a_pilot_h2.md, DRAFT 12-22): the h pilot on two MORE seeds, nothing else moved.
           # No twin of its own: the h twin (4103 lr 0) was read once at 1.37 and its floor stands.
-          "h2": {"world": "e2h", "seeds": (4105, 4106), "twin": None}}
+          "h2": {"world": "e2h", "seeds": (4105, 4106), "twin": None},
+          # a_pilot_hz.md (DRAFT 12-23, OVERSIGHT F1): h2's life on 4105 with the eye zeroed, cut at 4.0 h
+          "hz": {"world": "e2hz", "seeds": (4105,), "twin": None, "deadline_s": int(4.0 * 3600)}}
 # The T4-h each pilot's life declares to the budget (a submit refuses when the week has less left).
 # s2/e2: 6.5 as launched. h (a_pilot_h.md §Price, J58 timing 12-16): H's paired rate 13.16-13.36
 # dec/s = e2's 13.13-13.20, and the three real e2nb lives billed 3.85-3.95 h -> worst case 4.0.
-PILOT_EST_H = {"s2": 6.5, "e2": 6.5, "h": 4.0, "h2": 4.0}   # h2: h's life, the same price
+PILOT_EST_H = {"s2": 6.5, "e2": 6.5, "h": 4.0, "h2": 4.0, "hz": 4.2}   # h2: h's life, the same price
 
 
 def pilot_name(seed: int, lr0: bool = False, pilot: str = "s2") -> str:
@@ -709,6 +738,10 @@ def pilot_kernel_body(seed: int, lr0: bool = False, pilot: str = "s2") -> str:
         old = f'{bool(lr0)!r}, "s2"\n'
         assert tail.count(old) == 1, old
         tail = tail.replace(old, f'{bool(lr0)!r}, {PILOTS[pilot]["world"]!r}\n')
+    if "deadline_s" in PILOTS[pilot]:
+        old = "deadline_s=PILOT_DEADLINE_S,"
+        assert tail.count(old) == 1, old
+        tail = tail.replace(old, f"deadline_s={PILOTS[pilot]['deadline_s']},")
     return flat[: flat.index(_KERNEL_TAIL)] + tail
 
 
@@ -802,7 +835,7 @@ def main(argv) -> int:
         from experiments.gpu import build_job, result_json, submit
         # `--e2` (J54 (2), a_pilot_e2.md): the same life on the fixed eye -> OUT/a_pilot_e2_s<SEED>[_lr0].json
         seed, lr0 = int(argv[argv.index("--pilot") + 1]), "--lr0" in argv
-        pilot = ("h2" if "--h2" in argv else "h" if "--h" in argv     # --h: J58 a_pilot_h.md; --h2: A-H2
+        pilot = ("hz" if "--hz" in argv else "h2" if "--h2" in argv else "h" if "--h" in argv     # --h: J58 a_pilot_h.md; --h2: A-H2
                  else ("e2" if "--e2" in argv else "s2"))
         name = pilot_name(seed, lr0, pilot)       # refuses a seed outside the prereg before any push
         fname = name + ".json"
