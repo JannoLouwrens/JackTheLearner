@@ -11,12 +11,15 @@
 #   bash laptop_w0cpu.sh PIN planner WORKERS  L, the told forager who plans (stage2_venue_planner.md), into runs/J63/planner/, then one held P cell again
 #   bash laptop_w0cpu.sh PIN ahead1 WORKERS   the same forager looking ONE meal ahead, into runs/J63/ahead1/, then the same held P cell
 #   bash laptop_w0cpu.sh PIN foodsight        three held V6s gate cells flown again with short sight for FOOD ONLY: the same lives, or not
+#   bash laptop_w0cpu.sh PIN own67 WORKERS    J67 (1): M on his own senses in the food-only room (45 cells), into runs/J67/own/; the
+#                                             same command again flies only the cells that are missing
 # Versions are the box's jack-std: python 3.12, mujoco 3.17.0. torch only because survival.py imports it.
 set -eu
 PIN=${1:?full sha}; CMD=${2:?test, gate or repeat}; W=${3:-2}
 export UV_CACHE_DIR=$HOME/jack/uv-cache
 E=$HOME/jack/envs/w0cpu; R=$HOME/jack/tmp/j63_v6; OUT=$HOME/jack/runs/J63/v6_gate
 [ "$CMD" = gate ] || R=$HOME/jack/tmp/j63_repeat     # never the checkout a flying gate reads
+[ "$CMD" != own67 ] || R=$HOME/jack/tmp/j67_own       # its own, so V7's gate can be started while this flies
 if [ ! -x $E/bin/gcc ]; then
   uv venv -q --allow-existing -p 3.12 $E
   uv pip install -q -p $E mujoco==3.17.0 numpy==2.5.5 gymnasium==1.4.0 scipy==1.18.1 cffi
@@ -46,6 +49,20 @@ kw=dict(v6.V6, food_sight_range=1.5); kw.pop('sight_range')
 with v6.world('V6s', kw): r=v.run_cell('V6s', f, 4501, v.N_DEC)
 json.dump({'forager':f,'same_lives':r['lives']==g['lives'],'lives':len(g['lives']),'decisions':r['decisions'],'meals':r['all_per_1k'],'held':g['all_per_1k']}, open('$S/%s.json'%f,'w'))" $f & done; wait
   cat $S/R.json $S/M.json $S/M-x.json > $S/all.txt; [ "$(grep -o '"decisions": 40000' $S/all.txt | wc -l)" = 3 ]; cat $S/all.txt; exit 0
+fi
+if [ "$CMD" = own67 ]; then
+  grep -q '^\*\*J67 STATUS: FROZEN' docs/research/prereg/stage2_venue_own.md || { echo "J67's section is not FROZEN at $PIN"; exit 2; }
+  python tests/test_j67_own.py; S=$HOME/jack/runs/J67/own; mkdir -p $S
+  [ ! -e $S/PIN ] || [ "$(cat $S/PIN)" = "$PIN" ] || { echo "begun at another pin: $(cat $S/PIN)"; exit 2; }
+  echo "$PIN" > $S/PIN
+  cat > $S/ABOUT.json <<'J'
+{"title":"Can he find his way back to food with only his own senses?",
+"why":"In the bigger room it pays to remember where food was. But so far the one who remembers was told where he is. Jack is never told.",
+"how":"No learning here. Hand-written food seekers walk five new layouts. Three of them must work out where they are by adding up what they feel: their speed, their balance, or every turn.",
+"pass":"One that uses only felt senses must eat at least half as much again as one with no memory, on four of five layouts, and wrong memories must not help.",
+"next":"If one does, we know which sense he needs. If none does, he must find his place by the walls he sees."}
+J
+  exec python -m experiments.j67_own run "$S" "$W"
 fi
 if [ "$CMD" = v7 ]; then
   python tests/test_venue_sitter.py; python tests/test_venue_v7.py; S=$HOME/jack/runs/J63/v7_gate; mkdir -p $S

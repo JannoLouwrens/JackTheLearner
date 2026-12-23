@@ -93,3 +93,21 @@ Beside it, deciding nothing: each arm's mean, metres lost (median, 90th percenti
 1 → the learner check needs no new sense; neither thing below is built. · 2 or 3, with the repeat passed → INBOX: M with landmarks
 from his own eye, and its scrambled twin, is built first, because it adds nothing to his body; the sense is drafted beside it as a
 `jack_env` option (default off). Neither flies without its own reading written first. · 4 → INBOX, a sitting rules. · 0 → say so.
+
+## J67 — the flight ruling 259 orders (12-23)
+
+**J67 STATUS: FROZEN 2026-12-23 (JACK, ORDERS J67; the ruling is the sitting's). No cell on seeds 4511–4515 had run at the stamp.** V6's gate
+named no candidate, so the cells above never flew. They fly now in the room the race would use, by `experiments/j67_own.py`:
+
+- **Room:** 18 m, anchored food, d 0.75, food seen at 1.5 m only, walls and water at 8 m (`food_sight_range=1.5`). R, M and M-x of seed 4501 lived the
+  same lives in it as in `sight_range` 1.5; the smoke and the drift table above are for 2.5 m and predict nothing here.
+- **Cells:** R, M, Mo, Mg, Mt and all four scrambled twins × seeds 4511–4515 × 40,000 decisions = **45**. The order lists 40, without M-x; line 0 cannot be
+  read without it, so its five cells are added. No bar moves.
+- **Ruler:** the reading above, unmoved, on **all meals** per 1k decisions. The two-food count is judged beside it and decides nothing.
+- **One text edit (ruling 259):** line 3 says "a sense read five times a second is not enough by adding up alone; one that reports the whole turn is, if it
+  makes no error".
+- **Branches (J67):** line 1 → no new sense. Line 2, 3 or 4 → build Ml, M placed by the walls he sees, with its scrambled twin, its reading first, fresh
+  seeds 4531–4535; no body sense is drafted. Line 0 → say so. It cannot pass or fail the room, whose own gate is `stage2_venue_v7.md`.
+- **V7's page is not stamped in this commit** (the order asked for one commit): its new clauses need code and tests. It is to be stamped before this read is
+  opened, so that this read cannot shape it.
+- Prediction, unchanged: line 3.
