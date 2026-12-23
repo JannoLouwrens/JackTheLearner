@@ -1568,3 +1568,7 @@ A second fit (part A) is more cautious: P/W 8.4 at 14.7 m, 10.4 at 17 m. M here 
 - E3. B-mem on the water maze with windows 200 and 128 / 32, plus B + clock and B-mem erased each step. Predict 200 reproduces and the clock does not help (the place is random).
 
 **Not verified:** all [E] values; which config made the water-maze figure; Grove 2013 and Riotte-Lambert 2015 (abstracts only); every (inf) row. **Not found:** memory against none at ≤ 3M steps on food that regrows in place; DreamerV3 against recurrent SAC at ≤ 5M on any task.
+
+## 37. Knowing where he is: how a learner that is told neither place nor heading finds its way back to food (2026-12-23; serves J63 / `prereg/stage2_venue_own.md`, `stage2_venue_v7.md`, `watermaze.md`, M3; plan parts "Memory and sleep" + "Other senses" + "Eye")
+
+**Question.** Told where he is, a remembered place pays 2–3 × (J63). He is told neither place nor heading, feels no turn, and adding up his felt speed loses him by 11–28 m in 50–100 s. What do published learners and animals use, how well does it work, and what is the cheapest thing to give him? *(Skeleton, being filled this slot; notes in `/data/jack-research/sec37_place/`.)*
