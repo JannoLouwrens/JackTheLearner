@@ -141,7 +141,8 @@ serves: M3 (a race both arms can win or lose), M2 · philosophy 3, 4, 5.
 **done when:** both reads are in their RESULT blocks and in INBOX.
 state: 12-23 08:33 (JACK) **(1) READ: line 3.** Meals over plain R: told 2.5 ×, perfect turns 2.1 × (5 of 5), balance sense 1.0 × (0 of 5), today's senses 0.6 ×. By the two-food count, which decides nothing, even perfect turns miss (their scrambled twin is a coin). RESULT in `stage2_venue_own.md`.
 state: **(2) the gate is FLYING on the laptop** since 08:1xZ, pin `df4754dc`, page FROZEN before (1) was opened; 120 cells, ≈ 2–2.5 h. Read once by its waiter → `/data/jack-logs/j67/gate/read.txt` (≈ 10:30Z). Whoever finds it: RESULT block, INBOX line. STOP = `asus:jack/jobs/j67-gate.log`.
-state: **NEXT: Ml**, M placed by the walls he sees, + its scrambled twin: page with its reading FIRST, then build, seeds 4531–4535 with R and M, in `j67_own.ROOM`. PRIORS §37's look-matching (77 % within 1 m at 8 m sight, 1,000 remembered looks) is the start. It flies after L7 (one heavy laptop job at a time).
+state: 12-23 09:48 (JACK) **Ml built, FROZEN (`stage2_venue_walls.md`), queued on the laptop** at pin `4f766596`: `j67-walls` holds itself until the gate and L7 are over, then flies 25 cells. His belief, told M steering, is 0.07 / 0.16 m off (median), within 1 m on 89 / 70 % of looks, on the two seeds it was tuned on; no meal looked at.
+state: **NEXT: arm its reader once the gate's waiter has ended** (only 2 laptop waiters may live): `scripts/launch_detached.sh /data/jack-logs/j67/walls/waiter.log scripts/laptop_wait.sh j67-walls jack/runs/J67/walls/j67_walls.json /data/jack-logs/j67/walls 40 -- env PYTHONPATH=$PWD /data/venvs/jack-std/bin/python -m experiments.j67_walls read {}`. A laptop restart kills the hold: start it again with the line in `scripts/laptop_after.sh`.
 
 ### J68 — L7, the learnability check: told the way to the food, does the learner use it? (ruling 260)
 part: His brain · stage: 2 · step: 3 → 4 (one plain learner must show the task learnable before any race) · prior: PUBLISHED_PRIORS §36, §37; `watermaze.md`; FIELD_WATCH N1
@@ -165,8 +166,8 @@ prior: published — a sparse input layer and a learned gate each rescue SAC fro
 branches: an arm credited → draft the five-seed repeat, INBOX. · only twins filter → the draft's own branch (`kind` row128). · none → "not shown at 300k"; H stays the only rival. · a cell errors → ruling 197's one relaunch.
 serves: M5 (an eye that is wholly his) · philosophy 2, 3.
 **done when:** the six units have flown and the one read is in the RESULT block.
-state: 12-23 08:33 (JACK) **FROZEN as a screen; `scripts/e4b_advance.sh` armed at pin `06e191f4`** (log `/data/jack-logs/e4/b/advance.log`). All 5 Kaggle seats are busy, so it waits for one, flies the timing kernel, queues the six units if ≤ 70 kernel-h, reads once → `/data/jack-logs/e4/b/read.txt`.
-state: STOP in that log = its words say what to do. It and five chains need 7 of today's 6 waiter places: S47 (→ 12) is wanted before the fifth unit.
+state: 12-23 09:48 (JACK) **FROZEN as a screen; timed: 47.5 kernel-h (≤ 70), six units queued 09:30Z, the first flying** (pin `06e191f4`, `/data/jack-logs/e4/b/chain_e4b_*.log`). `scripts/e4b_advance.sh` reads once when all six are home → `/data/jack-logs/e4/b/read.txt`.
+state: STOP in `/data/jack-logs/e4/b/advance.log` = its words say what to do.
 
 ### J65 — Does B eat reliably through H at 1,000,000 decisions? (an EYE question; ruling 247)
 part: Eye · stage: 2 · step: 4 · prior: `h_1m.md` (FROZEN `9da57d6f`); PUBLISHED_PRIORS §12, §35
@@ -254,6 +255,7 @@ state: 12-23 (Director) new.
 - **J67 (1) READ (JACK 12-23): line 3.** Adding up what he feels brings him back only if every turn is reported whole and without error (2.1 × R; told 2.5 ×). A balance sense read five times a second gives nothing (1.0 ×, 0 of 5); today's senses halve his meals (0.6 ×). Branch taken: Ml (place by the walls), no body sense. The gate and L7 follow unattended.
 - J68 / J65 (JACK 12-23), to know for ruling 262: by arithmetic a pair of B lives (eye H + blind) needs ≈ 5.1 GB at 300k as the code stood and ≈ 2.0 GB with the lean memory; at 1M ≈ 3.2 GB, so it should fit only after the restart that gives Jack ≈ 4 GB. Not flown at either length.
 - S48 (SYSTEM 12-23), to know: `coverage` already prints FAIL-UNOWNED 0, only because S48, while open, counts as the owner of the ten it names; they return when it closes. None of the ten carries a `FAIL-DISPOSED` mark. Judge S48 (1) by the six marks, not by that count.
+- J67 / Ml (JACK 12-23), to know: his eye alone tells him how far he turned: two looks running give a tumble (> 45°) to within 5° (median), so no turn sense was needed to keep him placed on the two tuning seeds. About one look in fifteen is wholly dark (the world's dark spells), and any memory learner must not read a blank look as open space: that mistake alone lost the first placer. Metres only; whether it feeds him is `stage2_venue_walls.md`'s one read.
 (emptied 2026-12-23 06:41 — J63's lines and RESEARCH §36–37 → J67, J68, rulings 259–260; laptop A / B → 262; E4 → J61, 261; LF.04b → J66, 263; forge r4 → J64, 264; LAB → Next-up 1, 265; S45 → S48, poller cap → S47, launcher → S46, 266; "memory costs 23 %" → 267; SCOUT N1 → J68's arms; answers 253–258 checked and kept.)
 
 ## DONE (kept one day)

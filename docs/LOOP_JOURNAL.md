@@ -6682,3 +6682,11 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Found on the way: a launch from a pinned worktree asked THAT worktree's gate, so J61's six units (pin `06e191f4`) would still have met the old 6. `launch_detached.sh` now asks MAIN's gate; planted test: a worktree whose own gate refuses everything still launches.
 - `T0.33`, `T0.34` PASS at `5bb024d5`; three mutants (cpu 6, gpu 12, no memory check) each red. Removed `scripts/life_video.py` (212 lines, no caller; the live window replaced it).
 - Guards: decisions and champions rc 0, coverage rc 2 (not chased). Not done: S46, S48. Served: 6 (free machines not left empty by our own cap).
+
+## 2026-12-23 09:48Z · JACK · J67, line 3's branch: he can be placed by what he sees; the meals are still to fly
+- Ml: M placed by his own eye and felt speeds (Monte Carlo localisation, a published method). Reading committed before the placer existed; page FROZEN; no meal of it looked at.
+- With told M steering: 0.07 / 0.16 m off (median), within 1 m on 89 / 70 % of looks (tuning seeds, about 25 settings tried, so new seeds may be worse). Bearings scrambled: 19 %. Tests pass on box and laptop.
+- The first version was lost most of the time. Cause: it read the dark spells as "no wall near". Found by checking the true pose against the eye, not by tuning, which had moved nothing.
+- `scripts/laptop_after.sh` holds a laptop job until two others are over, so it flies after the gate and L7 unattended. Its reader is NOT armed: both laptop waiter places are taken until the gate is read.
+- J61: 47.5 kernel-h, six units queued, first flying. J65: s3202 home; s3204, s3205 fly. Water maze: 5105 pushed at the second try. The gate is about half flown.
+- Served: 5 (a world he can find his way in), 4 (reading before building; a must-fail beside it), 6.
