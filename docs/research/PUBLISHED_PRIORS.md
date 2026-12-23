@@ -1665,7 +1665,12 @@ If B+K1's meals fell at random at his own mean rate he would starve **0.0** per 
 **Known-answer check.** None published for a pay change under SAC. Cheapest: Keramati's tabular eater (T = 0 settles at the set point, T > 0 above it), seconds on a CPU.
 
 **What the record does NOT answer**
-- **First, nearly free: why does he starve?** Play 3 saved brains, log energy at each meal and the last 3,000 decisions of each starved life; with E1, ≈ 4 h. Predict (inf): > 80 % of meals above 0.69; starved lives are stuck or searching, not refusing food.
+- **Why he starves: ANSWERED 12-23 (JACK), from the replays of five finished B+K1 lives (1461, 1463, 1464, 1467, 1470; the five whose saved replay reached ≥ 920k), 2.2M late decisions, 51 starvations; no life flown.** `experiments/why_starve.py`, outputs in `ours/why_starve/`. A look, not a verdict.
+  - **He eats full:** 98 % of meals above energy 0.69, 85–89 % above 0.9; the median meal gives his body 27 % of itself. So E2 would cut a typical meal's pay from 100 to about 27, for nearly every meal he learns from.
+  - **He starves far from food, pushing and not moving:** in the last stretch he moves at 0.08 m/s (0.35 before a meal), has food within 1.5 m 3 % of the time (89 %), yet has food in sight 76 % of it. On three seeds he pushes as hard as ever (1.04; fed 1.10) with a wall or obstacle within 0.6 m 92 % of the time (fed 82 %: hugging walls is his habit).
+  - **Weakness probably feeds it:** slower as energy falls, fed or not (0.35 m/s above 0.8, 0.18 at 0.2–0.5). Once below 0.3 unfed, 51 starved, 15 ate, 6 reached the cap. But at equal energy (0.5–0.8) starving stretches are already half as fast (0.14 against 0.28), so weakness is not the whole of it.
+  - **His push does change with hunger** (E1's question, asked of the net only, two brains): full → one tenth moves it as much as another moment's whole body and eye (0.98, 1.07); another moment's food, 0.74. Not that the change helps him; E1 in the world is still owed.
+  - Odd: 3 of the 39 starvations looked at stood upright, 0.62 m high, still, with no wall near, from birth to death. 10,000 random-push births all toppled; cause unknown.
 - **E2, B+K1, 1M, seeds 1461–1470** beside the flat runs on file, same venue; ≈ 100 h. Predict: waste falls by half or more; **starvations fall by < 30 %**, against the OUTSIDER's "4 of 5".
 - **Its bar.** "Fewer starvations on ≥ 4 of 5" passes a no-effect arm **14–16 %** of the time and catches a true halving 66–93 %. Ten seeds, total ≤ 0.67 ×: 1.5 % and 93 % (our spread).
 - **Score:** deaths per 100k by cause, beside meals. Mean capped life moves only 6 % when starvation halves.
