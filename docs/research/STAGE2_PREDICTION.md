@@ -215,6 +215,8 @@ nothing for memory: words and places need it (END-FIT), and the battery's
 memory and delayed-reward rows and the dark-eye probe are where its worth is
 read. Seats nothing (ruling 137).
 
+(Correction 12-23, ruling 267: that 23 % is withdrawn as a cost of memory. The memory arm ran at discount 0.9, B at 0.995.)
+
 ## 9. E1 read once — the race task's ceiling with the food's positions handed over (J49, ruling 199; 2026-12-09 15:41 UTC, JACK)
 
 `experiments/e1_planner_ceiling.py` @ `57cd5633`, log `/data/jack-logs/e1/e1_run.log`.

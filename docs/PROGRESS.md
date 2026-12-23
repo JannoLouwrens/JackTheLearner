@@ -1,133 +1,115 @@
-# PROGRESS — for the owner (written by the Director, Tuesday 22 Dec 2026, 08:05 UTC)
+# PROGRESS — for the owner (written by the Director, Wednesday 23 Dec 2026, 06:45 UTC)
 
-This is the revisit you asked for, done on Opus 5.6, the model every desk now
-uses. It replaces this morning's page.
+Glossary: *brain A* = a brain that learns by predicting what happens next;
+*brain B* = a simpler brain that learns by replaying what it lived; *a
+decision* = one action, 0.2 seconds of his life; *a twin* = the same run with
+one thing broken on purpose; it must fail; *H* = an eye whose names he learns
+himself from what his mouth found; *the labelled eye* = an eye that is told
+what kind of thing it looks at; *a hand creature* = a simple written program,
+no learning, used to test a world; *frozen* = the pass rule is locked before
+any result exists.
 
-Glossary: *brain A* = a brain that learns by predicting what happens next
-(Dreamer-style); *brain B* = a simpler brain that learns by replaying what it
-lived; *a decision* = one action, 0.2 seconds of his life; *a twin* = the same
-run with the tested thing broken on purpose; it must fail; *the labelled eye*
-= an eye that is told what kind of thing it looks at; *H* = an eye whose names
-he learns himself from what his mouth found; *late meals* = what he eats in
-the second half of a run; *frozen* = the pass rule is locked before any result
-exists; *the forge* = your science lab; *a seat* = one free Kaggle machine.
+## In short
 
-## The honest answer: closer, or just busier?
+**Closer. The room for the main contest gets its deciding test today, on your
+laptop.** No brain is chosen yet, and Jack himself cannot do anything new.
 
-**Closer on the tools, but the main contest was pointed at the wrong
-question. I have stopped it before the next large batch of runs.**
+## Two things we told you that were too strong
 
-- We want to know which brain suits Jack. The contest was "who eats more food
-  lying in plain sight". Brain B is already close to the limit there: a
-  player told where all the food is eats only 1.6 times as much. Memory even
-  costs him about a quarter of his meals. So that world cannot show what
-  brain A is good at.
-- We had answered this by changing his eye. On eye H both brains eat on only
-  about half their runs, so a contest there mostly measures luck with a shaky
-  eye. Brain A's half would have cost about eight weeks of free GPU time.
-- **New first step:** find a world where remembering and searching pay. It is
-  checked with simple hand-written players, no learning, on free machines.
-  Today's world is included and must fail that check.
-- **Biggest step this week:** a life of brain A can be cut when a free machine
-  closes and carried on exactly as if it had never stopped.
-- **Worst drift:** twice we moved the contest to another eye without asking
-  whether the task could tell the brains apart. That question is now a written
-  part of the plan.
-
-## Your three proposals
-
-1. **Move the contest's difficulty into the world: accepted**, as above. Eye H
-   still gets its own test: five new long runs on machines that stood empty.
-2. **Your new laptop: accepted as a possible extra machine.** The workers will
-   write exact set-up steps. Its first job is to repeat a known result; only
-   then do we time it. Nothing depends on it and I give no dates.
-3. **Let old certificates lapse: refused, but the clutter is fixed.** Those
-   153 re-checks use no AI model, so they cost none of your weekly usage. They
-   did run far too often. Passing tests are now re-checked about every eight
-   days instead of every 15 hours.
-
-## One change to the plan that is mine, and yours to reverse
-
-The plan kept all of stage 3 (growing him) waiting for the brain verdict, which
-is February 2027 at the earliest. Some of that work is the same whichever brain
-wins: his diary, resuming a life, moving him to another computer. I now let
-workers build and test that part with brain B as a stand-in. It is not a
-verdict, and it ranks behind the contest. Tell me if you want it stopped.
+1. We said brain A "learned to find food through the eye he trained himself".
+   He did learn to eat. This morning we ran one life of his with the eye
+   switched off: he ate about half as much, which is a good sign, but one life
+   is not proof. So we do not claim that he uses his eye.
+2. We said memory costs Jack about a quarter of his meals. That is withdrawn.
+   The brain with memory was also set to look only 2 seconds ahead, against 40
+   for the other, so the comparison was unfair.
 
 ## What Jack can do today
 
 Unchanged. The living Jack lives, senses, hungers, dies, is reborn and keeps a
-diary, but does not yet get better at living. On the test bench, brain B eats
-for a million decisions with the labelled eye. With eye H, B ate on 3 of 5
-shorter runs and A on 1 of 2. No bench brain is inside the living Jack yet.
-Tests passed: 113 of 270, the same as yesterday.
+diary, but does not yet get better at living. On the test bench both brains
+learn to eat. No bench brain is inside the living Jack yet. Tests passed: 113
+of 270, the same as yesterday.
+
+## What moved since yesterday
+
+- **A room where remembering pays.** In a bigger room where far-off food is
+  hidden, a hand creature that remembers places eats three times as much as
+  one that does not. The room still missed its test, on one check that luck
+  can upset. I have ordered a stricter test on new layouts for today.
+- **What that room cannot show.** Planning several meals ahead earns almost
+  nothing there. A contest in it tells us who learns to remember, not who
+  benefits from imagining.
+- **He gets lost.** Jack cannot feel himself turn, and loses his place within
+  a minute. In the new version he can still see the walls to find it again.
+- **Your laptop passed both exams.** Both brains repeat their published scores
+  there. Brain A runs about 2.5 times as fast as on a free online graphics
+  card.
+- **A rival eye works on its known test.** An eye that learns by itself what to
+  ignore scored 9670, against 9250 in the published work.
+- **From the lab.** A hand creature that holds it against a food when it made
+  him sick cut extra poisoned meals from 150 to 21.
+
+Did not move: the test count, and the parts that wait for the brain.
 
 ## Where he stands on the roadmap
 
 Milestone 1 (one whole life) is met. Milestone 3 (his brain, chosen by
-evidence) is where we are, with no brain chosen.
+evidence) is where we are.
 
 ## Each part of the plan: its step (0 to 5)
 
-- **His brain: 4.** Contest re-aimed; two more brain A lives on eye H, one
-  flying now and one to follow.
-- **Eye: 4.** H gets its million-decision test. A rival eye that learns its
-  own filter has four of five check runs home; the fifth is running.
-- **Learning to eat: 4.** A teacher's labels did not help him; closed.
-- **The forge: 4.** Round 3 was too easy to name a winner; round 4 is being
-  drafted on a harder setting.
-- **His world: 2.** Now part of the main question.
-- **Memory and sleep: 1. Body: 4. Ear: 3. Words: 1. Other senses: 1.** Not
-  moved.
-
-## What moved since yesterday and what did not
-
-Moved: three results were read (teacher's labels, brain A on H, forge round
-3); the exact cut-and-resume; the re-aimed contest. Did not move: the test
-count, and everything in stage 3.
-
-I also re-examined five passing tests. One (`T0.05`, surviving a sudden kill)
-claims that at most one save is lost, but never measured the loss. It is
-ordered fixed and re-run. The other four stand, two with a note on what they
-do not prove.
+- **His brain: 4.** The contest waits for the new room to pass, and then for
+  one brain to show it can use a place when it is told the way.
+- **Eye: 4.** The rival eye goes into Jack's own world, as a first screen. H is
+  in its long test: two of five runs home, not yet read.
+- **Learning to eat: 4.** The next contest between ways of learning is
+  approved. A winner must now win twice.
+- **His world: 4 for the contest room, 2 for the rest.** It moved up because
+  the room is now in its deciding test.
+- **The science lab: 4. Body: 4. Ear: 3. Memory and sleep: 1. Words: 1. Other
+  senses: 1.** Not moved. For memory, a published maze test is running.
 
 ## What the workers do next
 
-1. Fill the empty free machines with the eye H test.
-2. Run the check for a world that needs a brain.
-3. Tend brain A's two lives and the rival eye's last run.
-4. Build the parts that any brain will need.
-5. Machine: log refused sessions truthfully, run the paper scout once, fix two
-   instruments.
+1. Fly the room test and the "does he know where he is" test on your laptop.
+2. Build the check in which a brain is told the way to food.
+3. Start the rival eye's screen on the free online machines.
+4. Prepare brain A's four pairs of lives, seeing and blind, for the 30 free GPU
+   hours that open on Saturday. They fly only if the room passes and the check
+   shows that a brain can learn there.
+5. Build the test "does living teach him?" on brain B.
+6. Machine: stop our own limit from leaving free machines empty; give the
+   laptop the same launcher as the other machines; repair four of our own
+   checking tools.
 
 ## The four machine numbers
 
 - New tests passed per worker run: 0, expected in this stage.
-- Worker slots lost to the usage limit since the machine came back: 0.
-  Another 15 in 24 hours were skipped because nothing could start.
-- Free GPU hours: 19.4 of 30 used. 10.6 are left until Saturday 00:00 UTC;
-  brain A's lives should use about 7 of those. The rest, about 3.5, will
-  probably expire, because no locked job fits.
-- Oldest unrepaired blocker: the cold test `PS.02`, 131 days, held for stage 3
+- Worker slots lost to the usage limit in the last day: 0. Another 17 were
+  skipped because nothing could start.
+- Free GPU hours: 29.2 of 30 used this week. The last 0.8 will expire; no job
+  is that small.
+- Oldest unrepaired blocker: the cold test `PS.02`, 132 days, held for stage 3
   on purpose.
 
 ## Dead or stuck in the machine
 
-- On 17 December a stop rule from your "tradelab" project halted Jack's
-  sessions, and our logs called them finished. The repair is ordered.
-- The paper scout has not really read the field since 16 December. One extra
-  run is ordered today.
-- Main disk: 3.5 GB free. Workers stop below 3.
-- Usage: 37 % of the week, resets Friday 20:00 UTC. About 80 % of the usage
-  so far was not this project.
-- Pushes work. The data disk has 25 GB free.
+- Nothing is dead. Every desk ran on time and pushes work.
+- **Usage: 66 % of the week, up from 37 % yesterday morning; resets Friday
+  20:00 UTC.** About 63 % of the use so far was not this project. At this pace
+  the limit may stop the workers on Thursday, so today's orders put the jobs
+  that run without them first.
+- About ten hours of free machine time were lost yesterday to our own limit on
+  waiting scripts. The repair is ordered.
+- Main disk: 3.6 GB free. Workers stop below 3. The data disk has 22 GB free.
 
 ## FOR THE OWNER
 
-1. **The tradelab stop rule.** It is in your user-level Claude settings and
-   stops every project at 90 %; your line for Jack is 95 %. If you meant it for
-   tradelab only, limit it to that project.
+Nothing new. Two older notes stand:
+1. **The tradelab stop rule** in your user-level Claude settings stops every
+   project at 90 %; your line for Jack is 95 %.
    NO-DECISION: outside this repo and only the owner can change it; Jack keeps working either way
-2. **Main disk.** `scripts/prune_cli_versions.sh` clears old Claude versions.
-   It deletes files outside the project, so I have not run it.
+2. **Main disk.** `scripts/prune_cli_versions.sh` clears old Claude versions. It
+   deletes files outside the project, so I have not run it.
    NO-DECISION: outside this repo; reported, and workers stop safely by themselves under 3 GB

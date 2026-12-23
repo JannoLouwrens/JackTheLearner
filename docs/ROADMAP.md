@@ -41,11 +41,12 @@ against B, 1,000,000 decisions, rule written first. Then every other seat in
 needs: M1; research review 2. · stage: 1 now, then 2.
 done when: stage 2's rule names a brain; `D1.1`, `LC.07`, `UB.10`/`BO.01`,
 `DP.01`–`DP.03` and a size test are held by evidence; END-FIT's gates pass.
-status (12-22): **stage 2; no brain chosen, none before Feb 2027 on free
-GPU.** B eats 10/10 at 1M on the labelled eye (near ceiling); on H, the eye
-he names himself, B 3/5 and A 1/2 at 300k. Race on H not frozen: a venue gate
-first (J63), H at 1M beside (J65), A's two more lives flying (J62). E3 VOID.
-K1, bins16 BY VERDICT; fusion UNDECIDED; control VACANT.
+status (12-23): **stage 2; no brain chosen.** B eats 10/10 at 1M on the
+labelled eye (near today's ceiling). On H at 300k, by different rules, B eats
+on 3/5 and A on 3/4; that A uses his eye is not shown. The race moves to a room
+where remembering pays: gate J67, learnability J68, A's pairs J69. H at 1M
+flying (J65); E4's screen frozen (J61). K1, bins16 BY VERDICT; fusion
+UNDECIDED; control VACANT.
 
 **M4 — One body that moves.** He moves well in the same body he survives in;
 hands that hold, carry and strike.
@@ -78,7 +79,7 @@ death does not erase (`XL.01`, `NE.08`), hand-over (`LF.06`), the ladder and
 the apple unprompted (`LT.03`+). Its first gate, `LF.04` (living improves
 him), is stage 3's first job on the chosen brain.
 needs: a brain that eats (M3); `PS.02` for `XL.01`. · stage: 3, then 4.
-done when: those PASS. · status (12-22): `LF.04` FAIL; `LF.06` built, waits; plumbing on B (J66).
+done when: those PASS. · status (12-22): `LF.04` FAIL, successor `LF.04b` approved (J66); `LF.06` built, waits.
 Bench: resets keep B eating late (10/10 vs 0/10); sleep bet 2 ALIVE.
 
 **M8 — A living Jack.** Hours-long lives, everything at once; remembered
