@@ -16,4 +16,10 @@ Works for the Dreamer learner (sheeprl `dreamer_v3_5`): tested on cartpole (a tr
 `~/jack/watch/repo`; pull that copy when the world changes, or a new brain may not load. Eye H's learned name tables are
 not in the checkpoint: `laptop.py life` writes them beside it (`logs_NAME/eyes/eye_STEP_SEED.json`, `in_world.EyeLog`), the server
 copies env 0's next to each brain and the player loads them. A brain saved without its table plays with an empty one and the page
-says so (`tests/test_watch_eye.py`). Brain B (SAC) and the walkers (PPO) need their own loader; neither flies on the laptop yet.
+says so (`tests/test_watch_eye.py`).
+
+Brain B (SAC): `experiments/watch_b.py` saves a copy of his actor (about 1 MB) at 2,000 and 20,000 decisions and 5,000 before each
+50,000, one life of a run at a time, with eye H's tables and the reward of each life; `laptop_job.sh` turns it on for every `brainb`
+job (`JACK_WATCH=<run folder>`), and the player plays it in numpy with the noise he trains with. Watching changes neither his lives nor
+his learning (`tests/test_watch_b.py`). E4's filter arms live on unsaved: their actors are not the plain one. L7 (12-23) began before this
+and saves no brains. The walkers (PPO) still need their own loader.

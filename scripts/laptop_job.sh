@@ -22,6 +22,7 @@ T=1; [ "$ENV" != world ] || T=4
 # /data is not writable here, so his world's C physics is compiled into the environment (12-23).
 export JACK_NATIVE_DIR=$E/native PATH=$E/bin:$PATH CC=$J/envs/cc/bin/jack-cc PYTHONPATH=$R OMP_NUM_THREADS=$T OPENBLAS_NUM_THREADS=$T
 [ "$ENV" = world ] || export JAX_PLATFORMS=cpu XLA_FLAGS="--xla_cpu_multi_thread_eigen=false intra_op_parallelism_threads=1"
+[ "$ENV" != brainb ] || export JACK_WATCH=$RUN      # the owner's window: small copies of one life at a time (experiments/watch_b.py)
 mkdir -p "$RUN"; echo "$PIN" > "$RUN/PIN"; echo "GOING $JOB at $PIN"
 exec python - "$J/jobs/$JOB.awake" "$CMD" <<'P'
 import os, subprocess, sys, time

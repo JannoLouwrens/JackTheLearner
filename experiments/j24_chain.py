@@ -590,6 +590,10 @@ def run_cell_carried(arm: str, seed: int, T: int, *, carry_dir, resume_from=None
     w.partial_path = None if partial_path is None else Path(partial_path)
     if trace:
         w.trace_ref = tr
+    watch = None
+    if os.environ.get("JACK_WATCH"):         # the owner's window: small copies of the actor, reads only
+        from experiments.watch_b import saver
+        watch = saver(os.environ["JACK_WATCH"], arm, seed, T, model, venv)
     start, slowest, n = int(model.num_timesteps), 0.0, 0
     t_wall, t_cpu = time.time(), time.process_time()
     while model.num_timesteps < T:
@@ -603,7 +607,8 @@ def run_cell_carried(arm: str, seed: int, T: int, *, carry_dir, resume_from=None
         cbs = ([pb._trace_callback(tr, pb.TRACE_EVERY)] if trace else []) + (
             [_mf_callback(model, venv, mst)] if mf else []) + (
             [_er_callback(model, est)] if er else []) + (
-            [pb.life_resets_callback(life_every)] if life_every is not None else [])
+            [pb.life_resets_callback(life_every)] if life_every is not None else []) + (
+            [watch] if watch is not None else [])
         model.learn(total_timesteps=int(chunk), progress_bar=False,
                     reset_num_timesteps=model.num_timesteps == 0,
                     **({"callback": cbs[0] if len(cbs) == 1 else cbs} if cbs else {}))

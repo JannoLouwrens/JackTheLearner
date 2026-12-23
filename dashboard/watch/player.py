@@ -68,21 +68,45 @@ def load_eye(eye, ckpt):
     eye.meal[:] = t["meal"] if t else 0; eye.base[:] = t["base"] if t else 0; eye.prev_code = -1
     return "loaded" if t else "missing" if ckpt else "newborn"
 
+class BrainB:
+    """Brain B's actor from a copy saved by experiments/watch_b.py, in numpy. As in training, one draw of noise is held for 32 decisions."""
+    def __init__(self, path, n_obs=0, n_act=0):
+        self.rng = np.random.default_rng(); self.n = 0
+        if path:
+            with open(path, "rb") as f: self.z = dict(np.load(f, allow_pickle=False))
+            return
+        w = (n_obs, 256, 256); self.z = dict(mean=np.zeros(n_obs), var=np.ones(n_obs), eps=1e-8, clip=10.0)     # newborn: the learner's own start
+        for i, (a, b) in enumerate((w[:2], w[1:], (256, n_act), (256, n_act))): self.z[f"Dense_{i}_kernel"] = np.clip(self.rng.normal(0, 1, (a, b)), -2, 2) / .88 / a ** .5; self.z[f"Dense_{i}_bias"] = np.zeros(b)
+    def init_states(self): pass
+    def dist(self, obs):
+        z = self.z; x = np.clip((np.ravel(obs) - z["mean"]) / np.sqrt(z["var"] + z["eps"]), -z["clip"], z["clip"]); d = lambda i: x @ z[f"Dense_{i}_kernel"] + z[f"Dense_{i}_bias"]
+        x = np.maximum(d(0), 0); x = np.maximum(d(1), 0); return d(2), np.exp(np.clip(d(3), -20, 2))
+    def act(self, obs):
+        m, s = self.dist(obs)
+        if self.n % 32 == 0: self.eps = self.rng.standard_normal(m.shape)
+        self.n += 1; return np.tanh(m + s * self.eps).astype(np.float32)
+
+def world_b(arm, seed):
+    from experiments.pilot_b2 import PILOT_RULE as R, pilot_world
+    return pilot_world(arm, R["food_floor_only"], R["eye_frame"], R["motor_frame"], R["native_substep"])(seed)
+
 def main(cfg_path):
-    from lightning import Fabric
-    from sheeprl.utils.utils import dotdict
-    from sheeprl.utils.env import make_env
-    from sheeprl.algos.dreamer_v3_5.agent import build_agent
-    from sheeprl.algos.dreamer_v3.utils import prepare_obs
-    cfg = dotdict(OmegaConf.to_container(OmegaConf.load(cfg_path), resolve=True))
-    jack = "jack" in str(cfg.env.id).lower()
-    if jack: import experiments.brain_a.in_world                       # noqa: F401 registers his world
-    for k in ("life_log", "eye_log"):
-        if k in (cfg.env.wrapper or {}): cfg.env.wrapper[k] = None
-    cfg.algo.compile.enabled = False; cfg.env.capture_video = False
-    fabric = Fabric(accelerator="cpu", devices=1, precision="32-true")
+    raw = OmegaConf.load(cfg_path); b = raw.get("brain") == "b"; jack = True
+    if not b:
+        from lightning import Fabric
+        from sheeprl.utils.utils import dotdict
+        from sheeprl.utils.env import make_env
+        from sheeprl.algos.dreamer_v3_5.agent import build_agent
+        from sheeprl.algos.dreamer_v3.utils import prepare_obs
+        cfg = dotdict(OmegaConf.to_container(OmegaConf.load(cfg_path), resolve=True))
+        jack = "jack" in str(cfg.env.id).lower()
+        if jack: import experiments.brain_a.in_world                       # noqa: F401 registers his world
+        for k in ("life_log", "eye_log"):
+            if k in (cfg.env.wrapper or {}): cfg.env.wrapper[k] = None
+        cfg.algo.compile.enabled = False; cfg.env.capture_video = False
+        fabric = Fabric(accelerator="cpu", devices=1, precision="32-true")
     seed = int(time.time()) % 900                      # his world multiplies the seed: keep it small
-    env = make_env(cfg, seed, 0, None, "watch")()
+    env = world_b(raw.arm, seed) if b else make_env(cfg, seed, 0, None, "watch")()
     obs = env.reset(seed=seed)[0]
     m, d, dt, je = handles(env); G, follow, foods = scene(m, d, jack, je); ids = [g["id"] for g in G if g["move"]]
     fixed = [g["id"] for g in G if not g["move"]]
@@ -90,6 +114,7 @@ def main(cfg_path):
     cont = hasattr(env.action_space, "low"); dims = tuple(env.action_space.shape) if cont else (int(env.action_space.n),)
     player = None; speed = 1.0; run = True; ret = 0.0; n = ep = 0; info = {}; last = 0.0; due = time.perf_counter()
     def load(path):
+        if b: return BrainB(path, env.observation_space.shape[0], env.action_space.shape[0])
         st = torch.load(path, map_location="cpu", weights_only=False, mmap=True) if path else {}
         torch.manual_seed(seed)
         *_, p = build_agent(fabric, dims, cont, cfg, env.observation_space, st.get("world_model"), st.get("actor"))
@@ -111,9 +136,10 @@ def main(cfg_path):
                 try: player = load(c["load"]); eye = load_eye(find_eye(env), c["load"]); fresh(); emit(k="loaded", step=c.get("step", 0), eye=eye)
                 except Exception as e: emit(k="error", msg=f"{type(e).__name__}: {e}"[:300])
             if c.get("restart") and player is not None: fresh()
-        with torch.no_grad():
-            a = player.get_actions(prepare_obs(fabric, obs), False)
-        a = torch.stack(a, -1).numpy() if cont else torch.stack([x.argmax(-1) for x in a], -1).numpy()
+        if b: a = player.act(obs)
+        else:
+            with torch.no_grad(): a = player.get_actions(prepare_obs(fabric, obs), False)
+            a = torch.stack(a, -1).numpy() if cont else torch.stack([x.argmax(-1) for x in a], -1).numpy()
         obs, r, term, trunc, info = env.step(a.reshape(env.action_space.shape)); ret += float(r); n += 1
         now = time.perf_counter()
         if speed > 0:

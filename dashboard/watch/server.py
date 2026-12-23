@@ -14,13 +14,15 @@ def push(o):
         except queue.Full: pass
 def visible(): return time.time() - S["seen"] < 6
 def scan():
-    out = {}
+    out = {}; found = []
     for c in glob.glob(str(H / "runs/**/config.yaml"), recursive=True):
         c = Path(c); top = next((q for q in c.parents if q.name.startswith("logs")), None)
         if not top or "twin" in top.name: continue
         cks = {int(re.search(r"ckpt_(\d+)", f).group(1)): f for f in glob.glob(str(c.parent / "**/ckpt_*.ckpt"), recursive=True)}
+        found.append((max((os.stat(f).st_mtime for f in cks.values()), default=0), c, top, cks))
+    for i, (_, c, top, cks) in enumerate(sorted(found, key=lambda x: -x[0])):
         name = top.name.removeprefix("logs_"); rid = f"{top.parent.parent.name}-{top.parent.name}-{name}"; dst = SNAPS / rid
-        if cks and (dst.exists() or time.time() - max(os.stat(f).st_mtime for f in cks.values()) < 86400):
+        if cks and (dst.exists() or i < RUNS_KEPT and time.time() - max(os.stat(f).st_mtime for f in cks.values()) < 86400):
             dst.mkdir(parents=True, exist_ok=True)
             if not (dst / "config.yaml").exists(): shutil.copy(c, dst / "config.yaml")
             for st, f in cks.items():
