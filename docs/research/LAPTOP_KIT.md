@@ -91,8 +91,8 @@ second, 1,071 MiB.
 - Time: 3,256–4,253 s awake a seed, and 5,415–11,354 s frozen for tradelab: a job here takes 2.7–4.5 × its own running time at these hours.
 - The timing cell that followed died in 10 s: his world compiles its C physics into `/data`, which this user cannot write. It printed
   `timing_valid: true` and 1,941 decisions a second all the same. Both fixed (`8505b6f8`); `scripts/laptop_brain_a.sh PIN world|timing` is the way in.
-- **Speed in his world (s2, 20,000 decisions):** three tries, 45.8 / 45.8 / 49.2 decisions a second awake, ≈ 3 × the T4's 15.21, 440–472 MiB of GPU.
-  Tradelab froze all three (118, 56, 99 s), so by this page's own rule none is a timing: use ≈ 46 as an estimate.
+- **Speed in his world (s2, 20,000 decisions):** three tries, **36.0 / 40.6 / 39.6 decisions a second**, ≈ 2.5 × the T4's 15.21, 440–472 MiB of GPU.
+  (Corrected 12-23: this line said 45.8 / 45.8 / 49.2 "awake", taking off 118, 56 and 99 s of freezing that our own clock most likely made up; see "Clocks" below.)
 - **A whole life:** `laptop_brain_a.sh PIN life SEED WORLD ORDER/RUN` flies the Kaggle pilots' job here Smoke 12-23: a blind
   life of 5,000 decisions (seed 976) ran whole, lives logged, world-model loss 26.2 → 4.1, brain copies of 8.5 MB. Not shown: memory at 300,000 decisions.
 
@@ -116,3 +116,26 @@ packages. It says nothing about his world. ≈ 207 s a cell, three at a time. Re
   estimate, not a timing. At that speed 300,000 decisions take ≈ 0.8 h and 1,000,000 ≈ 2.6 h, awake.
 - **Not shown:** the speed with several cells side by side, and the memory of a long life. A 1M-decision cell's saved state was 2.4 GB on eye H and 9.6 GB blind
   (J65), and Jack's share of memory here is about 1.9 GB, so a 1M cell may not fit; a 300,000 one has not been tried.
+
+## Brain B side by side here: how many lives fit (12-23, `laptop_brain_b.sh PIN fit`, pin `44601feb`, timing seeds, no meals looked at)
+20,000 decisions a cell on eye H (`E2CM-H`) and its blind twin (`E2CM-Z`). Jack's share today is 1.94 GB of memory + 2 GB of swap.
+
+| at once | decisions a second, each | own memory at the peak, each | together |
+|---|---|---|---|
+| H alone (the timing above) | 105.6 | not read this way | |
+| H + blind | 89 / 63 | 0.67 / 1.05 GB | 1.69 GB |
+| H + blind + H | 72 / 53 / 71 | 0.70 / 1.05 / 0.69 GB | 2.38 GB, into swap |
+
+Four at once was not finished: I stopped it, because three already use the swap. A Kaggle CPU seat gives 31 with three cells.
+- **Length is what does not fit.** SB3 keeps every look twice, zeros included. By arithmetic (looks × width, on top of the measured base), an H + blind
+  pair needs ≈ 5.1 GB at 300,000 decisions and ≈ 13.6 GB at 1,000,000. So as the code stood, no H + blind pair of brain B could live here.
+- **`experiments/lean_replay.py`** (opt-in, `JACK_LEAN_REPLAY=1`) keeps each look once and gives always-zero numbers no room. Samples are
+  the same bytes (test; two broken versions caught). By the same arithmetic a pair needs ≈ 2.0 GB at 300,000 and ≈ 3.2 GB at 1,000,000:
+  the first at the edge of today's share, the second only after the restart that gives Jack ≈ 4 GB. Neither length has been flown here.
+- **The laptop's wall clock leaps** 5.2 s ahead and 5.7 s back every 5.5 s (22 leaps in one minute watched), right on average: 90.6 s against this
+  box's 90.6. `time.monotonic()` runs 10 % fast (99.6 s); the raw hardware clock is right and steady (90.6). A length timed with `time.time()`
+  is therefore good to ≈ 6 s, which is 1–3 % of the runs above; `monotonic` and `perf_counter` read 10 % long.
+- **So our freeze counter saw freezes that never happened:** each leap one of its ticks met was booked as 6.2 s frozen. Five copies of it in a process
+  nobody froze counted 31–56 s in 240 s; the mended one, on the raw clock, 0.0 (planted in `tests/test_laptop_kit.py`). Brain B's 12.4 s is two such
+  leaps, and only `--gpu` jobs are ever frozen, so **its 105.6 is a timing**. Brain A's 56–118 s in ≈ 500 s are the size this fault makes, so nothing shows
+  those runs were frozen; it cannot be proved now. A2-off's hours of freezing are far more than the fault can make (≤ a quarter of the clock), so most of that was real. Its scores are untouched.

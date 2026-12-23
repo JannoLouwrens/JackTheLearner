@@ -37,6 +37,22 @@ print("CUT" if r["cut"] else "RAN", round(c.frozen, 1), r["rate"])
 '''
 
 
+def leaping_clock_test():
+    """The laptop's wall clock as measured 12-23: every 5.5 s it stands 5.2 s ahead for 0.15 s. Nothing is frozen."""
+    t = [0.0]
+    def leaping():
+        return t[0] + (5.2 if t[0] % 5.5 > 5.35 else 0.0)
+    good, bad = (laptop.AwakeClock(tick=1e9, now=n) for n in (lambda: t[0], leaping))
+    for _ in range(500):
+        t[0] += 1.01
+        good._step(), bad._step()
+    assert good.frozen == 0 and abs(good.awake - 505) < 1, (good.awake, good.frozen)
+    assert bad.frozen > 30, "the planted leap no longer shows the fault this test is for"
+    t[0] += 60                                             # a real freeze is still seen
+    good._step()
+    assert 59 < good.frozen < 62, good.frozen
+
+
 def frozen_run(d, which):
     p = subprocess.Popen([sys.executable, "-c", FROZEN, d, which], stdout=subprocess.PIPE, text=True,
                          start_new_session=True)
@@ -52,6 +68,7 @@ if __name__ == "__main__":
     lean = subprocess.run([sys.executable, "-c", "import sys\nfrom experiments.brain_a import laptop\n"
                            "assert 'torch' in laptop.apart(laptop.check)\nassert 'torch' not in sys.modules"])
     assert lean.returncode == 0, "the runner holds torch while the learner runs"
+    leaping_clock_test()
     for which, want in (("awake", "RAN"), ("wall", "CUT")):                   # the wall clock is the mutant
         with tempfile.TemporaryDirectory(dir="/data/tmp") as d:
             got = frozen_run(d, which)

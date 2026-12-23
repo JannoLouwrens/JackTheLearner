@@ -39,8 +39,8 @@ Five pairs would miss even a halving 4 times in 10 if blind A scatters as blind 
 
 ## Price
 
-Laptop: 45.8 decisions a second awake on the `bins16` world (three tries: 45.8, 45.8, 49.2; all frozen part of the time, so by our own
-rule an estimate, not a timing; H not timed there). A life ≈ 1.8 h awake, 16 lives ≈ **29 h awake**; at the freezes seen on 12-22 (× 2.7–4.5) ≈ 80–130 h of
+Laptop: ≈ 39 decisions a second on the `bins16` world (36.0 / 40.6 / 39.6; corrected 12-23 from 45.8–49.2, `LAPTOP_KIT.md` "wall clock leaps"; H not
+timed there). A life ≈ 2.2 h awake, 16 lives ≈ **34 h awake**; at the freezes seen on 12-22 (× 2.7–4.5, part of it our clock's fault) at most ≈ 95–155 h of
 clock. 0 Kaggle hours. The same 16 lives on Kaggle: 3.55 × 16 ≈ 57 T4-h, two whole weeks.
 
 ## Before a freeze

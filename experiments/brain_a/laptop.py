@@ -32,17 +32,19 @@ PLAN = [(30, True)] + [(s, False) for s in a2_off.SEEDS]     # the twin first: m
 class AwakeClock:
     """Seconds this job was allowed to run. The freezer stops every process of the job at once, so a tick
     that comes `gap` s or more late was a freeze (or a sleeping laptop); a shorter one counts as running,
-    which can only make our rate look slower."""
+    which can only make our rate look slower.
+    It reads the raw hardware clock: on this laptop `time.time()` leaps +5.2 s and back 5.7 s every 5.5 s (12-23),
+    and each leap a tick met was booked as a 6.2 s freeze that never happened."""
 
-    def __init__(self, gap: float = 5.0, tick: float = 1.0):
-        self.awake, self.frozen, self.gap, self.tick = 0.0, 0.0, gap, tick
-        self._last = time.time()
+    def __init__(self, gap: float = 5.0, tick: float = 1.0, now=lambda: time.clock_gettime(time.CLOCK_MONOTONIC_RAW)):
+        self.awake, self.frozen, self.gap, self.tick, self.now = 0.0, 0.0, gap, tick, now
+        self._last = now()
         self._lock = threading.Lock()
         threading.Thread(target=self._run, daemon=True).start()
 
     def _step(self):
         with self._lock:
-            now = time.time()
+            now = self.now()
             dt, self._last = now - self._last, now
             if dt >= self.gap:
                 self.frozen += dt
