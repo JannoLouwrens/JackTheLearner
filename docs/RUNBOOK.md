@@ -562,7 +562,7 @@ holds every superseded block perfectly, which is what history is for. `1^9`,
 deleted:** every prohibition those blocks carried is restated VERBATIM in
 `2^10` below, which no longer incorporates anything by reference. `3''` and
 `3''` is untouched and still stands below. `1'`/`2'`/`3'` were MOVED to
-`scripts/ladder_prompt_archive.md` (Review, 2026-10-21, for the EXEC-CLIFF
+`git show fbfc4600:scripts/ladder_prompt_archive.md` (Review, 2026-10-21, for the EXEC-CLIFF
 headroom) with nothing operative deleted — their live prohibitions are the ones
 `3''` restates.
 
@@ -1467,7 +1467,7 @@ existing. The first group is `2^10`'s own additions; the three below it are
 
 **END OF THE CONSOLIDATED PROHIBITION SET. `3''` BELOW IS LIVE (re-asserted by
 the Review, 2026-09-05, with one bullet added and one rewritten) — and so are
-`1'`/`2'`/`3'`, WHICH NOW LIVE IN `scripts/ladder_prompt_archive.md` (moved
+`1'`/`2'`/`3'`, WHICH NOW LIVE IN `git show fbfc4600:scripts/ladder_prompt_archive.md` (moved
 2026-10-21 for EXEC-CLIFF headroom, nothing operative deleted) and which `3''`
 cites by name for the `D1.0` reasoning and
 the ranker's blind edge. Neither was excised.**
@@ -1476,7 +1476,7 @@ the ranker's blind edge. Neither was excised.**
    is new; it is here so an empty-board iteration cannot reach for one of them
    as "cheap work".**
    - **Do not re-dispatch `D1.0`.** Full reasoning in `2'`, NOW IN
-     `scripts/ladder_prompt_archive.md` (moved 2026-10-21; the prohibition is
+     `git show fbfc4600:scripts/ladder_prompt_archive.md` (moved 2026-10-21; the prohibition is
      this bullet and it did not move), still
      correct: 16.17 GPU-h burned, VOID on a learning-gate artifact, and attempt
      2 exists only under a gate the Review must commit before dispatch
@@ -1525,14 +1525,14 @@ the ranker's blind edge. Neither was excised.**
      hand-pass would mean the guard did not work, which is the finding to
      report instead.
    - **The ranker still cannot see the project's largest unblock** — `3'`,
-     NOW IN `scripts/ladder_prompt_archive.md` (moved 2026-10-21; this bullet
+     NOW IN `git show fbfc4600:scripts/ladder_prompt_archive.md` (moved 2026-10-21; this bullet
      is the live statement and it did not move),
      below, unchanged and still unfixed. `T2.01` ranks first at blocks 38; its
      repair runs through `D1.0`; nothing declares `depends_on: D1.0`, so the
      ranker scores that edge at ZERO. Run `run blocked` for the live figures
      and know what it omits.
 
-THE PROVENANCE TAIL HAS BEEN ARCHIVED — `scripts/ladder_prompt_archive.md`
+THE PROVENANCE TAIL HAS BEEN ARCHIVED — `git show fbfc4600:scripts/ladder_prompt_archive.md`
 (Review DAILY 2026-10-21, the `steering-page-is-two-days-from-the-launch-cliff`
 row). ~16 KB of explicitly non-executable history that used to sit here — `1'`,
 `2'`, `3'` and the "Kept for provenance — DONE" block — now lives in that file.
@@ -1820,6 +1820,13 @@ To switch it off: remove the `gap_fill.sh` line from the crontab.
 - Jack-lane slots at 07:07 and 19:07 run with `JACK_LOOP_MODEL=fable
   JACK_LOOP_FALLBACK=opus`. To undo: put hours 7 and 19 back on the plain jack
   line and delete the fable line.
+
+## Waiting for a laptop job (2026-12-23)
+Start the job with `laprun NAME`, then, while it runs, from MAIN:
+`scripts/launch_detached.sh DIR/waiter.log scripts/laptop_wait.sh NAME jack/runs/ORDER/RUN/x.json DIR HOURS -- env PYTHONPATH=$PWD /data/venvs/jack-std/bin/python -m experiments.MODULE read {}`
+(`{}` = the copy brought home). It reads ONCE, after the job's exit code is 0, into
+`DIR/read.txt`; every other ending says STOP or REFUSED. Two such waiters may live
+beside the Kaggle ones (`LAPTOP_MAX_POLLERS`). Do not write another by hand.
 
 ## The owner's dashboard (2026-11-15)
 

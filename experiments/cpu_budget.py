@@ -415,12 +415,15 @@ def detached_used_s(path: Path | None = None) -> float:
 # not hold one of the DETACHED_MAX_ALIVE seats. Younger than POLLER_MIN_AGE_S
 # it counts busy (safe side). S15 (2): pollers are counted per KIND, GPU and
 # CPU apart (11-21: five CPU watchers refused a GPU seed), and the cap binds
-# only a launch that declares itself a watcher (`JACK_WATCHER=gpu|cpu`) — a
+# only a launch that declares itself a watcher (`JACK_WATCHER=gpu|cpu|laptop`) — a
 # box job is never refused by it (11-21: a 2-CPU-min twin was). A live
 # poller's kind is its declared JACK_WATCHER, else `cpu` when its log names a
 # `jack-cpu-` kernel, else `gpu`.
 DETACHED_MAX_POLLERS = 6          # per kind
-POLLER_KINDS = ("gpu", "cpu")
+# A laptop waiter (scripts/laptop_wait.sh) has its own small count: on 12-22
+# six Kaggle watchers left a laptop job to be read by hand.
+LAPTOP_MAX_POLLERS = 2
+POLLER_KINDS = ("gpu", "cpu", "laptop")
 ENV_WATCHER = "JACK_WATCHER"
 POLLER_MIN_AGE_S = 60.0
 
@@ -529,11 +532,12 @@ def admit_detached(label: str, *, path: Path | None = None,
         return CpuDecision(False, est_s, 0.0, load,
                            f"detached cap: {alive} busy detached jobs alive "
                            f"(max {DETACHED_MAX_ALIVE}, ruling 3)")
-    if seat and watcher and pollers.get(watcher, 0) >= DETACHED_MAX_POLLERS:
+    cap = LAPTOP_MAX_POLLERS if watcher == "laptop" else DETACHED_MAX_POLLERS
+    if seat and watcher and pollers.get(watcher, 0) >= cap:
         return CpuDecision(False, est_s, 0.0, load,
                            f"detached cap: {pollers.get(watcher, 0)} "
                            f"{watcher} pollers waiting (max "
-                           f"{DETACHED_MAX_POLLERS} per kind, ruling 5)")
+                           f"{cap} per kind, ruling 5)")
     if waiter_est is None:
         waiter_est = os.environ.get("JACK_DETACHED_EST_S")
     if is_waiter(watcher, waiter_est):

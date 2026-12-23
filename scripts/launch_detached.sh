@@ -34,7 +34,9 @@ PYBIN=/data/venvs/jackthelearner/bin/python
 # flag cannot class them gpu or seat them uncounted (S15 (2)). Set = kept.
 case " $* " in *" -m experiments.forge.r1_run "*" chain "*|*" -m experiments.forge.r1_run chain "*|\
     *" -m experiments.j24_launch chain "*)
-    export JACK_WATCHER="${JACK_WATCHER:-cpu}" ;; esac
+    export JACK_WATCHER="${JACK_WATCHER:-cpu}" ;;
+    *"scripts/laptop_wait.sh "*)
+    export JACK_WATCHER=laptop JACK_DETACHED_EST_S="${JACK_DETACHED_EST_S:-0}" ;; esac
 LABEL="${JACK_AWAITING_SPEC:-detached:$(basename "$LOG")}"
 SEAT=; [ "$*" = "$PYBIN -m experiments.run lane" ] && SEAT=--no-seat
 admit_msg=$("$PYBIN" -m experiments.cpu_budget admit "$LABEL" "${JACK_DETACHED_EST_S:-0}" $SEAT 2>&1) || {

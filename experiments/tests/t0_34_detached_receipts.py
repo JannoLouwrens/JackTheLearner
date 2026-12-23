@@ -202,13 +202,24 @@ def _experiment(seed: int) -> dict:
         box = admit_detached("detached:p", path=fresh, loadavg=0.0,
                              alive=0, watcher="",
                              pollers={"gpu": full, "cpu": full}).admitted
+        # 12-23: laptop waiters have their own count, apart both ways
+        def lap(watcher, n):
+            return admit_detached("detached:p", path=fresh, loadavg=0.0,
+                                  alive=0, watcher=watcher,
+                                  pollers={"gpu": full, "laptop": n,
+                                           "cpu": 0 if watcher == "cpu"
+                                           else full}).admitted
+        laptop_ok = (lap("laptop", cb.LAPTOP_MAX_POLLERS - 1)
+                     and not lap("laptop", cb.LAPTOP_MAX_POLLERS)
+                     and lap("cpu", cb.LAPTOP_MAX_POLLERS)
+                     and poller_kind(b"JACK_WATCHER=laptop", b"") == "laptop")
         kinds_ok = (poller_kind(b"A=1\0JACK_WATCHER=cpu\0", b"") == "cpu"
                     and poller_kind(b"", b"pushed jack-cpu-1795620207") == "cpu"
                     and poller_kind(b"", b"pushed jack-ladder-17") == "gpu"
                     and poller_kind(b"JACK_WATCHER=gpu", b"jack-cpu-1") == "gpu")
         poller_cap_ok = (waiting and not seventh.admitted
                          and "cpu pollers" in seventh.reason
-                         and box and kinds_ok
+                         and box and kinds_ok and laptop_ok
                          and is_poller(5.0, 6600.0)
                          and not is_poller(5.0, 30.0)
                          and not is_poller(700.0, 6600.0))
