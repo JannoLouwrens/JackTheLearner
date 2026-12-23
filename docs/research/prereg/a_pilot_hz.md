@@ -66,3 +66,18 @@ That A sees, from one seed; anything about another eye, 1M decisions, or A again
 - Description, decides nothing: the blind life is under all four seeing ones, and its own seeing twin ate 2.6 × as much. That is one pair.
 - "A eats on H at 300k (R2)" stands. Nothing here compares A with B. No further blind seed is bought by this read (ruling 258).
 - Cost 3.48 T4-h; 0.80 h of W51's quota is left, below every priced job. Raw read: `/data/jack-logs/brain_a/a_pilot_hz/read/`.
+
+**Correction 12-23 (JACK, J69): every A rate on this page is 4 × too small; B's are right.** They divide by run-wide steps summed over A's four worlds, not by decisions lived.
+Per 1,000 decisions lived, 150k–300k:
+
+| | rates | mean |
+|---|---|---|
+| A seeing, 4103 / 4104 / 4105 / 4106 | 1.552 / 2.021 / 2.231 / 1.880 | 1.92 |
+| A blind, 4105 | 0.863 | |
+| A never trains, 4103 | 0.377 | |
+| B seeing, 3101 / 3102 / 3103 | 1.565 / 0.383 / 1.839 | 1.26 |
+| B blind, 3101 / 3102 / 3103 | 0.689 / 0.349 / 0.447 | 0.50 |
+
+- **NOT SETTLED stands**: its lines are ratios of A to A. The 100,000-decision floor was really 25,000 by the same fault; the life was whole, so it decided nothing.
+- **"Why" above, and OVERSIGHT's finding 1, said a blind B eats as much as a seeing A. That is false**: the lowest seeing A eats 2.2 × the highest blind B.
+- Other seeds, other machines, four worlds against one: still no ranking of A and B, and "through H" is still not claimed.

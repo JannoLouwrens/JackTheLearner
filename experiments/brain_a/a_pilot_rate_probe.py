@@ -15,13 +15,15 @@ REC = "/data/jack-logs/brain_a/in_world/a_pilot_h_{}.json"
 
 
 def rate(lives, lo, hi, n=N_ENVS):
+    """Meals per 1,000 decisions he lived, all envs together. Until 12-23 this divided by run-wide steps summed over
+    the envs, n x the decisions lived, so every A rate printed before then is 4 x too small beside brain B's."""
     meals = dec = 0.0
     for l in lives:
         a, b = n * l["start"], n * (l["start"] + l["decisions"])
         ov = max(0, min(b, hi) - max(a, lo))
         if ov:
             meals += l["meals"] * ov / (b - a)
-            dec += ov
+            dec += ov / n
     return 1000 * meals / dec if dec else None
 
 

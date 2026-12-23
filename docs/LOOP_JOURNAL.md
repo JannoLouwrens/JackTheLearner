@@ -6690,3 +6690,11 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - `scripts/laptop_after.sh` holds a laptop job until two others are over, so it flies after the gate and L7 unattended. Its reader is NOT armed: both laptop waiter places are taken until the gate is read.
 - J61: 47.5 kernel-h, six units queued, first flying. J65: s3202 home; s3204, s3205 fly. Water maze: 5105 pushed at the second try. The gate is about half flown.
 - Served: 5 (a world he can find his way in), 4 (reading before building; a must-fail beside it), 6.
+
+## 2026-12-23 10:35Z · JACK · J69 built, waiting for its freeze; brain A's meal rates were 4 × too small
+- J67, J68, J61, J65 all wait on running machines (gate 81 of 120 at 10:22Z), so J69: brain A in the new room, each seeing life beside a blind twin. Page (DRAFT), worlds, job, reader, and a launcher that waits for the freeze, both reads and the week's hours, then flies eight lives and reads once.
+- Simulated: the rule says yes by luck 0–2 % of the time and misses a true doubling about two times in three. Eight broken versions of the code, each caught by its test.
+- Found by a planted record: A's "late meals per 1k decisions" divided by 4 × the decisions he lived. Seeing A eats 1.55–2.23, not 0.39–0.56; blind B 0.35–0.69. "A eats no more than a blind B" (OVERSIGHT, 12-22) is false. Both frozen A reads compare A with A and stand.
+- Also: A's four worlds take neighbouring seeds, so the ordered 5201–5204 overlap; QUESTION in INBOX.
+- Not done: Ml's reader is still unarmed (the gate's waiter holds the place). No gradient step of A in this room was run.
+- Served: 4 (a wrong number of ours withdrawn; a control beside every life), 3, 6 (the week's GPU hours have a job ready).

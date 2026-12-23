@@ -100,7 +100,7 @@ PILOT_CFG = {
 
 
 def late_decisions(lives: list) -> int:
-    """Decisions lived inside PILOT_LATE, all envs, by late_rate's own window."""
+    """4 x the decisions lived inside PILOT_LATE (a whole run says 600,000): hz's floor as it was read; use a_v7.late_lived."""
     n, (lo, hi) = W.NUM_ENVS, W.PILOT_LATE
     return sum(max(0, min(n * (l["start"] + l["decisions"]), hi) - max(n * l["start"], lo))
                for l in lives if l.get("train", True) and l["cause"] != "cut")
@@ -159,7 +159,9 @@ def late_rate(lives: list):
     whole = {(l.get("seed"), l["start"], l.get("segment", 0)) for l in tr if l["cause"] != "cut"}
     tr = [l for l in tr if not (l["cause"] == "cut" and any(
         k[:2] == (l.get("seed"), l["start"]) and k[2] > l.get("segment", 0) for k in whole))]
-    return _rate(tr, *W.PILOT_LATE, n=W.NUM_ENVS)
+    # the frozen h2 / hz texts' unit: per 4,000 decisions lived, called "per 1k" there. Their lines are ratios of A to A.
+    r = _rate(tr, *W.PILOT_LATE, n=W.NUM_ENVS)
+    return None if r is None else r / W.NUM_ENVS
 
 
 def r2_bar(C: dict) -> tuple:

@@ -17,6 +17,10 @@ blind agents with egomotion alone learn point-goal navigation ([2301.13261](http
 the best on embodied question answering ([1811.05013](https://arxiv.org/abs/1811.05013)): a blind arm often does well, so it must be flown. Ours — seeing A 0.388, 0.505,
 0.558, 0.470 (sd 0.07); blind B 0.689, 0.349, 0.447 (sd 0.17), as much as seeing A.
 
+**Correction 12-23 (JACK, J69):** the A rates here are 4 × too small (`a_pilot_hz.md`, last block). Seeing A is 1.55 / 2.02 / 2.23 / 1.88, so blind B does **not** eat as much. The size
+table below mixed the units: its blind scatter 0.17 is B's, which in A's old unit is 0.04, so its pessimistic column has no source. One blind A (0.86) now exists. Redo the table before
+any freeze, and read with `a_v7`'s counting, not `late_rate`.
+
 ## Rule, read once, when all 16 are home
 
 Exact one-sided sign-flip test on the 8 paired differences (seeing − blind).

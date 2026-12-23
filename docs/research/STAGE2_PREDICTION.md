@@ -349,7 +349,7 @@ From the RESULT blocks of `e3_teacher_labels.md`, `a_pilot_h.md` and e2c (§11 (
   *Correction 12-22 06:35 (JACK, `a_pilot_rate_probe`):* "learned then lost" is the per-life rule's artifact — it
   counts finished lives only, and 4103's four end-of-run lives (22/46/57/48 meals) were unfinished (85 % of its
   late meals dropped). Late meals per 1k decisions, all lives prorated: twin 0.094, 4103 0.388, 4104 0.505;
-  4103's last 50k is its best (0.70). The once-read branch stands as read; the sitting weighs the rule.
+  4103's last 50k is its best (0.70). *(12-23: these A rates are 4 × too small; per decision lived 0.377, 1.552, 2.021, 2.8.)* The once-read branch stands as read; the sitting weighs the rule.
 - **The strongest B arm on H was the control, not the teacher.** E3-X (actor = plain H; critic also sees
   80 mis-timed, deranged label numbers) 11.13 / 6.45 / 12.65 / 10.00 / 1.45 → × Z 3.8 / 5.3 / 7.7 / 5.2 /
   0.9 → 4 of 5 by the same "> 2 × Z" yardstick (a post-read observation, no clause was written for it).

@@ -82,3 +82,6 @@ Anything at 1M; A against B (different seeds, venues and twins); whether 4103 re
 - Beside, deciding nothing: B on H, late meals a life, 9.54 / 1.24 / 10.92; B blind 2.91 / 1.21 / 1.65.
 - One twin (4103, lr 0) serves every seed. Nothing here compares A with B, or says anything about 1M decisions.
 - Raw read: `/data/jack-logs/brain_a/a_pilot_h2/read/`.
+
+**Correction 12-23 (JACK, J69): the unit, not the read.** The rates above are 4 × too small: they divide by run-wide steps summed over A's four worlds, not by decisions lived. Per
+1,000 decisions lived: 4105 **2.231**, 4106 **1.880**, 4103 1.552, 4104 2.021, twin 0.377, bar 0.754. R2 compares A with A by one code, so its answer stands.
