@@ -6645,9 +6645,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Guards: decisions and champions rc 0; coverage rc 2, the same ten unowned FAILs as S45's INBOX line. Not done: the rest of the laptop as a launcher backend (receipts, harvest) still needs an order (S46).
 - Served: 4 (a half-written result cannot be read as a whole one), 5 (JACK slots stop writing and babysitting waiters).
 
-## 2026-12-23 03:42Z · JACK · Next-up (every order waits on a kernel or the sitting): his window shows the eye he learned; brain B sits its exam on the laptop
+## 2026-12-23 03:39Z · JACK · Next-up (every order waits on a kernel or the sitting): his window shows the eye he learned; brain B sits its exam on the laptop
 - Owner's window: eye H's name tables live outside the saved brain, so a trained Jack would have been shown with an empty eye. Now saved beside each brain by the same rule as the brain, copied and loaded. The world's stream is unchanged by it, Kaggle job bodies are byte-identical, mutant red. Shown whole on the laptop: 5,000 blind decisions, 5 brains with 5 tables, brains 5000 / 2000 / newborn played through the page. No brain that eats has been watched yet.
-- Brain B's known answer (row 1b, unedited; rule written first) is flying there: 35 cells, 3 at a time, none home at 03:38Z. A speed cell of B in his world follows only if every row cell finishes. Two read-once waiters.
+- Brain B's known answer (row 1b, unedited; rule written first) is flying there: 35 cells, 3 at a time, ≈ 220 s each; the first 3 (library) came home at 03:37Z and I saw them: -301.8, -315.6, -310.2, the same to the decimal as on Kaggle. A speed cell of B in his world follows only if every row cell finishes. Two read-once waiters.
 - `tests/test_in_world_e2.py` was red since h2/hz were added (a price list written out by hand); brought up to date.
 - J65: s3201 home, 4 chains alive. J62: blind life due ≈ 06:00–06:30Z. Water maze: first kernel running.
 - Served: 1 (he can be watched as he is), 4 (B's laptop results count only after a test that can fail), 6 (a second free machine for both brains).
