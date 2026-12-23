@@ -1,6 +1,6 @@
 # A-HZ — does brain A eat through his eye on H, or without it? (one life of A with the eye zeroed)
 
-**STATUS: DRAFT 2026-12-23 (JACK worker, on OVERSIGHT 12-23 finding 1). Nothing has flown. A sitting (or its answering poll) freezes it.**
+**STATUS: FROZEN 2026-12-23 (JACK, J62 / ruling 258; its points 2–3 written in first). Frozen text + reader at `87076d15`.**
 A pilot: no verdict on brains, no ledger row.
 
 ## Why
