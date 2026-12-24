@@ -4058,19 +4058,21 @@
         "detached:chain_e4b_6.log": 1039.65,
         "detached:chain_lf4p_1.log": 523.0,
         "detached:chain_r4_1.log": 602.26,
-        "detached:chain_r4_10.log": 148.47,
+        "detached:chain_r4_10.log": 274.65,
+        "detached:chain_r4_11.log": 96.17,
+        "detached:chain_r4_12.log": 85.53,
         "detached:chain_r4_2.log": 431.35,
         "detached:chain_r4_3.log": 816.25,
         "detached:chain_r4_4.log": 1027.3,
         "detached:chain_r4_5.log": 466.57,
-        "detached:chain_r4_6.log": 465.98,
-        "detached:chain_r4_7.log": 465.11,
-        "detached:chain_r4_8.log": 319.12,
-        "detached:chain_r4_9.log": 192.16,
-        "detached:waiter.log": 37.45,
+        "detached:chain_r4_6.log": 711.11,
+        "detached:chain_r4_7.log": 564.07,
+        "detached:chain_r4_8.log": 445.23,
+        "detached:chain_r4_9.log": 317.98,
+        "detached:waiter.log": 42.32,
         "detached:waiter269.log": 24.76
       },
-      "used_s": 7151.33
+      "used_s": 8060.1
     }
   },
   "last_child_s": {
