@@ -1699,7 +1699,8 @@ EXPANSION: list[Spec] = [
                  "rewards any detour perturbation and the test measures "
                  "nothing.",
          kills="AlphaGeometryLoop.py (559 lines) — wire it or delete it.",
-         notes="seeds 1 -> 3 declared 2026-09-02 (61st audit B1.3), before "
+         notes="FAIL-DISPOSED: ruling-266 2026-12-23 — the creative loop is to earn again on the chosen brain; the FAIL stands as measured. "
+               "seeds 1 -> 3 declared 2026-09-02 (61st audit B1.3), before "
                "any further run: a verdict that arms a 559-line deletion, on "
                "a metric whose four arms ranked anti-correlated with advice "
                "quality, is not decided at one seed. The attempt-3 FAIL "
@@ -3179,7 +3180,8 @@ EXPANSION: list[Spec] = [
          kills="Any reading of DP.00 as evidence about JACK. If this fails, the "
                "DP family and BO.01 are claims about a world that does not exist "
                "yet, and the ladder must say so rather than build on it.",
-         notes="WHY THIS EXISTS, and it is a correction. DP.00 PASSED on "
+         notes="FAIL-DISPOSED: ruling-266 2026-12-23 — lookahead in the world he lives in is to earn again on the stage-3 world; the FAIL stands as measured. "
+               "WHY THIS EXISTS, and it is a correction. DP.00 PASSED on "
                "2026-08-10 with return_gap 75.83 and a clean control, and has "
                "been cited since as 'Jack's world rewards deliberation'. It is "
                "not: dp_00_lookahead_pays.py imports _World/_Life from "
@@ -6407,7 +6409,8 @@ EXPANSION: list[Spec] = [
                "nothing that already PASSed is re-opened — the upgrade can "
                "only RAISE a null, nothing that passed can pass more "
                "easily.",
-         notes="RE-CLASSED 2026-11-15 (ruling 4): budget cpu<2h -> kcpu<12h; all 80 tasks run on one Kaggle-CPU kernel. No seed, bar, control or channel changed. "
+         notes="FAIL-DISPOSED: ruling-266 2026-12-23 — the strongest-null rule is to earn again on the stage-3 world; the FAIL stands as measured. "
+               "RE-CLASSED 2026-11-15 (ruling 4): budget cpu<2h -> kcpu<12h; all 80 tasks run on one Kaggle-CPU kernel. No seed, bar, control or channel changed. "
                "RE-REGISTERED 2026-11-13 (attempt 2): seeds 3 -> 20 on FRESH seeds 300..319, budget cpu<10min -> cpu<2h, t-stat made exact "
                "(mean*sqrt(n-1)/std_pop; attempt 1 was 1.22x generous). Attempt 1 FAIL (b) "
                "was underpowered: dwell shift 0.101 = 16.2x own std but t 1.98 < 3 at "
@@ -7438,7 +7441,8 @@ EXPANSION: list[Spec] = [
          kills="Every 'his curiosity is not trapped' claim that rests on panel "
                "dwell alone — which is all of them, including CU.3 as currently "
                "written.",
-         notes="separation = chaos_occupancy(ragdoll-icm-noise) - "
+         notes="FAIL-DISPOSED: ruling-266 2026-12-23 — the self-made-chaos detector is to earn again on the chosen brain; the FAIL stands as measured. "
+               "separation = chaos_occupancy(ragdoll-icm-noise) - "
                "chaos_occupancy(scripted-climber), with "
                "panel_dwell(ragdoll-icm-noise) asserted == 0.0 (attempt 2; "
                "attempt 1's noise-free separation stays reported as "
@@ -8195,7 +8199,8 @@ EXPANSION: list[Spec] = [
                "and the third cannot occur, because the humanoid is not in the "
                "playground (playground.build_mjcf(with_humanoid=False); bodies "
                "are world/apple/obj0-2/seesaw).",
-         notes="Rows 5, 6 and 7 of the inventory in "
+         notes="FAIL-DISPOSED: ruling-266 2026-12-23 — the playground's water, creak and rolling sounds are to earn again on the stage-3 world; the FAIL stands as measured. "
+               "Rows 5, 6 and 7 of the inventory in "
                "docs/research/HEARING_BAKEOFF.md section 5.2 are ONE piece of "
                "missing machinery: a sustained NOISE voice driven by a "
                "persisting contact (tangential velocity x normal force), "

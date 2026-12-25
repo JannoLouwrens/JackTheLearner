@@ -128,6 +128,7 @@ import ast
 import copy
 import importlib
 import inspect
+import random
 from typing import Any, Callable
 
 from ..protocol import Ledger, Status, coerce_check_return, run_spec
@@ -136,6 +137,8 @@ from ..registry import BY_ID
 # 2026-10-20 widened domain (T0.35): nested `from ..run import TESTS_DIR`
 # — run.py is machinery this spec reaches mid-verdict.
 IMPL_DEPS = ["experiments/run.py"]
+
+SLACK_DRAWS = 400   # joint perturbations tried per gate before a key is called inert
 
 # The pre-fix T0.09 gate, preserved verbatim as the control fixture. Do not
 # "tidy" the precedence here — the missing brackets ARE the fixture.
@@ -213,66 +216,12 @@ _FIXTURES = (
     ("F5_tuple", TUPLE_SRC, TUPLE_M, TUPLE_C),
 )
 
-# ── the dynamic-key backlog, adjudicated once and frozen ────────────────────
-#
-# Recording the reads (2026-08-29) made this detector see keys no AST walk can
-# name: `.get(k)` inside a comprehension, and f-string subscripts. That found
-# 54 inert keys the previous version was structurally blind to. Five were the
-# detector's own gap (XL.00's `math.isfinite` VOID guards, unfalsifiable
-# against a finite-only perturbation set — fixed above). The other 49 are all
-# one shape, and it is a shape this spec ALREADY exempts in its `or` spelling:
-#
-#   LC.00 (9)   `clearing = sum(1 for kind in CORES if _sigma(...) >= GATE)`
-#               then `clearing >= MIN_CORES_CLEARING`. One core's numbers move
-#               the count by at most 1 and the margin is wider than that.
-#   LC.02 (39)  `m[f"{arm}/clears@{x}"]` over 5 arms x 8 budgets, same count.
-#   T0.08 (1)   `not all(c.get(k, True) for k in _STALE_PROPS)` — an `any` over
-#               the control's reverted properties; one member is slack while
-#               another carries it.
-#
-# A member of an `any`/`all`/count aggregation is redundant, not disarmed —
-# the same judgement `redundant_disjunct_keys` already makes for T1.09's
-# `absurd_oom or absurd_peak_gb > MAX_GB`. The AST exemption recognises the
-# `or` keyword and cannot recognise the loop that means the same thing, and
-# writing that detector is a unit of its own (see LOOP_JOURNAL 2026-08-29).
-#
-# So the gate here is a SET, not a count: these specs are adjudicated as
-# aggregation slack and their key counts may move freely when they re-run,
-# but a NEW spec appearing in this list is unadjudicated and turns T0.13
-# red. Shrink-only by construction — removing an id can only tighten it.
-#
-# Three more adjudicated 2026-09-02 (one by one, per the do-not-batch order;
-# full records in LOOP_JOURNAL ~17:1x), after landing post-08-29 and firing
-# T0.13 attempt 22:
-#
-#   T2.09 (1)   `c["claim_dwell"]` — AGGREGATION SLACK, T0.08's exact class.
-#               The gate `not _claim_holds(c)` is a De Morgan OR over three
-#               conjuncts; the recorded PASS row's control fails ALL three
-#               (claim_dwell 1.0 vs NULL_DWELL_MAX 0.20, claim_fed_ratio
-#               9.5e11 vs FED_RATIO_MAX 1.5, coverage 0.4298 vs EXPLORE_FRAC
-#               0.80), so any one member is carried slack by the other two.
-#               No correct rewrite avoids `not (a and b and c)`, and the AST
-#               or-exemption cannot see through a helper call.
-#   VO.02 (3)   `c["coord"]`, `c["coord_std"]`, `m["untrained_coord_std"]` —
-#               same De Morgan class through `if _claim(c): return False` and
-#               the untrained-null merge. The scrambled control fails the
-#               information conjunct outright (mi_ear 0.0400 < perm_p95
-#               0.0577; cic 0.0160 < perm_p95 0.0448) and the untrained null
-#               fails both conjuncts (coord 0.392 vs COORD_MIN 0.70; mi
-#               0.0996) — the coordination keys are carried slack by MI, and
-#               a null failing several gates at once is the design.
-#   W0.DIAG (1) `c["margin_down_std"]` — NOT aggregation; a distinct
-#               sub-shape: SIGN-CARRIED SCALE SLACK. V6 is a one-sided house
-#               t-gate (`mean*sqrt(3)/max(std,1e-9) >= SIGMA_GATE -> VOID`)
-#               and the recorded mean sits on the safe side (margin_down
-#               -11.054): a scale factor cannot flip a sign, so no std
-#               perturbation (0, ±1, ±1e9, nan, ±inf) moves the verdict —
-#               while the paired MEAN key is fully live (perturb margin_down
-#               positive and V6 fires). Every correct t-stat spelling has
-#               this property; the record names the new sub-shape rather
-#               than shoehorning it into "aggregation".
-DYNAMIC_ADJUDICATED = frozenset({"LC.00", "LC.02", "T0.08",
-                                 "T2.09", "VO.02", "W0.DIAG"})
+# Dynamic keys (read through `.get(k)` in a loop or an f-string, so no AST walk
+# can name them) that no exemption covers are gated by spec id. Until 2026-12-25
+# six specs sat here, adjudicated by hand as aggregation slack; `_slack` now
+# proves that per key for five of them. VO.02 stays: its null is read through
+# `m.items()`, which the recorder does not see. Shrink-only.
+DYNAMIC_ADJUDICATED = frozenset({"VO.02"})
 
 
 def _perturbations(v: Any) -> list:
@@ -296,10 +245,13 @@ def _perturbations(v: Any) -> list:
         return [0, 1, -1, v + 1, v - 1, 1e9, -1e9]
     if isinstance(v, str):
         return ["", "ZZZ_NOT_A_REAL_VALUE"]
+    # An EMPTY container is perturbed by planting one element: emptying it again
+    # is a no-op, which made every `m["violations"] == []` unfalsifiable here
+    # and called it disarmed (T0.33, 2026-12-25). The detector's gap, like NaN.
     if isinstance(v, (list, tuple)):
-        return [type(v)()]
+        return [type(v)() if v else type(v)(["ZZZ_NOT_A_REAL_VALUE"])]
     if isinstance(v, dict):
-        return [{}]
+        return [{} if v else {"ZZZ_NOT_A_REAL_VALUE": 0}]
     return []
 
 
@@ -519,6 +471,72 @@ def _record_derived_stores(fn: Callable, src: str | None) -> dict:
     return out
 
 
+def _slack(fn: Callable, m: dict, c: dict, base: tuple, live: set,
+           inert: set) -> set:
+    """The inert keys that DO move the verdict once something else changes.
+
+    `not (a and b and c)` is an `or` that no AST walk sees through a helper or
+    a loop; a member is carried by the others exactly as T1.09's `or` operand
+    is. So take contexts that flip the verdict (each live key alone, and random
+    joint changes of the inert keys and of whatever those make the gate read)
+    and cut each to a minimal one. A key counts if it is
+
+      in a minimal joint context: put it back and the flip is gone (SO.02's
+        null failing several clauses at once; a count with a margin), or
+      able to undo the flip (`if food and not fed: VOID`; a spare arm).
+
+    A key read and thrown away (F4), or one that only picks a recorded label,
+    is neither and stays a defect. A probe that RAISES is never evidence.
+    """
+    stores = {"m": m, "c": c}
+
+    def probe(assign: dict) -> tuple:
+        pm, pc = dict(m), dict(c)
+        for (tag, k), alt in assign.items():
+            (pm if tag == "m" else pc)[k] = alt
+        log: list = []
+        got = _verdict(fn, pm, pc, log, validate=False)
+        for tag, k, op in log:
+            if (op == "get" and (tag, k) not in alts and k in stores[tag]):
+                alts[tag, k] = _perturbations(stores[tag][k])
+        return got
+
+    def flips(assign: dict) -> bool:
+        got = probe(assign)
+        return got != base and got[0] != "RAISED"
+
+    alts = {key: _perturbations(stores[key[0]][key[1]]) for key in live | inert}
+    left = {k for k in inert if alts[k]}
+    found: set = set()
+
+    def credit(context: dict) -> None:
+        for k in sorted(left - found - set(context)):
+            if any(probe({**context, k: a}) == base for a in alts[k]):
+                found.add(k)
+
+    for j in sorted(live):
+        for alt in alts[j]:
+            if left - found and flips({j: alt}):
+                credit({j: alt})
+                break
+    rng = random.Random(0)
+    for _ in range(SLACK_DRAWS):
+        if not left - found:
+            break
+        pool = sorted(k for k in alts if k not in live and alts[k])
+        context = {k: rng.choice(alts[k]) for k in pool if rng.random() < 0.8}
+        if not flips(context):
+            continue
+        for k in rng.sample(sorted(context), len(context)):
+            less = {q: v for q, v in context.items() if q != k}
+            if flips(less):
+                context = less
+        if len(context) > 1:
+            found |= left & set(context)
+        credit(context)
+    return found
+
+
 def _key_classes(fn: Callable, src: str | None, m: dict, c: dict) -> dict:
     """Sort every key this gate touches into one of four classes.
 
@@ -539,6 +557,7 @@ def _key_classes(fn: Callable, src: str | None, m: dict, c: dict) -> dict:
 
     out = {"disarmed": [], "redundant": [], "computed": [], "unreached": [],
            "dynamic": [], "consulted_n": len(consulted)}
+    inert, live = {}, set()
     for tag, k in sorted(named | consulted | computed):
         # Keys the recorder saw but the AST never named — reached through
         # `.get(k)` in a comprehension, or through an f-string subscript like
@@ -562,13 +581,17 @@ def _key_classes(fn: Callable, src: str | None, m: dict, c: dict) -> dict:
                 # the RETURN TYPE is not a perturbation that moved the verdict.
                 got = (_verdict(fn, probe, c, validate=False) if tag == "m"
                        else _verdict(fn, m, probe, validate=False))
-                if got != base:
+                # A planted element that only crashes the gate proves nothing.
+                if got != base and (store[k] not in ([], (), {})
+                                    or got[0] != "RAISED"):
                     moved = True
                     break
-            if not moved:
-                bucket = ("dynamic" if dynamic_only else
-                          "redundant" if label in disjunct_only else "disarmed")
-                out[bucket].append(label)
+            if moved:
+                live.add((tag, k))
+            else:
+                inert[(tag, k)] = (label, "dynamic" if dynamic_only else
+                                   "redundant" if label in disjunct_only
+                                   else "disarmed")
         elif (tag, k) in computed:
             # Exempt only if the gate built this value out of the record. A
             # constant written and then asserted on is the defect itself.
@@ -576,6 +599,9 @@ def _key_classes(fn: Callable, src: str | None, m: dict, c: dict) -> dict:
                 "dynamic" if dynamic_only else "disarmed"].append(label)
         else:
             out["unreached"].append(label)
+    slack = _slack(fn, m, c, base, live, set(inert)) if inert else set()
+    for key, (label, bucket) in inert.items():
+        out["redundant" if key in slack else bucket].append(label)
     return out
 
 

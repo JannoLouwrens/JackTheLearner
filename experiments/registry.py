@@ -898,7 +898,8 @@ LADDER: list[Spec] = [
                  "run is VOID, not evidence.",
          metric="max_modality_grad_ratio", budget=Budget.GPU_SHORT, seeds=3,
          depends_on=["T1.03"],
-         notes="The documented failure where vision drowns proprioception. Detected "
+         notes="FAIL-DISPOSED: ruling-266 2026-12-23 — balance between the senses is to earn again on the chosen brain; the FAIL stands as measured. "
+               "The documented failure where vision drowns proprioception. Detected "
                "only by instrumenting gradients per encoder."
                "  COVERS: one brain / unison (rule)"),
     Spec("T4.03", 4, "Fusion actually fuses",

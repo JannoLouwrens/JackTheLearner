@@ -10,7 +10,7 @@ target reachable. Four questions, all measured, none argued:
   2. WHICH SIDE OF THE 0.6 m GAMEABILITY BAR IS THIS BODY ON (C2', the
      2026-09-06 re-scope — `lt01-c2-body-cannot-rise`, Review FULL, T1.02
      precedent; the 0.6 m bar is unchanged in both branches and the branch
-     taken is RECORDED on the ledger row):
+     taken is read off the ledger row by `c2_branch`):
        Branch G — GAMEABLE: a null reaches >= 0.6 m of non-ladder torso rise
        (C2 exactly as originally written), OR a privileged ADVERSARIAL
        height-seeking arm does (G-adv). Raw torso z is gameable, h(t) is
@@ -108,7 +108,7 @@ PRE-REGISTERED GATES, in test order:
     C1 null_engaged_attempts == 0 on every seed (mean of a non-negative
        count is 0 iff every seed is 0)
     C2' the two-branch gameability measurement above. It resolves to G,
-       G-adv or U (recorded in `c2_branch`); its evidence being incomplete
+       G-adv or U (`c2_branch()` reads it off the row); its evidence being incomplete
        is V5's VOID, not a FAIL — the 09-06 ruling: attempt 1's C2 failure
        carried zero information about whether the Ladder Test is measurable.
     C3 pooled P(hang | 3 s burst) within [0.01, 0.05] under the adopted
@@ -723,6 +723,17 @@ def _void(m: dict, reason: str):
     return Status.VOID
 
 
+def c2_branch(m: dict) -> str:
+    """C2' (the 2026-09-06 re-scope), read off a recorded row; the 0.6 m bar is
+    unchanged. A READING: every branch passes, so `_check` must not look as if
+    it asserted it (T0.13). What can fail here is V5, and `_check` keeps it."""
+    if m["nonladder_rise_ge_bar"] > 0.0:
+        return "G"       # gameable: a null reached 0.6 m off the ladder
+    if m["adv_ge_bar"] > 0.0:
+        return "G-adv"   # gameable, but only by the privileged height-seeker
+    return "U"           # un-gameable, earned; h(t) stays in all three
+
+
 def _check(m: dict, c: dict):
     # V1 — physics finite in every phase, every seed
     if (m.get("free_finite", 0.0) != 1.0 or m.get("burst_finite", 0.0) != 1.0
@@ -759,21 +770,6 @@ def _check(m: dict, c: dict):
         m["claim_branch"] = "null floor is not zero: random action produced " \
                             "engaged attempts"
         return False
-    # C2' — the 2026-09-06 re-scope (lt01-c2-body-cannot-rise): the branch is
-    # RECORDED, the 0.6 m bar unchanged in both, and h(t) stays either way.
-    if m["nonladder_rise_ge_bar"] > 0.0:
-        m["c2_branch"] = "G: raw height GAMEABLE — a null reached 0.6 m by " \
-                         "a non-ladder route; h(t) necessary (C2 as " \
-                         "originally written)"
-    elif m["adv_ge_bar"] > 0.0:
-        m["c2_branch"] = "G-adv: raw height GAMEABLE — the null could not " \
-                         "game it but the privileged adhesion-enabled " \
-                         "height-seeker did; h(t) necessary"
-    else:
-        m["c2_branch"] = "U: UN-GAMEABLE, earned — neither the null nor an " \
-                         "adversarial height-seeking arm with adhesion " \
-                         "reached 0.6 m; h(t) STAYS, and a future body that " \
-                         "can rise re-opens Branch G"
     if m["p_hang"] <= 0.0:
         m["claim_branch"] = "no bootstrap: P(hang) = 0 across all bursts"
         return False
@@ -783,9 +779,8 @@ def _check(m: dict, c: dict):
     if m["platform_nonladder"] != 0.0 or c["oracle_platform"] != 0.0:
         m["claim_branch"] = "alternate route reached the platform"
         return False
-    m["claim_branch"] = "null floor zero, C2' resolved (" \
-                        + m["c2_branch"].split(":")[0] \
-                        + "), bootstrap in band, no alternate route"
+    m["claim_branch"] = "null floor zero, bootstrap in band, no alternate " \
+                        "route; C2' is a reading, see c2_branch()"
     return True
 
 
