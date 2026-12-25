@@ -4084,11 +4084,11 @@
         "detached:chain_r4_13.log": 558.2,
         "detached:chain_r4_14.log": 180.5,
         "detached:chain_r4_15.log": 709.73,
-        "detached:chain_r4_16.log": 291.96,
+        "detached:chain_r4_16.log": 876.95,
         "detached:chain_r4_17.log": 410.33,
-        "detached:waiter.log": 12.05
+        "detached:waiter.log": 16.12
       },
-      "used_s": 2162.77
+      "used_s": 2751.83
     }
   },
   "last_child_s": {
