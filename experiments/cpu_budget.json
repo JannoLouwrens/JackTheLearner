@@ -4086,7 +4086,7 @@
         "T0.19": 2.3,
         "detached:chain_lf4_1.log": 230.95,
         "detached:chain_lf4_2.log": 232.02,
-        "detached:chain_lf4_3.log": 221.28,
+        "detached:chain_lf4_3.log": 232.41,
         "detached:chain_lf4_4.log": 220.61,
         "detached:chain_lf4_5.log": 221.04,
         "detached:chain_r4_13.log": 558.2,
@@ -4096,9 +4096,9 @@
         "detached:chain_r4_17.log": 410.33,
         "detached:judge.log": 0.77,
         "detached:reader.log": 15.09,
-        "detached:waiter.log": 29.95
+        "detached:waiter.log": 30.03
       },
-      "used_s": 3936.34
+      "used_s": 3947.55
     }
   },
   "last_child_s": {
