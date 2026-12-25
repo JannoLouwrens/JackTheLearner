@@ -107579,15 +107579,19 @@
     },
     "T0.11": {
       "amended": [],
-      "attempt": 2,
-      "commit": "f742e0b",
-      "compute_s": 202.68,
+      "attempt": 3,
+      "commit": "656979ae",
+      "compute_s": 18.9,
       "control_metrics": {
-        "message": "all backends failed: colab: exit 1 | fetch failed: /content/job_result.json: rc=1 exists=False [colab] Session 'ladder-1",
-        "ok": false
+        "message": "all backends failed: colab: not tried \u2014 ruling 222 (allow_colab not granted); kaggle: forced failure",
+        "ok": false,
+        "pre_fix_no_failover_tried": [
+          "kaggle"
+        ]
       },
-      "duration_s": 209.75,
-      "gpu_job_id": "ladder-1788747310,jannolouwrens/jack-ladder-1788747316,ladder-1788747514",
+      "dirty_files": null,
+      "duration_s": 48.23,
+      "gpu_job_id": "jannolouwrens/jack-ladder-1798233873",
       "hardware": "aarch64/Linux/torch2.8.0+cpu/cpu",
       "history": [
         {
@@ -107613,30 +107617,67 @@
             0
           ],
           "status": "PASS"
+        },
+        {
+          "amended": [],
+          "attempt": 2,
+          "commit": "f742e0b",
+          "compute_s": 202.68,
+          "control_metrics": {
+            "message": "all backends failed: colab: exit 1 | fetch failed: /content/job_result.json: rc=1 exists=False [colab] Session 'ladder-1",
+            "ok": false
+          },
+          "duration_s": 209.75,
+          "gpu_job_id": "ladder-1788747310,jannolouwrens/jack-ladder-1788747316,ladder-1788747514",
+          "hardware": "aarch64/Linux/torch2.8.0+cpu/cpu",
+          "impl_sha": "3c5d118ec459bf93",
+          "message": "",
+          "metrics": {
+            "artifact_returned": true,
+            "device": "Tesla P100-PCIE-16GB",
+            "fell_back": true,
+            "landed_on": "kaggle",
+            "matmul_finite": true,
+            "message": " | attempts: [\"colab: exit 1 | fetch failed: /content/job_result.json: rc=1 exists=False [colab] Session 'ladder-1788747",
+            "ok": true,
+            "torch": "2.5.1+cu121"
+          },
+          "peak_rss_inherited": false,
+          "peak_rss_mb": 209.3,
+          "preserved_impl": null,
+          "ran_at": "2026-09-07T02:18:39",
+          "seeds": [
+            0
+          ],
+          "spec_sha": "ad93180b10469ebc",
+          "status": "PASS"
         }
       ],
-      "impl_sha": "3c5d118ec459bf93",
-      "message": "",
+      "impl_sha": "93a47e3dbc63e834",
+      "message": "pre-registered threshold not met",
       "metrics": {
         "artifact_returned": true,
-        "device": "Tesla P100-PCIE-16GB",
+        "device": "Tesla T4",
         "fell_back": true,
         "landed_on": "kaggle",
         "matmul_finite": true,
-        "message": " | attempts: [\"colab: exit 1 | fetch failed: /content/job_result.json: rc=1 exists=False [colab] Session 'ladder-1788747",
+        "message": " | attempts: ['colab: not tried \u2014 ruling 222 (allow_colab not granted)']",
+        "no_failover_tried": [
+          "kaggle"
+        ],
         "ok": true,
-        "torch": "2.5.1+cu121"
+        "torch": "2.11.0+cu130"
       },
       "peak_rss_inherited": false,
-      "peak_rss_mb": 209.3,
+      "peak_rss_mb": 234.9,
       "preserved_impl": null,
-      "ran_at": "2026-09-07T02:18:39",
+      "ran_at": "2026-12-25T21:25:20",
       "seeds": [
         0
       ],
       "spec_id": "T0.11",
-      "spec_sha": "ad93180b10469ebc",
-      "status": "PASS"
+      "spec_sha": "00bc3fda880a7c1c",
+      "status": "FAIL"
     },
     "T0.12": {
       "amended": [],

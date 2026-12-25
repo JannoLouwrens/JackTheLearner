@@ -54,12 +54,25 @@ JOB = textwrap.dedent('''
 ''')
 
 
-def _submit(prefer: str, colab_gpu: str) -> dict:
+def _submit() -> dict:
+    """Colab first, refused by a stand-in: ruling 222 lets no job reach the real
+    one, and since then an unmocked call never TRIED it, so `fell_back` read
+    True with nothing to fall back from. `colab_calls` is the proof it was."""
+    calls, real_colab = [], gpu.run_on_colab
+    gpu.run_on_colab = lambda *a, **k: (calls.append(1) or gpu.JobResult(
+        "colab", False, message="mock colab: no such accelerator"))
+    try:
+        return {**_submit_once(), "colab_calls": len(calls)}
+    finally:
+        gpu.run_on_colab = real_colab
+
+
+def _submit_once() -> dict:
     with tempfile.TemporaryDirectory(dir="/data") as td:
         script = Path(td) / "job.py"
         script.write_text(JOB)
-        res = gpu.submit(script, prefer=prefer, gpu=colab_gpu,
-                         timeout_s=1500, fetch=["job_result.json"])
+        res = gpu.submit(script, prefer="colab", allow_colab=True, timeout_s=1500,
+                         fetch=["job_result.json"])
     art = res.artifacts.get("job_result.json")
     payload = {}
     if art and Path(art).exists():
@@ -91,7 +104,7 @@ def no_failover_probe(pre_fix: bool = False) -> list:
             gpu.STDOUT_DIR = Path(td) / "out"
             script = Path(td) / "job.py"
             script.write_text(JOB)
-            gpu.submit(script, prefer="kaggle", budget=gpu.Budget(Path(td) / "b.json"),
+            gpu.submit(script, prefer="kaggle", allow_colab=True, budget=gpu.Budget(Path(td) / "b.json"),
                        journal=Path(td) / "j.jsonl")
     finally:
         gpu.run_on_kaggle, gpu.run_on_colab, gpu.no_failover, gpu.STDOUT_DIR, env = saved
@@ -102,13 +115,12 @@ def no_failover_probe(pre_fix: bool = False) -> list:
 
 
 def _experiment(seed: int) -> dict:
-    # Force Colab to refuse by asking for an accelerator that cannot exist.
     # The job text is IDENTICAL to what a Colab run would receive.
-    r = _submit(prefer="colab", colab_gpu="NOT_A_REAL_GPU")
+    r = _submit()
     return {
         "landed_on": r["backend"],
         "ok": r["ok"],
-        "fell_back": r["backend"] == "kaggle",
+        "fell_back": r["backend"] == "kaggle" and r["colab_calls"] == 1,
         "artifact_returned": r["artifact_key_present"],
         "device": r["device"],
         "torch": r["torch"],
@@ -123,7 +135,7 @@ def _control(seed: int) -> dict:
     real_kaggle = gpu.run_on_kaggle
     gpu.run_on_kaggle = lambda *a, **k: gpu.JobResult("kaggle", False, message="forced failure")
     try:
-        r = _submit(prefer="colab", colab_gpu="NOT_A_REAL_GPU")
+        r = _submit()
     finally:
         gpu.run_on_kaggle = real_kaggle
     return {"ok": r["ok"], "message": r["message"],
