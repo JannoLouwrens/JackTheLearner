@@ -6777,3 +6777,11 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - An untracked LAB draft had been refusing GPU launches from MAIN; filed. Three laptop scripts (134 lines) deleted; the dead-dependency floor lowered 4 → 2.
 - My waste: nine minutes asleep on a launch that had refused in three seconds. Not done: `T0.17`, `T0.23`, `T0.35`; `LT.01`'s re-run.
 - Guards: decisions, champions rc 0; coverage rc 2 before and after (a GOAL citation, `GEN.06`, welded behind `LC.07`; not new, not touched). Served: 4, 5.
+
+## 2026-12-25 21:50Z · JACK · J68: L7's control was worse than I had said; a clean one is built
+- J61's repeat may be stamped only from 23:20Z and the GPU week opens at 00:00Z; five kernels of J66 run. So I took L7's redo, which INBOX had left "not drafted".
+- L7's records: the scrambled arrow was lit at food in sight on 22k–146k of 300k decisions, the true one on 4k–13k. The arms differed in place, in when the arrow was lit, and in knowing what was eaten.
+- Built `l7_places.md` (DRAFT): a twin with the same table, lit at the same looks (584 of 584 on a shared walk), only the place false; launcher variant, reader, tests, false places kept across a carry.
+- Odds from L7's own spreads: my old line passes 21 % if the gap is real; an exact paired test on ten seeds 92 %, and 1–2 % if nothing is there. Five seeds an arm behind that, so rough.
+- Not done: no learner flown, no timing on Kaggle; a sitting must freeze it (ruling 269).
+- Served: 4 (a control that differs in one thing), 3 (is there anything for a memory to win?).
