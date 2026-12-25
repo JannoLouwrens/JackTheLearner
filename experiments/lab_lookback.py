@@ -4,18 +4,17 @@
 """
 import json
 import math
+import os
 import sys
+from pathlib import Path
 
 import numpy as np
 
-from experiments import eye_forager as EF
 from experiments import j67_own as J
 from experiments import stage2_venue as V
 from experiments import stage2_venue_own as O
 from experiments import stage2_venue_v6 as V6
-from experiments import world_card as WC
-from experiments.j24_bins_forager import N_BINS, STALL_N, BinsForager
-from experiments.j67_walls import GRID, WallPlacer
+from experiments.j67_walls import GRID, PRIOR, WallForager, WallPlacer, lost_card
 
 
 def collect(seed: int, n: int, out: str, cap: int = 10 ** 9) -> dict:
@@ -104,11 +103,19 @@ def make_net(hidden: int = 96):
         def turned(self, x):                                                   # (B, 4, 16) -> (B, 16 turns, 64)
             return x[:, :, self.roll].permute(0, 2, 1, 3).flatten(2)
 
+        def pose(self, now, then):
+            """Chance of (bearing bin of that place, its bearing from how he was turned THEN, band), and of "strange". The turn is never labelled."""
+            z = self.grid(now, then).flatten(1)
+            return torch.softmax(torch.cat([z, self.strange.expand(len(z), 1)], 1), 1)[:, :-1].reshape(-1, 16, 16, N_R)
+
         def forward(self, now, then):
+            z = self.grid(now, then)
+            return torch.cat([torch.logsumexp(z, 2).flatten(1), self.strange.expand(len(z), 1)], 1)
+
+        def grid(self, now, then):
             a, b = self.turned(now), self.turned(then)
             h = torch.relu(self.now(a)[:, :, None] + self.then(b)[:, None] + self.apart((a[:, :, None] - b[:, None]).abs()))
-            z = self.out(torch.relu(self.mid(h)))                              # (B, bearing, turn then, band)
-            return torch.cat([torch.logsumexp(z, 2).flatten(1), self.strange.expand(len(z), 1)], 1)
+            return self.out(torch.relu(self.mid(h)))                           # (B, bearing, turn then, band)
 
     return LookBack()
 
@@ -143,7 +150,7 @@ def load(files):
     out = []
     for f in files:
         d = np.load(f)
-        x = {"w": d["see"].reshape(-1, 5, 16)[:, 1:], "life": d["life"], "lit": d["see"].max(1) > 0}     # food left out
+        x = {"w": d["see"].reshape(-1, 5, 16)[:, 1:], "life": d["life"], "lit": d["see"].reshape(-1, 5, 16)[:, 1:].any((1, 2)), "feel": d["feel"]}     # food left out
         x["walk"], x["doubt"] = walk(d["see"], d["feel"], d["life"])
         x["pose"] = d["pose"]                                                  # the ruler's: `lessons` never reads it
         out.append(x)
@@ -206,148 +213,158 @@ def train(files, held, out, steps=4000, batch=192, lr=2e-3, seed=0, shuffled=Fal
     torch.save(net.state_dict(), out)
 
 
-# ---- the forager ---------------------------------------------------------------------------------------------------------------
-ARRIVED, SAME, KNOWN, HOLD, COMMIT, TRY, DIARY = 0.5, 0.5, 0.5, 0.8, 0.4, 150, 48      # chance he is within 1 m to call it there / the same place; decisions a goal is tried; looks kept; HOLD: how much of the old way he keeps at each look
+# ---- he finds himself again by places he has stood in ----------------------------------------------------------------------------
+GUESSES, REACH, ASKED, SPACED, KEPT = 400, 4.0, 5, 0.8, 500     # poses believed; m a kept look can speak over; how many speak a look; m between kept looks; looks kept
+WEIGHT, LEAST, STRAY = 0.3, 0.02, 0.05                          # looks running are not independent; floor under a "no"; share thrown to places that look like here
 
 
-class LookForager(BinsForager):
-    """R with a diary of LOOKS: what the room looked like where he met food, and when. No place, no map, no room shape, no heading.
-    With no food in sight he asks the learned net which way each remembered look lies from here, walks to the nearest ripe one, and asks
-    again at every look. `scramble` keeps the diary's times and swaps each look for a random look of the same life (the must-fail twin)."""
+class LookPlacer:
+    """A cloud of poses moved by his felt steps (and the turn the swing of the room allows), kept by how well the learned net's answers
+    about looks he kept this life agree. He knows no room shape, no wall, no compass, no true place. The frame's origin is the ruler's
+    choice; every act uses differences only."""
 
-    def __init__(self, seed: int, net, regrow: int, scramble: bool = False):
-        self.net, self.regrow, self.eye = net, regrow, WallPlacer(0)    # `eye`: only its `turns`, how far the room swung round him
-        self.other = np.random.default_rng(seed * 6553 + 37) if scramble else None
-        self.where, self.notes = (lambda: (0.0, 0.0, 0.0)), None      # the ruler's: he acts on neither
-        super().__init__(seed)
+    def __init__(self, net, seed=0, born=lambda: (0.0, 0.0, 0.0)):
+        self.net, self.born, self.g, self.eye = net, born, np.random.default_rng(seed * 7919 + 5), WallPlacer(0)     # `eye`: only its `turns`
 
-    def new_life(self):
-        super().new_life()
-        self.t = self.recalls = self.felt_meals = self.arrivals = 0
-        self.diary, self.past = [], []                 # {"now": look he really had, "use": look acted on, "tried": decision}
-        self.goal, self.goal_age, self.heading = None, 0, None
-        self.belief, self.nearest, self.stuck = 0j, math.inf, 0
-        self.eye.seen = None
+    def birth(self):
+        self.pose, self.v, self.eye.seen = tuple(map(float, self.born())), None, None
+        self.p = np.tile(self.pose, (GUESSES, 1))
+        self.at, self.looks, self.sure, self.t = np.zeros((0, 3)), np.zeros((0, 4, 16), np.float32), 1.0, 0
 
-    def ask(self, look, looks):
-        """(chance within 1 m, chance within 2 m, chance he knows it from here, metres if so, way as a number whose size is how sure he is) of each remembered look, seen from `look`."""
+    def say(self, look, k):
         import torch
         with torch.no_grad():
-            z = self.net(torch.from_numpy(look[None]).expand(len(looks), -1, -1), torch.from_numpy(np.stack(looks)))
-            p = torch.softmax(z, 1).numpy()
-        known, p = 1 - p[:, -1], p[:, :-1].reshape(-1, 16, N_R)
-        r = p.sum(1)
-        far = p[:, :, 1:].sum(2) + 1e-9          # which way is only a question once he is not there
-        way = (far * np.exp(1j * np.arange(16) * math.pi / 8)).sum(1)
-        return r[:, 0], r[:, :2].sum(1), known, (r @ MID) / (known + 1e-9), way
+            return self.net.pose(torch.from_numpy(look[None]).expand(len(k), -1, -1), torch.from_numpy(self.looks[k])).numpy()
 
-    def note(self, look, tried=None):
-        """He met food here. The same place keeps one entry, with its newest look."""
-        e = None
-        if self.diary:
-            near = self.ask(look, [d["now"] for d in self.diary])[0]
-            if near.max() > SAME:
-                e = self.diary[int(near.argmax())]
-        if e is None:
-            e = {"born": self.where(), "tried": -10 ** 9, "use": self.past[int(self.other.integers(len(self.past)))] if self.other else look}
-            self.diary = (self.diary + [e])[-DIARY:]
-        elif self.notes is not None:
-            self.notes["same"].append(math.dist(self.where()[:2], e["born"][:2]))
-        e["now"], e["born"] = look, self.where()
-        if self.other is None:
-            e["use"] = look
-        if tried is not None:
-            e["tried"] = tried
-
-    def ripe(self, e):
-        return self.t - e["tried"] >= self.regrow
-
-    def act(self, o):
+    def step(self, look, felt):
+        g, p, n, lit = self.g, self.p, GUESSES, bool(look.any())
         self.t += 1
-        o = np.array(o, dtype=float)
-        if not o[:80].any():                                          # the dark: he keeps on as he was going
-            return EF.a_set(WC.NEUTRAL.copy(), self.heading) if self.heading is not None else super().act(o)
-        look = o[:80].reshape(5, 16)[1:].astype(np.float32)
-        swung = GRID[int(np.argmax(self.eye.turns(look)))] if self.eye.seen is not None else 0.0
-        self.eye.seen = look
-        self.belief *= np.exp(-1j * swung)                            # he turned left, so what he walks to is now further right
-        self.past.append(look)
-        if self.t > 1 and o[O.E_DOT] > 0:
-            self.felt_meals += 1
-            self.note(look, tried=self.t)
-            self.goal = None
-        if o[:N_BINS].max() > 0 and not self.ignore_food:
-            eaten = [e for e in self.diary if not self.ripe(e)]
-            if eaten and self.ask(look, [e["use"] for e in eaten])[1].max() > SAME:
-                o[:N_BINS] = 0.0                                      # his diary says this one is eaten: walk past
-        if o[:N_BINS].max() > 0 or self.ignore_food:
-            was, self.goal, self.heading = self.ignore_food, None, None
-            if not was and self.stall == 0 and o[:N_BINS].max() > self.best:
-                self.note(look)
-            a = super().act(o)
-            if self.ignore_food and not was:
-                self.note(look, tried=self.t)                         # he gave up on it: not worth it now
-            return a
-        ripe = [e for e in self.diary if self.ripe(e)]
-        if not ripe:
-            self.goal = self.heading = None
-            return super().act(o)
-        there, _, known, metres, vec = self.ask(look, [e["use"] for e in ripe])
-        if known.max() < KNOWN:                                       # nothing he remembers can be told from here
-            self.goal = self.heading = None
-            return super().act(o)
-        k = next((i for i, e in enumerate(ripe) if e is self.goal), None)
-        if k is None:
-            k = int(np.argmin(metres + 10 * (1 - np.abs(vec))))
-            self.goal, self.goal_age, self.belief, self.nearest, self.stuck = ripe[k], 0, 0j, math.inf, 0
-            self.recalls += 1
-        self.goal_age += 1
-        if there[k] > ARRIVED:                                        # there, and no food in sight: not here any more
-            self.arrivals += 1
-            if self.notes is not None:
-                self.notes["arrive"].append(math.dist(self.where()[:2], self.goal["born"][:2]))
-            self.diary = [e for e in self.diary if e is not self.goal]
-            self.goal = self.heading = None
-            return super().act(o)
-        self.belief = HOLD * self.belief + (1 - HOLD) * vec[k]        # one look may be wrong; ten in a row seldom are
-        if abs(self.belief) < COMMIT and self.goal_age > 5:           # he cannot tell the way from here: walk on as R and keep looking
-            self.heading = None
-            return super().act(o)
-        self.stuck = 0 if metres[k] < self.nearest - 0.05 else self.stuck + 1
-        self.nearest = min(self.nearest, float(metres[k]))
-        if self.goal_age > TRY or self.stuck > STALL_N:
-            self.goal["tried"] = self.t
-            self.goal = self.heading = None
-            return super().act(o)
-        if self.notes is not None:
-            me, g = self.where(), self.goal["born"]
-            self.notes["way"].append((math.dist(me[:2], g[:2]), abs(O.turned(math.atan2(g[1] - me[1], g[0] - me[0]) - me[2], float(np.angle(vec[k]))))))
-        self.wander_left, self.heading = 0, float(np.angle(self.belief))
-        return EF.a_set(WC.NEUTRAL.copy(), self.heading)
+        q = PRIOR / PRIOR.sum()
+        if lit:
+            q = self.eye.turns(look) if self.eye.seen is not None else q
+            self.eye.seen = look                                       # after the dark: matched with the last look before it
+        if self.v is not None:
+            by = GRID[g.choice(128, n, p=q)]
+            yaw = p[:, 2] + by + g.normal(0, 1, n) * np.where(by == 0, 0.01, 0.03)
+            c0, s0, c, s, (f0, l0), (f, l) = np.cos(p[:, 2]), np.sin(p[:, 2]), np.cos(yaw), np.sin(yaw), self.v, felt
+            sd = 0.02 + 0.15 * V.DECISION_S * math.hypot(f, l)
+            p = np.stack([p[:, 0] + (c0 * f0 - s0 * l0 + c * f - s * l) / 2 * V.DECISION_S + g.normal(0, sd, n),
+                          p[:, 1] + (s0 * f0 + c0 * l0 + s * f + c * l) / 2 * V.DECISION_S + g.normal(0, sd, n), yaw], 1)
+        self.v = felt
+        w = np.zeros(n)
+        if lit and len(self.at) and self.net is not None:
+            me = np.median(p[:, :2], 0) if self.sure < 0.3 else np.array(self.pose[:2])
+            d = np.hypot(*(self.at[:, :2] - me).T)
+            if self.sure < 0.5 and self.t % 4 == 0:                    # unsure where he is: which of all the places he knows looks like here?
+                k = g.permutation(len(d))[:120]
+                here = self.say(look, k)[..., 0].sum((1, 2)) + 1e-6
+                m = int(STRAY * n)
+                i = k[g.choice(len(k), m, p=here / here.sum())]
+                p[:m] = self.at[i] + g.normal(0, 1, (m, 3)) * (0.4, 0.4, 0.0)
+                turns = {j: GRID[int(swing(self.looks[j], look).argmax())] for j in set(i.tolist())}
+                p[:m, 2] += [turns[j] for j in i.tolist()]
+            k = np.argsort(d)[:ASKED]
+            k = k[d[k] < REACH]
+            if len(k):
+                for j, a in zip(k, self.say(look, k)):
+                    dx, dy = self.at[j, 0] - p[:, 0], self.at[j, 1] - p[:, 1]
+                    way = np.arctan2(dy, dx)
+                    bin_ = lambda v: np.round(v / (math.pi / 8)).astype(int) % 16
+                    fit = a[bin_(way - p[:, 2]), bin_(way - self.at[j, 2]), np.searchsorted(EDGES, np.hypot(dx, dy))]
+                    fit = np.where(np.hypot(dx, dy) < 0.3, a[..., 0].sum() / 40, fit)      # on the spot no bearing means anything
+                    w += WEIGHT * np.log(fit / AREA[np.searchsorted(EDGES, np.hypot(dx, dy))] + LEAST)
+        w = np.exp(w - w.max())
+        w /= w.sum()
+        b, near = WallPlacer.around(p, w, p[int(np.argmax(w))])
+        if self.v is not None:
+            b2, near2 = WallPlacer.around(p, w, np.median(p, 0))
+            if near2.sum() > near.sum():
+                b, near = b2, near2
+        m = near.sum()
+        self.sure = float(m)
+        turn = np.arctan2(np.sin(p[:, 2] - b[2]), np.cos(p[:, 2] - b[2]))
+        self.pose = (float(near @ p[:, 0] / m), float(near @ p[:, 1] / m), float(b[2] + near @ turn / m))
+        if lit and self.sure > 0.6 and (not len(self.at) or np.hypot(*(self.at[:, :2] - self.pose[:2]).T).min() > SPACED):
+            self.at = np.concatenate([self.at, [self.pose]])[-KEPT:]
+            self.looks = np.concatenate([self.looks, look[None]])[-KEPT:]
+        if 1 / (w ** 2).sum() < 0.6 * n:
+            p = p[np.searchsorted(np.cumsum(w), (g.random() + np.arange(n)) / n).clip(0, n - 1)][g.permutation(n)]
+        self.p = p
+        return self.pose
+
+    def look(self, o):
+        return self.step(np.asarray(o[:80], np.float32).reshape(5, 16)[1:], (float(o[O.FWD]), float(o[O.LEFT])))
 
 
-ARMS = ("R", "M", "M-x", "L", "L-x")
-MID = np.array([0.6, 1.5, 2.7, 4.5, 7.5], np.float32)                 # m, a band's middle
+AREA = np.array([0.25, 0.25, 0.25, 0.15, 0.10]) / 256                   # about how often his lessons land in each (bearing, turn, band)
 
 
-def pct(v):
-    return [len(v), *np.percentile(v, (25, 50, 75, 90)).round(2).tolist()] if len(v) else [0]
+def swing(was, now):
+    """How far the room swung round him between two looks (`GRID`), any turn as likely as another."""
+    was = np.concatenate([was, was[:, :1]], 1)
+    at = (np.arange(16)[None] + GRID[:, None] / (math.pi / 8)) % 16
+    lo = at.astype(int)
+    fit = was[:, lo] * (1 - (at - lo)) + was[:, lo + 1] * (at - lo)
+    return -np.minimum(((fit - now[:, None]) / 0.10) ** 2 / 2, 1.5).sum((0, 2))
+
+
+def get(weights):
+    import torch
+    torch.set_num_threads(1)
+    net = make_net()
+    net.load_state_dict(torch.load(weights))
+    return net
+
+
+def follow(weights, held) -> dict:
+    """No physics, no meals: on walks already on file, does he know the way back to where he stood, by how long ago? `felt`: his steps alone."""
+    out, rng = {}, np.random.default_rng(0)
+    p = LookPlacer(get(weights))
+    for x in load(held):
+        both, felt, n, k = np.zeros((len(x["life"]), 3)), np.zeros((len(x["life"]), 3)), len(x["life"]), []
+        steps = LookPlacer(None)
+        for i in range(n):
+            if i == 0 or x["life"][i] != x["life"][i - 1]:
+                k.append((p.t, len(p.at)) if i else None)
+                p.birth(), steps.birth()
+            both[i], felt[i] = p.step(x["w"][i], x["feel"][i][:2]), steps.step(x["w"][i], x["feel"][i][:2])
+        for lo, hi in ((1, 100), (100, 300), (300, 700), (700, 1500)):
+            i = rng.integers(0, n, 20000)
+            j = i - rng.integers(lo, hi, 20000)
+            ok = (j >= 0)
+            i, j = i[ok], j[ok]
+            ok = x["life"][i] == x["life"][j]
+            t = seen_from(x["pose"], i[ok], j[ok])
+            far = np.hypot(*t.T) > 1
+            row = {}
+            for name, b in (("both", both), ("felt", felt)):
+                u = seen_from(b, i[ok], j[ok])
+                off = np.abs(np.angle(np.exp(1j * (np.arctan2(u[:, 1], u[:, 0]) - np.arctan2(t[:, 1], t[:, 0])))))[far]
+                row[name] = (round(float((off < math.pi / 4).mean()), 3), round(float(np.median(np.hypot(*(u - t).T))), 2))
+            out.setdefault(f"{lo}-{hi}", []).append(row)
+        out.setdefault("looks, kept a life", []).append(np.mean([z for z in k if z], 0).round(1).tolist())
+    return out
+
+
+class LookForager(WallForager):
+    """M's table and rules on that belief. The true pose is the ruler's (and the twin's false places lie inside the room)."""
+
+    def __init__(self, env, seed, net, scramble=False):
+        super().__init__("L-x" if scramble else "L", env, seed)
+        self.placer = LookPlacer(net, seed, born=lambda: O.true_pose(env))
+
+
+ARMS = ("R", "M", "L", "L-x", "L-0")          # L-0: L with no network, so only his steps carry the memory
 
 
 def cell(arm: str, seed: int, n: int, weights: str) -> dict:
     held, kept = V.make_forager, []
 
     def make(name, env, s):
-        if name not in ("L", "L-x"):
+        if name not in ("L", "L-x", "L-0"):
             return held(name, env, s)
-        import torch
-        torch.set_num_threads(1)
-        net = make_net()
-        net.load_state_dict(torch.load(weights))
-        f = LookForager(s, net, int(math.ceil((env.difficulty or 1.0) * V.FULL_REGROW_S / V.DECISION_S)), scramble=name == "L-x")
-        f.where, f.notes = (lambda: O.true_pose(env)), {"same": [], "arrive": [], "way": []}
-        kept.append(f)
-        return f
+        kept.append(LookForager(env, s, None if name == "L-0" else get(weights), scramble=name == "L-x"))
+        return kept[-1]
 
     V.make_forager = make
     try:
@@ -356,13 +373,60 @@ def cell(arm: str, seed: int, n: int, weights: str) -> dict:
     finally:
         V.make_forager = held
     if kept:
-        f = kept[0]
-        r["last_life"] = {"felt_meals": f.felt_meals, "recalls": f.recalls, "arrivals": f.arrivals, "diary": len(f.diary)}
-        w = np.array(f.notes["way"]) if f.notes["way"] else np.zeros((1, 2))
-        far = w[:, 0] > 1
-        r["notes"] = {"arrived_true_m": pct(f.notes["arrive"]), "merged_true_m": pct(f.notes["same"]), "looks_walking_back": len(w),
-                      "way_right": round(float((w[far, 1] < math.pi / 4).mean()), 3) if far.any() else None, "true_m_while": pct(w[:, 0])}
+        p = kept[0].placer
+        r["lost"], r["last_life"] = lost_card(kept[0]), {"kept": len(p.at), "sure": round(p.sure, 2)}
     return r
+
+
+# ---- the judge: one Kaggle CPU kernel, read once --------------------------------------------------------------------------------
+PREREG, SEEDS, SUMMARY = "docs/research/prereg/lab_lookback.md", (7521, 7522, 7523, 7524, 7525), "lab_lookback.json"
+NETS, OUT = V.ROOT / "experiments/lab_lookback_nets", Path("/data/jack-logs/lab_lookback/judge")
+
+
+def cells():
+    return [(a, s) for s in SEEDS for a in ("L", "L-x", "L-0", "M", "R")]
+
+
+def in_kernel(outdir, workers):
+    os.environ["OMP_NUM_THREADS"] = "1"
+    return J.run(outdir, workers, "experiments.lab_lookback", cells, SUMMARY)
+
+
+def judge(raw: dict) -> dict:
+    c = raw["cells"]
+    bad = ["%s|%d" % k for k in cells() if not J.whole(c.get("%s|%d" % k), *k)]
+    if raw["world"] != J.WORLD or bad:
+        raise V.Refused(f"world {raw['world']}, {len(bad)} of {len(cells())} cells not whole: {bad[:6]}")
+
+    def by(key):
+        v = {a: [c[f"{a}|{s}"][key] for s in SEEDS] for a in ARMS}
+        over = lambda t: sum(x > y for x, y in zip(v["L"], v[t])) >= 4 and sum(v["L"]) >= 1.3 * sum(v[t])
+        told, pays = (sum(x > 0 and x >= 1.5 * r for x, r in zip(v[a], v["R"])) for a in ("M", "L"))
+        ok = {"pays": pays >= 4, "place": over("L-x"), "learned": over("L-0")}
+        says = ("VOID: memory does not pay here even when he is told his place" if told < 4 else "ALIVE" if all(ok.values()) else
+                "DEAD: does not reach 1.5 x R" if not ok["pays"] else "DEAD: going somewhere pays, not the place" if not ok["place"] else
+                "DEAD: his steps carry it, the network earned nothing")
+        return {"says": says, **ok, "told_seeds": told, "pays_seeds": pays, "per_1k": {a: np.round(x, 2).tolist() for a, x in v.items()},
+                "sum": {a: round(sum(x), 2) for a, x in v.items()}, "clause_b_twin_seeds": sum(x < 1.2 * r for x, r in zip(v["L-x"], v["R"]))}
+
+    return dict(by("all_per_1k"), beside_two_food_count=by("per_1k"), deaths={a: sum(c[f"{a}|{s}"]["deaths"] for s in SEEDS) for a in ARMS},
+                lost={k: r["lost"] for k, r in c.items() if r.get("lost")})
+
+
+def submit(pin):
+    """Returns 0 when the kernel's result is home."""
+    from experiments.gpu import build_job, result_json, submit as send
+    if (OUT / SUMMARY).exists():
+        raise V.Refused("already home")
+    sub = send(build_job(V.body(pin, PREREG, "experiments.lab_lookback")), prefer="kaggle-cpu", est_hours=2.0,
+               timeout_s=4 * 3600, fetch=[SUMMARY], fetch_only=True)
+    if SUMMARY not in sub.artifacts:
+        print("KERNEL FAILED:", sub.message, flush=True)
+        return 1
+    OUT.mkdir(parents=True, exist_ok=True)
+    (OUT / SUMMARY).write_text(json.dumps(result_json(sub, SUMMARY)))
+    print("HOME", sub.job_id, flush=True)
+    return 0
 
 
 if __name__ == "__main__":
@@ -373,7 +437,16 @@ if __name__ == "__main__":
         train(a[4:], a[3].split(","), a[1], int(a[2]))
     elif a[0] == "train_shuffled":
         train(a[4:], a[3].split(","), a[1], int(a[2]), shuffled=True)
-    elif a[0] == "cell":                                       # cell ARM SEED N WEIGHTS
-        print(json.dumps(cell(a[1], int(a[2]), int(a[3]), a[4])), flush=True)
+    elif a[0] == "cell":                                       # cell ARM SEED [N WEIGHTS]
+        w = a[4] if len(a) > 4 else NETS / "own.pt"
+        print(json.dumps(cell(a[1], int(a[2]), int(a[3]) if len(a) > 3 else V.N_DEC, w)), flush=True)
+    elif a[0] == "submit":                                     # submit PIN
+        sys.exit(submit(a[1]))
+    elif a[0] == "read":
+        if not V.frozen((V.ROOT / PREREG).read_text()):
+            raise V.Refused(f"{PREREG} is not FROZEN")
+        print(json.dumps(judge(json.loads((OUT / SUMMARY).read_text())), indent=1))
+    elif a[0] == "follow":                                     # follow NET HELD,HELD
+        print(json.dumps(follow(a[1], a[2].split(","))), flush=True)
     elif a[0] == "train_true":                                 # the ceiling: true places as answers. A ruler, never an arm
         train(a[4:], a[3].split(","), a[1], int(a[2]), by="pose")
