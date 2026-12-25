@@ -1,7 +1,7 @@
 # Pre-registration — does living teach him? The successor to `LF.04`, on the working brain (ORDERS J66, ruling 253)
 
 **STATUS: FROZEN 2026-12-23 (JACK, by ruling 263): built, its tests pass, no cell has run.** This line opens the pilot only.
-**STATUS-CLAIM: SHUT** until the pilot has been read once and its margin M stands below. Then a worker stamps it; nothing else may change.
+**STATUS-CLAIM: FROZEN 2026-12-25 (JACK, by ruling 263):** the pilot is read once, M = 453.5 s stands below; no claim cell has run. Nothing else changed.
 B with resets is a tool (ruling 248): a PASS says "this brain, living in this world, learns to live longer". It moves no seat and says nothing
 about brain A. `LF.04` stays FAIL.
 
@@ -93,7 +93,12 @@ seeds must be fresh. 11 of 11 bounds a seed's pass chance only at ≥ 0.76 (95 %
   caught. `… chain`: the learner cut twice IS forge r3's `R3-BK1` unbroken; the deal crosses a cut; a carry that forgets it is caught.
 
 ## Margin
-(pilot not flown)
+**M = 453.5 s** (read once 2026-12-25 20:09Z; pilot seed 4600, 3 cells whole, pin `871d6651`). sd of single lives: never-reset twin A 358.5
+(249 lives), twin B 270.3 (276). The page expected ≈ 336 from A's stand-in; the real A is more variable (12 of 249 lives reached the cap).
+Neither control fires on the pilot seed. A lives 822 s late, B 671.
+**What this does to the prediction, written before any claim cell:** at 453.5 the 11 held seeds clear 9 of 11, not 11 of 11; both misses (415,
+371 s) are on "late − early", where the cap bites. By that rate 3 of 3 is about 0.55, no longer likely. The bar and the seeds stand. A FAIL
+on that clause alone was named in advance as the cap's doing (ORDERS J66), and will be said so; it will not be re-read.
 
 ## RESULT
 (not read)
