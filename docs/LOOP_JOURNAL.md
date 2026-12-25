@@ -6768,5 +6768,5 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - L7: B eats in the V7 room (4 of 5); "told pays" not shown, since the scrambled arrow helps too (1.29 ×, line 1.2). Forge r4: P6 +0.025 buys a rerun; bounded memory clearly worse.
 - J66: margin 453.5 s, claim frozen with its odds cut to ≈ 0.55 beforehand, five units flying. P6's rerun (14 units) queued behind it.
 - Built: the decoder's five-seed repeat (page DRAFT, reader, T4 launcher, tests), to be stamped from 23:30Z. `test_e4b_read` mended: it assumed the real read had not happened.
-- Not done: no T4 timing of the decoder yet; 46 finished worktrees removed (/data 16 → 18 GB free), two kept (still named by a live process).
+- Not done: no T4 timing of the decoder yet; 48 finished worktrees removed (/data 16 → 18 GB free).
 - Served: 2 (an eye wholly his), 1 (does living teach him), 3, 4.
