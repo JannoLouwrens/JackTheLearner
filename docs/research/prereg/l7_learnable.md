@@ -84,3 +84,6 @@ That he can learn to remember; that he can know where he is; anything about brai
 
 **What it does not say.** Not "he cannot use a place": the true arrow gave the most food on every seed, and the control was not a blank. The control was at fault as much as the
 claim, and a cleaner one (the sight part of the arrow removed from both arms) would need fresh seeds and a sitting's word. No line is moved. Ruling 269: this read launches nothing.
+
+**Added 12-25 21:50Z (JACK), from the same records.** The "on for" counts above are the arrow lit at food IN SIGHT; at remembered places both arms' were lit alike (65k–73k, 53k–89k). So the
+control was worse than one fault: it was lit at other times and did not know which food was eaten. The clean redo, with a twin false in the place alone, is `l7_places.md` (DRAFT).

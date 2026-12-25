@@ -796,6 +796,10 @@ L7_ROOM = {"arena_size": 9.0, "anchor_food": True, "food_sight_range": 1.5}
 _L7_BASE = dict(PILOT_S2_ARMS["S2-B"], param_resets=list(R2_RESETS), room=dict(L7_ROOM))
 PILOT_L7_ARMS = {"L7-B": dict(_L7_BASE), "L7-BT": dict(_L7_BASE, told="M"),
                  "L7-BTx": dict(_L7_BASE, told="M-x"), "L7-Z": dict(_L7_BASE, blind=True)}
+# L7's cleaner pair (prereg/l7_places.md, DRAFT): the arrow lit only for places out of sight, true (R) and false (Rx),
+# beside plain L7-B on the same fresh seeds.
+L7R_SEEDS = tuple(range(5221, 5231))
+PILOT_L7R_ARMS = {"L7-R": dict(_L7_BASE, told="R"), "L7-Rx": dict(_L7_BASE, told="R-x")}
 
 
 def r2_cells() -> list:
@@ -911,7 +915,7 @@ def arm_cfg(arm: str) -> dict:
               J24K1_ARMS, PILOT_B20_ARMS, PILOT_MF_ARMS, PILOT_ER_ARMS,
               PILOT_S2_ARMS, PILOT_R2_ARMS, PILOT_R3_ARMS, PILOT_R3S_ARMS, PILOT_E2_ARMS, PILOT_E2NB_ARMS,
               PILOT_E2B_ARMS, PILOT_K1B_ARMS, PILOT_E2CM_ARMS, PILOT_E3_ARMS, PILOT_S2H_ARMS,
-              PILOT_H1M_ARMS, PILOT_E4_ARMS, PILOT_R4_ARMS, PILOT_L7_ARMS, PILOT_LF4_ARMS):
+              PILOT_H1M_ARMS, PILOT_E4_ARMS, PILOT_R4_ARMS, PILOT_L7_ARMS, PILOT_L7R_ARMS, PILOT_LF4_ARMS):
         if arm in d:
             return d[arm]
     raise KeyError(arm)
@@ -936,11 +940,13 @@ def pilot_world(arm: str, food_floor_only: bool, eye_frame: str = "world",
                                        (c["eye_blackout"][0], tuple(c["eye_blackout"][1]))),
                          relocate_after_meal=c.get("relocate_after_meal"),
                          hindsight=c.get("hindsight"), room=c.get("room"))
-        if c.get("told"):                                    # J68's L7 arms BT / BTx only
+        if c.get("told"):                                    # L7's told arms only
             from experiments.told_place import ToldPlace
-            if c["told"] not in ("M", "M-x"):
+            how = {"M": {}, "M-x": {"scramble": True}, "R": {"recall_only": True},
+                   "R-x": {"recall_only": True, "false_places": True}}
+            if c["told"] not in how:
                 raise ValueError(f"told {c['told']!r}")
-            return ToldPlace(env, seed, scramble=c["told"] == "M-x")
+            return ToldPlace(env, seed, **how[c["told"]])
         if c.get("shuffled") == "bins":
             from experiments.blind_eye import ShuffledBins   # J24's bins twin
             return ShuffledBins(env, seed)

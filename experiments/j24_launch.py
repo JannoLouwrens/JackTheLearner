@@ -255,6 +255,12 @@ VARIANTS = {
             "gpu_timing_cells": tuple((a, 977) for a in jc.E4R_ARMS),
             "gpu_timing": Path("/data/jack-logs/e4/r/timing_kernel_gpu.json"),
             "venue": "kaggle-gpu", "est_hours": 3.9, "max_segments": 2},
+    # L7's cleaner pair (prereg/l7_places.md, DRAFT): plain, told, wrongly told on 5221-5230, 300k, a seed's three cells in
+    # one Kaggle CPU kernel -> 10 units.
+    "l7r": {"prereg": "docs/research/prereg/l7_places.md", "arms": jc.L7R_ARMS,
+            "out": Path("/data/jack-logs/j68/l7r/chains"), "tag": "l7r",
+            "timing": Path("/data/jack-logs/j68/l7r/timing_kernel.json"),
+            "timing_cells": tuple((a, 978) for a in jc.L7R_ARMS)},
 }
 
 
@@ -283,6 +289,12 @@ def e4r_pack() -> dict:
     """{unit: [(arm, seed), ...]} — seed 3111+i's four cells, a unit -> 5 units."""
     from experiments.pilot_b2 import E4R_SEEDS
     return {i + 1: [(a, s) for a in jc.E4R_ARMS] for i, s in enumerate(E4R_SEEDS)}
+
+
+def l7r_pack() -> dict:
+    """{unit: [(arm, seed), ...]} — seed 5221+i's three cells, a unit -> 10 units."""
+    from experiments.pilot_b2 import L7R_SEEDS
+    return {i + 1: [(a, s) for a in jc.L7R_ARMS] for i, s in enumerate(L7R_SEEDS)}
 
 
 def r3_pack() -> dict:
@@ -423,7 +435,7 @@ def s2m_pack() -> dict:
 
 # Tags whose cells use stage2_read's contract (jc.s2_cell): stage 2's arms and
 # J49's E2 (same late-meals reader, seed + blind twin). Everything else: er_cell.
-S2_TAGS = ("s2", "s2m", "e2", "e2b", "e2c", "e3", "s2h", "h1m", "e4b", "e4r", "lf4", "lf4p")   # s2h (J63): S2's 500k; e2b/e2c/e3: s2 contract, late >= 150k (jc.E2B_LATE_FROM)
+S2_TAGS = ("s2", "s2m", "e2", "e2b", "e2c", "e3", "s2h", "h1m", "e4b", "e4r", "l7r", "lf4", "lf4p")   # s2h (J63): S2's 500k; e2b/e2c/e3: s2 contract, late >= 150k (jc.E2B_LATE_FROM)
 # e3 added 12-16 (J57, before its freeze): E3 records carry `lives`, not `race`, so under
 # er_cell `_whole` read EVERY E3 cell not whole and a chain would carry a finished unit.
 PACK = None          # {unit: cells} for a packed variant; None = one seed's ARMS a kernel
@@ -531,6 +543,10 @@ def set_variant(name: str) -> None:
         SEEDS = tuple(sorted(PACK))
     elif name == "e4r":
         PACK, RUN_T = e4r_pack(), E2B_T
+        SEEDS = tuple(sorted(PACK))
+    elif name == "l7r":
+        from experiments.pilot_b2 import L7_T
+        PACK, RUN_T = l7r_pack(), L7_T
         SEEDS = tuple(sorted(PACK))
     elif name == "r3s":
         from experiments.pilot_b2 import R3S_T

@@ -9,6 +9,9 @@ remembered place, else four zeros. `scramble=True` is M-x's arrow: every REMEMBE
 
 M's table is not one line edited. Its two "I am stuck, try elsewhere" rules are held off, because here M does not
 steer: a learner that has not learned to walk would trip them every 10 s and the arrow would go out for 50 s.
+`recall_only=True` (prereg/l7_places.md): no arrow while food worth walking to is in sight, so the arrow says only what his
+eyes cannot. With `false_places=True` its twin: the SAME table, lit at the same moments of the same walk, but each remembered
+place is shown as one random legal spot, fixed for as long as it is remembered. Only the place is false.
 On the step a life ends the arrow is held (the body in the world is already the next one's; nothing learns from it).
 """
 from __future__ import annotations
@@ -55,8 +58,12 @@ class Pointer(MemoryForager, _Saw):          # MemoryForager's super().act is _S
 class ToldPlace(_Wrapper):
     FORWARD_SET = ("_pending_obs", "_truncated", "_died")
 
-    def __init__(self, env, seed: int, scramble: bool = False):
+    def __init__(self, env, seed: int, scramble: bool = False, recall_only: bool = False, false_places: bool = False):
         super().__init__(env)
+        if false_places and (scramble or not recall_only):
+            raise ValueError("false_places is recall_only's twin, on the true table")
+        self.recall_only = recall_only
+        self.fake = np.random.RandomState(seed * 7919 + 41) if false_places else None
         from gymnasium import spaces
         n = env.observation_space.shape[0] + N_EXTRA
         self.observation_space = spaces.Box(-np.inf, np.inf, (n,), np.float32)
@@ -81,10 +88,15 @@ class ToldPlace(_Wrapper):
         w = self.env.w
         xy, how = self.m.where(o)
         self.told["looks"] += 1
-        if how is None:
+        if how is None or (how == "sight" and self.recall_only):
             self.last = np.zeros(N_EXTRA, np.float32)
             return self.last
         self.told[how] += 1
+        if self.fake is not None:
+            if "shown" not in self.m.goal:                    # a new place in his table: one lie, kept
+                legal = w.legal_spawns()
+                self.m.goal["shown"] = tuple(float(v) for v in legal[self.fake.randint(len(legal))])
+            xy = self.m.goal["shown"]
         if how == "recall":
             self.told["recall_true"] += any(math.dist(xy, w.data.xpos[w.model.body(n).id][:2]) < MERGE
                                             for n in self.env.floor_foods)

@@ -1,0 +1,62 @@
+# Pre-registration — L7 again with a clean control: does he use a remembered PLACE he is told? (follows `l7_learnable.md`)
+
+**STATUS: DRAFT 2026-12-25 (JACK).** Built and tested; no cell has run. Ruling 269 keeps every learner after L7 with a sitting, so only a sitting freezes this.
+
+Plan: part His brain, stage 2, step 4 (one learner must show the task learnable before any memory race). Serves M3.
+
+## Why
+L7 could not say "told pays": its scrambled arrow helped too (1.29 ×, line 1.2). Its own records now show how unlike the two arrows were (arrow lit, of 300,000 decisions):
+
+| | at food in sight | at a remembered place |
+|---|---|---|
+| BT, true | 4,100–13,500 | 64,700–73,000 |
+| BTx, scrambled | **22,200–146,500** | 53,100–88,900 |
+
+The scrambled memory cannot tell which visible food is already eaten, so its arrow stood lit at food in sight up to half the time. The two arms differed in three things: the
+place, when the arrow was lit, and whether it knew what was eaten. Taking the arrow off visible food (my own advice in INBOX) mends only one of them.
+
+## Prior
+- Published (PUBLISHED_PRIORS §37): navigators told place and heading reach the goal 95 % of the time, untold ones 10 % (another task, ≤ 60M steps).
+- Ours (L7, all meals per 1k decisions, 150k–300k): true arrow 3.05, scrambled 1.77, none 1.38, blind 0.28; five seeds each.
+
+## Arms (`pilot_b2.PILOT_L7R_ARMS`, `told_place.ToldPlace`); room, body, eye, needs and learner are L7's, byte for byte
+| arm | what he gets |
+|---|---|
+| **B** `L7-B` | his senses (the flown arm, fresh seeds) |
+| **R** `L7-R` | + L7's four numbers, lit ONLY when no food worth walking to is in sight: the true remembered place |
+| **Rx** `L7-Rx` | the same table, lit at the same moments, each remembered place shown as one random legal spot, fixed while it is remembered |
+
+R and Rx differ in the place alone; on one shared walk they are lit at the same looks (tested). Both still tell him "something is ripe and out of sight". No blind arm: L7 has read that he eats here by his eye.
+Once they learn, the two lives walk differently, so their arrows are no longer lit equally often; the counts are printed.
+
+## Seeds, size, venue
+Seeds **5221–5230** (no learner has lived them; grep 12-25), 300,000 decisions, 3 × 10 = 30 cells, a seed's three in one Kaggle CPU kernel (variant `l7r`, 10 units).
+Price from round 4's cells (50 × 500k in 121.5 kernel-h): **≈ 45 kernel-h**; no timing kernel has been flown.
+
+## Rule (read once, `experiments/l7r_read.py`; number as L7: all meals per 1k decisions lived in 150k–300k, every life prorated)
+- **places pay** ⇔ the ten differences R − Rx, summed, beat 95 % of all 1,024 sign flips, AND R's sum ≥ 1.3 × Rx's.
+- **helps him** ⇔ R − B passes the same sign-flip test. Without it R could win only because a false arrow hurts.
+- **TOLD PAYS** ⇔ both.
+- A cell is refused if its arrow is not its arm's: ≥ 90 % of R's places hold food, ≤ 20 % of Rx's, and none lit at food in sight.
+
+**What it can show** (1,500 draws from L7's own means and spreads):
+
+| if the truth is | passes |
+|---|---|
+| R like L7's BT, Rx like BTx, B like B | 92 % |
+| half that gain over B, Rx like B | 62 % |
+| no gain at all | 1–2 % |
+
+L7's kind of line (1.5 × on 4 of 5 seeds) would pass the first row 21 % of the time, on ten seeds (7 of 10) also 21 %. That is why the rule is new. The spreads come from five seeds an arm, so these odds are rough.
+The rule speaks of his average: it can pass with some seeds losing, so the count of seeds is printed beside.
+
+## Branches
+- **TOLD PAYS** → a memory learner has something to win here; the sitting picks which (B-mem missed its water maze), page first.
+- **Places pay, does not help him** / **an arrow helps, a true one no more** / **nothing** → no memory learner in this room at this length; INBOX.
+- A cell errors → ruling 197's one relaunch.
+
+## What it would not show
+That he can remember a place, or know where he is. The arrow is the simulator's answer, never a part of him. V7 also stays NOT PASSED (its headroom clause).
+
+## RESULT
+(not flown)

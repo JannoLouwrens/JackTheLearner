@@ -112,7 +112,8 @@ E4_ONLY = ("E4-D", "E4-D-N", "E4-G", "E4-G-N", "E4-A", "E4-A-N")
 E4R_ARMS = ("E4-D", "E4-D-N", "E2CM-Z", "E2CM-H")      # J61's repeat (prereg/e4_d_repeat.md): arms already carried, no new one
 # J68 L7 (prereg/l7_learnable.md): B+K1 in J67's room, plain / told / wrongly told / blind. The room keeps the gate's dark
 # spells, but no DarkScorer or shadow body is flown (no `memfloor` in the record): nothing here reads the dark.
-L7_ONLY = ("L7-B", "L7-BT", "L7-BTx", "L7-Z")
+L7_ONLY = ("L7-B", "L7-BT", "L7-BTx", "L7-Z", "L7-R", "L7-Rx")
+L7R_ARMS = ("L7-B", "L7-R", "L7-Rx")
 # J66 LF.04b (prereg/lf04b_living_teaches_b.md): r3's cell and its twins on lf04b.LivingSAC, which marks the nets at every
 # reset and deals S's outcomes. A carry loaded as plain SAC would lose both, so the load takes the class (tests/test_lf04b.py).
 LF4_ONLY = ("LF4-L", "LF4-A", "LF4-B", "LF4-N", "LF4-S")
