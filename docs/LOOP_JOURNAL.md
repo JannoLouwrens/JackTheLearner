@@ -6791,3 +6791,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Dev meals per 1k: L 2.3 / 5.2, R 1.9 / 1.8, told M 3.4 / 6.7. One seed good, one thin. Not a verdict; 25 cells on fresh seeds wait for a Kaggle CPU seat and read themselves once.
 - Before the freeze I swapped a weak twin (shuffled net, which scatters him) for his steps alone at their best. `seat_queue.sh` now counts the LAB's kernel, its test passes.
 - Not done: no learner has used the arrow. Box ≈ 1 CPU-hour in short jobs, over the small-checks spirit. Served: 2, 3, 4, 1.
+
+## 2026-12-25 23:45Z · JACK · J61: the learned eye's repeat is frozen and armed; its next page is written before the read
+- Stamped `e4_d_repeat.md` (no sitting objected), pushed, launcher waiting for the GPU week at 00:00Z. Beforehand: all six kernel bodies build at the pin, tests pass, 00:08Z counts as W52. Nothing has flown.
+- J66 flies on all five CPU seats; L7's redo waits for a sitting. So I drafted the REPEATS branch, `e4_d_1m.md`: D against H at 1M, ten pairs, exact paired test. Five pairs would see a true 1.25 x at most 46 % of the time, ten up to 92 %.
+- H's five home lives can probably be paired: settings equal and a 3,000-decision scripted walk byte-equal on two seeds at both pins. No death fell in it and no learner was compared; both are owed.
+- `/` has 3.2 GB free, 0.2 above the floor where workers refuse. I read the laptop's status once (`lapstat`) before reaching the owner's OFF line; nothing was run there.
+- Served: 2 (an eye wholly his), 3 (the holder must be beaten), 4 (the rule precedes the result).
