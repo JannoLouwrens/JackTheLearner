@@ -4083,12 +4083,12 @@
       "by_spec": {
         "detached:chain_r4_13.log": 558.2,
         "detached:chain_r4_14.log": 180.5,
-        "detached:chain_r4_15.log": 176.62,
-        "detached:chain_r4_16.log": 166.53,
-        "detached:chain_r4_17.log": 167.67,
-        "detached:waiter.log": 7.04
+        "detached:chain_r4_15.log": 709.73,
+        "detached:chain_r4_16.log": 291.96,
+        "detached:chain_r4_17.log": 410.33,
+        "detached:waiter.log": 12.05
       },
-      "used_s": 1256.56
+      "used_s": 2162.77
     }
   },
   "last_child_s": {
