@@ -2194,6 +2194,12 @@
       "ok": true,
       "week": "2026-W51"
     },
+    "jannolouwrens/jack-ladder-1798234109": {
+      "backend": "kaggle",
+      "hours": 0.0046,
+      "ok": true,
+      "week": "2026-W51"
+    },
     "jannolouwrens/jack-tpu-1795187561": {
       "backend": "kaggle-tpu",
       "hours": 0.0,
@@ -3261,6 +3267,13 @@
       "hours": 0.1,
       "spec": "T0.11",
       "week": "2026-W51"
+    },
+    {
+      "at": "2026-12-25T21:28:27",
+      "head": "8f0814d2",
+      "hours": 0.1,
+      "spec": "T0.11",
+      "week": "2026-W51"
     }
   ],
   "weeks": {
@@ -3347,7 +3360,8 @@
       "kaggle_failed": 0.0478
     },
     "2026-W51": {
-      "kaggle": 29.1991,
+      "colab_failed": 0.0,
+      "kaggle": 29.2037,
       "kaggle_failed": 0.0
     }
   }

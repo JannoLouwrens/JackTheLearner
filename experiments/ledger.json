@@ -107579,19 +107579,20 @@
     },
     "T0.11": {
       "amended": [],
-      "attempt": 3,
-      "commit": "656979ae",
-      "compute_s": 18.9,
+      "attempt": 4,
+      "commit": "8f0814d2",
+      "compute_s": 16.74,
       "control_metrics": {
-        "message": "all backends failed: colab: not tried \u2014 ruling 222 (allow_colab not granted); kaggle: forced failure",
+        "message": "all backends failed: colab: mock colab: no such accelerator; kaggle: forced failure",
         "ok": false,
         "pre_fix_no_failover_tried": [
-          "kaggle"
+          "kaggle",
+          "colab"
         ]
       },
       "dirty_files": null,
-      "duration_s": 48.23,
-      "gpu_job_id": "jannolouwrens/jack-ladder-1798233873",
+      "duration_s": 49.74,
+      "gpu_job_id": "jannolouwrens/jack-ladder-1798234109",
       "hardware": "aarch64/Linux/torch2.8.0+cpu/cpu",
       "history": [
         {
@@ -107651,17 +107652,58 @@
           ],
           "spec_sha": "ad93180b10469ebc",
           "status": "PASS"
+        },
+        {
+          "amended": [],
+          "attempt": 3,
+          "commit": "656979ae",
+          "compute_s": 18.9,
+          "control_metrics": {
+            "message": "all backends failed: colab: not tried \u2014 ruling 222 (allow_colab not granted); kaggle: forced failure",
+            "ok": false,
+            "pre_fix_no_failover_tried": [
+              "kaggle"
+            ]
+          },
+          "dirty_files": null,
+          "duration_s": 48.23,
+          "gpu_job_id": "jannolouwrens/jack-ladder-1798233873",
+          "hardware": "aarch64/Linux/torch2.8.0+cpu/cpu",
+          "impl_sha": "93a47e3dbc63e834",
+          "message": "pre-registered threshold not met",
+          "metrics": {
+            "artifact_returned": true,
+            "device": "Tesla T4",
+            "fell_back": true,
+            "landed_on": "kaggle",
+            "matmul_finite": true,
+            "message": " | attempts: ['colab: not tried \u2014 ruling 222 (allow_colab not granted)']",
+            "no_failover_tried": [
+              "kaggle"
+            ],
+            "ok": true,
+            "torch": "2.11.0+cu130"
+          },
+          "peak_rss_inherited": false,
+          "peak_rss_mb": 234.9,
+          "preserved_impl": null,
+          "ran_at": "2026-12-25T21:25:20",
+          "seeds": [
+            0
+          ],
+          "spec_sha": "00bc3fda880a7c1c",
+          "status": "FAIL"
         }
       ],
-      "impl_sha": "93a47e3dbc63e834",
-      "message": "pre-registered threshold not met",
+      "impl_sha": "e1f744fa976685a9",
+      "message": "",
       "metrics": {
         "artifact_returned": true,
         "device": "Tesla T4",
         "fell_back": true,
         "landed_on": "kaggle",
         "matmul_finite": true,
-        "message": " | attempts: ['colab: not tried \u2014 ruling 222 (allow_colab not granted)']",
+        "message": " | attempts: ['colab: mock colab: no such accelerator']",
         "no_failover_tried": [
           "kaggle"
         ],
@@ -107669,15 +107711,38 @@
         "torch": "2.11.0+cu130"
       },
       "peak_rss_inherited": false,
-      "peak_rss_mb": 234.9,
+      "peak_rss_mb": 235.0,
       "preserved_impl": null,
-      "ran_at": "2026-12-25T21:25:20",
+      "ran_at": "2026-12-25T21:29:17",
       "seeds": [
         0
       ],
       "spec_id": "T0.11",
       "spec_sha": "00bc3fda880a7c1c",
-      "status": "FAIL"
+      "status": "PASS",
+      "supersedes_fail": {
+        "commit": "656979ae",
+        "dirty": false,
+        "impl_changed": true,
+        "impl_sha": "93a47e3dbc63e834",
+        "metrics": {
+          "artifact_returned": true,
+          "device": "Tesla T4",
+          "fell_back": true,
+          "landed_on": "kaggle",
+          "matmul_finite": true,
+          "message": " | attempts: ['colab: not tried \u2014 ruling 222 (allow_colab not granted)']",
+          "no_failover_tried": [
+            "kaggle"
+          ],
+          "ok": true,
+          "torch": "2.11.0+cu130"
+        },
+        "ran_at": "2026-12-25T21:25:20",
+        "spec_changed": false,
+        "spec_sha": "00bc3fda880a7c1c",
+        "status": "FAIL"
+      }
     },
     "T0.12": {
       "amended": [],
