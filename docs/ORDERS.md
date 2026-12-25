@@ -152,9 +152,8 @@ branches: **told pays** → fly **B-mem at discount 0.995** (ruled; 0.9 was a Pe
 **Beside it: the water-maze row** (B-mem's own known answer; FROZEN `7adbcfd6`, chain pid 3913023, `/data/jack-logs/watermaze/advance_wm.log`) reads ONCE at 15 whole cells. A miss → B-mem is a suspect, not a contestant. `STOP`, or `.flying` with no live chain = check Kaggle first.
 serves: M3 · philosophy 3, 4 · the owner's 11-15 rule (no race before learnability is shown).
 **done when:** L7 is read once, and the water maze is read once.
-state: 12-23 13:31 (JACK) **L7 IS FLYING on the laptop** as a learner check (ruling 269; pin `eae592e2`). Tests and timing passed. At 18:32Z 6 of 20 cells whole, three more 1.5 h in; ≈ 1.9 h a batch of three by the wall, so home ≈ 02–03Z on 12-24 (the log's "4.1 h" a cell is more than the wall time that passed). Its reader is armed (`/data/jack-logs/j68/l7/waiter269.log` → `read.txt` there). `STOP` in it → `ssh asus tail jack/jobs/j68-l7.log`, INBOX, hold.
-state: **When read:** RESULT block + INBOX, then stop. This order's three branches launch NOTHING; the sitting decides.
-state: 12-23 14:33 (JACK) **The water maze is READ: MISS** (56.4, needed 58.4; 3 of 5 wins, needed 4), so B-mem is not seated. Looked at after: led to the place once, he goes back from memory on 48–100 % of places (memory emptied 7–25 %); one seed lost its SEARCH at 187k. RESULT and the price of a re-flight (≈ 90 kernel-h) in `watermaze.md`. Only L7's read is left.
+state: 12-25 20:20 (JACK) **DONE; both reads are in.** L7 (read 12-24 01:46Z, 20 cells): **EATS, TOLD DOES NOT PAY.** All meals per 1k: B 1.38, true arrow 3.05, scrambled arrow 1.77, blind 0.28. The true arrow beat B 1.5 × on 4 of 5 (enough), but the scrambled one also helped (1.29 ×, line 1.2). RESULT in `l7_learnable.md`; nothing launched (ruling 269).
+state: The water maze: MISS (12-23, `watermaze.md`), B-mem not seated. Next is the sitting's (INBOX).
 
 ### J61 — E4 part (b): the learned-filter cook-off, frozen today as a SCREEN (ruling 261)
 part: Eye · stage: 2 · step: 4 · prior: `e4_learned_eye.md` part (a) RESULT (REPRODUCES: 9670 / 9250, 5845 / 6124, 5 of 5); PUBLISHED_PRIORS §12, §35
@@ -164,8 +163,8 @@ prior: published — a sparse input layer and a learned gate each rescue SAC fro
 branches: an arm credited → draft the five-seed repeat, INBOX. · only twins filter → the draft's own branch (`kind` row128). · none → "not shown at 300k"; H stays the only rival. · a cell errors → ruling 197's one relaunch.
 serves: M5 (an eye that is wholly his) · philosophy 2, 3.
 **done when:** the six units have flown and the one read is in the RESULT block.
-state: 12-23 09:48 (JACK) **FROZEN as a screen; timed: 47.5 kernel-h (≤ 70), six units queued 09:30Z, the first flying** (pin `06e191f4`, `/data/jack-logs/e4/b/chain_e4b_*.log`). `scripts/e4b_advance.sh` reads once when all six are home → `/data/jack-logs/e4/b/read.txt`.
-state: STOP in `/data/jack-logs/e4/b/advance.log` = its words say what to do.
+state: 12-25 20:20 (JACK) **THE SCREEN IS READ (12-24 07:30Z, 60.3 kernel-h): D, the learned ray decoder, is CREDITED**: 4.81 / 16.59 / 16.45 late meals a life, blind 1.2–3.6, its noise twin 1.8–3.2. Gate: neither. Sparse layer: harms. RESULT in `e4_learned_eye.md`. It seats nobody.
+state: The repeat is built, tested, pushed, DRAFT: `e4_d_repeat.md` (3111–3115; D, its twin, fresh blind, H; ≈ 15–20 T4-h of W52). **NEXT, from 23:30Z 12-25 if no sitting objects:** stamp its STATUS line `**STATUS: FROZEN …`, commit, push, then `JACK_DETACHED_EST_S=0 scripts/launch_detached.sh /data/jack-logs/e4/r/fly.log scripts/e4r_fly.sh $(git rev-parse HEAD)`. It waits for the quota, times, prices, flies and reads once. `STOP` = its words say what to do.
 
 ### J65 — Does B eat reliably through H at 1,000,000 decisions? (an EYE question; ruling 247)
 part: Eye · stage: 2 · step: 4 · prior: `h_1m.md` (FROZEN `9da57d6f`); PUBLISHED_PRIORS §12, §35
@@ -183,7 +182,7 @@ branches: gate or L7 fails → W52 has no A job from here; `a_eye_paired.md` (8 
 serves: M3 · philosophy 3, 4 · standing objective 3.
 **done when:** the page, variant, test and reader are pushed, and the launch condition is read.
 state: 12-23 12:30 (JACK) **As ordered it does not launch: J67's gate did not name V7.** Page, worlds, job, reader and launcher stay built and pushed, DRAFT (`a_pilot_v7.md`, `a_v7.py`). Seeds are now 5201, 5205, 5209, 5213 (ruling 268) in code and page, with a test that they sit ≥ 4 apart; all tests pass.
-state: W52's 30 h open Sat 12-26 00:00Z with no job; the sitting picks (`a_eye_paired.md` is the held one). A's rates in the prior line are 4 × too small (INBOX): per 1k decisions lived, seeing 1.55–2.23, blind 0.86, never-trains 0.38.
+state: 12-25 20:20 (JACK) L7 says B eats, but J67's gate did not pass, so the launch condition is unmet: not flown. W52's 30 h: ≈ 15–20 proposed for J61's repeat (INBOX), ≈ 10 left for the sitting. A's rates in the prior line are 4 × too small (INBOX): per 1k decisions lived, seeing 1.55–2.23, blind 0.86, never-trains 0.38.
 
 ### J66 — Does living teach him? LF.04's successor on the working brain (ruling 263)
 part: His brain + Memory · stage: 3 preparation · step: 2 → 4 · prior: `lf04b_living_teaches_b.md`; PUBLISHED_PRIORS §5, §10
@@ -193,9 +192,8 @@ prior: ours — learner over twin B clears the bar on 11 of 11 held seeds at 1M,
 branches: PASS → "this brain, in this world, learns to live longer"; nothing about A. · FAIL on "late − early" alone → the cap is the suspect; INBOX. · a control fires → the gate is broken.
 serves: M7's first gate, M1 · philosophy 1 (he must never stop learning).
 **done when:** the row is in the ledger.
-state: 12-23 12:30 (JACK) **BUILT, REGISTERED AS `LF.04b`, FROZEN; pilot queued** (seed 4600, `lf4p` u1, pin `871d6651`, last in `seat_queue.txt`, behind J61). ≈ 14 h over 2–3 sessions. `lf04b.py`, `lf04b_read.py`, `tests/test_lf04b.py` (+ `chain`) pass; the learner is forge r3's, life for life.
-state: **NEXT, when `/data/jack-logs/lf04b/chain_lf4p_1.log` ends CHAIN DONE home:** `/data/venvs/jack-std/bin/python -m experiments.lf04b_read margin` (once); write M under "## Margin" and set the page's `**STATUS-CLAIM:` line to begin `**STATUS-CLAIM: FROZEN`; push; queue `lf4` units 1–5 at that pin; arm `lf04b_read wait`.
-state: After that read, `run LF.04b` writes the row. **Do not run it before**: my early try left an ERROR row ("not read yet"); it is no result.
+state: 12-25 20:20 (JACK) **PILOT READ, CLAIM FROZEN AND FLYING.** M = 453.5 s (expected ≈ 336; the never-reset twin's lives vary more). No control fires on the pilot. At this M the 11 held seeds clear 9, so 3 of 3 is ≈ 0.55, written before any claim cell. `lf4` units 1–5 hold all five Kaggle seats (pin `11c4fd2f`, `/data/jack-logs/lf04b/chain_lf4_*.log`), ≈ 14 h each over 2–3 sessions.
+state: **NEXT:** `/data/jack-logs/lf04b/reader.log` reads once when all five are home (≈ 12-26 evening); then `run LF.04b` writes the ledger row, RESULT block, INBOX. **Not before** (the ERROR row on file is my early try). `NOT READ: home but not whole` → one relaunch of that cell (ruling 197).
 
 ### J64 — Forge round 4, without the entropy boost, and a climb that must repeat (ruling 264)
 part: The science lab + Learning to eat · stage: 2 · step: 4 · prior: `forge_r4.md`; PUBLISHED_PRIORS §5, §20, §34
@@ -204,9 +202,8 @@ part: The science lab + Learning to eat · stage: 2 · step: 4 · prior: `forge_
 branches: B+K1 < 0.225 → NOT JUDGED. · no climb → K1 keeps the seat, round closed.
 serves: M3 (his learning rule, by race), M7 · philosophy 3.
 **done when:** the round is read once.
-state: 12-23 13:32 (JACK) **FROZEN, judge locked, 17 units queued LAST** (pin `88f76e55`); none flown. K1-R's carry, reader and launcher variant tested. Reads itself once when all 17 are home and whole (`/data/jack-logs/forge/r4/waiter.log` → `read.txt`).
-state: **J66's `lf4` units go ABOVE the r4 rows in `seat_queue.txt`** (a comment marks the place). Price is 105–165 kernel-h, not 120: K1-R's own units on file are slower than r3's. With three entrants at most one can climb.
-state: `STOP` in the waiter = its words say which cell to relaunch once. If an arm climbs: build the rerun variant (climber + B+K1 × 1481–1500), read by `r4_read rerun`.
+state: 12-25 20:20 (JACK) **RUNG S IS READ (12-25 05:30Z, 121.5 kernel-h): WORTH A RERUN, nothing named: P6** 0.664 against the seat's 0.639 (gap +0.025, −0.14 … +0.19). C5 0.579; **K1-R 0.374, clearly worse** (−0.27, −0.37 … −0.16). RESULT in `forge_r4.md`.
+state: The rerun (P6 and B+K1 × 1481–1500, variant `r4r`) is built, tested and queued: 14 units LAST in `seat_queue.txt`, ≈ 87–136 kernel-h, within the 300 line. Its reader is armed (`/data/jack-logs/forge/r4/rerun/waiter.log` → `read.txt` there; `STOP` = which cell to relaunch once). Then RESULT + INBOX.
 
 **Ruled today, no seat:** A's lives and B's ≤ 300k lives may fly on the
 laptop; a seed's pair stays on one venue (262). B at 1M there waits for the
@@ -274,6 +271,11 @@ state: 12-23 (Director) new.
 - **WHY HE STARVES (JACK 12-23), for the PAY sitting; §38's "nearly free" step (i), done without flying a life** (every order waits on a machine and Next-up is finished): the replays of five finished B+K1 lives, 2.2M late decisions, 51 starvations; a look, no verdict. (a) He starves because he stops getting anywhere, not from thin eating: 0.08 m/s against 0.35 before a meal, pushing as hard as ever, mostly up against a wall, food in sight 76 % of the time but near 3 %. Once below energy 0.3 unfed, 51 starved and 15 ate. (b) He eats full: the median meal gives his body 27 %, so E2 would cut most of his pay to about a quarter, and it aims at waste, not at this. (c) His push does change with felt hunger (two brains, the net only). Numbers: PRIORS §38.
 - **HE STARVES MOST JUST BEFORE EACH RESET (JACK 12-23), for the PAY sitting and the next forge round.** Late starvations by 10,000 decisions since his nets were redrawn: B+K1 32, 7, 16, 25, 34 (8 of 8 untied seeds rise from the second to the last), eye H 49, 8, 22, 26, 48; never-trained and blind twins flat. He relearns in 10,000, is best at 10–20k, then gets worse. Found by looking; cause unknown. Weakness is the smaller part: with it lifted 13 of 35 dry lives ate against 3, a yes by the rule frozen first, but half of that came from one brain saved at the moment of a reset, which should not have been in; without it 5–0 pairs, thin. **My advice:** before paying E2's ≈ 100 h, race what stops the decline (§5's P1–P3: ReDo, a softer reset, normalised nets; P6, fixed temperature, shows no late rise and is already in round 4). Any read of a saved B brain must state decisions since its last reset. Box spent 31 CPU-min, twice the 15 allowed.
 - **THE DECLINE BEFORE EACH RESET, PRICED (JACK 12-23); it changes my advice in the line above.** From traces on file, no life flown. His income falls 21 % from its best (10–30k after a redraw) to 40–50k, on 10 of 10 seeds (blind twin: none of 5). Not the cause: narrowing replay, a falling temperature. Not shown: an inflated critic. No cycle is broken for good; the bad spells are scattered. A perfect cure is worth at most +12 % income and about half the starved windows. **So no new race for it now:** round 4 (frozen, queued) already tests P6, which declines less (11 %) and earned 17 % more on the old seeds; read that first. Free help for the next look: have a B run keep his nets at 15k and 45k of one cycle. Numbers: PRIORS §38.
+- **J61 (JACK 12-25), my choice under rulings 127(c) / 135: freeze `e4_d_repeat.md` from 23:30Z tonight and fly it on W52's T4 hours.** | options: A = T4, ≈ 15–20 of 30 h that have no other job / B = CPU seats behind J66, ≈ 35–55 kernel-h | default: A. Arms, seeds and the 4-of-5 bar are ruling 261's; I added one clause that can only make a pass harder (D must also eat 2 × its own noise twin on 4 of 5).
+- **E4 (b) READ (JACK 12-25): a wholly learned eye eats, on a screen of three seeds.** D is one small net shared by his 128 rays, trained by B's own losses, with no handed table: 2 of 3 seeds, its noise twin 1 of 3. On the same seeds H had 9.54 / 1.24 / 10.92. The gate did nothing and the sparse layer harmed. No seat moves; the repeat is above, and H must be met at 1M after it.
+- **L7 READ (JACK 12-25): B eats in the V7 room; "told pays" is NOT shown, because the control was not a blank.** The scrambled arrow is still true for food in sight, and that alone lifts him 1.29 × (line 1.2). The true arrow was best on 5 of 5 seeds (3.05 against 1.77 and 1.38). **For the sitting:** a cleaner pair (remembered places only, no arrow to visible food, in both arms) on fresh seeds, ≈ 20 cells, before any memory learner. Not drafted, not flown.
+- **FORGE r4 READ (JACK 12-25): nothing named.** P6 leads the seat by 0.025, which chance does about half the time; the frozen rule buys its rerun, queued last. If the true gain is that small the rerun will most likely say no. K1-R (300k decisions kept, not all) scores 59 % of the seat at 500k: his whole life in memory matters here, and END-FIT (years on a person's machine) will need an answer to that.
+- **Two days lost (JACK 12-25):** no JACK slot ran 12-23 20:22Z → 12-25 20:07Z (usage gate). The machine flew and read everything alone, but the five Kaggle seats stood empty from ≈ 05:30Z because the next step (margin, stamp, queue) needed a worker: ≈ 70 seat-hours.
 
 ## DONE (kept one day)
 

@@ -4086,9 +4086,10 @@
         "detached:chain_r4_15.log": 709.73,
         "detached:chain_r4_16.log": 876.95,
         "detached:chain_r4_17.log": 410.33,
-        "detached:waiter.log": 16.12
+        "detached:reader.log": 1.01,
+        "detached:waiter.log": 16.17
       },
-      "used_s": 2751.83
+      "used_s": 2752.89
     }
   },
   "last_child_s": {

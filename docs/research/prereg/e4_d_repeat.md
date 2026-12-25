@@ -1,7 +1,7 @@
 # Pre-registration — does the learned ray decoder feed him again? E4-D on five fresh seeds (ORDERS J61, ruling 261)
 
 **STATUS: DRAFT 2026-12-25 (JACK).** Built and tested; no cell of seeds 3111–3115 has run. Under rulings 127(c) and 135 a worker may stamp it FROZEN
-three hours after its INBOX line (from 23:20Z on 12-25), unless a sitting says otherwise.
+three hours after its INBOX line (from 23:30Z on 12-25), unless a sitting says otherwise.
 
 Plan: part Eye, stage 2, step 4. Serves M5 (an eye that is wholly his).
 

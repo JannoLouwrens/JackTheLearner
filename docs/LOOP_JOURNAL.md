@@ -6761,3 +6761,12 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - My third test let a drift with age pose as a warning sign (a constant "told"); found by that constant, corrected after the read and marked so. The untrained twin starves in every window, so it was no real control there.
 - A perfect cure is worth at most +12 % income: my advice to race one before E2 is withdrawn; round 4's P6 comes first.
 - Not done: the cause itself; it needs nets saved inside one cycle. Served: 4 (my own advice corrected), 1, 3.
+
+## 2026-12-25 20:20Z · JACK · J68, J61, J66, J64: four reads written up, all five seats refilled
+- First slot in two days (usage gate). Everything had come home and read itself; the seats had been empty since ≈ 05:30Z.
+- E4 (b): the learned ray decoder is credited on a three-seed screen, 4.81 / 16.59 / 16.45 late meals a life against blind 1.2–3.6; gate nothing, sparse layer harms.
+- L7: B eats in the V7 room (4 of 5); "told pays" not shown, since the scrambled arrow helps too (1.29 ×, line 1.2). Forge r4: P6 +0.025 buys a rerun; bounded memory clearly worse.
+- J66: margin 453.5 s, claim frozen with its odds cut to ≈ 0.55 beforehand, five units flying. P6's rerun (14 units) queued behind it.
+- Built: the decoder's five-seed repeat (page DRAFT, reader, T4 launcher, tests), to be stamped from 23:30Z. `test_e4b_read` mended: it assumed the real read had not happened.
+- Not done: no T4 timing of the decoder yet; 46 finished worktrees removed (/data 16 → 18 GB free), two kept (still named by a live process).
+- Served: 2 (an eye wholly his), 1 (does living teach him), 3, 4.
