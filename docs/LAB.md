@@ -94,25 +94,20 @@ Folded 2026-11-12 23:40 (was 20 KB): full text of every entry is in git
   12-21 **Garcia eye** (Taste; `lab_garcia_eye.py`; at malaise onset, bitter meals of the last 500 decisions grudge
   their look, on mouth_taxis H) **DEAD 1/3**: toxic meals H 31/13/22 → G 2/4/8, placebo sickness 31/13/34,
   integrity deaths 19 → 1; bar under TOLD's accidental floor, and the grudge starved him. Taste did not potentiate (GN = G).
-- 12-22 · **Mouthing — a look is worth what chasing it has PAID; an untried look is worth a try** (Curiosity / the want
-  under the fast path; `lab_mouthing.py`; full bet, prior, rule at `fbd41bcf`). mouth_taxis's reflex on V(look) = (meals
-  + .2) / (decisions chasing it + 10), carried across death. **ALIVE** on 7391–7395: 5th meal median 1,413 vs H 3,187
-  (4/5 earlier); late meals 212 vs H 199, told 237, random-credit MX 97, no-credit N 105; deaths 0 vs 6. The EARLY gain is
-  not learning (N's 5th meal: median 1,040): trying everything buys the start, the payoff the second half. Found: he
-  feeds on THREE ground foods (ball `obj2` too); every earlier TOLD ceiling was told two. Philosophy 1, 3, 4.
-- 12-22 · **Two-sided ledger — a look's worth is what it paid minus what it cost him** (Taste, VACANT / the want under
-  the fast path; `lab_two_sided.py`). **Bet:** mouthing's V, with felt integrity loss charged in the same currency (.08 of
-  a need = one meal), shared among the bitter meals of the last 500 decisions; V ≤ 0 is not chased. No grudge, onset
-  or threshold. New reason over the dead Garcia eye: untried looks leave him something to chase; bar set above TOLD's
-  accidental poison. **Kill:** the same losses moved in time (BP) protect him as well, or he starves. **Prior:** one
-  need-based reward learns food from poison when harm is IMMEDIATE (arXiv 1606.05767; Yoshida, JAGI 2017; summaries only); a
-  sea slug weighs hunger, taste and pain in one sum (Gillette 2000, PNAS 97:3585); a 30 s delay in an agent: none
-  found (PRIORS §32). **Rule (frozen before judge seeds 7401–7408; dev 7301–7303):** excess = toxic meals − TOLD's, summed;
-  ALIVE iff B ≤ .2 × M's AND B < half of M on ≥ 6/8; BP ≥ .5 × M's; B's safe meals ≥ .8 × TOLD's. VOID if M's
-  excess < 5 a seed. G, BN read only. **Dev:** toxic M 28/14/22, B 5/4/3, BP 36/3/14 (7302: the placebo hit the poison
-  look by luck, so it is gated by sum), TOLD 3/–/4; safe M 50/62/46, B 64/49/54, TOLD 66/–/46.
-  **READ (48 cells, laptop): ALIVE.** Excess poison over 8 seeds: M 150 → **B 21** (.14; 7/8 seeds), BP 124 (.83, fails
-  as required). Safe meals B 532 vs TOLD 620 (.86), M 457, G 379. Deaths M 55, **B 4**, BP 46, G 21. **What it does not
-  say:** TASTE earned nothing: BN, no taste, did as well (excess 11, safe 501, 1 death), the second time (G = GN), so
-  this seats no sense of taste; it needs foods that look alike. 7403 stayed poor (16 poisoned meals; TOLD 9). One bite
-  is the lesson only when his eye names the right look. A count and a reflex, not a learned network. Philosophy 1, 3, 4.
+- Folded 12-25 (long forms in git at `80da5f80`): 12-22 **mouthing** (want under the fast path; `lab_mouthing.py`; a look is worth
+  what chasing it has PAID) **ALIVE**: 5th meal median 1,413 decisions vs H 3,187 (4/5), late meals 212 vs random-credit 97; the early gain is
+  trying everything, not learning; he feeds on THREE ground foods. 12-22 **two-sided ledger** (Taste, VACANT; `lab_two_sided.py`; paid minus felt loss)
+  **ALIVE**: excess poison 150 → 21 (placebo in time 124), safe meals .86 of told, deaths 55 → 4; TASTE earned nothing (no-taste arm did as well): needs
+  foods that look alike. Its page waits on his pay (INBOX 12-23).
+
+- 12-23/25 · **Finding himself by looking** (Episodic retrieval / Body schema, for V7's memory race; `lab_lookback.py`, page `prereg/lab_lookback.md`).
+  **Bet:** his own short walks can teach a small net "where does that look I kept lie from me", and with it he finds his way back to food, told no place, no
+  heading, no room shape. **May beat the holder:** J67's `Ml` was handed the square room; summed steps lose him in a minute. **Kill:** L < 1.5 × R, or the false-place
+  twin, or his steps alone, does nearly as well. **Prior:** ViNG (arXiv 2012.09812), home vectors from noisy odometry (arXiv 2405.03827): real robots, summaries
+  only; no published learner does this from scratch on 16 bins (PRIORS §37). Cost here: 162k decisions of wandering, 10 CPU-min of training. **Found, on walks on file:**
+  way back right to 45°, by age 1–100 / –300 / –700 / –1500 decisions: .89 / .84 / .80 / .71 vs steps alone .68 / .52 / .30 / .14 (one held-out walk). The turn between two
+  looks was never labelled, yet it comes out within 22.5° on .70 of pairs 2–3.5 m apart (hand ring match .44). **Dead builds, same two dev seeds:** steer by the net at each look (2.9 / 3.5
+  but the way right only .22–.35 of the time: false attractors), a cloud per place (2.4 / –), snap to a known spot (1.4 / 2.1). **Dev of the frozen build** (10k decisions, meals per 1k): L 2.3 / 5.2,
+  R 1.9 / 1.8, false places – / 2.5, told M 3.4 / 6.7: one good seed, one thin, best of four builds, so expect less. **ALIVE at pilot, unjudged:** 25 cells on seeds 7521–7525
+  fly on Kaggle CPU at the first free seat and read themselves once → `/data/jack-logs/lab_lookback/judge/read.txt`. By hand still: the cloud, the turn between two running looks, the table. Next if ALIVE:
+  its arrow in place of BT's told arrow in L7's redo. Philosophy 1, 2 (no borrowed part, no true label), 3, 4.

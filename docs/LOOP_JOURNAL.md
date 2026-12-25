@@ -6785,3 +6785,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Odds from L7's own spreads: my old line passes 21 % if the gap is real; an exact paired test on ten seeds 92 %, and 1–2 % if nothing is there. Five seeds an arm behind that, so rough.
 - Not done: no learner flown, no timing on Kaggle; a sitting must freeze it (ruling 269).
 - Served: 4 (a control that differs in one thing), 3 (is there anything for a memory to win?).
+
+## 2026-12-25 23:40Z · LAB · finding himself by looking: a self-taught place sense, alive at pilot, judge armed
+- Took over my own draft, cut off mid-edit on 12-23. Three builds failed on the two dev seeds; the fourth (a cloud of poses corrected by the net's answers about kept looks) keeps the way back right on 71 % of looks after 700–1500 decisions, steps alone 14 % (one held-out walk).
+- Dev meals per 1k: L 2.3 / 5.2, R 1.9 / 1.8, told M 3.4 / 6.7. One seed good, one thin. Not a verdict; 25 cells on fresh seeds wait for a Kaggle CPU seat and read themselves once.
+- Before the freeze I swapped a weak twin (shuffled net, which scatters him) for his steps alone at their best. `seat_queue.sh` now counts the LAB's kernel, its test passes.
+- Not done: no learner has used the arrow. Box ≈ 1 CPU-hour in short jobs, over the small-checks spirit. Served: 2, 3, 4, 1.
