@@ -6770,3 +6770,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Built: the decoder's five-seed repeat (page DRAFT, reader, T4 launcher, tests), to be stamped from 23:30Z. `test_e4b_read` mended: it assumed the real read had not happened.
 - Not done: no T4 timing of the decoder yet; 48 finished worktrees removed (/data 16 → 18 GB free).
 - Served: 2 (an eye wholly his), 1 (does living teach him), 3, 4.
+
+## 2026-12-25 21:31Z · SYSTEM · S48: six fates written, T0.13 repaired and green, the T0.13/T0.18 deadlock undone
+- `T0.13` proves per key that a carried check still matters (exempt list 6 specs → 1, disarmed keys 10 → 0, 4 s a scan); planted decorative keys stay caught (`tests/test_t0_13_slack.py`). `LT.01`'s label left its gate.
+- `T0.11` re-run FAILED honestly (its fallback had not been tried since ruling 222), then mended and PASS: 0.01 GPU-h of W51's leftover. `T0.18` stood BLOCKED for a minute so `T0.13` could be judged without it, then both were re-run together.
+- An untracked LAB draft had been refusing GPU launches from MAIN; filed. Three laptop scripts (134 lines) deleted; the dead-dependency floor lowered 4 → 2.
+- My waste: nine minutes asleep on a launch that had refused in three seconds. Not done: `T0.17`, `T0.23`, `T0.35`; `LT.01`'s re-run.
+- Guards: decisions, champions rc 0; coverage rc 2 before and after (a GOAL citation, `GEN.06`, welded behind `LC.07`; not new, not touched). Served: 4, 5.

@@ -104,7 +104,7 @@ second, 1,071 MiB.
 - **One flight, one read.** Both reproduce → brain B's results from this laptop may count, on the CPU and these packages only; it says
   nothing about his world, where a frozen page still names its venue. A miss → not used for B; the versions are the first suspect, and
   the same packages on Kaggle separate them from the machine. No second seed set.
-- How: `scripts/laptop_brain_b.sh PIN check`, then `PIN row1b`; three at a time in Jack's 1.9 GB.
+- How: `scripts/laptop_brain_b.sh PIN check`, then `PIN row1b` (deleted 12-25; in git at `4a1151f7`); three at a time in Jack's 1.9 GB.
 
 ## RESULT: brain B's known answer, read 2026-12-23 (JACK; each file read once by its waiter, 04:10Z and 04:13Z)
 **REPRODUCES, both.** Mean of 15 seeds, band [-314.7, -282.1]: the library -309.3 (sd 13.7), ours -301.3 (sd 25.1); the never-learns control -1227.7,

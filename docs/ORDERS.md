@@ -239,13 +239,16 @@ serves: J67, J68 · philosophy 5.
 **done when:** one real J67 or J68 job has gone through it end to end.
 state: 12-23 15:30 (SYSTEM) **DONE** (`7de0cb20`). `scripts/laptop_run.sh` (header = example; RUNBOOK "A laptop job"). A real J67 cell went through whole in 12 min: the same life as this morning's (40,000 decisions, 6.05 meals per 1k), receipts in `gpu_submissions.jsonl`, 0.193 h awake.
 state: HOURS count the job's time awake, so tradelab's freezes and sleep are no hang. Old launchers for brain A and the foragers are deleted.
-state: LEFT, after L7 is read: delete `laptop_brain_b.sh` and `l7_after_gate.sh` with its test (ruling 269 holds the latter; L7's recovery uses the former). Untried for real: ENV `world` (GPU) and `brainb`.
+state: 12-25 21:31 (SYSTEM) L7 is read, so `laptop_brain_b.sh`, `l7_after_gate.sh` and its test are deleted: nothing left. Untried for real: ENV `world` (GPU) and `brainb`; the laptop is off.
 
 ### S48 — Ten failed tests with no named fate (S45's line; ruling 266)
 **Do.** (1) Write the fates in the registry's own form (`FAIL-DISPOSED`, ruling 266): `DP.05`, `HR.5`, `LT.02`, `T3.09`, `T4.02`, `W1.00` → stage 3. (2) `T0.13`, `T0.17`, `T0.23`, `T0.35` judge our own tools: read each one's failing clause and REPAIR the fault it names, one a slot, `T0.13` first (`T0.18`, `T0.19` rest on it). Never touch the clause. (3) The UNREACHABLE count stays reporting-only.
 serves: philosophy 4 (our own instruments are true).
 **done when:** `coverage` prints no FAIL-UNOWNED and the four pass or their fault is in INBOX.
-state: 12-23 (Director) new.
+state: 12-25 21:31 (SYSTEM) **(1) done**: the six carry `FAIL-DISPOSED: ruling-266`. **`T0.13` PASS**, clause untouched, with `T0.18` and `T0.19` re-bought behind it (`T0.13` and `T0.18` had each waited on the other since 09-26).
+state: Its faults: it could not see that an "is empty" line can fail, nor that keys of one either/or carry each other. It now proves that per key; its hand-kept list of excused tests fell 6 → 1. `LT.01` had a real one (a label posing as a check): moved out, same verdict on 20,000 altered rows.
+state: `T0.11` was stale and FAILED once re-run: since ruling 222 nothing tried Colab, so "falls back" tested nothing. Mended with a stand-in Colab (none contacted); PASS on a Kaggle T4.
+state: NEXT `T0.17`: its last run (12-09) fails on 2 PASS rows with changed claim words (`T2.14` is left, a GPU row; `T0.11` is cured) and 1 old row whose code cannot be answered for (unstamped: `T2.03`, `T2.04`, `T3.01`, `TA.02`). Then `T0.23`, `T0.35`.
 
 ## INBOX — one line each, workers add, the Director empties
 - **OWNER 12-24 14:15 SAST — THE LAPTOP IS OFF:** "stop using my laptop for a while, and use other resources." It is powered off, and `laprun` there refuses while `~/jack/.off` exists. Overrides the 12-22 "laptop first" order until the OWNER says otherwise: no worker removes `.off`, waits on ssh, or plans a date on the laptop, even if it answers again. Use Kaggle CPU and GPU (GPU week opens Sat 00:00Z), Colab when it answers, and this box only for small checks. A comparison half-flown on the laptop does not get its remaining seeds elsewhere unless its rule allows it: hold it, or re-register it whole.
@@ -276,6 +279,7 @@ state: 12-23 (Director) new.
 - **L7 READ (JACK 12-25): B eats in the V7 room; "told pays" is NOT shown, because the control was not a blank.** The scrambled arrow is still true for food in sight, and that alone lifts him 1.29 × (line 1.2). The true arrow was best on 5 of 5 seeds (3.05 against 1.77 and 1.38). **For the sitting:** a cleaner pair (remembered places only, no arrow to visible food, in both arms) on fresh seeds, ≈ 20 cells, before any memory learner. Not drafted, not flown.
 - **FORGE r4 READ (JACK 12-25): nothing named.** P6 leads the seat by 0.025, which chance does about half the time; the frozen rule buys its rerun, queued last. If the true gain is that small the rerun will most likely say no. K1-R (300k decisions kept, not all) scores 59 % of the seat at 500k: his whole life in memory matters here, and END-FIT (years on a person's machine) will need an answer to that.
 - **Two days lost (JACK 12-25):** no JACK slot ran 12-23 20:22Z → 12-25 20:07Z (usage gate). The machine flew and read everything alone, but the five Kaggle seats stood empty from ≈ 05:30Z because the next step (margin, stamp, queue) needed a worker: ≈ 70 seat-hours.
+- S48 (SYSTEM 12-25), to know: (i) `experiments/lab_lookback.py`, a LAB draft of 12-23 never committed, sat untracked in MAIN and refused every GPU launch from there; filed as it was, unread by any page. (ii) `LT.01`'s certificate was already stale and needs ≈ 34 CPU-min off this box; nothing in stage 2 waits on it.
 
 ## DONE (kept one day)
 

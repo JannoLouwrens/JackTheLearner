@@ -1290,7 +1290,7 @@ def _owned_by_dued_row(sid: str, queue_doc: str) -> Optional[str]:
 #   2026-11-13  3 -> 6, banked at the live value by Director ruling 4 (11-13,
 #               after LC.02's quiet-box verdict); still red on any 7th pair.
 #   2026-11-17  6 -> 4, the floor follows the number down (ORDERS S9).
-PASS_ON_DEAD_DEPENDENCY_BASELINE = 4
+PASS_ON_DEAD_DEPENDENCY_BASELINE = 2
 
 #: Verdicts that are RECORDED and are not PASS. `None` (no ledger row) is
 #: deliberately absent — see the note above.
