@@ -97,6 +97,7 @@ def _units(d, pin=lambda u: "p", cut=None):
 
 
 def test_load_and_read_once():
+    real = X.READS.read_bytes() if X.READS.exists() else None
     with tempfile.TemporaryDirectory() as t:
         d = Path(t) / "chains"
         d.mkdir()
@@ -120,7 +121,7 @@ def test_load_and_read_once():
         (d / "gone").rename(d / "e4b_s4.json")
         assert all(a["credited"] for a in X.read(d, pre, reads)["arms"].values())
         refused(lambda: X.read(d, pre, reads), "already read once")
-    assert not X.READS.exists()
+    assert (X.READS.read_bytes() if X.READS.exists() else None) == real, "the test touched the real read"
 
 
 if __name__ == "__main__":

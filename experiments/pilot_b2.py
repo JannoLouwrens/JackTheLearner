@@ -732,6 +732,8 @@ PILOT_E4_ARMS = {"E4-D": {**PILOT_E2B_ARMS["E2B-NB"], "critic": "ray_dec"},
                  "E4-A": {**PILOT_E2B_ARMS["E2B-NB"], "critic": "sparse"},
                  "E4-A-N": {**PILOT_E2B_ARMS["E2B-N"], "critic": "sparse"}}
 
+E4R_SEEDS = (3111, 3112, 3113, 3114, 3115)             # the repeat of E4-D (ruling 261)
+
 # J63 (prereg/stage2_race_h.md, DRAFT; ruling 242 open line (i)): the race on eye H. S2H-B =
 # S2-B with ONLY the eye keys set to E2CM-H's (eye row128, paint namebits, mouth_eye H); the dark
 # eye (eye_blackout, built for row128 at 40ad8774) is KEPT, so the diff from S2-B is the eye alone.
@@ -867,6 +869,7 @@ def r3_cells() -> list:
 R4_T = 500_000
 R4_RESETS = tuple(range(50_000, R4_T, 50_000))          # 50k..450k = 9 (K1)
 R4_SEEDS = tuple(range(1471, 1481))
+R4_RERUN_SEEDS = tuple(range(1481, 1501))              # the spec's "rerun" seeds
 R4_TWIN_SEEDS = R4_SEEDS   # forge.climb() reads a twin complete only on every rung seed
 _R4_BASE = dict(PILOT_B20_ARMS["B20-bins16"], param_resets=list(R4_RESETS))
 PILOT_R4_ARMS = {

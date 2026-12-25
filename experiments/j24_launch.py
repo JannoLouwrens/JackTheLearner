@@ -242,6 +242,19 @@ VARIANTS = {
     "r4": {"prereg": "experiments/forge/rounds/r4/spec.json", "arms": jc.R4_ONLY,
            "out": Path("/data/jack-logs/forge/r4/chains"), "tag": "r4",
            "timing": Path("/data/jack-logs/forge/r4/timing_kernel.json")},
+    # J64's rerun (spec "rerun"): rung S's one climber, P6, and B+K1 on 1481-1500 at 500k, 40 cells three a unit -> 14 units.
+    "r4r": {"prereg": "experiments/forge/rounds/r4/spec.json", "arms": ("R4-BK1", "R4-P6"),
+            "out": Path("/data/jack-logs/forge/r4/rerun/chains"), "tag": "r4r",
+            "timing": Path("/data/jack-logs/forge/r4/timing_kernel.json")},
+    # J61's repeat of E4-D (prereg/e4_d_repeat.md): D, its noise twin, a fresh blind row and eye H on 3111-3115, 300k, a seed's four
+    # cells in one kernel on one Kaggle T4 (e2b's shape) -> 5 units, one serial chain. Timing on seed 977, its own file.
+    "e4r": {"prereg": "docs/research/prereg/e4_d_repeat.md", "arms": jc.E4R_ARMS,
+            "out": Path("/data/jack-logs/e4/r/chains"), "tag": "e4r",
+            "timing": Path("/data/jack-logs/e4/r/timing_kernel.json"),
+            "timing_cells": tuple((a, 977) for a in jc.E4R_ARMS),
+            "gpu_timing_cells": tuple((a, 977) for a in jc.E4R_ARMS),
+            "gpu_timing": Path("/data/jack-logs/e4/r/timing_kernel_gpu.json"),
+            "venue": "kaggle-gpu", "est_hours": 3.9, "max_segments": 2},
 }
 
 
@@ -257,6 +270,19 @@ def r4_pack() -> dict:
     from experiments.pilot_b2 import r4_cells
     flat = r4_cells()
     return {i // 3 + 1: flat[i:i + 3] for i in range(0, len(flat), 3)}
+
+
+def r4r_pack() -> dict:
+    """{unit: [(arm, seed), ...]} — the spec's rerun seeds, seed-major, three a unit -> 14 units (13 x 3 + 1)."""
+    from experiments.pilot_b2 import R4_RERUN_SEEDS
+    flat = [(a, s) for s in R4_RERUN_SEEDS for a in ("R4-BK1", "R4-P6")]
+    return {i // 3 + 1: flat[i:i + 3] for i in range(0, len(flat), 3)}
+
+
+def e4r_pack() -> dict:
+    """{unit: [(arm, seed), ...]} — seed 3111+i's four cells, a unit -> 5 units."""
+    from experiments.pilot_b2 import E4R_SEEDS
+    return {i + 1: [(a, s) for a in jc.E4R_ARMS] for i, s in enumerate(E4R_SEEDS)}
 
 
 def r3_pack() -> dict:
@@ -397,7 +423,7 @@ def s2m_pack() -> dict:
 
 # Tags whose cells use stage2_read's contract (jc.s2_cell): stage 2's arms and
 # J49's E2 (same late-meals reader, seed + blind twin). Everything else: er_cell.
-S2_TAGS = ("s2", "s2m", "e2", "e2b", "e2c", "e3", "s2h", "h1m", "e4b", "lf4", "lf4p")   # s2h (J63): S2's 500k; e2b/e2c/e3: s2 contract, late >= 150k (jc.E2B_LATE_FROM)
+S2_TAGS = ("s2", "s2m", "e2", "e2b", "e2c", "e3", "s2h", "h1m", "e4b", "e4r", "lf4", "lf4p")   # s2h (J63): S2's 500k; e2b/e2c/e3: s2 contract, late >= 150k (jc.E2B_LATE_FROM)
 # e3 added 12-16 (J57, before its freeze): E3 records carry `lives`, not `race`, so under
 # er_cell `_whole` read EVERY E3 cell not whole and a chain would carry a finished unit.
 PACK = None          # {unit: cells} for a packed variant; None = one seed's ARMS a kernel
@@ -498,6 +524,13 @@ def set_variant(name: str) -> None:
     elif name == "r4":
         from experiments.pilot_b2 import R4_T
         PACK, RUN_T = r4_pack(), R4_T
+        SEEDS = tuple(sorted(PACK))
+    elif name == "r4r":
+        from experiments.pilot_b2 import R4_T
+        PACK, RUN_T = r4r_pack(), R4_T
+        SEEDS = tuple(sorted(PACK))
+    elif name == "e4r":
+        PACK, RUN_T = e4r_pack(), E2B_T
         SEEDS = tuple(sorted(PACK))
     elif name == "r3s":
         from experiments.pilot_b2 import R3S_T

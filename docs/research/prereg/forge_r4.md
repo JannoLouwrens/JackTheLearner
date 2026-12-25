@@ -97,3 +97,18 @@ split over the arms tested (three beside the round, the climbers in a rerun). "R
 **The forge proposes the last row:** a climb buys only the rerun; "better than the seat" needs the rerun's test. It is never dearer than 20 seeds
 for every arm and finds slightly more. It needs 20 more fresh seeds named and the budget line raised from 170 to ≈ 300 before the freeze. No rule of
 this size sees a gain of 0.06.
+
+## RESULT, rung S (read ONCE by its waiter, 2026-12-25 05:30Z; 50 whole cells, 121.5 kernel-h): WORTH A RERUN, nothing named: P6
+
+| arm | late sustained rate, mean of 10 | gap to B+K1, 95 % |
+|---|---|---|
+| P6, fixed temperature | 0.664 | +0.025 (−0.144 … +0.194) |
+| B+K1, the seat | 0.639 (ruler 0.225: judged) | |
+| C5, plain variation | 0.579 | −0.060 (−0.242 … +0.123) |
+| K1-R, bounded memory | 0.374 | **−0.265 (−0.373 … −0.157)** |
+| never-trains twin | 0.010 | −0.628 |
+
+- P6 leads by a hair. When all arms are equal `climb()` names some no-better arm about half the time, so this is no evidence that P6 is better. It buys the rerun, as frozen.
+- If the true gain is the 0.025 seen here, the rerun names it about one time in seven at best (20 seeds an arm, sd ≥ 0.14, normal arithmetic). Expect "not shown".
+- **K1-R loses clearly**: with only 300k decisions kept his score is 59 % of what it is with his whole life kept. Beside the rule, but the interval is far from 0.
+- The rerun: P6 and B+K1 on 1481–1500, 14 units, variant `r4r`, `scripts/r4_wait.sh rerun`. Only its test may name P6.

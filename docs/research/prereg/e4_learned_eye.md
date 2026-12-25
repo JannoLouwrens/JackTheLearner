@@ -126,6 +126,25 @@ All three clauses hold: sparse beats dense on 5 of 5 pairs (needed 4), both mean
 published one does on the published task. Seed 3103 won by only × 1.20, the others by × 1.71–1.80; nothing is made of it. This says
 nothing yet about Jack's world: a cheetah's 17 useful inputs carry signal at every step, his rays mostly do not. Each pair ran whole on one venue.
 
+## Part (b) — RESULT: D IS CREDITED (read ONCE by its waiter, 2026-12-24 07:30Z, pin `06e191f4`, 18 whole cells, 60.3 kernel-h). A screen; it seats nobody.
+
+Late meals a life (late lives in brackets):
+
+| arm | s3101 | s3102 | s3103 | its noise twin | verdict |
+|---|---|---|---|---|---|
+| blind, two rows on file | 2.91–3.63 | 1.21–1.77 | 1.65–2.47 | | |
+| **D**, shared ray decoder | 4.81 (31) | **16.59** (22) | **16.45** (20) | 2.44 / 3.20 / 1.84 | **EATS 2 of 3, twin 1 of 3: CREDITED** |
+| G, learned gate | 0.79 | 0.65 | 1.43 | 2.03 / 1.79 / 1.36 | neither (harms 1) |
+| A, sparse layer | 0.56 | 0.50 | 0.96 | 1.12 / 1.24 / 1.74 | HARMS 2 of 3 |
+| H, on file (e2c) | 9.54 | 1.24 | 10.92 | HY harms | |
+
+**What it says.** One small net shared by all his rays, learned from scratch by B's own losses, turns the raw named rays that harmed him into food: on two seeds
+8 and 10 of his 20-odd late lives reached the 30-minute cap. It hands him no table of kinds. On this screen's own numbers it is the first wholly learned eye that eats.
+**Beside.** All three twins "filter" (≥ 0.8 × blind on ≥ 2 of 3), so all three nets cope with noise; only D also uses the picture. G and A eat LESS than their own noise
+twins on 3 of 3 (A) and 2 of 3 (G): the names themselves mislead a net that must learn each ray apart. That is an after-the-fact reading, not a test.
+**What it does not say.** Three seeds; s3101 misses (1.33 × the harder blind row). Not "better than H": H's rows flew ten days earlier on other machines. A loses with
+resets every 50k, as worded at the freeze. Next: `e4_d_repeat.md`, five fresh seeds.
+
 ## Part (b) — step 4, the cook-off (drafted, NOT to be bought before (a) reproduces)
 
 Base: B exactly as e2b's `E2B-NB` (`paint="namebits"`, `eye="row128"`, `eye_frame="body"`, 1152

@@ -109,6 +109,7 @@ E3_ONLY = ("E3-A", "E3-X")
 # loaded as plain SAC would stop handing the critic's gate to the actor (tests/test_e4b_chain.py).
 # So does A: on plain SAC its pruned weights would grow back.
 E4_ONLY = ("E4-D", "E4-D-N", "E4-G", "E4-G-N", "E4-A", "E4-A-N")
+E4R_ARMS = ("E4-D", "E4-D-N", "E2CM-Z", "E2CM-H")      # J61's repeat (prereg/e4_d_repeat.md): arms already carried, no new one
 # J68 L7 (prereg/l7_learnable.md): B+K1 in J67's room, plain / told / wrongly told / blind. The room keeps the gate's dark
 # spells, but no DarkScorer or shadow body is flown (no `memfloor` in the record): nothing here reads the dark.
 L7_ONLY = ("L7-B", "L7-BT", "L7-BTx", "L7-Z")

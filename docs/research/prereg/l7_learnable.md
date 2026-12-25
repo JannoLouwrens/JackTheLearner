@@ -67,4 +67,20 @@ That he can learn to remember; that he can know where he is; anything about brai
 
 ## RESULT
 
-(not read)
+**Read ONCE 2026-12-24 01:46Z, 20 whole cells. By the page's lines: EATS, TOLD DOES NOT PAY.** The "told pays" line needed two things and got one.
+
+| all meals per 1k decisions, 150k–300k | 5201 | 5202 | 5203 | 5204 | 5205 | mean |
+|---|---|---|---|---|---|---|
+| B | 2.61 | 1.11 | 1.04 | 0.45 | 1.69 | 1.38 |
+| **BT**, true arrow | 2.83 | 3.24 | 2.40 | 3.44 | 3.33 | **3.05** |
+| BTx, scrambled remembered places | 2.11 | 2.57 | 1.34 | 0.29 | 2.55 | 1.77 |
+| Z, blind | 0.34 | 0.13 | 0.24 | 0.41 | 0.27 | 0.28 |
+
+- **B eats** by his eye in this room: ≥ 2 × blind on 4 of 5 (needed 4).
+- BT ≥ 1.5 × B on 4 of 5 (needed 4), but BTx sums to **1.29 × B** (needed < 1.2). So by the rule it is not shown that the PLACES are what pays.
+- The page named this case before any cell: BTx's arrow is true for food in sight, so a plain arrow to visible food may help B by itself. It was on for 22k–146k of
+  300k decisions in BTx, 4k–13k in BT.
+- Beside, deciding nothing: BT beats BTx on 5 of 5 seeds, 1.7 × in the mean, ≥ 1.5 × on only 2 of 5; the steadiest arm (2.4–3.4 where B ranges 0.4–2.6).
+
+**What it does not say.** Not "he cannot use a place": the true arrow gave the most food on every seed, and the control was not a blank. The control was at fault as much as the
+claim, and a cleaner one (the sight part of the arrow removed from both arms) would need fresh seeds and a sitting's word. No line is moved. Ruling 269: this read launches nothing.
