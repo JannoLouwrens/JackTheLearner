@@ -5429,7 +5429,7 @@ def _dependency_order(ids) -> list:
 def _run_isolated(spec_id: str, ledger: Ledger):
     """Execute one spec in a child process so its memory is reclaimed on exit."""
     import subprocess as sp
-    from .protocol import Result, Status
+    from .protocol import declared_instrument_docs, spec_sha_of
 
     code = (
         "import sys; sys.path.insert(0, %r);"
@@ -5438,11 +5438,8 @@ def _run_isolated(spec_id: str, ledger: Ledger):
         "m = _module_for(%r);"
         "m.run(Ledger())" % (str(Path(__file__).parent.parent), spec_id)
     )
-    # Timeout derived from the spec's declared budget. A flat 3600s cap silently
-    # killed T2.01 (budget gpu<2h) at 60 minutes while its Kaggle kernel ran to
-    # COMPLETION at 66.7 — the runner recorded an ERROR for a job that had
-    # produced a real result, and the artifact was only recovered by hand. A
-    # harness that discards finished science is worse than a slow one.
+    # Timeout from the spec's declared budget: a flat 3600s cap once killed T2.01
+    # at 60 minutes while its Kaggle kernel finished at 66.7.
     from .registry import BY_ID as _BY_ID
     # The table and the seeds-x2 arithmetic live in rtf.py so that the process
     # that KILLS an overlong run (here) and the gate that REFUSES one before it
@@ -5509,30 +5506,35 @@ def _run_isolated(spec_id: str, ledger: Ledger):
             print(f"!! CPU BUDGET CHARGE FAILED for {spec_id}: {e} — wall "
                   f"clock spent but unbilled", file=sys.stderr, flush=True)
     # The ran_at of any PRE-EXISTING entry, so a crashed child cannot pass the
-    # old result off as its own. T2.01 v3's child died (SIGPIPE from a killed
-    # session pipe) after v2 had recorded a FAIL: the old check — "is there an
-    # entry at all?" — found v2's entry and reported it as the rerun's outcome.
-    # A rerun that changes nothing must be an ERROR, not an echo.
+    # old result off as its own (T2.01 v3 reported v2's FAIL).
     _prev = ledger.results.get(spec_id)
     _prev_ran_at = getattr(_prev, "ran_at", None)
+    _path = module_path_for(spec_id)
+    _sha = impl_sha_of(_path) if _path else None    # the bytes the child gets
+
+    def _no_verdict(message: str) -> Result:
+        # Dated and hashed like any row (T0.17): a bare one reads as "about
+        # unknown code", so the sweep re-ran it at every tick.
+        res = Result(spec_id=spec_id, status=Status.ERROR, message=message,
+                     duration_s=round(time.monotonic() - _t0, 2),
+                     impl_sha=_sha, spec_sha=spec_sha_of(_spec) if _spec else None,
+                     ran_at=time.strftime("%Y-%m-%dT%H:%M:%S"),
+                     **Result.env_stamp(
+                         declared_docs=declared_instrument_docs(spec_id)))
+        ledger.record(res)
+        return res
+
     _t0 = time.monotonic()
     try:
         proc = sp.run([sys.executable, "-c", code], capture_output=True, text=True,
                       cwd=str(Path(__file__).parent.parent), timeout=_timeout)
     except sp.TimeoutExpired:
-        # An uncaught timeout used to crash the whole runner invocation and
-        # leave the spec's STALE entry standing. A timeout is a result.
-        # The killed child still occupied the box for the full window; a
-        # timeout that goes unbilled would make waste invisible (T0.12's
-        # failed-hours rule, one resource over).
+        # A timeout is recorded, and billed: the child held the box throughout.
         if _is_cpu:
             _bill_cpu(_t0)
-        res = Result(spec_id=spec_id, status=Status.ERROR,
-                     message=f"timed out after {_timeout}s "
-                             f"(budget {_spec.budget.value if _spec else '?'} "
-                             f"x {getattr(_spec, 'seeds', 1)} seeds x2)")
-        ledger.record(res)
-        return res
+        return _no_verdict(f"timed out after {_timeout}s "
+                           f"(budget {_spec.budget.value if _spec else '?'} "
+                           f"x {getattr(_spec, 'seeds', 1)} seeds x2)")
     if _is_cpu:
         _bill_cpu(_t0)
     # The child wrote the ledger itself; re-read to see what it recorded.
@@ -5541,9 +5543,7 @@ def _run_isolated(spec_id: str, ledger: Ledger):
     res = fresh.results.get(spec_id)
     if res is None or getattr(res, "ran_at", None) == _prev_ran_at:
         tail = (proc.stderr or proc.stdout or "")[-300:].strip()
-        res = Result(spec_id=spec_id, status=Status.ERROR,
-                     message=f"child recorded nothing (rc={proc.returncode}): {tail}")
-        ledger.record(res)
+        return _no_verdict(f"child recorded nothing (rc={proc.returncode}): {tail}")
     return res
 
 
