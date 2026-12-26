@@ -6837,3 +6837,11 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Mix alone (100–200k): 1.17 × the seat, p 0.32. Once memories drop (200–500k): 0.73 ×, 10 of 10 seeds, p 0.002. The claim stands, with one hole I saw only after the read: over-drawing of recent life also grows with age. One arm would close it; proposed, not flown.
 - Also: k1b's "HOLDS" was a count of sustained lives; in meals the small memory is behind on 3 of 3. Whole-life memory on a person's disk looks affordable by arithmetic, untimed.
 - Box ≈ 1 CPU-min. Nothing launched. Served: 7 (he must keep learning on people's machines), 4 (a claimed cause given a test it could fail), 1.
+
+## 2026-12-26 03:45Z · JACK · J64: the arm that tells forgetting from the batch mix is built, not flown
+- No read is due: J61 seed 2 and L7's first kernel are on Kaggle's T4, J66's five second segments hold every CPU seat.
+- Built W50: K1-R with one number changed, so nothing is ever dropped. Until decision 200,000 it draws the very same batches as K1-R (shown on the buffer), so those lives check the new pin for free.
+- Odds from round 4's own cells: a pure cause is named 99 % of the time; a cause split evenly is called single six times in ten, written on the page as its weak place.
+- Caught before any flight: the carry code refused this arm, so any unit needing a second kernel would have died. Mended; cut-and-carried equals unbroken on a 576-decision smoke (one life), three planted faults caught.
+- `test_j24_launch`, `test_pilot_r4_arms`, `test_forge_r4_read`, `test_e4r` pass. `test_r4_chain` was run for W50 only, not again for K1-R after I gave it the option.
+- DRAFT; freeze asked in INBOX, default hold. Nothing launched, no learner result. Served: 7 (what he takes to a person's machine), 4.
