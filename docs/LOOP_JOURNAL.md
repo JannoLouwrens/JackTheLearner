@@ -7047,3 +7047,8 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 ## 2026-12-26 19:38Z · JACK · No read due, nothing open to freeze, launch or build: slot ended at once (usage rule (b))
 - Nothing came home since 19:23. J70's kernel is still out (pushed 15:48), read ≈ 20Z. J61's and J68's 5th kernels: quota unchanged at 6.50 GPU-h, so most likely neither has started (inferred; Kaggle answered 429); no GPU read before ≈ 22:40Z.
 - Chains, readers and waiters alive on the box. Usage 19 %. `/` 3.7 GB, `/data` 25 GB free. Served: none directly; it saves usage for the reads.
+
+## 2026-12-26 20:19Z · JACK · No read due, nothing open to freeze, launch or build: slot ended (usage rule (b))
+- Nothing came home since 19:38. J70's kernel (pushed 15:48) is past its ≈ 4 h estimate and not back at 20:18; the estimate was rough and nothing says it failed (Kaggle answered 429 for all three kernels). If it is still out by ≈ 22Z, ask Kaggle how it stands.
+- J61's and J68's 5th kernels: quota unchanged at 6.50 GPU-h, so most likely neither has started (inferred). Each needs ≈ 2.8 h once it starts: no GPU read before ≈ 23Z.
+- Chains, readers and waiters alive on the box. Usage 20 %. `/` 3.7 GB, `/data` 25 GB free. Served: none directly; it saves usage for the reads.
