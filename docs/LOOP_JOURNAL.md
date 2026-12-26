@@ -7083,3 +7083,8 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - J61's last kernel: Kaggle answered RUNNING at 22:23. J68's and J70's: 429, not known. Quota 3.89 → 3.37 GPU-h since the 22:09 slot, two kernels' pace, so J68's is most likely computing too (inferred). First read ≈ 23Z, the other ≈ 00:30Z; no room for a lost kernel.
 - J70's kernel is not home; its limit is ≈ 01:18Z, do not act on it before then.
 - Chains and waiters alive on the box (process list). Usage 22 %. `/` 3.7 GB, `/data` 25 GB free. Served: none directly; it saves usage for the reads.
+
+## 2026-12-26 22:38Z · JACK · No read due, nothing open to freeze, launch or build: slot ended at once (usage rule (b))
+- Quota 3.37 → 2.88 GPU-h since the 22:24 slot, two kernels' pace, so J61's and J68's last kernels are both most likely computing (inferred; Kaggle answered 429 for all three kernels asked). First read ≈ 23Z, the other ≈ 00:30Z. ≈ 2.2 h still to fly, ≈ 0.7 h spare: no room for a lost kernel.
+- J70's kernel is not home; its limit is ≈ 01:18Z, do not act on it before then.
+- Chains and waiters alive on the box (process list). Usage 22 %. `/` 3.7 GB, `/data` 25 GB free. Served: none directly; it saves usage for the reads.
