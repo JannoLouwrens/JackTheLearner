@@ -6926,3 +6926,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Found: `a_v7 may` still waited for J67's old gate, which had said no, so the V7 page could never have launched. It now reads J70's and J68's records.
 - `a_pilot_v7.md` gained ruling 273's starvation line: at a true 3 × in meals with equal starving, a yes falls from 80 to 44 %.
 - Eleven planted faults: ten red at once, one survived a weak plant of mine, mended. No learner result, nothing launched. Box ≈ 6 CPU-min. Served: 3, 4 (the odds and a blind control before the lives), 6 (no free GPU week unspent).
+
+## 2026-12-26 08:35Z · JACK · Next-up 1: which rule of his world would make hunger matter? An exact sum
+- No read is due (J61 ≈ 14Z, J68 ≈ 15Z, J66 tonight: unit 1 of 5 home, not opened); every open order waits on a flight, so I took Next-up 1.
+- `experiments/hungry_world.py`, rule committed before the table: food by luck, dry spells fitted to his 2.27 starvations per 100k, 18 worlds × 3 pays, asked three ways. Today's world, the control, says no, as it must; Yoshida's own numbers give his result (the flat eater dies over-full in ≈ 1,000 steps).
+- Hunger matters only where over-eating kills: flat 77.7 deaths per 100k, taken-up 0.60, need alone 0.67. Dear walking alone is not enough (3.42 against 2.30) and at 3 × nobody lives well. It is bursting that parts them, not starving: no cure for his dry spells.
+- My first steady-flow code said 0 deaths on 0.01 meals per 1k: impossible, all lives marched in step. Mended before the rule was committed; the tests now check food eaten = burned, and plain dice.
+- No learner result, nothing launched, no world file changed. Box ≈ 8 CPU-min. NEXT: a slot with no read due ends at once (ORDERS, usage rule (b)). Served: 1 (real needs), 3 (summed before raced).
