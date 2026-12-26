@@ -2,7 +2,8 @@
 
 Ten D-H pairs by world seed: five fresh (both flown on this page's pin), five whose H and blind Z are home from h_1m.md.
   1. D EATS AT 1M  D > 2 x home Z, late meals a finished life, on >= 4 of the five home seeds. If not, rule 2 is not read.
-  2. D BEATS H / H BEATS D  mean of ln(D rate / H rate): exact sign flips over ten seeds, one-sided p <= 0.05 each way.
+  2. D BEATS H / H BEATS D  mean of ln(D rate / H rate): exact sign flips over ten seeds, one-sided p <= 0.05 each way,
+     AND the winner's late starvations, summed over the ten seeds, <= the other's (ruling 276: more food must not come with more starving).
 Rate = meals per 1k decisions lived in 500k-1M, every life prorated. No meal at all counts as half of one, and is named.
 Reads once; only a FROZEN page.    /data/venvs/jack-std/bin/python -m experiments.e41m_read
 """
@@ -16,6 +17,7 @@ from pathlib import Path
 from experiments import h1m_read, j24_chain as jc
 from experiments.l7 import Refused, frozen, rate
 from experiments.l7r_read import flip_p
+from experiments.stay_alive import starved
 from experiments.pilot_b2 import E41M_FRESH as FRESH, H1M_SEEDS as HOME
 
 PREREG = Path(__file__).resolve().parents[1] / "docs/research/prereg/e4_d_1m.md"
@@ -37,7 +39,8 @@ def _take(files, want: set) -> tuple:
             elif not c["complete"] or c["T"] != T or c["late_from"] != LATE_FROM:
                 bad.append(f"{k} not whole at 1M: {str(r.get('error'))[-120:]}")
             else:
-                out[k] = {"late": c["late_meals_per_life"], "rate": rate(r["lives"], LATE_FROM, T)}
+                out[k] = {"late": c["late_meals_per_life"], "rate": rate(r["lives"], LATE_FROM, T),
+                          "starved": round(starved(r["lives"], LATE_FROM, T) * (T - LATE_FROM) / 1e5)}
     bad += [f"{k} not home" for k in sorted(want - set(out))]
     if len(pins) != 1:
         bad.append(f"{len(pins)} pins")
@@ -63,15 +66,19 @@ def judge(cells: dict) -> dict:
         x[s] = math.log(v["D"] / v["H"])
     late = {(a, s): cells[(a, s)]["late"] for a in "DZ" for s in HOME}
     named += [f"{a} s{s}: no finished late life, seed counted NOT eating" for (a, s), m in late.items() if not math.isfinite(m)]
+    dead = {a: sum(cells[(a, s)]["starved"] for s in SEEDS) for a in "DH"}
     eats = sum(late[("D", s)] > MULT * late[("Z", s)] for s in HOME)         # nan compares False
-    out = {"D_eats_of_5": eats, "named": named, "D_over_H": {s: round(math.exp(x[s]), 3) for s in SEEDS},
+    out = {"D_eats_of_5": eats, "named": named, "late_starvations": dead, "D_over_H": {s: round(math.exp(x[s]), 3) for s in SEEDS},
            "per_1k": {a: {s: round(cells[(a, s)]["rate"], 3) for s in SEEDS} for a in "DH"}}
     if eats < NEED:
         return dict(out, says=f"D IS NOT RELIABLE at 1M ({eats} of 5): D against H is not read")
     d = [x[s] for s in SEEDS]
     p = {"D over H": flip_p(d), "H over D": flip_p([-i for i in d])}
-    says = ("D BEATS H at 1M" if p["D over H"] <= P_MAX else "H BEATS D at 1M" if p["H over D"] <= P_MAX
-            else "NOT TOLD APART at 1M: H stays the holder")
+    says = "NOT TOLD APART at 1M: H stays the holder"
+    for a, b in ("DH", "HD"):
+        if p[f"{a} over {b}"] <= P_MAX:
+            says = (f"{a} BEATS {b} at 1M" if dead[a] <= dead[b] else
+                    f"{a} EATS MORE BUT STARVES MORE at 1M ({dead[a]} against {dead[b]}): neither beats the other, H stays the holder")
     half = {n: sum(x[s] for s in ss) / 5 for n, ss in (("home", HOME), ("fresh", FRESH))}
     if half["home"] * half["fresh"] < 0:
         says += " (THE OLD FIVE AND THE NEW FIVE POINT OPPOSITE WAYS)"

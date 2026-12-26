@@ -26,27 +26,27 @@ def refused(fn, match):
     raise AssertionError(f"not refused: {match}")
 
 
-def rec(arm, s, m):
+def rec(arm, s, m, starve=10):
     """Late = ten finished lives of 50k from 500k on; 99 early meals must never count."""
-    life = lambda n, k: {"decisions": n, "cause": "starved", "floor_meals": k, "apples": 0}
-    return {"pilot_arm": arm, "seed": s, "T": 1_000_000, "decisions": 1_000_000, "rc": 0, "lives": [life(500_000, 99)] + [life(50_000, m)] * 10}
+    life = lambda n, k, c="energy": {"decisions": n, "cause": c, "floor_meals": k, "apples": 0}
+    return {"pilot_arm": arm, "seed": s, "T": 1_000_000, "decisions": 1_000_000, "rc": 0, "lives": [life(500_000, 99)] + [life(50_000, m, "energy" if i < starve else "integrity") for i in range(10)]}
 
 
-def plant(t, m, pin=lambda u: "p", spoil=None):
+def plant(t, m, pin=lambda u: "p", spoil=None, starve=lambda a, s: 10):
     """m(reader arm, seed) -> meals a late life; the page's files through the variant's own pack and names."""
     t = Path(t)
     (t / "chains").mkdir(exist_ok=True), (t / "home").mkdir(exist_ok=True)
     jl.set_variant("e41m")
     try:
         for u in jl.SEEDS:
-            c = {f"{a}_s{s}": rec(a, s, m(jc.S2_READER_ARM[a], s)) for a, s in jl.cells(u)}
+            c = {f"{a}_s{s}": rec(a, s, m(jc.S2_READER_ARM[a], s), starve(jc.S2_READER_ARM[a], s)) for a, s in jl.cells(u)}
             if spoil and spoil[0] == u:
                 next(iter(c.values())).update(spoil[1])
             (t / "chains" / jl.raw_file(u).name).write_text(json.dumps({"pin": pin(u), "cells": c}))
     finally:
         jl.set_variant("j24")
     for u, s in enumerate(X.HOME, 1):
-        c = {f"H1M-{a}_s{s}": rec(f"H1M-{a}", s, m(a, s)) for a in "HZ"}
+        c = {f"H1M-{a}_s{s}": rec(f"H1M-{a}", s, m(a, s), starve(a, s)) for a in "HZ"}
         (t / "home" / f"h1m_s{u}.json").write_text(json.dumps({"pin": "old", "cells": c}))
     return t
 
@@ -98,6 +98,18 @@ def test_each_rule_alone():
     assert r["says"].startswith("NOT TOLD APART"), r["says"]
     r = verdict(meals(d=lambda s: 60 if s in X.HOME else 17, h=20))
     assert "OPPOSITE" in r["says"], r
+
+
+def test_more_food_must_not_come_with_more_starving():
+    few = lambda who, k=1: (lambda a, s: 10 - k * (a == who and s == 3121))      # one starvation fewer on one seed decides
+    lose = meals(d=10, h=20, z=2)
+    r = verdict(meals(), starve=few("H"))
+    assert r["says"].startswith("D EATS MORE BUT STARVES MORE") and r["late_starvations"] == {"D": 100, "H": 99} and r["p"]["D over H"] <= .05
+    assert verdict(meals(), starve=few("D"))["says"] == "D BEATS H at 1M"
+    assert verdict(lose, starve=few("D"))["says"].startswith("H EATS MORE BUT STARVES MORE")
+    assert verdict(lose, starve=few("H"))["says"] == "H BEATS D at 1M"
+    same = meals(d=lambda s: 30 if s % 2 else 11, h=20, z=2)
+    assert verdict(same, starve=few("D", 9))["says"].startswith("NOT TOLD APART")      # it can only take a win away, never give one
 
 
 def test_no_meal_is_named_and_early_meals_do_not_count():

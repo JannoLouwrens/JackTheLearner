@@ -29,8 +29,10 @@ D's noise twin is not flown: whether D's gain needs the rays is settled at 300k 
 ## Rule (read once, when all 15 are whole)
 Number: x = ln(D rate / H rate) on each seed; rate = late meals per 1k decisions, late = from 500,000, every life prorated (LESSONS 7b).
 1. **D eats at 1M** ⇔ D > 2 × home Z in late meals a life (H's own ruler) on ≥ 4 of 3201–3205. If not, stop: D is not reliable at 1M and rule 2 is not read.
-2. **D beats H** ⇔ the one-sided exact sign-flip test on the mean of x over ten seeds gives p ≤ 0.05.
-3. **H beats D** ⇔ the same test the other way.
+2. **D beats H** ⇔ the one-sided exact sign-flip test on the mean of x over ten seeds gives p ≤ 0.05 **AND D's late starvations, summed over
+   the ten seeds, ≤ H's** (added 12-26 by ruling 276, before the repeat was read; it can only take a win away).
+3. **H beats D** ⇔ the same test the other way AND H's late starvations ≤ D's. A meal test passed without its starvation half reads "eats more but
+   starves more": neither beats the other, H stays the holder.
 Neither → "not told apart at 1M", H stays the holder. A run with rate 0 is set to half a meal over its late decisions and named.
 Printed beside, deciding nothing: the old five and the new five apart; if their means of x differ in sign, the read says so in its first line.
 
@@ -42,6 +44,16 @@ Worked out from noise of the size on file (spread of ln rate between H's seeds 0
 | 0.21 (D as steady as H) | 92 % | ~100 % | ~100 % | 4 % |
 | 0.35 | 58 % | 89 % | 98 % | 5 % |
 | 0.50 | 39 % | 63 % | 84 % | 5 % |
+
+**With the starvation half (12-26, ruling 276)** each number above is multiplied by the chance that the winner's sum is not the larger. H's five home
+runs starved 21, 42, 27, 29, 34 times late (blind 34–91). Redrawing seeds from those five, 40,000 times:
+
+| the winner's true starvation rate, against the other's | 1.25 × | the same | 0.9 × | 0.75 × | 0.6 × |
+|---|---|---|---|---|---|
+| the starvation half holds | 2 % | 51 % | 85 % | ~100 % | ~100 % |
+
+So a D that eats 1.4 × and starves as often as H is called a win 45 % of the time (89 × 0.51), one that also starves a quarter less 89 %; no difference
+at all passes ≈ 2–3 % each way. This takes meals and starvation as independent and D's scatter as H's; if eating more goes with starving less, the odds are better.
 
 Five seeds would see 1.25 × at most 46 % of the time, hence ten.
 
