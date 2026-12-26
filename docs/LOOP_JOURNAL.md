@@ -6882,3 +6882,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Not flown: it refuses until the five-seed repeat says REPEATS (≈ 14:00Z). It checks H only; the blind twin rests on the box check. No learner result.
 - Seen: the two T4 chains need ≈ 20.3 of the 21.9 GPU hours left this week; a lost kernel cannot be bought again before 01-02.
 - Box ≈ 5 CPU-min. Served: 4 (old lives reused only if shown to be the same program), 6 (saves ten 1M lives if they are).
+
+## 2026-12-26 06:25Z · JACK · J66 (plumbing, ruling 248): brain B can be stopped at any moment, and his life has no last day
+- No read is due: J61's and J68's second kernels are on the T4, J66's five second segments hold every CPU seat; Next-up is finished. Took `WORKING_BRAIN.md` gap 2.
+- `experiments/any_moment.py`: he lives in rounds of 32 decisions; memory is written once to the end of one file; the save is small; memory room and reset calendar no longer need a run length. `living_brain.save` now syncs to disk before it renames.
+- Real B life, 512 decisions, 9 deaths, 3 resets: three SIGKILLs, one kill half-way through a save, one polite stop, one move: same nets, optimiser, memory rows, diary as the unbroken life. Three planted faults differ, damaged files refused. `test_living_brain` still passes.
+- Cost here: no speed lost (42.3 against 42.2 decisions a second), a save 0.3-0.9 s, 15.7 MB. Not covered: a power cut, another kind of chip living the same life, years of memory in RAM, brain A.
+- No learner result, nothing launched, no flying run uses it. Box about 12 CPU-min. Served: 7 (still learning on people's machines), 1 (he must never stop learning).

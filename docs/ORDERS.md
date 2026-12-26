@@ -197,6 +197,7 @@ serves: M7's first gate, M1 · philosophy 1 (he must never stop learning).
 **done when:** the row is in the ledger.
 state: 12-25 20:20 (JACK) **PILOT READ, CLAIM FROZEN AND FLYING.** M = 453.5 s (expected ≈ 336; the never-reset twin's lives vary more). No control fires on the pilot. At this M the 11 held seeds clear 9, so 3 of 3 is ≈ 0.55, written before any claim cell. `lf4` units 1–5 hold all five Kaggle seats (pin `11c4fd2f`, `/data/jack-logs/lf04b/chain_lf4_*.log`), ≈ 14 h each over 2–3 sessions.
 state: **NEXT:** `/data/jack-logs/lf04b/reader.log` reads once when all five are home (≈ 12-26 evening); then `run LF.04b` writes the ledger row, RESULT block, INBOX. **Not before** (the ERROR row on file is my early try). `NOT READ: home but not whole` → one relaunch of that cell (ruling 197).
+state: 12-26 06:25 (JACK) Beside it, stage-3 plumbing (ruling 248), no claim: **B can now be stopped at any moment and has no last day** (`experiments/any_moment.py`, `WORKING_BRAIN.md` gap 2 closed for B): killed 4 times, moved once, he wakes the same (nets, memory, diary) on a 512-decision life. A year of memory still does not fit in RAM; that store is the next plumbing, after J64's W50 says what must be kept.
 
 ### J64 — Forge round 4, without the entropy boost, and a climb that must repeat (ruling 264)
 part: The science lab + Learning to eat · stage: 2 · step: 4 · prior: `forge_r4.md`; PUBLISHED_PRIORS §5, §20, §34, §39

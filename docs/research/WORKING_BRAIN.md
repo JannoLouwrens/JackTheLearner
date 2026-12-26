@@ -30,8 +30,19 @@ Deaths are written into the diary by the WORLD (`w0.py:535`), so a brain owes it
    own save and load. `tests/test_living_brain.py` on a real B life with resets: killed after its save, resumed in a
    new process, moved to a new path: same actor weights and the same 6 deaths as the unbroken life; B's plain
    resume leaves 8. A has not been put through it.
-2. **Nobody owns the loop but the library.** B can be cut only on a 20,000-decision chunk (≈ 67 minutes of his time).
-   A person's machine can be closed at any moment. Needs a stepping form of B's collect / train round.
+2. **Nobody owns the loop but the library.** B could be cut only on a 20,000-decision chunk (≈ 67 minutes of his time).
+   **CLOSED 12-26 for B:** `experiments/any_moment.py` (opt-in; no run uses it). He lives in rounds of 32 decisions (6.4 s of
+   his time); what he lived is written once, to the end of one file, and a save adds only nets, world and diary; his memory's
+   room doubles when full and the next reset is always on the calendar, so no run length is needed. One folder is the whole
+   creature. `tests/test_any_moment.py`, a real B life of 512 decisions (9 deaths, 3 resets): killed three times without
+   warning and once half-way through a save, stopped politely once, moved once: same nets, optimiser, memory rows and
+   diary as the life never broken. Three planted faults caught. Measured on this box at 2,560 decisions: rounds cost no
+   speed (42.3 a second against 42.2); a save 0.3–0.9 s and 15.7 MB, not growing with the memory; memory 533 bytes a
+   decision on `bins16` (≈ 84 GB for a year without pause, by arithmetic).
+   **Not covered:** (a) a real power cut (files are synced first, not tested); (b) waking on another KIND of chip: he
+   wakes whole, but need not then live the very same life; (c) his whole memory is read back into RAM at waking (≈ 1 GB
+   per million decisions on SB3's own buffer), so a life of years needs a store read from disk; (d) A is untried;
+   (e) the save is a pause of 2–5 of his decisions, harmless in a simulator, not in a body that runs in real time.
 3. **The frozen twin for a brain that resets.** **ANSWERED 12-22 (ruling 253): both twins gate** — A (lr 0, never reset)
    and B (lr 0, the learner's resets). `tests/test_frozen_twins.py`: B is handed the learner's own re-drawn nets.
 4. **The small memory** (K1-R) is 2 of 3, not proven; forge round 4 (J64) carries it as an entrant.

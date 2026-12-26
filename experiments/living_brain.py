@@ -43,8 +43,17 @@ def _files(d: Path) -> dict:
             if p.is_file() and p.name != MANIFEST}
 
 
+def _sync(p: Path) -> None:
+    fd = os.open(p, os.O_RDONLY)
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+
+
 def save(d, save_brain, diary) -> Path:
-    """Whole or not there: written beside `d`, renamed last. The previous save survives a kill."""
+    """Whole or not there: written beside `d`, on the disk before it is renamed, renamed last.
+    The previous save survives a kill (tested); a power cut is what the syncs are for (not tested)."""
     d = Path(d)
     tmp, old = d.with_name(d.name + ".tmp"), d.with_name(d.name + ".old")
     shutil.rmtree(tmp, ignore_errors=True)
@@ -52,10 +61,13 @@ def save(d, save_brain, diary) -> Path:
     save_brain(tmp / BRAIN)
     (tmp / DIARY).write_text("".join(e.to_json() + "\n" for e in diary.events), encoding="utf-8")
     (tmp / MANIFEST).write_text(json.dumps({"rows": len(diary.events), "sha256": _files(tmp)}))
+    for p in (*tmp.rglob("*"), tmp):
+        _sync(p)
     shutil.rmtree(old, ignore_errors=True)
     if d.exists():
         d.rename(old)
     tmp.rename(d)
+    _sync(d.parent)
     shutil.rmtree(old, ignore_errors=True)
     return d
 
