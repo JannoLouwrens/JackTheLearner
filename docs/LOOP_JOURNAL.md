@@ -6904,3 +6904,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Births inside the stairs are measured on a copy of the world: the lives stay V7's own, byte for byte (tested), 4 of 200 births > 2 cm deep in V7, as found before.
 - My first count of taken seats was wrong (the two T4 chains match the same name); fixed and planted. LAB's waiter (`lab_wait.sh`) has the same slip, so it cannot take a CPU seat before the T4 chains end, ≈ 15Z; J66 holds all five until tonight, so nothing is lost.
 - No learner result; box ≈ 8 CPU-min. NEXT: J68 (2), `watermaze2.md`. Served: 1 (a world that can kill him, judged by who lives), 3, 4 (the odds and the control before the seeds).
+
+## 2026-12-26 07:32Z · JACK · J68 (2): the water maze's one re-registration is built and priced; DRAFT, nothing launched
+- No read is due (J61 ≈ 14Z, J68 ≈ 15Z, J66 tonight). `prereg/watermaze2.md`: the race's nets on the authors' replay (whole episodes, batch 10, one update a step), `mem-ep` and `wiped-ep`, seeds 5106–5110, the first row's rule unmoved.
+- Odds: reproduces 30 % if the change is worth nothing, 87 % halfway to the published curve, 100 % as published (72 % if a seed in five loses the search), 0 % without memory. So a pass does not prove the new replay helped; on the page.
+- Cost on the box 632 / 187 ms a step (60 steps each), ≈ 108 kernel-h against the order's guess of 90. The chain's first kernel times both arms and stops the row above 120.
+- The nets are kept every 10,000 steps, so a lost skill can be dated. All water-maze tests pass, old row included; the launcher refuses the draft at the pushed pin.
+- Box ≈ 9 CPU-min. NEXT: J66's hand-over (plumbing), or the reads when due. Served: 3 (published recipe before a seat), 4 (rule and odds before the seeds).

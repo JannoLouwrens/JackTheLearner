@@ -4128,9 +4128,9 @@
         "detached:run.log": 362.26,
         "detached:timing_gpu.log": 29.47,
         "detached:wait.log": 0.93,
-        "detached:waiter.log": 35.41
+        "detached:waiter.log": 35.47
       },
-      "used_s": 5474.77
+      "used_s": 5474.83
     }
   },
   "last_child_s": {

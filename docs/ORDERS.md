@@ -138,6 +138,9 @@ prior: published — told navigators reach 95 %, untold 10 %; a memory learner r
 branches: **of use AND J70 PASSES** → stamp and queue `watermaze2` (≈ 90 kernel-h; stop at 120). · of use, J70 misses → nothing flies; INBOX. · **not of use** → no memory learner in V7 at 300k; INBOX with both reads side by side; the sitting chooses between 1M decisions and leaving memory to stage 3. · LAB's look-back read says ALIVE and a told place is of use → draft (not freeze) `prereg/l7_own_place.md`: B handed the arrow from his own looking, with its false-place twin. **It is an instrument, never a seat: its map and pose cloud are hand-built.**
 serves: M3 · philosophy 3, 4.
 **done when:** both reads are filed, and the water maze is flying or ruled out by a branch.
+state: 12-26 07:32 (JACK) **(2) DONE:** `prereg/watermaze2.md` is a DRAFT, with runner, reader, launcher (`--row 2`), odds, tests. Reproduces 30 % if the new replay is worth nothing, 87 % halfway,
+100 % as published, 0 % without memory. ≈ 108 kernel-h (not 90); its first kernel is the timing cell, over 120 nothing flies. If both conditions hold: stamp, push, the launch line on the page.
+NEXT: (1), the `l7r` read at ≈ 15Z.
 state: 12-26 06:28 (JACK) `l7r` is FLYING (pin `12211a68`): kernel 1 of 5 home whole, not opened; 12.6 T4-h, home ≈ 15Z or later. `stay_alive.md` is FROZEN for it (judged seeds 5223–5230).
 
 ### J66 — Does living teach him? LF.04's successor on the working brain (ruling 263)
