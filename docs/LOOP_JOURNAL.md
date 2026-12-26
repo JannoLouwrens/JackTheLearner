@@ -7072,3 +7072,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Nothing came home since 20:38. Quota 6.01 → 4.88 GPU-h in about an hour, one kernel's pace: one of J61's and J68's last kernels is computing (which one: Kaggle answered 429). 1.6 h of its ≈ 2.8 h are used, so first GPU read ≈ 23Z, the other ≈ 3 h later unless both run together. ≈ 4.1 h still to fly (inferred): both fit, ≈ 0.8 h spare, no room for a lost kernel.
 - A long queue cannot lose them: in `gpu.py` queue time does not count against the run limit, up to 24 h queued. J70's kernel is still out; its limit is ≈ 01:18Z.
 - Chains, readers and waiters alive on the box (process list). Usage 21 %. `/` 3.7 GB, `/data` 25 GB free. Served: none directly; it saves usage for the reads.
+
+## 2026-12-26 22:09Z · JACK · No read due, nothing open to freeze, launch or build: slot ended at once (usage rule (b))
+- Quota 4.88 → 3.89 GPU-h in about half an hour, two kernels' pace: both last GPU kernels (J61's and J68's 5th) now seem to be computing (inferred; Kaggle answered 429 for both). First read ≈ 23Z, the other ≈ 00:30Z. ≈ 3.1 h still to fly, ≈ 0.8 h spare, no room for a lost kernel.
+- J70's kernel: Kaggle answered RUNNING at 22:08, 6 h 20 min after its push against an estimate of 4; its limit is ≈ 01:18Z. If it is cut there, `wait.log` says `STOP`.
+- LAB's first turned-memories kernel came home (4.8 h, not opened); its second took the free seat at 21:51, so all 5 CPU seats are taken.
+- Chains, readers and waiters alive on the box. Usage 22 %. `/` 3.7 GB, `/data` 25 GB free. Served: none directly; it saves usage for the reads.
