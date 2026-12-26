@@ -19,7 +19,8 @@ from experiments.brain_a.a_pilot_rate_probe import probe
 
 ROOT = Path(__file__).resolve().parents[2]
 PREREG = ROOT / "docs/research/prereg/a_pilot_v7.md"
-GATE, L7 = Path("/data/jack-logs/j67/gate/read.json"), Path("/data/jack-logs/j68/l7/read.json")
+# ruling 278: the room judged in lives, then either read that can say a told place is of use
+GATE, L7R, ALIVE = (Path("/data/jack-logs") / p for p in ("j70/read.json", "j68/l7r/read.json", "stay_alive/l7r.json"))
 SRC, OUT = Path(W.OUT), Path("/data/jack-logs/brain_a/a_pilot_v7")
 SEEDS, SEES, BLIND = W.V7_SEEDS, "v7", "v7z"
 TIMES, NEED, MIN_LATE = 2.0, 3, 100_000
@@ -38,6 +39,13 @@ def late_lived(lives: list) -> float:
     return sum(max(0, min(n * (l["start"] + l["decisions"]), hi) - max(n * l["start"], lo)) for l in lives if l.get("train", True)) / n
 
 
+def late_starved(lives: list) -> float:
+    """Starvations per 100k decisions he lived in 150k-300k, booked at the decision the life ended (as stay_alive.starved, over his four worlds)."""
+    n, (lo, hi) = W.NUM_ENVS, W.PILOT_LATE
+    dead = sum(lo < n * (l["start"] + l["decisions"]) <= hi and l["cause"] == "energy" for l in lives if l.get("train", True))
+    return 1e5 * dead / late_lived(lives)
+
+
 def fault(r, pilot: str, seed: int) -> str | None:
     """Why this record is not a readable life of the page (None: it is). A life cut by the clock reads if it lived MIN_LATE late decisions."""
     if not r:
@@ -53,7 +61,7 @@ def fault(r, pilot: str, seed: int) -> str | None:
 
 
 def judge(recs: dict) -> dict:
-    rows, yes = {}, 0
+    rows, yes, starve = {}, 0, {SEES: 0.0, BLIND: 0.0}
     for s in SEEDS:
         why = {p: w for p in (SEES, BLIND) if (w := fault(recs.get((p, s)), p, s))}
         if why:
@@ -62,16 +70,22 @@ def judge(recs: dict) -> dict:
         see, blind = (probe(recs[(p, s)])["late_rate_per_1k"] for p in (SEES, BLIND))
         ok = see > 0 and see >= TIMES * blind
         yes += ok
+        dead = {p: late_starved(recs[(p, s)]["lives"]) for p in (SEES, BLIND)}
+        starve = {p: starve[p] + dead[p] for p in dead}
         rows[s] = {"seeing": round(see, 4), "blind": round(blind, 4), "eats by eye": ok,
+                   "starved per 100k": {p: round(x, 2) for p, x in dead.items()},
                    "beside: per 1k by 50k": {p: probe(recs[(p, s)])["rate_per_1k_by_50k"] for p in (SEES, BLIND)}}
     lost = sum("not answered" in r for r in rows.values())
-    if yes >= NEED:
+    if yes >= NEED and starve[SEES] > starve[BLIND]:          # ruling 273: it can only take a yes away
+        says = "NOT SHOWN: he eats more by his eye and starves more often too"
+    elif yes >= NEED:
         says = "A EATS HERE BY HIS EYE"
     elif yes + lost >= NEED:
         says = "NOT ANSWERED: the lost pairs could have decided it"
     else:
         says = "NOT SHOWN: A does not eat twice his blind twin on 3 of 4"
-    return {"says": f"{says} ({yes} of {len(SEEDS)} pairs)", "pairs": rows, "rule": f"seeing >= {TIMES} x blind on >= {NEED} of {len(SEEDS)}"}
+    return {"says": f"{says} ({yes} of {len(SEEDS)} pairs)", "pairs": rows,
+            "starved per 100k, pairs summed": {p: round(x, 2) for p, x in starve.items()}, "rule": f"seeing >= {TIMES} x blind on >= {NEED} of {len(SEEDS)}"}
 
 
 def record(pilot: str, seed: int, src: Path = SRC):
@@ -95,33 +109,42 @@ def quota_left() -> float | None:
     return None
 
 
-def why_not(prereg: Path = PREREG, gate: Path = GATE, l7: Path = L7) -> str | None:
-    """The page's launch condition, read from the two once-only read records, never from a log."""
+def told_is_of_use(own: dict, alive: dict) -> bool:
+    """J68's sentence, fixed before either read: TOLD PAYS, or R keeps him alive better than both Rx and B with meals not below either."""
+    j, eaten = alive["judged"], {a: sum(m[s] for s in m if s not in ("5221", "5222")) for a, m in alive["meals_per_1k"].items()}
+    lives = all(j[f"L7-R against {x}"]["keeps_him_alive"] is True and eaten["L7-R"] >= eaten[x] for x in ("L7-Rx", "L7-B"))
+    return own["told_pays"] is True or lives
+
+
+def why_not(prereg: Path = PREREG, gate: Path = GATE, l7r: Path = L7R, alive: Path = ALIVE) -> str | None:
+    """The page's launch condition (ruling 278), read from the once-only read records, never from a log."""
     if not frozen(prereg):
         return "the page is not FROZEN"
-    for f in (gate, l7):
+    for f in (gate, l7r, alive):
         if not Path(f).exists():
             return f"not read yet: {f}"
-    g, l = json.loads(Path(gate).read_text()), json.loads(Path(l7).read_text())
-    if g["venues"] != ["V7"] or g["gate_broken"] is not False:
-        return "J67's gate does not name V7"
-    if not (l["eats"] is True or l["told_pays"] is True):
-        return "L7: B neither eats here nor uses a place it is told"
+    g, own, liv = (json.loads(Path(f).read_text()) for f in (gate, l7r, alive))
+    if g["says"] != "PASS":
+        return "J70's gate did not pass V7"
+    if not told_is_of_use(own, liv):
+        return "J68: a told place is not of use to the learner"
     return None
 
 
-def fly(left=quota_left, launch=None, sleep=time.sleep, src: Path = SRC, out: Path = OUT, may=why_not, now=time.time, prereg: Path = PREREG) -> int:
+def fly(left=quota_left, launch=None, sleep=time.sleep, src: Path = SRC, out: Path = OUT, may=why_not, now=time.time, prereg: Path = PREREG,
+        todo=None, reader=None, days: float = 8) -> int:
+    """`todo`, `reader`: a_eye.py flies its own lives through this same door; reader None reads this page, reader False reads nothing yet."""
     say = lambda *a: print(time.strftime("%FT%TZ", time.gmtime()), *a, flush=True)
     launch = launch or (lambda p, s: subprocess.run([sys.executable, "-m", "experiments.brain_a.in_world", "kernel", "--pilot", str(s), "--" + p],
                                                     cwd=ROOT, env=dict(os.environ, JACK_NO_FAILOVER="1", PYTHONPATH=str(ROOT))).returncode)
-    end = now() + 8 * 86400
+    end = now() + days * 86400
     while (w := may()):
         if not w.startswith("not read yet") or now() > end:
             say("STOP:", w)
             return 1
         sleep(600)
     out.mkdir(parents=True, exist_ok=True)
-    for p, s in lives():
+    for p, s in todo or lives():
         name = W.pilot_name(s, False, p)
         if (r := record(p, s, src)) is None:
             tried = out / (name + ".tried")
@@ -142,7 +165,10 @@ def fly(left=quota_left, launch=None, sleep=time.sleep, src: Path = SRC, out: Pa
             say(f"STOP: {name}: {w}")
             return 1
         say(f"{name} home")
-    print(json.dumps(read(src, out, prereg), indent=1), flush=True)
+    if reader is False:
+        say("ALL HOME; not read: other lives of the page are still to fly")
+        return 0
+    print(json.dumps((reader or read)(src, out, prereg), indent=1), flush=True)
     return 0
 
 

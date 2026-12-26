@@ -734,6 +734,7 @@ PILOT_DEADLINE_S = int(8.2 * 3600)
 # J54 (2) PILOT ON THE FIXED EYE (`docs/research/prereg/a_pilot_e2.md`): a_pilot_s2's shape and bar,
 # only the world differs (e2nb = E2-B + paint "namebits"); seeds 4103, 4104 + an lr-0 twin on 4103.
 V7_SEEDS = (5201, 5205, 5209, 5213)      # 4 apart: A lives in worlds s .. s+3 at once (ruling 268)
+EYE_SEEDS = tuple(range(4111, 4143, 4))  # a_eye_paired.md: eight pairs on H, 4 apart too
 PILOTS = {"s2": {"world": "s2", "seeds": (4101, 4102), "twin": 4101},
           "e2": {"world": "e2nb", "seeds": (4103, 4104), "twin": 4103},
           # J58 (a_pilot_h.md, DRAFT): the e2 pilot with ONLY the eye moved to e2c's H (world e2h)
@@ -745,11 +746,14 @@ PILOTS = {"s2": {"world": "s2", "seeds": (4101, 4102), "twin": 4101},
           "hz": {"world": "e2hz", "seeds": (4105,), "twin": None, "deadline_s": int(4.0 * 3600)},
           # a_pilot_v7.md (J69): J67's room, each seeing life beside its own blind twin; read by a_v7.py, not a_pilot_read
           "v7": {"world": "v7", "seeds": V7_SEEDS, "twin": None, "deadline_s": int(3.9 * 3600)},
-          "v7z": {"world": "v7z", "seeds": V7_SEEDS, "twin": None, "deadline_s": int(3.9 * 3600)}}
+          "v7z": {"world": "v7z", "seeds": V7_SEEDS, "twin": None, "deadline_s": int(3.9 * 3600)},
+          # a_eye_paired.md (J69): h2's life and hz's blind one, both on fresh seeds; read by a_eye.py
+          "eh": {"world": "e2h", "seeds": EYE_SEEDS, "twin": None, "deadline_s": int(3.9 * 3600)},
+          "ehz": {"world": "e2hz", "seeds": EYE_SEEDS, "twin": None, "deadline_s": int(3.9 * 3600)}}
 # The T4-h each pilot's life declares to the budget (a submit refuses when the week has less left).
 # s2/e2: 6.5 as launched. h (a_pilot_h.md §Price, J58 timing 12-16): H's paired rate 13.16-13.36
 # dec/s = e2's 13.13-13.20, and the three real e2nb lives billed 3.85-3.95 h -> worst case 4.0.
-PILOT_EST_H = {"s2": 6.5, "e2": 6.5, "h": 4.0, "h2": 4.0, "hz": 4.2, "v7": 4.0, "v7z": 4.0}   # h2: h's life, the same price
+PILOT_EST_H = {"s2": 6.5, "e2": 6.5, "h": 4.0, "h2": 4.0, "hz": 4.2, "v7": 4.0, "v7z": 4.0, "eh": 4.0, "ehz": 4.0}   # h2: h's life, the same price
 
 
 def pilot_name(seed: int, lr0: bool = False, pilot: str = "s2") -> str:
@@ -895,7 +899,7 @@ def main(argv) -> int:
         from experiments.gpu import build_job, result_json, submit
         # `--e2` (J54 (2), a_pilot_e2.md): the same life on the fixed eye -> OUT/a_pilot_e2_s<SEED>[_lr0].json
         seed, lr0 = int(argv[argv.index("--pilot") + 1]), "--lr0" in argv
-        pilot = ("v7z" if "--v7z" in argv else "v7" if "--v7" in argv else "hz" if "--hz" in argv else "h2" if "--h2" in argv else "h" if "--h" in argv     # --h: J58 a_pilot_h.md; --h2: A-H2
+        pilot = ("ehz" if "--ehz" in argv else "eh" if "--eh" in argv else "v7z" if "--v7z" in argv else "v7" if "--v7" in argv else "hz" if "--hz" in argv else "h2" if "--h2" in argv else "h" if "--h" in argv     # --h: J58 a_pilot_h.md; --h2: A-H2
                  else ("e2" if "--e2" in argv else "s2"))
         name = pilot_name(seed, lr0, pilot)       # refuses a seed outside the prereg before any push
         fname = name + ".json"

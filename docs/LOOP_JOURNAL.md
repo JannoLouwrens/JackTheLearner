@@ -6918,3 +6918,11 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Real B life, 512 decisions, 9 deaths, 3 resets: killed at 288, packed (15.8 MB), old home deleted, woken with an empty environment in a bare copy of the repo: same nets, optimiser, memory rows, diary as the unbroken life. Planted: weights without memory, and a default normaliser, each live another life. Eleven bad files, homes or versions refused.
 - Not shown: another machine or chip (Kaggle's CPU seats are full), brain A. The file holds Python pickles: opening a stranger's file would run its code. `any_moment` and `living_brain` tests pass after the change.
 - No learner result, nothing launched, no flying run uses it. Box ≈ 15 CPU-min. Served: 7 (trained here, handed to people, still learning there).
+
+## 2026-12-26 08:18Z · JACK · J69: brain A's two pages for W53's GPU hours are ready to stamp
+- No read is due (J61 ≈ 14Z, J68 ≈ 15Z, J66 tonight: unit 1 of 5 home whole, not opened; W50's first unit took its seat). J61 (1), J70, J68 (2), J66's plumbing are done, J64 waits: J69 was the first open order.
+- `a_eye_paired.md` redone in decisions lived, with ruling 273's rule, reader `a_eye.py`, tests. The old seeds 4111–4118 shared rooms (ruling 268); now four apart. Both cited papers opened. 16 lives ≈ 56.6 T4-h, over two weeks.
+- Odds: yes 1–4 % if the eye is worth nothing, 99 % at 2.2 ×, 40–47 % at 1.25 ×. "Starves less" alone is a coin even at half the starvations.
+- Found: `a_v7 may` still waited for J67's old gate, which had said no, so the V7 page could never have launched. It now reads J70's and J68's records.
+- `a_pilot_v7.md` gained ruling 273's starvation line: at a true 3 × in meals with equal starving, a yes falls from 80 to 44 %.
+- Eleven planted faults: ten red at once, one survived a weak plant of mine, mended. No learner result, nothing launched. Box ≈ 6 CPU-min. Served: 3, 4 (the odds and a blind control before the lives), 6 (no free GPU week unspent).

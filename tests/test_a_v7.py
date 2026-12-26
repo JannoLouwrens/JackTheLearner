@@ -94,6 +94,34 @@ def says(r):
     return A.judge(r)["says"].split(" (")[0].split(":")[0]
 
 
+def die(r, n):
+    """Cut his last late life into n+1: n of them end starving, none of them eats less."""
+    l = r["lives"].pop()
+    k = l["decisions"] // (n + 1)
+    r["lives"] += [dict(l, start=l["start"] + i * k, decisions=k if i < n else l["decisions"] - n * k, meals=l["meals"] / (n + 1),
+                        cause="energy" if i < n else "unfinished") for i in range(n + 1)]
+
+
+def test_starvations_beside_and_the_veto():
+    """Ruling 273: starvations are counted per decision lived, late ones only, and can only take a yes away."""
+    r, s = planted(), A.SEEDS
+    for i in range(4):
+        die(r[("v7z", s[i])], 3)
+    r[("v7", s[0])]["lives"][0]["cause"] = "energy"                    # ends at 150,000 exactly: early
+    j = A.judge(r)
+    assert j["pairs"][s[0]]["starved per 100k"] == {"v7": 0, "v7z": 2.0} and j["starved per 100k, pairs summed"] == {"v7": 0, "v7z": 8.0} and says(r) == YES
+    die(r[("v7", s[0])], 12)
+    assert says(r) == YES                                              # 8.0 each: not above
+    die(r[("v7", s[1])], 1)
+    assert says(r) == NO and "starves more" in A.judge(r)["says"]
+    r[("v7z", s[0])], r[("v7z", s[1])] = rec("v7z", s[0], 5.0), rec("v7z", s[1], 5.0)
+    assert says(r) == NO and "starves more" not in A.judge(r)["says"]
+    for f in ("s4103", "s4104"):                                       # two real lives already read: 24 and 15 starvations in 150,000
+        p = Path(f"/data/jack-logs/brain_a/in_world/a_pilot_h_{f}.json")
+        if p.exists():
+            assert round(A.late_starved(json.loads(p.read_text())["lives"]), 6) == {"s4103": 16.0, "s4104": 10.0}[f]
+
+
 YES, NO, OPEN = "A EATS HERE BY HIS EYE", "NOT SHOWN", "NOT ANSWERED"
 
 
@@ -124,23 +152,54 @@ def page(d, word):
     return f
 
 
+def told(pays=False, rx=True, b=True, meals=(3, 2, 1)):
+    """(l7r's own read, stay_alive's read of it), as the two readers write them"""
+    eaten = {a: {"5221": 0 if a == "L7-R" else 99, "5222": 0, "5223": m, "5224": m} for a, m in zip(("L7-R", "L7-Rx", "L7-B"), meals)}
+    return {"told_pays": pays}, {"judged": {"L7-R against L7-Rx": {"keeps_him_alive": rx}, "L7-R against L7-B": {"keeps_him_alive": b}}, "meals_per_1k": eaten}
+
+
+def test_told_is_of_use():
+    """J68's sentence, both halves; the two seeds shown beside never count."""
+    use = lambda **k: A.told_is_of_use(*told(**k))
+    assert use() and use(pays=True, rx=False, b=False) and use(meals=(2, 2, 1))
+    assert not use(rx=False) and not use(b=False) and not use(meals=(1, 2, 1)) and not use(meals=(1, 1, 2))
+
+
 def test_nothing_flies_early():
     d = Path(tempfile.mkdtemp())
-    g, l = d / "g.json", d / "l.json"
-    why = lambda word="FROZEN": A.why_not(page(d, word), g, l)
+    g, l, v = d / "g.json", d / "l.json", d / "v.json"
+    why = lambda word="FROZEN": A.why_not(page(d, word), g, l, v)
+    put = lambda *two: [f.write_text(json.dumps(x)) for f, x in zip((l, v), two)]
     assert "not FROZEN" in why("DRAFT") and "not read yet" in why()
-    g.write_text(json.dumps({"venues": ["V7"], "gate_broken": False}))
+    g.write_text(json.dumps({"says": "PASS"}))
     assert "not read yet" in why()
-    for eats, pays in ((True, False), (False, True)):
-        l.write_text(json.dumps({"eats": eats, "told_pays": pays}))
-        assert why() is None
-    for bad in ({"venues": [], "gate_broken": False}, {"venues": ["V7"], "gate_broken": True}):
-        g.write_text(json.dumps(bad))
-        assert "does not name V7" in why()
-    g.write_text(json.dumps({"venues": ["V7"], "gate_broken": False}))
-    l.write_text(json.dumps({"eats": False, "told_pays": False}))
-    assert "neither eats" in why()
+    l.write_text(json.dumps({"told_pays": True}))
+    assert "not read yet" in why(), "both reads are awaited, even when one already says yes"
+    put(*told())
+    assert why() is None
+    for bad in ("MISS: 3_memory_over_staying", "BROKEN: line 1 holds in today's room", "NOT PASS"):
+        g.write_text(json.dumps({"says": bad}))
+        assert "did not pass" in why()
+    g.write_text(json.dumps({"says": "PASS"}))
+    put(*told(rx=False))
+    assert "not of use" in why()
     A.frozen(A.PREREG)                                            # the live page has a STATUS line the door can read
+
+
+def test_the_readers_write_what_the_door_reads():
+    """The three records it waits for, made by their own judges."""
+    from experiments import l7r_read as L, stay_alive as SA, stage2_venue_lives as G
+    spec = SA.READS["l7r"]
+    life = lambda n: [{"decisions": 300_000 // (n + 1), "cause": "energy", "floor_meals": 1, "apples": 0}] * n + [
+        {"decisions": 300_000 - n * (300_000 // (n + 1)), "cause": "unfinished", "floor_meals": 1, "apples": 0}]
+    c = {(a, s): {"lives": life(k)} for a, k in (("L7-R", 2), ("L7-Rx", 20), ("L7-B", 20)) for s in spec["seeds"] + spec["beside"]}
+    alive = json.loads(json.dumps(SA.judge(c, spec)))
+    assert A.told_is_of_use({"told_pays": False}, alive) is False      # he starves far less but this plant makes him eat less too
+    for s in alive["meals_per_1k"]["L7-R"]:
+        alive["meals_per_1k"]["L7-R"][s] = 9
+    assert A.told_is_of_use({"told_pays": False}, alive) is True
+    assert A.L7R == spec["own"] and A.ALIVE == SA.OUT / "l7r.json" and A.GATE == G.OUT / "read.json"
+    assert '"told_pays"' in Path(L.__file__).read_text() and 'else "PASS"' in Path(G.__file__).read_text()
 
 
 def test_the_flight():

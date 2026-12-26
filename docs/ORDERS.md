@@ -170,7 +170,9 @@ prior: published — DreamerV3 leads where memory is needed at ≤ 1M. Ours, lat
 branches, for the 01-02 sitting: **J70 passes and a told place is of use (J68)** → `a_pilot_v7.md` (4 pairs, ≈ 28.4 T4-h). · **otherwise** → `a_eye_paired.md`'s first four pairs, unopened until all eight are home. · no sitting by 01-02 09:00Z → the worker stamps whichever branch holds, as written, and launches it.
 serves: M3 · philosophy 3, 4 · standing objective 3 (no free GPU week unspent).
 **done when:** one of the two pages is ready to stamp by Sunday night.
-state: 12-23 (JACK) `a_pilot_v7.md` is built: worlds, job, reader, launcher, tests; seeds 5201, 5205, 5209, 5213 (ruling 268). A yes can be trusted (0–2 % by luck); a true doubling is missed two times in three.
+state: 12-26 08:18 (JACK) **Both pages are ready to stamp; nothing flown.** `a_eye_paired.md` redone: right unit, seeds 4111–4139 four apart, Kaggle T4, 56.6 T4-h (four pairs W53, four W54), one read (`a_eye.py`). Yes 1–4 % if the eye is worth nothing, 99 % at 2.2 × (our one pair), 87–95 % at 1.5 ×, 40–47 % at 1.25 ×.
+Both print starvations beside meals and carry ruling 273's other half; in V7 that can only take a yes away. `a_v7`'s launch check still asked for J67's old gate, so it could never have flown; it now reads J70 and J68 (ruling 278).
+NEXT, 01-02: stamp the page whose branch holds, push, run the launch line on it (`a_v7 fly`, or `a_eye fly 4`, then `fly 8` in W54).
 
 **Next up, in order (text or box < 15 CPU-min), only when no order above can move:**
 1. **A world where hunger matters (ruling 274; stage-3 preparation).** Extend `pay_eater.py`: over-eating harms (Yoshida's two-resource rule, §13, §38) and walking burns energy (the dial above 0.75). Find by the exact sum whether any published-style setting makes the pays part in STAYING ALIVE, not only in meals. One page, prior first, DRAFT. No learner, no world file changed.
