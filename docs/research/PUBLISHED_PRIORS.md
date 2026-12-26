@@ -1687,3 +1687,9 @@ If B+K1's meals fell at random at his own mean rate he would starve **0.0** per 
 - **Poison:** absorbed pay does not cure it. A fed-by-poison meal is worth ≤ 0 only if health is priced ≈ 500 a bar at the meal, ≈ 1,350 if it lands 200 decisions later. Charging at the meal keeps the best policy only if discounted and the later charge is removed (RUDDER, [1806.07857](https://arxiv.org/abs/1806.07857)); but then the simulator, not he, found the poison.
 
 **Not verified.** Yoshida's text; Hajnal (abstract); Rolls 1981; Neural MMO; EVAAA's main text says drive change, its App. D a level penalty (§13 and §20 each quote one). "Nobody tested absorbed pay" = not found in ~20 min.
+
+## 39. How much of his life must he keep, and how should his batches draw from it (2026-12-26; serves J64: K1-R's loss, `prereg/r4w_forget_or_mix.md`, END-FIT row 2, M7; extends §10 candidates 2–3)
+
+IN PROGRESS 12-26 04:10Z. Notes: `/data/jack-research/sec39_keep/{A,B,C}/notes.md`.
+
+**Question.** B + K1 keeping 300k decisions (100k recent + 200k sample, half and half) stops improving at 200k and eats 0.73 × the whole-life seat (10 of 10). Forgetting, or the batch mix? And what is the smallest store that does not cost him?
