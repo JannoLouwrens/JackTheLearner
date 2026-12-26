@@ -4141,12 +4141,12 @@
         "detached:s7test_3899387.log": 0.09,
         "detached:s7test_3899960.log": 0.1,
         "detached:timing_gpu.log": 29.47,
-        "detached:wait.log": 884.5,
+        "detached:wait.log": 885.26,
         "detached:wait_1.log": 0.15,
         "detached:wait_timing.log": 52.63,
-        "detached:waiter.log": 120.58
+        "detached:waiter.log": 120.66
       },
-      "used_s": 16852.51
+      "used_s": 16853.35
     }
   },
   "last_child_s": {
