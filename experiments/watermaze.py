@@ -17,6 +17,8 @@ the class below is written here, no line is theirs). prereg/watermaze.md holds t
   wiped   the same, its memory erased before every step, acting and training: must fail
   plain   sbx SAC (brain B's learner) at the authors' SAC settings
   mem-g90 B-mem at its default discount 0.9: what would have flown
+  mem-ep, wiped-ep   the second row (prereg/watermaze2.md): the same nets on the authors' replay, whole 200-step
+          episodes, batch 10, one update a step; the brain is kept every KEEP steps so that a fall can be explained
 
     python -m experiments.watermaze hand | time ARM | cell ARM SEED STEPS OUTDIR [CUT]
 """
@@ -32,8 +34,9 @@ import gymnasium as gym
 import numpy as np
 
 EP, EVERY, EVAL_EPS = 200, 1000, 10          # theirs: 200-step episodes, 10 deterministic episodes each 1k steps
-WARMUP = {"mem": 10_000, "wiped": 10_000, "mem-g90": 10_000, "plain": 1000}     # theirs: update_after
-ARMS = tuple(WARMUP)
+WARMUP = {"mem": 10_000, "wiped": 10_000, "mem-g90": 10_000, "plain": 1000,
+          "mem-ep": 10_000, "wiped-ep": 10_000}     # theirs: update_after
+ARMS, KEEP = tuple(WARMUP), 10_000
 
 
 class Maze(gym.Env):
@@ -147,7 +150,16 @@ def eval_mem(brain, seed: int, episodes: int = EVAL_EPS) -> float:
 
 def cfg(arm: str) -> dict:
     from experiments.s2_mem import mem_cfg
+    if arm.endswith("-ep"):
+        return dict(mem_cfg(gamma=0.99, ratio=1.0, batch=10), chunk=None)
     return mem_cfg() if arm == "mem-g90" else mem_cfg(gamma=0.99)
+
+
+def keep_brain(b, f: Path, c: dict, n: int):
+    """The nets as they stand (no replay, no optimiser); draws nothing."""
+    import torch
+    torch.save({"cfg": c, "decisions": n, "log_alpha": b.log_alpha.detach().clone(),
+                **{k: getattr(b, k).state_dict() for k in ("actor", "critic", "critic_t")}}, f)
 
 
 def cell(arm: str, seed: int, steps: int, outdir, carry=True, warmup=None, cut=50_000) -> dict:
@@ -176,8 +188,10 @@ def cell(arm: str, seed: int, steps: int, outdir, carry=True, warmup=None, cut=5
         def look(b, n):
             if n % EVERY == 0:
                 note(n, eval_mem(b, seed * 100_000 + n // EVERY))
+            if arm.endswith("-ep") and n % KEEP == 0:
+                keep_brain(b, out / f"brain_{arm}_s{seed}_{n}.pt", rec["cfg"], n)
         cuts = [n for n in range(cut, steps, cut)] if carry else []
-        with wiped() if arm == "wiped" else contextlib.nullcontext():
+        with wiped() if arm.startswith("wiped") else contextlib.nullcontext():
             for stop in cuts + [None]:
                 r = sm.run_mem_cell(seed, steps, carry=str(kept) if carry else None, stop_at=stop, warmup=warm,
                                     c=cfg(arm), make_env=lambda s: Maze(), on_decision=look)

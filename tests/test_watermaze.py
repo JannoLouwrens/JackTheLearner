@@ -124,6 +124,64 @@ def test_cell_writes_its_curve_and_its_shape():
     assert list(W.cfg("mem")["chunk"]) == R.CFG["chunk"] and W.cfg("mem-g90")["gamma"] == .9
 
 
+def test_row_2_shape_and_kept_brains():
+    """The authors' replay on the race's nets: whole episodes, batch 10, one update a step; each kept brain is the one
+    that made the curve; keeping them does not move it; and the wiped arm stays blind to the past."""
+    from experiments import watermaze_look as wl
+    for a in ("mem-ep", "wiped-ep"):
+        c = W.cfg(a)
+        assert (c["core"], c["ratio"], c["chunk"], c["batch"], c["gamma"], c["rnn"]) == ("gru", 1.0, None, 10, .99, 128)
+    keep_cfg, keep_n = W.cfg, W.KEEP
+    try:
+        W.cfg = lambda arm: dict(keep_cfg(arm), batch=2, rnn=16)
+        with tempfile.TemporaryDirectory() as d:
+            W.KEEP = 1000
+            r = W.cell("mem-ep", 5, 2000, d + "/a", warmup=1600, cut=1000)
+            W.KEEP = 10 ** 9
+            r2 = W.cell("mem-ep", 5, 2000, d + "/b", carry=False, warmup=1600)
+            assert r["evals"] == r2["evals"] and r["final_updates"] == r2["final_updates"] == 401      # one a step
+            assert sorted(p.name for p in Path(d, "a").glob("brain_*")) == ["brain_mem-ep_s5_1000.pt", "brain_mem-ep_s5_2000.pt"]
+            new, _, at = wl.brain(Path(d, "a", "brain_mem-ep_s5_2000.pt"), 5)
+            envs, o = wl.fresh(W.EVAL_EPS, (5 * 100_000 + 2) * 1000)
+            act, a, rr, tot = new(), np.zeros((10, 2), np.float32), np.zeros((10, 1), np.float32), 0.0
+            for _ in range(W.EP):
+                a, rr, o = wl.step(envs, act(a, rr, o, envs))
+                tot += float(rr.sum())
+            assert at == 2000 and round(tot / 10, 2) == r["evals"][-1][1]
+            seen = []
+            enc = W.wiped
+            W.wiped = lambda: seen.append(1) or enc()
+            try:
+                W.cell("wiped-ep", 5, 1000, d + "/c", carry=False, warmup=800)
+            finally:
+                W.wiped = enc
+            assert seen == [1]
+    finally:
+        W.cfg, W.KEEP = keep_cfg, keep_n
+
+
+def test_read_row_2():
+    """The same rule on two arms; row 1's cells and shape are refused."""
+    w = R.ROWS[2]
+    assert not set(w["seeds"]) & set(R.SEEDS)
+    with tempfile.TemporaryDirectory() as d:
+        d = Path(d); ok = d / "ok.md"; ok.write_text("**STATUS: FROZEN x**")
+
+        def put(a, s, x, **k):
+            (d / f"wm_{a}_s{s}.json").write_text(json.dumps(dict(rec(a, s, x, cfg=dict(w["cfg"])), **k)))
+        for s in w["seeds"]:
+            put("mem-ep", s, 60.), put("wiped-ep", s, 25.)
+        for bad in (dict(cfg=dict(R.CFG)), dict(cfg=dict(w["cfg"], batch=32)), dict(arm="mem")):
+            put("mem-ep", 5108, 60., **bad)
+            try:
+                R.read(d, ok, row=2); raise AssertionError(bad)
+            except R.Refused:
+                pass
+        put("mem-ep", 5108, 60.)
+        r = R.read(d, ok, row=2)
+        assert r["says"].startswith("REPRODUCES") and r["wins"] == 5 and r["row"] == 2
+
+
 def rec(arm, seed, ret, **k):
     return dict(dict(arm=arm, seed=seed, steps=R.STEPS, complete=True, cfg=dict(R.CFG),
                      evals=[[n, ret if n > R.LO else 999.0] for n in range(1000, 200_001, 1000)]), **k)

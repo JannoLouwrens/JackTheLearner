@@ -125,6 +125,57 @@ def test_chain():
     assert n == 0 and says.startswith("STOP") and "errored twice" in says
 
 
+def test_row_2():
+    """Two arms, five fresh seeds, its own page; nothing flies before the timing kernel is home and under the stop."""
+    keep = {k: getattr(L, k) for k in ("ROW", "PREREG", "SEEDS", "ARMS", "OUT", "MAX_SEGS")}
+    L.subprocess.run = git_says("FROZEN")
+    try:
+        L.use(2)
+        from experiments.watermaze_read import ROWS
+        assert not set(L.SEEDS) & set(keep["SEEDS"]) and L.ARMS == ROWS[2]["arms"] and L.MAX_SEGS == 4
+        b, t = L.job_body(5106, PIN), L.job_body(None, PIN)
+        for x in (b, t):
+            compile(x, "job", "exec")
+            assert "watermaze2.md" in x and "_L.use(2)" in x and "__P" not in x and "__S" not in x and "__R" not in x
+        assert "if not None:" in t and refused(lambda: L.job_body(5101, PIN))
+        at = lambda h: {"mem-ep": {"est_cpu_h_200k": h}, "wiped-ep": {"est_cpu_h_200k": h / 2}}
+        assert L.price(at(18)) == 100.5 and L.price(at(21)) <= L.STOP_H < L.price(at(22))
+        with tempfile.TemporaryDirectory() as d:
+            L.OUT = Path(d)
+            home = lambda h: (L.OUT / "timing.json").write_text(json.dumps({"kernel_h": h})) and 0
+            naps, codes = [], [L.NO_SEAT, 0]
+
+            def run():
+                c = codes.pop(0)
+                return c or home(100.5)
+            assert L.timed(PIN, naps.append, lambda: 5 if not naps else 4, 300, run) == "" and naps == [300, 1800]
+            home(130)
+            assert "over 120" in L.timed(PIN, naps.append, lambda: 0, 300, None)
+            says = L.chain(PIN, sleep=naps.append, spawn=lambda *a: 1 / 0, others=lambda: 0, read=lambda o: 1 / 0)
+            assert says.startswith("STOP, nothing flown")
+            (L.OUT / "timing.json").unlink()
+            assert "did not come home" in L.timed(PIN, naps.append, lambda: 0, 300, lambda: 1)
+
+            def sub(ok, message=""):
+                def f(body, **k):
+                    s = L.OUT / "home.json"
+                    s.write_text(json.dumps({"timing": at(18), "pin": PIN}))
+                    return NS(artifacts={L.SUMMARY: str(s)} if ok else {}, job_id="u/k", message=message)
+                return f
+            assert L.timing(PIN, sub(False, "Maximum batch CPU session count")) == L.NO_SEAT
+            assert L.timing(PIN, sub(False, "poll timed out")) == 1
+            assert refused(lambda: L.timing(PIN, sub(True)))              # pushed and lost: never bought again
+            (L.OUT / "timing.flying").unlink()
+            assert L.timing(PIN, sub(True)) == 0
+            assert json.loads((L.OUT / "timing.json").read_text())["kernel_h"] == 100.5
+            assert refused(lambda: L.timing(PIN, sub(True)))
+    finally:
+        L.subprocess.run = REAL
+        for k, v in keep.items():
+            setattr(L, k, v)
+    assert refused(lambda: L.job_body(None, PIN))                         # row 1 has no timing kernel
+
+
 def test_resume():
     from experiments import watermaze as W
     with tempfile.TemporaryDirectory() as d:

@@ -69,11 +69,17 @@ def told(a, r, o, envs):
 
 
 def brain(d: Path, seed: int):
+    """d: a kernel's carry, or one of row 2's kept brains (brain_<arm>_s<seed>_<step>.pt)."""
     import torch
     from experiments.brain_b_mem import BrainBMem
-    st = json.loads((d / "carry.json").read_text())
-    b = BrainBMem(seed, st["cfg"], od=3, ad=2)
-    b.load_state(torch.load(d / "brain.pt", weights_only=False)["brain"])
+    if d.is_file():
+        st = torch.load(d, weights_only=False)
+        b = BrainBMem(seed, st["cfg"], od=3, ad=2)
+        b.actor.load_state_dict(st["actor"])
+    else:
+        st = json.loads((d / "carry.json").read_text())
+        b = BrainBMem(seed, st["cfg"], od=3, ad=2)
+        b.load_state(torch.load(d / "brain.pt", weights_only=False)["brain"])
     f, h = (lambda x: torch.as_tensor(np.asarray(x, np.float32)).unsqueeze(0)), [None]
 
     def act(a, r, o, envs):
