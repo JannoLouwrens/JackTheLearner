@@ -125,7 +125,7 @@ Odds first, by redrawing whole seeds from V7's old records: ≥ 80 % for all fou
 branches: **PASS** → V7 is the venue for the memory question, judged in lives; J68 and J69 say what follows. · **MISS** → which line; no memory learner and no A life in V7; no new room by a worker. · control holds → broken, INBOX.
 serves: M3 (a race both arms can win or lose), M2 · philosophy 1, 3, 4.
 **done when:** the one read is in the RESULT block and INBOX.
-state: 12-26 06:53 (DIRECTOR, ruling 280) `born_free` stays off, all arms, both rooms; write that on the page before the stamp. Print per arm: births inside (`_inside_ground`'s test) and starvations of those lives; the four lines count every starvation. Next: draft, odds, tests, freeze, launch as ordered (≈ 4 kernel-h).
+state: 12-26 06:53 (DIRECTOR, ruling 280) `born_free` stays off, all arms, both rooms; write that on the page before the stamp. Print per arm: births inside (> 1 mm, the option's test, and > 2 cm) and starvations of those lives; the four lines count every starvation. Next: draft, odds, tests, freeze, launch as ordered (≈ 4 kernel-h).
 
 ### J68 — Told where the food is, does the learner use it? Then, who may try to remember? (rulings 270, 278)
 part: His brain · stage: 2 · step: 3 → 4 · prior: PUBLISHED_PRIORS §36, §37; `l7_places.md`; `watermaze.md`
