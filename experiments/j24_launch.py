@@ -255,7 +255,7 @@ VARIANTS = {
             "gpu_timing_cells": tuple((a, 977) for a in jc.E4R_ARMS),
             "gpu_timing": Path("/data/jack-logs/e4/r/timing_kernel_gpu.json"),
             "venue": "kaggle-gpu", "est_hours": 3.9, "max_segments": 2},
-    # L7's cleaner pair (prereg/l7_places.md, DRAFT): plain, told, wrongly told on 5221-5230, 300k, two seeds' six
+    # L7's cleaner pair (prereg/l7_places.md): plain, told, wrongly told on 5221-5230, 300k, two seeds' six
     # cells in one kernel on one Kaggle T4 -> 5 units, one serial chain (scripts/t4_fly.sh).
     "l7r": {"prereg": "docs/research/prereg/l7_places.md", "arms": jc.L7R_ARMS,
             "out": Path("/data/jack-logs/j68/l7r/chains"), "tag": "l7r",

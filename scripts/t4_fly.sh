@@ -6,7 +6,7 @@
 # The variant's T4 timing file must be home. Start again after a stop: units already home are skipped. T4_* are for the test.
 set -u
 V=${1:?variant}; PIN=${2:?full pushed sha}; MAX=${3:?max T4-h}; RES=${4:?hours, or a variant, to leave for others}
-MAIN=/home/opc/jackthelearner; PY=/data/venvs/jack-std/bin/python; WT=/data/wt/jack-t4-$V; POLL=${T4_POLL_S:-600}
+MAIN=/home/opc/jackthelearner; PY=/data/venvs/jack-std/bin/python; WT=${T4_WT:-/data/wt/jack-t4-$V}; POLL=${T4_POLL_S:-600}
 cd "$MAIN" || exit 2
 say() { echo "$(date -u +%FT%TZ) $*"; }
 stop() { say "STOP: $*"; exit 1; }

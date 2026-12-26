@@ -796,7 +796,7 @@ L7_ROOM = {"arena_size": 9.0, "anchor_food": True, "food_sight_range": 1.5}
 _L7_BASE = dict(PILOT_S2_ARMS["S2-B"], param_resets=list(R2_RESETS), room=dict(L7_ROOM))
 PILOT_L7_ARMS = {"L7-B": dict(_L7_BASE), "L7-BT": dict(_L7_BASE, told="M"),
                  "L7-BTx": dict(_L7_BASE, told="M-x"), "L7-Z": dict(_L7_BASE, blind=True)}
-# L7's cleaner pair (prereg/l7_places.md, DRAFT): the arrow lit only for places out of sight, true (R) and false (Rx),
+# L7's cleaner pair (prereg/l7_places.md): the arrow lit only for places out of sight, true (R) and false (Rx),
 # beside plain L7-B on the same fresh seeds.
 L7R_SEEDS = tuple(range(5221, 5231))
 PILOT_L7R_ARMS = {"L7-R": dict(_L7_BASE, told="R"), "L7-Rx": dict(_L7_BASE, told="R-x")}

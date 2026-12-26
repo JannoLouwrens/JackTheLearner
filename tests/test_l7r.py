@@ -116,6 +116,9 @@ def test_judge():
     assert not says(3, 3, 1)["told_pays"], "a false arrow that only hurts must not pass"
     assert not says(1, 3, 3)["told_pays"], "any arrow helping must not pass"
     assert not says(1, 1.2, 1)["told_pays"], "sure but small"
+    small, enough = says(1, 1.2, 0.5), says(1, 1.4, 0.5)          # both sure, both far over the twin: only the size over B differs
+    assert small["p"]["R over B"] <= L.P_MAX and small["R_over_B_summed"] == 1.2 and not small["told_pays"], "ruling 270: sure over B, but small"
+    assert "true place beats a false one" in small["says"] and enough["told_pays"]
     assert not says(1, (2, 0), 1)["told_pays"], "a coin of the same mean"
     assert says(1, (6, 0), 1)["told_pays"], "said on the page: the rule speaks of the average, five seeds may lose"
     assert not says(0, 0, 0)["told_pays"]

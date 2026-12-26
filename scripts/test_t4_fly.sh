@@ -26,6 +26,7 @@ t reader_refuses 30 "$four" 0 false "not read" flown
 echo '**STATUS: FROZEN 2026** ok' > "$T/yes"; printf '**STATUS: DRAFT**\nit flies once **STATUS: FROZEN**\n**STATUS: FROZEN later**\n' > "$T/no"
 t stamped 30 "$four" 0 "echo yes" "READ ONCE" flown stamped yes
 t not_stamped 30 "$four" 0 "echo yes" "was not stamped" "" stamped no
-bash scripts/t4_fly.sh l7r "$(git rev-parse HEAD)" 20 0 2>&1 | grep -q "STOP" && echo "ok draft or wrong venue" || { echo "BAD draft"; bad=1; }
-[ -d /data/wt/jack-t4-l7r ] && git worktree remove --force /data/wt/jack-t4-l7r
+# the real door, at a pin whose page was a DRAFT (never HEAD: once the page is stamped this line would fly it), in a worktree of its own
+T4_WT="$T/wt" bash scripts/t4_fly.sh l7r 0d247559367ca0729a7d214ec62426f0531b23f0 20 0 2>&1 | grep -q "STOP: .* is not FROZEN at" && echo "ok draft" || { echo "BAD draft"; bad=1; }
+[ -d "$T/wt" ] && git worktree remove --force "$T/wt"
 [ $bad = 0 ] && echo "ALL PASS"; exit $bad

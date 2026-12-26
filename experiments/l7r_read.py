@@ -4,7 +4,7 @@ Ten seeds x three arms: B plain, R (arrow to the true remembered place, lit only
 Rx (the same arrow, lit alike, at a false place). Number: L7's own, all meals per 1k decisions lived in 150k-300k, prorated.
 
   places pay  R - Rx summed over seeds beats 95 % of all sign flips (exact, 1024), AND R's sum >= 1.3 x Rx's
-  helps him   R - B the same test (else R may win only because a false arrow hurts)
+  helps him   R - B the same test, AND R's sum >= 1.3 x B's (ruling 270; else R may win only because a false arrow hurts)
   TOLD PAYS <=> both.
 Reads once; only a FROZEN page; every cell whole, on one pin.    /data/venvs/jack-std/bin/python -m experiments.l7r_read
 """
@@ -66,13 +66,14 @@ def judge(cells: dict) -> dict:
     v = {a: [rate(cells[(a, s)]["lives"], LATE_FROM, T) for s in SEEDS] for a in ARMS}
     b, r, x = (v[a] for a in ARMS)
     p = {"R over Rx": flip_p([i - j for i, j in zip(r, x)]), "R over B": flip_p([i - j for i, j in zip(r, b)])}
-    big = sum(r) > 0 and sum(r) >= RATIO * sum(x)
-    places, helps = p["R over Rx"] <= P_MAX and big, p["R over B"] <= P_MAX
+    big = lambda other: sum(r) > 0 and sum(r) >= RATIO * sum(other)
+    places, helps = p["R over Rx"] <= P_MAX and big(x), p["R over B"] <= P_MAX and big(b)
     says = ("TOLD PAYS: B uses a remembered place it is told" if places and helps else
-            "NOT SHOWN: the true place beats a false one, but not no arrow at all" if places else
-            "NOT SHOWN: an arrow helps, a true one no more than a false one" if helps else "NOT SHOWN: the arrow does nothing we can see")
+            "NOT SHOWN: the true place beats a false one, but not (or not by 1.3 x) no arrow at all" if places else
+            "NOT SHOWN: an arrow helps, a true one no more than a false one" if helps else "NOT SHOWN: no gain both sure and of 1.3 x")
     return {"says": says, "told_pays": places and helps, "p": p,
             "seeds_of_10": {"R over Rx": sum(i > j for i, j in zip(r, x)), "R over B": sum(i > j for i, j in zip(r, b))}, "R_over_Rx_summed": round(sum(r) / sum(x), 3) if sum(x) else None,
+            "R_over_B_summed": round(sum(r) / sum(b), 3) if sum(b) else None,
             "Rx_over_B_summed": round(sum(x) / sum(b), 3) if sum(b) else None, "late_meals_per_1k": {a: [round(i, 3) for i in v[a]] for a in ARMS},
             "arrow": {f"{a}|{s}": cells[(a, s)]["told"] for a, s in cells if a != "L7-B"}}
 
