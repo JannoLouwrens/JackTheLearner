@@ -6960,3 +6960,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Stage 1, no training, rule frozen first (`e088d27f`): a saved brain asked the same moment turned 16 ways, pushes averaged. **THIN**: 5 of 24 starving lives fed against 3 as he is, 2 for the wrong-turn twin; from birth 57 / 54 / 19 of 63, aim .57 / .38 / .25. It sharpens ordinary aim, not the stuck moments (.31 against .29); no one sense drowns the food there.
 - Stage 2 frozen (`6ac9a2fc`): B learns from memories turned by a random angle, 10 seeds, twin × 5, round 4's seat as ruler; two Kaggle CPU kernels in one seat after J70, read once by its waiter. Not flown yet; only a 6,000-decision smoke. My rule's first draft called a steady 7 % gain ALIVE; its test caught it.
 - The look-back waiter was left to JACK (J70's state). Box ≈ 30 CPU-min. Served: 2, 3, 4.
+
+## 2026-12-26 11:45Z · JACK · J66 read: does living teach him? FAIL, by one clause on one seed; and J70's order (ruling 281) done
+- `LF.04b` read itself once at 11:32: he outlives both frozen twins by 920–1,040 s on 3 of 3 seeds, no control fires, but seed 4601 gains 403 s on his own youth where 453.5 was asked. Row FAIL, not re-read. Suspect named before the lives: 86 of that seed's 132 lives hit the 1,800 s cap.
+- Beside it, deciding nothing: starvations per 100k by thirds 11.2 → 3.0 → 2.4 for him, 28–33 flat for every twin. INBOX asks the sitting to put any new question in that count.
+- First `run LF.04b` recorded an ERROR (the project venv has no jax); run again under jack-std it gave the row. Anyone re-buying it needs jack-std.
+- Look-back waiter replaced (`d727f30b`): the old one counted T4 chains as CPU seats and so never saw the free seats. Test: 5 cases, the old count is red. The new one is alive, 5 of 5 seats taken; J70 follows it.
+- Next reads: J61 ≈ 14Z, J68 after 15Z. Served: 1 (living, dying, learning), 4 (a miss kept a miss), 5.

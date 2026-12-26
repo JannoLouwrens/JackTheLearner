@@ -4103,7 +4103,7 @@
     },
     "2026-12-26": {
       "by_spec": {
-        "LF.04b": 4.02,
+        "LF.04b": 14.9,
         "T0.13": 19.68,
         "T0.17": 54.52,
         "T0.18": 20.24,
@@ -4130,17 +4130,17 @@
         "detached:chain_r4w_4.log": 29.14,
         "detached:d.log": 764.87,
         "detached:fly.log": 1252.54,
-        "detached:judge.log": 54.54,
+        "detached:judge.log": 86.72,
         "detached:reader.log": 84.37,
         "detached:run.log": 1207.67,
         "detached:s7test_3899387.log": 0.09,
         "detached:s7test_3899960.log": 0.1,
         "detached:timing_gpu.log": 29.47,
-        "detached:wait.log": 22.46,
+        "detached:wait.log": 22.76,
         "detached:wait_1.log": 0.15,
-        "detached:waiter.log": 60.58
+        "detached:waiter.log": 60.7
       },
-      "used_s": 9611.3
+      "used_s": 9654.78
     }
   },
   "last_child_s": {
@@ -4152,7 +4152,7 @@
     "LC.01": 16.96,
     "LC.02": 648.36,
     "LF.02": 685.54,
-    "LF.04b": 0.06,
+    "LF.04b": 10.21,
     "LG.00": 2.44,
     "LG.01": 2.33,
     "LG.13": 3.35,

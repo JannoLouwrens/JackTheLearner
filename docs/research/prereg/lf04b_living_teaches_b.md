@@ -101,4 +101,21 @@ Neither control fires on the pilot seed. A lives 822 s late, B 671.
 on that clause alone was named in advance as the cap's doing (ORDERS J66), and will be said so; it will not be re-read.
 
 ## RESULT
-(not read)
+**FAIL** (read once 2026-12-26 11:32Z; 15 cells whole, pin `11c4fd2f`, no net out of place, no control fired; ledger row `LF.04b`).
+Mean life in seconds, first third → last third of his lives:
+
+| seed | learner | A | B | noise | shuffled | over A / over B (need 453.5) | over his own youth (need 453.5) |
+|---|---|---|---|---|---|---|---|
+| 4601 | 1262 → 1665 | 655 → 667 | 731 → 710 | 673 → 696 | 596 → 570 | 999 / 955 | **403: misses** |
+| 4602 | 991 → 1669 | 664 → 654 | 713 → 689 | 655 → 635 | 604 → 629 | 1015 / 981 | 678 |
+| 4603 | 1031 → 1624 | 584 → 581 | 655 → 684 | 597 → 569 | 623 → 609 | 1042 / 922 | 592 |
+
+It fails on "late − early" alone, on one seed of three: the case named in advance (≈ 0.55 for 3 of 3). The cap is the suspect, not proved:
+86 of seed 4601's 132 lives reached it (83 of 140, 78 of 143 on the others), 18 of 44 already in his first third and 37 of 44 in his last.
+A cut life counts 1,800 s, so 4601 had to average 1,715 s late to pass. The row stands; it is not re-read.
+
+**Beside it, deciding nothing (looked at after the verdict).** Starvations per 100k decisions lived, by thirds of the million, mean of three seeds:
+learner **11.2 → 3.0 → 2.4**; A 31.5 → 32.4 → 31.7; B 28.1 → 28.2 → 28.7; noise 31.1 → 32.2 → 31.9; shuffled 32.7 → 32.8 → 33.3.
+Meals per 1k: learner 2.19 → 3.58 → 4.21; every other arm 0.18–0.37 throughout. This count has no cap in it. It falls from the first third to the
+last on all three seeds (8.1 → 2.1, 12.9 → 1.5, 12.6 → 3.6), but only from the first to the second on seed 4603 (3.0, then 3.6).
+**Not shown:** that he learns to live longer, as registered; anything about brain A; that he still improves after the first third.

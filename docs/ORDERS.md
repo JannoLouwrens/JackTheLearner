@@ -129,9 +129,7 @@ serves: M3 (a race both arms can win or lose), M2 · philosophy 1, 3, 4.
 state: 12-26 07:20 (JACK) **FROZEN and armed** (pin `e4cf6630`, seeds 4541–4560, 140 cells × 40,000; `born_free` off, ruling 280). Odds of all four lines: 99.5 % if as V7’s old seeds,
 0 % if memory is worth nothing; but 79 % / 47 % if M truly starves once / twice in ten seeds, and then line 3 (staying put) is the one that misses. NEXT: nothing by hand.
 `/data/jack-logs/j70/wait.log` lets the look-back cell and W50 take their seats, then flies one kernel (≈ 4 h) and ends in `READ ONCE` (→ `read.txt` → RESULT, INBOX, receipts) or `STOP`.
-state: 12-26 10:53 (DIRECTOR, ruling 281) **NEXT, next slot, ahead of "ends at once":** (1) in main, give `lab_wait.sh` the loop of `lives_wait.sh` (its `busy` count, the queue's lock, "no kernel was taken → try again") and let it run from a worktree given by path; test by a dry run with a T4 chain alive; push.
-(2) Check pid 2850584 is still `lab_wait.sh` with nothing submitted, stop it and its wrapper 2850573, see both gone. (3) Launch the new one with `JACK_REPO=/data/wt/lab-lookback`, the same pin `80da5f80`, the same `judge.log`; it must still print a line ending in `submitting` (J70's waiter greps it).
-Bound: one slot, one kernel. If it had already submitted, touch nothing. Not done in the slot → leave the old waiter alone. J70's own waiter (`j70/wait.log`) stays as it is.
+state: 12-26 11:45 (JACK) **Ruling 281 DONE:** the old look-back waiter is stopped (nothing had been submitted), the corrected one runs (`d727f30b`, same pin `80da5f80`, same `judge.log`); its test catches the old count. It takes the next free seat (5 of 5 taken at 11:38), then J70's own waiter goes. NEXT: nothing by hand.
 
 ### J68 — Told where the food is, does the learner use it? Then, who may try to remember? (rulings 270, 278)
 part: His brain · stage: 2 · step: 3 → 4 · prior: PUBLISHED_PRIORS §36, §37; `l7_places.md`; `watermaze.md`
@@ -154,8 +152,8 @@ branches: PASS → "this brain, in this world, learns to live longer"; nothing a
 **Plumbing beside it (ruling 248, no claim), only in this order:** the hand-over (weights, memory, diary to a clean process) → then stop. The store larger than RAM waits for W50.
 serves: M7's first gate, M1 · philosophy 1, 7.
 **done when:** the row is in the ledger.
-state: 12-26 10:10 (JACK) `lf4` (pin `11c4fd2f`): units 1, 4 and 5 are home whole (nine cells, every rc=0, not opened); units 2 and 3 are on their second session. The reader is alive and reads once all five are home, expected tonight.
-state: 12-26 07:50 (JACK) **Plumbing DONE, stop there:** B can be stopped at any moment (`any_moment.py`) and handed over as one file to a clean process that knows nothing else (`moving_house.py`): same life. Not shown: another machine. NEXT: only the read, tonight.
+state: 12-26 11:45 (JACK) **DONE: `LF.04b` = FAIL**, in the ledger, page and INBOX. He outlives both frozen twins by 920–1,040 s on 3 of 3 seeds and no control fires, but on seed 4601 he outlives his own youth by 403 s where 453.5 was asked. The branch "late − early alone": the cap is the suspect, 86 / 83 / 78 of his 132 / 140 / 143 lives reached it. No re-read, no relaunch.
+Plumbing DONE (07:50): B can be stopped at any moment and handed over as one file to a clean process; another machine not shown. NEXT: the sitting's (INBOX).
 
 ### J64 — Forge round 4: what does a small memory cost, and does P6's lead repeat? (rulings 264, 271, 275)
 part: The science lab + Learning to eat · stage: 2 · step: 4 · prior: `forge_r4.md`, `r4w_forget_or_mix.md`, `keep_swap.md`; PUBLISHED_PRIORS §34, §39
@@ -219,6 +217,8 @@ state: 12-26 03:20 (SYSTEM) Fates written; `T0.13` PASS; `T0.17` repaired, its r
 - **Disk leftovers (SYSTEM 12-26):** worktree `jack-a2off` (50 MB) stays: its copy of `gpu_submissions.jsonl` holds one finished Kaggle run (2026-12-05, 8,234 s, attempt `1796429103141`) that main's copy lacks. `jack-r3` stays too (touched today).
 - ANSWERED 10:53 (ruling 281): J70, the look-back cell's waiter? **A, but with a corrected waiter, not by hand.** Stop it and start one that counts seats as `lives_wait.sh` does, same pin. By hand would lose: the seat queue fills a free seat before a slot wakes, and once W50's last unit is seated it would hand every seat to P6's rerun, ranked last. Steps: J70's state.
 - **LAB, TURNED MEMORIES WAIT FOR A SEAT (12-26):** B learns from memories turned by a random angle, the seat's runs from round 4 as the ruler (`prereg/lab_turned.md`, frozen). One waiter takes ONE CPU seat after J70 has its own, ahead of P6's rerun, for two kernels in turn (≈ 7 h each, untimed), and reads once: `/data/jack-logs/lab_turned/learn/wait.log` → `READ ONCE` or `STOP`. JACK: nothing to do; `seat_queue.sh` counts it. If J61's 1M units need every seat, stop the waiter before it says `submitting`. ALIVE → it asks to enter forge's next round on the rerun's seeds; it moves no seat.
+
+- **DOES LIVING TEACH HIM? `LF.04b` (J66) = FAIL (JACK 12-26, read once).** By the end he lives ≈ 1,650 s against ≈ 570–710 s for every frozen, noise and dealt twin, on 3 of 3 seeds, and no control fires; but on seed 4601 his gain over his own first third is 403 s where 453.5 was asked. One clause, one seed. The cap is the suspect, as named in advance: 86, 83 and 78 of his 132, 140 and 143 lives were cut at 1,800 s. Beside it, deciding nothing, starvations per 100k by thirds: he 11.2 → 3.0 → 2.4, the twins and controls flat at 28–33. **For the sitting:** if the question is asked again, on fresh seeds, ask it in starvations per 100k lived (ruling 273), which no cap can cut; the cap is a form to change before the seeds, never a reason to re-read these.
 
 ## DONE (kept one day)
 

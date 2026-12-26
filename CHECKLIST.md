@@ -1145,7 +1145,7 @@ Every line here is backed by an experiment that could have failed;
       - _asserts:_ The seated learning core (wm-latent), living 15 lives in lethal W0 with online updates, lives longer in its last five lives than its own frozen twin (same init, world seed, noise stream and exploration schedule; weights never updated) by at least MARGIN_S sim-s, AND longer than its own first five lives by MARGIN_S, on EVERY claim seed (100, 101, 102).
       - _dies if:_ Any claim seed on which either difference is below MARGIN_S; or either control firing the same gate on any seed.
       - _then delete:_ Card line 1's 'learns everything himself by living' as a fact about the creature-as-built; the order then becomes 'why does the seated core not learn in lethal W0'.
-- [!] **LF.04b** Does living teach him, on the working brain? B with resets outlives both his frozen twins
+- [!] **LF.04b** Does living teach him, on the working brain? B with resets outlives both his frozen twins  — gain_over_A_s=1018.666667; gain_over_A_s_std=18.017831
       - _asserts:_ Brain B with resets (B+K1), living 1,000,000 decisions with real deaths, lives longer in the last third of his lives than in his own first third, than a frozen twin that keeps one untrained net (A), and than a frozen twin handed the learner's own redrawn nets (B), each by at least M seconds, on EVERY claim seed (4601, 4602, 4603).
       - _dies if:_ Any claim seed on which one of the three differences is below M; or any control firing the same gate on any seed.
       - _then delete:_ 'This brain learns to live longer by living' for B with resets in this world; the order then becomes why.
@@ -1193,7 +1193,7 @@ Every line here is backed by an experiment that could have failed;
 
 ### Tier 0 — HARNESS — can we measure anything?
 
-- [!] **T0.32** The real-time factor is measured, recorded, and gates long runs  — achieved_s=1.218; ceiling_admitted=False
+- [!] **T0.32** The real-time factor is measured, recorded, and gates long runs  — achieved_s=1.208; ceiling_admitted=False
       - _asserts:_ For any declared control path, the harness measures sim-seconds per real second before a long run starts, and REFUSES a run whose projected duration exceeds the spec's timeout or the box's tenant-safety budget.
       - _dies if:_ A long run launching with a projected duration past its own timeout, OR a projection that differs from the achieved duration by >25%.
       - _then delete:_ Nothing directly; it prevents burning a Sunday quota on a run that could never have finished.
