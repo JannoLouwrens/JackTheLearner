@@ -446,7 +446,7 @@ Long form: `/data/jack-research/sec10r_{A,B,C}/notes.md` (real-time SAC; bounded
 **Ours beside theirs**
 | Setting | published | ours | cost |
 |---|---|---|---|
-| buffer | 1M on ≤ 1–3M runs; cuts lose 30–70% (Fedus) | `max(T, 50k)`, never evicts (`pilot_b.py:372`) | K1 unmeasured under any bound |
+| buffer | 1M on ≤ 1–3M runs; cuts lose 30–70% (Fedus) | `max(T, 50k)`, never evicts (`pilot_b.py:372`) | measured since: 100k FIFO falls 3/3 (k1b); 100k + 200k reservoir 0.73 × in meals from 200k on, 10/10 seeds (r4, 12-26) |
 | reset | full, buffer keeps all; or partial on 100k | full, every 50k (`forge/r1_read.py:55`) | the record's failing combination |
 | update schedule | every step, or async | 32 updates every 32 decisions (`pilot_b.py:377`) | a real-time stall, not a learning cost |
 | bytes/step | — | obs 122 ×2 + act 8, f32 ≈ 1.0 KB → 1M ≈ 1 GB | fits a laptop; 10M does not |
@@ -459,6 +459,7 @@ Long form: `/data/jack-research/sec10r_{A,B,C}/notes.md` (real-time SAC; bounded
 - (b) **B's per-update ms and decision latency**, burst vs 1-per-decision; minutes on the box. Guess: p99 > 200 ms burst, < 50 ms spread.
 - (c) **A size1m updates/s on a CPU**, one short Kaggle cell. Guess 1–5/s: ratio 512 at 5 Hz marginal.
 - (d) Lives > 1M: SAC + 1M FIFO collapses after a world change (streaming Fig 4); resets there untested.
+- (e) **12-26 (JACK): must his memory be bounded at all? By arithmetic, not for room.** Kept once (`lean_replay.py`), a decision on eye H is ≈ 1.5 KB (61.8 MB for 40,000, measured), on `bins16` ≈ 0.5 KB (width). Awake 16 h a day at 5 a second is 105M decisions a year: ≈ 160 GB or ≈ 55 GB. Too much for RAM, fits a 1 TB disk for years; one update a decision reads 1,280 rows a second, ≈ 2 MB/s, an SSD's light work **(inf, not timed)**. More senses cost more. Open, and the record warns: Continual World's learner that kept all 20M stopped forgetting **and** stopped learning new things. Clean first test: whole life kept, batches half recent (`forge_r4.md`, last block).
 
 **Not verified:** D'Oro 2023 small-buffer ablation; AltNet's number; streaming App. E.9; Reset & Distill sweep; DayDreamer's learner; any Apple-silicon SAC/Dreamer timing (none found); laptop core speed and per-update ms (assumed); DreamerV3 replay bytes/step.
 

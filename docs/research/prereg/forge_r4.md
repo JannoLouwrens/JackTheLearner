@@ -112,3 +112,21 @@ this size sees a gain of 0.06.
 - If the true gain is the 0.025 seen here, the rerun names it about one time in seven at best (20 seeds an arm, sd ≥ 0.14, normal arithmetic). Expect "not shown".
 - **K1-R loses clearly**: with only 300k decisions kept his score is 59 % of what it is with his whole life kept. Beside the rule, but the interval is far from 0.
 - The rerun: P6 and B+K1 on 1481–1500, 14 units, variant `r4r`, `scripts/r4_wait.sh rerun`. Only its test may name P6.
+
+## Beside it: why K1-R lost, forgetting or the batch mix? (JACK 12-26, records on file, no life flown, names no arm)
+The line above credits his lost memories, but K1-R changes two things: it drops part of his life, and half of every batch comes from the last 100k.
+The two start at different times: the mix at decision 100,000, the dropping at 200,000 (until then the reservoir holds everything).
+Rule and five planted cases committed first (`710285eb`, `experiments/forge/r4_mix_or_loss.py`). Meals per 1k decisions, ten paired seeds:
+
+| decisions | what differs | seat | K1-R | ratio (95 %) | p, two-sided | seeds below the seat |
+|---|---|---|---|---|---|---|
+| 0-100k | nothing (check) | 1.45 | 1.54 | 1.06 (0.89-1.26) | 0.52 | 5 of 10 |
+| 100-200k | the mix only | 1.72 | 2.01 | 1.17 (0.89-1.57) | 0.32 | 4 of 10 |
+| 200-500k | mix and dropped memories | 2.97 | 2.16 | **0.73 (0.64-0.81)** | 0.002 | **10 of 10** |
+
+- **Verdict by the rule: LOSS.** The harm waits for the forgetting. By 50k: seat 1.38 1.52 1.64 1.79 2.22 2.60 2.85 3.14 3.45 3.54, K1-R 1.42 1.66 1.91 2.11
+  **1.91 2.06 2.23 2.36 2.11 2.25**: he stops improving where the dropping starts. He does not collapse; he stays at about 2.
+- **A hole in my rule, seen after the read:** the mix is not a constant. The last 100k is 1.25 x over-drawn at 150k, 1.6 x at 225k and 3 x at 500k, so a harm that grows with
+  over-drawing would look the same. The stop at 200-250k speaks for forgetting; it does not prove it. The clean test is one arm: his whole life kept, batches still half recent.
+- The older 1M lives (`k1b`, dark eye, 3 seeds) agree: K1-R over whole life 1.53 / 1.16 / 0.84 in 0-200k, 0.89 / 0.83 / 0.60 from 400k on. Its "HOLDS, 2 of 3" was the
+  share of lives sustained; in meals it is behind on 3 of 3.

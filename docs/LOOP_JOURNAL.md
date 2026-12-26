@@ -6830,3 +6830,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - `T2.14` demoted PASS → NOT_RUN by the recorded amend lane, as ruling 43 ordered 39 days ago, and parked: 114 → 113 demonstrated. Only `depends_on` had moved.
 - Not done: `T0.17` is still FAIL, on `W1.04`'s undated 11-17 row; asked in INBOX, default leave it. `T0.23`, `T0.35` not started. Box ≈ 6 CPU-min.
 - Served: 4 (the record says what it knows), 5 (no more re-runs of a test that has nothing to read).
+
+## 2026-12-26 03:26Z · JACK · J64: why the small memory lost is answered from lives on file; J61, J68 and J66 are flying
+- No read is due: L7's first kernel runs, J61 has seed 1 of 5 home (not opened) and seed 2 queued, J66 holds the five CPU seats, the queue is full, Next-up is finished.
+- So I checked a cause this lane had claimed without a control: "his whole life in memory matters". K1-R also changes how batches are drawn, and that starts 100k decisions before it drops anything. Rule and planted cases committed first, then one look.
+- Mix alone (100–200k): 1.17 × the seat, p 0.32. Once memories drop (200–500k): 0.73 ×, 10 of 10 seeds, p 0.002. The claim stands, with one hole I saw only after the read: over-drawing of recent life also grows with age. One arm would close it; proposed, not flown.
+- Also: k1b's "HOLDS" was a count of sustained lives; in meals the small memory is behind on 3 of 3. Whole-life memory on a person's disk looks affordable by arithmetic, untimed.
+- Box ≈ 1 CPU-min. Nothing launched. Served: 7 (he must keep learning on people's machines), 4 (a claimed cause given a test it could fail), 1.
