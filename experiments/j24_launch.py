@@ -246,7 +246,7 @@ VARIANTS = {
     "r4r": {"prereg": "experiments/forge/rounds/r4/spec.json", "arms": ("R4-BK1", "R4-P6"),
             "out": Path("/data/jack-logs/forge/r4/rerun/chains"), "tag": "r4r",
             "timing": Path("/data/jack-logs/forge/r4/timing_kernel.json")},
-    # J64 beside round 4 (prereg/r4w_forget_or_mix.md, DRAFT): W50 on the round's own ten seeds, 500k, three a unit -> 4 units.
+    # J64 beside round 4 (prereg/r4w_forget_or_mix.md; ruling 271): W50 on the round's own ten seeds, 500k, three a unit -> 4 units.
     "r4w": {"prereg": "docs/research/prereg/r4w_forget_or_mix.md", "arms": jc.R4W_ONLY,
             "out": Path("/data/jack-logs/forge/r4/w50/chains"), "tag": "r4w",
             "timing": Path("/data/jack-logs/forge/r4/timing_kernel.json")},

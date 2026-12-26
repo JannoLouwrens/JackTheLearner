@@ -87,6 +87,19 @@ def test_each_line_fires():
     assert R.read(noisy)[3][0] == "4"
 
 
+def test_headline_claims_only_the_larger_cause():
+    r = plant(1, 3.0)
+    v = R.read(r)[3]
+    h = R.headline(v, r, 3)
+    assert v[0] == "1" and "the larger cost seen; a cost of the mix is not excluded" in h and R.NO_MATCH not in h
+    assert "a cost of forgetting is not excluded" in R.headline("2 MIX", r, 3) and R.NO_MATCH in R.headline(v, r, 0)
+    assert "W50 minus K1-R" in h and "W50 minus the seat" in h and set(R.MEANS) == set("01234")
+    lo, hi = R.gap_interval([r[R.W50][s]["C"] for s in R.SEEDS], [r[R.KEPT][s]["C"] for s in R.SEEDS])
+    assert 0.8 < lo < 1.0 < hi < 1.2, (lo, hi)         # planted gap 1.0
+    page = (REPO / "docs/research/prereg/r4w_forget_or_mix.md").read_text()
+    assert all(" ".join(R.MEANS[n].split(".")[0].split()) in page for n in "12"), "page and reader say different things"
+
+
 def test_reader_refuses_and_same_lives():
     life = lambda n, m: {"decisions": n, "floor_meals": m, "apples": 0}
     a = [life(90_000, 5), life(100_000, 7), life(310_000, 9)]

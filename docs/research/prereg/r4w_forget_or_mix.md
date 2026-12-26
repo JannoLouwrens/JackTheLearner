@@ -1,6 +1,7 @@
 # Pre-registration — did the bounded memory lose by forgetting, or by how its batches are drawn? (one arm beside forge round 4)
 
-**STATUS: DRAFT 2026-12-26 (JACK).** Nothing flown. The arm is new, so the freeze is a sitting's, not the worker's (rulings 114, 135).
+**STATUS: FROZEN 2026-12-26 (JACK; ruling 271 is the freeze).** Nothing flown at the stamp. Before it, wording only: lines 1 and 2 name the larger
+cost seen, never the only one, and the reader prints that sentence with both gaps and their intervals. No threshold, window, seed or arm moved.
 
 Plan: part His brain, stage 2, step 4. Serves M7 and CHAMPIONS' END-FIT row 2 (what he takes along to a person's machine).
 
@@ -11,7 +12,7 @@ ages (1.6 x at 225k, 3 x at 500k), so the mix could do the same harm. If forgett
 300k decisions; if the mix is, a small memory drawn evenly may do.
 
 ## Prior
-PUBLISHED_PRIORS §10: CLEAR (1811.11682) on three tasks in turn: batches half new, half old score 31.40 / 8.00 / 18.13, all-old batches
+(Fuller, and later: §39. Against the seat it expects +5 % (−7 … +20), too small for ten seeds; line 1 at ≈ 80 %.) PUBLISHED_PRIORS §10: CLEAR (1811.11682) on three tasks in turn: batches half new, half old score 31.40 / 8.00 / 18.13, all-old batches
 31.09 / 7.48 / 13.39, none 17.99 / 5.01 / 10.87. So the mix did not hurt there and helped the newest task; drawing recent rows more often also raised
 SAC on Ant (2775 → 4327 at 1.5M). A 1k store forgets, a reservoir does not (Isele & Cosgun 2018). **So the record expects line 1**, and W50 level with
 the seat or above it. Not in the record: SAC whose nets are redrawn every 50k and who relearns from the store each time. Nothing home-made: SB3's buffer twice.
@@ -32,10 +33,14 @@ Meals per 1k decisions lived, paired by seed, exact two-sided sign-flip over ten
 | line | when | what it means |
 |---|---|---|
 | 0 NOT READ | W50 and K1-R differ in 0–200k | not the same program; nothing is read |
-| 1 FORGETTING | in 200–500k above K1-R, not below the seat | what he forgot cost him; a cost of the mix is not shown (not: there is none) |
-| 2 MIX | below the seat, not above K1-R | over-drawing recent life cost him |
+| 1 FORGETTING | in 200–500k above K1-R, not below the seat | what he forgot is the larger cost seen; a cost of the mix is not excluded |
+| 2 MIX | below the seat, not above K1-R | over-drawing recent life is the larger cost seen; a cost of forgetting is not excluded |
 | 3 BOTH | above K1-R, below the seat | each costs |
 | 4 NOT TOLD APART | neither | say so |
+
+**What "forgot" means here (PRIORS §39).** K1-R's old half is an even thinning, so no period of his life is missing. It has fewer different rows,
+draws them more often, and holds many without the row that follows; line 1 does not say which of these cost him, nor how much of his life is enough.
+**If his lives match K1-R's up to 200k on 0 of 10 seeds,** the headline also says that sameness rests on the meal rates alone.
 
 **It names no arm and moves no seat.** These seeds chose the question, so W50 above the seat would be a reason to enter it in a round on fresh seeds.
 The control is K1-R itself: the same program with memories dropped, already shown to lose.
@@ -56,7 +61,7 @@ other six times in ten. So line 1 or 2 names the larger cause, never the only on
 
 ## Built
 Arm `R4-W50`, variant `r4w`, reader, `tests/test_r4w.py`; cut-and-carried equals unbroken for this arm (`tests/test_r4_chain.py W50`).
-**After a freeze:** stamp, push, clean worktrees at that pin, four rows LAST in `seat_queue.txt`; read when four units are home and whole.
+**After the freeze:** clean worktrees at the pushed pin, four rows LAST in `seat_queue.txt`; `scripts/r4_wait.sh w50` reads once when four units are home and whole.
 
 ## Branches
 1 or 3 → END-FIT row 2 needs the whole life, or a store that loses less: size it by PRIORS §10 (e), INBOX. · 2 → a small store drawn evenly is the
