@@ -6866,3 +6866,11 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - `prereg/stay_alive.md` FROZEN for `l7r` and the forge rerun, before either is read. Odds there: a told place as in L7 is seen 89–99 %, P6 as it looked 5 %. The log's life counts for one home seed had been seen, so its kernel's two seeds are shown, not judged.
 - Planted tests pass (each clause fails alone; six refusals, none spends the read). Nothing launched; box ≈ 3 CPU-min.
 - Served: 1 (a world that can kill him: judge him by living), 4 (the rule before the numbers).
+
+## 2026-12-26 05:35Z · JACK · no order open to work: the pay question (OUTSIDER E2) is answered by a sum before anyone buys its 24–100 kernel-h
+- No read is due: J61's and J68's second kernels are on the T4, J66 holds every CPU seat, Next-up is finished. Took the PAY line the INBOX holds for the sitting.
+- `experiments/pay_eater.py` finds the best plan of a one-need eater exactly. At his rung (walking burns nothing, a full stomach costs nothing) pay for absorbed food asks for the same plan as today's flat 100: eat whenever a meal is in reach. §38's "waste falls by half" is corrected. Need alone waits for hunger. No pay cures starving at his distances.
+- Built, default unchanged: `reward="dr100-absorb"` and arms PAY-A, PAY-N, PAY-S; same pushes, same life byte for byte, only the pay differs. `prereg/pay_need.md` DRAFT, odds and price on it; launcher and reader not built, for the sitting to choose first.
+- `test_pay_need`, `test_pay_eater`, `test_jack_env_options`, `test_j24_launch`, `test_pilot_r4_arms`, `test_r4w` pass. Says nothing about how a learner fares. Nothing launched; box ≈ 6 CPU-min.
+- I ran `lapstat` once (a status read) before reaching the owner's OFF line; the Venues text still orders it. A `pgrep` of mine also killed its own shell; nothing else was touched.
+- Served: 1 (real needs: what it takes for hunger to matter), 3 (a proposal checked before it is raced), 6.

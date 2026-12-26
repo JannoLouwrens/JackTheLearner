@@ -65,6 +65,15 @@ experiments/tests/test_jack_env_options.py). Ours beside theirs:
                          sign problem (long form line 161). DIFFERS: no
                          published world uses exactly this clip; it is the
                          order's "never negative while alive" option.
+  reward="dr100-absorb"  as dr100-eat, but a meal pays for what his body took
+                         up: eat_pay * (energy gained past the clip at 1) /
+                         (one floor meal here). Eaten with room for all of it
+                         = dr100-eat to the float; eaten full = 0; a body that
+                         dies in the decision took up nothing. Energy he
+                         swallows pays in proportion (dr100-eat pays an apple
+                         like a floor food). No published world pays this
+                         (PUBLISHED_PRIORS §38 candidate 1); drive change
+                         alone, the record's pay, is dr100-eat, eat_pay=0.
   max_episode_decisions  None (default) = no cap. N = after N decisions
                          since the last reset() with no death, truncated=True.
                          The world is NOT touched: reset() after a
@@ -455,7 +464,7 @@ from experiments import drives
 from experiments.survival import D_DEATH
 
 SENSES = ("vision", "audio", "touch", "proprio", "needs")
-REWARDS = ("homeo-dr", "dr100-eat", "dr100-eat-pos")
+REWARDS = ("homeo-dr", "dr100-eat", "dr100-eat-pos", "dr100-absorb")
 TERMINAL_OBS = ("reborn", "dying")
 INTEGRATORS = ("shipped", "implicitfast")  # J6(4); shipped = RK4
 EYES = ("rays16", "row128", "bins16")       # J12 (1); rays16 = today's eye
@@ -1242,6 +1251,17 @@ class JackEnv(gym.Env):
     def _meals(self) -> int:
         return int(sum(self.w.drives.ate_total.values()))
 
+    def _absorbed(self, e_before: float, ate_before: dict) -> float:
+        """This decision's food that fitted into his body, in floor meals:
+        eaten minus what drives.decide clipped off above energy 1."""
+        from experiments.drives import BASAL_B, KAPPA
+        dl = self.w.drives
+        eaten = sum((dl.ate_total[k] - ate_before.get(k, 0)) * nu
+                    for k, (_, nu) in dl._food.items())
+        burned = (BASAL_B + KAPPA * dl.last_power_w) * dl.last_dt
+        spilled = max(0.0, e_before - burned + eaten - 1.0)
+        return max(0.0, eaten - spilled) / dl._food[self.floor_foods[0]][1]
+
     def _info(self) -> dict:
         w = self.w
         return {"meals": self._meals(),
@@ -1277,6 +1297,7 @@ class JackEnv(gym.Env):
     def step(self, action):
         w = self.w
         d_before = w.drives.state.d()
+        e_before = w.drives.state.e
         meals_before = self._meals()
         ate_before = dict(w.drives.ate_total)
         action = np.asarray(action, dtype=float)
@@ -1307,6 +1328,8 @@ class JackEnv(gym.Env):
                 for _ in range(toxic_eats):
                     self._tox.ingest(w.drives.t, TOXIC, dose)
         d_after = D_DEATH if self._died else w.drives.state.d()
+        absorbed = (self._absorbed(e_before, ate_before)
+                    if self.reward == "dr100-absorb" and eats > 0 and not self._died else 0.0)
         info = self._info()
         if self.toxic is not None:
             info["toxic_meals"] = int(toxic_eats)
@@ -1354,7 +1377,7 @@ class JackEnv(gym.Env):
             drive = 100.0 * dr
             if self.reward == "dr100-eat-pos" and not self._died:
                 drive = max(0.0, drive)
-            r = drive + self.eat_pay * eats
+            r = drive + self.eat_pay * (absorbed if self.reward == "dr100-absorb" else eats)
         return o, r, self._died, self._truncated, info
 
 

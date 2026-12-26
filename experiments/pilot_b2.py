@@ -122,7 +122,8 @@ def make_world(seed: int, move_cost_dial: bool = False,
                paint: str | None = None, terminal_obs: str | None = None,
                eye_blackout: tuple | None = None,
                relocate_after_meal: bool | None = None,
-               hindsight: str | None = None, room: dict | None = None):
+               hindsight: str | None = None, room: dict | None = None,
+               eat_pay: float | None = None):
     """The pilot's world. `eye` (J17): None = JackEnv's own default eye, the
     call below unchanged; only J17's arms name one. eye_frame / motor_frame default "world" = the f-card's
     world byte for byte (the floor cards never pass them); the pilot's runs get
@@ -143,6 +144,8 @@ def make_world(seed: int, move_cost_dial: bool = False,
         kw["hindsight"] = hindsight
     if room is not None:                 # J68's L7 arms only (the V7 room); None = the old call
         kw.update(room)
+    if eat_pay is not None:              # the PAY arms only; None = the old call
+        kw["eat_pay"] = float(eat_pay)
     return JackEnv(seed=seed, difficulty=DIFFICULTY, reward=reward,
                    random_needs=NEEDS_S_TRP, random_layout=True,
                    lazy_contact_audio=True, spawn_clear=SPAWN_CLEAR_R,
@@ -897,6 +900,11 @@ R4_NOT_BUILT = ()        # EB left the round (ruling 264)
 # J64 beside round 4 (prereg/r4w_forget_or_mix.md, DRAFT): K1-R with a reservoir as long as the life. Nothing is ever dropped, the batches are
 # still half recent; until decision 200,000 it IS K1-R, draw for draw (tests/test_r4w.py). SEPARATE dict: no entrant of the round.
 PILOT_R4W_ARMS = {"R4-W50": dict(PILOT_R4_ARMS["R4-K1R"], reservoir_size=R4_T)}
+# What he is paid for (prereg/pay_need.md, DRAFT; PUBLISHED_PRIORS §38): round 4's seat, only the pay of a meal changed. A = food his body took up;
+# N = change in need alone, the record's pay; S = A's pay size without its dependence on hunger (flat, tests/test_pay_need.py). SEPARATE dict.
+PAY_FLAT_S = 34.0      # what a meal of round 4's seat put into his body, on average (818.8 burned over 7,702 late meals, 0.31 a meal)
+PILOT_PAY_ARMS = {"PAY-A": dict(_R4_BASE, reward="dr100-absorb"), "PAY-N": dict(_R4_BASE, eat_pay=0.0),
+                  "PAY-S": dict(_R4_BASE, eat_pay=PAY_FLAT_S)}
 
 
 def r4_cells() -> list:
@@ -925,7 +933,7 @@ def arm_cfg(arm: str) -> dict:
               J24K1_ARMS, PILOT_B20_ARMS, PILOT_MF_ARMS, PILOT_ER_ARMS,
               PILOT_S2_ARMS, PILOT_R2_ARMS, PILOT_R3_ARMS, PILOT_R3S_ARMS, PILOT_E2_ARMS, PILOT_E2NB_ARMS,
               PILOT_E2B_ARMS, PILOT_K1B_ARMS, PILOT_E2CM_ARMS, PILOT_E3_ARMS, PILOT_S2H_ARMS,
-              PILOT_H1M_ARMS, PILOT_E4_ARMS, PILOT_E41M_ARMS, PILOT_R4_ARMS, PILOT_R4W_ARMS, PILOT_L7_ARMS, PILOT_L7R_ARMS, PILOT_LF4_ARMS):
+              PILOT_H1M_ARMS, PILOT_E4_ARMS, PILOT_E41M_ARMS, PILOT_R4_ARMS, PILOT_R4W_ARMS, PILOT_PAY_ARMS, PILOT_L7_ARMS, PILOT_L7R_ARMS, PILOT_LF4_ARMS):
         if arm in d:
             return d[arm]
     raise KeyError(arm)
@@ -949,7 +957,7 @@ def pilot_world(arm: str, food_floor_only: bool, eye_frame: str = "world",
                          eye_blackout=(None if c.get("eye_blackout") is None else
                                        (c["eye_blackout"][0], tuple(c["eye_blackout"][1]))),
                          relocate_after_meal=c.get("relocate_after_meal"),
-                         hindsight=c.get("hindsight"), room=c.get("room"))
+                         hindsight=c.get("hindsight"), room=c.get("room"), eat_pay=c.get("eat_pay"))
         if c.get("told"):                                    # L7's told arms only
             from experiments.told_place import ToldPlace
             how = {"M": {}, "M-x": {"scramble": True}, "R": {"recall_only": True},
