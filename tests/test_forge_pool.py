@@ -46,6 +46,19 @@ def test_real_pool_is_well_formed():
         assert f"{s} {n[s]}" in text, f"'Sources, counted' disagrees for {s}: file has {n[s]}"
 
 
+def raced_and_live(text):
+    """Ids marked `(raced)` that still sit among the live candidates."""
+    raced = set(re.findall(r"^- \(raced\) \*\*([A-Za-z0-9_.-]+)\*\*", text, re.M))
+    return raced, raced & {c["id"] for c in P.parse(text)}
+
+
+def test_a_raced_line_is_not_also_live():
+    raced, both = raced_and_live(P.POOL.read_text())
+    assert {"P0", "P2", "K1-R", "K1", "C1"} <= raced and not both, both
+    planted = pool(line("P0"), CONTROL, "- (raced) **P0** · source: published")
+    assert raced_and_live(planted)[1] == {"P0"}
+
+
 def test_planted_good_pool_passes():
     cands = P.check(pool(line(), CONTROL))
     assert [c["id"] for c in cands] == ["K1", "C1"]
