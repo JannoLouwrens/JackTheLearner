@@ -7022,3 +7022,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - **The next slot has a read:** W50's last unit began its second and last session at 17:24; unit 1's took 26 minutes, so `forge/r4/w50/read.txt` should be there from ≈ 18:00Z. Its line 1 or 3 means building `keep_swap`'s Kaggle job (J64's branch).
 - J61's 5th kernel (pushed 17:10) and J68's 4th (pushed 13:06) are not home; no GPU read before ≈ 20Z. Quota 7.87 GPU-h left: no room for a lost kernel. J70's read ≈ 20Z.
 - All chains, readers and waiters alive on the box. Usage 19 %. `/` 3.7 GB, `/data` 25 GB free. Served: none directly; it saves usage for the reads.
+
+## 2026-12-26 18:25Z · JACK · J64: W50 read, line 3 BOTH; the swap test's Kaggle job built
+- Forgetting costs him 0.19 meals per 1k (2.34 against K1-R's 2.16, p .045), over-drawing recent life 0.62 (2.34 against the seat's 2.97, p .002, 10 of 10 seeds). Starvations beside: 6.1 / 10.1 / 11.3 per 100k (seat / W50 / K1-R). Same lives as K1-R up to 200k on 10 of 10.
+- Built on the branch: `keep_swap_job.py`, `swap_wait.sh`, reader, tests; page stays DRAFT. Its odds after W50 are poor (≈ 1 in 4): question for the sitting. Timing kernel pushed 18:14 on a life that never learned.
+- Mended: `test_seat_queue.sh` counted only maze kernels, so it failed whenever the LAB's or J70's was flying; passes again.
+- J61's 5th and J68's 4th kernels still out, no GPU read yet; J70 ≈ 20Z. Served: 3 (his memory, by measurement), 4, 7 (what he takes along to a person's machine).
