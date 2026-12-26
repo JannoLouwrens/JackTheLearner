@@ -6859,3 +6859,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - `e4_d_1m.md` owed "one Kaggle chunk of H equal to a home row". Tested that idea on cells already flown: arms that are one program until 50k agree 17 of 17 inside a kernel, 5 of 6 kernel pairs across kernels. The odd kernel has the same pin and versions and ran 1.4 × faster; its chip is not on file.
 - Page mended (both pins in one kernel; still DRAFT, rule unmoved). `j24_launch` now writes each cell's chip; queued rows keep old pins. `test_same_life`, `test_j24_launch`, `test_e41m` pass.
 - Nothing launched, no learner result; box ≈ 1 CPU-min. Served: 4 (a check that would have blamed the code for the machine), 6 (ten needless 1M lives not risked).
+
+## 2026-12-26 05:15Z · JACK · J68: do our races pick the best eater or the one who stays alive? Recounted, and a rule frozen for the next two reads
+- No read is due: L7's and J61's second kernels are on the T4, J66's five second segments hold every CPU seat; the queue has 18 rows.
+- Took the open objection of OUTSIDER and OVERSIGHT. `experiments/stay_alive.py` recounts five races on file by starvations per 100k decisions: no pair turns round, but V7's B eats 5.0 × a blind one and starves 0.68 ×, and P6's extra food buys no sure extra life. A look, after the reads.
+- `prereg/stay_alive.md` FROZEN for `l7r` and the forge rerun, before either is read. Odds there: a told place as in L7 is seen 89–99 %, P6 as it looked 5 %. The log's life counts for one home seed had been seen, so its kernel's two seeds are shown, not judged.
+- Planted tests pass (each clause fails alone; six refusals, none spends the read). Nothing launched; box ≈ 3 CPU-min.
+- Served: 1 (a world that can kill him: judge him by living), 4 (the rule before the numbers).
