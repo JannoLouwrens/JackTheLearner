@@ -2,8 +2,7 @@
 
 One entry per idea: date · seat · the bet · the number · ALIVE / DEAD / ENTERED.
 A dead idea with a number is a result. Do not retry one without a new reason.
-Folded 2026-11-12 23:40 (was 20 KB): full text of every entry is in git
-(`git log -p docs/LAB.md`, last long form at `0275671`).
+Full text of folded entries is in git (`git log -p docs/LAB.md`).
 
 ## Already known from the ladder (so nobody re-invents them)
 
@@ -98,16 +97,22 @@ Folded 2026-11-12 23:40 (was 20 KB): full text of every entry is in git
   what chasing it has PAID) **ALIVE**: 5th meal median 1,413 decisions vs H 3,187 (4/5), late meals 212 vs random-credit 97; the early gain is
   trying everything, not learning; he feeds on THREE ground foods. 12-22 **two-sided ledger** (Taste, VACANT; `lab_two_sided.py`; paid minus felt loss)
   **ALIVE**: excess poison 150 → 21 (placebo in time 124), safe meals .86 of told, deaths 55 → 4; TASTE earned nothing (no-taste arm did as well): needs
-  foods that look alike. Its page waits on his pay (INBOX 12-23).
+  foods that look alike.
 
-- 12-23/25 · **Finding himself by looking** (Episodic retrieval / Body schema, for V7's memory race; `lab_lookback.py`, page `prereg/lab_lookback.md`).
-  **Bet:** his own short walks can teach a small net "where does that look I kept lie from me", and with it he finds his way back to food, told no place, no
-  heading, no room shape. **May beat the holder:** J67's `Ml` was handed the square room; summed steps lose him in a minute. **Kill:** L < 1.5 × R, or the false-place
-  twin, or his steps alone, does nearly as well. **Prior:** ViNG (arXiv 2012.09812), home vectors from noisy odometry (arXiv 2405.03827): real robots, summaries
-  only; no published learner does this from scratch on 16 bins (PRIORS §37). Cost here: 162k decisions of wandering, 10 CPU-min of training. **Found, on walks on file:**
-  way back right to 45°, by age 1–100 / –300 / –700 / –1500 decisions: .89 / .84 / .80 / .71 vs steps alone .68 / .52 / .30 / .14 (one held-out walk). The turn between two
-  looks was never labelled, yet it comes out within 22.5° on .70 of pairs 2–3.5 m apart (hand ring match .44). **Dead builds, same two dev seeds:** steer by the net at each look (2.9 / 3.5
-  but the way right only .22–.35 of the time: false attractors), a cloud per place (2.4 / –), snap to a known spot (1.4 / 2.1). **Dev of the frozen build** (10k decisions, meals per 1k): L 2.3 / 5.2,
-  R 1.9 / 1.8, false places – / 2.5, told M 3.4 / 6.7: one good seed, one thin, best of four builds, so expect less. **ALIVE at pilot, unjudged:** 25 cells on seeds 7521–7525
-  fly on Kaggle CPU at the first free seat and read themselves once → `/data/jack-logs/lab_lookback/judge/read.txt`. By hand still: the cloud, the turn between two running looks, the table. Next if ALIVE:
-  its arrow in place of BT's told arrow in L7's redo. Philosophy 1, 2 (no borrowed part, no true label), 3, 4.
+- 12-23/25 · **Finding himself by looking** (Episodic retrieval / Body schema; `lab_lookback.py`, page `prereg/lab_lookback.md`; long form in git at `6ac9a2fc`).
+  **Bet:** his own short walks teach a small net "where does that look I kept lie from me", and with it he finds his way back to food, told no place, heading or
+  room shape. **Kill:** L < 1.5 × R, or the false-place twin, or his steps alone, does nearly as well. **Prior:** ViNG (2012.09812), 2405.03827 (PRIORS §37).
+  Way back right to 45°, by age 1–100 / –300 / –700 / –1500: .89 / .84 / .80 / .71 vs steps alone .68 / .52 / .30 / .14. Dev (two seeds, best of four builds): L 2.3 / 5.2, R 1.9 / 1.8,
+  told M 3.4 / 6.7. **ALIVE at pilot, unjudged:** 25 cells wait for a CPU seat and read themselves once → `/data/jack-logs/lab_lookback/judge/read.txt` (waiter: J70's state). Philosophy 1, 2, 3, 4.
+
+- 12-26 · **One lesson for sixteen bearings** (Learning core; `lab_turned.py`, `lab_turned_learn.py`, page `prereg/lab_turned.md`).
+  **Bet:** turn all he sees by one bin and the right push turns with it; B learns each bearing alone, so teach him from memories turned by a random angle (sight, motion and push together).
+  **May beat the holder:** starving with food in sight he pushes at it no more than by luck, a hand rule feeds 18 of 24 such lives. No new weight, memory or update.
+  **Kill:** meals ≤ 1.10 × the seat's over the first 200k decisions, ten seeds. **Prior:** equivariant SAC (2203.04439, source read): the symmetry in the net wins by far on robot
+  arms, and all its SAC baselines already learn from turned memories; 2310.17786. Not on record: a needs world, wiped nets. In reach: 200k decisions, ≈ 14 kernel-h.
+  **Stage 1, no training** (the saved net asked the same moment turned 16 ways, pushes turned back and averaged; rule frozen first): **THIN.** Dry lives fed: averaged 5 of 24, as he is 3, wrongly
+  turned back 2 (births 2–0, p .25). From birth, 63 births: 57 / 54 / 19 fed; push within 45° of the food on .57 / .38 / .25 of looks. So averaging sharpens his aim in ordinary life and
+  hardly at all once stuck (.31 against .29). **A look after the read, 10 dry births:** his push without noise aims no better (.24); swapping any one sense for a fed moment's leaves
+  it at .23–.32, walls and obstacles together .37 (uneven), everything but the food bins .34, against .52 in fed lives. No one sense drowns the food; his net knows little there on any bearing.
+  **Stage 2, FROZEN, waiting for a seat:** T × 10 seeds, twin (push not turned) × 5, seat = forge r4's runs; ALIVE 95 % at 1.5 ×, 67 % at 1.25 ×, 8 % at nothing; reads itself once →
+  `/data/jack-logs/lab_turned/learn/read.txt`. Stage 1 says to expect a gain in ordinary eating, less in the stuck lives. Next if DEAD: nets that carry the turn. Philosophy 2, 3, 4.
