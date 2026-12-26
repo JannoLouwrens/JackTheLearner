@@ -7093,3 +7093,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - `lab_two_minds.py`, rule and twin frozen and pushed first, 135 lives of saved brains, 14.6 CPU-min on the box, no training. Dry lives fed: turns 7 of 24, alone 3 (p .06), newborn partner 2; another grown net alone 6; from birth 58 against 54 of 63 (p .06).
 - Not entered. Says: several nets are a weak cure; the way he is taught leaves the same hole each time. INBOX (asks J64 to keep its cells' brains), PRIORS §38, LAB.md.
 - Turned memories: kernel 1 home unopened, kernel 2 out; it reads itself once. Served: 3, 4, 5.
+
+## 2026-12-26 23:35Z · JACK · J61: the eye he learns by himself REPEATS; the 1M contest with H is frozen
+- Read once at 23:00Z: D eats on 5 of 5 fresh seeds and beats its own noise twin on 5 of 5; the twin eats on 0. Beside: 1.57 × H in meals, 11.7 against 17.9 late starvations per 100k; no claim over H, which only becomes reliable at 1M.
+- `e4_d_1m.md` FROZEN by ruling 276. Box check at today's code: H, Z and D give the hashes on record, so the home rows can still be paired as far as the box can tell.
+- Built and tested: `e41m_wait.sh` (two-pin check, then timing, each on the next free seat), `r4_wait.sh e41m` (the read), and `seat_queue.sh` now counts both checks. Next: price, then the ten rows (J61's state).
+- J68's last kernel and J70's are not home (J70's limit ≈ 01:18Z). GPU 1.76 h left, usage 23 %, `/` 3.7 GB, `/data` 25 GB. Served: 2, 3, 4.

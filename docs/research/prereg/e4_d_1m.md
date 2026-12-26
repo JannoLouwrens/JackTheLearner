@@ -1,7 +1,8 @@
 # Pre-registration — the learned ray decoder (D) against the mouth-named eye (H) at 1,000,000 decisions (ORDERS J61's branch "REPEATS")
 
-**STATUS: DRAFT 2026-12-25 (JACK), written before `e4_d_repeat.md` flew a cell, so its rule owes nothing to that read.** Built 12-26 (launcher variant `e41m`, reader `e41m_read`), rule unmoved. It is
-void unless that page says REPEATS; then a sitting freezes it, or not.
+**STATUS: FROZEN 2026-12-26 23:35Z (JACK) by ruling 276**, its condition met: `e4_d_repeat.md` read REPEATS at 23:00Z. Written 12-25 before that page flew a cell; the
+starvation half was added 12-26 07:00Z, before it was read. Rule, arms, seeds and branches are as drafted, unmoved. No cell of the ten units has run.
+**The ten units are queued only when** the two-pin check says SAME and the timing cell prices them at ≤ 280 kernel-h; otherwise stop and INBOX (ruling 276).
 
 Plan: part Eye, stage 2, step 4. Serves M5 (an eye that is wholly his) · philosophy 2, 3.
 
@@ -93,6 +94,15 @@ beside H made 12–19. At 10–17 a unit takes 16–28 h, so **≈ 160–280 ker
 - **D beats H** → D is proposed for the Eye seat by a sitting. · **Not told apart** → H stays; which eye suits the finished Jack (END-FIT) is the
   sitting's call. · **H beats D**, or D does not eat → H stays; no more D seeds.
 - A cell errors → ruling 197's one relaunch.
+
+## Launch (12-26)
+`scripts/e41m_wait.sh PIN` flies the two owed kernels, one after the other, each on the next free CPU seat, and ends in BOTH HOME or STOP:
+`/data/jack-logs/e4/1m/wait.log`. Then, if both allow it: ten rows `…/e4/1m/chain_e41m_N.log|WT|PIN|e41m|N` above P6's rerun in `seat_queue.txt`, same PIN, and the reader
+(`experiments.e41m_read`) armed on the ten chains.
+
+**The box check again at today's code** (`724479f4`, 23:24–23:31Z, `/data/tmp/e4d1m_final/all.log`; the world file and the launcher had changed since `12211a68`): H, Z and
+D, carried, seed 951, two redraws, two forced deaths. Every hash (nets six times, lives, trace) equals the one recorded on 12-26 02:30, so H and Z still equal `9da57d6f`.
+The flight's pin adds only text and `scripts/` to that commit.
 
 ## What it would not show
 Anything about brain A, the V7 room, or lives past 1M.

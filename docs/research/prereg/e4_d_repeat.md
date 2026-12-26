@@ -48,5 +48,19 @@ been timed there; seed 977). The timing file prices it; over 24 T4-h nothing fli
 ## What it would not show
 That D beats H (D over H is printed, five seeds, no rule); anything at 1M; anything about brain A or the V7 room.
 
-## RESULT
-(not flown)
+## RESULT — REPEATS: he eats by the learned ray decoder at 300k (read ONCE by its waiter, 2026-12-26 23:00:49Z, pin `c402f11e`, 20 of 20 cells whole)
+Late meals a finished life:
+
+| seed | D | noise twin D-N | blind Z | H | D ÷ Z | D ÷ D-N |
+|---|---|---|---|---|---|---|
+| 3111 | 7.12 | 1.89 | 2.29 | 3.41 | 3.1 | 3.8 |
+| 3112 | 12.42 | 3.12 | 2.00 | 4.06 | 6.2 | 4.0 |
+| 3113 | 15.38 | 2.85 | 2.21 | 2.73 | 7.0 | 5.4 |
+| 3114 | 8.38 | 2.85 | 4.06 | 14.17 | 2.06 | 2.9 |
+| 3115 | 21.10 | 1.97 | 2.66 | 14.36 | 7.9 | 10.7 |
+
+- **eats** 5 of 5 (4 needed), **sees** 5 of 5 (4 needed), **twin eats** 0 of 5 (3 would have refused it). Seed 3114 clears the blind bar by a hair; without it the page still passes.
+- Beside, deciding nothing (computed after the read): D over H on 4 of 5 seeds, 1.57 × in meals per 1k decisions lived (geometric mean; 1.66 / 2.14 / 2.99 / 0.70 / 1.28).
+  Late starvations per 100k decisions, mean of five seeds: **D 11.7**, H 17.9, blind 23.1, noise twin 23.5; D under its twin and under blind on 5 of 5, under H on 4 of 5.
+- H ate on only 3 of 5, as it does at this length; it is reliable at 1M. So D's lead here may be only an earlier start. **This page does not say D beats H**; `e4_d_1m.md` asks that.
+- With the screen: D has cleared the blind bar on 7 of 8 seeds at 300k.
