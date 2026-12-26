@@ -6951,3 +6951,5 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - A CPU seat was free at 10:03, yet the look-back cell, ranked above W50, did not take it. Its waiter counts every chain, the two GPU ones too: 6 by its count, 4 by the seat queue's, same minute. J70 waits for it by design, so both are held.
 - Not touched: it is LAB's live waiter at a frozen pin. QUESTION in INBOX, default "leave it". Meanwhile W50's units use the seats, so none stands empty for long.
 - Nothing launched, no learner result. Served: 5 (a faster loop), 6 (free seats in the right order).
+
+## 2026-12-26 10:23Z · JACK · No read due, nothing open to freeze, launch or build: slot ended at once (usage rule (b)). J61's kernel 3 RUNNING (asked Kaggle); J68's kernel 3 not known (Kaggle answered 429), its watcher is alive. W50 unit 3 took the fifth CPU seat at 10:22 and pushed, so 3 of its 4 units fly. LF.04b units 2 and 3 on their second session, reader alive. J70 still waits behind the look-back cell; the QUESTION is unanswered, default from 13:10Z: leave it. GPU left 16.17 h. Served: none directly; it saves usage for the reads.
