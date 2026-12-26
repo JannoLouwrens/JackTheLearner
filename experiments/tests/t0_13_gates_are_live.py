@@ -116,11 +116,8 @@ precisely what happened on this spec's own second attempt.
   F3  `return True` — a gate that consults no record at all. The KEYLESS
       detector must flag it; every other detector is blind to it.
 
-F2 and F3 were added on 2026-08-29 with the recording-dict repair, so that the
-two new exemptions and the new class are each proved live on every run rather
-than trusted. Amendment to `_check` is strengthen-only under the T1.02
-precedent: three more conjuncts, none removed, and the prior version stands in
-the ledger's history.
+An "either will do" gate is excused, not gated, so every excused key is PRINTED,
+gate by gate (ruling 279). F6 plants one; the run stops if it is not listed.
 """
 from __future__ import annotations
 
@@ -190,14 +187,9 @@ def _check(m, c):
 DYNAMIC_M = {"real": True, "decorative": True}
 DYNAMIC_C = {"unused": 0}
 
-# F5 — the verdict channel that cannot fail: `LT.03`'s shape, preserved as a
-# fixture (2026-09-26). A `_check` answering `(Status, reason)` is truthy on
-# EVERY branch, so this detector's perturbations can never move it and the
-# recorded verdict can never be contradicted. Before the type was validated
-# this gate read like an ordinary PASS whose keys happened to be decorative;
-# now it lands in `unevaluable_gates`, which is the honest statement — the
-# scan did not audit it. Every other detector on this page is blind to the
-# class by construction: each of them starts from a verdict it can compare.
+# F5 — the verdict channel that cannot fail: `LT.03`'s shape (2026-09-26). A
+# `_check` answering `(Status, reason)` is truthy on EVERY branch, so no
+# perturbation can move it. It lands in `unevaluable_gates`: not audited.
 TUPLE_SRC = '''
 def _check(m, c):
     from experiments.protocol import Status
@@ -207,6 +199,14 @@ def _check(m, c):
 '''
 TUPLE_M = {"score": 0.8}
 TUPLE_C = {"score": 0.1}
+
+# F6 — "either will do", spelled so that no `or` is written. Scanned on its own:
+# it is a listing the auditor reads, not a defect the clause counts.
+EITHER_SRC = '''
+def _check(m, c):
+    return sum([m["good"], m["control"]]) >= 1
+'''
+EITHER_M = {"good": True, "control": True}
 
 _FIXTURES = (
     ("T0.09_prefix", CONTROL_SRC, CONTROL_M, CONTROL_C),
@@ -256,11 +256,8 @@ def _perturbations(v: Any) -> list:
 
 
 def _source(fn: Callable, src: str | None) -> str | None:
-    """Explicit source wins. The control fixture is built with exec(), and
-    `inspect.getsource` raises OSError on a function with no file on disk — so
-    relying on inspect alone made the control scan ZERO gates and report a
-    clean bill of health for the known-bad one. Caught by the control itself on
-    T0.13's first run."""
+    """Explicit source wins: `inspect.getsource` raises OSError on the exec'd
+    control fixtures, and a scan of zero gates reads as a clean one."""
     if src is not None:
         return _dedent(src)
     try:
@@ -380,18 +377,10 @@ def _verdict(fn: Callable, m: dict, c: dict, log: list | None = None,
     "CheckReturnInvalid")`, which `_scan` counts under `unevaluable_gates` —
     the class whose whole job is "this scan did not audit that gate".
 
-    `validate=False` IS FOR PERTURBATION PROBES ONLY, and the flag exists
-    because validating them cost this detector THIRTEEN of its own findings on
-    the first attempt at this repair (measured in slot, before the flag:
-    disarmed 28 -> 15). A gate shaped `return m["a"] > 0.5 and m["b"]` returns
-    a bool at the RECORDED values and a bare float once `m["b"]` is perturbed
-    to 0.7; refusing that return makes the probe read `("RAISED", ...)`, which
-    differs from the baseline, so the key scores as ARMED. The verdict never
-    moved — the TYPE did, at a value no run ever produced. A detector that
-    reports fewer defects because its own probe crashed is precisely the
-    disease this file exists to catch, so perturbations keep the truthiness
-    mapping they were calibrated against and only the BASELINE answer — the
-    one a run would actually record — is validated.
+    `validate=False` IS FOR PERTURBATION PROBES ONLY. `return m["a"] > 0.5 and
+    m["b"]` gives a bare float once `m["b"]` is perturbed; refusing that would
+    read as a moved verdict and score the key ARMED, when only the TYPE moved
+    (it hid 13 findings). Only the BASELINE answer is validated.
     """
     trace = [] if log is None else log
     try:
@@ -704,9 +693,6 @@ def _scan(entries: list) -> dict:
         "dynamic_inert_specs": ",".join(sorted(dynamic)),
         "keyless_gates": len(keyless),
         # Every key that cannot move its gate, whichever exemption applies.
-        # Widened 2026-08-29 to include the dynamic class: reporting 0 here
-        # while 49 keys sit in `dynamic_inert_keys` would be the same kind of
-        # understatement this spec exists to catch.
         "inert_gate_keys": (sum(len(v) for v in disarmed.values())
                             + sum(len(v) for v in redundant.values())
                             + sum(len(v) for v in dynamic.values())),
@@ -726,6 +712,14 @@ def _scan(entries: list) -> dict:
         "unreadable_detail": ", ".join(sorted(unreadable)),
         "stale_detail": ", ".join(sorted(stale)),
     }
+
+
+def _print_excused(scan: dict) -> list[str]:
+    """One line per gate whose keys were excused as redundant; returns them."""
+    lines = [x for x in scan["redundant_detail"].split("; ") if x]
+    for line in lines:
+        print(f"  [T0.13] excused, others carry it — {line}")
+    return lines
 
 
 def _experiment(seed: int) -> dict:
@@ -762,6 +756,7 @@ def _experiment(seed: int) -> dict:
     out["self_excluded_gates"] = self_excluded
     out["unloadable_gates"] = len(unloadable)
     out["unloadable_detail"] = ", ".join(sorted(unloadable))
+    _print_excused(out)
     return out
 
 
@@ -779,15 +774,19 @@ def _passing(ledger: Ledger):
             yield spec_id, {"metrics": r.metrics, "control_metrics": r.control_metrics}
 
 
+def _fixture(label: str, src: str, m: dict, c: dict) -> tuple:
+    ns: dict = {}
+    exec(compile(src, f"<{label}>", "exec"), ns)
+    # Source passed explicitly — inspect cannot recover it for exec'd code,
+    # and a detector that reads nothing reports a clean bill of health.
+    return label, ns["_check"], src, dict(m), dict(c)
+
+
 def _control(seed: int) -> dict:
-    entries = []
-    for label, src, m, c in _FIXTURES:
-        ns: dict = {}
-        exec(compile(src, f"<{label}>", "exec"), ns)
-        # Source passed explicitly — inspect cannot recover it for exec'd code,
-        # and a detector that reads nothing reports a clean bill of health.
-        entries.append((label, ns["_check"], src, dict(m), dict(c)))
-    out = _scan(entries)
+    listed = _print_excused(_scan([_fixture("F6_either", EITHER_SRC, EITHER_M, {})]))
+    if listed != ["F6_either: m['control'], m['good']"]:
+        raise RuntimeError(f"planted 'either will do' gate not listed: {listed}")
+    out = _scan([_fixture(*f) for f in _FIXTURES])
     out["self_excluded_gates"] = 0
     out["unloadable_gates"] = 0
     out["unloadable_detail"] = ""
@@ -821,9 +820,7 @@ def _check(m: dict, c: dict) -> bool:
     # cuda_available, matmul_finite) and one precedence hazard; F2 contributes
     # the fourth disarmed key (a constant asserting against itself, which the
     # COMPUTED exemption must refuse); F3 contributes the keyless gate.
-    # F5 contributes the unevaluable gate: a `_check` whose return type is not
-    # a verdict at all. It is asserted on the CONTROL side only — the real
-    # ladder's `unevaluable_gates` stays gated at 0 above, unchanged.
+    # F5 contributes the unevaluable gate: a return type that is no verdict.
     control_caught = (c["disarmed_conjunct_keys"] >= 4
                       and c["precedence_hazards"] >= 1
                       and c["keyless_gates"] >= 1      # added 2026-08-29 (F3)
