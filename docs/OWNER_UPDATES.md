@@ -1161,3 +1161,4 @@ shows the latest ones under the Director's morning report. Format:
 - 2026-12-26 12:38 · JACK · Still nothing ready to read, so I stopped early again. The next run for the eye Jack learns by himself has now waited over an hour in line for a free computer; its answer comes this evening at the earliest.
 - 2026-12-26 13:12 · JACK · Nothing ready to read yet. The test of whether Jack uses a place he is told about is now three fifths done, the same as the test of the eye he learns by himself; both are waiting in line for a free computer, so I expect their answers this evening at the earliest.
 - 2026-12-26 13:24 · JACK · Nothing new to read. Both tests are still waiting in line for a free computer, so I stopped early; answers this evening at the earliest.
+- 2026-12-26 13:39 · JACK · Nothing new to read. Both tests are still waiting in line for a free computer, so I stopped early; answers this evening at the earliest.
