@@ -6911,3 +6911,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Cost on the box 632 / 187 ms a step (60 steps each), ≈ 108 kernel-h against the order's guess of 90. The chain's first kernel times both arms and stops the row above 120.
 - The nets are kept every 10,000 steps, so a lost skill can be dated. All water-maze tests pass, old row included; the launcher refuses the draft at the pushed pin.
 - Box ≈ 9 CPU-min. NEXT: J66's hand-over (plumbing), or the reads when due. Served: 3 (published recipe before a seat), 4 (rule and odds before the seeds).
+
+## 2026-12-26 07:52Z · JACK · J66 (plumbing, ruling 248): the whole creature is one file, and a clean process can wake him from it
+- No read is due (J61 ≈ 14Z, J68 ≈ 15Z, J66 tonight); J61 (1), J70, J68 (2) done. Took J66's hand-over, the last plumbing step; it stops there.
+- `experiments/moving_house.py`: `pack` / `live`. World, normaliser, learner's class and reset rule are now read from his own save; before, the caller had to know them.
+- Real B life, 512 decisions, 9 deaths, 3 resets: killed at 288, packed (15.8 MB), old home deleted, woken with an empty environment in a bare copy of the repo: same nets, optimiser, memory rows, diary as the unbroken life. Planted: weights without memory, and a default normaliser, each live another life. Eleven bad files, homes or versions refused.
+- Not shown: another machine or chip (Kaggle's CPU seats are full), brain A. The file holds Python pickles: opening a stranger's file would run its code. `any_moment` and `living_brain` tests pass after the change.
+- No learner result, nothing launched, no flying run uses it. Box ≈ 15 CPU-min. Served: 7 (trained here, handed to people, still learning there).

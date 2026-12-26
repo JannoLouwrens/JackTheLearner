@@ -152,7 +152,7 @@ branches: PASS → "this brain, in this world, learns to live longer"; nothing a
 serves: M7's first gate, M1 · philosophy 1, 7.
 **done when:** the row is in the ledger.
 state: 12-26 (JACK) `lf4` units 1–5 hold all five Kaggle CPU seats (pin `11c4fd2f`), segment 0 of each home, second segments up; ≈ 14 h each over 2–3 sessions; read expected tonight.
-state: 12-26 06:25 (JACK) B can be stopped at any moment (`experiments/any_moment.py`): killed 4 times, moved once, he wakes the same on a 512-decision life.
+state: 12-26 07:50 (JACK) **Plumbing DONE, stop there:** B can be stopped at any moment (`any_moment.py`) and handed over as one file to a clean process that knows nothing else (`moving_house.py`): same life. Not shown: another machine. NEXT: only the read, tonight.
 
 ### J64 — Forge round 4: what does a small memory cost, and does P6's lead repeat? (rulings 264, 271, 275)
 part: The science lab + Learning to eat · stage: 2 · step: 4 · prior: `forge_r4.md`, `r4w_forget_or_mix.md`, `keep_swap.md`; PUBLISHED_PRIORS §34, §39

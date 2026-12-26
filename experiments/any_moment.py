@@ -188,6 +188,8 @@ class BrainB:
             rr._carry_save(d, m, self.venv, [], self.meta)
         finally:
             m.replay_buffer = whole
+        self.venv.save(str(d / "normaliser.pkl"))               # this and the next line: a save needs no maker to
+        (d / "kind.json").write_text(json.dumps([type(m).__module__, type(m).__qualname__]))   # wake: `moving_house`
 
     @classmethod
     def load(cls, d, venv, reset_every: int | None = None, whole_life: bool = True, algo=None) -> "BrainB":

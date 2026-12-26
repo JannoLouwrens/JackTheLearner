@@ -16,7 +16,7 @@ The loop: `experiments/survival.py:141` (`run_survival`), re-expressed as a step
 | **save / resume mid-life, exactly** | five stores, a sha each (`lf_03:348`, `:397`) | bit-exact (`brain_b.py:399`, `:429`; `forge/r1_run.py:376`), no sha; only on 20,000-decision chunks | exact under `JACK_UNBROKEN=1` (`brain_a/unbroken_resume.py:166`), at a checkpoint; no sha |
 | **die, stay himself** | learner crosses death | yes; one world, many lives (`jack_env.py` `reset`) | yes |
 | **diary** | `EpisodicMemory`, own store, own sha | **none is attached.** `JackEnv(diary=)` exists; `pilot_world` never passes one | **none** |
-| **move house** | the checkpoint IS the hand-over file | world and learner move; a diary would not (gap 1) | not tried |
+| **move house** | the checkpoint IS the hand-over file | yes: one file, woken by a process that knows nothing else (gap 6, 12-26) | not tried |
 | **a memory small enough to carry** | ring of 256 | whole life = 1M rows; 100k recent + 200k reservoir HOLDS on 2 of 3 seeds (`k1_bounded_buffer.md`) | buffer on disk, size not measured here |
 
 Deaths are written into the diary by the WORLD (`w0.py:535`), so a brain owes it nothing yet. No brain READS it.
@@ -47,6 +47,18 @@ Deaths are written into the diary by the WORLD (`w0.py:535`), so a brain owes it
    and B (lr 0, the learner's resets). `tests/test_frozen_twins.py`: B is handed the learner's own re-drawn nets.
 4. **The small memory** (K1-R) is 2 of 3, not proven; forge round 4 (J64) carries it as an entrant.
 5. **Reading the diary.** No brain does. That is the Memory part's step, not plumbing.
+6. **The hand-over.** **CLOSED 12-26 for B:** `experiments/moving_house.py`. `pack HOME FILE` makes one file of a stopped home
+   (nets, optimiser, whole memory, world, diary, a sha256 per part, the versions he was saved under); `live FILE HOME` checks
+   it, wakes him and lets him live on, with nothing told by hand: his world, normaliser, learner's class and reset rule are
+   read from his own save (before, the caller had to know them). `tests/test_moving_house.py`, the same 512-decision life
+   (9 deaths, 3 resets): killed at about 288, packed, his old home deleted, given to a process with an empty environment in
+   a bare copy of the repo: same nets, optimiser, memory rows and diary as the life never broken, and Python opened
+   nothing of this repo or his old home. Weights without the memory, or a normaliser with default settings, live another
+   life. Damaged, cut, incomplete or swollen files, other library versions and a home already lived in are refused.
+   **Not covered:** (a) another machine: this was the same box, chip and installed libraries, so it is a clean process, not
+   yet a stranger's computer (a Kaggle CPU kernel would show it; the seats are full); (b) installing the libraries; (c) **the file holds
+   Python pickles, so opening one runs what is in it**: fine between our own machines, not for strangers' files;
+   (d) nothing stops two copies of him living at once; that is a question about what he is, not plumbing; (e) A.
 
 ## Not on this page
 
