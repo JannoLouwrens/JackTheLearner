@@ -62,7 +62,7 @@ def read(rows, old):
 
     def versus(x, y):
         X, Y = share(x), share(y)
-        a, c = sum(X[b] > Y[b] for b in births), sum(Y[b] > X[b] for b in births)
+        a, c = int(sum(X[b] > Y[b] for b in births)), int(sum(Y[b] > X[b] for b in births))
         return dict(births=len(births), first=a, second=c, p=round(h.tail(a, a + c), 5))
     out = dict(lives=len(old), fed=fed, HB_WB=versus("HB", "WB"), HB_XB=versus("HB", "XB"), XB_WB=versus("XB", "WB"))
     out["read"] = ("VOID: the lives on file did not repeat" if moved else

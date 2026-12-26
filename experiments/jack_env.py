@@ -238,6 +238,14 @@ experiments/tests/test_jack_env_options.py). Ours beside theirs:
                          the world's difficulty dial (a fixed world per run),
                          from 0 not 0.3, and is a reward-free WORLD change
                          (energy), not a reward term.
+  born_free=False        12-26 (JACK). False = today, where a body may be born
+                         INSIDE the stairs or the ramp: W0 calls them ground,
+                         and W0._penetrating lets ground through, at floor
+                         height too. True: a cell where the placed body is
+                         deeper than w0.SPAWN_PENETRATION in any ground but
+                         the floor itself is dropped before the draw. The
+                         numbers: PUBLISHED_PRIORS §38. The food's own cells
+                         are not changed. No run uses it yet.
   spawn_clear=None      J11 (1). None = today. R (m): no birth or rebirth
                          with the body's root within R (x, y) of any floor
                          food where it lies at that moment — the legal cells
@@ -540,6 +548,7 @@ class JackEnv(gym.Env):
                  integrator: str = "shipped",
                  move_cost_dial: bool = False,
                  spawn_clear: Optional[float] = None,
+                 born_free: bool = False,
                  food_floor_only: bool = False,
                  eye: str = "rays16",
                  native_substep: bool = False,
@@ -603,6 +612,7 @@ class JackEnv(gym.Env):
             raise ValueError(f"spawn_clear must be > 0 m, got {spawn_clear!r}")
         self.spawn_clear = None if spawn_clear is None else float(spawn_clear)
         self.spawn_clear_failed = 0
+        self.born_free, self._inside = bool(born_free), None
         # J11, default False: foods laid out on flat floor cells only (OPTIONS).
         if food_floor_only and not random_layout:
             raise ValueError("food_floor_only needs random_layout=True")
@@ -792,7 +802,7 @@ class JackEnv(gym.Env):
             sampler = self._layout_spawn
         elif self.difficulty is not None:
             sampler = self._near_food_spawn
-        elif self.spawn_clear is not None:
+        elif self.spawn_clear is not None or self.born_free:
             sampler = self._clear_spawn
         if self.eye_blackout is not None:
             self._bo_rng = np.random.default_rng([seed, 0xB1AC])
@@ -805,6 +815,7 @@ class JackEnv(gym.Env):
         if self.hindsight is not None:
             self._hind_rng = np.random.RandomState([seed, 0x41D5])
             self._hind_table, self._hind_unfed, self._hind_vis = {}, {}, None
+        self._inside = None
         self.w = W0(seed=seed, j0=self.j0, alpha=self.alpha, lethal=True,
                     diary=self.diary, spawn_sampler=sampler, **self._room(seed))
         self.w.capture_dying_obs = self.terminal_obs == "dying"
@@ -925,11 +936,37 @@ class JackEnv(gym.Env):
                          for n in getattr(self, "floor_foods", FLOOR_FOODS)
                          if n in w.drives._food]).reshape(-1, 2)
 
+    def _inside_ground(self, legal: np.ndarray) -> np.ndarray:
+        """born_free: which cells put his body inside the stairs or the ramp.
+        They never move, so each cell is tried once a world."""
+        from experiments.w0 import SPAWN_PENETRATION
+        w = self.w
+        d = w.data
+        if self._inside is None:
+            self._inside = {}
+        solid = w.ground_gids - {int(w.model.geom("floor").id)}
+        new = [c for c in map(tuple, legal) if c not in self._inside]
+        if new:
+            qpos, qvel = d.qpos.copy(), d.qvel.copy()
+            for x, y in new:
+                w._place(x, y)
+                w.mujoco.mj_forward(w.model, d)
+                self._inside[x, y] = any(
+                    c.dist < -SPAWN_PENETRATION
+                    and ((c.geom1 in w.body_gids and c.geom2 in solid)
+                         or (c.geom2 in w.body_gids and c.geom1 in solid))
+                    for c in d.contact[:d.ncon])
+            d.qpos[:], d.qvel[:] = qpos, qvel
+            w.mujoco.mj_forward(w.model, d)
+        return np.array([self._inside[c] for c in map(tuple, legal)], bool)
+
     def _clear_cells(self, legal: np.ndarray) -> np.ndarray:
         """J11 (1) `spawn_clear`: drop the legal cells within R m (body root
         to food body, x, y) of any floor food where it lies NOW. If none is
         left (never seen), the farthest cell(s) are kept and
         `spawn_clear_failed` counts it."""
+        if self.born_free:
+            legal = legal[~self._inside_ground(legal)]
         if self.spawn_clear is None:
             return legal
         foods = self._food_xy()
