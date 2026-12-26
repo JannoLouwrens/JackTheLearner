@@ -1,6 +1,7 @@
 # Pre-registration — L7 again with a clean control: does he use a remembered PLACE he is told? (follows `l7_learnable.md`)
 
-**STATUS: DRAFT 2026-12-25 (JACK).** Built and tested; no cell has run. Ruling 269 keeps every learner after L7 with a sitting, so only a sitting freezes this.
+**STATUS: DRAFT 2026-12-25 (JACK).** Built and tested; no judged cell has run. Ruling 269 keeps every learner after L7 with a sitting, so only a sitting freezes this.
+**Stamping it launches it:** `scripts/t4_fly.sh l7r stamped 16 e4r` waits for a pushed main whose line above says FROZEN, flies the five kernels in a row and reads once.
 
 Plan: part His brain, stage 2, step 4 (one learner must show the task learnable before any memory race). Serves M3.
 
@@ -24,14 +25,20 @@ place, when the arrow was lit, and whether it knew what was eaten. Taking the ar
 |---|---|
 | **B** `L7-B` | his senses (the flown arm, fresh seeds) |
 | **R** `L7-R` | + L7's four numbers, lit ONLY when no food worth walking to is in sight: the true remembered place |
-| **Rx** `L7-Rx` | the same table, lit at the same moments, each remembered place shown as one random legal spot, fixed while it is remembered |
+| **Rx** `L7-Rx` | the same table, lit at the same moments, each remembered place shown as one random legal spot with no food within 1.5 m, fixed while it is remembered |
 
 R and Rx differ in the place alone; on one shared walk they are lit at the same looks (tested). Both still tell him "something is ripe and out of sight". No blind arm: L7 has read that he eats here by his eye.
 Once they learn, the two lives walk differently, so their arrows are no longer lit equally often; the counts are printed.
 
+**Changed 12-26, before the freeze.** The first build drew the false place from every legal spot. In the timing run one of the two twins' arrows then stood at a real food on
+2,843 of its 9,474 lit looks (30 %): 3.9 % of legal spots lie within 1 m of one of the three foods, and a lie is kept as long as the place is remembered. The reader refuses a twin
+above 20 %, so one such seed would have blocked the whole read. Now a false place is never at food; 5.5 % of the spots are left out. This makes the twin a little weaker than L7's
+(whose remembered arrows were true on 0–7 % of looks), so it can only help "places pay"; "helps him" does not use the twin.
+
 ## Seeds, size, venue
-Seeds **5221–5230** (no learner has lived them; grep 12-25), 300,000 decisions, 3 × 10 = 30 cells, a seed's three in one Kaggle CPU kernel (variant `l7r`, 10 units).
-Price from round 4's cells (50 × 500k in 121.5 kernel-h): **≈ 45 kernel-h**; no timing kernel has been flown.
+Seeds **5221–5230** (no learner has lived them; grep 12-25), 300,000 decisions, 3 × 10 = 30 cells, two seeds' six in one kernel on one Kaggle T4 (variant `l7r`, 5 units, one after another).
+Timed 12-26 at that full load on seeds 978 and 979, 20,000 decisions a cell: 34.4–38.2 decisions/s, so **≈ 12.6 T4-h** in all. Moved from Kaggle CPU (≈ 45 kernel-h by
+estimate) before any judged cell, because W52 had ≈ 15 T4-h with no job. All 30 cells fly on this one venue; L7's own numbers came from the laptop, so the odds below assume the venue does not matter.
 
 ## Rule (read once, `experiments/l7r_read.py`; number as L7: all meals per 1k decisions lived in 150k–300k, every life prorated)
 - **places pay** ⇔ the ten differences R − Rx, summed, beat 95 % of all 1,024 sign flips, AND R's sum ≥ 1.3 × Rx's.

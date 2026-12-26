@@ -4103,17 +4103,18 @@
     },
     "2026-12-26": {
       "by_spec": {
-        "detached:chain_lf4_1.log": 32.38,
-        "detached:chain_lf4_2.log": 32.02,
-        "detached:chain_lf4_3.log": 32.07,
-        "detached:chain_lf4_4.log": 21.49,
-        "detached:chain_lf4_5.log": 21.73,
-        "detached:fly.log": 13.31,
-        "detached:judge.log": 1.86,
-        "detached:reader.log": 1.55,
-        "detached:waiter.log": 1.59
+        "detached:chain_lf4_1.log": 43.06,
+        "detached:chain_lf4_2.log": 42.96,
+        "detached:chain_lf4_3.log": 42.67,
+        "detached:chain_lf4_4.log": 42.77,
+        "detached:chain_lf4_5.log": 42.87,
+        "detached:fly.log": 48.52,
+        "detached:judge.log": 3.3,
+        "detached:reader.log": 2.72,
+        "detached:timing_gpu.log": 29.47,
+        "detached:waiter.log": 2.74
       },
-      "used_s": 158.0
+      "used_s": 301.08
     }
   },
   "last_child_s": {

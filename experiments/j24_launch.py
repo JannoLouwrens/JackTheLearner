@@ -255,16 +255,15 @@ VARIANTS = {
             "gpu_timing_cells": tuple((a, 977) for a in jc.E4R_ARMS),
             "gpu_timing": Path("/data/jack-logs/e4/r/timing_kernel_gpu.json"),
             "venue": "kaggle-gpu", "est_hours": 3.9, "max_segments": 2},
-    # L7's cleaner pair (prereg/l7_places.md, DRAFT): plain, told, wrongly told on 5221-5230, 300k, a seed's three cells in
-    # one Kaggle CPU kernel -> 10 units.
+    # L7's cleaner pair (prereg/l7_places.md, DRAFT): plain, told, wrongly told on 5221-5230, 300k, two seeds' six
+    # cells in one kernel on one Kaggle T4 -> 5 units, one serial chain (scripts/t4_fly.sh).
     "l7r": {"prereg": "docs/research/prereg/l7_places.md", "arms": jc.L7R_ARMS,
             "out": Path("/data/jack-logs/j68/l7r/chains"), "tag": "l7r",
             "timing": Path("/data/jack-logs/j68/l7r/timing_kernel.json"),
             "timing_cells": tuple((a, 978) for a in jc.L7R_ARMS),
-            # W52's spare T4 hours (12-26): two seeds' six cells on one T4, priced before a sitting is asked. Timing only;
-            # the race venue above is unmoved.
             "gpu_timing_cells": tuple((a, s) for s in (978, 979) for a in jc.L7R_ARMS),
-            "gpu_timing": Path("/data/jack-logs/j68/l7r/timing_kernel_gpu.json")},
+            "gpu_timing": Path("/data/jack-logs/j68/l7r/timing_kernel_gpu.json"),
+            "venue": "kaggle-gpu", "est_hours": 2.8, "max_segments": 2},
 }
 
 
@@ -296,9 +295,9 @@ def e4r_pack() -> dict:
 
 
 def l7r_pack() -> dict:
-    """{unit: [(arm, seed), ...]} — seed 5221+i's three cells, a unit -> 10 units."""
+    """{unit: [(arm, seed), ...]} — two seeds' six cells, a unit -> 5 units (a seed's three stay together)."""
     from experiments.pilot_b2 import L7R_SEEDS
-    return {i + 1: [(a, s) for a in jc.L7R_ARMS] for i, s in enumerate(L7R_SEEDS)}
+    return {i // 2 + 1: [(a, s) for s in L7R_SEEDS[i:i + 2] for a in jc.L7R_ARMS] for i in range(0, len(L7R_SEEDS), 2)}
 
 
 def r3_pack() -> dict:

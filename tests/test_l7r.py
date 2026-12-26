@@ -51,6 +51,24 @@ def test_pair(n=1900):
     assert "arrow" in L.fault(rec("L7-R", 5221, 1, dict(told["L7-R"], sight=1))), "an arrow at food in sight"
 
 
+def test_a_lie_is_never_true():
+    """Timing seed 979: one lie fell beside a food and pointed at it for a life. Legal spots here: every food's own place, and one clear."""
+    import numpy as np
+    e = P.pilot_world("L7-Rx", *RULE)(4498)
+    e.reset(seed=4498)
+    w = e.w
+    foods = np.array([w.data.xpos[w.model.body(n).id][:2] for n in e.floor_foods])
+    legal = np.asarray(w.legal_spawns())[:, :2]
+    clear = legal[np.linalg.norm(legal[:, None] - foods[None], axis=-1).min(1) > 3.0][0]
+    w._legal = np.vstack([foods, foods + 0.9 / 2 ** 0.5, clear[None]])
+    for _ in range(40):                                    # 40 new places in his table, 40 lies
+        e.m.where = lambda o: (tuple(foods[0]), "recall")
+        e.m.goal = {"use": tuple(foods[0])}
+        e._arrow(None)
+        assert np.allclose(e.m.goal["shown"], clear)
+    assert e.told["recall"] >= 40 and e.told["recall_true"] == 0
+
+
 def test_lies_survive_a_carry():
     """The world is pickled between segments: the false places held, and the ones still to be drawn, must come back the same."""
     from experiments.forge.r1_run import carried_lives_cls         # what a chain's carry really pickles
@@ -106,10 +124,11 @@ def test_judge():
 def test_door_and_pack():
     jl.set_variant("l7r")
     try:
-        assert len(jl.SEEDS) == 10 and jl.RUN_T == L.T and jl.OUT == L.BASE / "chains"
+        assert len(jl.SEEDS) == 5 and jl.RUN_T == L.T and jl.OUT == L.BASE / "chains"
         flat = [c for u in jl.SEEDS for c in jl.cells(u)]
         assert sorted(flat) == sorted((a, s) for a in L.ARMS for s in L.SEEDS)
-        assert jl.VENUE == "kaggle-cpu" and len(jl.timing_cells("kaggle-gpu")) == 6    # two seeds' cells on one T4, no judged seed
+        assert jl.VENUE == "kaggle-gpu" and all(len(jl.cells(u)) == len(jl.timing_cells("kaggle-gpu")) == 6 for u in jl.SEEDS)
+        assert all(sorted(a for a, s in jl.cells(u) if s == sd) == sorted(L.ARMS) for u in jl.SEEDS for sd in {s for _, s in jl.cells(u)})
         compile(jl.timing_body("0" * 40, venue="kaggle-gpu"), "timing", "exec")
         assert jl._whole(rec("L7-R", 5221, 1)) and not jl._whole(dict(rec("L7-R", 5221, 1), cut=True))
         with tempfile.TemporaryDirectory() as d:
@@ -151,6 +170,7 @@ def test_learn(n=576):
 if __name__ == "__main__":
     test_judge()
     test_door_and_pack()
+    test_a_lie_is_never_true()
     test_pair()
     test_lies_survive_a_carry()
     if "learn" in sys.argv:

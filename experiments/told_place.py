@@ -11,7 +11,9 @@ M's table is not one line edited. Its two "I am stuck, try elsewhere" rules are 
 steer: a learner that has not learned to walk would trip them every 10 s and the arrow would go out for 50 s.
 `recall_only=True` (prereg/l7_places.md): no arrow while food worth walking to is in sight, so the arrow says only what his
 eyes cannot. With `false_places=True` its twin: the SAME table, lit at the same moments of the same walk, but each remembered
-place is shown as one random legal spot, fixed for as long as it is remembered. Only the place is false.
+place is shown as one random legal spot with no food within CLEAR metres, fixed for as long as it is remembered. Only the
+place is false, and it is always false: a lie kept for a whole life that fell beside a food was a true arrow for that life
+(timing seed 979, 12-26: 30 % of a twin's looks).
 On the step a life ends the arrow is held (the body in the world is already the next one's; nothing learns from it).
 """
 from __future__ import annotations
@@ -26,6 +28,7 @@ from experiments.stage2_venue import MERGE, MemoryForager
 
 DIST_M = 18.0
 N_EXTRA = 4
+CLEAR = 1.5        # his food sight in this room; the anchored foods creep only millimetres
 
 
 class _Saw(BinsForager):
@@ -95,6 +98,8 @@ class ToldPlace(_Wrapper):
         if self.fake is not None:
             if "shown" not in self.m.goal:                    # a new place in his table: one lie, kept
                 legal = w.legal_spawns()
+                foods = np.array([w.data.xpos[w.model.body(n).id][:2] for n in self.env.floor_foods])
+                legal = legal[np.linalg.norm(legal[:, None, :2] - foods[None], axis=-1).min(1) > CLEAR]
                 self.m.goal["shown"] = tuple(float(v) for v in legal[self.fake.randint(len(legal))])
             xy = self.m.goal["shown"]
         if how == "recall":
