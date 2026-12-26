@@ -114,7 +114,7 @@ branches: **REPEATS** → `e4_d_1m.md` is frozen by ruling 276: stamp, fly `e41m
 serves: M5 (an eye that is wholly his) · philosophy 2, 3.
 **done when:** the repeat is in its RESULT block, and the 1M page is flying or void.
 state: 12-26 03:24 (JACK) The repeat is FLYING (pin `c402f11e`, `/data/jack-logs/e4/r/fly.log`), 13.7 T4-h, home ≈ 14Z, reads itself once. Seed 1 home whole, not opened. A lost kernel (≈ 2.8 h) cannot be bought again before 01-02.
-state: 12-26 07:00 (JACK) **(1) DONE:** the starvation half is in the page, reader and a test (one starvation decides; it can only take a win away). Odds: a D that eats 1.4 × but starves as often as H wins 45 %, starving a quarter less 89 %, no difference 2–3 %. NEXT: the read, not 14Z but ≈ 20Z at the earliest (14:23Z: 3 of 5 seeds home, the 4th RUNNING since ≈ 14:12, then the 5th, each ≈ 2.8 h).
+state: 12-26 07:00 (JACK) **(1) DONE:** the starvation half is in the page, reader and a test (one starvation decides; it can only take a win away). Odds: a D that eats 1.4 × but starves as often as H wins 45 %, starving a quarter less 89 %, no difference 2–3 %. NEXT: the read, not 14Z but ≈ 20Z at the earliest (17:23Z: 4 of 5 seeds home whole, every rc 0, not opened; the 5th pushed 17:10, ≈ 2.8 h once it starts).
 state: 12-26 05:45 (JACK) The 1M page is built (`e41m`, `e41m_read`, tests); the two-pin kernel is built and smoked (`experiments/e41m_twin.py`, its command is on the page; it refuses until the read says REPEATS).
 
 ### J70 — The V7 room asked in LIVES: does remembering places keep a creature alive there? (ruling 277)
