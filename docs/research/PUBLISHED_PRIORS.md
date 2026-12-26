@@ -896,36 +896,50 @@ Kept from 11-20 (old text): Craftax lives ~200 steps; L2 interfered in Rainbow, 
 
 **Not verified.** Yoshida *Neural Networks* 2024 (no copy); EVAAA steps a level; K–G's n, m; Dulberg bioRxiv vs PNAS numbering; Plasticine, N&P, SimBa/BRO/BRC, C-CHAIN tables, RVI-SAC, Abbas (abstracts); 2611.01183, 2608.04232 (abstracts; attention .414 vs .199 survival); Lee/Luo/RLPD not re-read; sheeprl 0.8.5 resume code; sbx pickles across devices/JAX builds.
 
-## 21. Win-then-lose: a SAC learner that loses a skill it had learned, and an eval that changes with the CPU (2026-11-21; serves J10's repair, the forge's eating wall, M3, M4; answers INBOX `RESEARCH:` JACK 01:20)
+## 21. Win-then-lose, and why a starving Jack ignores food he sees: critic wrong, actor stuck, or too few such moments (re-checked 2026-12-26 vs 2024–26 work and our 12-23/26 looks; written 11-21; serves M3, forge pool, plan part "Learning to eat"; extends §22, §38)
 
-*(Re-check picked 2026-12-26 16:08Z, for M3 and the 12-26 finding that a starving Jack ignores food he sees: (A) why he is best 10–30k decisions after a redraw and then declines; (B) what cures bad pushes in rare, dire moments; (C) stuck at walls: critic wrong, or actor not following it. Notes: `/data/jack-research/sec21r_1226/`.)*
+Long form: `/data/jack-research/sec21r_1226/` (`section_long.md`, `A`–`C/notes.md`); the 11-21 text: `/data/jack-research/sec21_as_of_2026-11-21.md`. *plot* = read off a figure, (inf) our reasoning.
 
-**Question.** Two learners lose a skill they had. J10 s1 (SBX SAC, Zoo Humanoid-v4 entry, no LayerNorm): R 5,621, 0/10 falls at 1.5M → 581, 10/10 at 2M; α .009 → .024; Q(s0) 514 → 547 while the return fell. E2c (SBX SAC **with** `layer_norm=True`, `pilot_b.py:301`): 10/10 food runs win whole lives, then lose them (last capped life 81–189k of 300k), and the critic overestimates in every run, controls too. What does the record say about late loss, its causes, and a published "keep it" recipe? And is a deterministic 10-episode eval that moves 5,834 → 5,552 on the same weights across CPUs normal?
+**Question.** After each redraw of his nets (every 50k) B is best at 10–30k decisions, then earns 21 % less by 40–50k. Dry, he is jammed at a wall, sees food on 68 % of looks and pushes at it no more than by luck; a hand rule feeds 18 of 24 such lives, he 3. What cures either?
 
-**Already known** (abstracts read verbatim through the arXiv API; 2403.00514, 2110.11222, 2005.04269 read in their TeX source)
-- **No source found reports Zoo SAC on Gym Humanoid collapsing between 1M and 2M.** The 2M figure is ONE model (§16); the 1M band [3,784–5,866] is a 10-seed spread, not a per-seed curve. So "1 of 3 seeds collapses late" is neither confirmed nor ruled out by the record.
-- **Plasticity / primacy:** Nikishin 2022 ([2205.07802](https://arxiv.org/abs/2205.07802)): agents "rely on early interactions and ignore useful evidence encountered later"; fix = periodic resets, buffer kept (DMC IQM 501 → 656, §19). Its shape is a plateau, not a fall from a best point (§19 cause 3).
-- **The regularised-SAC study** (Nauman 2024, [2403.00514](https://arxiv.org/abs/2403.00514); >60 SAC variants, 14 tasks incl. humanoid-walk/run, dog; replay ratio 2 and 16, DMC): "layer norm … consistently outperforms others in mean return" on DMC; "Periodical network resetting is the most robust intervention … in a high replay ratio regime"; "layer or spectral norm and resets are particularly effective in mitigating overestimation also compared to methods specifically designed for that purpose"; "a simple Soft Actor-Critic agent, appropriately regularized, reliably finds a better-performing policy". Their regime is RR ≥ 2 on DMC; ours is RR 1 on Gym.
-- **Value instability:** off-policy + bootstrapping + function approximation can make "value estimates becoming unbounded" (van Hasselt 2018, [1812.02648](https://arxiv.org/abs/1812.02648)). TQC (Kuznetsov 2020, [2005.04269](https://arxiv.org/abs/2005.04269)): truncating the top quantiles "seems to reduce the seed variance on Humanoid"; coarse overestimation control (more critics) did NOT beat published MuJoCo results. Zoo TQC Humanoid 2M: 7,239 ± 1,647, one model (§16).
-- **Dead units:** dormant neurons grow over training (Sokar 2023, [2302.12902](https://arxiv.org/abs/2302.12902), ReDo); in Nauman's study ReDo is below full resets. Plasticity loss "often occurs in the absence of saturated units" (Lyle 2023, [2303.01486](https://arxiv.org/abs/2303.01486)).
-- **Architecture fixes on humanoids:** SimBa ([2410.09754](https://arxiv.org/abs/2410.09754): running obs norm + residual block + LayerNorm, into SAC) matches SOTA on DMC, MyoSuite, HumanoidBench; BRO ([2405.16158](https://arxiv.org/abs/2405.16158): bigger LN critic + optimism) "first model-free algorithm to achieve near-optimal policies in the notoriously challenging Dog and Humanoid tasks". Means only.
-- **Variance from outlier runs** (Bjorck 2022, [2110.11222](https://arxiv.org/abs/2110.11222)): pixels, DDPG-type actor-critic; variance "mostly arises early", from saturating activations; penultimate-feature normalisation fixes it, and plain layer norm "can make performance worse" there. It is about EARLY failure; it does not cover a late fall.
+**Already known**
+- **Decline inside a cycle: no report found.** Published cycles (200k) climb or go flat ([AltNet](https://arxiv.org/abs/2512.01034), plot).
+- **At 1 update a step resets hardly pay.** Every 100k / 200k / 400k: 1.00 / 1.08 / 1.02 × none ([RDE](https://arxiv.org/abs/2310.20287) App. D, SAC). SAC + LayerNorm, 10 seeds: none .67, resets .41 ([2608.18319](https://arxiv.org/abs/2608.18319), plot). Ours is the opposite: without them he loses eating for good.
+- **Jamming is on record:** SAC 2×256, an ant in a corridor, lives without a time limit, "frequently becomes stationary against the walls" ([2512.06252](https://arxiv.org/abs/2512.06252), 10 runs). Fining big pushes hardly helped; LayerNorm recovered it (plot). **We have LayerNorm; he still jams.**
+- **An actor can sit wrong under a right critic** ([AFU](https://arxiv.org/abs/2404.16159), toy, plot). Several actors + the critic's pick beat one; samples NEAR the actor do not suffice ([SAVO](https://arxiv.org/abs/2410.11833), TD3, 10 seeds, plot). On ordinary tasks the pick adds 0.2–4.3 %, inside the spread ([2206.11494](https://arxiv.org/abs/2206.11494)).
+- **A critic can look perfect and choose badly:** pooled r .9995, best action in 7 of 30 states ([2607.27914](https://arxiv.org/abs/2607.27914)).
+- **Replaying rare moments more: mixed.** PER on SAC: Ant 3606 / 3520 plain, Hopper 2420 / 3026 ([2209.00532](https://arxiv.org/abs/2209.00532)). 40 % of each batch from chosen SUCCESSES: same return in half the epochs ([2211.00576](https://arxiv.org/abs/2211.00576), SAC, plot).
+- **Living them more: better, never tested like this.** Retry on the spot after a collision: .74 → .80 in an unseen room (SAC, 50k steps, 10 seeds, [2605.02192](https://arxiv.org/abs/2605.02192)). Restarts from stored states: mostly better in AntMaze, worse in Fetch ([thesis](https://www.ias.informatik.tu-darmstadt.de/uploads/Team/NicoBohlinger/michelle_saia_master_thesis.pdf)).
+- **Memory** helps in mazes (70 → 81 %, PPO, 10⁸ steps, [2605.02528](https://arxiv.org/abs/2605.02528)); in static clutter 1 / 4 / 8 stacked looks give 65 / 57 / 42 % ([2210.04839](https://arxiv.org/abs/2210.04839), TD3).
+- From 11-21, standing: LayerNorm critic + resets lead at ≥ 2 updates a step ([2403.00514](https://arxiv.org/abs/2403.00514)); no per-seed record of Zoo SAC losing its walk at 1–2M; judge an eval on ≥ 50 episodes, one CPU type.
 
-**Reading our two signatures against the record**
-1. *Critic runs away* — fits both: Q rises while the earned return falls (s1; E2c's generic overestimate). Record's best-supported cure: LayerNorm critic (+ resets). **But E2c already HAS SBX's `layer_norm=True` and still loses 10/10** → LN alone is not the cure in his world; J10's row has none (Zoo recipe).
-2. *Primacy / lost plasticity* — fits E2c weakly (it learned, so it was plastic early), s1 poorly (best at 1.5M, then a fall). Test: resets every 2e5, buffer kept.
-3. *α rising as the fall begins* (s1 .009 → .024): SAC's auto α rises when entropy falls under its target — a sharpening policy. No published source found tying a rising α to a coming collapse (not verified).
+**Ours, off files today (decides nothing)**
+- **He has almost never eaten hungry.** Births are at energy .83–1. Late halves of five lives: ≈ 16 of 8,536 meals below .3; ≈ 2 % of his memories (inf) lie there, nearly all from lives that ended unfed. Replaying those repeats failures.
+- Two causes look weak (§38): *hunger alone* (a fed moment's value for any one sense leaves his aim at .23–.37); *no memory* (13 of 18 rescues came before the rule's first give-up).
 
-**Recipes on record to keep a learned skill** (published, not home-made; for the forge pool / J10 repair, each a race arm): (a) LN critic — J10 only, E2c already has it; (b) full resets every 2×10^5 steps, buffer kept (Nikishin; Nauman's most robust at RR 16); (c) TQC instead of SAC (Zoo entry exists, SBX has it — check); (d) SimBa encoder. A kept-best checkpoint is NOT a learning fix and breaks "never stops learning".
+**Candidates**
+1. **The critic picks among 16 headings, at acting only.** Published in kind (SAVO); no training. Needs a critic that is right there: unknown.
+2. **Some lives begin in his own stored trapped, hungry moments** (10–20 % of decisions, near-copies dropped). A curriculum, not a part of him. Hazard: ordinary eating suffers.
+3. **Hungry births** (wider `random_needs`, exists). Cheapest; untested in print.
+4. **A learning rate that falls inside each cycle.** Decay .892 / .863 without ([SimbaV2](https://arxiv.org/abs/2502.15280)); never between resets. **Ceiling +12 % (§38), likely 3–5 % (inf): ten seeds cannot see it in meals.** Near zero it is a frozen Jack.
+- Not supported: PER, stacked looks, a fine on big pushes, clipped critic targets (−2.7 %, [TD7](https://arxiv.org/abs/2306.02451)).
 
-**The eval across CPUs.** Not answered by any source read here. MuJoCo bit-reproducibility across CPU builds is not promised (not verified — MuJoCo docs not read). rliable (Agarwal 2021, [2108.13264](https://arxiv.org/abs/2108.13264)) argues for interval estimates over point scores; a 10-episode deterministic eval with 1–3 early falls is a coin-flip-sized sample. Consequence for re-registration: more eval episodes (≥ 50) and the verdict read on ONE CPU type, stated.
+**Ours beside theirs**
 
-**What the record does NOT answer** (cheapest first)
-- Is s1's fall the recipe or chaos? Continue s1 from its 1.5M `model.zip` + replay with a different RNG seed, twice, to 2M (2 CPU kernels, ~5 h each). Prediction: if the recipe, ≥ 1 of 2 falls again; if chaos, 0.
-- Does Zoo SAC on Humanoid-v4 lose its walk late in other seeds? Needs per-seed curves (SimBaV2's released logs, if any) — a read, not a run.
-- Win-then-lose in his world with LN already on: resets (b) vs TQC (c) vs plain, E2c's E-food arm, 5 seeds, 300k — the forge's round, frozen by the Director.
+| setting | published | ours | cost |
+|---|---|---|---|
+| redraw | 200k | 50k (`pilot_b2.py:879`) | DIFFERS: 1/5 of life relearning |
+| life limit | 1,000 steps ends jams | 9,000 (`pilot_b.py:146`) | DIFFERS: jammed till he starves |
+| LayerNorm | critic, or both: alike | critic (`pilot_b.py:378`) | same |
+| need at birth | random (2111.11647) | .83–1 (`jack_env.py:993`) | DIFFERS: 0.2 % of meals hungry |
 
-**Not verified.** SBX's `layer_norm` placement (critic only or both) and whether SBX ships TQC; MuJoCo's cross-CPU determinism; whether any Zoo per-seed Humanoid curve dips.
+**Known-answer check.** For 1: in the 17 fed lives the critic's best heading lies within 45° of food at least as often as his push (.41), shuffled .25. AFU's one-step toy (20k steps, minutes on a CPU; plot only) shows the trap.
+
+**What the record does NOT answer**
+- **E1. Critic or actor? Nearly free, first.** `hand_over.py`'s 24 dry lives, new arm: his critic picks the heading; twin: its scores shuffled. Needs `model.zip` of brains 1464–1466, 1468 from their finished kernels (the box kept actors only). ≈ 15 box-min (inf). ≥ 12 of 24 fed and p < .05 over him and the twin → the ACTOR: candidate 1 to the forge. ≤ 8 → the critic: candidate 2. **Predict ≤ 8 (65 %).**
+- **E2, only if E1 says critic.** Candidate 2, a twin begun in stored FED moments with needs lowered alike, and the seat; 10 seeds × 500k, ≈ 70 kernel-h an arm; ordinary lives only: starvations ≤ .67 ×, meals not below. Predict .6–.8 ×. Read LAB's turned memories first.
+
+**Not verified.** *Plot* values; D'Oro 2023 (blocked); the thesis is not peer-reviewed. **Not found:** a constant redraw ≤ 50k at 1 update a step; near-death sampling, hungry births or restarts under resets with SAC; any test that parts critic from actor at a wall.
 
 ## 22. Five keep-it knobs with no prior: 3-step returns, temperature cap and target, critic weight decay, DroQ / CrossQ on a CPU, a narrow net at a high update ratio (2026-11-21; serves the forge's F2 pool, M3; answers INBOX `RESEARCH:` FORGE 02:45)
 
