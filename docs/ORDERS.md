@@ -165,7 +165,7 @@ serves: M3 (his learning rule, by race), M7 · philosophy 3, 7.
 state: 12-26 18:25 (JACK) **W50 READ: line 3, BOTH** (RESULT, INBOX). Forgetting costs him 0.19 meals per 1k (p .045), over-drawing recent life 0.62 (10 of 10 seeds), so the mix is the larger half.
 **`keep_swap`'s Kaggle job, waiter and read-once reader are BUILT, the page stays DRAFT** (`keep_swap_job.py`, 80 cells, HALF dropped). Timed: ≈ 17 kernel-h for all, not 56, 2.9 GB a cell. The first timing kernel died 4 of 4 (old saved bodies unreadable); mended.
 NEXT: the sitting's: freeze as is, or with the other rule (INBOX); then the two launch lines on the page. Nothing by hand before that.
-Rerun: unit 1 of 14 home, 2 and 3 flying, reader armed (`rerun/waiter.log`). `STOP` = which cell to relaunch once.
+Rerun: unit 1 of 14 home, 2, 3 and 4 flying (18:37Z), reader armed (`rerun/waiter.log`). `STOP` = which cell to relaunch once.
 
 ### J69 — Brain A on W53's 30 GPU hours (from Sat 01-02; rulings 260, 278)
 part: His brain (A) · stage: 2 · step: 4 (pilot) · prior: `a_pilot_v7.md`, `a_eye_paired.md`; PUBLISHED_PRIORS §1, §5, §36

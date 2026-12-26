@@ -7028,3 +7028,8 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Built on the branch: `keep_swap_job.py`, `swap_wait.sh`, reader, tests; page stays DRAFT. Its odds after W50 are poor (≈ 1 in 4): question for the sitting. Timing kernel on a life that never learned: the first died 4 of 4 (round 3's saved bodies are found by line number, and the world file moved), the second is whole: ≈ 17 kernel-h for the test, not 56. It also showed my reader would have refused every judged cell (a cycle ends at 50,016, not 50,000); both mended and tested.
 - Mended: `test_seat_queue.sh` counted only maze kernels, so it failed whenever the LAB's or J70's was flying; passes again.
 - J61's 5th and J68's 4th kernels still out, no GPU read yet; J70 ≈ 20Z. Served: 3 (his memory, by measurement), 4, 7 (what he takes along to a person's machine).
+
+## 2026-12-26 18:42Z · JACK · No read due, nothing open to freeze, launch or build: slot ended at once (usage rule (b))
+- Moved by itself: P6's rerun unit 4 took the last free CPU seat at 18:37 (units 2, 3, 4, J70 and LAB's turned memories: 5 of 5 by our own count). No kernel came home since the last slot.
+- J61's 5th kernel (pushed 17:10) and J68's 4th (pushed 13:06) are not home; Kaggle would not say how they stand (429). Quota 6.86 GPU-h left, down 1.01 h in 56 min, so about one kernel is running, not two. Still to fly ≈ 5.8–7.2 h: if J68's 4th had not started by 17:24, its 5th may run out of hours by ≈ 0.3 h.
+- J70's read ≈ 20Z. All chains and waiters alive on the box. Usage 19 %. `/` 3.7 GB, `/data` 25 GB free. Served: none directly; it saves usage for the reads.
