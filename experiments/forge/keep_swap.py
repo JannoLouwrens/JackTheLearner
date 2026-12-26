@@ -91,6 +91,28 @@ def store(arm: str, src: ReplayBuffer, seed: int, lived: int = LIVED, keep: int 
     return b
 
 
+def past(carry, venv, algo, want: dict):
+    """(model with its replay, input scales, meta) of a carried life WITHOUT its saved body. The body is pickled against the line numbers of the
+    code that saved it, so round 3's could not be loaded on 12-26 (first timing kernel); this test never uses it: he starts in a new one."""
+    import pickle
+    from pathlib import Path
+
+    from experiments.forge import r1_run as rr
+    d = Path(carry)
+    if not rr.carry_whole(d):
+        raise rr.Refused(f"{d} is not a whole carry")
+    meta = json.loads((d / "carry.json").read_text())
+    if any(meta.get(k) != v for k, v in want.items()):
+        raise rr.Refused(f"the carry at {d} is another run's: {want}")
+    m = algo.load(str(d / "model.zip"), env=venv)
+    m.load_replay_buffer(str(d / "replay.pkl"))
+    with open(d / "carry.pkl", "rb") as f:
+        rms = pickle.load(f)["obs_rms"]
+    if rms is None or int(m.num_timesteps) != int(meta["decisions"]):
+        raise rr.Refused(f"the carry at {d} has no input scales, or its brain is of another moment")
+    return m, rms, meta
+
+
 def run_cell(arm: str, seed: int, net: int, carry, *, life_arm: str = "R3-BK1", cycle: int = CYCLE, **sizes) -> dict:
     """One cell: fresh nets (number `net`) live `cycle` decisions on `arm`'s store of the life carried at `carry`.
     From that life come its first rows, its input scales and its temperature (K1's reset keeps both); nets, optimisers and body are new."""
@@ -109,7 +131,7 @@ def run_cell(arm: str, seed: int, net: int, carry, *, life_arm: str = "R3-BK1", 
 
     def env():
         return VecNormalize(DummyVecEnv([lambda: rr.carried_lives_cls()(world(seed))]), norm_obs=True, norm_reward=False, clip_obs=10.0)
-    old, _, meta = rr._carry_load(carry, env(), SAC, {"j24_arm": life_arm, "seed": int(seed)})
+    old, scales, meta = past(carry, env(), SAC, {"j24_arm": life_arm, "seed": int(seed)})
     kw = _learner_kw(arm_cfg(life_arm))
     unknown = set(kw) - {"lr", "ent_coef", "param_resets", "trace"}
     if unknown or kw["ent_coef"] != "auto":
@@ -124,7 +146,7 @@ def run_cell(arm: str, seed: int, net: int, carry, *, life_arm: str = "R3-BK1", 
     np.random.seed([int(seed), int(net)])
     model.replay_buffer = store(arm, old.replay_buffer, seed, cycle=cycle, **sizes)
     model.ent_coef_state = old.ent_coef_state
-    venv.obs_rms = old.env.obs_rms
+    venv.obs_rms = scales
     alpha = float(np.exp(old.ent_coef_state.params["log_ent_coef"]))
     from_t = int(meta["decisions"])
     del old

@@ -51,6 +51,23 @@ def main():
         assert wa == wb and strip(a) == strip(b), "the same cell twice is not the same cell"
         assert a["decisions"] == 128 and a["updates"] == 128, (a["decisions"], a["updates"])
         assert ma.replay_buffer.size() == 128 and (ma.replay_buffer.old.observations[:, 0] == seen[0][K.kept_rows("EVEN", tj.SEED, 300, 200, 10), 0]).all()
+        # the loader is not the chain's own any more (12-26): same rows, scales and temperature as that one gives, and the saved body is not needed
+        from sbx import SAC
+        from stable_baselines3.common.vec_env import DummyVecEnv, VecNormalize
+        from experiments.forge import r1_run as rr
+        from experiments.pilot_b2 import PILOT_RULE, pilot_world
+        world = pilot_world("R4-BK1", *(PILOT_RULE[k] for k in ("food_floor_only", "eye_frame", "motor_frame", "native_substep")))
+        ve = lambda: VecNormalize(DummyVecEnv([lambda: rr.carried_lives_cls()(world(tj.SEED))]), norm_obs=True, norm_reward=False, clip_obs=10.0)
+        want = {"j24_arm": "R4-BK1", "seed": tj.SEED}
+        o1, _, m1 = rr._carry_load(d / "carry", ve(), SAC, want)
+        o2, rms, m2 = K.past(d / "carry", ve(), SAC, want)
+        assert m1 == m2 and (o1.env.obs_rms.mean == rms.mean).all() and (o1.env.obs_rms.var == rms.var).all() and o1.env.obs_rms.count == rms.count
+        assert float(o1.ent_coef_state.params["log_ent_coef"]) == float(o2.ent_coef_state.params["log_ent_coef"])
+        assert o1.replay_buffer.pos == o2.replay_buffer.pos and all((getattr(o1.replay_buffer, x) == getattr(o2.replay_buffer, x)).all() for x in K.COLUMNS)
+        body = (d / "carry" / "life.pkl").read_bytes()
+        (d / "carry" / "life.pkl").write_bytes(b"a body this code cannot read")
+        assert cell("EVEN", 0)[1] == wa, "the saved body changed the cell"
+        (d / "carry" / "life.pkl").write_bytes(body)
         n = ma.env.obs_rms.count
         assert 384 + 128 <= n < 384 + 140, f"input scales are not the life's, carried on: {n}"
         c, wc, _ = cell("RUNS", 0)

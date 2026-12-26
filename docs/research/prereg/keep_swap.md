@@ -78,6 +78,8 @@ The cell (`run_cell`) runs on a tiny real life (`tests/test_keep_swap_cell.py`):
 **The Kaggle job** (`experiments/forge/keep_swap_job.py`, `tests/test_keep_swap_job.py`): one replay a kernel, its round-3 kernel mounted and checked against its receipt, eight cells, four at a time;
 a judged replay is refused on a draft; `read` runs once, on ten whole files. `scripts/swap_wait.sh PIN UNIT...` takes the seats and reads (`scripts/test_swap_wait.sh`).
 **Owed before a freeze:** the timing cell's numbers (the four stores at full size, 10,000 decisions, on R3-BK1-lr0 s1466; log `/data/jack-logs/forge/r4/swap/wait_timing.log`).
+The first timing kernel (18:14Z) died in all four cells: round 3's saved bodies cannot be read by today's code (they are found by line number). The cell never uses that body, so it now
+loads only the rows, scales and temperature, shown equal to the old loader's. World code since round 3: new options, all default off.
 **After the stamp:** push, a clean worktree at the pin, then two waiters, `swap_wait.sh PIN 1461 1462 1463 1464 1465` and `swap_wait.sh PIN 1466 1467 1468 1469 1470`.
 
 ## Branches
