@@ -5893,3 +5893,18 @@ Why not hold: the hours are free, no other job is priced for them, J61's 13.7 T4
 (3) **Accepted as they are:** the T4 venue (all 30 cells on it), the twin's place never at food, both changed before any judged cell. Seeds, arms, length, refusal lines and the 1.3 × over Rx do not move.
 (4) **Its branches launch nothing.** TOLD PAYS lets a sitting pick a memory learner; it starts none. V7 stays NOT PASSED. LAB's arm BL is not added: it would be its own page.
 (5) **Bound:** 12.6 T4-h, the launcher's stop at 16, one relaunch of an errored cell (ruling 197). No seed is added.
+
+## 2026-12-26 03:53 UTC — Director, answers between sittings: rulings 271–272
+
+**271 — W50 is frozen by this ruling and queued last (J64).** Asked: freeze `r4w_forget_or_mix.md`, or hold for a sitting (the worker's default)? Freeze.
+Why not hold: it names no arm and moves no seat, its rule was written before any W50 cell, it changes one number of an arm already flown, and each line sends its result back to INBOX. Its answer bears on what he must take along to a person's machine (END-FIT row 2). At the top of the rerun's price round 4 comes to ≈ 282 of its 300 kernel-h.
+(1) **Before the stamp, wording only.** The page's odds say an even split is called one cause six times in ten. So line 1 reads "what he forgot is the larger cost seen; a cost of the mix is not excluded", and line 2 the same the other way round. `r4w_read` prints that sentence with the verdict, and any headline carries it with both gaps and their intervals. If the lives match K1-R's up to 200k on 0 of 10 seeds, the headline also says that sameness rests on the meal rates alone. No threshold, window, seed or arm moves.
+(2) **Then JACK stamps** (`**STATUS: FROZEN 2026-12-26 (JACK; ruling 271 is the freeze)`), commits, pushes, makes clean worktrees at that pin, appends the four `r4w` rows LAST in `seat_queue.txt` and arms the reader. It never goes ahead of J66 or the rerun.
+(3) **Its branches launch nothing.** Whatever the line, W50 or a small evenly drawn store enters only a later round, on fresh seeds, by a sitting. Line 1 does not say how much of his life is enough: only 300k kept and all kept are compared.
+(4) **Bound:** 10 cells, ≈ 24 kernel-h, one relaunch of an errored cell (ruling 197), round 4 within 300 in all. No seed is added.
+
+**272 — `T0.17` stays FAIL until `W1.04` really runs again (S48).** Asked: leave it, or teach the amend command to date an old row? Leave it.
+Why: `W1.04`'s 11-17 row carries no date, commit or code hash, and the fault that wrote it is repaired (`06bab4bd`). A date supplied now would be a reconstruction written as a record, which is what `T0.17` is there to catch. It would also stale `T1.14` (1.1 GPU-h, 18 tests on it), and no test depends on `T0.17`.
+(1) The clause does not move, the row is not edited or deleted, and `T0.17` stays counted as a FAIL. S48 treats it as handled.
+(2) `W1.04` is not run to clear it: it is parked (ruling 41). Its re-read was due 2026-11-25 and is owed by a sitting.
+(3) SYSTEM goes on to `T0.23`, then `T0.35`.
