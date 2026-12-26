@@ -4132,19 +4132,19 @@
         "detached:chain_r4w_3.log": 794.94,
         "detached:chain_r4w_4.log": 395.81,
         "detached:d.log": 764.87,
-        "detached:fly.log": 2161.58,
+        "detached:fly.log": 2178.41,
         "detached:judge.log": 202.42,
         "detached:reader.log": 84.37,
         "detached:run.log": 1207.67,
         "detached:s7test_3899387.log": 0.09,
         "detached:s7test_3899960.log": 0.1,
         "detached:timing_gpu.log": 29.47,
-        "detached:wait.log": 514.93,
+        "detached:wait.log": 523.03,
         "detached:wait_1.log": 0.15,
         "detached:wait_timing.log": 52.63,
-        "detached:waiter.log": 109.91
+        "detached:waiter.log": 110.21
       },
-      "used_s": 14906.81
+      "used_s": 14932.04
     }
   },
   "last_child_s": {
