@@ -898,6 +898,8 @@ Kept from 11-20 (old text): Craftax lives ~200 steps; L2 interfered in Rainbow, 
 
 ## 21. Win-then-lose: a SAC learner that loses a skill it had learned, and an eval that changes with the CPU (2026-11-21; serves J10's repair, the forge's eating wall, M3, M4; answers INBOX `RESEARCH:` JACK 01:20)
 
+*(Re-check picked 2026-12-26 16:08Z, for M3 and the 12-26 finding that a starving Jack ignores food he sees: (A) why he is best 10–30k decisions after a redraw and then declines; (B) what cures bad pushes in rare, dire moments; (C) stuck at walls: critic wrong, or actor not following it. Notes: `/data/jack-research/sec21r_1226/`.)*
+
 **Question.** Two learners lose a skill they had. J10 s1 (SBX SAC, Zoo Humanoid-v4 entry, no LayerNorm): R 5,621, 0/10 falls at 1.5M → 581, 10/10 at 2M; α .009 → .024; Q(s0) 514 → 547 while the return fell. E2c (SBX SAC **with** `layer_norm=True`, `pilot_b.py:301`): 10/10 food runs win whole lives, then lose them (last capped life 81–189k of 300k), and the critic overestimates in every run, controls too. What does the record say about late loss, its causes, and a published "keep it" recipe? And is a deterministic 10-episode eval that moves 5,834 → 5,552 on the same weights across CPUs normal?
 
 **Already known** (abstracts read verbatim through the arXiv API; 2403.00514, 2110.11222, 2005.04269 read in their TeX source)
