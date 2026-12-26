@@ -7099,3 +7099,8 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - `e4_d_1m.md` FROZEN by ruling 276. Box check at today's code: H, Z and D give the hashes on record, so the home rows can still be paired as far as the box can tell.
 - Built and tested: `e41m_wait.sh` (two-pin check, then timing, each on the next free seat), `r4_wait.sh e41m` (the read), and `seat_queue.sh` now counts both checks. Next: price, then the ten rows (J61's state).
 - J68's last kernel and J70's are not home (J70's limit ≈ 01:18Z). GPU 1.76 h left, usage 23 %, `/` 3.7 GB, `/data` 25 GB. Served: 2, 3, 4.
+
+## 2026-12-26 23:39Z · JACK · No read due, nothing open to freeze, launch or build: slot ended at once (usage rule (b))
+- J61's two owed kernels wait for a seat (23:31Z: 5 of 5 taken). J70's kernel is not home (limit ≈ 01:18Z), J68's 5th is not home; Kaggle was not asked about either. `kaggle quota`: 1.51 GPU-h left, no room for a lost kernel.
+- Next slot: J70's `wait.log`, then J68's `fly.log`, then `/data/jack-logs/e4/1m/wait.log` (`BOTH HOME` → price, ten rows, reader). All these waiters are alive (process list).
+- `/` 3.7 GB, `/data` 25 GB free. Served: none directly; it saves usage for the reads.
