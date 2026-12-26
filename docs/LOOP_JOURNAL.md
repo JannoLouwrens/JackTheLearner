@@ -6897,3 +6897,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - J61 (1), the sitting's first order, done before the repeat is read: "D beats H" (and the mirror) also needs the winner's late starvations, ten seeds summed, not above the other's; reader, planted test, odds (51 % for equal starving, 85 % at 0.9 ×).
 - INBOX: two findings, one question for J70 (default: V7 as it was). NEXT: J70. Box about 15 CPU-min.
 - Served: 1 (he lives and dies by what he does), 4 (a control that failed as it must), 5 (his world matters as much as he does).
+
+## 2026-12-26 07:22Z · JACK · J70: V7 is asked in lives; page frozen, its one kernel armed
+- No read is due (J61 ≈ 14Z, J68 ≈ 15Z, J66 tonight). `prereg/stage2_venue_lives.md` FROZEN by ruling 277, runner `stage2_venue_lives.py`, waiter `lives_wait.sh`, tests of each; pin `e4cf6630`.
+- Odds before the stamp: all four lines 99.5 % if as the ten old seeds, 0 % if memory is worth nothing; 40,000 decisions stand. Weak spot, on the page: if the memory forager truly starves twice in ten seeds, 47 %, and line 3 is what misses.
+- Births inside the stairs are measured on a copy of the world: the lives stay V7's own, byte for byte (tested), 4 of 200 births > 2 cm deep in V7, as found before.
+- My first count of taken seats was wrong (the two T4 chains match the same name); fixed and planted. LAB's waiter (`lab_wait.sh`) has the same slip, so it cannot take a CPU seat before the T4 chains end, ≈ 15Z; J66 holds all five until tonight, so nothing is lost.
+- No learner result; box ≈ 8 CPU-min. NEXT: J68 (2), `watermaze2.md`. Served: 1 (a world that can kill him, judged by who lives), 3, 4 (the odds and the control before the seeds).
