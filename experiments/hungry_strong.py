@@ -78,12 +78,13 @@ def weaken(w, arm):
         d.gear_scale = lambda: FLOOR + (1 - FLOOR) * d.state.i
     elif arm == "F":
         d.gear_scale = lambda: FLOOR
-    elif arm not in ("W", "W2"):
+    elif arm not in ("W", "W2", "H"):
         raise ValueError(arm)
 
 
 def life(z, seed, arm, e0=E0, cap=CAP, trace=None, then=None):
-    """then: "WB" / "NB", what the life becomes once dry."""
+    """then: "WB" / "NB", what the life becomes once dry; "HB" / "XB" and arm "H": hand_over.py's rule makes the pushes."""
+    from experiments.j24_bins_forager import BinsForager
     from experiments import drives
     from experiments.pilot_b2 import PILOT_RULE as R, pilot_world
     env = pilot_world("R3-BK1", R["food_floor_only"], R["eye_frame"], R["motor_frame"], R["native_substep"])(seed)
@@ -96,13 +97,17 @@ def life(z, seed, arm, e0=E0, cap=CAP, trace=None, then=None):
     o = je._obs(w.observe())
     weaken(w, arm)
     a, end, v, gear = Actor(z, np.random.default_rng([seed, int(arm == "W2")])), "cap", [], []
+    if arm == "H":
+        a = BinsForager(seed)
     dry = None
     for t in range(cap):
         if dry is None and w.drives.state.e < DRY:
             dry = t
             if then:
                 a.rng, a.n = np.random.default_rng([seed, int(arm == "W2"), 2]), 0
-                weaken(w, {"WB": "W", "NB": "N"}[then])
+                weaken(w, {"WB": "W", "NB": "N", "HB": "W", "XB": "W"}[then])
+                if then in ("HB", "XB"):
+                    a = BinsForager(seed, shuffle_bins=then == "XB")
         gear.append(w.drives.gear_scale())
         u = a.act(np.asarray(o, float))
         o, r, term, trunc, info = env.step(u)
