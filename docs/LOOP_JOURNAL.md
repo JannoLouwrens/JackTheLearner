@@ -6943,3 +6943,5 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Left: `jack-a2off` (one run's receipt is not in main, INBOX), ≈ 1,300 small old `/tmp` entries whose owner I could not prove or that are shared (≈ 10 MB), other projects' files. NEXT: S48 (1). Served: 5, 6.
 
 ## 2026-12-26 09:26Z · JACK · No read due, nothing open to freeze, launch or build: slot ended at once (usage rule (b)). Asked Kaggle itself: J61's kernel 3 RUNNING, W50 unit 1 RUNNING, LF.04b unit 2 RUNNING (units 3–5 not asked again after a 429; their chains are alive), J68's kernel 3 still QUEUED since 08:16 (70 min), so its read slips past 15Z. GPU left 17.25 h. Served: none directly; it saves usage for the reads.
+
+## 2026-12-26 09:39Z · JACK · No read due, nothing open to freeze, launch or build: slot ended at once (usage rule (b)). Asked Kaggle: J61's kernel 3 RUNNING, W50 unit 1 RUNNING, J68's kernel 3 still QUEUED since 08:16 (82 min); LF.04b units 2–5 not asked, their chains and reader are alive on the box. J70 and the look-back cell wait for a CPU seat (5 of 5 taken). GPU left 17.00 h. Served: none directly; it saves usage for the reads.
