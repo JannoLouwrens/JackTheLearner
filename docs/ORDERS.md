@@ -204,7 +204,9 @@ state: 12-26 09:20 (SYSTEM) DONE, commit "S49: disk". `/` 3.2 → 3.7 GB free, `
 **Do.** (1) **`T0.13` prints, for each gate, the keys it excuses as "redundant"** (reporting only, clause untouched): OVERSIGHT 12-26 finding 4 showed an "either will do" gate is excused in silence. Plant `sum([good, control]) >= 1` in its test and show it is listed. (2) `T0.23`, then `T0.35`: read the failing clause, REPAIR the fault it names, one a slot. Never touch the clause.
 serves: philosophy 4.
 **done when:** (1) prints, and `T0.23` and `T0.35` pass or their fault is in INBOX.
-state: 12-26 03:20 (SYSTEM) Fates written; `T0.13` PASS; `T0.17` repaired, its row stays FAIL on `W1.04`'s old undated row (ruling 272, handled). NEXT `T0.23`: only `readonly_still_works` fails, because `run status` exits 2 while a ratchet is red (ruling 43: make the ratchets green honestly). Then `T0.35`: undeclared imports (12 tests direct, 8 through others) and 1 stale excuse (`D1.0`).
+state: 12-26 15:10 (SYSTEM) **(1) DONE:** `run T0.13` now prints `all_excused_keys` first, gate by gate (10 gates, 63 keys today); the planted `sum([good, control]) >= 1` must be listed or the run stops. Clause untouched, PASS.
+NEXT `T0.23`: only `readonly_still_works` fails, because `run status` exits 2 on two counters off their floor. (a) `live_unauditable_pairs` fell 22 → 9: lower the constant in `protocol.py`. (b) `gpu_unattributed_jobs` 351 against 21: 263 were sent with no name, 88 have no row at all, ≈ 192 GPU-h together; the race launchers still send none (778 of the last 786 attempts, CPU ones too). Mend the launchers (set a name in `JACK_SPEC_ID`, but read `gpu.py:1586` first), then name old jobs only where a log proves it; never raise the floor.
+Then `T0.35`: undeclared imports (12 tests direct, 8 through others) and 1 stale excuse (`D1.0`). `T0.17` stays FAIL on `W1.04`'s old row (ruling 272).
 
 ## INBOX — one line each, workers add, the Director empties
 - **OWNER 12-24 14:15 SAST, standing — THE LAPTOP IS OFF:** "stop using my laptop for a while, and use other resources." See Venues. Only the owner lifts it.
