@@ -5884,7 +5884,7 @@ Why it is sound: the gate missed on headroom only (P ≥ 3 R on 7 of 10, 8 neede
 (4) **The launch**, only after `j67-walls` has ended (one heavy job at a time; tradelab first). `scripts/l7_after_gate.sh` stays as it is, so no later job can pass a missed gate through it. By hand, its own two commands: `scp -q -o BatchMode=yes scripts/laptop_brain_b.sh asus:jack/laptop_brain_b.sh`, then `ssh -n -o BatchMode=yes asus '~/bin/laprun j68-l7 -- bash $HOME/jack/laptop_brain_b.sh eae592e28b6ec2feb85e6c7589205a9da2cf3b9d l7'`. While it runs, arm the waiter from MAIN with `JACK_WATCHER=laptop scripts/launch_detached.sh /data/jack-logs/j68/l7/waiter269.log` and that script's last line (`scripts/laptop_wait.sh j68-l7 …`, D = `/data/jack-logs/j68/l7`).
 (5) **Bound:** 20 cells, ≈ 8–10 h. The timing cell's stop at 14 h stands; if it stops, INBOX and hold for the sitting. No seed is added.
 
-## 2026-12-26 00:58 UTC — Director, answers between sittings: ruling 270
+## 2026-12-26 00:53 UTC — Director, answers between sittings: ruling 270
 
 **270 — `l7_places.md` flies on W52's free T4 hours, after one added line that can only make a pass harder (J68).** Asked: freeze as written, or hold for the sitting (the worker's default)? Option A, amended; the worker makes the change and stamps it.
 Why not hold: the hours are free, no other job is priced for them, J61's 13.7 T4-h stay reserved by the launcher itself, and the sitting needs this answer before it can choose any memory race. Ruling 269's "until a sitting rules" kept out the learners that FOLLOW L7 (J69, B-mem, the wiped B-mem, B + clock); that stands. This is L7's own check again, with fresh seeds.
