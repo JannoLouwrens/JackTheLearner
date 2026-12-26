@@ -53,10 +53,12 @@ probe (D's replay at 1M is about as large as Z's 9.6 GB).
 
 ## Owed before a freeze
 - The variant, its reader, and a planted test in which each clause fails alone.
-- The home H and Z rows can be paired, first half shown (12-25): at `9da57d6f` and at `c402f11e` the arm settings are equal, and one scripted walk of
-  3,000 decisions gives the same bytes of senses and reward on seeds 3201 and 3204 for both arms. No death fell in those walks, so rebirth is not covered.
-  Still owed at the final pin: the same check through a death, and the learner itself (one 20k chunk of H, same trace on one machine).
-  If either fails, the home rows cannot be paired and all ten seeds fly D and H, with Z on five.
+- The home H and Z rows can be paired, on what was checked (`/data/tmp/e4d1m/`): the runs' pin `9da57d6f` against `c402f11e` (12-25) and `12211a68`
+  (12-26). Arm settings equal. A scripted walk of 2,000 decisions with two forced hunger deaths and rebirths gives the same bytes of senses and reward on
+  all five seeds, both arms. The learner itself, H and Z, one seed, 1,536 decisions (1,216 updates, warm-up shortened to 300): same lives, same trace.
+  **Not covered:** the redraw of his nets at 50k, a carry between sessions, death by thirst or poison. Still owed at the final pin: the same three
+  checks, and one 60k chunk of H on Kaggle (it crosses a redraw), its first lives equal to a home row's. If that fails, the home rows cannot be paired
+  and all ten seeds fly D and H, with Z on five.
 
 ## Branches
 - **D beats H** → D is proposed for the Eye seat by a sitting. · **Not told apart** → H stays; which eye suits the finished Jack (END-FIT) is the

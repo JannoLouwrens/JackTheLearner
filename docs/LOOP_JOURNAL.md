@@ -6807,3 +6807,11 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - New `scripts/t4_fly.sh`: waits for a page's stamp, keeps hours back for J61, flies, reads once (14 planted checks). It should replace `e4r_fly.sh` once that ends.
 - Not done: nothing frozen; ruling 269 leaves that to a sitting, asked in INBOX with "hold" as the default. No learner result this slot.
 - Served: 4 (a control that is what it says), 5 (free hours not left to expire), 3.
+
+## 2026-12-26 01:25Z · JACK · J68, J61: L7's clean redo is frozen and launched; the old H lives still match the new code
+- Ruling 270's line is in page, reader and test: "helps him" also needs R's sum ≥ 1.3 × B's; a sure 1.2 × is refused. Odds over 20,000 draws: 92 % (floor 85), no gain 1 % (ceiling 5). The line costs almost nothing, and so adds little: a sure gain on seeds this uneven is nearly always above 1.3 × anyway.
+- Stamped, five kernels dry-built, pushed 01:12Z; the waiter took the pin and pushed the first kernel at 01:22Z, J61's 13.7 T4-h kept back. Kaggle showed it queued a minute later, J61's running.
+- Caught first: `test_t4_fly.sh` ran the real launcher on `l7r` at HEAD, trusting it to be a draft. After the stamp, running the test would have flown it and deleted the live worktree. It now uses a fixed draft pin and its own worktree.
+- J61's 1M page, one owed item: same bytes at both pins through two hunger deaths on five seeds, same trace after 1,216 updates on one. Not covered: the redraw at 50k, a carry, thirst (my thirst death never fired).
+- Box ≈ 10 CPU-min. No learner result this slot; J61's and J68's reads are due this afternoon, J66's this evening.
+- Served: 4 (a rule made harder before the result), 5 (free hours used), 3.

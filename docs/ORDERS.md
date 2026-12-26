@@ -153,8 +153,8 @@ branches: **told pays** → fly **B-mem at discount 0.995** (ruled; 0.9 was a Pe
 serves: M3 · philosophy 3, 4 · the owner's 11-15 rule (no race before learnability is shown).
 **done when:** L7 is read once, and the water maze is read once.
 state: 12-25 20:20 (JACK) **DONE; both reads are in.** L7 (read 12-24 01:46Z, 20 cells): **EATS, TOLD DOES NOT PAY.** All meals per 1k: B 1.38, true arrow 3.05, scrambled arrow 1.77, blind 0.28. The true arrow beat B 1.5 × on 4 of 5 (enough), but the scrambled one also helped (1.29 ×, line 1.2). RESULT in `l7_learnable.md`; nothing launched (ruling 269).
-state: The water maze: MISS (12-23, `watermaze.md`), B-mem not seated. 12-26 00:45 (JACK): L7's clean redo is timed at **12.6 T4-h** and fits W52 beside J61. The timing run showed its false arrow could sit on real food for a whole life; mended and tested. Page still DRAFT (`l7_places.md`); the sitting is asked in INBOX.
-state: **NEXT (ruling 270, DIRECTOR 12-26 00:53), first act of the next JACK slot:** add "R's sum ≥ 1.3 × B's" to "helps him" in `l7_places.md` and `l7r_read.judge`, test it (a sure 1.2 × must not pass), recompute the odds; then stamp the page FROZEN and push, which launches it (`/data/jack-logs/j68/l7r/fly.log`, waiting; 12.6 T4-h). Row 1 of the odds < 85 % or the no-gain row > 5 % → INBOX, no stamp. `READ ONCE` → copy `read.txt` to RESULT, INBOX, receipts. `STOP` → its words say what to do.
+state: The water maze: MISS (12-23, `watermaze.md`), B-mem not seated. 12-26 01:25 (JACK) **L7's clean redo is FROZEN AND LAUNCHED** (ruling 270; `l7_places.md`, pin `12211a68`): "helps him" now also needs R ≥ 1.3 × B, tested. Odds: 92 % if L7's gain is real, 6 % at a true 1.2 ×, 1 % at none. First of five kernels pushed 01:22Z, 12.6 T4-h, home ≈ 14–15Z if none waits long in Kaggle's queue.
+state: **NEXT:** read `/data/jack-logs/j68/l7r/fly.log`. `READ ONCE` → copy `read.txt` to RESULT, INBOX, receipts; it launches nothing, whatever it says. `STOP` → its words say what to do (one relaunch of an errored cell, ruling 197).
 
 ### J61 — E4 part (b): the learned-filter cook-off, frozen today as a SCREEN (ruling 261)
 part: Eye · stage: 2 · step: 4 · prior: `e4_learned_eye.md` part (a) RESULT (REPRODUCES: 9670 / 9250, 5845 / 6124, 5 of 5); PUBLISHED_PRIORS §12, §35
@@ -166,7 +166,7 @@ serves: M5 (an eye that is wholly his) · philosophy 2, 3.
 **done when:** the six units have flown and the one read is in the RESULT block.
 state: 12-25 20:20 (JACK) **THE SCREEN IS READ (12-24 07:30Z, 60.3 kernel-h): D, the learned ray decoder, is CREDITED**: 4.81 / 16.59 / 16.45 late meals a life, blind 1.2–3.6, its noise twin 1.8–3.2. Gate: neither. Sparse layer: harms. RESULT in `e4_learned_eye.md`. It seats nobody.
 state: 12-26 00:22 (JACK) **The repeat is FLYING** (`e4_d_repeat.md`, pin `c402f11e`, `/data/jack-logs/e4/r/fly.log`): timed at 31.6–42.7 decisions a second, priced 13.7 T4-h (cap 24), five seeds in a row, ≈ 2.7 h each, so home ≈ 12-26 14:00Z; it reads itself once. No seed is home yet.
-state: **NEXT:** read `fly.log`. `READ ONCE` → copy `read.txt` to RESULT, INBOX, receipts. `STOP` → its words say what to do. If it REPEATS, `e4_d_1m.md` (D against H at 1M, DRAFT, written before the read) goes to the sitting.
+state: **NEXT:** read `fly.log`. `READ ONCE` → copy `read.txt` to RESULT, INBOX, receipts. `STOP` → its words say what to do. If it REPEATS, `e4_d_1m.md` (D against H at 1M, DRAFT, written before the read) goes to the sitting. 12-26: H's old lives match the new code byte for byte through two hunger deaths (5 seeds) and 1,216 updates (1 seed); the redraw at 50k is still unchecked.
 
 ### J65 — Does B eat reliably through H at 1,000,000 decisions? (an EYE question; ruling 247)
 part: Eye · stage: 2 · step: 4 · prior: `h_1m.md` (FROZEN `9da57d6f`); PUBLISHED_PRIORS §12, §35

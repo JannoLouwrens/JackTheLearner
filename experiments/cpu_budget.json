@@ -4107,18 +4107,18 @@
         "T0.21": 22.37,
         "T0.28": 89.24,
         "T0.31": 5.06,
-        "detached:chain_lf4_1.log": 84.52,
-        "detached:chain_lf4_2.log": 84.53,
-        "detached:chain_lf4_3.log": 73.53,
-        "detached:chain_lf4_4.log": 74.2,
-        "detached:chain_lf4_5.log": 74.63,
-        "detached:fly.log": 82.24,
-        "detached:judge.log": 5.77,
-        "detached:reader.log": 4.6,
+        "detached:chain_lf4_1.log": 95.26,
+        "detached:chain_lf4_2.log": 95.3,
+        "detached:chain_lf4_3.log": 94.78,
+        "detached:chain_lf4_4.log": 95.36,
+        "detached:chain_lf4_5.log": 85.27,
+        "detached:fly.log": 93.3,
+        "detached:judge.log": 6.79,
+        "detached:reader.log": 5.41,
         "detached:timing_gpu.log": 29.47,
-        "detached:waiter.log": 4.68
+        "detached:waiter.log": 5.48
       },
-      "used_s": 635.5
+      "used_s": 723.75
     }
   },
   "last_child_s": {
