@@ -6821,5 +6821,5 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Old pin against new, H and Z: same bytes through hunger and injury deaths (5 seeds), and every net and optimiser hash equal through 1,600 updates, two redraws and a carry (1 seed, schedule shortened). Moving one redraw by 32 decisions breaks it, so it can fail. Not covered: Kaggle's own chips.
 - Built `e41m` (launcher), `e41m_read` and planted tests. Two faults of my draft caught: under E4's names D's late half would have started at 150k and H's at 500k; and two D's in one kernel pass the 19 GB a cut may weigh, so ten kernels, ≈ 160–280 kernel-h, not 185–205. Rule unmoved, still DRAFT, void unless the repeat repeats.
 - `test_j24_launch` had been red since the T4 variants landed (12-25): its two lists of new variants were never updated. Updated; all 33 pass.
-- I read the laptop's status once, as this page's Venues text says and the owner's OFF line forbids; asked in INBOX to strike it. Box ≈ 16 CPU-min, over the 15.
+- I read the laptop's status once, as this page's Venues text says and the owner's OFF line forbids; asked in INBOX to strike it. Box ≈ 22 CPU-min, over the 15 (the meter shows more: it also billed a script that was only waiting).
 - Served: 4 (a comparison checked before it is flown), 2 (an eye wholly his), 3.
