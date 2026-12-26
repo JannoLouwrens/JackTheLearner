@@ -6889,3 +6889,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Real B life, 512 decisions, 9 deaths, 3 resets: three SIGKILLs, one kill half-way through a save, one polite stop, one move: same nets, optimiser, memory rows, diary as the unbroken life. Three planted faults differ, damaged files refused. `test_living_brain` still passes.
 - Cost here: no speed lost (42.3 against 42.2 decisions a second), a save 0.3-0.9 s, 15.7 MB. Not covered: a power cut, another kind of chip living the same life, years of memory in RAM, brain A.
 - No learner result, nothing launched, no flying run uses it. Box about 12 CPU-min. Served: 7 (still learning on people's machines), 1 (he must never stop learning).
+
+## 2026-12-26 06:55Z · JACK · no read due (old orders, then the 06:41 sitting mid-slot): why he starves, part 2, and a fault in his world
+- `experiments/hand_over.py`, rule frozen first: 24 weak, unfed lives of saved B+K1 brains. As he is 3 eat; a hand rule on his own 16 food bins 18; the rule with shuffled bins 3 (births 11-0, p .0005). His body and the room let him eat; his pushes do not.
+- One birth starved in every arm: it lay 11.5 cm inside a stair. 14 of 400 births (V7 6 of 300) are > 2 cm inside the stairs or the ramp; W0's birth check exempts ground. Option `born_free`, default off, tested on four paths; no run uses it.
+- The reader's first print crashed (numpy ints); mended, rule untouched. A look at where he aims while dry runs on: `/data/jack-research/sec38_pay/ours/hand_over/aim.txt`, decides nothing.
+- INBOX: two findings, one question for J70 (default: V7 as it was). NEXT: J61 (1), then J70. Box about 15 CPU-min.
+- Served: 1 (he lives and dies by what he does), 4 (a control that failed as it must), 5 (his world matters as much as he does).
