@@ -35,7 +35,7 @@ exec 9>"${JACK_SEAT_LOCK:-/tmp/jack-seat-queue-v2.lock}"; flock -n 9 || exit 0  
 [ -s "$Q" ] || exit 0
 
 wraps=$(pgrep -af 'experiments\.cpu_budget wrap detached:.* -m experiments\.(j24_launch|forge\.r1_run) chain' || true)
-maze=$(pgrep -fc '^[^ ]*python[^ ]* -m experiments\.(watermaze_launch kernel|lab_lookback submit|stage2_venue_lives submit) ' || true)
+maze=$(pgrep -fc '^[^ ]*python[^ ]* -m experiments\.(watermaze_launch kernel|lab_lookback submit|stage2_venue_lives submit|lab_turned_learn submit) ' || true)
 alive=$(( $(printf '%s' "$wraps" | grep -c .) + maze ))
 [ "$alive" -lt "$SEATS" ] || exit 0          # full: the quiet, common case
 for l in $(find "$LOGS" -name 'chain_*.log' -size +0 -mmin -720 2>/dev/null); do
