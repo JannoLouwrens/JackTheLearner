@@ -459,7 +459,7 @@ Long form: `/data/jack-research/sec10r_{A,B,C}/notes.md` (real-time SAC; bounded
 - (b) **B's per-update ms and decision latency**, burst vs 1-per-decision; minutes on the box. Guess: p99 > 200 ms burst, < 50 ms spread.
 - (c) **A size1m updates/s on a CPU**, one short Kaggle cell. Guess 1–5/s: ratio 512 at 5 Hz marginal.
 - (d) Lives > 1M: SAC + 1M FIFO collapses after a world change (streaming Fig 4); resets there untested.
-- (e) **12-26 (JACK): must his memory be bounded at all? By arithmetic, not for room.** Kept once (`lean_replay.py`), a decision on eye H is ≈ 1.5 KB (61.8 MB for 40,000, measured), on `bins16` ≈ 0.5 KB (width). Awake 16 h a day at 5 a second is 105M decisions a year: ≈ 160 GB or ≈ 55 GB. Too much for RAM, fits a 1 TB disk for years; one update a decision reads 1,280 rows a second, ≈ 2 MB/s, an SSD's light work **(inf, not timed)**. More senses cost more. Open, and the record warns: Continual World's learner that kept all 20M stopped forgetting **and** stopped learning new things. Clean first test: whole life kept, batches half recent (`forge_r4.md`, last block).
+- (e) **12-26 (JACK): must his memory be bounded at all? By arithmetic, not for room.** Kept once (`lean_replay.py`), a decision on eye H is ≈ 1.5 KB (61.8 MB for 40,000, measured), on `bins16` ≈ 0.5 KB (width). Awake 16 h a day at 5 a second is 105M decisions a year: ≈ 160 GB or ≈ 55 GB. Too much for RAM, fits a 1 TB disk for years; one update a decision reads 1,280 rows a second, ≈ 2 MB/s, an SSD's light work **(inf, not timed)**. More senses cost more. Open, and the record warns: Continual World's learner that kept all 20M stopped forgetting **and** stopped learning new things. Clean first test: whole life kept, batches half recent (`forge_r4.md`, last block). **§39: at years the limit is dilution, not disk.**
 
 **Not verified:** D'Oro 2023 small-buffer ablation; AltNet's number; streaming App. E.9; Reset & Distill sweep; DayDreamer's learner; any Apple-silicon SAC/Dreamer timing (none found); laptop core speed and per-update ms (assumed); DreamerV3 replay bytes/step.
 
@@ -1690,6 +1690,53 @@ If B+K1's meals fell at random at his own mean rate he would starve **0.0** per 
 
 ## 39. How much of his life must he keep, and how should his batches draw from it (2026-12-26; serves J64: K1-R's loss, `prereg/r4w_forget_or_mix.md`, END-FIT row 2, M7; extends §10 candidates 2–3)
 
-IN PROGRESS 12-26 04:10Z. Notes: `/data/jack-research/sec39_keep/{A,B,C}/notes.md`.
+Long form: `/data/jack-research/sec39_keep/` — `A/` store size, `B/` batch mix, `C/` lives longer than the store, `ours/` = our records re-counted after the results were known. *plot* = read off a figure.
 
-**Question.** B + K1 keeping 300k decisions (100k recent + 200k sample, half and half) stops improving at 200k and eats 0.73 × the whole-life seat (10 of 10). Forgetting, or the batch mix? And what is the smallest store that does not cost him?
+**Question.** B+K1 keeping 100k recent + a 200k even sample, batches half and half (K1-R), eats 0.73 × the whole-life seat from 200k on. Lost memories, or the mix? What is the smallest store that costs nothing?
+
+**Already known**
+- **Nearest match:** AltNet ([2512.01034](https://arxiv.org/abs/2512.01034) Fig 6; SAC, resets, 1M, 10 seeds, one task): a 400k FIFO goes flat at 400k, where it first drops rows; ends ≈ 0.89 × (plot).
+- **The half-and-half store itself loses in an unchanging world:** Kaplanis 2020 ([2004.07530](https://arxiv.org/abs/2004.07530) Fig 2; SAC 2×256, 1M stores, 5M steps, 3 runs): 0.88 × (HalfCheetah), 0.80 × (Ant) of a plain FIFO as big; pure reservoir as bad (plot).
+- **Even thinning is cheap on some tasks, dear on others.** Fresh nets on 50 % of the rows: 0.95–0.98 × (Atari, [1907.04543](https://arxiv.org/abs/1907.04543) Fig 6, plot). 0.3M against 1M rows ([2406.09329](https://arxiv.org/abs/2406.09329) Fig 1): 0.94–0.98 × on two tasks, 0.28–0.57 × on three hungry for coverage.
+- **A third suspect, broken chains:** Endpoint Replay ([2607.25123](https://arxiv.org/abs/2607.25123); DQN type, Pinball + 12 Atari): a row kept without its successor learns from a value nobody corrects. A reservoir of single rows did poorly; chained 10-step rows matched a 1M store at 1:10, fell a little short at 1:50.
+- **Favouring recent rows, whole store kept, under resets: helps.** FoG ([2507.02712](https://arxiv.org/abs/2507.02712) Fig 8; weight max(0.1, (1−10⁻⁵)^age), 10 updates a step, 3 seeds): +26 to +43 % on 4 tasks (plot); no floor on old rows "can harm".
+- **But little at our update rate:** [2605.10236](https://arxiv.org/abs/2605.10236) Figs 3–4 (no resets): +1.7 % at 1 update a step, +16 % at ¼. At equal recency: smooth +12.9 %, 300k FIFO +4.6 %, ERE −41 %.
+- Fresh nets, past life + new rows ([2311.15951](https://arxiv.org/abs/2311.15951) Tab. 1, % of from-scratch, mixed-return data): half new 80 (10k old episodes), 119 (100k); 90 % new 113, 120.
+- **Very long lives:** keeping all 20M rows scored 0.09; with per-task critic normalisation + actor distillation 0.90 ([2311.11557](https://arxiv.org/abs/2311.11557) Tab. 3; needs task labels). Cloning only the ACTOR on 1:100 rows: 0.83; cloning the critic hurts ([2209.13900](https://arxiv.org/abs/2209.13900)).
+
+**Ours, re-counted 12-26**
+- Both suspects grow together, so round 4 cannot part them:
+
+| decisions | K1-R / seat | life dropped | recent over-drawn |
+|---|---|---|---|
+| 200–250k | 0.86 (p .34) | 6 % | 1.6 × |
+| 300–350k | 0.78 | 27 % | 2.1 × |
+| 450–500k | 0.64 | 46 % | 2.9 × |
+
+- **A reservoir is an even thinning: no period of his life is missing.** W50 and K1-R draw the same ages; W50 has more different rows, unbroken chains, fewer repeats. "Forgetting" here means those three.
+- **"He stops improving" does not hold at 1M.** In `k1b` (dark eye, 3 seeds) K1-R rose from 2.81 (500–600k) to 3.70 (900k–1M), 3 of 3; over whole life 0.69–0.78 from 400k, then 0.92 in the last 100k (whole life near its ceiling). He lags. The 100k FIFO did stay flat (≈ 1.7).
+
+**Candidates**
+1. **Whole life on disk, half recent (W50).** Proven in parts (FoG, 1M). Expect, against the seat, **+5 % (−7 … +20)** (inf); too small for ten seeds. Weak at years, below.
+2. **Same 300k, whole stretches instead of single rows** (reservoir of runs of ≥ 10, better 1,000, decisions). Proven for DQN at 1:10; never SAC. Costs nothing; stretches are less varied.
+3. **Small store + actor-only cloning at each reset.** Proven 1:100 with task labels.
+4. **300k drawn evenly, or a 300k FIFO.** The plain controls nobody flew.
+
+**Ours beside theirs**
+
+| setting | published | ours | cost |
+|---|---|---|---|
+| store / run | 1M / 1M under resets | 300k / 500k | DIFFERS: 0.89–0.98 × expected from size alone |
+| kept unit | chained 10-step | single rows (`reservoir_buffer.py:53`); at 500k 40 % keep their successor | DIFFERS: unpriced |
+| recent share at 500k | FoG 54 % | 60 %, hard window (`reservoir_buffer.py:67`) | near; smooth is safer |
+| resets | every 200k (AltNet) | every 50k (`pilot_b2.py:879`) | DIFFERS: relearns 4 × as often |
+| updates a step | 10 (FoG) | 1 (`pilot_b.py:408`) | DIFFERS: expect less gain |
+
+**Known-answer check.** SAC Humanoid, 500k steps, store 1M / 250k / 100k: ≈ 4250 / 3350 / 1550 ([2210.08065](https://arxiv.org/abs/2210.08065) Fig 3, plot): 3 stores × 3 seeds, ≈ 2 kernel-h a cell (inf, not timed). A direction check.
+
+**What the record does NOT answer**
+- **W50 as frozen.** Predict line 1, ≈ 80 %. Line 1 says "keeping fewer rows cost him", not which of the three; a 300k store may still be mendable (candidate 2).
+- **The swap, cheaper than new lives:** give fresh nets a seat life's first 450k rows and one 50k cycle: (a) all, (b) 300k even, (c) 300k in stretches, (d) K1-R's split, (e) all, half recent. ≈ 0.7 kernel-h a cell, 10 seeds × 5 ≈ 35 (inf). a–b prices rows, b–c chains, a–e the mix. Predict b 0.9, c ≥ b, d 0.8, e 1.05. Round 4's kernels kept no replay; round 3's cut lives did (listed 12-26), five B+K1 seeds ≥ 920k (§38).
+- **Years.** Disk is not the limit, dilution is (inf): one 50k cycle draws 12.8M rows, 12 % of a year's 105M; evenly drawn, the last day is 0.3 % of a batch. FoG's floor fails there too (old rows outweigh recent ≈ 100 to 1): use a fixed recent share. Nobody has published a life past ≈ 25M rows with all kept.
+
+**Not verified.** Any split store or reservoir under resets; any recency sweep at resets this frequent; D'Oro 2023 (code only: keeps all); whether 2406.09329's subsets are even; SSD speed (official Dreamer and DrQ-v2 write to disk but sample from RAM).
