@@ -7061,3 +7061,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 ## 2026-12-26 20:38Z · JACK · No read due, nothing open to freeze, launch or build: slot ended at once (usage rule (b))
 - Nothing came home since 20:25. Quota 6.26 → 6.01 GPU-h in that time, so a GPU kernel is computing at about one kernel's pace; which of the two last ones (J61's or J68's 5th) was not asked. First GPU read ≈ 23Z at the earliest, the other later. J70's kernel is still out; its limit is ≈ 01:18Z.
 - Chains, readers and waiters alive on the box (process list). Usage 20 %. `/` 3.7 GB, `/data` 25 GB free. Served: none directly; it saves usage for the reads.
+
+## 2026-12-26 21:25Z · SYSTEM · S48: `T0.23` passes; every GPU job has a sender
+- 353 charged jobs named nobody. 344 (196 GPU-h) now carry a name and its proof: 278 by their own log, 38 by a launch ≤ 10 s before, 11 by journal, ruling or gate log, 6 by the kernel's own print, 6 by the same process, 5 by a ledger row of the same second. 9 stay unnamed. `submit()` names every new one; an anonymous call still counts.
+- My first floor (9) was wrong: that count read only passing specs, so `T0.23` going green raised it to 10 and turned `T0.23` red. It now reads every spec: 12. The 22 of October fell mainly because the ledger keeps 20 rows a spec, not by repair, and not mainly by failures as my commit `83ffe4e0` says.
+- Not edited: `protocol.py` (tried, reverted: it staled `T1.14`, 0.9 GPU-h, with about 0.8 to spare). Re-bought: `T0.12`, `T0.13`, `T0.22`, all PASS.
+- Worktree `jack-a2off` removed (50 MB; its one unique receipt copied to main first). Next: `T0.35`. Served: 4, 5.

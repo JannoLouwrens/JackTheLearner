@@ -110467,7 +110467,7 @@
     "T0.13": {
       "amended": [],
       "attempt": 22,
-      "commit": "2eb848c3",
+      "commit": "83ffe4e0",
       "compute_s": null,
       "control_metrics": {
         "all_excused_keys": "",
@@ -110504,124 +110504,6 @@
       "gpu_job_id": null,
       "hardware": "aarch64/Linux/torch2.8.0+cpu/cpu",
       "history": [
-        {
-          "amended": [],
-          "attempt": 22,
-          "commit": "9f7b716",
-          "compute_s": null,
-          "control_metrics": {
-            "computed_detail": "",
-            "computed_gate_keys": 0,
-            "disarmed_conjunct_keys": 4,
-            "disarmed_detail": "F2_constant: m['all_good']; T0.09_prefix: m['cuda_available'], m['matmul_finite'], m['ok']",
-            "dynamic_inert_detail": "F4_dynamic: m['decorative']",
-            "dynamic_inert_keys": 1,
-            "dynamic_inert_specs": "F4_dynamic",
-            "gates_scanned": 4,
-            "hazard_detail": "T0.09_prefix",
-            "inert_gate_keys": 5,
-            "keyless_detail": "F3_keyless",
-            "keyless_gates": 1,
-            "precedence_hazards": 1,
-            "redundant_detail": "",
-            "redundant_disjunct_keys": 0,
-            "self_excluded_gates": 0,
-            "specs_with_disarmed_keys": 2,
-            "specs_with_precedence_hazards": 1,
-            "stale_detail": "",
-            "stale_gates": 0,
-            "unevaluable_detail": "",
-            "unevaluable_gates": 0,
-            "unloadable_detail": "",
-            "unloadable_gates": 0,
-            "unreached_detail": "",
-            "unreached_gate_keys": 0,
-            "unreadable_detail": "",
-            "unreadable_gates": 0
-          },
-          "duration_s": 1.8,
-          "gpu_job_id": null,
-          "hardware": "aarch64/Linux/torch2.8.0+cpu/cpu",
-          "impl_sha": "81d2f7f8863d5a72",
-          "message": "",
-          "metrics": {
-            "computed_detail": "T0.24: m['control_reproduces_scar']; T1.02: m['beats_mean_baseline'], m['heldout_structure_advantage']",
-            "computed_gate_keys": 3,
-            "disarmed_conjunct_keys": 0,
-            "disarmed_detail": "",
-            "dynamic_inert_detail": "LC.00: c['lg_null_std'], m['lg_model_efe'], m['lg_model_efe_std'], m['lg_model_vi'], m['lg_model_vi_std'], m['lg_q_drive'], m['lg_q_drive_std'], m['lg_q_lp'], m['lg_q_lp_std']; LC.02: m['dreamer-xs/clears@0.125'], m['dreamer-xs/clears@0.25'], m['dreamer-xs/clears@0.5'], m['dreamer-xs/clears@1.0'], m['dreamer-xs/clears@16.0'], m['dreamer-xs/clears@2.0'], m['dreamer-xs/clears@4.0'], m['dreamer-xs/clears@8.0'], m['ppo-lp/clears@0.125'], m['ppo-lp/clears@0.25'], m['ppo-lp/clears@0.5'], m['ppo-lp/clears@1.0'], m['ppo-lp/clears@16.0'], m['ppo-lp/clears@2.0'], m['ppo-lp/clears@4.0'], m['ppo-lp/clears@8.0'], m['ppo-needs/clears@0.125'], m['ppo-needs/clears@0.25'], m['ppo-needs/clears@0.5'], m['ppo-needs/clears@1.0'], m['ppo-needs/clears@16.0'], m['ppo-needs/clears@2.0'], m['ppo-needs/clears@4.0'], m['ppo-needs/clears@8.0'], m['wm-efe/clears@0.125'], m['wm-efe/clears@0.25'], m['wm-efe/clears@0.5'], m['wm-efe/clears@1.0'], m['wm-efe/clears@16.0'], m['wm-efe/clears@2.0'], m['wm-efe/clears@4.0'], m['wm-efe/clears@8.0'], m['wm-latent/clears@0.25'], m['wm-latent/clears@0.5'], m['wm-latent/clears@1.0'], m['wm-latent/clears@16.0'], m['wm-latent/clears@2.0'], m['wm-latent/clears@4.0'], m['wm-latent/clears@8.0']; T0.08: c['fresh_metric_survived']; T2.09: c['claim_dwell']; VO.02: c['coord'], c['coord_std'], m['untrained_coord_std']; W0.DIAG: c['margin_down_std']",
-            "dynamic_inert_keys": 54,
-            "dynamic_inert_specs": "LC.00,LC.02,T0.08,T2.09,VO.02,W0.DIAG",
-            "gates_scanned": 90,
-            "hazard_detail": "",
-            "inert_gate_keys": 54,
-            "keyless_detail": "",
-            "keyless_gates": 0,
-            "precedence_hazards": 0,
-            "redundant_detail": "",
-            "redundant_disjunct_keys": 0,
-            "self_excluded_gates": 0,
-            "specs_with_disarmed_keys": 0,
-            "specs_with_precedence_hazards": 0,
-            "stale_detail": "",
-            "stale_gates": 0,
-            "unevaluable_detail": "",
-            "unevaluable_gates": 0,
-            "unloadable_detail": "",
-            "unloadable_gates": 0,
-            "unreached_detail": "T1.09: c['absurd_peak_gb']; T2.04: m['ridge_beats_null_any']; T2.14: m['ridge_beats_null_any']",
-            "unreached_gate_keys": 3,
-            "unreadable_detail": "",
-            "unreadable_gates": 0
-          },
-          "preserved_impl": null,
-          "ran_at": "2026-09-02T23:11:49",
-          "seeds": [
-            0
-          ],
-          "spec_sha": "044b792dbf379b0a",
-          "status": "PASS",
-          "supersedes_fail": {
-            "commit": "39b8d52",
-            "dirty": false,
-            "impl_changed": false,
-            "impl_sha": "81d2f7f8863d5a72",
-            "metrics": {
-              "computed_detail": "T0.24: m['control_reproduces_scar']; T1.02: m['beats_mean_baseline'], m['heldout_structure_advantage']",
-              "computed_gate_keys": 3,
-              "disarmed_conjunct_keys": 0,
-              "disarmed_detail": "",
-              "dynamic_inert_detail": "LC.00: c['lg_null_std'], m['lg_model_efe'], m['lg_model_efe_std'], m['lg_model_vi'], m['lg_model_vi_std'], m['lg_q_drive'], m['lg_q_drive_std'], m['lg_q_lp'], m['lg_q_lp_std']; LC.02: m['dreamer-xs/clears@0.125'], m['dreamer-xs/clears@0.25'], m['dreamer-xs/clears@0.5'], m['dreamer-xs/clears@1.0'], m['dreamer-xs/clears@16.0'], m['dreamer-xs/clears@2.0'], m['dreamer-xs/clears@4.0'], m['dreamer-xs/clears@8.0'], m['ppo-lp/clears@0.125'], m['ppo-lp/clears@0.25'], m['ppo-lp/clears@0.5'], m['ppo-lp/clears@1.0'], m['ppo-lp/clears@16.0'], m['ppo-lp/clears@2.0'], m['ppo-lp/clears@4.0'], m['ppo-lp/clears@8.0'], m['ppo-needs/clears@0.125'], m['ppo-needs/clears@0.25'], m['ppo-needs/clears@0.5'], m['ppo-needs/clears@1.0'], m['ppo-needs/clears@16.0'], m['ppo-needs/clears@2.0'], m['ppo-needs/clears@4.0'], m['ppo-needs/clears@8.0'], m['wm-efe/clears@0.125'], m['wm-efe/clears@0.25'], m['wm-efe/clears@0.5'], m['wm-efe/clears@1.0'], m['wm-efe/clears@16.0'], m['wm-efe/clears@2.0'], m['wm-efe/clears@4.0'], m['wm-efe/clears@8.0'], m['wm-latent/clears@0.25'], m['wm-latent/clears@0.5'], m['wm-latent/clears@1.0'], m['wm-latent/clears@16.0'], m['wm-latent/clears@2.0'], m['wm-latent/clears@4.0'], m['wm-latent/clears@8.0']; T0.08: c['fresh_metric_survived']; T2.09: c['claim_dwell']; VO.02: c['coord'], c['coord_std'], m['untrained_coord_std']; W0.DIAG: c['margin_down_std']",
-              "dynamic_inert_keys": 54,
-              "dynamic_inert_specs": "LC.00,LC.02,T0.08,T2.09,VO.02,W0.DIAG",
-              "gates_scanned": 90,
-              "hazard_detail": "",
-              "inert_gate_keys": 54,
-              "keyless_detail": "LG.00, LG.02",
-              "keyless_gates": 2,
-              "precedence_hazards": 0,
-              "redundant_detail": "",
-              "redundant_disjunct_keys": 0,
-              "self_excluded_gates": 0,
-              "specs_with_disarmed_keys": 0,
-              "specs_with_precedence_hazards": 0,
-              "stale_detail": "LG.00, LG.02",
-              "stale_gates": 2,
-              "unevaluable_detail": "",
-              "unevaluable_gates": 0,
-              "unloadable_detail": "",
-              "unloadable_gates": 0,
-              "unreached_detail": "LG.00: c['verdicts_missing'], m['verdicts_missing']; T1.09: c['absurd_peak_gb']; T2.04: m['ridge_beats_null_any']; T2.14: m['ridge_beats_null_any']",
-              "unreached_gate_keys": 5,
-              "unreadable_detail": "",
-              "unreadable_gates": 0
-            },
-            "ran_at": "2026-09-02T20:09:46",
-            "spec_changed": false,
-            "spec_sha": "044b792dbf379b0a",
-            "status": "FAIL"
-          }
-        },
         {
           "amended": [],
           "attempt": 22,
@@ -112680,9 +112562,90 @@
           ],
           "spec_sha": "044b792dbf379b0a",
           "status": "PASS"
+        },
+        {
+          "amended": [],
+          "attempt": 22,
+          "commit": "2eb848c3",
+          "compute_s": null,
+          "control_metrics": {
+            "all_excused_keys": "",
+            "computed_detail": "",
+            "computed_gate_keys": 0,
+            "disarmed_conjunct_keys": 4,
+            "disarmed_detail": "F2_constant: m['all_good']; T0.09_prefix: m['cuda_available'], m['matmul_finite'], m['ok']",
+            "dynamic_inert_detail": "F4_dynamic: m['decorative']",
+            "dynamic_inert_keys": 1,
+            "dynamic_inert_specs": "F4_dynamic",
+            "gates_scanned": 5,
+            "hazard_detail": "T0.09_prefix",
+            "inert_gate_keys": 5,
+            "keyless_detail": "F3_keyless",
+            "keyless_gates": 1,
+            "precedence_hazards": 1,
+            "redundant_disjunct_keys": 0,
+            "self_excluded_gates": 0,
+            "specs_with_disarmed_keys": 2,
+            "specs_with_precedence_hazards": 1,
+            "stale_detail": "F5_tuple",
+            "stale_gates": 1,
+            "unevaluable_detail": "F5_tuple",
+            "unevaluable_gates": 1,
+            "unloadable_detail": "",
+            "unloadable_gates": 0,
+            "unreached_detail": "",
+            "unreached_gate_keys": 0,
+            "unreadable_detail": "",
+            "unreadable_gates": 0
+          },
+          "dirty_files": null,
+          "duration_s": 4.22,
+          "gpu_job_id": null,
+          "hardware": "aarch64/Linux/torch2.8.0+cpu/cpu",
+          "impl_sha": "0e76bbe75e2a267b",
+          "message": "HASH-SALT DIFFERENTIAL CLEAN (salt 1): 14 deciding metric(s) reproduced exactly in a fresh process (+4.6s)",
+          "metrics": {
+            "all_excused_keys": "LC.00: c['lg_null_std'], m['lg_model_efe'], m['lg_model_efe_std'], m['lg_model_vi'], m['lg_model_vi_std'], m['lg_q_drive'], m['lg_q_drive_std'], m['lg_q_lp'], m['lg_q_lp_std']; LC.02: m['dreamer-xs/clears@0.125'], m['dreamer-xs/clears@0.25'], m['dreamer-xs/clears@0.5'], m['dreamer-xs/clears@1.0'], m['dreamer-xs/clears@16.0'], m['dreamer-xs/clears@2.0'], m['dreamer-xs/clears@4.0'], m['dreamer-xs/clears@8.0'], m['ppo-lp/clears@0.125'], m['ppo-lp/clears@0.25'], m['ppo-lp/clears@0.5'], m['ppo-lp/clears@1.0'], m['ppo-lp/clears@16.0'], m['ppo-lp/clears@2.0'], m['ppo-lp/clears@4.0'], m['ppo-lp/clears@8.0'], m['ppo-needs/clears@0.125'], m['ppo-needs/clears@0.25'], m['ppo-needs/clears@0.5'], m['ppo-needs/clears@1.0'], m['ppo-needs/clears@16.0'], m['ppo-needs/clears@2.0'], m['ppo-needs/clears@4.0'], m['ppo-needs/clears@8.0'], m['wm-efe/clears@0.125'], m['wm-efe/clears@0.25'], m['wm-efe/clears@0.5'], m['wm-efe/clears@1.0'], m['wm-efe/clears@16.0'], m['wm-efe/clears@2.0'], m['wm-efe/clears@4.0'], m['wm-efe/clears@8.0'], m['wm-latent/clears@0.25'], m['wm-latent/clears@0.5'], m['wm-latent/clears@1.0'], m['wm-latent/clears@16.0'], m['wm-latent/clears@2.0'], m['wm-latent/clears@4.0'], m['wm-latent/clears@8.0']; LC.08: c['seat_lg_margin_null_replayed_std'], c['seat_lg_margin_twin_replayed_std']; LT.01: m['nonladder_rise_ge_bar']; SO.02: m['null_acc'], m['null_base_rate'], m['null_mi'], m['null_mi_p95'], m['null_r2_level']; T0.08: c['fresh_metric_survived']; T2.09: c['claim_dwell']; VO.02: c['coord'], c['coord_std']; W0.DIAG: c['margin_down_std']; W1.01: c['food_present'], m['food_present']",
+            "computed_detail": "T0.24: m['control_reproduces_scar']; T1.02: m['beats_mean_baseline'], m['heldout_structure_advantage']",
+            "computed_gate_keys": 3,
+            "disarmed_conjunct_keys": 0,
+            "disarmed_detail": "",
+            "dynamic_inert_detail": "VO.02: m['untrained_coord_std']",
+            "dynamic_inert_keys": 1,
+            "dynamic_inert_specs": "VO.02",
+            "gates_scanned": 113,
+            "hazard_detail": "",
+            "inert_gate_keys": 64,
+            "keyless_detail": "",
+            "keyless_gates": 0,
+            "precedence_hazards": 0,
+            "redundant_disjunct_keys": 63,
+            "self_excluded_gates": 1,
+            "specs_with_disarmed_keys": 0,
+            "specs_with_precedence_hazards": 0,
+            "stale_detail": "",
+            "stale_gates": 0,
+            "unevaluable_detail": "",
+            "unevaluable_gates": 0,
+            "unloadable_detail": "",
+            "unloadable_gates": 0,
+            "unreached_detail": "T1.09: c['absurd_peak_gb']; T2.04: m['ridge_beats_null_any']",
+            "unreached_gate_keys": 2,
+            "unreadable_detail": "",
+            "unreadable_gates": 0
+          },
+          "peak_rss_inherited": false,
+          "peak_rss_mb": 278.0,
+          "preserved_impl": null,
+          "ran_at": "2026-12-26T21:17:13",
+          "seeds": [
+            0
+          ],
+          "spec_sha": "044b792dbf379b0a",
+          "status": "PASS"
         }
       ],
-      "impl_sha": "0e76bbe75e2a267b",
+      "impl_sha": "91c18782918e30c3",
       "message": "HASH-SALT DIFFERENTIAL CLEAN (salt 1): 14 deciding metric(s) reproduced exactly in a fresh process (+4.6s)",
       "metrics": {
         "all_excused_keys": "LC.00: c['lg_null_std'], m['lg_model_efe'], m['lg_model_efe_std'], m['lg_model_vi'], m['lg_model_vi_std'], m['lg_q_drive'], m['lg_q_drive_std'], m['lg_q_lp'], m['lg_q_lp_std']; LC.02: m['dreamer-xs/clears@0.125'], m['dreamer-xs/clears@0.25'], m['dreamer-xs/clears@0.5'], m['dreamer-xs/clears@1.0'], m['dreamer-xs/clears@16.0'], m['dreamer-xs/clears@2.0'], m['dreamer-xs/clears@4.0'], m['dreamer-xs/clears@8.0'], m['ppo-lp/clears@0.125'], m['ppo-lp/clears@0.25'], m['ppo-lp/clears@0.5'], m['ppo-lp/clears@1.0'], m['ppo-lp/clears@16.0'], m['ppo-lp/clears@2.0'], m['ppo-lp/clears@4.0'], m['ppo-lp/clears@8.0'], m['ppo-needs/clears@0.125'], m['ppo-needs/clears@0.25'], m['ppo-needs/clears@0.5'], m['ppo-needs/clears@1.0'], m['ppo-needs/clears@16.0'], m['ppo-needs/clears@2.0'], m['ppo-needs/clears@4.0'], m['ppo-needs/clears@8.0'], m['wm-efe/clears@0.125'], m['wm-efe/clears@0.25'], m['wm-efe/clears@0.5'], m['wm-efe/clears@1.0'], m['wm-efe/clears@16.0'], m['wm-efe/clears@2.0'], m['wm-efe/clears@4.0'], m['wm-efe/clears@8.0'], m['wm-latent/clears@0.25'], m['wm-latent/clears@0.5'], m['wm-latent/clears@1.0'], m['wm-latent/clears@16.0'], m['wm-latent/clears@2.0'], m['wm-latent/clears@4.0'], m['wm-latent/clears@8.0']; LC.08: c['seat_lg_margin_null_replayed_std'], c['seat_lg_margin_twin_replayed_std']; LT.01: m['nonladder_rise_ge_bar']; SO.02: m['null_acc'], m['null_base_rate'], m['null_mi'], m['null_mi_p95'], m['null_r2_level']; T0.08: c['fresh_metric_survived']; T2.09: c['claim_dwell']; VO.02: c['coord'], c['coord_std']; W0.DIAG: c['margin_down_std']; W1.01: c['food_present'], m['food_present']",
@@ -112715,9 +112678,9 @@
         "unreadable_gates": 0
       },
       "peak_rss_inherited": false,
-      "peak_rss_mb": 278.0,
+      "peak_rss_mb": 278.1,
       "preserved_impl": null,
-      "ran_at": "2026-12-26T21:17:13",
+      "ran_at": "2026-12-26T21:20:54",
       "seeds": [
         0
       ],
@@ -120069,7 +120032,7 @@
     "T0.22": {
       "amended": [],
       "attempt": 22,
-      "commit": "2eb848c3",
+      "commit": "83ffe4e0",
       "compute_s": null,
       "control_metrics": {
         "direct_ledger_reads": 0.0,
@@ -120082,51 +120045,10 @@
         "source_impl_sha": "3274c87d7dbe5d86"
       },
       "dirty_files": null,
-      "duration_s": 2.62,
+      "duration_s": 2.79,
       "gpu_job_id": null,
       "hardware": "aarch64/Linux/torch2.8.0+cpu/cpu",
       "history": [
-        {
-          "amended": [],
-          "attempt": 22,
-          "commit": "4230305a",
-          "compute_s": null,
-          "control_metrics": {
-            "direct_ledger_reads": 0.0,
-            "failed_names": "p3_changed_source_is_refused,p4_dirty_source_is_refused,p5_unverifiable_source_is_refused,p8_provenance_travels_with_the_number,p9_no_test_reads_another_specs_metrics_directly,p10_stale_dependency_does_not_satisfy,p11_unverifiable_refuses_a_borrow_but_permits_a_dependency,p11b_unstamped_changed_blocks_borrow_and_dependency,p12_graph_and_rule_agree_on_the_same_row,p13_runner_output_is_not_code_dirt,p14_unknown_row_key_survives_a_foreign_reader,p15_stamp_and_push_guard_agree_on_the_same_file",
-            "offenders": "",
-            "own_row_readers": "lf_01_life_to_natural_end.py:LF.01",
-            "own_row_reads": 1.0,
-            "properties_checked": 15.0,
-            "properties_failed": 12.0,
-            "source_impl_sha": "3274c87d7dbe5d86"
-          },
-          "dirty_files": null,
-          "duration_s": 2.51,
-          "gpu_job_id": null,
-          "hardware": "aarch64/Linux/torch2.8.0+cpu/cpu",
-          "impl_sha": "9f1c696f69377ee1",
-          "message": "HASH-SALT DIFFERENTIAL CLEAN (salt 1): 3 deciding metric(s) reproduced exactly in a fresh process (+1.1s)",
-          "metrics": {
-            "direct_ledger_reads": 0.0,
-            "failed_names": "",
-            "offenders": "",
-            "own_row_readers": "lf_01_life_to_natural_end.py:LF.01",
-            "own_row_reads": 1.0,
-            "properties_checked": 15.0,
-            "properties_failed": 0.0,
-            "source_impl_sha": "3274c87d7dbe5d86"
-          },
-          "peak_rss_inherited": false,
-          "peak_rss_mb": 261.9,
-          "preserved_impl": null,
-          "ran_at": "2026-12-09T22:43:54",
-          "seeds": [
-            0
-          ],
-          "spec_sha": "036e68742759cafa",
-          "status": "PASS"
-        },
         {
           "amended": [],
           "attempt": 22,
@@ -120905,9 +120827,50 @@
           ],
           "spec_sha": "036e68742759cafa",
           "status": "PASS"
+        },
+        {
+          "amended": [],
+          "attempt": 22,
+          "commit": "2eb848c3",
+          "compute_s": null,
+          "control_metrics": {
+            "direct_ledger_reads": 0.0,
+            "failed_names": "p3_changed_source_is_refused,p4_dirty_source_is_refused,p5_unverifiable_source_is_refused,p8_provenance_travels_with_the_number,p9_no_test_reads_another_specs_metrics_directly,p10_stale_dependency_does_not_satisfy,p11_unverifiable_refuses_a_borrow_but_permits_a_dependency,p11b_unstamped_changed_blocks_borrow_and_dependency,p12_graph_and_rule_agree_on_the_same_row,p13_runner_output_is_not_code_dirt,p14_unknown_row_key_survives_a_foreign_reader,p15_stamp_and_push_guard_agree_on_the_same_file",
+            "offenders": "",
+            "own_row_readers": "lf_01_life_to_natural_end.py:LF.01",
+            "own_row_reads": 1.0,
+            "properties_checked": 15.0,
+            "properties_failed": 12.0,
+            "source_impl_sha": "3274c87d7dbe5d86"
+          },
+          "dirty_files": null,
+          "duration_s": 2.62,
+          "gpu_job_id": null,
+          "hardware": "aarch64/Linux/torch2.8.0+cpu/cpu",
+          "impl_sha": "ba463f6fe64b929b",
+          "message": "HASH-SALT DIFFERENTIAL CLEAN (salt 1): 3 deciding metric(s) reproduced exactly in a fresh process (+1.2s)",
+          "metrics": {
+            "direct_ledger_reads": 0.0,
+            "failed_names": "",
+            "offenders": "",
+            "own_row_readers": "lf_01_life_to_natural_end.py:LF.01",
+            "own_row_reads": 1.0,
+            "properties_checked": 15.0,
+            "properties_failed": 0.0,
+            "source_impl_sha": "3274c87d7dbe5d86"
+          },
+          "peak_rss_inherited": false,
+          "peak_rss_mb": 236.2,
+          "preserved_impl": null,
+          "ran_at": "2026-12-26T21:17:22",
+          "seeds": [
+            0
+          ],
+          "spec_sha": "036e68742759cafa",
+          "status": "PASS"
         }
       ],
-      "impl_sha": "ba463f6fe64b929b",
+      "impl_sha": "4bd3a42488d9c47c",
       "message": "HASH-SALT DIFFERENTIAL CLEAN (salt 1): 3 deciding metric(s) reproduced exactly in a fresh process (+1.2s)",
       "metrics": {
         "direct_ledger_reads": 0.0,
@@ -120920,9 +120883,9 @@
         "source_impl_sha": "3274c87d7dbe5d86"
       },
       "peak_rss_inherited": false,
-      "peak_rss_mb": 236.2,
+      "peak_rss_mb": 236.1,
       "preserved_impl": null,
-      "ran_at": "2026-12-26T21:17:22",
+      "ran_at": "2026-12-26T21:21:04",
       "seeds": [
         0
       ],
@@ -120932,8 +120895,8 @@
     },
     "T0.23": {
       "amended": [],
-      "attempt": 15,
-      "commit": "2eb848c3",
+      "attempt": 16,
+      "commit": "83ffe4e0",
       "compute_s": null,
       "control_metrics": {
         "prefix_rc": 1,
@@ -120941,7 +120904,7 @@
         "prefix_saw_unknown_token": true
       },
       "dirty_files": null,
-      "duration_s": 89.31,
+      "duration_s": 88.45,
       "gpu_job_id": null,
       "hardware": "aarch64/Linux/torch2.8.0+cpu/cpu",
       "history": [
@@ -121558,9 +121521,161 @@
             "spec_sha": "b2210a23bad562bc",
             "status": "FAIL"
           }
+        },
+        {
+          "amended": [],
+          "attempt": 15,
+          "commit": "2eb848c3",
+          "compute_s": null,
+          "control_metrics": {
+            "prefix_rc": 1,
+            "prefix_reached_spec": true,
+            "prefix_saw_unknown_token": true
+          },
+          "dirty_files": null,
+          "duration_s": 89.31,
+          "gpu_job_id": null,
+          "hardware": "aarch64/Linux/torch2.8.0+cpu/cpu",
+          "impl_sha": "9978e27ef0252d8a",
+          "message": "",
+          "metrics": {
+            "bad_argv_never_dispatched": true,
+            "bad_argv_refused": true,
+            "control_reached_spec": true,
+            "exit_receipt_all_tools": true,
+            "exit_receipt_nonzero_seen": true,
+            "exit_receipts": {
+              "experiments.champions::--check": {
+                "last_line": "EXIT 0",
+                "ok": true,
+                "rc": 0
+              },
+              "experiments.coverage::bare": {
+                "last_line": "EXIT 2",
+                "ok": true,
+                "rc": 2
+              },
+              "experiments.decisions::--check": {
+                "last_line": "EXIT 0",
+                "ok": true,
+                "rc": 0
+              },
+              "experiments.review_queue::bare": {
+                "last_line": "EXIT 0",
+                "ok": true,
+                "rc": 0
+              },
+              "experiments.run::show T6.02": {
+                "last_line": "EXIT 2",
+                "ok": true,
+                "rc": 2
+              },
+              "experiments.run::status": {
+                "last_line": "EXIT 0",
+                "ok": true,
+                "rc": 0
+              }
+            },
+            "failed_properties": [],
+            "fixture_spec": "T6.02",
+            "fixture_unimplemented": true,
+            "forwarders_reach_their_tools": true,
+            "good_argv_dispatched": false,
+            "good_argv_lock_skipped": true,
+            "good_argv_not_refused": true,
+            "mixed_argv_refused": true,
+            "properties_failed": 0,
+            "rc_bad": 2,
+            "rc_champions": 0,
+            "rc_decisions": 0,
+            "rc_good": 0,
+            "rc_mixed": 2,
+            "rc_readonly": 0,
+            "rc_stray": 2,
+            "readonly_still_works": true,
+            "stray_check_refused": true
+          },
+          "peak_rss_inherited": false,
+          "peak_rss_mb": 234.5,
+          "preserved_impl": null,
+          "ran_at": "2026-12-26T21:17:03",
+          "seeds": [
+            0
+          ],
+          "spec_sha": "b2210a23bad562bc",
+          "status": "PASS",
+          "supersedes_fail": {
+            "commit": "5c9f096",
+            "dirty": false,
+            "impl_changed": true,
+            "impl_sha": "124b00cc2bfadb22",
+            "metrics": {
+              "bad_argv_never_dispatched": true,
+              "bad_argv_refused": true,
+              "control_reached_spec": true,
+              "exit_receipt_all_tools": true,
+              "exit_receipt_nonzero_seen": true,
+              "exit_receipts": {
+                "experiments.champions::--check": {
+                  "last_line": "EXIT 0",
+                  "ok": true,
+                  "rc": 0
+                },
+                "experiments.coverage::bare": {
+                  "last_line": "EXIT 2",
+                  "ok": true,
+                  "rc": 2
+                },
+                "experiments.decisions::--check": {
+                  "last_line": "EXIT 0",
+                  "ok": true,
+                  "rc": 0
+                },
+                "experiments.review_queue::bare": {
+                  "last_line": "EXIT 0",
+                  "ok": true,
+                  "rc": 0
+                },
+                "experiments.run::show T6.02": {
+                  "last_line": "EXIT 2",
+                  "ok": true,
+                  "rc": 2
+                },
+                "experiments.run::status": {
+                  "last_line": "EXIT 2",
+                  "ok": true,
+                  "rc": 2
+                }
+              },
+              "failed_properties": [
+                "readonly_still_works"
+              ],
+              "fixture_spec": "T6.02",
+              "fixture_unimplemented": true,
+              "forwarders_reach_their_tools": true,
+              "good_argv_dispatched": false,
+              "good_argv_lock_skipped": true,
+              "good_argv_not_refused": true,
+              "mixed_argv_refused": true,
+              "properties_failed": 1,
+              "rc_bad": 2,
+              "rc_champions": 0,
+              "rc_decisions": 0,
+              "rc_good": 0,
+              "rc_mixed": 2,
+              "rc_readonly": 2,
+              "rc_stray": 2,
+              "readonly_still_works": false,
+              "stray_check_refused": true
+            },
+            "ran_at": "2026-10-20T12:44:42",
+            "spec_changed": false,
+            "spec_sha": "b2210a23bad562bc",
+            "status": "FAIL"
+          }
         }
       ],
-      "impl_sha": "9978e27ef0252d8a",
+      "impl_sha": "96871d3ac16d692a",
       "message": "",
       "metrics": {
         "bad_argv_never_dispatched": true,
@@ -121620,84 +121735,15 @@
         "stray_check_refused": true
       },
       "peak_rss_inherited": false,
-      "peak_rss_mb": 234.5,
+      "peak_rss_mb": 234.3,
       "preserved_impl": null,
-      "ran_at": "2026-12-26T21:17:03",
+      "ran_at": "2026-12-26T21:20:48",
       "seeds": [
         0
       ],
       "spec_id": "T0.23",
       "spec_sha": "b2210a23bad562bc",
-      "status": "PASS",
-      "supersedes_fail": {
-        "commit": "5c9f096",
-        "dirty": false,
-        "impl_changed": true,
-        "impl_sha": "124b00cc2bfadb22",
-        "metrics": {
-          "bad_argv_never_dispatched": true,
-          "bad_argv_refused": true,
-          "control_reached_spec": true,
-          "exit_receipt_all_tools": true,
-          "exit_receipt_nonzero_seen": true,
-          "exit_receipts": {
-            "experiments.champions::--check": {
-              "last_line": "EXIT 0",
-              "ok": true,
-              "rc": 0
-            },
-            "experiments.coverage::bare": {
-              "last_line": "EXIT 2",
-              "ok": true,
-              "rc": 2
-            },
-            "experiments.decisions::--check": {
-              "last_line": "EXIT 0",
-              "ok": true,
-              "rc": 0
-            },
-            "experiments.review_queue::bare": {
-              "last_line": "EXIT 0",
-              "ok": true,
-              "rc": 0
-            },
-            "experiments.run::show T6.02": {
-              "last_line": "EXIT 2",
-              "ok": true,
-              "rc": 2
-            },
-            "experiments.run::status": {
-              "last_line": "EXIT 2",
-              "ok": true,
-              "rc": 2
-            }
-          },
-          "failed_properties": [
-            "readonly_still_works"
-          ],
-          "fixture_spec": "T6.02",
-          "fixture_unimplemented": true,
-          "forwarders_reach_their_tools": true,
-          "good_argv_dispatched": false,
-          "good_argv_lock_skipped": true,
-          "good_argv_not_refused": true,
-          "mixed_argv_refused": true,
-          "properties_failed": 1,
-          "rc_bad": 2,
-          "rc_champions": 0,
-          "rc_decisions": 0,
-          "rc_good": 0,
-          "rc_mixed": 2,
-          "rc_readonly": 2,
-          "rc_stray": 2,
-          "readonly_still_works": false,
-          "stray_check_refused": true
-        },
-        "ran_at": "2026-10-20T12:44:42",
-        "spec_changed": false,
-        "spec_sha": "b2210a23bad562bc",
-        "status": "FAIL"
-      }
+      "status": "PASS"
     },
     "T0.24": {
       "amended": [],
