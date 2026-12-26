@@ -162,7 +162,7 @@ prior: published (§39) — a store that drops rows goes flat where it starts dr
 branches: **W50 line 1 or 3** → build `keep_swap`'s Kaggle job and timing cell at once (four stores × two nets, 80 cells, ≈ 56 kernel-h; own line of 65, not round 4's 300), leave it DRAFT; the next sitting freezes it. If the usage stop has refused that sitting, the worker may stamp it with rule and odds unmoved. · **line 2 or 4** → the swap test is dropped. · Rerun names P6 by meals, `stay_alive` not shown → "P6 eats more", and the sitting rules the seat. · not named → K1 keeps the seat, round closed.
 serves: M3 (his learning rule, by race), M7 · philosophy 3, 7.
 **done when:** both are read once.
-state: 12-26 16:25 (JACK) W50 is FLYING (pin `f6d05886`), reader armed: units 1 and 4 home whole (every rc 0, not opened), 2 and 3 on their first session; read ≈ midnight or later. Rerun: 14 units queued (`r4r`, ≈ 87–136 kernel-h), reader armed (`rerun/waiter.log`). `STOP` = which cell to relaunch once.
+state: 12-26 17:10 (JACK) W50 is FLYING (pin `f6d05886`), reader armed: units 1, 3 and 4 home whole (every rc 0, not opened), only 2 still out (since 10:07); the read follows it by itself. Rerun: 14 units queued (`r4r`, ≈ 87–136 kernel-h), reader armed (`rerun/waiter.log`). `STOP` = which cell to relaunch once.
 
 ### J69 — Brain A on W53's 30 GPU hours (from Sat 01-02; rulings 260, 278)
 part: His brain (A) · stage: 2 · step: 4 (pilot) · prior: `a_pilot_v7.md`, `a_eye_paired.md`; PUBLISHED_PRIORS §1, §5, §36

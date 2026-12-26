@@ -7007,3 +7007,8 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Why, looked at afterwards: he is lost by 5–10 m. The pilot's card had said so (5.8 and 7.5 m); one lucky seed's meals were believed instead. Filed in RESULT, LAB.md, INBOX; J68's `l7_own_place` branch is closed.
 - P6's rerun unit 2 took the freed seat at 16:37 ahead of LAB's turned memories (its waiter looks every 2 min, the queue got there first). Left alone; the waiter takes the next one.
 - J61's and J68's 4th kernels are both still out (≈ 20Z or later); GPU 9.38 h left. J70 flying. Served: 1 (remembering), 4 (a miss kept a miss), 5.
+
+## 2026-12-26 17:09Z · JACK · No read due, nothing open to freeze, launch or build: slot ended at once (usage rule (b))
+- Moved by themselves: W50 unit 3 home at 16:59 (three cells, rc 0, not opened): 3 of 4, only unit 2 still out (since 10:07). LAB's turned memories took its seat at 17:01 (submitting). By our own count 5 of 5 CPU seats are taken: W50 unit 2, the rerun's units 1 and 2, J70, LAB.
+- J61's and J68's 4th kernels are not home; Kaggle refused to say how they stand (429). Each order needs a 5th after it, so no GPU read before ≈ 20Z. Quota 8.38 GPU-h left: no room for a lost kernel. J70's read ≈ 20Z.
+- All chains, readers and waiters alive on the box. Usage 18 %. `/` 3.7 GB, `/data` 25 GB free. Served: none directly; it saves usage for the reads.
