@@ -1944,18 +1944,21 @@ def ratchet_live(ledger: Ledger) -> dict:
         return n
 
     def _live_unauditable_pairs():
-        # 130th audit FTB 2: `audit_supersedes_fail` counts a pair
-        # `unauditable` on FIELD ABSENCE, never on a date — the 22 members
-        # are all historical (2026-08-09..08-13, dated by the audit), so the
-        # class is closed by accident of history, not by construction. A row
-        # written today without an `impl_sha` would join it silently and
-        # shrink T0.27's own coverage. Floored shrink-only in protocol.py.
+        # A row written without an `impl_sha` joins this class silently and
+        # shrinks T0.27's cover (130th audit). Counted over EVERY spec, not
+        # only those passing today: that count moved with verdicts (T0.23 going
+        # green raised it 9 -> 10 and so turned T0.23 red again, S48).
         import json as _json
         from .protocol import audit_supersedes_fail
         p = Path(__file__).resolve().parent / "ledger.json"
-        results = _json.loads(p.read_text()).get("results", {})
-        return audit_supersedes_fail(
-            results, repo_root=p.parent.parent)["unauditable_pairs"]
+        results = {}
+        for sid, row in _json.loads(p.read_text()).get("results", {}).items():
+            rows = [r for r in [*(row.get("history") or []), row]
+                    if r.get("status") != "ERROR"]
+            if rows:
+                results[sid] = {**rows[-1], "status": "PASS",
+                                "history": rows[:-1]}
+        return audit_supersedes_fail(results)["unauditable_pairs"]
 
     def _dark_slots():
         # 131st audit FTB 1: the dark-slot streak appeared NOWHERE in
@@ -2039,11 +2042,10 @@ def ratchet_floors() -> dict:
             # 2-slot grace, so three-plus consecutive held-out slots red
             # `run status` in a channel that cannot die with a sitting.
             "dark_slots": DARK_SLOTS_BASELINE,
-            # Growth = a row written without an impl_sha, shrinking T0.27's
-            # cover. Fell 22 -> 9 (S48); tightened HERE because an edit to
-            # protocol.py stales T1.14 (0.9 GPU-h, 19 specs behind it). Lower
-            # the constant itself when protocol.py next changes anyway.
-            "live_unauditable_pairs": min(UNAUDITABLE_PAIRS_BASELINE, 9),
+            # 12 = every spec's rows of August 2026 (S48). Tightened HERE: an
+            # edit to protocol.py stales T1.14 (0.9 GPU-h, 19 specs behind it);
+            # lower the constant there when that file next changes anyway.
+            "live_unauditable_pairs": min(UNAUDITABLE_PAIRS_BASELINE, 12),
             "fail_unowned": FAIL_UNOWNED_BASELINE,
             # Added 2026-09-23 (Review DAILY, executing `pass-certificates-
             # are-not-re-evaluated-when-a-dependency-falls`, routed 09-13).
