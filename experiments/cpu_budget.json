@@ -4104,7 +4104,7 @@
     "2026-12-26": {
       "by_spec": {
         "LF.04b": 14.9,
-        "T0.13": 19.68,
+        "T0.13": 29.52,
         "T0.17": 54.52,
         "T0.18": 20.24,
         "T0.19": 4.46,
@@ -4130,17 +4130,17 @@
         "detached:chain_r4w_4.log": 202.67,
         "detached:d.log": 764.87,
         "detached:fly.log": 1604.83,
-        "detached:judge.log": 101.89,
+        "detached:judge.log": 101.94,
         "detached:reader.log": 84.37,
         "detached:run.log": 1207.67,
         "detached:s7test_3899387.log": 0.09,
         "detached:s7test_3899960.log": 0.1,
         "detached:timing_gpu.log": 29.47,
-        "detached:wait.log": 54.58,
+        "detached:wait.log": 54.76,
         "detached:wait_1.log": 0.15,
-        "detached:waiter.log": 81.67
+        "detached:waiter.log": 81.74
       },
-      "used_s": 10943.19
+      "used_s": 10953.33
     }
   },
   "last_child_s": {

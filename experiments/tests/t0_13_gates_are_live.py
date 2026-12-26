@@ -116,8 +116,9 @@ precisely what happened on this spec's own second attempt.
   F3  `return True` — a gate that consults no record at all. The KEYLESS
       detector must flag it; every other detector is blind to it.
 
-An "either will do" gate is excused, not gated, so every excused key is PRINTED,
-gate by gate (ruling 279). F6 plants one; the run stops if it is not listed.
+An "either will do" gate is excused, not gated, so `run T0.13` prints every
+excused key, gate by gate, as `all_excused_keys` (ruling 279). F6 plants one;
+the run stops if it is not listed.
 """
 from __future__ import annotations
 
@@ -702,7 +703,8 @@ def _scan(entries: list) -> dict:
         "unreadable_gates": len(unreadable),
         "stale_gates": len(stale),
         "disarmed_detail": _detail(disarmed),
-        "redundant_detail": _detail(redundant),
+        # Named to sort first: `run T0.13` prints only the first six metrics.
+        "all_excused_keys": _detail(redundant),
         "computed_detail": _detail(computed),
         "unreached_detail": _detail(unreached),
         "dynamic_inert_detail": _detail(dynamic),
@@ -712,14 +714,6 @@ def _scan(entries: list) -> dict:
         "unreadable_detail": ", ".join(sorted(unreadable)),
         "stale_detail": ", ".join(sorted(stale)),
     }
-
-
-def _print_excused(scan: dict) -> list[str]:
-    """One line per gate whose keys were excused as redundant; returns them."""
-    lines = [x for x in scan["redundant_detail"].split("; ") if x]
-    for line in lines:
-        print(f"  [T0.13] excused, others carry it — {line}")
-    return lines
 
 
 def _experiment(seed: int) -> dict:
@@ -756,7 +750,6 @@ def _experiment(seed: int) -> dict:
     out["self_excluded_gates"] = self_excluded
     out["unloadable_gates"] = len(unloadable)
     out["unloadable_detail"] = ", ".join(sorted(unloadable))
-    _print_excused(out)
     return out
 
 
@@ -783,8 +776,8 @@ def _fixture(label: str, src: str, m: dict, c: dict) -> tuple:
 
 
 def _control(seed: int) -> dict:
-    listed = _print_excused(_scan([_fixture("F6_either", EITHER_SRC, EITHER_M, {})]))
-    if listed != ["F6_either: m['control'], m['good']"]:
+    listed = _scan([_fixture("F6_either", EITHER_SRC, EITHER_M, {})])["all_excused_keys"]
+    if listed != "F6_either: m['control'], m['good']":
         raise RuntimeError(f"planted 'either will do' gate not listed: {listed}")
     out = _scan([_fixture(*f) for f in _FIXTURES])
     out["self_excluded_gates"] = 0
