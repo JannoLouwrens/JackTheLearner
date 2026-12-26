@@ -23,4 +23,6 @@ n0=$(run home 1 JACK_SEATS=99 TURNED_DRY=1 | grep -o '[0-9]* of 99')
 ok "lost" "$(run "lost home" 1 JACK_SEATS=99)" "STOP: a kernel was pushed"
 ok "one home" "$(run "full home" 1 JACK_SEATS=99)" "the other reads"; grep -q read "$T/calls" && { echo "FAIL read with one unit"; fail=1; }
 ok "both home" "$(run home 2 JACK_SEATS=99)" "READ ONCE"; [ "$(grep -c read "$T/calls")" = 1 ] || { echo "FAIL reads"; fail=1; }
+rm -f "$T"/o/*; ok "both in turn" "$(run "home home" both JACK_SEATS=99)" "READ ONCE"; [ "$(tr '\n' ' ' < "$T/calls")" = "submit submit read " ] || { echo "FAIL both: $(cat "$T/calls")"; fail=1; }
+rm -f "$T"/o/*; ok "both, first lost" "$(run "lost home" both JACK_SEATS=99)" "unit 2 not flown"
 [ $fail = 0 ] && echo PASS || echo FAIL; exit $fail

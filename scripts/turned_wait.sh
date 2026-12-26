@@ -1,11 +1,13 @@
 #!/bin/bash
 # turned_wait.sh PIN UNIT   LAB: when J70's kernel has its seat (the look-back cell goes before J70), take the next free one of the five
-#   Kaggle-CPU seats for unit 1 or 2 of prereg/lab_turned.md; when both units are home, read ONCE. Ends in READ ONCE | HOME, the other reads | STOP.
-#   Launch from a clean worktree at the pushed PIN: JACK_REPO=WT JACK_WATCHER=cpu JACK_DETACHED_EST_S=0 scripts/launch_detached.sh /data/jack-logs/lab_turned/learn/wait_1.log scripts/turned_wait.sh PIN 1
+#   Kaggle-CPU seats for unit 1, 2 or both (one after the other) of prereg/lab_turned.md; when both units are home, read ONCE. Ends in READ ONCE | HOME, the other reads | STOP.
+#   Launch from a clean worktree at the pushed PIN: JACK_REPO=WT JACK_WATCHER=cpu JACK_DETACHED_EST_S=0 scripts/launch_detached.sh /data/jack-logs/lab_turned/learn/wait.log scripts/turned_wait.sh PIN both
 #   Counts and locks as lives_wait.sh does. TURNED_DRY=1: say what it would do now and stop.
 set -u
 cd "$(dirname "$0")/.." || exit 2
-PIN=${1:?pin}; U=${2:?unit}; PY=(nice -n 19 "${TURNED_PY:-/data/venvs/jack-std/bin/python}"); O=${TURNED_OUT:-/data/jack-logs/lab_turned/learn}; mkdir -p "$O"
+PIN=${1:?pin}; U=${2:?unit}
+[ "$U" = both ] && { bash scripts/turned_wait.sh "$PIN" 1 && exec bash scripts/turned_wait.sh "$PIN" 2; echo "STOP: unit 1 did not come home; unit 2 not flown"; exit 1; }
+PY=(nice -n 19 "${TURNED_PY:-/data/venvs/jack-std/bin/python}"); O=${TURNED_OUT:-/data/jack-logs/lab_turned/learn}; mkdir -p "$O"
 J70=${TURNED_J70:-/data/jack-logs/j70/wait.log}; LOCK=${JACK_SEAT_LOCK:-/tmp/jack-seat-queue-v2.lock}; SEATS=${JACK_SEATS:-5}
 [ "$(git rev-parse HEAD)" = "$PIN" ] || { echo "STOP: not at the pin"; exit 1; }
 busy() { echo $(( $(pgrep -fc 'experiments\.cpu_budget wrap detached:.* -m experiments\.(j24_launch|forge\.r1_run) chain' || true)
