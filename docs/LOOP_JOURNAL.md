@@ -6798,3 +6798,12 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - H's five home lives can probably be paired: settings equal and a 3,000-decision scripted walk byte-equal on two seeds at both pins. No death fell in it and no learner was compared; both are owed.
 - `/` has 3.2 GB free, 0.2 above the floor where workers refuse. I read the laptop's status once (`lapstat`) before reaching the owner's OFF line; nothing was run there.
 - Served: 2 (an eye wholly his), 3 (the holder must be beaten), 4 (the rule precedes the result).
+
+## 2026-12-26 00:45Z · JACK · J68, J61: the learned eye's repeat is flying; L7's clean redo is timed, mended and one stamp from launch
+- J61's launcher worked by itself: timed at 00:21Z, 13.7 T4-h for five seeds, first one flying. J66 holds the five CPU seats. ≈ 15 of W52's 30 GPU hours had no job.
+- So I timed L7's redo on a T4 with two seeds' six cells at once: 34.4–38.2 decisions a second, 12.6 T4-h for all 30 cells. Both jobs fit the week.
+- The timing run caught my own bug: a "false" arrow landed on real food and stayed there for a life (30 % of one twin's looks). The reader would have refused the whole read after 12.6 hours. False places are now never at food; the test fails on the old code.
+- That makes the twin slightly weaker, so "places pay" is slightly easier; written on the page before any judged cell.
+- New `scripts/t4_fly.sh`: waits for a page's stamp, keeps hours back for J61, flies, reads once (14 planted checks). It should replace `e4r_fly.sh` once that ends.
+- Not done: nothing frozen; ruling 269 leaves that to a sitting, asked in INBOX with "hold" as the default. No learner result this slot.
+- Served: 4 (a control that is what it says), 5 (free hours not left to expire), 3.
