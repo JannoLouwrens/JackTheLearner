@@ -13,7 +13,7 @@
 # Called by ladder_loop.sh (every slot, :07) and gap_fill.sh (:22/:37); one
 # seat per call. It refuses — and says why in its log — when
 #   * SEATS (5) are in use: chains alive (`cpu_budget wrap … j24_launch|r1_run chain`)
-#     plus the water-maze chain's kernels, the LAB's and J70's (one process, one Kaggle session each);
+#     plus the water-maze chain's kernels, the LAB's, J70's and the swap test's (one process, one Kaggle session each);
 #   * a chain log written in the last 12 h has no live chain and does not end
 #     on an anchored "CHAIN DONE " line: Kaggle may still hold its session;
 #   * the unit's worktree is dirty or off its pin (a missing one is created
@@ -35,7 +35,7 @@ exec 9>"${JACK_SEAT_LOCK:-/tmp/jack-seat-queue-v2.lock}"; flock -n 9 || exit 0  
 [ -s "$Q" ] || exit 0
 
 wraps=$(pgrep -af 'experiments\.cpu_budget wrap detached:.* -m experiments\.(j24_launch|forge\.r1_run) chain' || true)
-maze=$(pgrep -fc '^[^ ]*python[^ ]* -m experiments\.(watermaze_launch kernel|lab_lookback submit|stage2_venue_lives submit|lab_turned_learn submit) ' || true)
+maze=$(pgrep -fc '^[^ ]*python[^ ]* -m experiments\.(watermaze_launch kernel|lab_lookback submit|stage2_venue_lives submit|lab_turned_learn submit|forge\.keep_swap_job submit) ' || true)
 alive=$(( $(printf '%s' "$wraps" | grep -c .) + maze ))
 [ "$alive" -lt "$SEATS" ] || exit 0          # full: the quiet, common case
 for l in $(find "$LOGS" -name 'chain_*.log' -size +0 -mmin -720 2>/dev/null); do

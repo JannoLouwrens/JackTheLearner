@@ -152,20 +152,28 @@ def own_rates() -> list:
     return [got[s] for s in SEEDS]
 
 
-def judge(r: dict, own=None) -> dict:
-    """r = {arm: [ten rates, by seed]} -> the two gates and the three answers. `own` is None only in the odds."""
+def judge(r: dict, own=None, hunger: dict | None = None) -> dict:
+    """r = {arm: [ten rates, by seed]} -> the two gates and the answers. `own` is None only in the odds.
+    A question whose store was not flown (HALF) is left out; Holm's divisors stay those of three questions, so nothing gets easier.
+    `hunger` = {arm: [ten starvations per 100k]}: an answer whose starvations point the other way is not shown (ruling 273); it can only take one away."""
     gap = lambda a, b: np.asarray(r[a], float) - np.asarray(r[b], float)
     g = gap("K1R", "ALL")
     o = np.zeros(10) if own is None else np.asarray(r["ALL"], float) - np.asarray(own, float)
     out = {"own": not (flip_p(o) <= 0.05 and o.mean() < 0), "gate": bool(flip_p(g) <= 0.05 and g.mean() < 0), "gate_gap": float(g.mean())}
     if not (out["own"] and out["gate"]):
         return out
-    ps = {q: flip_p(gap(*ab)) for q, ab in QUESTIONS.items()}
+    ps = {q: flip_p(gap(*ab)) for q, ab in QUESTIONS.items() if set(ab) <= set(r)}
     alive = True
     for i, q in enumerate(sorted(ps, key=ps.get)):                     # Holm: the first that misses stops the rest
         alive = alive and ps[q] <= 0.05 / (3 - i)
         m = float(gap(*QUESTIONS[q]).mean())
         out[q] = {"p": ps[q], "gap": m, "says": "not shown" if not alive else "costs him" if m < 0 else "helps him"}
+        if hunger is not None:
+            a, b = QUESTIONS[q]
+            h = out[q]["starvations"] = float(np.mean(hunger[a]) - np.mean(hunger[b]))
+            if out[q]["says"] != "not shown" and h * m > 0:              # eats more and starves more, or less and less
+                out[q]["says"] = "not shown"
+                out[q]["why"] = "meals and starvations point different ways"
     return out
 
 

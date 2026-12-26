@@ -15,7 +15,7 @@ M=$(cd "$(dirname "$0")/.." && pwd); S="${SQ_SCRIPT:-$M/scripts/seat_queue.sh}";
 PIN=$(git -C "$M" rev-parse HEAD); git -C "$M" worktree add -q --detach "$T/wt" "$PIN"
 mkdir "$T/logs"; printf '#!/bin/sh\necho "STUB $*" > "$1"\nsleep 120 >/dev/null 2>&1 </dev/null &\necho $! >> %s/pids\n' "$T" > "$T/stub"
 printf '#!/bin/sh\n: > "$1"; echo "REFUSED by the CPU day budget" >&2; exit 3\n' > "$T/refuse"; chmod +x "$T/stub" "$T/refuse"
-LIVE=$(pgrep -fc 'experiments\.cpu_budget wrap detached:.* -m experiments\.(j24_launch|forge\.r1_run) chain|^[^ ]*python[^ ]* -m experiments\.watermaze_launch kernel ' || true)
+LIVE=$(pgrep -fc 'experiments\.cpu_budget wrap detached:.* -m experiments\.(j24_launch|forge\.r1_run) chain|^[^ ]*python[^ ]* -m experiments\.(watermaze_launch kernel|lab_lookback submit|stage2_venue_lives submit|lab_turned_learn submit|forge\.keep_swap_job submit) ' || true)
 echo "taken" > "$T/logs/u1.log"
 printf '# comment\n%s\n%s\n%s\n' "$T/logs/u1.log|$T/wt|$PIN|r3|1" "$T/logs/u2.log|$T/wt|$PIN|r3|2" "$T/logs/u4.log|$T/wt|$PIN|r3|4" > "$T/q"
 run() { JACK_SEAT_LOCK=$T/lock JACK_SEAT_QUEUE=$T/q JACK_SEAT_LOGS=$T/logs JACK_SEAT_LAUNCH=${L:-$T/stub} JACK_SEATS=$1 bash "$S" 2>&1; }

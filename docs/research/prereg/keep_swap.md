@@ -1,6 +1,9 @@
 # Pre-registration — which part of a small memory costs him? Fresh nets on five versions of one past (the swap test)
 
-**STATUS: DRAFT 2026-12-26 (JACK).** Nothing flown, no judged cell exists. The freeze is a sitting's (rulings 114, 135): new arms, and round 4's 300 kernel-h line is spent.
+**STATUS: DRAFT 2026-12-26 (JACK).** No judged cell exists; only a timing cell on a life that never learned may fly. The freeze is a sitting's (rulings 114, 135).
+
+**18:20Z, after W50 read line 3 BOTH, before any cell:** HALF is not flown (W50 answered MIX), so four stores × two nets × ten replays = 80 cells. Changed, and only so that nothing
+gets easier: Holm's divisors stay those of three questions; an answer whose starvations point the other way is "not shown" (ruling 273). **Read "Odds after W50" before stamping.**
 
 Plan: part His brain, stage 2, step 4. Serves M7 and CHAMPIONS' END-FIT row 2 (what he takes along to a person's machine).
 
@@ -50,6 +53,19 @@ Noise of a paired gap 0.63 (neighbouring cycles of these lives; K1-R against the
 
 **The weak place is the last row.** If each cause is as small as the record says, this test will most likely name none. It finds one big cause, not several small ones.
 
+**Odds after W50 (`keep_swap_job odds`, four stores, two nets, 2,000 draws).** W50 put the cost of dropping rows at 8 %, under the mix.
+| truth | ROWS shown | CHAINS shown | EVEN above K1R (beside, decides nothing) |
+|---|---|---|---|
+| few rows cost 20 % | 0.94 | 0.02 | 0.93 |
+| broken chains cost 20 % | 0.96 | 0.96 | 0.93 |
+| as the record predicts | 0.36 | 0.11 | 1.00 |
+| **8 %, by few rows** | **0.21** | 0.02 | 0.99 |
+| **8 %, by broken chains** | **0.24** | **0.23** | 0.98 |
+
+**So if W50 is right, this test names nothing three times in four.** What it would settle almost surely is another question: does a 300k store drawn EVENLY beat K1-R's? That is
+the cure W50 points at, and the reader prints it, but it is no question of this page. **For the sitting:** freeze as it is, or put EVEN against K1R (does it cure) and EVEN
+against ALL with a stated largest loss (is it enough) in place of ROWS and CHAINS. My choice is the second; it needs no new cell, only a rule written before the first.
+
 ## Price and my advice
 ≈ 0.7 kernel-h a cell (20 decisions a second, not timed): 50 cells ≈ 35, with two nets a replay ≈ 70, Kaggle CPU, 0 GPU. **Advice: read W50 first.** Line 1 or 3 there → fly this
 with two nets a replay and without HALF (W50 will have answered MIX): 80 cells ≈ 56. Line 2 there → ROWS and CHAINS matter less; do not fly it. One net a replay is not worth flying.
@@ -59,7 +75,10 @@ The five stores, the judge and its odds, `tests/test_keep_swap.py` (contents, ag
 The cell (`run_cell`) runs on a tiny real life (`tests/test_keep_swap_cell.py`): the same cell twice gives the same nets and lives; another store or net number, other nets in the
 **same world**; training starts at once on the old rows; input scales and temperature are the life's (K1's reset keeps both), nets, optimisers and body are new; another seed's life is refused.
 **Known, the same for every arm:** those scales come from the cut (460k–680k decisions), not from 450k, and he starts the cycle in a new body.
-**Owed before a freeze:** the Kaggle job that attaches a finished kernel's output; a timing cell; the read-once `main`.
+**The Kaggle job** (`experiments/forge/keep_swap_job.py`, `tests/test_keep_swap_job.py`): one replay a kernel, its round-3 kernel mounted and checked against its receipt, eight cells, four at a time;
+a judged replay is refused on a draft; `read` runs once, on ten whole files. `scripts/swap_wait.sh PIN UNIT...` takes the seats and reads (`scripts/test_swap_wait.sh`).
+**Owed before a freeze:** the timing cell's numbers (the four stores at full size, 10,000 decisions, on R3-BK1-lr0 s1466; log `/data/jack-logs/forge/r4/swap/wait_timing.log`).
+**After the stamp:** push, a clean worktree at the pin, then two waiters, `swap_wait.sh PIN 1461 1462 1463 1464 1465` and `swap_wait.sh PIN 1466 1467 1468 1469 1470`.
 
 ## Branches
 ROWS costs, CHAINS not → he needs more rows: size it by PRIORS §10 (e). · CHAINS helps → a store of whole stretches enters a later round, on fresh seeds. · MIX costs → a small store drawn evenly. ·

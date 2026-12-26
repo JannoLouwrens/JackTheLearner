@@ -68,4 +68,14 @@ Arm `R4-W50`, variant `r4w`, reader, `tests/test_r4w.py`; cut-and-carried equals
 next candidate, INBOX. · 4 → said so; no more seeds on this page. · a cell errors → ruling 197's one relaunch.
 
 ## RESULT
-(empty)
+**Read once, 2026-12-26 17:54Z (pin `f6d05886`): line 3, BOTH. "Forgetting and over-drawing recent life each cost him."** 10 of 10 cells whole, rc 0.
+W50 and K1-R lived the same lives up to 200k on 10 of 10 seeds, so the new pin and the machines are the same program.
+| 200–500k, meals per 1k | other | W50 | gap (95 %) | p | ratio | seeds below |
+|---|---|---|---|---|---|---|
+| against K1-R (what forgetting costs) | 2.16 | 2.34 | +0.19 (+0.05 to +0.35) | 0.045 | 1.09 | 3/10 |
+| against the seat (what the mix costs) | 2.97 | 2.34 | −0.62 (−0.91 to −0.36) | 0.002 | 0.79 | 10/10 |
+
+**How sure each half is.** The mix is clear: 10 of 10 seeds. Forgetting only just passes (p .045, 7 of 10 seeds). Of the 0.81 meals K1-R loses to the seat, about three
+quarters goes with the mix, one quarter with what was dropped. The record had pointed at line 1, and at a mix that costs nothing: here it was the larger cost.
+**Beside it, deciding nothing** (computed after the read): starvations per 100k in 200–500k, mean of ten seeds: seat 6.1, W50 10.1, K1-R 11.3, the same order.
+**Not shown:** that a small store drawn evenly is as good as the seat. No arm did that; W50 kept everything.
