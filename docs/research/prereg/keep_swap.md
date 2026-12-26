@@ -56,8 +56,10 @@ with two nets a replay and without HALF (W50 will have answered MIX): 80 cells �
 
 ## Built
 The five stores, the judge and its odds, `tests/test_keep_swap.py` (contents, ages, chains, draw shares, no row after 450k, a short replay refused, each verdict, both gates).
-**Owed before a freeze:** the cell itself (load a carry's replay and his running input scales, the same for every arm; reset; live 50k); a smoke run on the box; the Kaggle job that
-attaches a finished kernel's output; a check that ALL and the seat's plain buffer give the same draws in law through the learner; a timing cell; the read-once `main`.
+The cell (`run_cell`) runs on a tiny real life (`tests/test_keep_swap_cell.py`): the same cell twice gives the same nets and lives; another store or net number, other nets in the
+**same world**; training starts at once on the old rows; input scales and temperature are the life's (K1's reset keeps both), nets, optimisers and body are new; another seed's life is refused.
+**Known, the same for every arm:** those scales come from the cut (460k–680k decisions), not from 450k, and he starts the cycle in a new body.
+**Owed before a freeze:** the Kaggle job that attaches a finished kernel's output; a timing cell; the read-once `main`.
 
 ## Branches
 ROWS costs, CHAINS not → he needs more rows: size it by PRIORS §10 (e). · CHAINS helps → a store of whole stretches enters a later round, on fresh seeds. · MIX costs → a small store drawn evenly. ·

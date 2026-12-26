@@ -91,6 +91,52 @@ def store(arm: str, src: ReplayBuffer, seed: int, lived: int = LIVED, keep: int 
     return b
 
 
+def run_cell(arm: str, seed: int, net: int, carry, *, life_arm: str = "R3-BK1", cycle: int = CYCLE, **sizes) -> dict:
+    """One cell: fresh nets (number `net`) live `cycle` decisions on `arm`'s store of the life carried at `carry`.
+    From that life come its first rows, its input scales and its temperature (K1's reset keeps both); nets, optimisers and body are new."""
+    import time
+
+    import jax
+    from sbx import SAC
+    from stable_baselines3.common.vec_env import DummyVecEnv, VecNormalize
+
+    from experiments import pilot_b as pb
+    from experiments.forge import r1_run as rr
+    from experiments.j24_chain import _learner_kw
+    from experiments.pilot_b2 import PILOT_RULE, arm_cfg, pilot_world
+    pb._single_thread()
+    world = pilot_world(life_arm, *(PILOT_RULE[k] for k in ("food_floor_only", "eye_frame", "motor_frame", "native_substep")))
+
+    def env():
+        return VecNormalize(DummyVecEnv([lambda: rr.carried_lives_cls()(world(seed))]), norm_obs=True, norm_reward=False, clip_obs=10.0)
+    old, _, meta = rr._carry_load(carry, env(), SAC, {"j24_arm": life_arm, "seed": int(seed)})
+    kw = _learner_kw(arm_cfg(life_arm))
+    unknown = set(kw) - {"lr", "ent_coef", "param_resets", "trace"}
+    if unknown or kw["ent_coef"] != "auto":
+        raise SystemExit(f"not the seat's settings: {kw}")
+    venv = env()
+    venv.seed(seed)
+    model = pb.make_b(venv, int(seed), cycle, kw.get("lr", 3e-4), use_sde=True, gamma=arm_cfg(life_arm)["gamma"],
+                      ent_coef="auto", learning_starts=0)
+    # SB3 hands the model's seed to the world too, so the net's number may not go in there: same world, nets redrawn as K1's reset does it.
+    model.key = model.policy.build(jax.random.fold_in(jax.random.PRNGKey(int(seed)), 1 + int(net)), model.lr_schedule, model.qf_learning_rate)
+    model.actor, model.qf = model.policy.actor, model.policy.qf
+    np.random.seed([int(seed), int(net)])
+    model.replay_buffer = store(arm, old.replay_buffer, seed, cycle=cycle, **sizes)
+    model.ent_coef_state = old.ent_coef_state
+    venv.obs_rms = old.env.obs_rms
+    alpha = float(np.exp(old.ent_coef_state.params["log_ent_coef"]))
+    from_t = int(meta["decisions"])
+    del old
+    t0 = time.time()
+    model.learn(total_timesteps=int(cycle), progress_bar=False)
+    w = venv.envs[0]
+    lives = list(w.lives) + ([w._life_row({"ate_total": dict(w.env.w.drives.ate_total)}, "unfinished")] if w.n > 0 else [])
+    return {"store": arm, "seed": int(seed), "net": int(net), "decisions": int(model.num_timesteps), "life_cut_at": from_t,
+            "alpha_at_start": alpha, "updates": int(model._n_updates), "lives": lives, "world": pb._world_stamp(w.env),
+            "rate": rate(lives, 0, int(cycle)), "wall_s": round(time.time() - t0, 1), "_model": model}
+
+
 def flip_p(gaps) -> float:
     g = np.asarray(gaps, float)
     return float((abs(FLIPS @ g) >= abs(g.sum()) - 1e-9).mean())

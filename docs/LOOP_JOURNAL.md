@@ -6845,3 +6845,11 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Caught before any flight: the carry code refused this arm, so any unit needing a second kernel would have died. Mended; cut-and-carried equals unbroken on a 576-decision smoke (one life), three planted faults caught.
 - `test_j24_launch`, `test_pilot_r4_arms`, `test_forge_r4_read`, `test_e4r` pass. `test_r4_chain` passes for W50 and for K1-R. Box ≈ 12 CPU-min.
 - DRAFT; freeze asked in INBOX, default hold. Nothing launched, no learner result. Served: 7 (what he takes to a person's machine), 4.
+
+## 2026-12-26 04:35Z · JACK · J64: the forgetting-or-mix arm is frozen and queued; the test after it is drafted
+- No read is due: L7's first of five kernels came home whole (04:29Z, not opened) and its second is up, J61's seed 2 is on the T4, J66's five second segments hold every CPU seat.
+- W50 stamped as ruling 271 asked: wording first (each line names the larger cost, never the only one), then pushed, four rows last in the queue, reader armed. The reader prints that sentence itself, with both gaps and their intervals.
+- My slip, mended in the same minute: I edited `r4_wait.sh` in place while the rerun's waiter was running it. I put its bytes back in the file it holds open and gave the new version a file of its own; the waiter lives.
+- Then §39's swap test, as a DRAFT. All ten round-3 lives kept their memory on Kaggle, so no new life is needed. Odds: a 20 % cost is seen 7 times in ten with one net a memory, 93–96 % with two; costs as small as the record's would most likely go unnamed.
+- The smoke caught one real fault: a second net's number also changed his world. Fixed and tested. Box ≈ 8 CPU-min. No learner result this slot.
+- Served: 7 (what he takes to a person's machine), 4 (a claim made smaller before the result; a test's weak place written first).
