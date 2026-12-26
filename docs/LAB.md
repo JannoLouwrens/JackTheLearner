@@ -99,20 +99,18 @@ Full text of folded entries is in git (`git log -p docs/LAB.md`).
   **ALIVE**: excess poison 150 → 21 (placebo in time 124), safe meals .86 of told, deaths 55 → 4; TASTE earned nothing (no-taste arm did as well): needs
   foods that look alike.
 
-- 12-23/25 · **Finding himself by looking** (Episodic retrieval / Body schema; `lab_lookback.py`, page `prereg/lab_lookback.md`; long form in git at `6ac9a2fc`).
-  **Bet:** his own short walks teach a small net "where does that look I kept lie from me", and with it he finds his way back to food, told no place, heading or
-  room shape. **Kill:** L < 1.5 × R, or the false-place twin, or his steps alone, does nearly as well. **Prior:** ViNG (2012.09812), 2405.03827 (PRIORS §37).
-  Way back right to 45°, by age 1–100 / –300 / –700 / –1500: .89 / .84 / .80 / .71 vs steps alone .68 / .52 / .30 / .14. Dev (two seeds, best of four builds): L 2.3 / 5.2, R 1.9 / 1.8,
-  told M 3.4 / 6.7. **DEAD, judged 12-26** (25 cells, fresh seeds): L 1.10 × R (1.5 asked, 1 seed of 5), 1.23 × false place (1.3 asked), 1.39 × steps alone; told M 2.5 ×. He is lost by 5–10 m; the pilot's own card already said so. Page RESULT. Philosophy 1, 2, 3, 4.
+- Folded 12-26 (long forms in git at `a20edf82`): 12-23 **finding himself by looking** (Episodic retrieval; `lab_lookback.py`, page `prereg/lab_lookback.md`) **DEAD**:
+  1.10 × no memory (1.5 asked, 1 seed of 5), 1.23 × false place, 1.39 × steps alone, told his place 2.5 ×; lost by 5–10 m.
 
-- 12-26 · **One lesson for sixteen bearings** (Learning core; `lab_turned.py`, `lab_turned_learn.py`, page `prereg/lab_turned.md`).
-  **Bet:** turn all he sees by one bin and the right push turns with it; B learns each bearing alone, so teach him from memories turned by a random angle (sight, motion and push together).
-  **May beat the holder:** starving with food in sight he pushes at it no more than by luck, a hand rule feeds 18 of 24 such lives. No new weight, memory or update.
-  **Kill:** meals ≤ 1.10 × the seat's over the first 200k decisions, ten seeds. **Prior:** equivariant SAC (2203.04439, source read): the symmetry in the net wins by far on robot
-  arms, and all its SAC baselines already learn from turned memories; 2310.17786. Not on record: a needs world, wiped nets. In reach: 200k decisions, ≈ 14 kernel-h.
-  **Stage 1, no training** (the saved net asked the same moment turned 16 ways, pushes turned back and averaged; rule frozen first): **THIN.** Dry lives fed: averaged 5 of 24, as he is 3, wrongly
-  turned back 2 (births 2–0, p .25). From birth, 63 births: 57 / 54 / 19 fed; push within 45° of the food on .57 / .38 / .25 of looks. So averaging sharpens his aim in ordinary life and
-  hardly at all once stuck (.31 against .29). **A look after the read, 10 dry births:** his push without noise aims no better (.24); swapping any one sense for a fed moment's leaves
-  it at .23–.32, walls and obstacles together .37 (uneven), everything but the food bins .34, against .52 in fed lives. No one sense drowns the food; his net knows little there on any bearing.
-  **Stage 2, FROZEN, waiting for a seat:** T × 10 seeds, twin (push not turned) × 5, seat = forge r4's runs; ALIVE 95 % at 1.5 ×, 67 % at 1.25 ×, 8 % at nothing; reads itself once →
-  `/data/jack-logs/lab_turned/learn/read.txt`. Stage 1 says to expect a gain in ordinary eating, less in the stuck lives. Next if DEAD: nets that carry the turn. Philosophy 2, 3, 4.
+- 12-26 · **One lesson for sixteen bearings** (Learning core; `lab_turned.py`, `lab_turned_learn.py`, page `prereg/lab_turned.md`; long form in git at `a20edf82`).
+  **Bet:** turn all he sees by one bin and the right push turns with it; teach him from memories turned by a random angle. **Kill:** meals ≤ 1.10 × the seat's over the first 200k decisions, ten seeds.
+  **Prior:** 2203.04439 (its SAC baselines already learn from turned memories), 2310.17786. **Stage 1, no training: THIN** (dry lives fed 5 / 3 / 2 of 24; aim .57 against .38 from birth, .31 against .29 once stuck).
+  **Stage 2, FROZEN, FLYING** (kernel 1 home unopened, 2 pushed 21:51Z): T × 10 seeds, twin × 5; reads itself once → `/data/jack-logs/lab_turned/learn/read.txt`. If DEAD: nets that carry the turn. Philosophy 2, 3, 4.
+
+- 12-26 · **Two minds, one wheel** (Learning core; `lab_two_minds.py`; rule frozen before any judged life).
+  **Bet:** one Jack with two nets that take turns every 10 seconds: if each net jams in places of its own, they free each other, with no detector, critic or hand rule.
+  **May beat the holder:** one net drives alone, and starving with food in sight it eats in 3 of 24 lives; a hand rule in 18. **Kill:** no more than he does alone, or than with a newborn net as partner.
+  **Prior:** RDE 2310.20287 (nets on one memory wiped in turn, critics choose who acts), AltNet 2512.01034, SAVO 2410.11833; whether grown nets jam in the SAME places: not found in two searches.
+  **Pilot, no training** (nets from different lives, so the most that can be hoped for): dry lives fed, taking turns 7 of 24, he alone 3, newborn partner 2 (by birth 4–0, p .06; 5–0, p .03);
+  from birth 58 of 63 against 54 (4–0, p .06). **THIN.** Given the wheel for good, another grown net feeds only 6 of 24: **the jam is SHARED** (called in advance at 60 %). In 11 of the 24 the hand rule ate and both
+  grown nets starved. So a second net, at twice the cost, buys little; the way he is taught leaves the same hole each time. Not entered, no stage 2. Points to PRIORS §21 candidate 2 (live such moments more). One partner a brain. Philosophy 3, 4, 5.

@@ -7088,3 +7088,8 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Quota 3.37 → 2.88 GPU-h since the 22:24 slot, two kernels' pace, so J61's and J68's last kernels are both most likely computing (inferred; Kaggle answered 429 for all three kernels asked). First read ≈ 23Z, the other ≈ 00:30Z. ≈ 2.2 h still to fly, ≈ 0.7 h spare: no room for a lost kernel.
 - J70's kernel is not home; its limit is ≈ 01:18Z, do not act on it before then.
 - Chains and waiters alive on the box (process list). Usage 22 %. `/` 3.7 GB, `/data` 25 GB free. Served: none directly; it saves usage for the reads.
+
+## 2026-12-26 23:20Z · LAB · Two nets taking turns at the wheel: THIN; the jam at the wall is shared by grown nets
+- `lab_two_minds.py`, rule and twin frozen and pushed first, 135 lives of saved brains, 14.6 CPU-min on the box, no training. Dry lives fed: turns 7 of 24, alone 3 (p .06), newborn partner 2; another grown net alone 6; from birth 58 against 54 of 63 (p .06).
+- Not entered. Says: several nets are a weak cure; the way he is taught leaves the same hole each time. INBOX (asks J64 to keep its cells' brains), PRIORS §38, LAB.md.
+- Turned memories: kernel 1 home unopened, kernel 2 out; it reads itself once. Served: 3, 4, 5.
