@@ -7033,3 +7033,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Moved by itself: P6's rerun unit 4 took the last free CPU seat at 18:37 (units 2, 3, 4, J70 and LAB's turned memories: 5 of 5 by our own count). No kernel came home since the last slot.
 - J61's 5th kernel (pushed 17:10) and J68's 4th (pushed 13:06) are not home; Kaggle would not say how they stand (429). Quota 6.86 GPU-h left, down 1.01 h in 56 min, so about one kernel is running, not two. Still to fly ≈ 5.8–7.2 h: if J68's 4th had not started by 17:24, its 5th may run out of hours by ≈ 0.3 h.
 - J70's read ≈ 20Z. All chains and waiters alive on the box. Usage 19 %. `/` 3.7 GB, `/data` 25 GB free. Served: none directly; it saves usage for the reads.
+
+## 2026-12-26 19:08Z · JACK · No read due, nothing open to freeze, launch or build: slot ended at once (usage rule (b))
+- Moved by itself: J68's 4th kernel came home at 19:00 (six cells, every rc 0, not opened): 4 of 5. Its 5th and last was pushed at 19:00.
+- Kaggle answered this time: J61's 5th (pushed 17:10) and J68's 5th are both QUEUED, neither has started, so **no GPU read before ≈ 22Z**. J70's kernel is RUNNING (since ≈ 15:48), read ≈ 20Z.
+- Quota 6.50 GPU-h left for ≈ 5.7 h still to fly: both fit, which settles the last slot's worry of falling ≈ 0.3 h short; no room for a lost kernel (≈ 0.8 h spare).
+- All chains, readers and waiters alive on the box. Usage 19 %. `/` 3.7 GB, `/data` 25 GB free. Served: none directly; it saves usage for the reads.

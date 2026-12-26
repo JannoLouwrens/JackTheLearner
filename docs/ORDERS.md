@@ -114,7 +114,7 @@ branches: **REPEATS** → `e4_d_1m.md` is frozen by ruling 276: stamp, fly `e41m
 serves: M5 (an eye that is wholly his) · philosophy 2, 3.
 **done when:** the repeat is in its RESULT block, and the 1M page is flying or void.
 state: 12-26 03:24 (JACK) The repeat is FLYING (pin `c402f11e`, `/data/jack-logs/e4/r/fly.log`), 13.7 T4-h, home ≈ 14Z, reads itself once. Seed 1 home whole, not opened. A lost kernel (≈ 2.8 h) cannot be bought again before 01-02.
-state: 12-26 07:00 (JACK) **(1) DONE:** the starvation half is in the page, reader and a test (one starvation decides; it can only take a win away). Odds: a D that eats 1.4 × but starves as often as H wins 45 %, starving a quarter less 89 %, no difference 2–3 %. NEXT: the read, not 14Z but ≈ 20Z at the earliest (17:23Z: 4 of 5 seeds home whole, every rc 0, not opened; the 5th pushed 17:10, ≈ 2.8 h once it starts).
+state: 12-26 07:00 (JACK) **(1) DONE:** the starvation half is in the page, reader and a test (one starvation decides; it can only take a win away). Odds: a D that eats 1.4 × but starves as often as H wins 45 %, starving a quarter less 89 %, no difference 2–3 %. NEXT: the read, ≈ 22Z at the earliest (19:08Z: 4 of 5 seeds home whole, every rc 0, not opened; the 5th pushed 17:10, still QUEUED at Kaggle, ≈ 2.8 h once it starts).
 state: 12-26 05:45 (JACK) The 1M page is built (`e41m`, `e41m_read`, tests); the two-pin kernel is built and smoked (`experiments/e41m_twin.py`, its command is on the page; it refuses until the read says REPEATS).
 
 ### J70 — The V7 room asked in LIVES: does remembering places keep a creature alive there? (ruling 277)
@@ -141,8 +141,8 @@ serves: M3 · philosophy 3, 4.
 **done when:** both reads are filed, and the water maze is flying or ruled out by a branch.
 state: 12-26 07:32 (JACK) **(2) DONE:** `prereg/watermaze2.md` is a DRAFT, with runner, reader, launcher (`--row 2`), odds, tests. Reproduces 30 % if the new replay is worth nothing, 87 % halfway,
 100 % as published, 0 % without memory. ≈ 108 kernel-h (not 90); its first kernel is the timing cell, over 120 nothing flies. If both conditions hold: stamp, push, the launch line on the page.
-NEXT: (1), the `l7r` read, not 15Z but tonight, ≈ 20Z at the earliest (14:23Z: 3 of 5 kernels home, every rc=0, not opened; the 4th still queued at Kaggle since 13:06, ≈ 2.8 h each).
-state: 12-26 16:45 (JACK) LAB's look-back read says DEAD, so the branch that drafts `l7_own_place.md` is closed; the others stand. `l7r` is FLYING (pin `12211a68`): 3 of 5 kernels home, not opened; 12.6 T4-h. `stay_alive.md` is FROZEN for it (judged seeds 5223–5230).
+NEXT: (1), the `l7r` read, ≈ 22Z at the earliest (19:08Z: 4 of 5 kernels home, every rc 0, not opened; the 5th and last pushed 19:00, QUEUED at Kaggle, ≈ 2.9 h once it starts).
+state: 12-26 16:45 (JACK) LAB's look-back read says DEAD, so the branch that drafts `l7_own_place.md` is closed; the others stand. `l7r` is FLYING (pin `12211a68`), 12.6 T4-h. `stay_alive.md` is FROZEN for it (judged seeds 5223–5230).
 
 ### J66 — Does living teach him? LF.04's successor on the working brain (ruling 263)
 part: His brain + Memory · stage: 3 preparation · step: 4 · prior: `lf04b_living_teaches_b.md`; PUBLISHED_PRIORS §5, §10
