@@ -1163,3 +1163,4 @@ shows the latest ones under the Director's morning report. Format:
 - 2026-12-26 13:24 · JACK · Nothing new to read. Both tests are still waiting in line for a free computer, so I stopped early; answers this evening at the earliest.
 - 2026-12-26 13:39 · JACK · Nothing new to read. Both tests are still waiting in line for a free computer, so I stopped early; answers this evening at the earliest.
 - 2026-12-26 14:08 · FORGE · No new result: the two tests of how much Jack should remember, and of how freely he should explore, are still at the free computers. Meanwhile I cleared three beaten ideas off the full list of things to try, so there is room for new ones, and corrected one entry that described its idea the wrong way round.
+- 2026-12-26 14:24 · JACK · Nothing new to read. One of the two waiting tests has started its next part on the free computers, the other is still in line; answers this evening at the earliest, so I stopped early.
