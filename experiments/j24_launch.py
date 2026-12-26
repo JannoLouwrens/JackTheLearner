@@ -260,7 +260,11 @@ VARIANTS = {
     "l7r": {"prereg": "docs/research/prereg/l7_places.md", "arms": jc.L7R_ARMS,
             "out": Path("/data/jack-logs/j68/l7r/chains"), "tag": "l7r",
             "timing": Path("/data/jack-logs/j68/l7r/timing_kernel.json"),
-            "timing_cells": tuple((a, 978) for a in jc.L7R_ARMS)},
+            "timing_cells": tuple((a, 978) for a in jc.L7R_ARMS),
+            # W52's spare T4 hours (12-26): two seeds' six cells on one T4, priced before a sitting is asked. Timing only;
+            # the race venue above is unmoved.
+            "gpu_timing_cells": tuple((a, s) for s in (978, 979) for a in jc.L7R_ARMS),
+            "gpu_timing": Path("/data/jack-logs/j68/l7r/timing_kernel_gpu.json")},
 }
 
 

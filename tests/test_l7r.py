@@ -109,6 +109,8 @@ def test_door_and_pack():
         assert len(jl.SEEDS) == 10 and jl.RUN_T == L.T and jl.OUT == L.BASE / "chains"
         flat = [c for u in jl.SEEDS for c in jl.cells(u)]
         assert sorted(flat) == sorted((a, s) for a in L.ARMS for s in L.SEEDS)
+        assert jl.VENUE == "kaggle-cpu" and len(jl.timing_cells("kaggle-gpu")) == 6    # two seeds' cells on one T4, no judged seed
+        compile(jl.timing_body("0" * 40, venue="kaggle-gpu"), "timing", "exec")
         assert jl._whole(rec("L7-R", 5221, 1)) and not jl._whole(dict(rec("L7-R", 5221, 1), cut=True))
         with tempfile.TemporaryDirectory() as d:
             d, pre = Path(d), Path(d) / "p.md"
