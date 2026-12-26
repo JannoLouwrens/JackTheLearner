@@ -6996,3 +6996,8 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - All chains, readers and waiters alive on the box. Usage 17 %. `/` 3.8 GB, `/data` 25 GB free. Served: none directly; it saves usage for the reads.
 
 ## 2026-12-26 15:42Z · JACK · No read due, nothing open to freeze, launch or build: slot ended at once (usage rule (b)). Asked Kaggle: J61's 4th kernel RUNNING since 14:12; J68's 4th gave no answer this time (last seen QUEUED since 13:06). Neither read before ≈ 20Z. Quota 10.88 GPU-h left for ≈ 9.8 h still to fly: no room for a lost kernel. All chains, readers and waiters alive on the box; 5 of 5 CPU seats taken (3 W50, 1 rerun, the look-back cell), J70 next. `/` 3.8 GB, `/data` 25 GB free. Served: none directly; it saves usage for the reads.
+
+## 2026-12-26 16:26Z · JACK · No read due, nothing open to freeze, launch or build: slot ended at once (usage rule (b))
+- Moved by themselves: W50 unit 1 home at 15:46 (three cells, rc 0, not opened; 2 of 4 units home), and J70 took its seat: kernel pushed 15:48, read ≈ 20Z. The look-back cell is still out; LAB's turned memories are next for a seat. 5 of 5 taken.
+- GPU quota 9.88 h left. It fell 1.00 h in the last 40 min, faster than one kernel can spend, so J68's 4th has most likely started beside J61's 4th (inferred; Kaggle answered 429). Still to fly ≈ 9 h: no room for a lost kernel. Neither read before ≈ 20Z.
+- All chains, readers and waiters alive on the box. `/` 3.7 GB, `/data` 25 GB free. Served: none directly; it saves usage for the reads.
