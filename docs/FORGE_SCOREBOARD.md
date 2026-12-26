@@ -244,9 +244,90 @@ Note: r3_waiter's read of the side line P7 (frozen r3_read UNPATCHED, once); run
 
 Baseline `B+K1` · outcome `sustained_rate` (requires eating) · rung S 500,000 decisions × 10 seeds · budget 1200 core-h, 300 kernel-h · read by its own reader, ruler first (base mean ≥ 0.225 or no arm is read). **A climb names nothing**: it buys a rerun of the climber and `B+K1` on 20 fresh seeds, and only that test names an arm.
 
-Rule frozen; no run read yet.
+**Look 1, attempt 1** (2026-12-25 05:30 UTC, reader output sha256 `5f0689254804`): Rung S, ruler passed (base 0.6387 ≥ 0.225) → judged by `climb()`: **worth a rerun, nothing named**: `P6`. Cost 121.50 of 300 kernel-h.
+
+| arm | source | mean | late meals a life (tiebreak) | same-seed gap to base, 95 % (decides nothing) | result |
+|---|---|---|---|---|---|
+| `B+K1` | baseline | 0.6387 | 23.49 | — | the thing to beat |
+| `P6` | published | 0.6636 | 26.54 | +0.0249 (-0.1444 to +0.1941) | CLIMBS |
+| `C5` | control | 0.5792 | 22.66 | -0.0595 (-0.2424 to +0.1234) | not in the top third (equal on the score at the cut 0.5792; tiebreak 22.66 vs 22.66) |
+| `K1-R` | published | 0.3741 | 13.68 | -0.2646 (-0.3726 to -0.1565) | not in the top third (cut 0.5792) |
+| `B+K1-lr0` | never trains | 0.01044 | 1.423 | -0.6283 (-0.7342 to -0.5223) | the twin to beat |
+
+```
+{
+ "read": "S",
+ "seat_mean": 0.6387039307822613,
+ "ruler": 0.225,
+ "zero_scored": [],
+ "status": "OK",
+ "says": "WORTH A RERUN, nothing named: P6",
+ "buys_rerun": [
+  "P6"
+ ],
+ "climbers": [
+  "P6"
+ ],
+ "means": {
+  "B+K1": 0.6387039307822613,
+  "P6": 0.6635543047969237,
+  "K1-R": 0.3741452261453471,
+  "C5": 0.579213580674027,
+  "B+K1-lr0": 0.01043997485241967
+ },
+ "late_meals": {
+  "B+K1": 23.492656673673885,
+  "P6": 26.544252750454536,
+  "K1-R": 13.675498303333566,
+  "C5": 22.661131269879913,
+  "B+K1-lr0": 1.4233409000327406
+ },
+ "reasons": {
+  "P6": "CLIMBS",
+  "K1-R": "not in the top third (cut 0.5792)",
+  "C5": "not in the top third (equal on the score at the cut 0.5792; tiebreak 22.66 vs 22.66)"
+ },
+ "spent": {
+  "core_hours": 0.0,
+  "kernel_hours": 121.49552838590405
+ },
+ "beside_paired_gap": {
+  "P6": {
+   "mean": 0.0249,
+   "ci95": [
+    -0.1444,
+    0.1941
+   ]
+  },
+  "K1-R": {
+   "mean": -0.2646,
+   "ci95": [
+    -0.3726,
+    -0.1565
+   ]
+  },
+  "C5": {
+   "mean": -0.0595,
+   "ci95": [
+    -0.2424,
+    0.1234
+   ]
+  },
+  "B+K1-lr0": {
+   "mean": -0.6283,
+   "ci95": [
+    -0.7342,
+    -0.5223
+   ]
+  }
+ },
+ "read_at": "2026-12-25T05:30:30Z"
+}
+```
+
+Note: THE read of record for rung S: r4_wait.sh ran the frozen r4_read once when all 17 units were home (50 cells x 500,000). It names nothing: P6 leads the seat by 0.025, paired gap -0.14 to +0.19, and only buys its rerun on seeds 1481-1500 (ruling 264; queued, J64). K1-R is clearly below the seat.
 
 | source | in | climbed S (buys a rerun) | named by the rerun | paying? |
 |---|---|---|---|---|
-| published | 2 | 0 | — | not read yet |
+| published | 2 | 1 | — | waits for the rerun |
 | control | 1 | 0 | — | the yardstick |
