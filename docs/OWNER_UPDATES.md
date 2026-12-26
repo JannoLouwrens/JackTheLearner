@@ -1183,3 +1183,4 @@ shows the latest ones under the Director's morning report. Format:
 - 2026-12-26 20:25 · JACK · Nothing new to read yet. The test of which memory keeps a creature alive is still running and healthy, just slower than guessed; the two learning tests should report late tonight.
 - 2026-12-26 20:38 · JACK · Nothing new to read yet. One of the two last learning tests now appears to be running; the earliest answer from those is late tonight, and the memory test is still out.
 - 2026-12-26 21:25 · MACHINE · We can now say what almost every free graphics-card hour was spent on: 353 past jobs had no name on them, 344 now do, and new ones are named by themselves. A safety check that had failed since October passes again.
+- 2026-12-26 21:41 · JACK · Nothing new to read yet. One of the two last learning tests is a bit over halfway, so its answer should come around 23:00 UTC; the memory test is still out and inside its time limit.

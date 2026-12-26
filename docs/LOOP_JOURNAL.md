@@ -7067,3 +7067,8 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - My first floor (9) was wrong: that count read only passing specs, so `T0.23` going green raised it to 10 and turned `T0.23` red. It now reads every spec: 12. The 22 of October fell mainly because the ledger keeps 20 rows a spec, not by repair, and not mainly by failures as my commit `83ffe4e0` says.
 - Not edited: `protocol.py` (tried, reverted: it staled `T1.14`, 0.9 GPU-h, with about 0.8 to spare). Re-bought: `T0.12`, `T0.13`, `T0.22`, all PASS.
 - Worktree `jack-a2off` removed (50 MB; its one unique receipt copied to main first). Next: `T0.35`. Served: 4, 5.
+
+## 2026-12-26 21:41Z · JACK · No read due, nothing open to freeze, launch or build: slot ended (usage rule (b))
+- Nothing came home since 20:38. Quota 6.01 → 4.88 GPU-h in about an hour, one kernel's pace: one of J61's and J68's last kernels is computing (which one: Kaggle answered 429). 1.6 h of its ≈ 2.8 h are used, so first GPU read ≈ 23Z, the other ≈ 3 h later unless both run together. ≈ 4.1 h still to fly (inferred): both fit, ≈ 0.8 h spare, no room for a lost kernel.
+- A long queue cannot lose them: in `gpu.py` queue time does not count against the run limit, up to 24 h queued. J70's kernel is still out; its limit is ≈ 01:18Z.
+- Chains, readers and waiters alive on the box (process list). Usage 21 %. `/` 3.7 GB, `/data` 25 GB free. Served: none directly; it saves usage for the reads.
