@@ -4118,16 +4118,16 @@
         "detached:chain_lf4_1.log": 242.98,
         "detached:chain_lf4_2.log": 243.48,
         "detached:chain_lf4_3.log": 242.58,
-        "detached:chain_lf4_4.log": 232.58,
-        "detached:chain_lf4_5.log": 233.26,
+        "detached:chain_lf4_4.log": 242.95,
+        "detached:chain_lf4_5.log": 243.73,
         "detached:d.log": 764.87,
         "detached:fly.log": 393.73,
-        "detached:judge.log": 17.88,
-        "detached:reader.log": 13.94,
+        "detached:judge.log": 18.14,
+        "detached:reader.log": 14.14,
         "detached:timing_gpu.log": 29.47,
-        "detached:waiter.log": 14.07
+        "detached:waiter.log": 14.27
       },
-      "used_s": 3613.31
+      "used_s": 3634.81
     }
   },
   "last_child_s": {

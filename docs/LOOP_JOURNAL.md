@@ -6843,5 +6843,5 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Built W50: K1-R with one number changed, so nothing is ever dropped. Until decision 200,000 it draws the very same batches as K1-R (shown on the buffer), so those lives check the new pin for free.
 - Odds from round 4's own cells: a pure cause is named 99 % of the time; a cause split evenly is called single six times in ten, written on the page as its weak place.
 - Caught before any flight: the carry code refused this arm, so any unit needing a second kernel would have died. Mended; cut-and-carried equals unbroken on a 576-decision smoke (one life), three planted faults caught.
-- `test_j24_launch`, `test_pilot_r4_arms`, `test_forge_r4_read`, `test_e4r` pass. `test_r4_chain` was run for W50 only, not again for K1-R after I gave it the option.
+- `test_j24_launch`, `test_pilot_r4_arms`, `test_forge_r4_read`, `test_e4r` pass. `test_r4_chain` passes for W50 and for K1-R. Box ≈ 12 CPU-min.
 - DRAFT; freeze asked in INBOX, default hold. Nothing launched, no learner result. Served: 7 (what he takes to a person's machine), 4.
