@@ -6874,3 +6874,11 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - `test_pay_need`, `test_pay_eater`, `test_jack_env_options`, `test_j24_launch`, `test_pilot_r4_arms`, `test_r4w` pass. Says nothing about how a learner fares. Nothing launched; box ≈ 6 CPU-min.
 - I ran `lapstat` once (a status read) before reaching the owner's OFF line; the Venues text still orders it. A `pgrep` of mine also killed its own shell; nothing else was touched.
 - Served: 1 (real needs: what it takes for hunger to matter), 3 (a proposal checked before it is raced), 6.
+
+## 2026-12-26 05:45Z · JACK · J61: the kernel that tells whether H's five home lives may be paired with D is built
+- No read is due: J61's and J68's second kernels are on the T4, J66's five second segments hold every CPU seat. The owed kernel was the first open step in the orders.
+- `experiments/e41m_twin.py`: H at the old and the new pin, side by side in one Kaggle kernel, 60,000 decisions, past the first redraw of his nets. Compares lives, every replay row and every net byte.
+- Box smoke on real short lives at both pins (960 decisions, a forced death, a redraw): same. A redraw moved by 32 decisions is caught, and the block where he parts is named. A run that is not whole is never called the same.
+- Not flown: it refuses until the five-seed repeat says REPEATS (≈ 14:00Z). It checks H only; the blind twin rests on the box check. No learner result.
+- Seen: the two T4 chains need ≈ 20.3 of the 21.9 GPU hours left this week; a lost kernel cannot be bought again before 01-02.
+- Box ≈ 5 CPU-min. Served: 4 (old lives reused only if shown to be the same program), 6 (saves ten 1M lives if they are).

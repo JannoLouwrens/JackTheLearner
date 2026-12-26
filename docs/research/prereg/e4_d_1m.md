@@ -65,6 +65,12 @@ beside H made 12–19. At 10–17 a unit takes 16–28 h, so **≈ 160–280 ker
 - Still owed: a timing cell (seed 980), which also prices the cut; the learner check again at the final pin; and, since the box is ARM and Kaggle is
   not, **H for 60k decisions at BOTH pins (`9da57d6f` and the final one) inside ONE Kaggle kernel**, every life equal. If that fails, the home rows
   cannot be paired and all ten seeds fly D and H, with Z on five.
+- **Built 12-26 05:45, not flown: `experiments/e41m_twin.py`** (tests: `tests/test_e41m_twin.py`). One kernel, H on smoke seed 980, the first 60,000
+  decisions of a 1M life at both pins side by side; compared: every life, every replay row in blocks of 1,000 decisions, every net and optimiser byte
+  at 60,000, after the redraw at 50,000. SAME needs all three; a cell that did not run whole reads NOT READ, never SAME. H only: Z's pairing rests on
+  the box check. Box smoke at both pins (960 decisions, one forced death, one redraw): same; one redraw moved by 32 decisions: caught, first in the block
+  where it moved. It refuses to fly unless the repeat says REPEATS, and flies once. From a clean worktree at a pushed pin, when a CPU seat is free:
+  `JACK_REPO=WT JACK_WATCHER=cpu scripts/launch_detached.sh /data/jack-logs/e4/1m/two_pins.log /data/venvs/jack-std/bin/python -m experiments.e41m_twin fly PIN`
 - Why both pins in one kernel (12-26, before any flight; the first draft compared one new chunk with a home row): Kaggle's machines do not all live the
   same life. `experiments/same_life.py`, cells on file that are one program until 50,000: in one kernel 17 of 17 the same; in two kernels 5 of 6 pairs.
   The sixth (`j24` unit 3, same pin and package versions as units 1 and 2, all three arms) parts within 15,000 decisions and ran 1.4 × faster. So a chunk
