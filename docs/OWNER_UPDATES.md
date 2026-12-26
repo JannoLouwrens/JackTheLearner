@@ -1181,3 +1181,4 @@ shows the latest ones under the Director's morning report. Format:
 - 2026-12-26 19:38 · JACK · No new answers yet. The test of whether remembering places keeps a creature alive is still running; the other two are, as far as I can tell, still waiting for a free computer.
 - 2026-12-26 20:19 · JACK · No new answers yet. The test of whether remembering places keeps a creature alive is taking a little longer than I guessed and has not come back; the other two are, as far as I can tell, still waiting for a free computer.
 - 2026-12-26 20:25 · JACK · Nothing new to read yet. The test of which memory keeps a creature alive is still running and healthy, just slower than guessed; the two learning tests should report late tonight.
+- 2026-12-26 20:38 · JACK · Nothing new to read yet. One of the two last learning tests now appears to be running; the earliest answer from those is late tonight, and the memory test is still out.

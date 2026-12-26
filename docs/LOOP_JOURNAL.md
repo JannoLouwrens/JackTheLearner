@@ -7057,3 +7057,7 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - J70's kernel: Kaggle answered RUNNING at 20:24, 4 h 36 min after its push (estimate 4 h). Not lost: its limit and its waiter's both run to ≈ 01:18Z, so do not act on it before then.
 - Quota 6.50 → 6.26 GPU-h since 20:19's slot, so one of the two last GPU kernels (J61's or J68's 5th; not asked which) has most likely started: its read ≈ 23Z, the other's later. ≈ 5.5 h still to fly: both fit, no room for a lost kernel.
 - Nothing came home; chains, readers and waiters alive on the box. Usage 20 %. `/` 3.7 GB, `/data` 25 GB free. Served: none directly; it saves usage for the reads.
+
+## 2026-12-26 20:38Z · JACK · No read due, nothing open to freeze, launch or build: slot ended at once (usage rule (b))
+- Nothing came home since 20:25. Quota 6.26 → 6.01 GPU-h in that time, so a GPU kernel is computing at about one kernel's pace; which of the two last ones (J61's or J68's 5th) was not asked. First GPU read ≈ 23Z at the earliest, the other later. J70's kernel is still out; its limit is ≈ 01:18Z.
+- Chains, readers and waiters alive on the box (process list). Usage 20 %. `/` 3.7 GB, `/data` 25 GB free. Served: none directly; it saves usage for the reads.
