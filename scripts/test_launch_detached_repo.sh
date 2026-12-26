@@ -15,11 +15,12 @@ git -C "$MAIN" worktree add -q --detach "$WT" HEAD || exit 1
 trap 'git -C "$MAIN" worktree remove --force "$WT"; rm -f "$LOG" "$LOG.b" "$LOG.d" "$LOG.j"' EXIT
 # a worktree pinned at older caps: MAIN's gate must decide (S47), so this plant refuses nothing
 sed -i 's/^MIN_FREE_GB = .*/MIN_FREE_GB = 1e9/' "$WT/experiments/cpu_budget.py"; grep -q '^MIN_FREE_GB = 1e9' "$WT/experiments/cpu_budget.py" || exit 1
-JACK_REPO="$WT" sh "$MAIN/scripts/launch_detached.sh" "$LOG" "$PY" -c \
-  "import os,time; from experiments import cpu_budget as c; print('CWD', os.getcwd()); print('BUDGET', c._budget_path(), flush=True); time.sleep(17)" >/dev/null
+env -u TMPDIR JACK_REPO="$WT" sh "$MAIN/scripts/launch_detached.sh" "$LOG" "$PY" -c \
+  "import os,time,tempfile; print('TMP', tempfile.gettempdir()); from experiments import cpu_budget as c; print('CWD', os.getcwd()); print('BUDGET', c._budget_path(), flush=True); time.sleep(17)" >/dev/null
 sleep 1
 grep -qx "CWD $WT" "$LOG" && echo "PASS (a) child cwd = worktree" || { echo "FAIL (a) cwd"; fail=1; }
 grep -qx "BUDGET $MAIN/experiments/cpu_budget.json" "$LOG" && echo "PASS (a) budget = main's file" || { echo "FAIL (a) budget"; fail=1; }
+grep -qx "TMP /data/tmp" "$LOG" && echo "PASS (a) scratch on /data (S49)" || { echo "FAIL (a) scratch"; fail=1; }
 JACK_REPO=/data/tmp sh "$MAIN/scripts/launch_detached.sh" "$LOG.b" true 2>/dev/null
 rc=$?; [ $rc -eq 2 ] && echo "PASS (b) non-worktree refused" || { echo "FAIL (b) rc=$rc"; fail=1; }
 sed -n 2p "$LOG" | grep -q '^ADMIT .*admitted' && echo "PASS (c) admission line in log" || { echo "FAIL (c) no ADMIT line"; fail=1; }

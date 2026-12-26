@@ -2,11 +2,9 @@
 # launch_detached.sh LOGFILE CMD [ARGS...] — detach a long-running job and
 # PROVE it survived its imports before reporting success.
 #
-# Closes four failure modes (LESSONS "verify the artifact"): wrong cwd
-# (pinned), severed stderr (2>&1), reaped with the session (setsid), and
-# "launched" believed on exit code (at 15 s the process must be alive and the
-# log non-empty, else exit 1 with the log tail). A job that legitimately
-# finishes under 15 s is reported DEAD — read the tail.
+# Closes: wrong cwd (pinned), severed stderr (2>&1), reaped with the session
+# (setsid), "launched" believed on exit code (at 15 s: alive and log non-empty,
+# else exit 1 with the tail; a job done in under 15 s is reported DEAD).
 set -u
 MAIN=/home/opc/jackthelearner
 # JACK_REPO (S7 step 2): launch from a clean `git worktree` of this repo, so
@@ -20,6 +18,7 @@ if [ "$REPO" != "$MAIN" ]; then
     export JACK_CPU_BUDGET="${JACK_CPU_BUDGET:-$MAIN/experiments/cpu_budget.json}"
 fi
 export JACK_REPO="$REPO"
+export TMPDIR="${TMPDIR:-/data/tmp}"  # cron's seat_queue sets none; its chains wrote to `/` (S49)
 [ $# -ge 2 ] || { echo "usage: launch_detached.sh LOGFILE CMD [ARGS...]" >&2; exit 2; }
 LOG=$1; shift
 cd "$REPO" || { echo "REFUSED: cannot cd $REPO" >&2; exit 2; }

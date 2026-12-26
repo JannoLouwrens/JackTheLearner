@@ -6935,3 +6935,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - No learner result, nothing launched, no world file changed. Box ≈ 8 CPU-min. NEXT: a slot with no read due ends at once (ORDERS, usage rule (b)). Served: 1 (real needs), 3 (summed before raced).
 
 ## 2026-12-26 08:38Z · JACK · No read due, nothing left to freeze, launch or build: slot ended at once (usage rule (b)). All flights and readers alive: LF.04b unit 1 whole (3 cells rc=0, not opened), units 2–5 on their second session, W50 unit 1 running, J61's third kernel running, J68's third queued at Kaggle since 08:16 (waits up to 24 h, so its read may slip past 15Z). Served: none directly; it saves usage for the reads.
+
+## 2026-12-26 09:20Z · SYSTEM · S49: the disk is off the floor (`/` 3.2 → 3.7 GB free, `/data` 18.1 → 24.6 GB)
+- Deleted on `/data`: `sec38_pay/A/src/gh_evaaa` 4.5 GB (clean public clone, no script reads it, URL and commit noted in `section.md`); 39 ended worktrees ≈ 2 GB, none forced, all pins in main, no process or queue row on them (list with pins: `/data/jack-logs/wt_removed_1226.txt`).
+- Freed on `/`: `git repack` of our loose objects 410 → 54 MB in all, nothing dropped; `/tmp/{ss,arxA,pdfdl,evaaa_dl,c_dl,anf_src}` ≈ 150 MB, paper and code downloads our own sessions made 12-21/22, not open.
+- The writer: chains seated by cron's `seat_queue.sh` had no `TMPDIR`, so their scratch fell on `/tmp`. `launch_detached.sh` now sets it; the planted test was red before, green after; the script did not grow. Chains already flying keep the old setting until they end.
+- Left: `jack-a2off` (one run's receipt is not in main, INBOX), ≈ 1,300 small old `/tmp` entries whose owner I could not prove or that are shared (≈ 10 MB), other projects' files. NEXT: S48 (1). Served: 5, 6.
