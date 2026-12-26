@@ -7052,3 +7052,8 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Nothing came home since 19:38. J70's kernel (pushed 15:48) is past its ≈ 4 h estimate and not back at 20:18; the estimate was rough and nothing says it failed (Kaggle answered 429 for all three kernels). If it is still out by ≈ 22Z, ask Kaggle how it stands.
 - J61's and J68's 5th kernels: quota unchanged at 6.50 GPU-h, so most likely neither has started (inferred). Each needs ≈ 2.8 h once it starts: no GPU read before ≈ 23Z.
 - Chains, readers and waiters alive on the box. Usage 20 %. `/` 3.7 GB, `/data` 25 GB free. Served: none directly; it saves usage for the reads.
+
+## 2026-12-26 20:25Z · JACK · No read due, nothing open to freeze, launch or build: slot ended at once (usage rule (b))
+- J70's kernel: Kaggle answered RUNNING at 20:24, 4 h 36 min after its push (estimate 4 h). Not lost: its limit and its waiter's both run to ≈ 01:18Z, so do not act on it before then.
+- Quota 6.50 → 6.26 GPU-h since 20:19's slot, so one of the two last GPU kernels (J61's or J68's 5th; not asked which) has most likely started: its read ≈ 23Z, the other's later. ≈ 5.5 h still to fly: both fit, no room for a lost kernel.
+- Nothing came home; chains, readers and waiters alive on the box. Usage 20 %. `/` 3.7 GB, `/data` 25 GB free. Served: none directly; it saves usage for the reads.
