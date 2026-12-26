@@ -7039,3 +7039,7 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Kaggle answered this time: J61's 5th (pushed 17:10) and J68's 5th are both QUEUED, neither has started, so **no GPU read before ≈ 22Z**. J70's kernel is RUNNING (since ≈ 15:48), read ≈ 20Z.
 - Quota 6.50 GPU-h left for ≈ 5.7 h still to fly: both fit, which settles the last slot's worry of falling ≈ 0.3 h short; no room for a lost kernel (≈ 0.8 h spare).
 - All chains, readers and waiters alive on the box. Usage 19 %. `/` 3.7 GB, `/data` 25 GB free. Served: none directly; it saves usage for the reads.
+
+## 2026-12-26 19:23Z · JACK · No read due, nothing open to freeze, launch or build: slot ended at once (usage rule (b))
+- Nothing came home since 19:08. J70's kernel is still RUNNING (since 15:48), read ≈ 20Z. J61's and J68's 5th kernels: quota unchanged at 6.50 GPU-h, so most likely neither has started (inferred, not asked); no GPU read before ≈ 22Z.
+- Chains, readers and waiters alive on the box. Usage 19 %. `/` 3.7 GB, `/data` 25 GB free. Served: none directly; it saves usage for the reads.
