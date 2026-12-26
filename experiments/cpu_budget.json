@@ -4118,20 +4118,20 @@
         "detached:all.log": 774.01,
         "detached:chain_lf4_1.log": 533.63,
         "detached:chain_lf4_2.log": 499.38,
-        "detached:chain_lf4_3.log": 487.04,
-        "detached:chain_lf4_4.log": 489.74,
-        "detached:chain_lf4_5.log": 487.96,
-        "detached:chain_r4w_1.log": 11.31,
+        "detached:chain_lf4_3.log": 494.7,
+        "detached:chain_lf4_4.log": 496.68,
+        "detached:chain_lf4_5.log": 497.33,
+        "detached:chain_r4w_1.log": 20.03,
         "detached:d.log": 764.87,
-        "detached:fly.log": 908.77,
-        "detached:judge.log": 39.58,
-        "detached:reader.log": 31.17,
+        "detached:fly.log": 916.49,
+        "detached:judge.log": 40.19,
+        "detached:reader.log": 31.6,
         "detached:run.log": 362.26,
         "detached:timing_gpu.log": 29.47,
-        "detached:wait.log": 5.36,
-        "detached:waiter.log": 40.61
+        "detached:wait.log": 6.0,
+        "detached:waiter.log": 41.52
       },
-      "used_s": 5883.46
+      "used_s": 5926.46
     }
   },
   "last_child_s": {

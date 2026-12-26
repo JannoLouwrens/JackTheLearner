@@ -176,7 +176,7 @@ NEXT, 01-02: stamp the page whose branch holds, push, run the launch line on it 
 
 **Next up, in order (text or box < 15 CPU-min), only when no order above can move:**
 1. **A world where hunger matters (ruling 274; stage-3 preparation).** Extend `pay_eater.py`: over-eating harms (Yoshida's two-resource rule, §13, §38) and walking burns energy (the dial above 0.75). Find by the exact sum whether any published-style setting makes the pays part in STAYING ALIVE, not only in meals. One page, prior first, DRAFT. No learner, no world file changed.
-   state: 12-26 08:35 (JACK) **DONE** (`prereg/hungry_world.md`, DRAFT): hunger matters only where over-eating kills; dear walking alone never does it. Nothing else is queued here.
+   state: 12-26 08:30 (JACK) **DONE** (`prereg/hungry_world.md`, DRAFT): hunger matters only where over-eating kills; dear walking alone never does it. Nothing else is queued here.
 **Standing, no seat:** B at 1M needs ≈ 4 GB on the laptop, which is off. TA.03 needs two foods that look alike (265).
 **Parked or closed (not a worker's to reopen):** `NE.01`, `PS.02`/`.05`/`.06`/`.08`,
 `W.2`, `W1.00`, `W1.04`, `HR.5`, `LT.02`, `T3.09`, `T4.02`, `DP.05`, the place key, the
