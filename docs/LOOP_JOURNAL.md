@@ -6933,3 +6933,5 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Hunger matters only where over-eating kills: flat 77.7 deaths per 100k, taken-up 0.60, need alone 0.67. Dear walking alone is not enough (3.42 against 2.30) and at 3 × nobody lives well. It is bursting that parts them, not starving: no cure for his dry spells.
 - My first steady-flow code said 0 deaths on 0.01 meals per 1k: impossible, all lives marched in step. Mended before the rule was committed; the tests now check food eaten = burned, and plain dice.
 - No learner result, nothing launched, no world file changed. Box ≈ 8 CPU-min. NEXT: a slot with no read due ends at once (ORDERS, usage rule (b)). Served: 1 (real needs), 3 (summed before raced).
+
+## 2026-12-26 08:38Z · JACK · No read due, nothing left to freeze, launch or build: slot ended at once (usage rule (b)). All flights and readers alive: LF.04b unit 1 whole (3 cells rc=0, not opened), units 2–5 on their second session, W50 unit 1 running, J61's third kernel running, J68's third queued at Kaggle since 08:16 (waits up to 24 h, so its read may slip past 15Z). Served: none directly; it saves usage for the reads.
