@@ -6989,3 +6989,8 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - My first version printed from inside the test and the runner dropped it; seen only by running the real command. Mended by the name the field sorts under, so `run.py` is unchanged and no certificate went stale through it.
 - `T0.23` diagnosed, not mended: two counters off their floor; the large one is real, race launchers send jobs without a name (≈ 192 GPU-h unowned). Steps in S48's state.
 - Served: 4 (nothing faked), 5.
+
+## 2026-12-26 15:30Z · JACK · No read due, nothing open to freeze, launch or build: slot ended at once (usage rule (b))
+- Moved by themselves: LAB's look-back cell got a seat at 15:11 and is RUNNING (≈ 2 h); W50 unit 4 is home whole (rc 0, not opened), unit 1 carries on in its second session. J70 is next for a seat; 5 of 5 taken.
+- Asked Kaggle: J61's 4th kernel RUNNING since 14:12, J68's 4th still QUEUED since 13:06. Each needs a 5th after it, so no read before ≈ 20Z. Quota 11.13 GPU-h left; no room for a lost kernel.
+- All chains, readers and waiters alive on the box. Usage 17 %. `/` 3.8 GB, `/data` 25 GB free. Served: none directly; it saves usage for the reads.

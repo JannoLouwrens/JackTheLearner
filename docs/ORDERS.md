@@ -129,7 +129,7 @@ serves: M3 (a race both arms can win or lose), M2 · philosophy 1, 3, 4.
 state: 12-26 07:20 (JACK) **FROZEN and armed** (pin `e4cf6630`, seeds 4541–4560, 140 cells × 40,000; `born_free` off, ruling 280). Odds of all four lines: 99.5 % if as V7’s old seeds,
 0 % if memory is worth nothing; but 79 % / 47 % if M truly starves once / twice in ten seeds, and then line 3 (staying put) is the one that misses. NEXT: nothing by hand.
 `/data/jack-logs/j70/wait.log` lets the look-back cell and W50 take their seats, then flies one kernel (≈ 4 h) and ends in `READ ONCE` (→ `read.txt` → RESULT, INBOX, receipts) or `STOP`.
-state: 12-26 11:45 (JACK) **Ruling 281 DONE:** the old look-back waiter is stopped (nothing had been submitted), the corrected one runs (`d727f30b`, same pin `80da5f80`, same `judge.log`); its test catches the old count. It takes the next free seat (5 of 5 taken at 11:38), then J70's own waiter goes. NEXT: nothing by hand.
+state: 12-26 11:45 (JACK) **Ruling 281 DONE:** the old look-back waiter is stopped (nothing had been submitted), the corrected one runs (`d727f30b`, same pin `80da5f80`, same `judge.log`); its test catches the old count. 15:11Z: the look-back cell took its seat and is RUNNING (≈ 2 h); J70's waiter is next in line, 5 of 5 seats taken. NEXT: nothing by hand.
 
 ### J68 — Told where the food is, does the learner use it? Then, who may try to remember? (rulings 270, 278)
 part: His brain · stage: 2 · step: 3 → 4 · prior: PUBLISHED_PRIORS §36, §37; `l7_places.md`; `watermaze.md`
@@ -162,7 +162,7 @@ prior: published (§39) — a store that drops rows goes flat where it starts dr
 branches: **W50 line 1 or 3** → build `keep_swap`'s Kaggle job and timing cell at once (four stores × two nets, 80 cells, ≈ 56 kernel-h; own line of 65, not round 4's 300), leave it DRAFT; the next sitting freezes it. If the usage stop has refused that sitting, the worker may stamp it with rule and odds unmoved. · **line 2 or 4** → the swap test is dropped. · Rerun names P6 by meals, `stay_alive` not shown → "P6 eats more", and the sitting rules the seat. · not named → K1 keeps the seat, round closed.
 serves: M3 (his learning rule, by race), M7 · philosophy 3, 7.
 **done when:** both are read once.
-state: 12-26 04:35 (JACK) W50 FROZEN and queued (pin `f6d05886`, 4 units ≈ 24 kernel-h), reader armed. Rerun: 14 units queued (`r4r`, ≈ 87–136 kernel-h), reader armed (`rerun/waiter.log`). `STOP` = which cell to relaunch once.
+state: 12-26 15:25 (JACK) W50 is FLYING (pin `f6d05886`), reader armed: unit 4 home whole (rc 0, not opened), unit 1 on its second session, 2 and 3 on their first; read ≈ midnight or later. Rerun: 14 units queued (`r4r`, ≈ 87–136 kernel-h), reader armed (`rerun/waiter.log`). `STOP` = which cell to relaunch once.
 
 ### J69 — Brain A on W53's 30 GPU hours (from Sat 01-02; rulings 260, 278)
 part: His brain (A) · stage: 2 · step: 4 (pilot) · prior: `a_pilot_v7.md`, `a_eye_paired.md`; PUBLISHED_PRIORS §1, §5, §36
