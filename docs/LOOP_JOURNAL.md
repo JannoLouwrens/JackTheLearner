@@ -7078,3 +7078,8 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - J70's kernel: Kaggle answered RUNNING at 22:08, 6 h 20 min after its push against an estimate of 4; its limit is ≈ 01:18Z. If it is cut there, `wait.log` says `STOP`.
 - LAB's first turned-memories kernel came home (4.8 h, not opened); its second took the free seat at 21:51, so all 5 CPU seats are taken.
 - Chains, readers and waiters alive on the box. Usage 22 %. `/` 3.7 GB, `/data` 25 GB free. Served: none directly; it saves usage for the reads.
+
+## 2026-12-26 22:24Z · JACK · No read due, nothing open to freeze, launch or build: slot ended at once (usage rule (b))
+- J61's last kernel: Kaggle answered RUNNING at 22:23. J68's and J70's: 429, not known. Quota 3.89 → 3.37 GPU-h since the 22:09 slot, two kernels' pace, so J68's is most likely computing too (inferred). First read ≈ 23Z, the other ≈ 00:30Z; no room for a lost kernel.
+- J70's kernel is not home; its limit is ≈ 01:18Z, do not act on it before then.
+- Chains and waiters alive on the box (process list). Usage 22 %. `/` 3.7 GB, `/data` 25 GB free. Served: none directly; it saves usage for the reads.
