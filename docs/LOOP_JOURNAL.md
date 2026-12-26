@@ -7025,6 +7025,6 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 
 ## 2026-12-26 18:25Z · JACK · J64: W50 read, line 3 BOTH; the swap test's Kaggle job built
 - Forgetting costs him 0.19 meals per 1k (2.34 against K1-R's 2.16, p .045), over-drawing recent life 0.62 (2.34 against the seat's 2.97, p .002, 10 of 10 seeds). Starvations beside: 6.1 / 10.1 / 11.3 per 100k (seat / W50 / K1-R). Same lives as K1-R up to 200k on 10 of 10.
-- Built on the branch: `keep_swap_job.py`, `swap_wait.sh`, reader, tests; page stays DRAFT. Its odds after W50 are poor (≈ 1 in 4): question for the sitting. Timing kernel pushed 18:14 on a life that never learned.
+- Built on the branch: `keep_swap_job.py`, `swap_wait.sh`, reader, tests; page stays DRAFT. Its odds after W50 are poor (≈ 1 in 4): question for the sitting. Timing kernel on a life that never learned: the first died 4 of 4 (round 3's saved bodies are found by line number, and the world file moved), the second is whole: ≈ 17 kernel-h for the test, not 56. It also showed my reader would have refused every judged cell (a cycle ends at 50,016, not 50,000); both mended and tested.
 - Mended: `test_seat_queue.sh` counted only maze kernels, so it failed whenever the LAB's or J70's was flying; passes again.
 - J61's 5th and J68's 4th kernels still out, no GPU read yet; J70 ≈ 20Z. Served: 3 (his memory, by measurement), 4, 7 (what he takes along to a person's machine).

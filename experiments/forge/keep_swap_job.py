@@ -24,6 +24,7 @@ SEGS = "/data/jack-logs/forge/r3/chains/segments/*.json"
 STORES, NETS, LIFE = ("ALL", "EVEN", "RUNS", "K1R"), (0, 1), "R3-BK1"
 TIMING = {"life": "R3-BK1-lr0", "seed": 1466, "cycle": 10_000}
 WORKERS = 4
+TRAIN_FREQ = 32          # he learns every 32 decisions, so a cycle ends on the next multiple: 50,000 -> 50,016 (seen on the timing cell)
 
 
 class Refused(RuntimeError):
@@ -51,6 +52,10 @@ def plan(unit) -> dict:
     if int(unit) not in K.SEEDS:
         raise Refused(f"{unit} is not one of the page's ten replays")
     return dict(source(LIFE, int(unit)), cycle=K.CYCLE, cells=[(a, n) for n in NETS for a in STORES])
+
+
+def lived(cycle: int) -> int:
+    return -(-int(cycle) // TRAIN_FREQ) * TRAIN_FREQ
 
 
 def key(p: dict, store: str, net: int) -> str:
@@ -136,8 +141,8 @@ def not_whole(d: dict, p: dict) -> list:
     bad, worlds = [], set()
     for a, n in p["cells"]:
         r = d["cells"].get(key(p, a, n)) or {}
-        want = dict(store=a, seed=p["seed"], net=n, life=p["life"], decisions=p["cycle"], life_cut_at=p["decisions"], rc=0)
-        if r.get("error") or any(r.get(k) != v for k, v in want.items()) or sum(x["decisions"] for x in r["lives"]) != p["cycle"]:
+        want = dict(store=a, seed=p["seed"], net=n, life=p["life"], decisions=lived(p["cycle"]), life_cut_at=p["decisions"], rc=0)
+        if r.get("error") or any(r.get(k) != v for k, v in want.items()) or sum(x["decisions"] for x in r["lives"]) != lived(p["cycle"]):
             bad.append(key(p, a, n))
         worlds.add(json.dumps(r.get("world"), sort_keys=True))
     return bad + (["two worlds in one replay"] if len(worlds) > 1 and not bad else [])

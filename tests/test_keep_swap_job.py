@@ -78,8 +78,9 @@ def test_kernel_refuses_another_life_and_reports_a_broken_cell():
 def unit(seed, rate, hunger=2):
     """A whole planted file: every life 500 decisions, `rate[store]` meals per 1k, `hunger` of the lives starved."""
     p = J.plan(seed)
-    lives = lambda a: [{"decisions": 500, "floor_meals": rate[a] / 2, "apples": 0, "cause": "energy" if i < hunger else "cold"} for i in range(p["cycle"] // 500)]
-    return {"plan": p, "cells": {J.key(p, a, n): dict(store=a, seed=seed, net=n, life=p["life"], decisions=p["cycle"], life_cut_at=p["decisions"], rc=0,
+    lives = lambda a: [{"decisions": 500, "floor_meals": rate[a] / 2, "apples": 0, "cause": "energy" if i < hunger else "cold"} for i in range(p["cycle"] // 500)] + [
+        {"decisions": J.lived(p["cycle"]) - p["cycle"], "floor_meals": 0, "apples": 0, "cause": "unfinished"}]
+    return {"plan": p, "cells": {J.key(p, a, n): dict(store=a, seed=seed, net=n, life=p["life"], decisions=J.lived(p["cycle"]), life_cut_at=p["decisions"], rc=0,
                                                       world={"w": 1}, lives=lives(a)) for a, n in p["cells"]}}
 
 
@@ -87,7 +88,7 @@ def test_not_whole():
     p, u = J.plan(1461), unit(1461, dict.fromkeys(J.STORES, 3.0))
     assert J.not_whole(u, p) == []
     k = J.key(p, "RUNS", 1)
-    for f, v in (("rc", 1), ("error", "x"), ("decisions", 40_000), ("life_cut_at", 1), ("life", "R3-BK1-lr0"), ("lives", [])):
+    for f, v in (("rc", 1), ("error", "x"), ("decisions", 50_000), ("decisions", 40_000), ("life_cut_at", 1), ("life", "R3-BK1-lr0"), ("lives", [])):
         x = copy.deepcopy(u)
         x["cells"][k][f] = v
         assert J.not_whole(x, p) == [k], f
@@ -97,6 +98,13 @@ def test_not_whole():
     x = copy.deepcopy(u)
     x["cells"][k]["world"] = {"w": 2}
     assert J.not_whole(x, p) == ["two worlds in one replay"]
+
+
+def test_the_reader_accepts_the_real_timing_kernel():
+    assert J.lived(10_000) == 10_016 and J.lived(K.CYCLE) == 50_016
+    f = Path("/data/jack-logs/forge/r4/swap/swap_timing.json")
+    if f.exists():
+        assert J.not_whole(json.loads(f.read_text()), J.plan("timing")) == []
 
 
 def test_read_once_and_only_whole_and_only_frozen():

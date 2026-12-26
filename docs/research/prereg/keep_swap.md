@@ -67,7 +67,7 @@ the cure W50 points at, and the reader prints it, but it is no question of this 
 against ALL with a stated largest loss (is it enough) in place of ROWS and CHAINS. My choice is the second; it needs no new cell, only a rule written before the first.
 
 ## Price and my advice
-≈ 0.7 kernel-h a cell (20 decisions a second, not timed): 50 cells ≈ 35, with two nets a replay ≈ 70, Kaggle CPU, 0 GPU. **Advice: read W50 first.** Line 1 or 3 there → fly this
+(Superseded by the timing cell under Built: ≈ 17 kernel-h.) ≈ 0.7 kernel-h a cell (20 decisions a second, not timed): 50 cells ≈ 35, with two nets a replay ≈ 70, Kaggle CPU, 0 GPU. **Advice: read W50 first.** Line 1 or 3 there → fly this
 with two nets a replay and without HALF (W50 will have answered MIX): 80 cells ≈ 56. Line 2 there → ROWS and CHAINS matter less; do not fly it. One net a replay is not worth flying.
 
 ## Built
@@ -77,7 +77,9 @@ The cell (`run_cell`) runs on a tiny real life (`tests/test_keep_swap_cell.py`):
 **Known, the same for every arm:** those scales come from the cut (460k–680k decisions), not from 450k, and he starts the cycle in a new body.
 **The Kaggle job** (`experiments/forge/keep_swap_job.py`, `tests/test_keep_swap_job.py`): one replay a kernel, its round-3 kernel mounted and checked against its receipt, eight cells, four at a time;
 a judged replay is refused on a draft; `read` runs once, on ten whole files. `scripts/swap_wait.sh PIN UNIT...` takes the seats and reads (`scripts/test_swap_wait.sh`).
-**Owed before a freeze:** the timing cell's numbers (the four stores at full size, 10,000 decisions, on R3-BK1-lr0 s1466; log `/data/jack-logs/forge/r4/swap/wait_timing.log`).
+**Timing cell, home 18:33Z** (`jack-cpu-1798309199`, pin `b2e9bc6f`; four stores at full size at once, 10,000 decisions, on R3-BK1-lr0 s1466, a life that never learned): 4 of 4 whole, 17.4 decisions a
+second each, 78 s to load, at most 2.9 GB a cell. **So a replay's eight cells take ≈ 1.7 h and the whole test ≈ 17 kernel-h, not 56** (inferred: 50,016 decisions at that speed, two rounds of four).
+A cycle ends on the next multiple of 32 decisions (50,016); the reader now expects that, and accepts this real file. Meals there mean nothing. **Nothing else is owed before a freeze.**
 The first timing kernel (18:14Z) died in all four cells: round 3's saved bodies cannot be read by today's code (they are found by line number). The cell never uses that body, so it now
 loads only the rows, scales and temperature, shown equal to the old loader's. World code since round 3: new options, all default off.
 **After the stamp:** push, a clean worktree at the pin, then two waiters, `swap_wait.sh PIN 1461 1462 1463 1464 1465` and `swap_wait.sh PIN 1466 1467 1468 1469 1470`.
