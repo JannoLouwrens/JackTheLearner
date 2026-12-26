@@ -1550,12 +1550,10 @@ def gpu_hours_verdictless(results, charged: dict, attributed=None) -> dict:
 # `85d435b` B1, same idiom as coverage's FAIL_UNOWNED_BASELINE: the constant
 # moves only in the commit that moves the number, with the reason here).
 # Growth log:
-#   2026-09-07  declared at 21 jobs / 6.32 h, immediately after the T2.01
-#               backfill (was 23 / 17.48 before it). The 21 are probe/error
-#               kernels and pre-spec-field dispatches nobody has evidence to
-#               name; shrinking is welcome, growing means a dispatch lane
-#               stopped writing its receipt.
-GPU_UNATTRIBUTED_FLOOR = 21
+#   2026-09-07  21 jobs / 6.32 h, probe and pre-spec-field dispatches.
+#   2026-12-26  21 -> 9 / 2.15 h (S48): 344 jobs named from their own logs;
+#               `gpu._sender` now names every job sent.
+GPU_UNATTRIBUTED_FLOOR = 9
 
 # 131st audit FTB 1: how many consecutive DECLINED slots are ordinary pacing
 # before the `dark_slots` ratchet starts reporting. 2 = 2x the hourly cadence;
@@ -2041,12 +2039,11 @@ def ratchet_floors() -> dict:
             # 2-slot grace, so three-plus consecutive held-out slots red
             # `run status` in a channel that cannot die with a sitting.
             "dark_slots": DARK_SLOTS_BASELINE,
-            # Added 2026-09-29 (130th audit FTB 2). `audit_supersedes_fail`
-            # decides `unauditable` on field absence, never on a date; the
-            # 22 members are all historical (08-09..08-13) and the class can
-            # only legitimately shrink. Growth = a row written without an
-            # impl_sha, silently shrinking T0.27's own coverage.
-            "live_unauditable_pairs": UNAUDITABLE_PAIRS_BASELINE,
+            # Growth = a row written without an impl_sha, shrinking T0.27's
+            # cover. Fell 22 -> 9 (S48); tightened HERE because an edit to
+            # protocol.py stales T1.14 (0.9 GPU-h, 19 specs behind it). Lower
+            # the constant itself when protocol.py next changes anyway.
+            "live_unauditable_pairs": min(UNAUDITABLE_PAIRS_BASELINE, 9),
             "fail_unowned": FAIL_UNOWNED_BASELINE,
             # Added 2026-09-23 (Review DAILY, executing `pass-certificates-
             # are-not-re-evaluated-when-a-dependency-falls`, routed 09-13).

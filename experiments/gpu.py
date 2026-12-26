@@ -1562,6 +1562,18 @@ def no_failover() -> bool:
     return os.environ.get("JACK_NO_FAILOVER", "").strip() == "1"
 
 
+def _sender() -> str:
+    """Who sent this job, for the receipt: the registered spec, else the program
+    and its arguments (S48: 263 jobs were sent with no name). Not written into
+    JACK_SPEC_ID, which also refuses read-only specs. An anonymous `-c`/stdin
+    call stays "", so `gpu_unattributed_jobs` can still grow."""
+    spec = os.environ.get("JACK_SPEC_ID", "").strip()
+    prog = Path(sys.argv[0]).stem if sys.argv and sys.argv[0] else ""
+    if spec or prog in ("", "-c", "-"):
+        return spec
+    return " ".join([f"run:{prog}", *sys.argv[1:]])[:160]
+
+
 def submit(script: Path, prefer: str = "kaggle", est_hours: float = 0.1,
            gpu: str = "T4", timeout_s: int = 900,
            fetch: Optional[list[str]] = None,
@@ -1631,16 +1643,9 @@ def submit(script: Path, prefer: str = "kaggle", est_hours: float = 0.1,
                 f"need {est_hours}h")
             continue
         if backend == "colab":
-            # A Colab result lives in THIS process: `colab run` blocks for the
-            # whole job, stdout is buffered until the run ends, and artifacts
-            # arrive through the still-attached CLI — so a watcher killed
-            # mid-job loses the run entirely (T2.03 pilot, 2026-08-13: the
-            # ladder's 50-min timeout took the watcher at ~46 min, the kept
-            # session was pruned, ~0.4 T4-h bought nothing). If the ladder
-            # iteration's own deadline lands before this job's worst case, do
-            # not start a run nobody will be alive to collect. Kaggle is
-            # exempt: kernels persist server-side and JACK_REUSE_KERNEL
-            # reattaches a dead watcher's kernel.
+            # A Colab result dies with THIS process, so never start one that
+            # outlives the iteration's deadline (T2.03 pilot, 2026-08-13).
+            # Kaggle kernels persist; JACK_REUSE_KERNEL reattaches.
             _dl = os.environ.get("JACK_ITER_DEADLINE", "").strip()
             if _dl:
                 try:
@@ -1657,15 +1662,12 @@ def submit(script: Path, prefer: str = "kaggle", est_hours: float = 0.1,
         # existed. `attempt_id` is what links this to its outcome line.
         started = time.time()
         attempt_id = f"{int(started * 1000)}-{os.getpid()}-{backend}"
-        # `spec` is set by run_spec around the seed loop (JACK_SPEC_ID), so a
-        # receipt names the spec whose runs bought the hours — the one field
-        # this log shares with the ledger's `gpu_job_id` (overseer B3).
         _record_submission({"phase": "attempt", "attempt_id": attempt_id,
                             "ts": started, "iso": time.strftime("%Y-%m-%dT%H:%M:%S"),
                             "backend": backend, "prefer": prefer,
                             "est_hours": est_hours, "timeout_s": timeout_s,
                             "script": str(script), "head": head,
-                            "spec": os.environ.get("JACK_SPEC_ID", ""),
+                            "spec": _sender(),
                             # "pilot" for gate-sizing runs outside run_spec, ""
                             # for registered runs — so pilot spend is summable
                             # separately (overseer 20th-audit B2).
@@ -1700,7 +1702,7 @@ def submit(script: Path, prefer: str = "kaggle", est_hours: float = 0.1,
                             "job_id": res.job_id, "ok": bool(res.ok),
                             "duration_s": res.duration_s,
                             "charge_seconds": res.charge_seconds,
-                            "spec": os.environ.get("JACK_SPEC_ID", ""),
+                            "spec": _sender(),
                             "spec_phase": os.environ.get("JACK_SPEC_PHASE", ""),
                             "message": (res.message or "")[:500],
                             "stderr_tail": (res.stderr or "")[-500:],
