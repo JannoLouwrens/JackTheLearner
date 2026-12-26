@@ -103,7 +103,7 @@ Full text of folded entries is in git (`git log -p docs/LAB.md`).
   **Bet:** his own short walks teach a small net "where does that look I kept lie from me", and with it he finds his way back to food, told no place, heading or
   room shape. **Kill:** L < 1.5 × R, or the false-place twin, or his steps alone, does nearly as well. **Prior:** ViNG (2012.09812), 2405.03827 (PRIORS §37).
   Way back right to 45°, by age 1–100 / –300 / –700 / –1500: .89 / .84 / .80 / .71 vs steps alone .68 / .52 / .30 / .14. Dev (two seeds, best of four builds): L 2.3 / 5.2, R 1.9 / 1.8,
-  told M 3.4 / 6.7. **ALIVE at pilot, unjudged:** 25 cells wait for a CPU seat and read themselves once → `/data/jack-logs/lab_lookback/judge/read.txt` (waiter: J70's state). Philosophy 1, 2, 3, 4.
+  told M 3.4 / 6.7. **DEAD, judged 12-26** (25 cells, fresh seeds): L 1.10 × R (1.5 asked, 1 seed of 5), 1.23 × false place (1.3 asked), 1.39 × steps alone; told M 2.5 ×. He is lost by 5–10 m; the pilot's own card already said so. Page RESULT. Philosophy 1, 2, 3, 4.
 
 - 12-26 · **One lesson for sixteen bearings** (Learning core; `lab_turned.py`, `lab_turned_learn.py`, page `prereg/lab_turned.md`).
   **Bet:** turn all he sees by one bin and the right push turns with it; B learns each bearing alone, so teach him from memories turned by a random angle (sight, motion and push together).

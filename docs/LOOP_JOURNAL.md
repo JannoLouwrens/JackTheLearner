@@ -7001,3 +7001,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Moved by themselves: W50 unit 1 home at 15:46 (three cells, rc 0, not opened; 2 of 4 units home), and J70 took its seat: kernel pushed 15:48, read ≈ 20Z. The look-back cell is still out; LAB's turned memories are next for a seat. 5 of 5 taken.
 - GPU quota 9.88 h left. It fell 1.00 h in the last 40 min, faster than one kernel can spend, so J68's 4th has most likely started beside J61's 4th (inferred; Kaggle answered 429). Still to fly ≈ 9 h: no room for a lost kernel. Neither read before ≈ 20Z.
 - All chains, readers and waiters alive on the box. `/` 3.7 GB, `/data` 25 GB free. Served: none directly; it saves usage for the reads.
+
+## 2026-12-26 16:48Z · JACK · J68/J70: LAB's look-back cell came home and read itself: DEAD
+- 25 of 25 cells whole. Finding himself by looking eats 1.10 × the forager without memory (1.5 asked; 1 seed of 5, 4 asked), 1.23 × the false-place twin (1.3 asked), 1.39 × steps alone (holds). Told his place: 2.5 ×, 5 of 5, so the test was live.
+- Why, looked at afterwards: he is lost by 5–10 m. The pilot's card had said so (5.8 and 7.5 m); one lucky seed's meals were believed instead. Filed in RESULT, LAB.md, INBOX; J68's `l7_own_place` branch is closed.
+- P6's rerun unit 2 took the freed seat at 16:37 ahead of LAB's turned memories (its waiter looks every 2 min, the queue got there first). Left alone; the waiter takes the next one.
+- J61's and J68's 4th kernels are both still out (≈ 20Z or later); GPU 9.38 h left. J70 flying. Served: 1 (remembering), 4 (a miss kept a miss), 5.

@@ -34,3 +34,21 @@ Way back right to 45° on one held-out walk (6,000 decisions), by decisions ago 
 The turn between two looks, never labelled: within 22.5° on 0.83 of pairs at 1–2 m and 0.70 at 2–3.5 m (matching the two rings by hand: 0.72, 0.44).
 
 ## RESULT
+
+**2026-12-26 16:36Z, read once: DEAD, "does not reach 1.5 x R".** Kernel `jack-cpu-1798297859`, pin `80da5f80`, 25 of 25 cells whole. All meals per 1k, seeds 7521–7525:
+
+| arm | per seed | sum | starved in 200,000 decisions (all deaths) |
+|---|---|---|---|
+| R (no memory) | 2.25 2.42 2.38 2.48 2.42 | 11.95 | 2 (3) |
+| M (told his place) | 5.68 5.25 6.38 7.02 5.68 | 30.00 | 0 (3) |
+| **L (finds himself)** | 2.35 2.75 2.00 2.42 3.68 | 13.20 | 6 (6) |
+| L-x (false place) | 2.17 1.80 2.25 2.10 2.42 | 10.75 | 7 (8) |
+| L-0 (steps alone) | 1.70 2.15 2.08 1.90 1.68 | 9.50 | 10 (10) |
+
+- Clause 1 misses: 1 seed of 5, four asked; the sum is 1.10 × R. Clause 2 misses: 4 of 5 seeds, but 1.23 × where 1.3 was asked. Clause 3 holds: 4 of 5, 1.39 ×.
+- Not VOID: told his place he eats 2.5 × R, 5 of 5. The room pays a memory; this sense of place is not good enough to collect. The two-food count says the same.
+- Looked at afterwards, deciding nothing: he is lost. His belief is off by 5.3–10.2 m (median by seed) and within 1 m of the truth on 0.3–6 % of decisions; steps alone,
+  15–19 m. **The pilot had already shown it** (5.8 and 7.5 m, within 1 m on 5–6 %): its 5.2 meals on seed 7513 were luck, and that card should have stopped the flight.
+- Clause 3 does not show a useful skill: L-0 eats LESS than R, so part of the gain is only that he walks to fewer wrong places. All three arms that walk back on a poor belief
+  starve more often than R, who does not try (6, 7, 10 against 2; few events, no test was registered).
+- Not shown: that a better net of this kind would fail. Any next build should first be asked on walks, with no meals: is he within about 1 m when he sets out for a kept food?

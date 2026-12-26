@@ -69,7 +69,7 @@ comparison half-flown there is held or re-registered whole.
 **Kaggle CPU: 5 sessions in all (ruling 85),** account `jannolouwrens`. Seats are
 filled by `scripts/seat_queue.sh` from `/data/jack-logs/seat_queue.txt`
 (`OUT|WT|PIN|VARIANT|SEED`, rank order; JACK owns it). **Rank (ruling 275): J66
-(flying) · LAB's look-back cell · W50 · J70 · J61's two-pin check, timing, then its
+(flying) · ~~LAB's look-back cell~~ (read) · W50 · J70 · J61's two-pin check, timing, then its
 1M units · J68's water maze · P6's rerun LAST.** Never leave a seat empty to keep
 the rank: the rerun's rows fill whatever is free. A refused row's log must be
 moved aside or the queue reads it as spent. Launch only from a clean worktree at a
@@ -129,7 +129,7 @@ serves: M3 (a race both arms can win or lose), M2 · philosophy 1, 3, 4.
 state: 12-26 07:20 (JACK) **FROZEN and armed** (pin `e4cf6630`, seeds 4541–4560, 140 cells × 40,000; `born_free` off, ruling 280). Odds of all four lines: 99.5 % if as V7’s old seeds,
 0 % if memory is worth nothing; but 79 % / 47 % if M truly starves once / twice in ten seeds, and then line 3 (staying put) is the one that misses. NEXT: nothing by hand.
 `/data/jack-logs/j70/wait.log` lets the look-back cell and W50 take their seats, then flies one kernel (≈ 4 h) and ends in `READ ONCE` (→ `read.txt` → RESULT, INBOX, receipts) or `STOP`.
-state: 12-26 11:45 (JACK) **Ruling 281 DONE:** the old look-back waiter is stopped (nothing had been submitted), the corrected one runs (`d727f30b`, same pin `80da5f80`, same `judge.log`); its test catches the old count. 15:11Z: the look-back cell took its seat (≈ 2 h). **15:48Z: J70's one kernel is PUSHED** (`jack-cpu-1798300078`), read ≈ 20Z. NEXT: nothing by hand.
+state: 12-26 11:45 (JACK) **Ruling 281 DONE:** the old look-back waiter is stopped (nothing had been submitted), the corrected one runs (`d727f30b`, same pin `80da5f80`, same `judge.log`); its test catches the old count. 16:36Z: the look-back cell is home and read: DEAD (INBOX). **15:48Z: J70's one kernel is PUSHED** (`jack-cpu-1798300078`), read ≈ 20Z. NEXT: nothing by hand.
 
 ### J68 — Told where the food is, does the learner use it? Then, who may try to remember? (rulings 270, 278)
 part: His brain · stage: 2 · step: 3 → 4 · prior: PUBLISHED_PRIORS §36, §37; `l7_places.md`; `watermaze.md`
@@ -142,7 +142,7 @@ serves: M3 · philosophy 3, 4.
 state: 12-26 07:32 (JACK) **(2) DONE:** `prereg/watermaze2.md` is a DRAFT, with runner, reader, launcher (`--row 2`), odds, tests. Reproduces 30 % if the new replay is worth nothing, 87 % halfway,
 100 % as published, 0 % without memory. ≈ 108 kernel-h (not 90); its first kernel is the timing cell, over 120 nothing flies. If both conditions hold: stamp, push, the launch line on the page.
 NEXT: (1), the `l7r` read, not 15Z but tonight, ≈ 20Z at the earliest (14:23Z: 3 of 5 kernels home, every rc=0, not opened; the 4th still queued at Kaggle since 13:06, ≈ 2.8 h each).
-state: 12-26 06:28 (JACK) `l7r` is FLYING (pin `12211a68`): kernel 1 of 5 home whole, not opened; 12.6 T4-h, home ≈ 15Z or later. `stay_alive.md` is FROZEN for it (judged seeds 5223–5230).
+state: 12-26 16:45 (JACK) LAB's look-back read says DEAD, so the branch that drafts `l7_own_place.md` is closed; the others stand. `l7r` is FLYING (pin `12211a68`): 3 of 5 kernels home, not opened; 12.6 T4-h. `stay_alive.md` is FROZEN for it (judged seeds 5223–5230).
 
 ### J66 — Does living teach him? LF.04's successor on the working brain (ruling 263)
 part: His brain + Memory · stage: 3 preparation · step: 4 · prior: `lf04b_living_teaches_b.md`; PUBLISHED_PRIORS §5, §10
@@ -222,6 +222,7 @@ Then `T0.35`: undeclared imports (12 tests direct, 8 through others) and 1 stale
 
 - **DOES LIVING TEACH HIM? `LF.04b` (J66) = FAIL (JACK 12-26, read once).** By the end he lives ≈ 1,650 s against ≈ 570–710 s for every frozen, noise and dealt twin, on 3 of 3 seeds, and no control fires; but on seed 4601 his gain over his own first third is 403 s where 453.5 was asked. One clause, one seed. The cap is the suspect, as named in advance: 86, 83 and 78 of his 132, 140 and 143 lives were cut at 1,800 s. Beside it, deciding nothing, starvations per 100k by thirds: he 11.2 → 3.0 → 2.4, the twins and controls flat at 28–33. **For the sitting:** if the question is asked again, on fresh seeds, ask it in starvations per 100k lived (ruling 273), which no cap can cut; the cap is a form to change before the seeds, never a reason to re-read these.
 - **RESEARCHER 12-26, WHAT CURES THE STARVING JACK THAT IGNORES FOOD HE SEES (PRIORS §21, re-checked):** nobody has published his case, and two different faults would look the same: his critic misjudges those moments, or it is right and his actor does not follow. The cures differ, so ask first. **Proposed, box only, ≈ 15 min (inf), no training: E1**, `hand_over.py`'s 24 dry lives with his own critic picking among 16 headings, twin with its scores shuffled (needs `model.zip` of brains 1464–1466, 1468 from their finished kernels). ≥ 12 of 24 fed → the actor; ≤ 8 → the critic (my prediction, 65 %), and then the record favours LIVING such moments more (some lives begun in his stored trapped, hungry states) over replaying them more: he is always born at energy .83–1 and only ≈ 16 of 8,536 late meals were eaten below .3. Also: no fall-off between redraws is on record; a learning rate that falls inside each cycle could win back 12 % at most, likely 3–5 % (inf), which ten seeds cannot see in meals, so do not fly it for meals.
+- **LAB'S LOOK-BACK CELL = DEAD (JACK 12-26, read once, 25 of 25 cells whole).** Can he find his way back to food by a look-to-look sense he taught himself, told no place? All meals per 1k, summed over five seeds: no memory 11.95, **his own looking 13.20**, false place 10.75, steps alone 9.50, told his place 30.00. He needed 1.5 × no memory on 4 seeds and got it on 1. Afterwards: he is lost by 5–10 m, and starved 6 times where the one without memory starved 2. So the room pays a memory 2.5 × only if he knows where he stands, and a sense he taught himself does not give that yet (J67's did, 2.0 ×, 5 of 5, with the room's square shape handed in). No `l7_own_place.md`. **For the sitting:** a memory learner in V7 would have to win his place as well as remember it; J68's arrow is TOLD, so a yes there does not answer this.
 
 ## DONE (kept one day)
 
