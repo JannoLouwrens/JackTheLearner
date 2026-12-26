@@ -63,8 +63,13 @@ beside H made 12–19. At 10–17 a unit takes 16–28 h, so **≈ 160–280 ker
   one redraw by 32 decisions changes every hash after it. (The list of lives does not change, so lives alone would not have shown it.) D as `E41M-D`,
   carried, equals D as `E4-D`, unbroken, on the same check.
 - Still owed: a timing cell (seed 980), which also prices the cut; the learner check again at the final pin; and, since the box is ARM and Kaggle is
-  not, one 60k chunk of H on Kaggle, its first lives equal to a home row's. If that fails, the home rows cannot be paired and all ten seeds fly D and
-  H, with Z on five.
+  not, **H for 60k decisions at BOTH pins (`9da57d6f` and the final one) inside ONE Kaggle kernel**, every life equal. If that fails, the home rows
+  cannot be paired and all ten seeds fly D and H, with Z on five.
+- Why both pins in one kernel (12-26, before any flight; the first draft compared one new chunk with a home row): Kaggle's machines do not all live the
+  same life. `experiments/same_life.py`, cells on file that are one program until 50,000: in one kernel 17 of 17 the same; in two kernels 5 of 6 pairs.
+  The sixth (`j24` unit 3, same pin and package versions as units 1 and 2, all three arms) parts within 15,000 decisions and ran 1.4 × faster. So a chunk
+  that differed from a home row could be the machine's doing, and would have cost five needless H lives and five Z. H's home seed 3201 also ran fast (28 a second, the rest
+  19–23). Every cell launched from now on records its chip.
 
 ## Branches
 - **D beats H** → D is proposed for the Eye seat by a sitting. · **Not told apart** → H stays; which eye suits the finished Jack (END-FIT) is the

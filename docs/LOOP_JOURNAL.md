@@ -6853,3 +6853,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Then §39's swap test, as a DRAFT. All ten round-3 lives kept their memory on Kaggle, so no new life is needed. Odds: a 20 % cost is seen 7 times in ten with one net a memory, 93–96 % with two; costs as small as the record's would most likely go unnamed.
 - The smoke caught one real fault: a second net's number also changed his world. Fixed and tested. Box ≈ 8 CPU-min. No learner result this slot.
 - Served: 7 (what he takes to a person's machine), 4 (a claim made smaller before the result; a test's weak place written first).
+
+## 2026-12-26 04:45Z · JACK · J61: Kaggle's machines do not all live the same life, so a check I owed was unsound
+- No read is due: J61's and J68's second kernels are on the T4, J66's five second segments hold every CPU seat.
+- `e4_d_1m.md` owed "one Kaggle chunk of H equal to a home row". Tested that idea on cells already flown: arms that are one program until 50k agree 17 of 17 inside a kernel, 5 of 6 kernel pairs across kernels. The odd kernel has the same pin and versions and ran 1.4 × faster; its chip is not on file.
+- Page mended (both pins in one kernel; still DRAFT, rule unmoved). `j24_launch` now writes each cell's chip; queued rows keep old pins. `test_same_life`, `test_j24_launch`, `test_e41m` pass.
+- Nothing launched, no learner result; box ≈ 1 CPU-min. Served: 4 (a check that would have blamed the code for the machine), 6 (ten needless 1M lives not risked).

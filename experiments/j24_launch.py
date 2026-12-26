@@ -686,6 +686,15 @@ def check_receipt(carry, arm: str, seed: int, decisions: int) -> None:
                          "a stale or foreign carry is never relaunched")
 
 
+def host_chip(path="/proc/cpuinfo") -> dict:
+    """The kernel's processor. Kaggle mixes chips, and he does not live the same life on all of them (`same_life`)."""
+    try:
+        d = dict(tuple(x.strip() for x in ln.split(":", 1)) for ln in Path(path).read_text().split("\n\n")[0].splitlines() if ":" in ln)
+    except OSError:
+        d = {}
+    return {"model": d.get("model name", "unknown"), "avx512": "avx512f" in d.get("flags", "").split() if "flags" in d else None}
+
+
 def run_parallel(cell_list: list, outdir, T, carry_root, resume_root=None,
                  deadline: float | None = None, expect=None,
                  cap_s: float | None = None) -> dict:
@@ -739,7 +748,7 @@ def run_parallel(cell_list: list, outdir, T, carry_root, resume_root=None,
                else from_partial(arm, seed, partial_file(f)))
         if capped and cap_s is not None:
             rec["capped_at_s"] = float(cap_s)
-        rec["rc"] = p.returncode
+        rec["rc"], rec["host"] = p.returncode, host_chip()
         if p.returncode != 0:
             rec["error"] = f"rc={p.returncode}: {err.decode()[-800:]}"
         res[f"{arm}_s{seed}"] = rec

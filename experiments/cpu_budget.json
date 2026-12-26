@@ -4121,13 +4121,13 @@
         "detached:chain_lf4_4.log": 295.2,
         "detached:chain_lf4_5.log": 296.16,
         "detached:d.log": 764.87,
-        "detached:fly.log": 499.74,
-        "detached:judge.log": 22.05,
-        "detached:reader.log": 17.28,
+        "detached:fly.log": 510.17,
+        "detached:judge.log": 22.3,
+        "detached:reader.log": 17.41,
         "detached:timing_gpu.log": 29.47,
-        "detached:waiter.log": 17.73
+        "detached:waiter.log": 17.91
       },
-      "used_s": 4013.04
+      "used_s": 4024.03
     }
   },
   "last_child_s": {
