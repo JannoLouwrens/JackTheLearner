@@ -246,6 +246,10 @@ VARIANTS = {
     "r4r": {"prereg": "experiments/forge/rounds/r4/spec.json", "arms": ("R4-BK1", "R4-P6"),
             "out": Path("/data/jack-logs/forge/r4/rerun/chains"), "tag": "r4r",
             "timing": Path("/data/jack-logs/forge/r4/timing_kernel.json")},
+    # J64 beside round 4 (prereg/r4w_forget_or_mix.md, DRAFT): W50 on the round's own ten seeds, 500k, three a unit -> 4 units.
+    "r4w": {"prereg": "docs/research/prereg/r4w_forget_or_mix.md", "arms": jc.R4W_ONLY,
+            "out": Path("/data/jack-logs/forge/r4/w50/chains"), "tag": "r4w",
+            "timing": Path("/data/jack-logs/forge/r4/timing_kernel.json")},
     # J61's repeat of E4-D (prereg/e4_d_repeat.md): D, its noise twin, a fresh blind row and eye H on 3111-3115, 300k, a seed's four
     # cells in one kernel on one Kaggle T4 (e2b's shape) -> 5 units, one serial chain. Timing on seed 977, its own file.
     "e4r": {"prereg": "docs/research/prereg/e4_d_repeat.md", "arms": jc.E4R_ARMS,
@@ -292,6 +296,12 @@ def r4r_pack() -> dict:
     from experiments.pilot_b2 import R4_RERUN_SEEDS
     flat = [(a, s) for s in R4_RERUN_SEEDS for a in ("R4-BK1", "R4-P6")]
     return {i // 3 + 1: flat[i:i + 3] for i in range(0, len(flat), 3)}
+
+
+def r4w_pack() -> dict:
+    """{unit: [("R4-W50", seed), ...]} — round 4's ten seeds, three a unit -> 4 units (3 x 3 + 1)."""
+    from experiments.pilot_b2 import R4_SEEDS
+    return {i // 3 + 1: [(a, s) for a in jc.R4W_ONLY for s in R4_SEEDS[i:i + 3]] for i in range(0, len(R4_SEEDS), 3)}
 
 
 def e4r_pack() -> dict:
@@ -556,6 +566,10 @@ def set_variant(name: str) -> None:
     elif name == "r4r":
         from experiments.pilot_b2 import R4_T
         PACK, RUN_T = r4r_pack(), R4_T
+        SEEDS = tuple(sorted(PACK))
+    elif name == "r4w":
+        from experiments.pilot_b2 import R4_T
+        PACK, RUN_T = r4w_pack(), R4_T
         SEEDS = tuple(sorted(PACK))
     elif name == "e4r":
         PACK, RUN_T = e4r_pack(), E2B_T

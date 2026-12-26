@@ -4,7 +4,7 @@ The other arms' changes were shown to survive a cut in r3 (tests/test_r3_chain.p
 cell (tests/test_k1b_chain.py). Same method, both stores shrunk so they overflow inside the smoke. Planted: a carry whose reservoir is
 emptied must differ; one that forgot its count, and one read as the base arm, are refused. T 576, seed 951: nothing about eating.
 
-    nice -n 19 /data/venvs/jack-std/bin/python tests/test_r4_chain.py
+    nice -n 19 /data/venvs/jack-std/bin/python tests/test_r4_chain.py [W50]
 """
 import json
 import subprocess
@@ -17,10 +17,14 @@ sys.path[:0] = [str(REPO), str(REPO / "tests")]
 import test_j24_chain as tj   # noqa: E402
 
 ARM, FIFO, RES = "R4-K1R", 200, 150
+if "W50" in sys.argv:                 # J64's W50 (prereg/r4w_forget_or_mix.md): nothing dropped, so a reservoir of the smoke's length
+    ARM, RES = "R4-W50", tj.T
+    sys.argv.remove("W50")
 
 
 def _child(argv):
-    from experiments.pilot_b2 import PILOT_R4_ARMS as A
+    from experiments.pilot_b2 import PILOT_R4_ARMS, PILOT_R4W_ARMS
+    A = {**PILOT_R4_ARMS, **PILOT_R4W_ARMS}
     for a in A.values():
         a["param_resets"] = list(tj.K1_SHORT)
     A[ARM].update(buffer_size=FIFO, reservoir_size=RES)
@@ -28,7 +32,7 @@ def _child(argv):
 
 
 def _run(*args):
-    return subprocess.run([sys.executable, __file__, "child", *map(str, args)], cwd=REPO, capture_output=True, text=True)
+    return subprocess.run([sys.executable, __file__, "child", *(["W50"] if ARM == "R4-W50" else []), *map(str, args)], cwd=REPO, capture_output=True, text=True)
 
 
 def _seg(*args):

@@ -86,7 +86,8 @@ K1B_KEYS = ("buffer_size", "replay_buffer", "reservoir_size")
 # J64 forge r4 (experiments/forge/rounds/r4/spec.json): rung S's arms at 500k, the changes r3 and K1B already carried. R4-K1R is
 # K1B-R's bounded replay without the dark eye, so it takes the same buffer path and checks (tests/test_r4_chain.py).
 R4_ONLY = ("R4-BK1", "R4-BK1-lr0", "R4-P6", "R4-K1R", "R4-C5")
-BOUNDED = K1B_ONLY + ("R4-K1R",)
+R4W_ONLY = ("R4-W50",)      # J64: K1-R's batches with nothing dropped (prereg/r4w_forget_or_mix.md)
+BOUNDED = K1B_ONLY + ("R4-K1R",) + R4W_ONLY
 # J53 DRAFT (prereg/e2b_why_blind.md, NOT frozen): E2-B's world on the namebits
 # eye, four arms (pilot_b2.PILOT_E2B_ARMS): Z eye zeroed, N NoiseEye (its own
 # stream rides the pickled world in the carry), NB the eye, S NB + the conv_s
@@ -121,7 +122,7 @@ L7R_ARMS = ("L7-B", "L7-R", "L7-Rx")
 LF4_ONLY = ("LF4-L", "LF4-A", "LF4-B", "LF4-N", "LF4-S")
 CARRIED_ARMS = (J24_ONLY + J24K1_ONLY + B20_ONLY + MF_ONLY + ER_ONLY + S2_ONLY + R2_ONLY
                 + R3_ONLY + R3S_ONLY + E2_ONLY + K1B_ONLY + E2B_ONLY + E2CM_ONLY + E3_ONLY
-                + S2H_ONLY + H1M_ONLY + FILTERED + L7_ONLY + LF4_ONLY + R4_ONLY)
+                + S2H_ONLY + H1M_ONLY + FILTERED + L7_ONLY + LF4_ONLY + R4_ONLY + R4W_ONLY)
 MF_FILE = "memfloor.pkl"
 ER_FILE = "racecount.json"
 ER_WINDOW = 50_000                # beside-table window (prereg "Beside")
@@ -689,7 +690,7 @@ def run_cell_carried(arm: str, seed: int, T: int, *, carry_dir, resume_from=None
         rec["shuffled"] = True if c["shuffled"] is True else c["shuffled"]
     rec["paint"] = c["paint"]
     rec["segments"] = segs
-    if arm in R2_ONLY + R3_ONLY + R3S_ONLY + E2B_ONLY + E2CM_ONLY + E3_ONLY + FILTERED + R4_ONLY:   # as run_pilot_cell adds it
+    if arm in R2_ONLY + R3_ONLY + R3S_ONLY + E2B_ONLY + E2CM_ONLY + E3_ONLY + FILTERED + R4_ONLY + R4W_ONLY:   # as run_pilot_cell adds it
         rec["terminal_obs"] = c.get("terminal_obs")
     if opt:                              # R3S-P7 only, as run_b records them
         rec["optimizer"] = opt["optimizer"]

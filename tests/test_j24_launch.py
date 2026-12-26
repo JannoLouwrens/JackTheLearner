@@ -1510,7 +1510,7 @@ def test_ruling_217_e2b_race_venue_is_the_variants_kaggle_t4_and_cpu_bodies_byte
     # variants born after the snapshot have no pre-change body; named, so a new one is
     # a visible edit here and never a silent skip (r3s: J52's P7 side line, 12-15;
     # e3: E3's draft variant, 12-15 — its job_body refuses outright, so no body to compare)
-    AFTER = {"r3s", "e3", "stage2h", "h1m", "e4b", "lf4", "lf4p", "r4", "r4r", "e4r", "l7r", "e41m"}   # J61, J64, J68 12-25/26; J64, 12-23; J66; J63, J65 and J61, 12-22
+    AFTER = {"r3s", "e3", "stage2h", "h1m", "e4b", "lf4", "lf4p", "r4", "r4r", "e4r", "l7r", "e41m", "r4w"}   # J61, J64, J68 12-25/26; J64, 12-23; J66; J63, J65 and J61, 12-22
     assert set(jl.VARIANTS) - set(old.VARIANTS) == AFTER, set(jl.VARIANTS) - set(old.VARIANTS)
     try:
         for name in sorted(jl.VARIANTS):

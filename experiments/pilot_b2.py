@@ -894,6 +894,11 @@ R4_ARMS = ("R4-BK1", "R4-P6", "R4-K1R", "R4-C5")
 R4_NOT_BUILT = ()        # EB left the round (ruling 264)
 
 
+# J64 beside round 4 (prereg/r4w_forget_or_mix.md, DRAFT): K1-R with a reservoir as long as the life. Nothing is ever dropped, the batches are
+# still half recent; until decision 200,000 it IS K1-R, draw for draw (tests/test_r4w.py). SEPARATE dict: no entrant of the round.
+PILOT_R4W_ARMS = {"R4-W50": dict(PILOT_R4_ARMS["R4-K1R"], reservoir_size=R4_T)}
+
+
 def r4_cells() -> list:
     """Rung S's 50 cells, seed-major, the
     twin right after its seed's arms, so every 3-cell unit mixes arms."""
@@ -920,7 +925,7 @@ def arm_cfg(arm: str) -> dict:
               J24K1_ARMS, PILOT_B20_ARMS, PILOT_MF_ARMS, PILOT_ER_ARMS,
               PILOT_S2_ARMS, PILOT_R2_ARMS, PILOT_R3_ARMS, PILOT_R3S_ARMS, PILOT_E2_ARMS, PILOT_E2NB_ARMS,
               PILOT_E2B_ARMS, PILOT_K1B_ARMS, PILOT_E2CM_ARMS, PILOT_E3_ARMS, PILOT_S2H_ARMS,
-              PILOT_H1M_ARMS, PILOT_E4_ARMS, PILOT_E41M_ARMS, PILOT_R4_ARMS, PILOT_L7_ARMS, PILOT_L7R_ARMS, PILOT_LF4_ARMS):
+              PILOT_H1M_ARMS, PILOT_E4_ARMS, PILOT_E41M_ARMS, PILOT_R4_ARMS, PILOT_R4W_ARMS, PILOT_L7_ARMS, PILOT_L7R_ARMS, PILOT_LF4_ARMS):
         if arm in d:
             return d[arm]
     raise KeyError(arm)
