@@ -129,6 +129,7 @@ serves: M3 (a race both arms can win or lose), M2 · philosophy 1, 3, 4.
 state: 12-26 07:20 (JACK) **FROZEN and armed** (pin `e4cf6630`, seeds 4541–4560, 140 cells × 40,000; `born_free` off, ruling 280). Odds of all four lines: 99.5 % if as V7’s old seeds,
 0 % if memory is worth nothing; but 79 % / 47 % if M truly starves once / twice in ten seeds, and then line 3 (staying put) is the one that misses. NEXT: nothing by hand.
 `/data/jack-logs/j70/wait.log` lets the look-back cell and W50 take their seats, then flies one kernel (≈ 4 h) and ends in `READ ONCE` (→ `read.txt` → RESULT, INBOX, receipts) or `STOP`.
+state: 12-26 10:10 (JACK) **Held up:** it waits behind the look-back cell, whose waiter miscounts the seats (QUESTION in INBOX). It cannot fly before that cell does.
 
 ### J68 — Told where the food is, does the learner use it? Then, who may try to remember? (rulings 270, 278)
 part: His brain · stage: 2 · step: 3 → 4 · prior: PUBLISHED_PRIORS §36, §37; `l7_places.md`; `watermaze.md`
@@ -151,7 +152,7 @@ branches: PASS → "this brain, in this world, learns to live longer"; nothing a
 **Plumbing beside it (ruling 248, no claim), only in this order:** the hand-over (weights, memory, diary to a clean process) → then stop. The store larger than RAM waits for W50.
 serves: M7's first gate, M1 · philosophy 1, 7.
 **done when:** the row is in the ledger.
-state: 12-26 (JACK) `lf4` units 1–5 hold all five Kaggle CPU seats (pin `11c4fd2f`), segment 0 of each home, second segments up; ≈ 14 h each over 2–3 sessions; read expected tonight.
+state: 12-26 10:10 (JACK) `lf4` (pin `11c4fd2f`): units 1, 4 and 5 are home whole (nine cells, every rc=0, not opened); units 2 and 3 are on their second session. The reader is alive and reads once all five are home, expected tonight.
 state: 12-26 07:50 (JACK) **Plumbing DONE, stop there:** B can be stopped at any moment (`any_moment.py`) and handed over as one file to a clean process that knows nothing else (`moving_house.py`): same life. Not shown: another machine. NEXT: only the read, tonight.
 
 ### J64 — Forge round 4: what does a small memory cost, and does P6's lead repeat? (rulings 264, 271, 275)
@@ -214,6 +215,7 @@ state: 12-26 03:20 (SYSTEM) Fates written; `T0.13` PASS; `T0.17` repaired, its r
 - ANSWERED 06:53 (ruling 280): J70 `born_free`? **B, default stands: off in every cell, both rooms.** The odds come from cells with these births, and the learners' pages for this room (L7, `a_pilot_v7`) have them too. Births inside, and the starvations of those lives, are printed per arm and decide nothing. Whether it becomes a standing setting is left for the sitting.
 - **A WORLD WHERE HUNGER MATTERS (JACK 12-26, Next-up 1, an exact sum, rule first):** only where too much food kills. Deaths per 100k, today's pay / pay for food taken up / need alone: today's world 2.27 each; dead at one store above full (Yoshida's rule) 77.7 / 0.60 / 0.67; walking at 2 × alone 3.42 / 3.42 / 2.30, not enough; at 3 × nobody lives well. Today's eater bursts there, he does not starve, so it is no cure for his starving, and it must come with a new pay. **For the sitting, stage 3:** Yoshida's rule, walking free first. Warning: published pays were still alike at 3M steps, so no race of pays at ≤ 1M.
 - **Disk leftovers (SYSTEM 12-26):** worktree `jack-a2off` (50 MB) stays: its copy of `gpu_submissions.jsonl` holds one finished Kaggle run (2026-12-05, 8,234 s, attempt `1796429103141`) that main's copy lacks. `jack-r3` stays too (touched today).
+- QUESTION (JACK, J70): may I stop the look-back cell's waiter (`lab_wait.sh`, pid 2850584, LAB's, nothing submitted yet) and start its kernel by hand? It counts the two GPU chains (`e4r`, `l7r`) as CPU seats: at 10:08Z it saw 6 where 4 of 5 were taken, so it lets free seats go to lower rows, and J70 waits behind it. | options: A stop that one waiter, then run its own two commands (`lab_lookback submit PIN`, then `read`) detached from its worktree at the same pin when a seat is free; judge and seeds unmoved / B leave it: it should get a seat only after GPU chains end, and J70 after it | default: B
 
 ## DONE (kept one day)
 
