@@ -5426,10 +5426,22 @@ def _dependency_order(ids) -> list:
     return out
 
 
+def _no_verdict(ledger: Ledger, spec_id: str, sha, t0: float, message: str):
+    """The ERROR row of a child that died or timed out, dated and hashed like any
+    row (T0.17): undated, the sweep re-ran it at every tick."""
+    from .protocol import declared_instrument_docs, spec_sha_of
+    res = Result(spec_id=spec_id, status=Status.ERROR, message=message,
+                 duration_s=round(time.monotonic() - t0, 2), impl_sha=sha,
+                 spec_sha=spec_sha_of(BY_ID[spec_id]) if spec_id in BY_ID else None,
+                 ran_at=time.strftime("%Y-%m-%dT%H:%M:%S"),
+                 **Result.env_stamp(declared_docs=declared_instrument_docs(spec_id)))
+    ledger.record(res)
+    return res
+
+
 def _run_isolated(spec_id: str, ledger: Ledger):
     """Execute one spec in a child process so its memory is reclaimed on exit."""
     import subprocess as sp
-    from .protocol import declared_instrument_docs, spec_sha_of
 
     code = (
         "import sys; sys.path.insert(0, %r);"
@@ -5511,19 +5523,6 @@ def _run_isolated(spec_id: str, ledger: Ledger):
     _prev_ran_at = getattr(_prev, "ran_at", None)
     _path = module_path_for(spec_id)
     _sha = impl_sha_of(_path) if _path else None    # the bytes the child gets
-
-    def _no_verdict(message: str) -> Result:
-        # Dated and hashed like any row (T0.17): a bare one reads as "about
-        # unknown code", so the sweep re-ran it at every tick.
-        res = Result(spec_id=spec_id, status=Status.ERROR, message=message,
-                     duration_s=round(time.monotonic() - _t0, 2),
-                     impl_sha=_sha, spec_sha=spec_sha_of(_spec) if _spec else None,
-                     ran_at=time.strftime("%Y-%m-%dT%H:%M:%S"),
-                     **Result.env_stamp(
-                         declared_docs=declared_instrument_docs(spec_id)))
-        ledger.record(res)
-        return res
-
     _t0 = time.monotonic()
     try:
         proc = sp.run([sys.executable, "-c", code], capture_output=True, text=True,
@@ -5532,7 +5531,8 @@ def _run_isolated(spec_id: str, ledger: Ledger):
         # A timeout is recorded, and billed: the child held the box throughout.
         if _is_cpu:
             _bill_cpu(_t0)
-        return _no_verdict(f"timed out after {_timeout}s "
+        return _no_verdict(ledger, spec_id, _sha, _t0,
+                           f"timed out after {_timeout}s "
                            f"(budget {_spec.budget.value if _spec else '?'} "
                            f"x {getattr(_spec, 'seeds', 1)} seeds x2)")
     if _is_cpu:
@@ -5543,7 +5543,8 @@ def _run_isolated(spec_id: str, ledger: Ledger):
     res = fresh.results.get(spec_id)
     if res is None or getattr(res, "ran_at", None) == _prev_ran_at:
         tail = (proc.stderr or proc.stdout or "")[-300:].strip()
-        return _no_verdict(f"child recorded nothing (rc={proc.returncode}): {tail}")
+        return _no_verdict(ledger, spec_id, _sha, _t0,
+                           f"child recorded nothing (rc={proc.returncode}): {tail}")
     return res
 
 
