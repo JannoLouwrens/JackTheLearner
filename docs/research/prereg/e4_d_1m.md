@@ -1,6 +1,6 @@
 # Pre-registration — the learned ray decoder (D) against the mouth-named eye (H) at 1,000,000 decisions (ORDERS J61's branch "REPEATS")
 
-**STATUS: DRAFT 2026-12-25 (JACK), written before `e4_d_repeat.md` flew a cell, so its rule owes nothing to that read.** Not built. It is
+**STATUS: DRAFT 2026-12-25 (JACK), written before `e4_d_repeat.md` flew a cell, so its rule owes nothing to that read.** Built 12-26 (launcher variant `e41m`, reader `e41m_read`), rule unmoved. It is
 void unless that page says REPEATS; then a sitting freezes it, or not.
 
 Plan: part Eye, stage 2, step 4. Serves M5 (an eye that is wholly his) · philosophy 2, 3.
@@ -46,19 +46,25 @@ Worked out from noise of the size on file (spread of ln rate between H's seeds 0
 Five seeds would see 1.25 × at most 46 % of the time, hence ten.
 
 ## Venue and price
-Kaggle CPU, because the home H rows were flown there (one comparison, one venue). D ran 7.2–9.1 decisions a second with three wide cells in a kernel; two
-in a kernel should do somewhat better, unmeasured. D ≈ 140 kernel-h for ten, H ≈ 45–65 for five: **≈ 185–205 kernel-h, about two days of all five
-seats.** That is a lot for one eye; a sitting should weigh it against J64's rerun and `l7_places.md`. Owed first: a timing cell, and a carry
-probe (D's replay at 1M is about as large as Z's 9.6 GB).
+Kaggle CPU, because the home H rows were flown there (one comparison, one venue). **Ten kernels, one D in each** (corrected 12-26: two a kernel, as
+first priced, cannot fly; D's replay is as wide as Z's, 9.6 GB at a cut, and two pass the 19 GB a cut may weigh). Units 1–5: D and H on a fresh
+seed; units 6–10: D alone on a home seed. D's speed in such a kernel is unmeasured: 7.2–9.1 decisions a second beside two more wide cells, and Z
+beside H made 12–19. At 10–17 a unit takes 16–28 h, so **≈ 160–280 kernel-h, about one and a half to two and a half days of all five seats**
+(first draft: 185–205). That is a lot for one eye; a sitting should weigh it against J64's rerun.
 
 ## Owed before a freeze
-- The variant, its reader, and a planted test in which each clause fails alone.
-- The home H and Z rows can be paired, on what was checked (`/data/tmp/e4d1m/`): the runs' pin `9da57d6f` against `c402f11e` (12-25) and `12211a68`
-  (12-26). Arm settings equal. A scripted walk of 2,000 decisions with two forced hunger deaths and rebirths gives the same bytes of senses and reward on
-  all five seeds, both arms. The learner itself, H and Z, one seed, 1,536 decisions (1,216 updates, warm-up shortened to 300): same lives, same trace.
-  **Not covered:** the redraw of his nets at 50k, a carry between sessions, death by thirst or poison. Still owed at the final pin: the same three
-  checks, and one 60k chunk of H on Kaggle (it crosses a redraw), its first lives equal to a home row's. If that fails, the home rows cannot be paired
-  and all ten seeds fly D and H, with Z on five.
+- Done 12-26: variant, reader, planted tests (`tests/test_e41m.py`: each clause fails alone; the home rows read back as `h_1m.md` prints them).
+  D needed its own arm name, `E41M-D`: under E4's names the late rule starts at 150,000, and D would have been counted from there, H from 500,000.
+- **The home H and Z rows can be paired, on everything the box can check** (`/data/tmp/e4d1m/`, the runs' pin `9da57d6f` against `12211a68`). The
+  worlds: same bytes of senses and reward on all five seeds, both arms, through deaths by hunger and by injury, the only two ways this world
+  kills. (An earlier note here owed "thirst" and "poison": he has no thirst, `w` is how wet he is, and these arms fly no poison.) The learner,
+  H and Z, one seed (951), schedule shortened: 1,920 decisions, 1,600 updates, two forced deaths, two redraws of his nets (640, 1,280) and one
+  carry (960). Every net and optimiser hash, taken six times, equal at both pins; H's carried run equals its unbroken one. The check can fail: moving
+  one redraw by 32 decisions changes every hash after it. (The list of lives does not change, so lives alone would not have shown it.) D as `E41M-D`,
+  carried, equals D as `E4-D`, unbroken, on the same check.
+- Still owed: a timing cell (seed 980), which also prices the cut; the learner check again at the final pin; and, since the box is ARM and Kaggle is
+  not, one 60k chunk of H on Kaggle, its first lives equal to a home row's. If that fails, the home rows cannot be paired and all ten seeds fly D and
+  H, with Z on five.
 
 ## Branches
 - **D beats H** → D is proposed for the Eye seat by a sitting. · **Not told apart** → H stays; which eye suits the finished Jack (END-FIT) is the

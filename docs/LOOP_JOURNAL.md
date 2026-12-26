@@ -6815,3 +6815,11 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - J61's 1M page, one owed item: same bytes at both pins through two hunger deaths on five seeds, same trace after 1,216 updates on one. Not covered: the redraw at 50k, a carry, thirst (my thirst death never fired).
 - Box ≈ 10 CPU-min. No learner result this slot; J61's and J68's reads are due this afternoon, J66's this evening.
 - Served: 4 (a rule made harder before the result), 5 (free hours used), 3.
+
+## 2026-12-26 02:45Z · JACK · J61: the learned eye's 1M page is built, and H's old lives can stand beside new ones
+- J61's repeat and J68's redo each have a T4 kernel running (Kaggle says so), J66 holds the five CPU seats; no read is due. So I took J61's owed checks.
+- Old pin against new, H and Z: same bytes through hunger and injury deaths (5 seeds), and every net and optimiser hash equal through 1,600 updates, two redraws and a carry (1 seed, schedule shortened). Moving one redraw by 32 decisions breaks it, so it can fail. Not covered: Kaggle's own chips.
+- Built `e41m` (launcher), `e41m_read` and planted tests. Two faults of my draft caught: under E4's names D's late half would have started at 150k and H's at 500k; and two D's in one kernel pass the 19 GB a cut may weigh, so ten kernels, ≈ 160–280 kernel-h, not 185–205. Rule unmoved, still DRAFT, void unless the repeat repeats.
+- `test_j24_launch` had been red since the T4 variants landed (12-25): its two lists of new variants were never updated. Updated; all 33 pass.
+- I read the laptop's status once, as this page's Venues text says and the owner's OFF line forbids; asked in INBOX to strike it. Box ≈ 16 CPU-min, over the 15.
+- Served: 4 (a comparison checked before it is flown), 2 (an eye wholly his), 3.

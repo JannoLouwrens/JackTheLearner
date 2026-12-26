@@ -264,6 +264,12 @@ VARIANTS = {
             "gpu_timing_cells": tuple((a, s) for s in (978, 979) for a in jc.L7R_ARMS),
             "gpu_timing": Path("/data/jack-logs/j68/l7r/timing_kernel_gpu.json"),
             "venue": "kaggle-gpu", "est_hours": 2.8, "max_segments": 2},
+    # J61's 1M page (prereg/e4_d_1m.md, DRAFT): D on ten seeds, H on the fresh five, 1M, Kaggle CPU -> 10 units, ONE D a kernel:
+    # its replay is as wide as Z's (9.6 GB), and two would pass the 19 GB a cut may weigh (h1m_carry_probe).
+    "e41m": {"prereg": "docs/research/prereg/e4_d_1m.md", "arms": ("E41M-D", "H1M-H"),
+             "out": Path("/data/jack-logs/e4/1m/chains"), "tag": "e41m",
+             "timing": Path("/data/jack-logs/e4/1m/timing_kernel.json"),
+             "timing_cells": (("E41M-D", 980), ("H1M-H", 980)), "max_segments": 5},
 }
 
 
@@ -292,6 +298,13 @@ def e4r_pack() -> dict:
     """{unit: [(arm, seed), ...]} — seed 3111+i's four cells, a unit -> 5 units."""
     from experiments.pilot_b2 import E4R_SEEDS
     return {i + 1: [(a, s) for a in jc.E4R_ARMS] for i, s in enumerate(E4R_SEEDS)}
+
+
+def e41m_pack() -> dict:
+    """{unit: [(arm, seed), ...]} — units 1-5 = D and H on a fresh seed, units 6-10 = D alone on a home seed of h_1m.md."""
+    from experiments.pilot_b2 import E41M_FRESH, H1M_SEEDS
+    units = [[("E41M-D", s), ("H1M-H", s)] for s in E41M_FRESH] + [[("E41M-D", s)] for s in H1M_SEEDS]
+    return {i + 1: u for i, u in enumerate(units)}
 
 
 def l7r_pack() -> dict:
@@ -575,6 +588,10 @@ def set_variant(name: str) -> None:
     elif name == "h1m":
         from experiments.pilot_b2 import H1M_T
         PACK, RUN_T = h1m_pack(), H1M_T
+        SEEDS = tuple(sorted(PACK))
+    elif name == "e41m":
+        from experiments.pilot_b2 import H1M_T
+        PACK, RUN_T = e41m_pack(), H1M_T
         SEEDS = tuple(sorted(PACK))
     elif name == "e3":
         from experiments.pilot_b2 import E3_LEAVES_AT, E3_TAIL

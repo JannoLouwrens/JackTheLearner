@@ -751,6 +751,11 @@ H1M_SEEDS = (3201, 3202, 3203, 3204, 3205)
 PILOT_H1M_ARMS = {"H1M-Z": dict(PILOT_E2CM_ARMS["E2CM-Z"]),
                   "H1M-H": dict(PILOT_E2CM_ARMS["E2CM-H"])}
 
+# J61's 1M page (prereg/e4_d_1m.md, DRAFT): E4-D's config byte for byte under its own name, because the 150k late rule is keyed
+# on E4's names too. D beside the home H / Z on H1M_SEEDS, D and a new H1M-H on the fresh five.
+E41M_FRESH = (3121, 3122, 3123, 3124, 3125)
+PILOT_E41M_ARMS = {"E41M-D": dict(PILOT_E4_ARMS["E4-D"])}
+
 # J55 (prereg/k1_bounded_buffer.md, DRAFT): S2-B + K1 exactly, ONE thing varied —
 # the replay memory. W = whole life (S2-B's own buffer, no key); F = 100k FIFO;
 # R = 100k FIFO + 200k Algorithm-R reservoir (reservoir_buffer.py, 50/50 batches);
@@ -915,7 +920,7 @@ def arm_cfg(arm: str) -> dict:
               J24K1_ARMS, PILOT_B20_ARMS, PILOT_MF_ARMS, PILOT_ER_ARMS,
               PILOT_S2_ARMS, PILOT_R2_ARMS, PILOT_R3_ARMS, PILOT_R3S_ARMS, PILOT_E2_ARMS, PILOT_E2NB_ARMS,
               PILOT_E2B_ARMS, PILOT_K1B_ARMS, PILOT_E2CM_ARMS, PILOT_E3_ARMS, PILOT_S2H_ARMS,
-              PILOT_H1M_ARMS, PILOT_E4_ARMS, PILOT_R4_ARMS, PILOT_L7_ARMS, PILOT_L7R_ARMS, PILOT_LF4_ARMS):
+              PILOT_H1M_ARMS, PILOT_E4_ARMS, PILOT_E41M_ARMS, PILOT_R4_ARMS, PILOT_L7_ARMS, PILOT_L7R_ARMS, PILOT_LF4_ARMS):
         if arm in d:
             return d[arm]
     raise KeyError(arm)

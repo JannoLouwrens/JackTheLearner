@@ -110,6 +110,8 @@ E3_ONLY = ("E3-A", "E3-X")
 # So does A: on plain SAC its pruned weights would grow back.
 E4_ONLY = ("E4-D", "E4-D-N", "E4-G", "E4-G-N", "E4-A", "E4-A-N")
 E4R_ARMS = ("E4-D", "E4-D-N", "E2CM-Z", "E2CM-H")      # J61's repeat (prereg/e4_d_repeat.md): arms already carried, no new one
+E41M_ONLY = ("E41M-D",)                                # J61's 1M page (prereg/e4_d_1m.md, DRAFT): E4-D, late from 500k
+FILTERED = E4_ONLY + E41M_ONLY                         # every arm whose critic is a learned filter
 # J68 L7 (prereg/l7_learnable.md): B+K1 in J67's room, plain / told / wrongly told / blind. The room keeps the gate's dark
 # spells, but no DarkScorer or shadow body is flown (no `memfloor` in the record): nothing here reads the dark.
 L7_ONLY = ("L7-B", "L7-BT", "L7-BTx", "L7-Z", "L7-R", "L7-Rx")
@@ -119,7 +121,7 @@ L7R_ARMS = ("L7-B", "L7-R", "L7-Rx")
 LF4_ONLY = ("LF4-L", "LF4-A", "LF4-B", "LF4-N", "LF4-S")
 CARRIED_ARMS = (J24_ONLY + J24K1_ONLY + B20_ONLY + MF_ONLY + ER_ONLY + S2_ONLY + R2_ONLY
                 + R3_ONLY + R3S_ONLY + E2_ONLY + K1B_ONLY + E2B_ONLY + E2CM_ONLY + E3_ONLY
-                + S2H_ONLY + H1M_ONLY + E4_ONLY + L7_ONLY + LF4_ONLY + R4_ONLY)
+                + S2H_ONLY + H1M_ONLY + FILTERED + L7_ONLY + LF4_ONLY + R4_ONLY)
 MF_FILE = "memfloor.pkl"
 ER_FILE = "racecount.json"
 ER_WINDOW = 50_000                # beside-table window (prereg "Beside")
@@ -295,7 +297,7 @@ S2_READER_ARM = {"S2-B": "B", "S2-F-blind": "F-blind",   # chain arm -> stage2_r
                  # J63 race on H (stage2_race_h.md): stage2_read's B / F-blind contract
                  "S2H-B": "B", "S2H-F-blind": "F-blind",
                  # J65: read by experiments.h1m_read
-                 "H1M-Z": "Z", "H1M-H": "H"}
+                 "H1M-Z": "Z", "H1M-H": "H", "E41M-D": "D"}
 S2_LATE_FROM = 500_000
 E3_LATE_TO = 300_000      # prereg/e3_teacher_labels.md: E3's late ends where the teacher leaves
 E2B_LATE_FROM = 150_000   # prereg/e2b_why_blind.md + e2c_mouth_eye.md "The bar": late = lives >= 150k
@@ -484,12 +486,12 @@ def run_cell_carried(arm: str, seed: int, T: int, *, carry_dir, resume_from=None
         raise rr.Refused(f"j24_chain: {arm} carries a bounded replay but is not a K1B arm")
     pb.assert_buffer_args(buf["replay_buffer"], buf["reservoir_size"])
     life_every = kw.pop("life_reset_every", None)
-    critic = kw.pop("critic", None) if arm in E2B_ONLY + E3_ONLY + E4_ONLY else None
+    critic = kw.pop("critic", None) if arm in E2B_ONLY + E3_ONLY + FILTERED else None
     opt = ({k: kw.pop(k) for k in ("optimizer", "weight_decay") if k in kw}
            if arm in R3S_ONLY else {})
     if (critic not in (None, "conv_s", "teacher", "ray_dec", "gate", "sparse")
             or (critic == "teacher") != (arm in E3_ONLY)
-            or (critic in ("ray_dec", "gate", "sparse")) != (arm in E4_ONLY)):
+            or (critic in ("ray_dec", "gate", "sparse")) != (arm in FILTERED)):
         raise rr.Refused(f"j24_chain: critic {critic!r} is not carried")
     if life_every is not None and param_resets is not None:
         raise rr.Refused("j24_chain: life_reset_every and param_resets are two reset arms")
@@ -525,7 +527,7 @@ def run_cell_carried(arm: str, seed: int, T: int, *, carry_dir, resume_from=None
         est = _er_fresh(T) if er else None
     else:
         algo = SAC
-        if arm in E4_ONLY and "plain_sac" not in plant:   # plant: tests only
+        if arm in FILTERED and "plain_sac" not in plant:   # plant: tests only
             from experiments.learned_eye import ALGO
             algo = ALGO[critic]
         if arm in LF4_ONLY and "plain_sac" not in plant:
@@ -687,7 +689,7 @@ def run_cell_carried(arm: str, seed: int, T: int, *, carry_dir, resume_from=None
         rec["shuffled"] = True if c["shuffled"] is True else c["shuffled"]
     rec["paint"] = c["paint"]
     rec["segments"] = segs
-    if arm in R2_ONLY + R3_ONLY + R3S_ONLY + E2B_ONLY + E2CM_ONLY + E3_ONLY + E4_ONLY + R4_ONLY:   # as run_pilot_cell adds it
+    if arm in R2_ONLY + R3_ONLY + R3S_ONLY + E2B_ONLY + E2CM_ONLY + E3_ONLY + FILTERED + R4_ONLY:   # as run_pilot_cell adds it
         rec["terminal_obs"] = c.get("terminal_obs")
     if opt:                              # R3S-P7 only, as run_b records them
         rec["optimizer"] = opt["optimizer"]
