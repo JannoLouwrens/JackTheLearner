@@ -1,0 +1,67 @@
+# Pre-registration — which part of a small memory costs him? Fresh nets on five versions of one past (the swap test)
+
+**STATUS: DRAFT 2026-12-26 (JACK).** Nothing flown, no judged cell exists. The freeze is a sitting's (rulings 114, 135): new arms, and round 4's 300 kernel-h line is spent.
+
+Plan: part His brain, stage 2, step 4. Serves M7 and CHAMPIONS' END-FIT row 2 (what he takes along to a person's machine).
+
+## Why
+K1-R keeps 300k of his decisions and eats 0.64 × the seat by 450–500k. W50 (`r4w_forget_or_mix.md`, queued) tells dropping from mixing. It cannot tell
+*fewer rows* from *rows kept without the one that follows*. If whole stretches cure it, 300k decisions may do for the hand-over; if not, he needs far more.
+
+## Prior
+PUBLISHED_PRIORS §39. Half the rows, evenly thinned: 0.95–0.98 × on Atari, 0.28–0.57 × on tasks hungry for coverage. A reservoir of single rows did poorly and
+chained 10-step rows matched the full store at 1:10 (DQN type, 2607.25123). Half recent under resets: +26 to +43 % at 10 updates a step, little at 1. **Predicted:**
+EVEN 0.9, RUNS ≥ EVEN, K1R 0.8, HALF 1.05 of ALL. Not in the record: SAC, stretches, resets every 50k. Nothing home-made but the thinning.
+
+## What is on file (counted 12-26 04:26Z)
+All ten round-3 seeds 1461–1470 kept a whole B+K1 replay on Kaggle, cut at 460k (four), 520k, 540k (two), 560k, 600k or 680k. So the first 450,000 rows exist ten
+times and **no life has to be flown to make them.** Five would not do: with five pairs the exact test can never reach 5 % (its smallest p is 0.0625).
+These same lives ate **3.39 per 1k in their real 450–500k cycle**: a known answer.
+
+## Cell
+Fresh nets and optimisers, as K1's reset at 450k makes them; a store made from rows 0–450,000 of that seed's life; a fresh body in that seed's world; 50,000 decisions; the seat's
+settings otherwise. Number: meals per 1k decisions lived in those 50,000, the unfinished life counted.
+| store | old rows | batch |
+|---|---|---|
+| ALL | all 450k | even |
+| EVEN | 300k single rows, even thinning | even |
+| RUNS | 300k as 300 stretches of 1,000 | even |
+| K1R | last 100k + even 200k (K1-R's own buffer) | half and half |
+| HALF | last 100k + all 450k (W50's own buffer) | half and half |
+
+In ALL, EVEN and RUNS a row lived during the cycle is drawn as often as in ALL, so they differ only in the old rows.
+
+## Rule (`experiments/forge/keep_swap.py`, read once; written before any cell)
+Ten replays, paired, a replay's nets averaged, exact two-sided sign-flip. Two gates, then three questions with Holm's correction at 5 %.
+- **Gate 1, known answer:** ALL is not below what the life itself ate in that cycle. Else NOT READ: the harness is broken.
+- **Gate 2, the loss comes back:** K1R is below ALL. Else NOT READ: one cycle on a swapped store cannot explain K1-R's loss.
+- **ROWS** EVEN against ALL · **CHAINS** RUNS against EVEN · **MIX** HALF against ALL. Each: costs him / helps him / not shown.
+
+It names no arm and moves no seat. "Not shown" never means "no cost".
+
+## Odds (`keep_swap odds`, 1,000 draws; chance each is shown)
+Noise of a paired gap 0.63 (neighbouring cycles of these lives; K1-R against the seat in its last cycle gives the same), 0.45 with two nets a replay.
+| truth | nets a replay | ROWS | CHAINS | MIX |
+|---|---|---|---|---|
+| few rows cost 20 % | 1 / 2 | 0.70 / 0.93 | 0.02 / 0.03 | 0.03 / 0.02 |
+| broken chains cost 20 % | 1 / 2 | 0.73 / 0.96 | 0.74 / 0.95 | 0.04 / 0.05 |
+| the mix costs 20 % | 1 / 2 | 0.03 / 0.03 | 0.02 / 0.03 | 0.68 / 0.95 |
+| **as the record predicts** (10 %, 5 %, +5 %) | 1 / 2 | **0.20 / 0.35** | 0.06 / 0.10 | 0.05 / 0.10 |
+
+**The weak place is the last row.** If each cause is as small as the record says, this test will most likely name none. It finds one big cause, not several small ones.
+
+## Price and my advice
+≈ 0.7 kernel-h a cell (20 decisions a second, not timed): 50 cells ≈ 35, with two nets a replay ≈ 70, Kaggle CPU, 0 GPU. **Advice: read W50 first.** Line 1 or 3 there → fly this
+with two nets a replay and without HALF (W50 will have answered MIX): 80 cells ≈ 56. Line 2 there → ROWS and CHAINS matter less; do not fly it. One net a replay is not worth flying.
+
+## Built
+The five stores, the judge and its odds, `tests/test_keep_swap.py` (contents, ages, chains, draw shares, no row after 450k, a short replay refused, each verdict, both gates).
+**Owed before a freeze:** the cell itself (load a carry's replay and his running input scales, the same for every arm; reset; live 50k); a smoke run on the box; the Kaggle job that
+attaches a finished kernel's output; a check that ALL and the seat's plain buffer give the same draws in law through the learner; a timing cell; the read-once `main`.
+
+## Branches
+ROWS costs, CHAINS not → he needs more rows: size it by PRIORS §10 (e). · CHAINS helps → a store of whole stretches enters a later round, on fresh seeds. · MIX costs → a small store drawn evenly. ·
+nothing shown → said so; no seeds added. · a gate fails → NOT READ, INBOX. · a cell errors → ruling 197's one relaunch.
+
+## RESULT
+(empty)
