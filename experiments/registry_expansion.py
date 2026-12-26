@@ -826,7 +826,10 @@ EXPANSION: list[Spec] = [
                  "beats real retrieval, the metric is not measuring imitation "
                  "but the marginal statistics of the action set.",
          metric="heldout_vs_nn_ratio", budget=Budget.GPU, seeds=3,
-         depends_on=["T1.13", "T1.14"]),
+         depends_on=["T1.13", "T1.14"],
+         notes="PARKED: 2026-12-26 — ruling 43: its PASS (words since amended) "
+               "is withdrawn and not re-run on the old core; to be earned on "
+               "the brain stage 2 chooses. RELEASE: NONE"),
 
     Spec("T2.15", 2, "Free-form language routes to the right task",
          hypothesis="Novel paraphrases of known commands map to the correct "

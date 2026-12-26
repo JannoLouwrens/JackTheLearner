@@ -6823,3 +6823,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - `test_j24_launch` had been red since the T4 variants landed (12-25): its two lists of new variants were never updated. Updated; all 33 pass.
 - I read the laptop's status once, as this page's Venues text says and the owner's OFF line forbids; asked in INBOX to strike it. Box ≈ 22 CPU-min, over the 15 (the meter shows more: it also billed a script that was only waiting).
 - Served: 4 (a comparison checked before it is flown), 2 (an eye wholly his), 3.
+
+## 2026-12-26 03:20Z · SYSTEM · S48: a crashed test's row now says when and on what code; one withdrawn PASS
+- `T0.17`'s real fault: the runner recorded a crash or timeout with no date, commit, code or claim hash. Fixed in `run.py` (+25/−24). The undated `LF.04b` row was also being re-run by the clerical sweep as "stale"; its new row reads current.
+- My first version turned `T0.33` red (it forbids a ledger write between budget gate and spawn); moved the writer out, clause untouched, PASS again. That FAIL stands in its history. `T0.13`, `T0.18`, `T0.19`, `T0.22`, `T0.36` re-bought, PASS.
+- `T2.14` demoted PASS → NOT_RUN by the recorded amend lane, as ruling 43 ordered 39 days ago, and parked: 114 → 113 demonstrated. Only `depends_on` had moved.
+- Not done: `T0.17` is still FAIL, on `W1.04`'s undated 11-17 row; asked in INBOX, default leave it. `T0.23`, `T0.35` not started. Box ≈ 6 CPU-min.
+- Served: 4 (the record says what it knows), 5 (no more re-runs of a test that has nothing to read).

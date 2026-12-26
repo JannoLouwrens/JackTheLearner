@@ -54,7 +54,7 @@ Every line here is backed by an experiment that could have failed;
 - [x] **T0.12** GPU-hour accounting
       - _asserts:_ Every GPU run debits a weekly budget file; the ladder refuses to launch past quota.
       - _dies if:_ A run proceeds with the budget exhausted.
-- [!] **T0.13** No gate in the ladder is decorative  — computed_detail=T0.24: m['control_reproduces_scar']; T1.02: m['beats_mean_baseline'], m['heldout_structure_advantage']; computed_gate_keys=3
+- [x] **T0.13** No gate in the ladder is decorative
       - _asserts:_ Every metric a `_check` reads can change that check's verdict at the operating point the run actually produced, and no `_check` mixes `and` with an unparenthesised `or`.
       - _dies if:_ A PASSing spec's gate references a metric that cannot move its verdict, or contains an operator-precedence hazard.
 
@@ -351,7 +351,7 @@ Every line here is backed by an experiment that could have failed;
       - _asserts:_ make_playground(with_humanoid=True) yields a model that contains the Humanoid body with 17 actuators, settles finite at rest, emits the 348-dim observation TrainingPipeline expects, and spawns within reach of the ladder base.
       - _dies if:_ No humanoid body, nu != 17, non-finite state after settling, an observation dimension that disagrees with the pipeline, or a spawn point from which the ladder cannot be reached.
       - _then delete:_ Every curiosity claim, and the ladder-and-apple standard itself. CU.*, LT.* and PG.4's dwell metrics are all defined over an agent acting in this world; none of them can be run in an empty one.
-- [x] **T2.14** Imitation from real motion capture
+- [ ] **T2.14** Imitation from real motion capture
       - _asserts:_ BC on the CMU corpus reaches held-out action error below mean-action AND below nearest-neighbour retrieval.
       - _dies if:_ A lookup table (NN retrieval) matches the model.
 - [!] **T2.15** Free-form language routes to the right task  — backend=kaggle; construction_ok=1.0
