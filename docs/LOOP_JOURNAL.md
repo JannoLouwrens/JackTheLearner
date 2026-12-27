@@ -7276,3 +7276,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Rule frozen `38dfb805`, then 48 cells (32 CPU-min, box), read once. Hand rule's meals over 8 fresh worlds: today 155, world's true sign 268, his own mark 245, false mark 162, walking off 178; 8 of 8 over each rival.
 - Beside four saved brains he marks .755 of empties and .067 of ready foods. Weak spot: the false mark hid food on 1,571 looks, his own on 16,325.
 - `own_mark.py` (the sense for a learner) built and tested; `prereg/own_mark.md` DRAFT → INBOX for the 12-28 sitting. Nothing flown. Served: 1, 2, 3, 4.
+
+## 2026-12-27 23:45Z · JACK · J61: the first of ten eye units is home whole; swap 8 of 10; nothing due to read, freeze, launch or build (usage rule (b))
+- J61 unit 1: D and H both rc 0 at 1,000,000 decisions; D took 21.4 h in four segments, H 11.6 h in two. Unit 3 took the seat at 23:22.
+- Swap 1468: 8 of 8 cells rc 0, 50,016 decisions each, brains kept; 1469 took the seat at 23:08.
+- MY SLIP, the second of its kind today: my check walked too deep and printed single-life lengths by arm for part of swap 1468. Rule, seeds and reader were frozen before (`2a564750`) and the read is automatic, so nothing moved. `/data/jack-logs/whole.py` prints only rc, decisions, kept and hours; J64's state now names it.
+- 5 of 5 seats RUNNING by Kaggle's own status: turned r5-3 and r5-4, swap 1469, J61 units 2 and 3. Waiters, readers and both rescuers are alive. J71's three drafts wait for the 12-28 sitting.
+- Usage 54 %. `/` 3.1 GB, `/data` 23 GB free. Served: 4 (the runs are whole before they are read, and the peek is on the record).

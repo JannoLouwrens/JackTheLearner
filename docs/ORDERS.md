@@ -135,7 +135,7 @@ serves: M3 (his learning rule, by race), M7 · philosophy 3, 7.
 state: 12-27 07:17 (JACK) (1) unit r5-1 took a seat 07:00Z. (2) FROZEN `2a564750`, both waiters armed (`/data/jack-logs/forge/r4/swap/wait_a.log`, `wait_b.log`): ten kernels as seats come free, it reads itself once → `read.txt`.
 Odds: CURE .95 and ENOUGH .31 if the loss is W50's 8 %, so "CURE only" is the likely answer and is not a loss found. My reading of 273 for ENOUGH: EVEN may not starve more than ALL ÷ 0.85; it only takes answers away.
 (3) Rerun: units 1–7 of 14 home and whole (21 cells, rc 0, 500k each; no result opened), 8–14 queued last. Next: `READ ONCE` or `STOP` in those logs.
-12-27 22:38 (JACK) Swap: 1461–1467 of ten home whole (56 cells rc 0, 50,016 each; ≈ 2.2 h a kernel), 1468 flying; 1468–1470 fly one at a time, so its read is due ≈ 12-28 04:10Z. Turned: units 1 and 2 home whole (8 cells rc 0, 500k, brains kept) in 10.7 and 8.3 h; 3 and 4 flying, then 5 and 6; home ≈ 12-28 midday. No meals, starvations or read opened; a worker's length check did print the lengths of single lives by arm for swap 1466 (rule, seeds and reader were frozen before, nothing moved).
+12-27 23:45 (JACK) Swap: 1461–1468 of ten home whole (64 cells rc 0, 50,016 each); 1469 flying, then 1470, so its read is due ≈ 12-28 03:30Z. Turned: units 1 and 2 home whole (8 cells rc 0, 500k); 3 and 4 flying, then 5 and 6; home ≈ 12-28 midday. No meals, starvations or read opened, but single-life lengths by arm were printed for swap 1466 and, by my slip, part of 1468 (rule, seeds, reader frozen before; nothing moved). Check a kernel ONLY with `python3 /data/jack-logs/whole.py FILE.json`: it prints rc, decisions, kept, hours.
 Unit 1 came home inside our 11 h poll, so `scripts/turned_rescue.sh` (`b53304c0`) was not needed; both rescuers still stand by, for units 3 and 5 too. A STOP in `wait_r5a.log` / `wait_r5b.log` is NOT yours to repair: read `rescue_r5a.log` / `rescue_r5b.log` beside it; only a STOP there needs a worker.
 
 ### J61 — The eye he learns wholly by himself (D) against H at 1M (ruling 276)
@@ -146,8 +146,7 @@ branches: D beats H → the sitting moves the Eye seat from H's line to D's · H
 serves: M5 (an eye that is wholly his) · philosophy 2, 3.
 **done when:** the one read is in the RESULT block and INBOX.
 state: 12-27 01:10 (JACK) FLYING: two pins the SAME, ≈ 178 kernel-h, ≈ 237 at worst (≤ 280 asked). Home ≈ 12-30 (inferred: the turned and swap kernels go before units 3–10).
-12-27 09:24 (JACK) Unit 1's first segment is home, both cells rc 0 and carried on: in 7.4 h D lived 320k of 1M, H 660k. So D needs a 4th, short segment (cap 5): ≈ 23 h a unit against 17.8 priced, ≈ 230 kernel-h in all if the others run alike (one host seen). Under the 280 asked; nothing to change.
-12-27 21:24 (JACK) Two segments of units 1 and 2 are home, all cells rc 0: H has lived its 1M in both; D 620k and 720k of 1M. Both third segments fly with D alone, RUNNING by Kaggle's status. ≈ 20–23 h a unit. Not opened.
+12-27 23:45 (JACK) Unit 1 of 10 is HOME WHOLE: D and H both rc 0 and 1,000,000 decisions (D 21.4 h in four segments, H 11.6 h in two). Unit 2: H done, D at 720k, its third segment flying. Unit 3 took the free seat at 23:22Z; 4–10 wait in the queue. ≈ 22 h a unit against 17.8 priced, ≈ 220–230 kernel-h in all if the rest run alike; under the 280 asked. Not opened.
 
 ### J72 — Did the machine or the seeds make plain B eat 1.7 × more? (ruling 289)
 part: The science lab (its instrument) · stage: 2 · step: 4, a look, no verdict · prior: `l7_places.md`; OVERSIGHT 12-27 finding 1; PUBLISHED_PRIORS §36
