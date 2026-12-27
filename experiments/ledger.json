@@ -25884,8 +25884,8 @@
     },
     "LF.04b": {
       "amended": [],
-      "attempt": 4,
-      "commit": "d727f30b",
+      "attempt": 5,
+      "commit": "118652a3",
       "compute_s": null,
       "control_metrics": {
         "control_B": 0.0,
@@ -25896,7 +25896,7 @@
         "control_shuffled_std": 0.0
       },
       "dirty_files": null,
-      "duration_s": 0.44,
+      "duration_s": 0.28,
       "gpu_job_id": null,
       "hardware": "aarch64/Linux/torch2.15.0+cpu/cpu",
       "history": [
@@ -25962,10 +25962,59 @@
           "seeds": [],
           "spec_sha": "4c9eb35b4c2baaca",
           "status": "ERROR"
+        },
+        {
+          "amended": [],
+          "attempt": 4,
+          "commit": "d727f30b",
+          "compute_s": null,
+          "control_metrics": {
+            "control_B": 0.0,
+            "control_B_std": 0.0,
+            "control_noise": 0.0,
+            "control_noise_std": 0.0,
+            "control_shuffled": 0.0,
+            "control_shuffled_std": 0.0
+          },
+          "dirty_files": null,
+          "duration_s": 0.44,
+          "gpu_job_id": null,
+          "hardware": "aarch64/Linux/torch2.15.0+cpu/cpu",
+          "impl_sha": "2e17ffcbcae8106a",
+          "message": "pre-registered threshold not met | HASH-SALT DIFFERENTIAL CLEAN (salt 1): 1 deciding metric(s) reproduced exactly in a fresh process (+4.7s)",
+          "metrics": {
+            "gain_over_A_s": 1018.666667,
+            "gain_over_A_s_std": 18.017831,
+            "gain_over_B_s": 952.6,
+            "gain_over_B_s_std": 24.249261,
+            "learner_early_s": 1094.7,
+            "learner_early_s_std": 119.297471,
+            "learner_late_s": 1652.8,
+            "learner_late_s_std": 20.644773,
+            "margin_s": 453.529432,
+            "margin_s_std": 0.0,
+            "nets_right": 1.0,
+            "nets_right_std": 0.0,
+            "over_A": 0.666667,
+            "over_A_std": 0.471405,
+            "over_B": 0.666667,
+            "over_B_std": 0.471405
+          },
+          "peak_rss_inherited": false,
+          "peak_rss_mb": 479.5,
+          "preserved_impl": null,
+          "ran_at": "2026-12-26T11:39:44",
+          "seeds": [
+            0,
+            1,
+            2
+          ],
+          "spec_sha": "4c9eb35b4c2baaca",
+          "status": "FAIL"
         }
       ],
-      "impl_sha": "2e17ffcbcae8106a",
-      "message": "pre-registered threshold not met | HASH-SALT DIFFERENTIAL CLEAN (salt 1): 1 deciding metric(s) reproduced exactly in a fresh process (+4.7s)",
+      "impl_sha": "928bfbf816185d65",
+      "message": "pre-registered threshold not met | HASH-SALT DIFFERENTIAL CLEAN (salt 1): 1 deciding metric(s) reproduced exactly in a fresh process (+5.9s)",
       "metrics": {
         "gain_over_A_s": 1018.666667,
         "gain_over_A_s_std": 18.017831,
@@ -25985,9 +26034,9 @@
         "over_B_std": 0.471405
       },
       "peak_rss_inherited": false,
-      "peak_rss_mb": 479.5,
+      "peak_rss_mb": 475.2,
       "preserved_impl": null,
-      "ran_at": "2026-12-26T11:39:44",
+      "ran_at": "2026-12-27T03:13:42",
       "seeds": [
         0,
         1,
@@ -25995,7 +26044,35 @@
       ],
       "spec_id": "LF.04b",
       "spec_sha": "4c9eb35b4c2baaca",
-      "status": "FAIL"
+      "status": "FAIL",
+      "supersedes_fail": {
+        "commit": "d727f30b",
+        "dirty": false,
+        "impl_changed": true,
+        "impl_sha": "2e17ffcbcae8106a",
+        "metrics": {
+          "gain_over_A_s": 1018.666667,
+          "gain_over_A_s_std": 18.017831,
+          "gain_over_B_s": 952.6,
+          "gain_over_B_s_std": 24.249261,
+          "learner_early_s": 1094.7,
+          "learner_early_s_std": 119.297471,
+          "learner_late_s": 1652.8,
+          "learner_late_s_std": 20.644773,
+          "margin_s": 453.529432,
+          "margin_s_std": 0.0,
+          "nets_right": 1.0,
+          "nets_right_std": 0.0,
+          "over_A": 0.666667,
+          "over_A_std": 0.471405,
+          "over_B": 0.666667,
+          "over_B_std": 0.471405
+        },
+        "ran_at": "2026-12-26T11:39:44",
+        "spec_changed": false,
+        "spec_sha": "4c9eb35b4c2baaca",
+        "status": "FAIL"
+      }
     },
     "LG.00": {
       "amended": [],
@@ -133648,7 +133725,7 @@
     "T0.35": {
       "amended": [],
       "attempt": 22,
-      "commit": "4d2f0ec7",
+      "commit": "118652a3",
       "compute_s": null,
       "control_metrics": {
         "full_instrument_sees_violator": true,
@@ -133658,64 +133735,10 @@
         "transitive_sees_chain": true
       },
       "dirty_files": null,
-      "duration_s": 9.27,
+      "duration_s": 11.01,
       "gpu_job_id": null,
       "hardware": "aarch64/Linux/torch2.8.0+cpu/cpu",
       "history": [
-        {
-          "amended": [],
-          "attempt": 22,
-          "commit": "274d987",
-          "compute_s": null,
-          "control_metrics": {
-            "full_instrument_sees_violator": true,
-            "onehop_violations_on_chain": 0,
-            "optin_examined": 1,
-            "optin_violations": 0,
-            "transitive_sees_chain": true
-          },
-          "dirty_files": null,
-          "duration_s": 6.77,
-          "gpu_job_id": null,
-          "hardware": "aarch64/Linux/torch2.8.0+cpu/cpu",
-          "impl_sha": "f1e4c2364a276006",
-          "message": "HASH-SALT DIFFERENTIAL CLEAN (salt 1): 7 deciding metric(s) reproduced exactly in a fresh process (+4.1s)",
-          "metrics": {
-            "compile_failures": 0,
-            "compile_failures_named": [],
-            "control_onehop_reads_clean": true,
-            "control_optin_reads_clean": true,
-            "detector_fires_on_lazy_undeclared": true,
-            "detector_silent_on_declarer": true,
-            "failed_properties": [],
-            "grandfather_stale": 0,
-            "grandfather_stale_named": {},
-            "grandfathered": 7,
-            "late_future_import_parse_compile_split": true,
-            "mutation_stales_me11a": true,
-            "new_transitive": 0,
-            "new_transitive_named": {},
-            "new_undeclared": 0,
-            "new_undeclared_named": {},
-            "properties_failed": 0,
-            "transitive_fires_where_onehop_blind": true,
-            "transitive_grandfather_stale": 0,
-            "transitive_grandfather_stale_named": {},
-            "transitive_grandfathered": 16,
-            "transitive_silent_on_declarer": true,
-            "transitive_undeclared": 16,
-            "undeclared_importers": 7
-          },
-          "peak_rss_inherited": false,
-          "peak_rss_mb": 221.3,
-          "preserved_impl": null,
-          "ran_at": "2026-09-27T10:30:14",
-          "seeds": [
-            0
-          ],
-          "spec_sha": "e5497a3a40b0bcc2",
-          "status": "PASS"
-        },
         {
           "amended": [],
           "attempt": 22,
@@ -134930,182 +134953,390 @@
           ],
           "spec_sha": "e5497a3a40b0bcc2",
           "status": "FAIL"
+        },
+        {
+          "amended": [],
+          "attempt": 22,
+          "commit": "4d2f0ec7",
+          "compute_s": null,
+          "control_metrics": {
+            "full_instrument_sees_violator": true,
+            "onehop_violations_on_chain": 0,
+            "optin_examined": 1,
+            "optin_violations": 0,
+            "transitive_sees_chain": true
+          },
+          "dirty_files": null,
+          "duration_s": 9.27,
+          "gpu_job_id": null,
+          "hardware": "aarch64/Linux/torch2.8.0+cpu/cpu",
+          "impl_sha": "00e8fb0c9f7613a1",
+          "message": "pre-registered threshold not met",
+          "metrics": {
+            "compile_failures": 0,
+            "compile_failures_named": [],
+            "control_onehop_reads_clean": true,
+            "control_optin_reads_clean": true,
+            "detector_fires_on_lazy_undeclared": true,
+            "detector_silent_on_declarer": true,
+            "failed_properties": [
+              "no_new_undeclared",
+              "no_stale_grandfather",
+              "no_new_transitive"
+            ],
+            "grandfather_stale": 1,
+            "grandfather_stale_named": {
+              "D1.0": [
+                "TrainingPipeline",
+                "UnifiedBrain"
+              ]
+            },
+            "grandfathered": 6,
+            "jobstring_import_fires": true,
+            "jobstring_silent_on_declarer": true,
+            "late_future_import_parse_compile_split": true,
+            "mutation_stales_me11a": true,
+            "nested_relative_fires": true,
+            "nested_relative_silent_on_declarer": true,
+            "new_transitive": 8,
+            "new_transitive_named": {
+              "LC.09": [
+                "experiments/tests/lc_02_throughput_floor.py",
+                "experiments/tests/lc_03_survival_screening.py",
+                "playground.py"
+              ],
+              "LF.03": [
+                "WorkingMemory.py",
+                "experiments/tests/lc_02_throughput_floor.py",
+                "experiments/tests/lf_01_life_to_natural_end.py"
+              ],
+              "LF.04": [
+                "EpisodicMemory.py",
+                "WorkingMemory.py",
+                "experiments/tests/lc_02_throughput_floor.py",
+                "experiments/tests/lf_01_life_to_natural_end.py",
+                "experiments/tests/lf_02_life_saved_and_resumed.py",
+                "experiments/tests/lf_03_learner_lives.py",
+                "playground.py"
+              ],
+              "LF.06": [
+                "EpisodicMemory.py",
+                "WorkingMemory.py",
+                "experiments/tests/lc_02_throughput_floor.py",
+                "experiments/tests/lf_01_life_to_natural_end.py",
+                "experiments/tests/lf_02_life_saved_and_resumed.py",
+                "experiments/tests/lf_03_learner_lives.py",
+                "experiments/tests/lf_04_living_teaches.py",
+                "playground.py"
+              ],
+              "UB.10": [
+                "experiments/tests/t1_08_seed_variance.py",
+                "experiments/tests/t1_14_seed_noise_published.py"
+              ],
+              "W.7": [
+                "experiments/tests/w_1_heat_balance.py",
+                "experiments/tests/w_2_needs_ledger.py"
+              ],
+              "W0.PL": [
+                "EpisodicMemory.py",
+                "WorkingMemory.py",
+                "experiments/tests/lc_02_throughput_floor.py",
+                "experiments/tests/lf_01_life_to_natural_end.py",
+                "experiments/tests/lf_02_life_saved_and_resumed.py",
+                "experiments/tests/lf_03_learner_lives.py",
+                "experiments/tests/lf_04_living_teaches.py"
+              ],
+              "WM.02": [
+                "experiments/tests/wm_01_working_memory_earns_slots.py"
+              ]
+            },
+            "new_undeclared": 12,
+            "new_undeclared_named": {
+              "BD.01": [
+                "experiments/body_probe.py"
+              ],
+              "CR.01": [
+                "experiments/gpu.py",
+                "experiments/protocol.py",
+                "experiments/registry.py"
+              ],
+              "D1.0": [
+                "TrainingPipeline",
+                "UnifiedBrain",
+                "experiments/dispatch_guard.py",
+                "experiments/protocol.py"
+              ],
+              "LC.09": [
+                "experiments/cores.py",
+                "experiments/cores_dyn.py",
+                "experiments/gpu.py",
+                "experiments/protocol.py",
+                "experiments/survival.py",
+                "experiments/survival_rec.py",
+                "experiments/tests/lc_02_throughput_floor.py",
+                "experiments/tests/lc_03_survival_screening.py",
+                "experiments/w0.py"
+              ],
+              "LF.03": [
+                "experiments/tests/lc_02_throughput_floor.py"
+              ],
+              "LF.04": [
+                "experiments/cores.py",
+                "experiments/gpu.py",
+                "experiments/protocol.py",
+                "experiments/registry.py",
+                "experiments/tests/lf_03_learner_lives.py",
+                "experiments/w0.py"
+              ],
+              "LF.06": [
+                "experiments/cores.py",
+                "experiments/cpu_budget.py",
+                "experiments/gpu.py",
+                "experiments/protocol.py",
+                "experiments/registry.py",
+                "experiments/tests/lf_03_learner_lives.py"
+              ],
+              "T2.01": [
+                "experiments/protocol.py",
+                "experiments/registry.py"
+              ],
+              "UB.10": [
+                "experiments/tests/t1_14_seed_noise_published.py"
+              ],
+              "W0.PL": [
+                "experiments/body_probe.py",
+                "experiments/tests/lf_03_learner_lives.py",
+                "experiments/tests/lf_04_living_teaches.py"
+              ],
+              "W1.00": [
+                "experiments/gpu.py",
+                "experiments/protocol.py"
+              ],
+              "W1.04": [
+                "experiments/gpu.py",
+                "experiments/protocol.py"
+              ]
+            },
+            "properties_failed": 3,
+            "toplevel_relative_exempt": true,
+            "transitive_fires_where_onehop_blind": true,
+            "transitive_grandfather_stale": 0,
+            "transitive_grandfather_stale_named": {},
+            "transitive_grandfathered": 15,
+            "transitive_silent_on_declarer": true,
+            "transitive_undeclared": 23,
+            "undeclared_importers": 17,
+            "verdict_read_fires": true,
+            "verdict_read_silent_on_declarer": true
+          },
+          "peak_rss_inherited": false,
+          "peak_rss_mb": 269.6,
+          "preserved_impl": null,
+          "ran_at": "2026-12-10T00:43:19",
+          "seeds": [
+            0
+          ],
+          "spec_sha": "e5497a3a40b0bcc2",
+          "status": "FAIL",
+          "supersedes_fail": {
+            "commit": "a4517a0",
+            "dirty": false,
+            "impl_changed": true,
+            "impl_sha": "53665a556dca94ee",
+            "metrics": {
+              "compile_failures": 0,
+              "compile_failures_named": [],
+              "control_onehop_reads_clean": true,
+              "control_optin_reads_clean": true,
+              "detector_fires_on_lazy_undeclared": true,
+              "detector_silent_on_declarer": true,
+              "failed_properties": [
+                "no_new_undeclared",
+                "no_stale_grandfather",
+                "no_new_transitive"
+              ],
+              "grandfather_stale": 1,
+              "grandfather_stale_named": {
+                "D1.0": [
+                  "TrainingPipeline",
+                  "UnifiedBrain"
+                ]
+              },
+              "grandfathered": 6,
+              "jobstring_import_fires": true,
+              "jobstring_silent_on_declarer": true,
+              "late_future_import_parse_compile_split": true,
+              "mutation_stales_me11a": true,
+              "nested_relative_fires": true,
+              "nested_relative_silent_on_declarer": true,
+              "new_transitive": 8,
+              "new_transitive_named": {
+                "LC.09": [
+                  "experiments/tests/lc_02_throughput_floor.py",
+                  "experiments/tests/lc_03_survival_screening.py",
+                  "playground.py"
+                ],
+                "LF.03": [
+                  "WorkingMemory.py",
+                  "experiments/tests/lf_01_life_to_natural_end.py"
+                ],
+                "LF.04": [
+                  "EpisodicMemory.py",
+                  "WorkingMemory.py",
+                  "experiments/tests/lf_01_life_to_natural_end.py",
+                  "experiments/tests/lf_02_life_saved_and_resumed.py",
+                  "experiments/tests/lf_03_learner_lives.py"
+                ],
+                "LF.06": [
+                  "EpisodicMemory.py",
+                  "WorkingMemory.py",
+                  "experiments/tests/lf_01_life_to_natural_end.py",
+                  "experiments/tests/lf_02_life_saved_and_resumed.py",
+                  "experiments/tests/lf_03_learner_lives.py",
+                  "experiments/tests/lf_04_living_teaches.py"
+                ],
+                "UB.10": [
+                  "experiments/tests/t1_08_seed_variance.py",
+                  "experiments/tests/t1_14_seed_noise_published.py"
+                ],
+                "W.7": [
+                  "experiments/tests/w_1_heat_balance.py",
+                  "experiments/tests/w_2_needs_ledger.py"
+                ],
+                "W0.PL": [
+                  "EpisodicMemory.py",
+                  "WorkingMemory.py",
+                  "experiments/tests/lf_01_life_to_natural_end.py",
+                  "experiments/tests/lf_02_life_saved_and_resumed.py",
+                  "experiments/tests/lf_03_learner_lives.py",
+                  "experiments/tests/lf_04_living_teaches.py"
+                ],
+                "WM.02": [
+                  "experiments/tests/wm_01_working_memory_earns_slots.py"
+                ]
+              },
+              "new_undeclared": 8,
+              "new_undeclared_named": {
+                "BD.01": [
+                  "experiments/body_probe.py"
+                ],
+                "CR.01": [
+                  "experiments/gpu.py",
+                  "experiments/protocol.py",
+                  "experiments/registry.py"
+                ],
+                "D1.0": [
+                  "TrainingPipeline",
+                  "UnifiedBrain",
+                  "experiments/dispatch_guard.py",
+                  "experiments/protocol.py"
+                ],
+                "LC.09": [
+                  "experiments/cores.py",
+                  "experiments/cores_dyn.py",
+                  "experiments/gpu.py",
+                  "experiments/protocol.py",
+                  "experiments/survival.py",
+                  "experiments/survival_rec.py",
+                  "experiments/tests/lc_02_throughput_floor.py",
+                  "experiments/tests/lc_03_survival_screening.py",
+                  "experiments/w0.py"
+                ],
+                "LF.04": [
+                  "experiments/cores.py",
+                  "experiments/gpu.py",
+                  "experiments/protocol.py",
+                  "experiments/registry.py",
+                  "experiments/tests/lf_03_learner_lives.py",
+                  "experiments/w0.py"
+                ],
+                "LF.06": [
+                  "experiments/cores.py",
+                  "experiments/cpu_budget.py",
+                  "experiments/gpu.py",
+                  "experiments/protocol.py",
+                  "experiments/registry.py",
+                  "experiments/tests/lf_03_learner_lives.py"
+                ],
+                "UB.10": [
+                  "experiments/tests/t1_14_seed_noise_published.py"
+                ],
+                "W0.PL": [
+                  "experiments/body_probe.py",
+                  "experiments/tests/lf_03_learner_lives.py",
+                  "experiments/tests/lf_04_living_teaches.py"
+                ]
+              },
+              "properties_failed": 3,
+              "toplevel_relative_exempt": true,
+              "transitive_fires_where_onehop_blind": true,
+              "transitive_grandfather_stale": 0,
+              "transitive_grandfather_stale_named": {},
+              "transitive_grandfathered": 15,
+              "transitive_silent_on_declarer": true,
+              "transitive_undeclared": 23,
+              "undeclared_importers": 13,
+              "verdict_read_fires": true,
+              "verdict_read_silent_on_declarer": true
+            },
+            "ran_at": "2026-11-15T02:49:35",
+            "spec_changed": false,
+            "spec_sha": "e5497a3a40b0bcc2",
+            "status": "FAIL"
+          }
         }
       ],
-      "impl_sha": "00e8fb0c9f7613a1",
-      "message": "pre-registered threshold not met",
+      "impl_sha": "ce7384d936b88a35",
+      "message": "HASH-SALT DIFFERENTIAL CLEAN (salt 1): 7 deciding metric(s) reproduced exactly in a fresh process (+7.2s)",
       "metrics": {
         "compile_failures": 0,
         "compile_failures_named": [],
         "control_onehop_reads_clean": true,
         "control_optin_reads_clean": true,
+        "dangling_declared_named": {},
         "detector_fires_on_lazy_undeclared": true,
         "detector_silent_on_declarer": true,
-        "failed_properties": [
-          "no_new_undeclared",
-          "no_stale_grandfather",
-          "no_new_transitive"
-        ],
-        "grandfather_stale": 1,
-        "grandfather_stale_named": {
-          "D1.0": [
-            "TrainingPipeline",
-            "UnifiedBrain"
-          ]
-        },
-        "grandfathered": 6,
+        "failed_properties": [],
+        "grandfather_stale": 0,
+        "grandfather_stale_named": {},
+        "grandfathered": 5,
         "jobstring_import_fires": true,
         "jobstring_silent_on_declarer": true,
         "late_future_import_parse_compile_split": true,
         "mutation_stales_me11a": true,
         "nested_relative_fires": true,
         "nested_relative_silent_on_declarer": true,
-        "new_transitive": 8,
-        "new_transitive_named": {
-          "LC.09": [
-            "experiments/tests/lc_02_throughput_floor.py",
-            "experiments/tests/lc_03_survival_screening.py",
-            "playground.py"
-          ],
-          "LF.03": [
-            "WorkingMemory.py",
-            "experiments/tests/lc_02_throughput_floor.py",
-            "experiments/tests/lf_01_life_to_natural_end.py"
-          ],
-          "LF.04": [
-            "EpisodicMemory.py",
-            "WorkingMemory.py",
-            "experiments/tests/lc_02_throughput_floor.py",
-            "experiments/tests/lf_01_life_to_natural_end.py",
-            "experiments/tests/lf_02_life_saved_and_resumed.py",
-            "experiments/tests/lf_03_learner_lives.py",
-            "playground.py"
-          ],
-          "LF.06": [
-            "EpisodicMemory.py",
-            "WorkingMemory.py",
-            "experiments/tests/lc_02_throughput_floor.py",
-            "experiments/tests/lf_01_life_to_natural_end.py",
-            "experiments/tests/lf_02_life_saved_and_resumed.py",
-            "experiments/tests/lf_03_learner_lives.py",
-            "experiments/tests/lf_04_living_teaches.py",
-            "playground.py"
-          ],
-          "UB.10": [
-            "experiments/tests/t1_08_seed_variance.py",
-            "experiments/tests/t1_14_seed_noise_published.py"
-          ],
-          "W.7": [
-            "experiments/tests/w_1_heat_balance.py",
-            "experiments/tests/w_2_needs_ledger.py"
-          ],
-          "W0.PL": [
-            "EpisodicMemory.py",
-            "WorkingMemory.py",
-            "experiments/tests/lc_02_throughput_floor.py",
-            "experiments/tests/lf_01_life_to_natural_end.py",
-            "experiments/tests/lf_02_life_saved_and_resumed.py",
-            "experiments/tests/lf_03_learner_lives.py",
-            "experiments/tests/lf_04_living_teaches.py"
-          ],
-          "WM.02": [
-            "experiments/tests/wm_01_working_memory_earns_slots.py"
-          ]
-        },
-        "new_undeclared": 12,
-        "new_undeclared_named": {
-          "BD.01": [
-            "experiments/body_probe.py"
-          ],
-          "CR.01": [
-            "experiments/gpu.py",
-            "experiments/protocol.py",
-            "experiments/registry.py"
-          ],
-          "D1.0": [
-            "TrainingPipeline",
-            "UnifiedBrain",
-            "experiments/dispatch_guard.py",
-            "experiments/protocol.py"
-          ],
-          "LC.09": [
-            "experiments/cores.py",
-            "experiments/cores_dyn.py",
-            "experiments/gpu.py",
-            "experiments/protocol.py",
-            "experiments/survival.py",
-            "experiments/survival_rec.py",
-            "experiments/tests/lc_02_throughput_floor.py",
-            "experiments/tests/lc_03_survival_screening.py",
-            "experiments/w0.py"
-          ],
-          "LF.03": [
-            "experiments/tests/lc_02_throughput_floor.py"
-          ],
-          "LF.04": [
-            "experiments/cores.py",
-            "experiments/gpu.py",
-            "experiments/protocol.py",
-            "experiments/registry.py",
-            "experiments/tests/lf_03_learner_lives.py",
-            "experiments/w0.py"
-          ],
-          "LF.06": [
-            "experiments/cores.py",
-            "experiments/cpu_budget.py",
-            "experiments/gpu.py",
-            "experiments/protocol.py",
-            "experiments/registry.py",
-            "experiments/tests/lf_03_learner_lives.py"
-          ],
-          "T2.01": [
-            "experiments/protocol.py",
-            "experiments/registry.py"
-          ],
-          "UB.10": [
-            "experiments/tests/t1_14_seed_noise_published.py"
-          ],
-          "W0.PL": [
-            "experiments/body_probe.py",
-            "experiments/tests/lf_03_learner_lives.py",
-            "experiments/tests/lf_04_living_teaches.py"
-          ],
-          "W1.00": [
-            "experiments/gpu.py",
-            "experiments/protocol.py"
-          ],
-          "W1.04": [
-            "experiments/gpu.py",
-            "experiments/protocol.py"
-          ]
-        },
-        "properties_failed": 3,
+        "new_transitive": 0,
+        "new_transitive_named": {},
+        "new_undeclared": 0,
+        "new_undeclared_named": {},
+        "properties_failed": 0,
         "toplevel_relative_exempt": true,
         "transitive_fires_where_onehop_blind": true,
         "transitive_grandfather_stale": 0,
         "transitive_grandfather_stale_named": {},
-        "transitive_grandfathered": 15,
+        "transitive_grandfathered": 14,
         "transitive_silent_on_declarer": true,
-        "transitive_undeclared": 23,
-        "undeclared_importers": 17,
+        "transitive_undeclared": 14,
+        "undeclared_importers": 5,
         "verdict_read_fires": true,
         "verdict_read_silent_on_declarer": true
       },
       "peak_rss_inherited": false,
-      "peak_rss_mb": 269.6,
+      "peak_rss_mb": 243.6,
       "preserved_impl": null,
-      "ran_at": "2026-12-10T00:43:19",
+      "ran_at": "2026-12-27T03:13:08",
       "seeds": [
         0
       ],
       "spec_id": "T0.35",
       "spec_sha": "e5497a3a40b0bcc2",
-      "status": "FAIL",
+      "status": "PASS",
       "supersedes_fail": {
-        "commit": "a4517a0",
+        "commit": "4d2f0ec7",
         "dirty": false,
         "impl_changed": true,
-        "impl_sha": "53665a556dca94ee",
+        "impl_sha": "00e8fb0c9f7613a1",
         "metrics": {
           "compile_failures": 0,
           "compile_failures_named": [],
@@ -135141,22 +135372,27 @@
             ],
             "LF.03": [
               "WorkingMemory.py",
+              "experiments/tests/lc_02_throughput_floor.py",
               "experiments/tests/lf_01_life_to_natural_end.py"
             ],
             "LF.04": [
               "EpisodicMemory.py",
               "WorkingMemory.py",
+              "experiments/tests/lc_02_throughput_floor.py",
               "experiments/tests/lf_01_life_to_natural_end.py",
               "experiments/tests/lf_02_life_saved_and_resumed.py",
-              "experiments/tests/lf_03_learner_lives.py"
+              "experiments/tests/lf_03_learner_lives.py",
+              "playground.py"
             ],
             "LF.06": [
               "EpisodicMemory.py",
               "WorkingMemory.py",
+              "experiments/tests/lc_02_throughput_floor.py",
               "experiments/tests/lf_01_life_to_natural_end.py",
               "experiments/tests/lf_02_life_saved_and_resumed.py",
               "experiments/tests/lf_03_learner_lives.py",
-              "experiments/tests/lf_04_living_teaches.py"
+              "experiments/tests/lf_04_living_teaches.py",
+              "playground.py"
             ],
             "UB.10": [
               "experiments/tests/t1_08_seed_variance.py",
@@ -135169,6 +135405,7 @@
             "W0.PL": [
               "EpisodicMemory.py",
               "WorkingMemory.py",
+              "experiments/tests/lc_02_throughput_floor.py",
               "experiments/tests/lf_01_life_to_natural_end.py",
               "experiments/tests/lf_02_life_saved_and_resumed.py",
               "experiments/tests/lf_03_learner_lives.py",
@@ -135178,7 +135415,7 @@
               "experiments/tests/wm_01_working_memory_earns_slots.py"
             ]
           },
-          "new_undeclared": 8,
+          "new_undeclared": 12,
           "new_undeclared_named": {
             "BD.01": [
               "experiments/body_probe.py"
@@ -135205,6 +135442,9 @@
               "experiments/tests/lc_03_survival_screening.py",
               "experiments/w0.py"
             ],
+            "LF.03": [
+              "experiments/tests/lc_02_throughput_floor.py"
+            ],
             "LF.04": [
               "experiments/cores.py",
               "experiments/gpu.py",
@@ -135221,6 +135461,10 @@
               "experiments/registry.py",
               "experiments/tests/lf_03_learner_lives.py"
             ],
+            "T2.01": [
+              "experiments/protocol.py",
+              "experiments/registry.py"
+            ],
             "UB.10": [
               "experiments/tests/t1_14_seed_noise_published.py"
             ],
@@ -135228,6 +135472,14 @@
               "experiments/body_probe.py",
               "experiments/tests/lf_03_learner_lives.py",
               "experiments/tests/lf_04_living_teaches.py"
+            ],
+            "W1.00": [
+              "experiments/gpu.py",
+              "experiments/protocol.py"
+            ],
+            "W1.04": [
+              "experiments/gpu.py",
+              "experiments/protocol.py"
             ]
           },
           "properties_failed": 3,
@@ -135238,11 +135490,11 @@
           "transitive_grandfathered": 15,
           "transitive_silent_on_declarer": true,
           "transitive_undeclared": 23,
-          "undeclared_importers": 13,
+          "undeclared_importers": 17,
           "verdict_read_fires": true,
           "verdict_read_silent_on_declarer": true
         },
-        "ran_at": "2026-11-15T02:49:35",
+        "ran_at": "2026-12-10T00:43:19",
         "spec_changed": false,
         "spec_sha": "e5497a3a40b0bcc2",
         "status": "FAIL"
@@ -140453,7 +140705,7 @@
     "T2.01": {
       "amended": [],
       "attempt": null,
-      "commit": "6514a6fc",
+      "commit": "118652a3",
       "compute_s": null,
       "control_metrics": {
         "twin_clears": 0.0,
@@ -140466,7 +140718,7 @@
         "untrained_sigma_advantage_std": 0.0
       },
       "dirty_files": null,
-      "duration_s": 1.24,
+      "duration_s": 1.2,
       "gpu_job_id": null,
       "hardware": "aarch64/Linux/torch2.8.0+cpu/cpu",
       "history": [
@@ -141004,9 +141256,71 @@
             "spec_sha": null,
             "status": "FAIL"
           }
+        },
+        {
+          "amended": [],
+          "attempt": null,
+          "commit": "6514a6fc",
+          "compute_s": null,
+          "control_metrics": {
+            "twin_clears": 0.0,
+            "twin_clears_std": 0.0,
+            "twin_score": 3.41,
+            "twin_score_std": 0.0,
+            "twin_scored": 1.0,
+            "twin_scored_std": 0.0,
+            "untrained_sigma_advantage": 0.021,
+            "untrained_sigma_advantage_std": 0.0
+          },
+          "dirty_files": null,
+          "duration_s": 1.24,
+          "gpu_job_id": null,
+          "hardware": "aarch64/Linux/torch2.8.0+cpu/cpu",
+          "impl_sha": "309268f4b4f14617",
+          "message": "",
+          "metrics": {
+            "K": 4.0,
+            "K_std": 0.0,
+            "all_seeds_beat_random": 1.0,
+            "all_seeds_beat_random_std": 0.0,
+            "outcome_by_reader": "PASS",
+            "prereg": "t201_mjx.md",
+            "random_mean": 3.37,
+            "random_mean_std": 4.44089e-16,
+            "random_n": 384.0,
+            "random_n_std": 0.0,
+            "random_std": 1.804,
+            "random_std_std": 0.0,
+            "sigma_advantage": 60.419,
+            "sigma_advantage_std": 7.10543e-15,
+            "sigma_used": 12.448,
+            "sigma_used_std": 0.0,
+            "trained_mean": 755.5,
+            "trained_mean_std": 0.0,
+            "trained_means": [
+              746.4,
+              769.7,
+              750.3
+            ],
+            "trained_std": 12.45,
+            "trained_std_std": 1.77636e-15,
+            "true_steps": 127795200.0,
+            "true_steps_std": 0.0
+          },
+          "peak_rss_inherited": false,
+          "peak_rss_mb": 242.7,
+          "preserved_impl": null,
+          "ran_at": "2026-12-07T00:26:38",
+          "seeds": [
+            0,
+            1,
+            2
+          ],
+          "spec_sha": "e5ea0dca3400026b",
+          "status": "PASS"
         }
       ],
-      "impl_sha": "309268f4b4f14617",
+      "impl_sha": "fe473eaa858b1c33",
       "message": "",
       "metrics": {
         "K": 4.0,
@@ -141038,9 +141352,9 @@
         "true_steps_std": 0.0
       },
       "peak_rss_inherited": false,
-      "peak_rss_mb": 242.7,
+      "peak_rss_mb": 232.1,
       "preserved_impl": null,
-      "ran_at": "2026-12-07T00:26:38",
+      "ran_at": "2026-12-27T03:11:19",
       "seeds": [
         0,
         1,
@@ -164964,7 +165278,7 @@
     "W0.PL": {
       "amended": [],
       "attempt": 22,
-      "commit": "021bdb6b",
+      "commit": "118652a3",
       "compute_s": null,
       "control_metrics": {
         "legacy_gate_fires": 0.0,
@@ -164980,59 +165294,10 @@
         "valid_min_std": 0.0
       },
       "dirty_files": null,
-      "duration_s": 90.06,
+      "duration_s": 93.89,
       "gpu_job_id": null,
       "hardware": "aarch64/Linux/torch2.8.0+cpu/cpu",
       "history": [
-        {
-          "amended": [],
-          "attempt": 22,
-          "commit": "b0ee9509",
-          "compute_s": null,
-          "control_metrics": {
-            "legacy_gate_fires": 0.0,
-            "legacy_min_ratio": 0.151216,
-            "legacy_min_ratio_min": 0.1496738195224172,
-            "legacy_min_ratio_std": 0.00185328,
-            "n_seeds": 3,
-            "rows": "pole:E +1.26/+4.71; pole:W +1.25/+4.71; pole:N +1.17/+4.07; pole:S +1.18/+4.24; plinth:E +0.82/+5.12; plinth:W +0.82/+5.45; plinth:N +0.78/+3.88; plinth:S +0.79/+3.96",
-            "seed_used": 101.0,
-            "seed_used_std": 0.816497,
-            "valid_min": 4.0,
-            "valid_min_min": 4,
-            "valid_min_std": 0.0
-          },
-          "dirty_files": null,
-          "duration_s": 103.32,
-          "gpu_job_id": null,
-          "hardware": "aarch64/Linux/torch2.8.0+cpu/cpu",
-          "impl_sha": "48f8705048768ccb",
-          "message": "",
-          "metrics": {
-            "gate_fires": 1.0,
-            "min_ratio": 0.966483,
-            "min_ratio_min": 0.943482628747317,
-            "min_ratio_std": 0.0216994,
-            "n_seeds": 3,
-            "rows": "pole:E +4.69/+4.71; pole:W +4.69/+4.71; pole:N +4.07/+4.07; pole:S +4.44/+4.24; plinth:E +5.15/+5.12; plinth:W +5.45/+5.45; plinth:N +3.95/+3.88; plinth:S +3.96/+3.96",
-            "seed_used": 101.0,
-            "seed_used_std": 0.816497,
-            "valid_min": 4.0,
-            "valid_min_min": 4,
-            "valid_min_std": 0.0
-          },
-          "peak_rss_inherited": false,
-          "peak_rss_mb": 310.4,
-          "preserved_impl": null,
-          "ran_at": "2026-12-05T08:47:35",
-          "seeds": [
-            0,
-            1,
-            2
-          ],
-          "spec_sha": "1e38967ec56a090c",
-          "status": "PASS"
-        },
         {
           "amended": [],
           "attempt": 22,
@@ -165963,9 +166228,58 @@
           ],
           "spec_sha": "1e38967ec56a090c",
           "status": "PASS"
+        },
+        {
+          "amended": [],
+          "attempt": 22,
+          "commit": "021bdb6b",
+          "compute_s": null,
+          "control_metrics": {
+            "legacy_gate_fires": 0.0,
+            "legacy_min_ratio": 0.151216,
+            "legacy_min_ratio_min": 0.1496738195224172,
+            "legacy_min_ratio_std": 0.00185328,
+            "n_seeds": 3,
+            "rows": "pole:E +1.26/+4.71; pole:W +1.25/+4.71; pole:N +1.17/+4.07; pole:S +1.18/+4.24; plinth:E +0.82/+5.12; plinth:W +0.82/+5.45; plinth:N +0.78/+3.88; plinth:S +0.79/+3.96",
+            "seed_used": 101.0,
+            "seed_used_std": 0.816497,
+            "valid_min": 4.0,
+            "valid_min_min": 4,
+            "valid_min_std": 0.0
+          },
+          "dirty_files": null,
+          "duration_s": 90.06,
+          "gpu_job_id": null,
+          "hardware": "aarch64/Linux/torch2.8.0+cpu/cpu",
+          "impl_sha": "48f8705048768ccb",
+          "message": "",
+          "metrics": {
+            "gate_fires": 1.0,
+            "min_ratio": 0.966483,
+            "min_ratio_min": 0.943482628747317,
+            "min_ratio_std": 0.0216994,
+            "n_seeds": 3,
+            "rows": "pole:E +4.69/+4.71; pole:W +4.69/+4.71; pole:N +4.07/+4.07; pole:S +4.44/+4.24; plinth:E +5.15/+5.12; plinth:W +5.45/+5.45; plinth:N +3.95/+3.88; plinth:S +3.96/+3.96",
+            "seed_used": 101.0,
+            "seed_used_std": 0.816497,
+            "valid_min": 4.0,
+            "valid_min_min": 4,
+            "valid_min_std": 0.0
+          },
+          "peak_rss_inherited": false,
+          "peak_rss_mb": 340.6,
+          "preserved_impl": null,
+          "ran_at": "2026-12-22T02:45:20",
+          "seeds": [
+            0,
+            1,
+            2
+          ],
+          "spec_sha": "1e38967ec56a090c",
+          "status": "PASS"
         }
       ],
-      "impl_sha": "48f8705048768ccb",
+      "impl_sha": "8a99935fcf97bdd4",
       "message": "",
       "metrics": {
         "gate_fires": 1.0,
@@ -165981,9 +166295,9 @@
         "valid_min_std": 0.0
       },
       "peak_rss_inherited": false,
-      "peak_rss_mb": 340.6,
+      "peak_rss_mb": 301.9,
       "preserved_impl": null,
-      "ran_at": "2026-12-22T02:45:20",
+      "ran_at": "2026-12-27T03:12:55",
       "seeds": [
         0,
         1,
