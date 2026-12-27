@@ -7205,3 +7205,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - 5 of 5 seats RUNNING by Kaggle's own status: J61 units 1 (second segment) and 2, turned r5-1 and r5-2, swap 1463. J72 and P6's rerun 8-14 wait in the queue; J71 waits for the sitting.
 - Found while listing processes: the web terminal's password is readable in `ps` (INBOX, value not written; it did land in this session's own transcript).
 - Usage 41 %. `/` 2.9 GB, `/data` 24 GB free. Served: 4 (the runs are whole before they are read).
+
+## 2026-12-27 13:26Z · JACK · J64, J61: two runs came home whole; nothing due to read, freeze, launch or build (usage rule (b))
+- Swap 1463: 8 of 8 cells rc 0, 50,016 decisions each, 8 brains kept, 1.83 h; three of ten are home. Results not opened.
+- J61 unit 2, first segment: both cells rc 0, D 340k and H 660k decisions in 7.3 h (unit 1: 320k, 660k). The 23 h a unit holds.
+- 5 of 5 seats RUNNING by Kaggle's own status: J61 units 1 and 2 (second segments), turned r5-1 and r5-2, swap 1464.
+- The OUTSIDER says eaten food looks like food and may be why he starves in sight of it. I asked in INBOX to prepare that test as a draft for tomorrow's sitting; my default is yes, nothing flown.
+- Usage 41 %. `/` 3.1 GB, `/data` 23 GB free. Served: 4 (the runs are whole before they are read); the question serves 1 and 3.
