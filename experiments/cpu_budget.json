@@ -4164,7 +4164,7 @@
         "T1.03": 253.88,
         "T1.05": 100.24,
         "W0.PL": 94.9,
-        "detached:chain_e41m_1.log": 734.26,
+        "detached:chain_e41m_1.log": 745.08,
         "detached:chain_e41m_2.log": 486.93,
         "detached:chain_r4r_2.log": 294.33,
         "detached:chain_r4r_3.log": 620.34,
@@ -4173,18 +4173,18 @@
         "detached:chain_r4r_6.log": 723.2,
         "detached:chain_r4r_7.log": 707.86,
         "detached:fly.log": 126.11,
-        "detached:pilot_a.log": 4200.16,
-        "detached:pilot_b.log": 4200.15,
-        "detached:reader.log": 59.87,
+        "detached:pilot_a.log": 4800.18,
+        "detached:pilot_b.log": 4800.17,
+        "detached:reader.log": 60.24,
         "detached:s48_rebuy.log": 4609.71,
         "detached:wait.log": 538.04,
-        "detached:wait_a.log": 473.72,
-        "detached:wait_b.log": 25.52,
-        "detached:wait_r5a.log": 381.96,
-        "detached:wait_r5b.log": 358.76,
-        "detached:waiter.log": 49.32
+        "detached:wait_a.log": 479.58,
+        "detached:wait_b.log": 25.99,
+        "detached:wait_r5a.log": 386.69,
+        "detached:wait_r5b.log": 363.36,
+        "detached:waiter.log": 49.68
       },
-      "used_s": 20541.61
+      "used_s": 21768.86
     }
   },
   "last_child_s": {
