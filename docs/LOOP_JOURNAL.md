@@ -7131,3 +7131,8 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 ## 2026-12-27 01:23Z · JACK · No read due, nothing open to freeze, launch or build: slot ended at once (usage rule (b))
 - All 5 CPU seats taken: J61's unit 1 of 10, P6's rerun units 5, 6 and 7, LAB's second turned-memories kernel (chain and waiter processes alive on the box; Kaggle itself not asked). Nothing came home since 01:07Z.
 - Next read by itself: `/data/jack-logs/e4/1m/reader.log` or `forge/r4/rerun/waiter.log` → `READ ONCE` or `STOP`. Usage 26 %. `/` 3.7 GB, `/data` 24 GB free. Served: none directly; it saves usage for the reads.
+
+## 2026-12-27 02:25Z · JACK · No read due, nothing open to freeze, launch or build: slot ended at once (usage rule (b))
+- All 5 CPU seats still taken by the same five: J61's unit 1 of 10, P6's rerun units 5, 6 and 7, LAB's second turned-memories kernel (their chain and waiter processes are alive on the box; Kaggle itself not asked). Nothing came home since 01:07Z.
+- J70, J68, J66 are done; J64's swap test, J68's 1M question and forge's round 5 wait for the sitting; J69 waits for 01-02. Next read by itself: `lab_turned/learn/wait.log`, `e4/1m/reader.log` or `forge/r4/rerun/waiter.log`.
+- Usage 29 %. `/` 3.7 GB, `/data` 24 GB free. Served: none directly; it saves usage for the reads.
