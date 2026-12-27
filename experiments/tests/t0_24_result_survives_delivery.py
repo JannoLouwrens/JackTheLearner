@@ -307,6 +307,15 @@ def _experiment(seed: int) -> dict:
     verdict, _ = reattach_code_check(slug7, sha_edited, [attempt7])
     if verdict != "mismatch":
         failed.append("P7:planted mismatch not seen via the slug epoch join")
+    # The usual case (891 of 956 kernels): the cut epoch lies BEFORE its receipt,
+    # with other jobs' receipts close by on the same backend and on another.
+    near7 = [dict(attempt7, attempt_id="at-5", ts=1785999700.0, kernel_sha256=sha_edited),
+             dict(attempt7, ts=1786000000.67),
+             dict(attempt7, attempt_id="at-6", ts=1786000000.9,
+                  backend="kaggle-cpu", kernel_sha256=sha_edited)]
+    verdict, p7near = reattach_code_check(slug7, sha_edited, near7)
+    if verdict != "mismatch" or p7near.get("attempt_id") != "at-7":
+        failed.append("P7:cut slug epoch not joined to its own receipt")
     # Known-negative: identical code must pass, or every honest reattach dies.
     verdict, _ = reattach_code_check(slug7, sha_ran, [attempt7, result7])
     if verdict != "match":

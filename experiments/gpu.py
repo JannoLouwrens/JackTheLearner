@@ -1133,17 +1133,17 @@ def reattach_code_check(slug: str, local_sha: Optional[str],
            and str(r.get("job_id", "")).endswith("/" + slug)}
     matched = [a for a in attempts if a.get("attempt_id") in ids]
     # Join 2: the watcher died before writing a result line — the exact case
-    # JACK_REUSE_KERNEL exists for. The slug embeds int(t0), taken within
-    # seconds of the attempt receipt's ts.
+    # JACK_REUSE_KERNEL exists for. The slug embeds int(t0), t0 taken just after
+    # the receipt's ts, so the cut epoch usually lies up to 1 s BEFORE it. Same
+    # backend, nearest attempt: "any in the 600 s before" found no receipt for
+    # 564 of 889 past kernels and another job's for 310 (2026-12-27).
     if not matched:
-        try:
-            epoch = float(slug.rsplit("-", 1)[-1])
-        except ValueError:
-            epoch = None
-        if epoch is not None:
-            matched = [a for a in attempts
-                       if isinstance(a.get("ts"), (int, float))
-                       and 0 <= epoch - a["ts"] <= 600]
+        kind, _, tail = slug.rpartition("-")
+        backend = {"jack-cpu": "kaggle-cpu", "jack-tpu": "kaggle-tpu"}.get(kind, "kaggle")
+        near = [a for a in attempts if tail.isdigit() and a["backend"] == backend
+                and isinstance(a.get("ts"), (int, float))
+                and -1 < int(tail) - a["ts"] <= 600]
+        matched = [max(near, key=lambda a: a["ts"])] if near else []
     stamped = [a for a in matched if a.get("kernel_sha256")]
     if not stamped:
         return "unverifiable", {
