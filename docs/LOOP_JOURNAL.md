@@ -7180,3 +7180,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - `e1_known_again.md` (DRAFT): 120 new births, stopped before he goes dry; the pick must keep over half of his lead over shuffled scores. Sound critic passes .83-1.00, half-good .04, twin 0. ~20 box-min.
 - Rules and tests built (4 of 4 ok). No judged birth or dry life was lived; two old development births (20001-2) were lived again for speed (100 decisions a second).
 - No read is home; the turned units and swap's first kernel went out 07:00-07:22Z. Usage 36 %. `/` 3.0 GB, `/data` 21 GB free. Served: 1, 3, 4.
+
+## 2026-12-27 09:09Z · SYSTEM · S50 done: the 5 GB is named, `/data` 20.1 → 23.9 GB free
+- Files new or moved on `/data` 00:30–06:30Z, by inode time: 8.5 GB (hard-linked `node_modules` counted more than once). Ours 1.9 (`sec17r_1227`); starwright's `recorder-*` copies, `node_modules` and iOS scratch most of the rest; tradelab ≈ 0.5. The four `tmp*` at `/data`'s root are 48 KB of `T2.01` job folders; the reaper has them. Other projects' files not touched.
+- Deleted, none open (`lsof`): 339 arXiv downloads, 3.35 GB (`sec17r_1227` 1.8, `sec37_place` .9, `sec36_venue` .6). Each folder keeps its notes, scripts, code copies and papers with no arXiv id, and a `DELETED_DOWNLOADS.txt` with every id and size.
+- Ten ended worktrees removed unforced, .56 GB (`lf4` 1–5, `r4w` 1–4, `e4r`): clean, no process in them, every kernel's receipt in main. Their queue rows are spent.
+- Kept: 3 GPU job folders, .5 GB, whose big outputs have no copy elsewhere (raw results).
+- `root_growth.sh` compares with the record nearest 24 h old (planted test PASS: growth a later slot already saw is still named); its history starts today. Served: 5, 6.

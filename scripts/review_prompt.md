@@ -38,7 +38,7 @@ still done its job. Everything else comes second.
 - **Is the machine alive?** `for f in ladder overseer review field_watch regate;
   do tail -2 /data/jack-logs/$f.log; done` · `git status -sb | head -1` (ahead of
   origin = pushes are failing, and GPU jobs clone from GitHub) · `df -h / /data`
-  (workers refuse under 3 GB free on `/`) · `$PY scripts/claude_usage.py` ·
+  (workers refuse at 2.0 GB free on `/`) · `$PY scripts/claude_usage.py` ·
   `$PY scripts/usage_attribution.py` · this week in `experiments/gpu_budget.json`.
 
 ## What you do, in this order — commit each act as you make it

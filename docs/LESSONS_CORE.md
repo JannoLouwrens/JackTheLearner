@@ -60,8 +60,8 @@ decision". Each reported success while watching the wrong thing.
     live peer before committing. Never `pkill -f <pattern>`: the pattern
     matches your own shell.
 13. **This box serves paying customers.** Never restart the Docker daemon;
-    `nice 19`; ≤ 2 threads; stay under ~1.5 GB RAM; refuse to start below 3 GB
-    free on `/`; never take `/data` below 15 GB free.
+    `nice 19`; ≤ 2 threads; stay under ~1.5 GB RAM; refuse to start at 2.0 GB
+    free on `/` or less; never take `/data` below 15 GB free.
 14. **Durable work must not report through an ephemeral reporter.** Multi-hour
     runs go through `scripts/launch_detached.sh` / `scripts/dispatch.sh`; their
     liveness is worker CPU time, not log bytes. Stream logs — a log that only

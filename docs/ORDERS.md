@@ -183,13 +183,7 @@ not a bug. `HR.1` held by D54. The Eye seat stays prose at CHAMPIONS l. 121 (rul
 
 ## SYSTEM — work on the machine (max 3 open)
 
-*Order of work: S50 → S51.*
-
-### S50 — Disk again: `/data` lost 5 GB overnight, `/` 0.7
-**Do.** (1) Trace it: `/data` was 25 GB free at 00:38Z and 20 at 06:25Z; 1.9 GB of it is ours, `/data/jack-research/sec17r_1227` (downloads of the 04:06Z research sitting: keep notes, delete public papers and code with URL and commit noted); name the rest, ours or not (`/data/tmp`, two `tmp*` folders at `/data`'s root dated 02:53Z, the same minute as a regate sweep; Kaggle outputs pulled for LAB and FORGE). Delete only what is ours, re-makeable and closed (`lsof`), listed with sizes in the journal. (2) Ended worktrees whose receipts are in main and that no waiter or queue row names (`jack-lf4-*`, `jack-r4w-*`, `jack-e4r`): `git worktree remove`, never forced. (3) `root_growth.sh`: keep the growth of the last 24 h by name, not only since the last slot. (4) `ladder_prompt.md` and rule 13 say 3 GB; the code stops at 2.0. Make the words match the code. **Never touch another project's files, `~/.claude`, `~/kiln`, `/var/cache` or a raw result.**
-serves: philosophy 5, 6 (a full disk stops every worker).
-**done when:** the 5 GB is named, `/data` ≥ 23 GB free or one INBOX line says what stands in the way.
-state: new.
+*Order of work: S51.*
 
 ### S51 — Our checks, stricter and honest (rulings 290, 292, 293)
 **Do.** (1) A declared path that names no file FAILS `T0.35`; plant one in its test and show it red; re-buy the row. (2) When ledger pruning takes `live_unauditable_pairs` below its floor, lower the floor to the count read, name the spec whose rows fell off, one line in `run.py`; not before it happens.
@@ -208,6 +202,7 @@ state: new.
 
 ## DONE (kept one day)
 
+- **S50** (12-27): `/data` 20.1 → 23.9 GB free. The 5 GB: 1.9 our papers, most of the rest starwright (app copies and `node_modules`), ≈ 0.5 tradelab. `/` untouched, 3.0; `root_growth.sh` now names 24 h of growth. `ladder_prompt.md` never said 3 GB; rule 13 and `review_prompt.md` did, now 2.0.
 - **J70** (12-27): PASS. In V7, scored by lives, remembering places keeps a creature alive (3 starvations against 22, 20, 19).
 - **J68** (12-27): NOT OF USE. Told where food is, he eats 1.18 × (1.3 asked) → memory waits for stage 3.
 - **J66** (12-26): `LF.04b` FAIL by one clause on one seed; the hand-over to a clean process works.
