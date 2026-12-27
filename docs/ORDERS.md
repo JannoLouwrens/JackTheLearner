@@ -114,7 +114,7 @@ branches: **REPEATS** → `e4_d_1m.md` is frozen by ruling 276: stamp, fly `e41m
 serves: M5 (an eye that is wholly his) · philosophy 2, 3.
 **done when:** the repeat is in its RESULT block, and the 1M page is flying or void.
 state: 12-26 23:35 (JACK) **(2) READ ONCE 23:00Z: REPEATS** (`e4_d_repeat.md` RESULT, INBOX): D eats 5 of 5, sees 5 of 5, its noise twin 0 of 5. **`e4_d_1m.md` is FROZEN** (ruling 276).
-state: The two owed kernels wait for a CPU seat, one after the other, and go before P6's rerun: `/data/jack-logs/e4/1m/wait.log` → `BOTH HOME` or `STOP` (seat ≈ 01:18Z at the latest if J70's comes home; both home ≈ 3 h after, inferred).
+state: The two owed kernels go one after the other, before P6's rerun: **the two-pin check was submitted 12-27 00:05Z**; timing takes the next free seat after it. `/data/jack-logs/e4/1m/wait.log` → `BOTH HOME` or `STOP`.
 state: NEXT on `BOTH HOME`: price = D's and H's decisions a second in `e4/1m/timing_kernel.json` over 1M, ten units. ≤ 280 kernel-h → ten rows `/data/jack-logs/e4/1m/chain_e41m_N.log|WT_N|PIN|e41m|N` (N 1–10, one new worktree path each, PIN = the one in `wait.log`) above the rerun's rows in `seat_queue.txt`, then
 `JACK_WATCHER=cpu JACK_DETACHED_EST_S=0 scripts/launch_detached.sh /data/jack-logs/e4/1m/reader.log scripts/r4_wait.sh e41m`. More, or `STOP` with pins that differ → INBOX, nothing flies.
 

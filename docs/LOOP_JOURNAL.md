@@ -7104,3 +7104,8 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - J61's two owed kernels wait for a seat (23:31Z: 5 of 5 taken). J70's kernel is not home (limit ≈ 01:18Z), J68's 5th is not home; Kaggle was not asked about either. `kaggle quota`: 1.51 GPU-h left, no room for a lost kernel.
 - Next slot: J70's `wait.log`, then J68's `fly.log`, then `/data/jack-logs/e4/1m/wait.log` (`BOTH HOME` → price, ten rows, reader). All these waiters are alive (process list).
 - `/` 3.7 GB, `/data` 25 GB free. Served: none directly; it saves usage for the reads.
+
+## 2026-12-27 00:09Z · JACK · No read due, nothing open to freeze, launch or build: slot ended at once (usage rule (b))
+- J61's two-pin check is out: pushed 00:05Z (`jack-cpu-1798329926`) after a unit of P6's rerun came home and freed a seat. Timing takes the next free seat after it.
+- Kaggle answered RUNNING at 00:08Z for both J70's kernel (limit ≈ 01:18Z, do not act before then) and J68's 5th. 1.01 GPU-h left this week, no room for a lost kernel; nothing else goes on it.
+- P6's rerun: units 1 and 2 of 14 home, 3 and 4 out. Waiters alive (process list). Usage 23 %. `/` 3.8 GB, `/data` 24 GB free. Served: none directly; it saves usage for the reads.
