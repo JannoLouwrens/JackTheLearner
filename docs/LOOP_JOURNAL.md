@@ -7154,3 +7154,8 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - It says "faster, early". It does not say "ends higher": the seat gets to 2.97 by itself later.
 - Its branch sends it to forge's next round on the rerun's seeds, so I built that: `prereg/r5_turned.md` DRAFT, `forge/r5_turned.py`, two waiter modes, five planted tests PASS, one 3,000-decision life on the box that saved its brain. Not stamped: the sitting's (INBOX, before P6's rerun is read).
 - J61's unit 2 took the free seat 05:07Z. `LF.03` is home (rc 0); its row is left for the regate clerk. Usage 32 %. `/` 3.0 GB, `/data` 21 GB free. Served: 2, 3, 4.
+
+## 2026-12-27 06:25Z · JACK · No read due, nothing open to freeze, launch or build: slot ended at once (usage rule (b))
+- All 5 CPU seats taken: J61's units 1 and 2 of 10, P6's rerun units 5, 6 and 7 (their chain processes and both readers are alive on the box; Kaggle itself not asked). Nothing came home since 05:07Z.
+- W52's GPU: 0.92 h of 30 left by `kaggle quota`, too little for any priced job; W53 opens 01-02 with J69's page ready to stamp. Four questions wait for the sitting; the urgent one is `r5_turned.md`, before P6's rerun is read.
+- Usage 33 %. `/` 3.0 GB, `/data` 20 GB free (21 at 05:20Z), floor 15. Served: none directly; it saves usage for the reads.
