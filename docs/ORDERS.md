@@ -206,7 +206,7 @@ serves: philosophy 4.
 **done when:** (1) prints, and `T0.23` and `T0.35` pass or their fault is in INBOX.
 state: 12-27 03:20 (SYSTEM) **DONE**: (1) 12-26 15:10, `T0.23` PASS 12-26, **`T0.35` PASS 12-27** (`118652a3`), clause untouched, no excuse added, `D1.0`'s stale one deleted (6 → 5 and 15 → 14).
 15 tests now declare every file they reach. Found on the way: `W0.PL` and `BD.01` declared `w0.py` and `body_probe.py`, files that do not exist, so a change to his world could never have made `W0.PL`'s PASS stale. Paths mended; `run T0.35` records such paths by name (none today).
-Re-bought: `T2.01` PASS, `W0.PL` PASS, `LF.04b` FAIL as before. `WM.02` then `LF.03` (≈ 13 + 38 min) run detached, `/data/jack-logs/s48_rebuy.log`; the regate clerk commits their rows. Until `LF.03` is home `run status` exits 2 (unreachable 91 of 89): expected, raise nothing.
+Re-bought: `T2.01` PASS, `W0.PL` PASS, `LF.04b` FAIL as before. `WM.02` then `LF.03` run detached since 03:14 (at 03:42 `WM.02` was in its repeat check; both home ≈ 05:00, inferred), `/data/jack-logs/s48_rebuy.log`; the regate clerk commits their rows. Until `LF.03` is home `run status` exits 2 (unreachable 91 of 89): expected, raise nothing.
 `T0.17` stays FAIL on `W1.04`'s old row (ruling 272).
 
 ## INBOX — one line each, workers add, the Director empties
