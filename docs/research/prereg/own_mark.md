@@ -1,0 +1,39 @@
+# He marks the food he just emptied, himself (`experiments/own_mark.py`; plan parts: Learning to eat + Memory; seats Attention (VACANT), Working memory)
+
+**STATUS: DRAFT 2026-12-27 (LAB). No learner has lived with it. Whether it flies, and beside or instead of `ripe_look.md`, is the sitting's.**
+
+**Question.** A food he has just eaten looks like food and feeds nobody for ≈ 251 decisions. `ripe_look.md` asks what happens if the WORLD shows that. Here the world stays as it is and he
+carries the knowledge: does brain B, raised with a mark of its own on the food it emptied, eat more or starve less?
+
+**The sense.** 16 numbers beside his eye: for each food bin, 251 / (251 + decisions since he ate from what stands there), 0 if he did not. Made only from his flat senses: felt speeds, how the room
+swung round him, felt hunger going down, and the food itself when he sees it again. No map, compass, true place or world timer in it, except the half-life 251, a choice of scale. How to carry the mark
+is by hand; what it MEANS (walk past it, and for how long) he must learn.
+
+**Prior.** Honeybees reject flowers they just emptied, by a short-lived scent (doi 10.1007/BF00319022, summary only). Monkeys' LIP answers less to things already searched (Mirpour 2009, summary only).
+A neural-field model tags searched maze arms (1709.02008). One search found no reinforcement learner given such a mark. Crafter shows an unripe plant (PRIORS §40). Against: J68's told place of ready food gave 1.18 ×.
+
+**Pilot, no learning** (`lab_ate_here.py`, rule frozen at `38dfb805`, read once; 8 fresh worlds × 4,500 decisions; the hand rule obeys the mark).
+| today | the world's true sign | **his own mark** | the mark on a random spot | "leave for 10 s after a meal" |
+|---|---|---|---|---|
+| 155 meals | 268 | **245** (1.58 ×, 8 of 8 worlds over each rival) | 162 | 178 |
+
+So his own mark is worth .80 of what the true sign is worth. In the lives of four saved brains (13,808 looks) he marks .755 of the empties and .067 of the ready foods;
+the nearest food is ready on .305 of all looks, and on .626 of the looks where it carries no mark. By brain that is 1.2, 1.7, 3.6 and 4.5 ×.
+**Weak spot:** the false mark hid food on 1,571 looks, his own on 16,325, because a random spot seldom has food on it. The false mark therefore shows that the PLACE matters, but not that hiding food as often elsewhere would fail.
+
+**Arms** (300,000 decisions, `born_free=True`, 20 seeds, the working brain of the stamp day): **O** `OwnMark("own")` · **Z** `"zero"`, the holder with a net of the same size · **F** `"false"`, must not help.
+**Rule:** `ripe_page.judge` unchanged (O for its sign, Z for its today, F for its twin): late half, paired sign-flip, .025 for each of meals and starvations, a yes only over BOTH on the SAME number.
+**Odds:** `ripe_page`'s table holds as it stands (same rule, seats and length): .01 if nothing helps, .29 at 1.2 / 0.8, .63 at 1.3 / 0.67, .98 at 1.5 / 0.5. **My forecast: 1.1–1.25 ×, a yes about one time in five.**
+**Price:** ≈ 60–68 kernel-h as `ripe_look.md`'s three arms; adding O alone to that page ≈ 21 more. With the hand rule the mark cost no time that could be seen (344 CPU-s against 361 without); not timed with learning on.
+
+**Choice for the sitting (mine first).** 1. **One page of four arms, ≈ 85 kernel-h: today + zeros (Z), the world's sign (S), O, F.** S is the ceiling: S yes and O no says the mark is not good enough; neither says the empty plate
+is not what starves him. 2. O, Z, F only: no change of the world, so it does not ask for an exception to "world-rule races are stopped". 3. `ripe_look.md` first, O only if S says yes.
+
+**Branches.** O yes → INBOX: seat Attention / Working memory, by verdict of the sitting · over Z only → any added marks help; not adopted · NOT SHOWN → a gain ≥ 1.4 × is unlikely; closed for brain B · a cell not whole → its kernel once more.
+**END-FIT:** closes no row. Serves "still learning" and "late payoff" (a small memory of what he did, carried by the body). On a walking body it needs felt speed and a range to the thing seen.
+
+**Still to build before a stamp:** the arm in `pilot_b2.py`'s table and `born_free` through it, the job, a read-once reader, one timing cell with learning on.
+Tests: `tests/test_own_mark.py`, `tests/test_lab_ate_here.py`.
+
+## RESULT
+(empty)

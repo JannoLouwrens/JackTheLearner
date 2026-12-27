@@ -102,15 +102,14 @@ Full text of folded entries is in git (`git log -p docs/LAB.md`).
 - Folded 12-26 (long forms in git at `a20edf82`): 12-23 **finding himself by looking** (Episodic retrieval; `lab_lookback.py`, page `prereg/lab_lookback.md`) **DEAD**:
   1.10 × no memory (1.5 asked, 1 seed of 5), 1.23 × false place, 1.39 × steps alone, told his place 2.5 ×; lost by 5–10 m.
 
-- 12-26 · **One lesson for sixteen bearings** (Learning core; `lab_turned.py`, `lab_turned_learn.py`, page `prereg/lab_turned.md`; long form in git at `a20edf82`).
-  **Bet:** turn all he sees by one bin and the right push turns with it; teach him from memories turned by a random angle. **Kill:** meals ≤ 1.10 × the seat's over the first 200k decisions, ten seeds.
-  **Prior:** 2203.04439 (its SAC baselines already learn from turned memories), 2310.17786. **Stage 1, no training: THIN** (dry lives fed 5 / 3 / 2 of 24; aim .57 against .38 from birth, .31 against .29 once stuck).
-  **Stage 2: ALIVE** (read once 12-27 04:39Z, filed by JACK): meals 3.17 against the seat's 1.58, 10 of 10 seeds; starvations 0.39 ×; twin 0.47. Forge's next step: `prereg/r5_turned.md` (DRAFT). Philosophy 2, 3, 4.
+- Folded 12-27 (long forms in git at `38dfb805`): 12-26 **one lesson for sixteen bearings** (Learning core; memories turned at random; `lab_turned_learn.py`) **ALIVE**: early meals 3.17
+  against the seat's 1.58, 10 of 10 seeds, twin 0.47 → ENTERED, `r5_turned.md`, J64. 12-26 **two minds, one wheel** (Learning core; `lab_two_minds.py`; two grown nets take turns) **THIN**: dry lives
+  fed 7 of 24, he alone 3, newborn partner 2; another grown net for good 6: the jam is SHARED, so a second net buys little.
 
-- 12-26 · **Two minds, one wheel** (Learning core; `lab_two_minds.py`; rule frozen before any judged life).
-  **Bet:** one Jack with two nets that take turns every 10 seconds: if each net jams in places of its own, they free each other, with no detector, critic or hand rule.
-  **May beat the holder:** one net drives alone, and starving with food in sight it eats in 3 of 24 lives; a hand rule in 18. **Kill:** no more than he does alone, or than with a newborn net as partner.
-  **Prior:** RDE 2310.20287 (nets on one memory wiped in turn, critics choose who acts), AltNet 2512.01034, SAVO 2410.11833; whether grown nets jam in the SAME places: not found in two searches.
-  **Pilot, no training** (nets from different lives, so the most that can be hoped for): dry lives fed, taking turns 7 of 24, he alone 3, newborn partner 2 (by birth 4–0, p .06; 5–0, p .03);
-  from birth 58 of 63 against 54 (4–0, p .06). **THIN.** Given the wheel for good, another grown net feeds only 6 of 24: **the jam is SHARED** (called in advance at 60 %). In 11 of the 24 the hand rule ate and both
-  grown nets starved. So a second net, at twice the cost, buys little; the way he is taught leaves the same hole each time. Not entered, no stage 2. Points to PRIORS §21 candidate 2 (live such moments more). One partner a brain. Philosophy 3, 4, 5.
+- 12-27 · **"I just ate from that one"** (Attention, VACANT; Working memory; `lab_ate_here.py`, `own_mark.py`, page `prereg/own_mark.md`).
+  **Bet:** an eaten food keeps its look and feeds nobody for 251 decisions; at a meal he marks the food at his mouth and carries the mark himself (felt speed, the swing of the room, seeing it again). World untouched, no map.
+  **May beat the holder:** B has no memory, and the nearest food it sees is mostly empty. **Kill:** ≤ 1.1 × today, or no better than a false mark or than just walking off after a meal.
+  **Prior:** bees refuse flowers just emptied (doi 10.1007/BF00319022); monkeys' search tags (Mirpour 2009); no learner with such a mark found in one search; J68's told place 1.18 ×.
+  **Pilot, no training** (rule frozen `38dfb805`, 8 fresh worlds): the hand rule eats 155 today, 268 with the world's true sign, **245 with his own mark (1.58 ×, 8 of 8 over each rival)**, 162 false mark, 178 walking off.
+  **ALIVE.** Beside four saved brains he marks .755 of empties, .067 of ready ones. Weak: the false mark seldom hid anything; its first build slid back onto the eaten food (58 on dev) and was mended before the freeze.
+  A hand rule obeyed it; no learner has. Learner page drafted → INBOX (my forecast: a yes one time in five). Philosophy 1, 2, 3, 4.

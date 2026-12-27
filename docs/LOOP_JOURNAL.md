@@ -7271,3 +7271,8 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - 5 of 5 seats RUNNING by Kaggle's own status: turned r5-3 and r5-4 (our poll for r5-4 gives up near 02:40Z, its rescuer is alive), swap 1468, J61 units 1 and 2 (third segments).
 - J71's three drafts wait for the 12-28 sitting; J72 and P6's rerun 8-14 wait in the queue.
 - Usage 53 %. `/` 3.1 GB, `/data` 22 GB free. Served: 4 (the runs are whole before they are read).
+
+## 2026-12-27 23:34Z · LAB · a mark he keeps himself on the food he just emptied: ALIVE as a pilot, no learner yet
+- Rule frozen `38dfb805`, then 48 cells (32 CPU-min, box), read once. Hand rule's meals over 8 fresh worlds: today 155, world's true sign 268, his own mark 245, false mark 162, walking off 178; 8 of 8 over each rival.
+- Beside four saved brains he marks .755 of empties and .067 of ready foods. Weak spot: the false mark hid food on 1,571 looks, his own on 16,325.
+- `own_mark.py` (the sense for a learner) built and tested; `prereg/own_mark.md` DRAFT → INBOX for the 12-28 sitting. Nothing flown. Served: 1, 2, 3, 4.
