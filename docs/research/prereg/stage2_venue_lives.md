@@ -90,3 +90,5 @@ than one that does not, one that remembers wrong places, and one that stays put.
   Births > 2 cm inside the stairs: 4 of W's 149, of which 3 starved, and none in V7's other arms; 1 each in V0, neither starved.
 - **V7 still did not pass in meals** (12-23, headroom on 7 seeds of 10, 8 needed). That stands.
 - These are hand foragers who are TOLD where they are. Whether a learner uses a told place there is `l7_places.md`, read the same night: not shown.
+
+**Added 2026-12-27 by the Director (ruling 291; decides nothing).** The V0 control could not have held: the plain forager starved 0 times there on ten old and twenty new seeds, so remembering had nothing to beat. The controls that did the work are the scrambled memory (20) and staying put (19).

@@ -1,6 +1,7 @@
 # Forge round 5, arm T: do turned memories still pay at 500,000 decisions? (`experiments/forge/r5_turned.py`; seat: Learning core)
 
-**STATUS: DRAFT 2026-12-27 (JACK). For the Director to freeze, change or drop. No seed of 1481–1500 has lived with turned memories; the seat's runs on them are part-home and unopened.**
+**STATUS: FROZEN 2026-12-27 by the Director's sitting (ruling 282), rule, seeds, twin and odds unmoved from the draft.**
+**At the freeze: No seed of 1481–1500 has lived with turned memories; the seat's runs on them are part-home and unopened.**
 
 **Prior.** Published: turned memories are the floor every SAC baseline stands on in Wang, Walters, Platt (2203.04439); nets that carry the turn beat them. None
 in a needs world or with wiped nets. Ours: `lab_turned.md`, ALIVE: 3.17 meals per 1k against the seat's 1.58 over the first 200,000 decisions, 10 of 10 seeds,
