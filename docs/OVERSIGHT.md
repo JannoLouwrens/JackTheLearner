@@ -2,136 +2,133 @@
 
 > Current state, not a log. Each audit rewrites this file. Addressed to the Director.
 
-**2026-12-26, 00:42 UTC.** Audited at `522fe69f`. Previous audit: 12-23 00:37. The 12-24 and
-12-25 audits were refused by the usage stop, so this one covers three days.
+**2026-12-27, 00:41 UTC.** Audited at `ea445c82`. Previous audit: 12-26 00:42, at `522fe69f`.
 
-## Verdict: DRIFTING
+## Verdict: ON TRACK
 
-No recorded PASS is untrue, and I found no loosened threshold. The drift is in the ruler. Every
-open brain and eye read counts meals, but the card asks for a creature that stays alive. That
-objection has waited since 12-23 without a ruling, while more runs queue under the old ruler
-(finding 1). The other risk is a second long stop starting around Sunday (finding 2).
+No recorded PASS is untrue, and I found no loosened bar, seed count or control. I recomputed last
+night's three big reads from their raw cells and all three hold. Yesterday's first finding (we judged
+him by meals only) was ruled on within six hours (273). The findings below are about what the reads
+may be used for, not about whether they are true.
 
 ## Findings, ranked
 
-**1. We judge him by meals, not by staying alive, and nobody has ruled on it.** OUTSIDER.md
-(12-23) showed that a meal on a full stomach still pays +100, so B eats 3.7 × what he burns and
-still starves. It asked for starvations to be printed beside L7's read. None of the L7, E4-D or
-forge r4 pages prints them. I counted them from the L7 and E4 records on disk: lives that ended
-for lack of energy inside decisions 150k–300k.
+**1. The same plain brain B ate 1.7 × more in the second told-place test than in the first, and nobody knows why.**
+Late meals per 1k decisions, arm `L7-B`, recomputed from the cells:
 
-| L7, V7 room, 5 seeds | starved, per seed 5201–5205 | per 100k decisions | meals per 1k (frozen read) |
-|---|---|---|---|
-| B | 14 / 36 / 36 / 45 / 25 | 20.8 | 1.38 |
-| **BT**, true arrow | 13 / 11 / 19 / 13 / 8 | **8.5** | 3.05 |
-| BTx, scrambled arrow | 21 / 14 / 29 / 49 / 16 | 17.2 | 1.77 |
-| Z, blind | 44 / 51 / 47 / 42 / 44 | 30.4 | 0.28 |
+| run | where | seeds | B, per seed | mean |
+|---|---|---|---|---|
+| L7 (12-23) | laptop, net on its CPU | 5201–5205 | 2.61 / 1.11 / 1.04 / 0.45 / 1.69 | 1.38 |
+| `l7r` (12-27) | Kaggle T4 | 5221–5230 | 1.67 – 2.84 | 2.32 |
 
-- The true arrow starves less than the scrambled one on 5 of 5 seeds, half as often in total. It
-  starves 0.41 × as often as B, which is what OUTSIDER predicted ("at most half").
-- The learned eye D (E4 screen, 3 seeds) starved 29 / 15 / 11 times. Its noise twin starved
-  34 / 30 / 38. So D's credit does not rest on gluttony alone, but seed 3101 is thin.
-- **This is a look made after the read. It changes no verdict: "told pays" is still not shown.**
-  It says the ruler matters. `l7_places.md` is a DRAFT, so its rule can still be decided before
-  any cell flies. P6's rerun (14 units, 87–136 kernel-h) is queued on the meal ruler.
+- A gap this wide comes up by chance in 0.8 % of reshuffles (one-sided, my look after the fact).
+  The recorded world settings are the same. What differs is the seeds, the machine and the code pin.
+- JACK reported this openly and wrote "seeds, the venue or both; these records cannot say which".
+  That is right, but no order asks.
+- It matters because L7's "told, he eats 2.2 ×" shrank to 1.18 ×, and the owner was told on 12-26 that
+  he "ate twice as much". If the machine is the cause, every read that mixes laptop and Kaggle rows is
+  in doubt. If it is the seeds, five seeds are too few to size an effect in V7.
 
-**2. The workers stood still for two days, and at the present pace it happens again around
-Sunday.** The owner's 80 % usage stop refused every slot from 12-23 evening to 12-25 20:07Z. No
-Director sitting was held after 12-23 06:41 (the stamp is 66 h old). Armed jobs flew and read
-themselves well, but the queue ran out at 12-25 01:07Z and the five Kaggle seats drained.
-`seat_queue.log` gives ≈ 64 empty seat-hours, close to the worker's own ≈ 70.
-The new week's meter reads 9 % after 4½ hours. At 1.2–2 % an hour (last Wednesday's pace, and
-tonight's) it reaches 80 % between Sunday midday and Monday midday, and it resets only on Friday
-1 January 20:00Z. That could mean four to five days without a worker. Queued or drafted CPU work is
-≈ 200–250 kernel-h, against roughly 500 seat-hours in such a gap.
+**2. "He starves with food in sight" is now the best lead we have, and no order holds it.** Four reads agree:
+- A hand rule feeds 18 of 24 of his dying lives. He feeds himself in 3.
+- Another grown brain feeds 6, and two taking turns feed 7.
+- Told a true place, he gains 1.18 × in meals. A hand forager who is told gains 7 × in lives.
+- He has almost never eaten while hungry (≈ 16 of 8,536 late meals).
 
-**3. ORDERS.md and PROGRESS.md give instructions and facts that are no longer true.**
-- ORDERS' header still says "THE LAPTOP FIRST" and calls an idle laptop a finding. The owner
-  switched it off on 12-24 ("use other resources"). Only an INBOX line says so.
-- ORDERS says W52's 30 GPU hours "are J69's". J69 may not fly, because its room did not pass.
-- PROGRESS tells the owner "your line for Jack is 95 %". It has been 80 % since `d7491efa`
-  (12-22 14:17Z), a day before that page was written.
+The researcher's 15-minute check (E1: is his critic wrong, or does his actor not follow it?) sits in
+INBOX only. The swap test would throw away 80 finished brains that E1 could use:
+`experiments/forge/keep_swap_job.py` drops `_model` in `cell()`.
 
-**4. The repaired `T0.13` is honest, but it now excuses one more shape of weak gate.** `T0.13`
-looks for assertions that cannot fail. The repair (`1818240c`) also excuses a key that matters only
-when other keys change too. I ran it with and without that step. On today's 113 gates it excuses
-`SO.02`'s five null keys, which carry each other, and that is right. But I planted a gate reading
-`sum([good, control]) >= 1`. The old detector flagged both keys and the new one calls them
-"redundant". An `or` spelled as an `or` was already excused, so this closes a gap in consistency
-rather than opening a new hole. Still, `T0.13` will not catch a gate that quietly gains an "either
-will do". Reading the diffs is the only guard for that. No PASS is affected.
+**3. The JACK lane has nothing it can advance until you sit.** J66, J68 and J70 are done. J61 waits for a
+seat, J64 for your freeze, J69 for 2 January. 33 of the 147 commits in the last 26 hours say "no read due". That obeys
+your rule (b), but ready work is waiting on a ruling: the swap test (≈ 17 kernel-h) and E1.
 
-**5. `/` has 3.3 GB free, 0.3 GB above the floor where every worker refuses** (3.5 on 12-23).
-`/data` has 19 GB free (23 on 12-23), and its floor is 15. Both are shrinking.
+**4. Two tests are being asked again with a new ruler after a miss. One is done honestly; the next needs more care.**
+- **J70** (V7 in lives) changed ruler after the miss in meals. It said so, used twenty fresh seeds and
+  printed the old miss beside the new pass. The PASS is sound. One claim on the page is too strong: "the
+  control fails, as it must". In today's room the plain forager starved 0 times on the ten old seeds and
+  0 on the twenty new ones, and with no starvation line 1 **cannot** hold. So that control showed
+  nothing. The controls that did the work are the scrambled memory (20) and staying put (19).
+- **`LF.04b`** failed by 50 s on one seed. INBOX proposes to ask it again in starvations, and the page
+  already shows that count falling on all three seeds (11.2 → 2.4 per 100k). Fresh seeds alone do not
+  make that a hard test, because we already expect the answer.
 
-## A correction to the last audit
-
-Finding 1 of 12-23 said seeing A eats no more than a blind B. **That was false.** The A rates were
-4 × too small. I checked the worker's correction on three A records: the lives sum to 300,000
-decisions, while the old code divided by four times the decisions lived. Seeing A eats 1.55–2.23
-late meals per 1k and blind B 0.35–0.69. The other half stands: one blind A life (0.86) does not
-settle that A eats *through* the eye. The worker already told the owner (12-23 10:35).
+**5. ORDERS' numbers are a day old.** It says 13 % usage with the stop on Monday, 19.87 GPU hours left, and
+3.3 GB free on `/`. Now: 24 % at 00:38Z, 0.92 h, 3.8 GB. At yesterday's pace (≈ 0.6 % an hour) 80 %
+comes around **Wednesday evening**, not Monday, so the gap before Friday 20:00Z is nearer two days than four.
 
 ## Is every PASS true?
 
-- `run verify` exits 0. No verdict fails to re-derive, no gate ignores its control, and no declared
+- `run verify` exits 0: no verdict fails to re-derive, no gate ignores its control, and no declared
   control went unrun.
-- Three days of diffs over registries and tests show no bar, seed count, control or dependency
-  loosened. `T0.11` got **stricter**: it had been testing nothing since Colab was closed, FAILED
-  honestly when re-run, and now needs proof that Colab was tried first. `LT.01` lost only a label
-  that could never fail. Six FAILs gained a written fate and stay FAIL.
-- L7's meal rates re-derive from the raw cells. `LF.04b`'s margin came out harder than expected
-  (453 s, not 336), and the page cut its own odds to ≈ 0.55 before any claim cell. That is right.
+- **J70** recomputed: starvations 3 / 22 / 20 / 19 / 127, p .00006, .0005, .002. Matches.
+- **J61's repeat** recomputed: D 7.1 / 12.4 / 15.4 / 8.4 / 21.1 late meals a life, noise twin 1.9–3.1.
+  Matches. Seed 3114 clears the blind bar by a hair (2.06 ×, 2 needed), and the page says so.
+- **J68** recomputed: meals 1.36 × and 1.18 ×, starving 0.654 × and 0.818 × (p .027, .12). Matches. The
+  1.3 × line that stopped it was added before any judged cell, and the miss was kept.
+- **`T0.23` FAIL → PASS** is honest. Its fault was unnamed GPU jobs. 344 were named by adding lines, with
+  the source on each line I sampled, and no old line was edited. The same session also redefined one
+  counter it reads and set its floor at 9, then 12. By the old definition today's count is 10, and the
+  declared baseline was 22, so nothing was loosened to turn it green.
+- `T2.14` went PASS → NOT_RUN under an old ruling. `LF.04b` went ERROR → FAIL. The count is 114 of 271.
+
+## Did anything drift from the card?
+
+No. I found no pretrained part inside him, no script passed off as learning and no one-seed claim.
+The look-back sense was read as DEAD and dropped. The hand foragers and the hand rule are named as
+instruments. D is an eye learned from nothing, which is what the card asks for.
 
 ## Is the work reaching Jack?
 
-Yes. Of 172 commits since the last audit, 73 are mechanical (meters, sweeps, skips) and 99 are not;
-most of those are JACK or LAB work. Read since then: the V7 gate (missed), H at 1M (4 of 5, the bar
-exactly), own-senses and walls, the water maze (missed), E4 (b), L7 and forge round 4. Misses were
-written as misses. M3 is moving. The top blockers (`T4.04` 80 d, `NE.01` 40 d, `PS.02` 135 d,
-`HR.5` 113 d) are unchanged and held for stage 3 by ruling.
+Yes. Six reads landed in a day (W50, look-back, `LF.04b`, D's repeat, J68, J70), and a B life can now be
+stopped, packed and woken elsewhere on this box. 62 of the 147 commits are meters, sweeps or empty slots.
+M3 is moving. The top blockers (`T4.04` 81 d, `NE.01` 41 d, `UB.10` 43 d, `PS.02` 136 d) are unchanged and
+held for stage 3 by ruling.
 
 ## Is the machine alive, and was free compute used?
 
-- Ladder, regate and tonight's audit run. Review and scout were refused only by the usage stop, and
-  the PROGRESS page is correctly stamped STALE. Origin was one commit behind (tonight's stamp).
-- W51: 29.20 of 30 GPU hours used. W52: 0.68 h used and 29.32 h left. D's repeat takes about 13.7 h
-  and is flying. **About 15 h have no frozen job**; L7's redo was given a T4 timing cell tonight.
-- All five Kaggle CPU seats carry `LF.04b`, and its reader is alive.
+- Ladder, regate, review and overseer all ended rc=0. The scout was refused by last week's usage stop on
+  12-24; its next turn is Monday. Your stamp is 18 h old. Origin is level.
+- W52: 29.08 of 30 GPU hours used, all on the two T4 reads. W53's are promised to `a_eye_paired.md`.
+- All five Kaggle CPU seats are taken. P6's rerun has 3 of 14 units home and 3 flying. J61's ten units need
+  a worker to queue them after its two checks.
+- Disk: `/` 3.8 GB free, `/data` 25 GB. Both are above their floors, and S49 did its job.
+- 194 of the 320 GPU hours ever charged belong to runs with no ledger row. They have names and mostly
+  prereg pages, so I do not call them waste, but `run status` shows only 2.15 h as unattributed.
 
 ## The four mandated checks
 
-- `coverage` exits 2: the same four CLAIM-DEAD commitments (shelter, advised, tree-fire-shelter
-  world, thermal). Known, and they belong to stage 3.
+- `coverage` exits 2: the same four CLAIM-DEAD commitments (shelter, advised, tree-fire-shelter world,
+  thermal), held for stage 3.
 - `decisions --check` exits 0. Nothing is deadlocked or past its date.
-- `champions --check` exits 0. ASR and Speaker ID still have no arena, World's verdict is
-  undeclared, and Learning core rests on a VOID. All known.
-- END-FIT: nothing adopted closes a row, and I found no pretrained part entering him. One warning
-  from forge round 4: with only 300k decisions of memory kept, B scores 59 % of the seat. A Jack who
-  lives for years on a person's machine cannot keep everything, so the "handed over, still learning"
-  row needs an answer before B could win.
+- `champions --check` exits 0. ASR and Speaker ID have no arena, World's verdict is undeclared, and
+  Learning core rests on a VOID. All known.
+- END-FIT: no order or adoption closes a row. W50 helps the "handed over, still learning" row: most of the
+  loss came from over-drawing recent life, not from forgetting, so a small store may yet do.
 
 ## The honest question
 
-A little closer. An eye that learns by itself fed him on 2 of 3 lives, and the test of whether
-living lengthens his life is flying. He still cannot do anything new.
+Yes, a little closer. An eye he learned from nothing has now fed him on 7 of 8 lives. We also learned what
+holds him back: not memory first, but walking to the food he already sees when he is weak. No brain is
+chosen, and the living Jack can do nothing new.
 
 ## FOR THE DIRECTOR
 
-1. **Rule on the ruler first.** I would print starvations per 100k beside meals in every reader now,
-   deciding nothing where a page is frozen. I would then put a survival line in `l7_places.md`
-   before you freeze it. Take OUTSIDER's E1 and E2 and PRIORS §38 in the same ruling.
-2. **Load the queue for five days before Sunday.** Freeze or refuse `l7_places.md`, name a use for
-   the spare ≈ 15 GPU hours, and queue enough frozen CPU work to outlast the gap, each job with its
-   reader armed. Put P6's rerun last: its own page gives it one chance in seven of naming anything if
-   the true gain is the one seen.
-3. **Rewrite ORDERS' venue and GPU paragraphs** for a laptop that is off, and correct the 95 % line.
-4. **Give SYSTEM one disk item**, inside this project only: old worktree caches and replays on
-   `/data`, and our own files on `/`.
+1. **Open an order on "he starves with food in sight".** Run E1 first (box, ≈ 15 min, rule frozen before
+   it runs). Then choose the cure by its answer.
+2. **Settle finding 1 cheaply:** `L7-B` on the old seeds 5201–5205, on the venue `l7r` used or on Kaggle
+   CPU, at one pin. Five cells, ≈ 7–8 kernel-h by `l7r`'s own CPU estimate. If they stay near 1.4, it was
+   the seeds. If they rise to ≈ 2.3, it was the machine or the code. Until then, compare no laptop row with
+   a Kaggle row.
+3. **Freeze or refuse the swap test today**, with JACK's option B, and make the job keep each `model.zip`.
+4. **On J68's question I agree with JACK: leave memory to stage 3.** The told arrow gave him less in the
+   second half than in the first (1.18 × against 1.40 ×).
+5. **If `LF.04b` is asked again,** write the bar from the pilot's spread, keep every twin, and require the
+   gain over his own youth on each seed. Print this FAIL beside the answer. Give J70's page one line saying
+   the V0 control could not have held.
+6. In PROGRESS, correct "told where the food is, he ate twice as much". On clean seeds it was about a fifth.
 
 ## FOR THE OWNER
 
-Nothing to decide. One correction: Wednesday's progress page said Jack's workers stop at 95 % of
-the weekly usage. They stop at 80 %, as you asked on 22 December. That stop held them for two days
-this week and will probably do so again from about Sunday until Friday evening. Jobs already
-started on the free machines keep running.
+Nothing to decide. One correction to yesterday's page: it said Jack ate twice as much when told where the
+food is. The cleaner repeat found about a fifth more, which is less than the test asked.
