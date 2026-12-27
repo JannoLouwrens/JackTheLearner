@@ -5,7 +5,7 @@
 #   Launch from MAIN: JACK_WATCHER=cpu JACK_DETACHED_EST_S=0 scripts/launch_detached.sh /data/jack-logs/forge/r5/turned/rescue_r5a.log scripts/turned_rescue.sh PIN r5a
 #   Ends in READ ONCE | HOME, the other reads | nothing to rescue | STOP. Test: tests/test_turned_rescue.py
 set -u
-PIN=${1:?pin}; U=${2:?r5a or r5b}
+FIX=$(cd "$(dirname "$0")" && pwd)/rescue_path; PIN=${1:?pin}; U=${2:?r5a or r5b}
 case "$U" in r5a) L="1 3 5";; r5b) L="2 4 6";; *) echo "STOP: r5a or r5b"; exit 2;; esac
 cd "${TURNED_WT:-/data/wt/r5-turned}" || { echo "STOP: no worktree"; exit 1; }
 export TURNED_OUT="${TURNED_OUT:-/data/jack-logs/forge/r5/turned}"
@@ -19,7 +19,7 @@ rc0() { "${TURNED_JQ:-/data/venvs/jackthelearner/bin/python}" -c 'import json,sy
 fetch() {  # the kernel this unit's own log says was pushed
   local slug; slug=$(grep -o 'kaggle push [^ ]*: rc=0' "$O/submit_r5-$1.try.log" | grep -oE 'jack-cpu-[0-9]+' | tail -n 1); [ -n "$slug" ] || return 1
   echo "$(date -u +%FT%TZ) unit $1: fetching $slug"
-  JACK_REUSE_KERNEL=$slug JACK_WATCHER=cpu JACK_NO_FAILOVER=1 "${PY[@]}" -m experiments.lab_turned_learn submit "r5-$1" "$PIN" > "$O/rescue_r5-$1.try.log" 2>&1; }
+  PYTHONPATH=$FIX JACK_REUSE_KERNEL=$slug JACK_WATCHER=cpu JACK_NO_FAILOVER=1 "${PY[@]}" -m experiments.lab_turned_learn submit "r5-$1" "$PIN" > "$O/rescue_r5-$1.try.log" 2>&1; }
 bad=
 for n in $L; do
   f=$O/r5_turned_$n.json; t=$O/submit_r5-$n.try.log

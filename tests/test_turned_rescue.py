@@ -5,7 +5,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 WT, PIN = "/data/wt/r5-turned", "37b3be81b8c487e1a8a3e902b0ba392d7b531484"
 FAKE = r'''#!/bin/bash
 # planted python: "submit r5-N" pushes or (JACK_REUSE_KERNEL set) fetches; "read" reads
-echo "$* reuse=${JACK_REUSE_KERNEL:-}" >> "$TURNED_OUT/calls"
+echo "$* reuse=${JACK_REUSE_KERNEL:-} fix=${PYTHONPATH:-}" >> "$TURNED_OUT/calls"
 if [ "$3" = read ]; then echo '{"says": "PLANTED"}'; exit 0; fi
 n=${4#r5-}; f=$TURNED_OUT/r5_turned_$n.json
 [ -s "$f" ] && { echo "REFUSED already home"; exit 1; }
@@ -43,8 +43,16 @@ def go(late="", broken="", wait=None, home=(2, 4, 6)):
 def test_late_kernel_is_fetched_and_the_rest_fly():
     waited, out, calls, _ = go(late="1")
     assert "STOP: unit 1 did not come home" in waited and "READ ONCE" not in waited      # the fault itself, in the frozen waiter
-    assert calls.count("submit r5-1") == 2 and calls.count("reuse=jack-cpu-1001") == 1    # one push, one fetch
+    assert calls.count("submit r5-1") == 2 and calls.count(f"reuse=jack-cpu-1001 fix={ROOT}/scripts/rescue_path") == 1    # one push, one fetch
     assert calls.count("submit r5-3") == calls.count("submit r5-5") == 1 and calls.count(" read ") == 1 and "READ ONCE" in out
+
+
+def test_the_fetch_reads_its_own_receipt():
+    """The pinned gpu.py takes another job's receipt (unit 4: one 399 s older) and refuses the fetch; MAIN's rule must be the one that runs."""
+    code = ("from experiments.gpu import reattach_code_check as f; import os; r = lambda i, ts, s: dict(phase='attempt', backend='kaggle-cpu', attempt_id=i, ts=ts, kernel_sha256=s); "
+            "print(f('jack-cpu-1000', 'own', [r('a', 600.0, 'other'), r('b', 1000.3, 'own')])[0], os.environ.get('PYTHONPATH'))")
+    run = lambda **e: subprocess.run(["/data/venvs/jack-std/bin/python", "-c", code], cwd=WT, env={**os.environ, **e}, capture_output=True, text=True).stdout.split()
+    assert run() == ["mismatch", "None"] and run(PYTHONPATH=str(ROOT / "scripts/rescue_path")) == ["match", "None"]
 
 
 def test_every_unit_late():
