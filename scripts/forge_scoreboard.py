@@ -29,6 +29,7 @@ sys.path.insert(0, str(REPO))
 
 from experiments.forge import Refused, load_round, source_yield, spent  # noqa: E402
 from experiments.forge.metric import metric_hash  # noqa: E402
+from experiments.harness.prereg import _committed_and_clean  # noqa: E402
 
 ROUNDS = REPO / "experiments" / "forge" / "rounds"
 ONE_NUMBER = REPO / "experiments" / "forge" / "one_number.json"
@@ -384,6 +385,84 @@ def rerun_read(text: str, spec: dict, bought: list | None = None) -> dict:
     return d
 
 
+# Round 5 (`r5_turned`, J64, ruling 282) judges two numbers of its own (meals, starvations), not
+# `climb()`'s rate, and prints each seed's pair. So the board plays the frozen `judge()` on those
+# pairs again and refuses a headline that does not follow from them.
+def own_judge(spec: dict):
+    if spec.get("own_judge") != "experiments.forge.r5_turned":
+        raise Refused(f"unknown own_judge {spec.get('own_judge')!r}")
+    from experiments.forge import r5_turned
+    return r5_turned
+
+
+def own_read(text: str, spec: dict) -> dict:
+    J = own_judge(spec)
+    try:
+        d = json.loads("\n".join(reader_lines(text)))
+        by = {a: {int(k): tuple(map(float, v)) for k, v in d[a].items()} for a in "TSX"}
+    except (ValueError, KeyError, TypeError, AttributeError) as e:
+        raise Refused(f"r5 read: not its reader's output ({e!r})") from e
+    for a, seeds in (("T", J.SEEDS), ("S", J.SEEDS), ("X", J.TWIN)):
+        if sorted(by[a]) != list(seeds) or any(len(v) != 2 or not all(math.isfinite(x) and x >= 0 for x in v)
+                                               for v in by[a].values()):
+            raise Refused(f"r5 read: arm {a} is not one (meals, starvations) pair on each frozen seed")
+    want = J.judge(by["T"], by["S"], by["X"])
+    if set(d) != {*want, *"TSX"}:
+        raise Refused(f"r5 read: keys {sorted(d)}")
+    for k, v in want.items():
+        a, b = (x if isinstance(x, list) else [x] for x in (d[k], v))
+        same = a == b if isinstance(v, (str, bool)) else (
+            len(a) == len(b) and all(isinstance(x, (int, float)) and abs(x - y) < 1.5e-4 for x, y in zip(a, b)))
+        if not same:
+            raise Refused(f"r5 read: it prints {k} {d[k]!r}, its own seeds give {v!r}")
+    return {**d, "by": by}
+
+
+def render_own_round(round_dir: Path, spec: dict, *, require_committed: bool = True) -> list:
+    """A round read by its own frozen judge (r5). One read; a second is refused by load_reads."""
+    no = lambda why: [f"### {round_dir.name} — REFUSED", "", f"Not read: {why}", ""]  # noqa: E731
+    if require_committed and not _committed_and_clean(round_dir / "spec.json"):
+        return no("spec.json is not committed and clean in git")
+    if (round_dir / "results.jsonl").exists():
+        return no("rows in results.jsonl beside a round read by its own judge")
+    try:
+        J, reads = own_judge(spec), load_reads(round_dir)
+    except (Refused, ValueError) as e:
+        return no(e)
+    arm, base = spec["candidates"][0], spec["baseline"]
+    out = [f"### {spec['round']} — {spec['question']}", "",
+           f"Baseline `{base}` · {J.T_DEC:,} decisions, the late half judged · {len(J.SEEDS)} fresh seeds paired, the twin "
+           f"on {len(J.TWIN)} · priced {spec['priced_kernel_hours']} kernel-h · rule: `{spec['page']}`. \"Eats more\": meals "
+           f"p ≤ {J.P_EACH:g} and no more starvations. \"Lives longer\": starvations p ≤ {J.P_EACH:g}, at most {J.RATIO:g} × "
+           "the seat's, and no fewer meals. No plain-variation arm flew here, so this round cannot say whether "
+           "its source beats plain variation.", ""]
+    says = None
+    for r in reads:
+        tag = f"**Look {r['look']}, attempt {r['attempt']}** ({r['at']} UTC, reader output sha256 `{r['sha256'][:12]}`)"
+        lines = reader_lines(r["text"])
+        if lines[0].startswith("REFUSED:"):
+            out += [f"{tag}: the reader REFUSED — {lines[0][len('REFUSED:'):].strip()}", "", f"Note: {r['note']}", ""]
+            continue
+        d = own_read(r["text"], spec)
+        says, x = d["says"], d["by"]["X"]
+        out += [f"{tag}: `{arm['id']}` **{says}**.", "",
+                "| arm | seeds | late meals per 1k | late starvations per 100k | p, meals | p, starvations |",
+                "|---|---|---|---|---|---|",
+                f"| `{base}` | {len(J.SEEDS)} | {d['meals'][1]:.4g} | {d['starvations'][1]:.4g} | — | — |",
+                f"| `{arm['id']}` ({arm['source']}) | {len(J.SEEDS)} | {d['meals'][0]:.4g} | {d['starvations'][0]:.4g} | "
+                f"{d['p_meals']:.4g} | {d['p_starvations']:.4g} |",
+                f"| `{spec['twin']['id']}` (twin, must fail: {'it did' if d['twin_fails'] else '**it did NOT**'}) | {len(J.TWIN)} | "
+                f"{d['twin_meals']:.4g} | {sum(v[1] for v in x.values()) / len(x):.4g} | — | — |", ""]
+        if says == "NOT SHOWN":
+            out += ["Not shown is not \"no better\": the page misses a true gain of a tenth two times in three.", ""]
+        out += ["```", *lines, "```", "", f"Note: {r['note']}", ""]
+    if not reads:
+        out += [rule_line(spec, "no run read yet."), ""]
+    word = ("not read yet" if says is None else "no verdict (the twin did not fail)" if says.startswith("NOT READ")
+            else "yes; the sitting rules the seat" if says.startswith(("EATS MORE", "LIVES LONGER")) else "**NO**")
+    return out + ["| source | in | shown better than the seat? |", "|---|---|---|", f"| {arm['source']} | 1 | {word} |", ""]
+
+
 def load_reads(round_dir: Path) -> list:
     """`reads.jsonl`: one row per time a continuation round's reader was run,
     carrying the reader's printed output VERBATIM and its sha256. The board
@@ -392,7 +471,10 @@ def load_reads(round_dir: Path) -> list:
     p = round_dir / "reads.jsonl"
     if not p.is_file():
         return []
-    rows, bought = [], None
+    sp = round_dir / "spec.json"
+    own = json.loads(sp.read_text()) if sp.is_file() else {}
+    own = own if "own_judge" in own else None
+    rows, bought, own_seen = [], None, False
     for n, line in enumerate(p.read_text().splitlines(), 1):
         if not line.strip():
             continue
@@ -407,7 +489,15 @@ def load_reads(round_dir: Path) -> list:
         if cm and (cm.group(4) == "A_DIFFERS") != (cm.group(8) == "PASS"):
             raise Refused(f"reads.jsonl line {n}: check verdict {cm.group(4)} with {cm.group(8)} "
                           "(the reader passes iff A_DIFFERS)")
-        if _PRIMARY1.match(first):
+        if own is not None and not first.startswith("REFUSED:"):
+            try:
+                own_read(r["text"], own)
+            except Refused as e:
+                raise Refused(f"reads.jsonl line {n}: {e}") from e
+            if own_seen:
+                raise Refused(f"reads.jsonl line {n}: the round is read once")
+            own_seen = True
+        elif _PRIMARY1.match(first):
             second = lines[1]
             if not _PRIMARY2.match(second):
                 raise Refused(f"reads.jsonl line {n}: PRIMARY 1 without PRIMARY 2 on the next line "
@@ -502,6 +592,8 @@ def render_two_primaries(tag: str, lines: list) -> list:
 
 def render_round(round_dir: Path, *, require_committed: bool = True) -> list:
     sp = round_dir / "spec.json"
+    if sp.is_file() and "own_judge" in (own := json.loads(sp.read_text())):
+        return render_own_round(round_dir, own, require_committed=require_committed)
     if sp.is_file() and set(json.loads(sp.read_text()).get("rungs", {})) == {"L"}:
         return render_continuation(round_dir, require_committed=require_committed)
     try:

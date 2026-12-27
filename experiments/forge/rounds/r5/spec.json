@@ -1,0 +1,21 @@
+{
+ "round": "r5",
+ "status": "FROZEN 2026-12-27 06:45 (Director, ruling 282). The rule is the page and its reader; this card only names them for the scoreboard, was written the same day after the freeze and before any read, and sets no term.",
+ "page": "docs/research/prereg/r5_turned.md",
+ "own_judge": "experiments.forge.r5_turned",
+ "question": "At 500,000 decisions, does the seat (B+K1) eat more or starve less when every memory it studies is turned by a random number of eye bins?",
+ "baseline": "B+K1",
+ "candidates": [
+  {
+   "id": "T",
+   "source": "inventor",
+   "prior": "2203.04439 (turned memories are the floor SAC baselines stand on); lab_turned.md: 3.17 against 1.58 meals per 1k over the first 200k decisions, 10 of 10 seeds",
+   "change": "each drawn memory turned: sight, motion and push together"
+  }
+ ],
+ "twin": {
+  "id": "X",
+  "change": "sight and motion turned, the push not; must fail"
+ },
+ "priced_kernel_hours": 40
+}
