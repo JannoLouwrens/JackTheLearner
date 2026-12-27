@@ -1,6 +1,7 @@
 # Pre-registration — the water maze once more, at the authors' replay (ORDERS J68 (2); ruling 278; PLAN step 3)
 
 **STATUS: DRAFT 2026-12-26 (JACK).** Stamped only if a told place is of use to the learner (J68) AND J70 passes. Otherwise nothing here flies.
+**Ruled out 2026-12-27 by its own condition:** J70 passed, but a told place was not shown to be of use (`l7_places.md`, `stay_alive.md`). It stays a draft; only a sitting can take it up again.
 
 ## Why
 

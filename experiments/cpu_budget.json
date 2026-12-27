@@ -4151,13 +4151,13 @@
     "2026-12-27": {
       "by_spec": {
         "detached:chain_r4r_2.log": 294.33,
-        "detached:chain_r4r_3.log": 9.62,
-        "detached:chain_r4r_4.log": 9.96,
-        "detached:fly.log": 10.31,
-        "detached:wait.log": 20.21,
-        "detached:waiter.log": 0.5
+        "detached:chain_r4r_3.log": 19.26,
+        "detached:chain_r4r_4.log": 20.06,
+        "detached:fly.log": 126.11,
+        "detached:wait.log": 78.33,
+        "detached:waiter.log": 1.56
       },
-      "used_s": 344.93
+      "used_s": 539.65
     }
   },
   "last_child_s": {

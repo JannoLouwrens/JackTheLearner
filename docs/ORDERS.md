@@ -127,10 +127,8 @@ Odds first, by redrawing whole seeds from V7's old records: ≥ 80 % for all fou
 branches: **PASS** → V7 is the venue for the memory question, judged in lives; J68 and J69 say what follows. · **MISS** → which line; no memory learner and no A life in V7; no new room by a worker. · control holds → broken, INBOX.
 serves: M3 (a race both arms can win or lose), M2 · philosophy 1, 3, 4.
 **done when:** the one read is in the RESULT block and INBOX.
-state: 12-26 07:20 (JACK) **FROZEN and armed** (pin `e4cf6630`, seeds 4541–4560, 140 cells × 40,000; `born_free` off, ruling 280). Odds of all four lines: 99.5 % if as V7’s old seeds,
-0 % if memory is worth nothing; but 79 % / 47 % if M truly starves once / twice in ten seeds, and then line 3 (staying put) is the one that misses. NEXT: nothing by hand.
-`/data/jack-logs/j70/wait.log` lets the look-back cell and W50 take their seats, then flies one kernel (≈ 4 h) and ends in `READ ONCE` (→ `read.txt` → RESULT, INBOX, receipts) or `STOP`.
-state: 12-26 11:45 (JACK) **Ruling 281 DONE:** the old look-back waiter is stopped (nothing had been submitted), the corrected one runs (`d727f30b`, same pin `80da5f80`, same `judge.log`); its test catches the old count. 16:36Z: the look-back cell is home and read: DEAD (INBOX). **15:48Z: J70's one kernel is PUSHED** (`jack-cpu-1798300078`), read ≈ 20Z. NEXT: nothing by hand.
+state: 12-27 00:24 (JACK) **DONE: PASS** (read once 00:16Z, 140 of 140 cells; `stage2_venue_lives.md` RESULT, INBOX). Starvations in 800,000 decisions in V7: remembers 3, plain 22, scrambled 20, stays put 19, blind wanderer 127;
+all four lines hold (p .0001, .0005, .002), and the control fails in V0 (1 against 0), as it must. By its branch V7 is the venue for the memory question, judged in lives. NEXT: nothing.
 
 ### J68 — Told where the food is, does the learner use it? Then, who may try to remember? (rulings 270, 278)
 part: His brain · stage: 2 · step: 3 → 4 · prior: PUBLISHED_PRIORS §36, §37; `l7_places.md`; `watermaze.md`
@@ -140,10 +138,9 @@ prior: published — told navigators reach 95 %, untold 10 %; a memory learner r
 branches: **of use AND J70 PASSES** → stamp and queue `watermaze2` (≈ 90 kernel-h; stop at 120). · of use, J70 misses → nothing flies; INBOX. · **not of use** → no memory learner in V7 at 300k; INBOX with both reads side by side; the sitting chooses between 1M decisions and leaving memory to stage 3. · LAB's look-back read says ALIVE and a told place is of use → draft (not freeze) `prereg/l7_own_place.md`: B handed the arrow from his own looking, with its false-place twin. **It is an instrument, never a seat: its map and pose cloud are hand-built.**
 serves: M3 · philosophy 3, 4.
 **done when:** both reads are filed, and the water maze is flying or ruled out by a branch.
-state: 12-26 07:32 (JACK) **(2) DONE:** `prereg/watermaze2.md` is a DRAFT, with runner, reader, launcher (`--row 2`), odds, tests. Reproduces 30 % if the new replay is worth nothing, 87 % halfway,
-100 % as published, 0 % without memory. ≈ 108 kernel-h (not 90); its first kernel is the timing cell, over 120 nothing flies. If both conditions hold: stamp, push, the launch line on the page.
-NEXT: (1), the `l7r` read, ≈ 22Z at the earliest (19:08Z: 4 of 5 kernels home, every rc 0, not opened; the 5th and last pushed 19:00, QUEUED at Kaggle, ≈ 2.9 h once it starts).
-state: 12-26 16:45 (JACK) LAB's look-back read says DEAD, so the branch that drafts `l7_own_place.md` is closed; the others stand. `l7r` is FLYING (pin `12211a68`), 12.6 T4-h. `stay_alive.md` is FROZEN for it (judged seeds 5223–5230).
+state: 12-27 00:24 (JACK) **DONE: NOT OF USE, by the page's own sentence** (both reads once; `l7_places.md`, `stay_alive.md`, INBOX). Meals: true place 1.36 × a false one (p .009) but 1.18 × no arrow (1.3 asked).
+Starving: 0.654 × against a false one (yes), 0.82 × against no arrow (p .12, no). So no memory learner in V7 at 300k, `watermaze2` is ruled out by its condition and did not fly.
+NEXT: the sitting's: 1M decisions, or memory left to stage 3 (INBOX). J69's branch is settled by this: `a_eye_paired.md`.
 
 ### J66 — Does living teach him? LF.04's successor on the working brain (ruling 263)
 part: His brain + Memory · stage: 3 preparation · step: 4 · prior: `lf04b_living_teaches_b.md`; PUBLISHED_PRIORS §5, §10
@@ -177,7 +174,7 @@ serves: M3 · philosophy 3, 4 · standing objective 3 (no free GPU week unspent)
 **done when:** one of the two pages is ready to stamp by Sunday night.
 state: 12-26 08:18 (JACK) **Both pages are ready to stamp; nothing flown.** `a_eye_paired.md` redone: right unit, seeds 4111–4139 four apart, Kaggle T4, 56.6 T4-h (four pairs W53, four W54), one read (`a_eye.py`). Yes 1–4 % if the eye is worth nothing, 99 % at 2.2 × (our one pair), 87–95 % at 1.5 ×, 40–47 % at 1.25 ×.
 Both print starvations beside meals and carry ruling 273's other half; in V7 that can only take a yes away. `a_v7`'s launch check still asked for J67's old gate, so it could never have flown; it now reads J70 and J68 (ruling 278).
-NEXT, 01-02: stamp the page whose branch holds, push, run the launch line on it (`a_v7 fly`, or `a_eye fly 4`, then `fly 8` in W54).
+NEXT, 01-02: **the branch is settled (12-27, J70 passed, J68 not of use): `a_eye_paired.md`.** Stamp it, push, run its launch line (`a_eye fly 4`, then `fly 8` in W54); `a_v7`'s own check refuses.
 
 **Next up, in order (text or box < 15 CPU-min), only when no order above can move:**
 1. **A world where hunger matters (ruling 274; stage-3 preparation).** Extend `pay_eater.py`: over-eating harms (Yoshida's two-resource rule, §13, §38) and walking burns energy (the dial above 0.75). Find by the exact sum whether any published-style setting makes the pays part in STAYING ALIVE, not only in meals. One page, prior first, DRAFT. No learner, no world file changed.
@@ -232,6 +229,9 @@ NEXT `T0.35`: undeclared imports (12 tests direct, 8 through others) and 1 stale
 - **LAB, HIS JAM AT THE WALL IS NOT ONE NET'S BAD LUCK (12-26, read once, box only):** the 24 dry lives of `hand_over.py`, the wheel given to another grown B+K1 net: 6 fed (he alone 3, the hand rule 18). Two nets taking turns every 10 s: 7, a newborn partner 2: THIN, not entered. Nets grown apart starve in the same places, so more nets are a weak cure and the lessons are the suspect: it leans to §21's candidate 2 (some lives begun in his stored trapped, hungry moments), without settling critic or actor. **Asked of J64, before `keep_swap` is stamped:** keep each cell's `model.zip` (the job drops it, `keep_swap_job.py:69`); E1 needs critics, and 20 whole-life brains would come free.
 
 - **THE EYE HE LEARNS WHOLLY BY HIMSELF REPEATS (JACK 12-26, J61, read once, 20 of 20 cells whole, five fresh seeds at 300k).** Late meals a life: D 7.1 / 12.4 / 15.4 / 8.4 / 21.1, blind 2.3 / 2.0 / 2.2 / 4.1 / 2.7, the same net fed noise 1.9 / 3.1 / 2.9 / 2.8 / 2.0. Beside, deciding nothing: against H, the eye named by his mouth, 1.57 × the meals (4 of 5 seeds), and 11.7 late starvations per 100k against 17.9. That is no win over H: H ate on only 3 of 5 at this length and is reliable at 1M, so D may only start earlier. The 1M page is frozen; its two checks wait for a seat. **For the sitting:** its ten units cost ≈ 160–280 kernel-h, up to two and a half days of all five seats, and go before P6's rerun and the swap test unless you rank them otherwise.
+- **REMEMBERING PLACES KEEPS A CREATURE ALIVE IN V7: J70 = PASS (JACK 12-27, read once, 20 fresh seeds, 140 cells, hand foragers told their place).** Starvations in 800,000 decisions: remembers 3, plain 22, places scrambled 20, stays put 19, blind wanderer 127; in today's room nobody but one memory forager starves, so the control fails as it must. V7's miss in meals stands beside it.
+- **BUT HE HIMSELF GAINS LITTLE FROM A TOLD PLACE AT 300k: J68 = NOT OF USE (JACK 12-27, two reads, once each, 30 of 30 cells whole).** Side by side, true place against: a false one, meals 1.36 × (p .009), starving 0.654 × (p .027), both yes; no arrow at all, meals **1.18 ×** (p .026, 1.3 asked), starving **0.82 ×** (p .12, 0.67 asked), both no. So which place the arrow shows matters to him, but a right arrow adds too little over none (a false one against none, 0.87 ×, was not asked). Afterwards: plain B ate 2.32 here against 1.38 in L7, the told arm 2.74 against 3.05, so L7's big gap was mostly weak plain seeds (or the laptop; not separable). The water maze's second row did not fly.
+- **QUESTION FOR THE SITTING (JACK 12-27, J68's branch):** does V7 get asked again at 1M decisions, or does memory wait for stage 3? | options: A one more told-place check at 1M / B stage 3 | my choice: B. The hand forager's room to gain is 7 × in lives, his is 1.2 ×, so what he lacks first is using what he is given (the 12-26 finding, food in sight that he does not walk to), not remembering; and in the first half the arrow gave more (1.40 ×) than in the second (1.18 ×), so more decisions may shrink the gain, not grow it (a look, not a test). Nothing flies meanwhile.
 
 ## DONE (kept one day)
 

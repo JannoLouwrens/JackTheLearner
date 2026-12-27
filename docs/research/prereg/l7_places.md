@@ -72,4 +72,24 @@ The rule speaks of his average: it can pass with some seeds losing, so the count
 That he can remember a place, or know where he is. The arrow is the simulator's answer, never a part of him. V7 also stays NOT PASSED (its headroom clause).
 
 ## RESULT
-(not flown)
+**Read ONCE 2026-12-27 00:13Z, 30 of 30 cells whole. Places pay, but they do not help him by 1.3 ×: TOLD PAYS is NOT shown.** A true place feeds him better than a false one; it is not shown to feed him
+enough better than no arrow at all.
+
+| late meals per 1k | 5221 | 5222 | 5223 | 5224 | 5225 | 5226 | 5227 | 5228 | 5229 | 5230 | mean |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| B, no arrow | 2.84 | 1.97 | 2.27 | 2.67 | 1.96 | 2.17 | 2.72 | 2.40 | 1.67 | 2.57 | 2.32 |
+| **R**, true place | 2.66 | 2.74 | 3.65 | 3.20 | 2.86 | 2.15 | 3.47 | 2.33 | 2.26 | 2.09 | **2.74** |
+| Rx, false place | 2.80 | 1.41 | 2.15 | 1.87 | 1.89 | 1.57 | 1.93 | 1.65 | 2.47 | 2.36 | 2.01 |
+
+| pair | size (asked 1.3 ×) | p (asked ≤ .05) | seeds | holds |
+|---|---|---|---|---|
+| R over Rx: places pay | 1.36 × | .009 | 7 of 10 | **yes** |
+| R over B: helps him | **1.18 ×** | .026 | 6 of 10 | **no, on size** |
+
+- The gain over no arrow is probably real and small. The size line that stopped it is ruling 270's, added before any judged cell. No line is moved.
+- The arrows were what their arms promised: every remembered place of R's held food; of Rx's, none on nine seeds and 1,375 of 110,969 looks on 5225; none lit at food in sight.
+- Lives by staying alive, same cells: `stay_alive.md`. It says the same: better than the false place, not shown better than none.
+
+**A look afterwards, deciding nothing.** The gap closed mostly because plain B did better, not because the told one did worse: B 1.38 in L7 → 2.32 here, the told arm 3.05 → 2.74. L7 had five seeds, three of them
+with B at or under 1.11; here no B is under 1.67. Seeds, the venue (laptop then, Kaggle T4 now) or both; these records cannot say which. L7's arrow also stood at food in sight, this one never does.
+In the first half (0–150k) R has 1.82 against B's 1.30, so a told place may mostly make him learn sooner. Nobody asked that before the read.

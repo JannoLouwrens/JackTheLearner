@@ -64,4 +64,14 @@ A weakness: a newborn who never eats lasts ≈ 2,700–3,300 decisions, so the c
 - `r4r` says no while meals name P6 → name P6 for food only.
 
 ## RESULT
-(not read)
+**`l7r`, read ONCE 2026-12-27 00:23Z, eight judged seeds: the true place keeps him alive better than a FALSE one; better than NO arrow is NOT shown.**
+
+| pair | starves | p | seeds lower / higher | shown |
+|---|---|---|---|---|
+| R against Rx | **0.654 ×** (asked ≤ 0.67) | .027 | 6 / 2 | **yes**, barely on size |
+| R against B | 0.818 × | .12 | 5 / 3 | **no** |
+
+Mean per 100k over the judged seeds: B 11.9, R 9.8, Rx 14.9. With seeds 5221 and 5222 beside: 0.644 × (p .018) and 0.822 × (p .12), the same answers.
+Both rulers agree here. I had predicted yes on both pairs; wrong on the second. None of the branches above names this pair of answers, so nothing follows from this page; ORDERS J68 has the branch ("not of use").
+
+`r4r`: (not read)

@@ -68,4 +68,25 @@ Runner, reader: `experiments/stage2_venue_lives.py`; seat and one read: `scripts
 short or unmeasured refuses; the door opens once; watching a birth changes no life), `scripts/test_lives_wait.sh`.
 
 ## RESULT
-(not read)
+**Read ONCE 2026-12-27 00:16Z, 140 of 140 cells. PASS: all four lines hold in V7, and the control fails in V0, as it must.** In V7 a creature that is told and remembers places stays alive better
+than one that does not, one that remembers wrong places, and one that stays put.
+
+| starvations in 800,000 decisions (20 seeds) | R plain | M remembers | M-x scrambled | S stays put | W blind |
+|---|---|---|---|---|---|
+| **V7** | 22 | **3** | 20 | 19 | 127 |
+| per 100k | 2.75 | 0.38 | 2.50 | 2.38 | 15.88 |
+| today's room V0 | 0 | 1 | | | |
+
+| line | ratio | p | seeds lower / higher | holds |
+|---|---|---|---|---|
+| 1 M over R | 0.14 × | .0001 | 14 / 0 | yes |
+| 2 M over M-x | 0.15 × | .0005 | 11 / 0 | yes |
+| 3 M over S | 0.16 × | .002 | 9 / 0 | yes |
+| 4 R's sum against W's | 0.17 × | | | yes |
+| control: M over R in V0 | none starve but one M | 1.0 | 0 / 1 | **fails, as asked** |
+
+- M did starve 3 times in 20 seeds, so the old seeds' zero was not a true zero, as feared; the lines held all the same. PASS was the prediction.
+- Beside, deciding nothing. All meals per 1k in V7: M 5.77, M-x 2.41, R 2.20, S 2.10, W 0.77; in V0: M 5.34, R 4.54. Deaths of another cause in V7: 3, 4, 3, 4, 2 (R, M, M-x, S, W).
+  Births > 2 cm inside the stairs: 4 of W's 149, of which 3 starved, and none in V7's other arms; 1 each in V0, neither starved.
+- **V7 still did not pass in meals** (12-23, headroom on 7 seeds of 10, 8 needed). That stands.
+- These are hand foragers who are TOLD where they are. Whether a learner uses a told place there is `l7_places.md`, read the same night: not shown.

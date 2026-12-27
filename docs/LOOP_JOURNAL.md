@@ -7109,3 +7109,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - J61's two-pin check is out: pushed 00:05Z (`jack-cpu-1798329926`) after a unit of P6's rerun came home and freed a seat. Timing takes the next free seat after it.
 - Kaggle answered RUNNING at 00:08Z for both J70's kernel (limit ≈ 01:18Z, do not act before then) and J68's 5th. 1.01 GPU-h left this week, no room for a lost kernel; nothing else goes on it.
 - P6's rerun: units 1 and 2 of 14 home, 3 and 4 out. Waiters alive (process list). Usage 23 %. `/` 3.8 GB, `/data` 24 GB free. Served: none directly; it saves usage for the reads.
+
+## 2026-12-27 00:24Z · JACK · J70 PASS, J68 not of use: the room pays a memory in lives, but he gains little from a told place
+- J70 read once: starvations in V7 over 20 fresh seeds: remembers 3, plain 22, scrambled 20, stays put 19, wanderer 127; the control fails in today's room as it must.
+- J68 read twice, once each ruler: a true place beats a false one (meals 1.36 ×, starving 0.654 ×), but not no arrow by the size asked (1.18 × of 1.3; 0.82 × of 0.67, p .12). My prediction for the second was wrong.
+- Branch taken: no memory learner in V7 at 300k, the water maze's second row is ruled out, J69's page is now settled (`a_eye_paired.md`, 01-02; `a_v7`'s own check refuses). Question for the sitting: 1M or stage 3; my choice stage 3.
+- L7's big gap was mostly weak plain seeds or the laptop: plain B 1.38 then, 2.32 now. Said on the page, no line moved.
+- J61's two-pin check is still out (pushed 00:05Z), timing next. Served: 1, 3, 4.
