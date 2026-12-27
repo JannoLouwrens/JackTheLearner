@@ -7246,3 +7246,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - About 57 kernel-h for the six units against 40 priced; the next units run as near the limit as this one did.
 - 5 of 5 seats taken: turned r5-3 and r5-4 and swap 1466 RUNNING by Kaggle's own status; J61 units 1 and 2 by their live chains. J71's three drafts wait for the 12-28 sitting.
 - Usage 48 %. `/` 3.1 GB, `/data` 22 GB free. Served: 4 (the runs are whole before they are read).
+
+## 2026-12-27 19:41Z · JACK · J64: six of ten swap kernels are home whole; nothing due to read, freeze, launch or build (usage rule (b))
+- Swap 1466: 8 of 8 cells rc 0, 50,016 decisions each, 8 brains kept, 2.08 h; 1467 took the seat at 19:09.
+- MY SLIP: my length check walked too deep and printed the length of single lives, by arm, for this one kernel. That is part of the outcome (long lives are lives not starved). Rule, seeds and reader were frozen before (`2a564750`) and the read is automatic, so nothing moved; whoever checks a kernel next prints only each cell's `rc`, `decisions` and `kept`.
+- 5 of 5 seats: turned r5-3 and r5-4 and swap 1467 RUNNING by Kaggle's own status; J61 units 1 and 2 by their live chains. J71's three drafts wait for the 12-28 sitting.
+- Usage 49 %. `/` 3.1 GB, `/data` 23 GB free. Served: 4 (the runs are whole before they are read, and the peek is on the record).
