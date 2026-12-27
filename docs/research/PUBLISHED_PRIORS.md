@@ -719,47 +719,48 @@ Long form: `/data/jack-research/research_notes/walking_layer/` (`part_a_yu2018.m
 
 **Not verified.** The curve figures (iterations read by eye); the Zoo table (read through a summariser); Heess 2017's and the PPO paper's humanoid step counts; the original SAC paper's Humanoid curves; Kaggle-kernel speed (box figure only, loaded 2-core ARM); ports searched once.
 
-## 17. Copying the hand forager into his network, and a learner handed the direction to food (2026-11-18; serves order J15, rows E2b and E2c; plan part "Learning to eat")
+## 17. Teaching him to use what he is given: lives begun in hard moments, a hand rule that steers for a while, a direction handed to him (re-checked 2026-12-27 vs 2017–26 work and our `hand_over`, J68; written 11-18; serves M3, forge round 5 (H1, H2), J68's question; plan part "Learning to eat"; extends §21)
 
-*Re-check in progress 2026-12-27 (04:10 UTC), because a hand rule feeds 18 of 24 of his starving lives and he 3, and a told arrow hardly helps him: what makes a learner USE what he is given? (a) lives begun in his own hard moments (forge H1/H2), (b) a teacher's label on his own states, (c) a handed direction. The text below is of 11-18 until replaced; notes `/data/jack-research/sec17r_1227/`.*
+Long form: `/data/jack-research/sec17r_1227/` (`section_long.md`, `A`–`C/notes.md`, `ours/`); the 11-18 text, all its cloning findings: `/data/jack-research/sec17_as_of_2026-11-18.md`. *plot* = read off a figure, (inf) our reasoning.
 
-**Question.** J15's `prior:` pointed here; no such text existed. (a) A scripted teacher WITH memory copied by plain regression into a net WITHOUT memory, no corrections: what happens? (b) What does a learner handed bearing and distance to its goal need, and prove? Long form: `/data/jack-research/research_notes/j15_clone/`. Read in LaTeX source unless under Not verified.
+**Question.** Dry and stuck, he feeds himself in 3 of 24 lives; a hand rule on his own food bins, 18. Told where food is he eats 1.18 ×, short of the size asked. What teaches a learner to use what it has?
 
-**Already known.**
-- Regression on teacher-only states drifts (error ~T²) and more data does not cure it: Super Tux Kart supervised "does not improve as more data is collected", corrections reach 0 falls/lap in ~15k points; Mario sticks where the expert never stood ([1011.0686](https://arxiv.org/abs/1011.0686)).
-- A teacher that is Markov on the student's own input clones easily: 25 trajectories → 77–95% of expert ([1606.03476](https://arxiv.org/abs/1606.03476) T3). At 1M samples (ours): HalfCheetah-expert 105.2 ± 1.7, Hopper 111.5 ± 1.3, Walker2d 56.0 ± 24.9 ([2106.06860](https://arxiv.org/abs/2106.06860) T1).
-- **Imitation gap** ([2007.12173](https://arxiv.org/abs/2007.12173) T1): a student blind to what the teacher knows learns the AVERAGE of its choices. Best of BC/DAgger 0.88 with a matched view; 0.00–0.11 where the teacher remembers a switch.
-- Squared error on a teacher that picks at random: MLP+MSE 0.67 on the first reach, **0 on the three later stages** of scripted block-push; 0.98 on unimodal CARLA ([2206.11251](https://arxiv.org/abs/2206.11251)).
-- Privileged teacher → sensor student (CARLA): offline 16–20% success; teacher labelling the student's OWN states 64%; plus every-branch labels 100 ([1912.12294](https://arxiv.org/abs/1912.12294)). Walking: teacher 76.2, student with history 73.5, without 52.1 ([2107.04034](https://arxiv.org/abs/2107.04034)).
-- History in an OFFLINE clone often hurts (it copies its last action): Ant single frame 1,300, history RNN −311; Humanoid 587 / 367 ([2010.14876](https://arxiv.org/abs/2010.14876)).
-- Handed direction, navigation: a blind agent with GPS+compass reaches SPL 0.42 / success 0.62 at 75M steps ([1904.01201](https://arxiv.org/abs/1904.01201)), 0.973 success at 2.5B ([1911.00357](https://arxiv.org/abs/1911.00357)); direction removed, success 0.948 → 0.099 ([2009.03231](https://arxiv.org/abs/2009.03231)). The oracle swap is the field's perception-vs-control test ([2206.00997](https://arxiv.org/abs/2206.00997)).
-- Handed goal, small budgets, DENSE reward: state SAC reacher-easy 746 ± 25 ([2004.04136](https://arxiv.org/abs/2004.04136)) or 919 ± 123 ([2004.13649](https://arxiv.org/abs/2004.13649)) at 100k. Repeated reaching: SAC PointGoal1 27.0 ± 1.5 at 1M (OmniSafe table, shaped).
-- Gathering WITHOUT a direction: Swimmer-Gather 0.0 for all algorithms at 25M ([1604.06778](https://arxiv.org/abs/1604.06778)); Ant-Gather ~3 apples at 10M ([1805.08296](https://arxiv.org/abs/1805.08296)).
+**Already known**
+- **Restarts from own stored states, judged on ordinary starts.** Robot arms, PPO ([2611.37967](https://arxiv.org/abs/2611.37967)): .36 → .99 on one task, ≈ level on two; **share none / .1 / .3 / .5 of starts: .70 / .69 / .70 / .55 (p .044, harm).** Card game, PPO 50M, half the starts where it had lost ([2611.12088](https://arxiv.org/abs/2611.12088)): wins 7.0 → 10.6 % for one character, 5.6 → 5.6 for the other; **only the last fight drilled: 138 → 102 wins (p .013).** Only SAC test ([thesis](https://www.ias.informatik.tu-darmstadt.de/uploads/Team/NicoBohlinger/michelle_saia_master_thesis.pdf), 5 seeds, *plot*): ant maze .14 → .19–.86 at 4M; Fetch at 600k all worse.
+- **A scripted teacher acts, its steps enter the replay, it leaves.** SAC, 1M, 50–100 seeds ([2605.09109](https://arxiv.org/abs/2605.09109)): aircraft −6,099 → 9,651 (teacher 4,766), cheetah 667 → 774 (291), tank 243 → 237; a mistuned teacher left cheetah far below SAC alone (*plot*). Dose on MountainCar: 3,000 steps solved it, 1,000 left nothing ([2603.17468](https://arxiv.org/abs/2603.17468), SAC 200k, *plot*). Failure: 48 % teacher steps, still 0 until ≈ 4.5M on a hard hook task ([1812.06298](https://arxiv.org/abs/1812.06298), DDPG, *plot*).
+- **A learner not charged for being rescued learns to need it:** success .00 against .85 ([2110.06831](https://arxiv.org/abs/2110.06831), 200k).
+- An imitation pull must fade: kept 41, gone by 10 % of training 59–61, scratch 52 ([1803.03835](https://arxiv.org/abs/1803.03835), 10¹⁰ frames).
+- **A direction handed over is often not learned from sparse pay.** SAC, 24 rays + goal distance and angle, ≤ 200k: 100 / 0 / 0 / 25 % on four maps, hand rule 62–100 ([2408.05744](https://arxiv.org/abs/2408.05744)). TD3, rays + goal: 13 % at 100k, 58 % at 500k ([2210.04839](https://arxiv.org/abs/2210.04839)).
+- From 11-18, standing: copying a teacher drifts, and fails where it knows what the student cannot see (.88 → ≤ .11, [2007.12173](https://arxiv.org/abs/2007.12173)); labels on the student's OWN states 16–20 → 64 % ([1912.12294](https://arxiv.org/abs/1912.12294)).
 
-**Ours, measured** (seeds 701–712, 269,524 decisions). A target is held on **0.551** of decisions (per seed 0.445–0.698), not the state line's 0.993 (smoke seed 153). Only actions 6–7 vary. With no target the teacher steers along ONE of ~38 open rays, drawn at random, held ≤ 25 decisions (`eye_forager.py:293-299`): 45% of the lesson is a coin the row cannot see. A 90-s copy of the student on unseen worlds: R² 0.29 / −0.11 with a target, ≤ 0 without; its push 0.38 / 0.24 against the teacher's 0.63.
+**Ours, a sum off files (`ours/share.txt`; decides nothing)**
+- ≈ 82 births in 500k. Born at energy .4, nine grown nets ate in 54 of 63 lives, median 36 decisions. So **H1 at 20 % of births buys ≈ 14 hungry meals, 0.9 % of his life; at every birth ≈ 70 and 4 %**, mostly easy ones.
+- Left alone, a dry life runs ≈ 665 more decisions and 1 in 8 eats. H2 at 20 % of decisions from there ≈ 150 starts, ≈ 19 meals: **stuck starts alone mostly repeat failure.**
 
-**Candidates.**
-1. *Plain regression, as frozen.* Proven for realizable teachers, ≤ 1,000 steps. At ours (inf): approaches food it sees; with none in view, a weak push toward the mean open direction. Bar of 5 meals: unknown, leaning miss.
-2. *The teacher labels the student's own lives* (DAgger). 16 → 64% in CARLA; our teacher labels for free. Cures drift and stuck states, NOT averaging over a random heading. A short history only with this; offline it is the copycat (−311).
-3. *A teacher the row determines* — wander along THE most open ray, no draw. Makes the lesson realizable (0.88-class). It is a new ruler: it must re-pass gate 2 first.
+**Candidates**
+1. **H2 from starts of mixed outcome:** stored some time before the end, from many places, weighted .1 + 4q(1 − q), q = share lost (2611.12088). No teacher. Record: helps about half the time.
+2. **H2 + the hand rule for the first ≈ 50 decisions, fading to none.** ≈ 3 in 4 fed. Only in practice starts, which he cannot bring about, so he cannot learn to seek rescue (inf). Store the pushes really made. **It steers his body ("never his puppeteers"): an instrument unless the Director rules otherwise.**
+3. **H1:** at EVERY birth or not at all.
 
-**Ours beside theirs.**
+**Ours beside theirs**
 
-| Setting | Published success | Ours (file:line) | Cost |
+| setting | published | ours | cost |
 |---|---|---|---|
-| Teacher vs student view | same input, Markov | timers, bans, target, random heading (`eye_forager.py:221-299`) | 0.88 → ≤ 0.11 |
-| Loss on random choices | unimodal 0.98 | MSE on a 38-way draw (`forager_clone.py:182`) | averaging; inertia |
-| Horizon | ≤ 1,000 | 9,000 (`forager_clone.py:99`) | drift, no recovery data |
-| Hold-out | — | random 10% of the same lives; last action predicts next at R² 0.86 | rosier than unseen worlds |
-| E2c reward | dense or shaped | +100 on eating, drain (J11) | sparse: Fetch-class DDPG "often not able to learn" ([1802.09464](https://arxiv.org/abs/1802.09464)) |
-| E2c bearing | lidar, or cos/sin | radians / π — jumps at ±π (rule E2c) | Safety Gym warns of the wrap-around |
-| E2c control | input removed and retrained | random fixed point | a fixed point leaks odometry; add zeroed |
+| share | .1–.3 of STARTS | 10–20 % of DECISIONS (`FORGE_POOL.md:65`) | DIFFERS: 20 % ≈ 70 % of starts; which unit matters is unknown |
+| what is restored | whole state | foods re-laid each birth (`jack_env.py:172`), no state copy (`memory_floor.py:40`) | store foods, pose, needs |
+| hungry birth | – | `random_needs` lowers health too (`jack_env.py:990`) | needs an energy-only option |
+| redraws | none | every 50k, replay kept | untested |
+| arrow | cos, sin, distance | same (`told_place.py:5`), normalised | size of the numbers is not the cause (inf) |
 
-**Known-answer check.** Clone: `train_clone` on D4RL hopper-expert should score 111.5 ± 1.3 (not Walker2d); minutes at our 4.4 CPU-s per 1e5 samples (inf). E2c: B's SAC rows already reproduce; DMC reacher-easy at 100k has no single published number (746 vs 919).
+**Known-answer check.** MountainCarContinuous, B's SAC, 200k: alone ≈ −3, one 3,000-step takeover ≈ 94, 1,000 nothing (*plot*). Proves takeover code; ≈ 1–2 CPU-h a run (est.). Restarts: no cheap row found.
 
-**What the record does NOT answer.** (i) Whether a memoryless clone of THIS teacher clears 5 meals — the frozen kernel, ~9 h; prediction: miss, or a pass carried by the 55% of decisions with a target; read the clone's push on no-target frames first. (ii) Survival by repeated eating with the direction handed, at 300k: nobody published it. Prediction (inf): first reliable reach 50k–200k; a miss at 300k is weak evidence.
+**What the record does NOT answer**
+- **First, §21's E1** (critic or actor), ≈ 15 box-min.
+- **Which starts are mid-range?** Before H2 is frozen, play saved brains on from stored states at energy .5 / .4 / .3 / .2; no training. Predict 15–25 % fed once jammed under .3; use the band near half.
+- **H2 against starts in fed moments;** with candidate 2, also a random-push twin. ≈ 49 kernel-h an arm. Predict starvations .7–.9 ×, which 20 seeds would mostly miss; with the rule .5–.7 ×. Judge ordinary births only, rule gone.
+- **Does he read the arrow?** L7-R's saved brains, the arrow alone turned 16 ways on stored looks: do push and critic follow? Minutes. Neither → too few arrow-led meals (my guess, 60 %); critic only → the actor.
 
-**Not verified.** Ross & Bagnell 2010; Kart/Mario and DART baselines (figures); Walsman 2023; Ortega 2021 (abstract only); PointGoal1 curve at 300k; D4RL BC's network and normalisation; whether food textures change per world.
+**Not verified:** *plot* values; seeds in 2408.05744, 2603.17468; 2605.09109's text and plots partly disagree. **Not found:** hungry or near-death starts, with against without, in any survival agent; restarts or teacher steps under redraws; a rule steering only in a learner's own stuck moments; SAC with rays, goal on against off, ≤ 1M.
 
 ## 18. The other senses, all together: touch, balance, taste, pain, temperature, body-state, and many senses in one small brain (2026-11-19; serves PLAN part "Other senses, all together" (step 0), M5; stage 3)
 
