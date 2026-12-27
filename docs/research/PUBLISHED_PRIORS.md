@@ -13,6 +13,8 @@
 
 Long form: `/data/jack-research/reports/sec1_recheck_which_brain_2026-11-26.md` — it holds the whole 11-15 text (its findings stand unless corrected here) and the three parts' notes.
 
+**RE-CHECK UNDER WAY 2026-12-27 16:10 (serves J69, M3): what has appeared since 11-26 on world model against replay learner at ≤ 1M steps with sparse food, needs or missing memory; does the prediction loss alone carry the gain; what a paired seeing/blind test should show. Notes: `/data/jack-research/sec1r_1227/`. Until this line goes, the text below stands as of 11-26 (copy: `/data/jack-research/sec1_as_of_2026-11-26.md`).**
+
 **Question.** Does the 11-15 advice — world model A the main brain, replay learner B "the cheap control", A 10–200× more sample-efficient — survive what was published since? What does A cost with no Mac?
 
 **Already known**
