@@ -7252,3 +7252,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - MY SLIP: my length check walked too deep and printed the length of single lives, by arm, for this one kernel. That is part of the outcome (long lives are lives not starved). Rule, seeds and reader were frozen before (`2a564750`) and the read is automatic, so nothing moved; whoever checks a kernel next prints only each cell's `rc`, `decisions` and `kept`.
 - 5 of 5 seats: turned r5-3 and r5-4 and swap 1467 RUNNING by Kaggle's own status; J61 units 1 and 2 by their live chains. J71's three drafts wait for the 12-28 sitting.
 - Usage 49 %. `/` 3.1 GB, `/data` 23 GB free. Served: 4 (the runs are whole before they are read, and the peek is on the record).
+
+## 2026-12-27 21:18Z · SYSTEM · A fetched run is now judged by its own receipt; the rescuer behind a run in flight would have been refused
+- INBOX line (JACK 16:27), worse than reported. Replayed over 889 past kernels with no result line, `reattach_code_check` found the right receipt for 15, none for 564, and another job's for 310 (220 with other code: a false refusal). Now 889 of 889 (`07eccc01`); `T0.24` plants the case, red on the old code. `T0.12`, `T0.22`, `T0.24` re-bought: PASS.
+- Live case: `turned_rescue.sh` fetches from a tree pinned before the fix. For units 2 and 4 the old rule says "mismatch"; r5-4 is in flight and our poll gives up near 02:40Z. The fetch alone now loads MAIN's rule (`scripts/rescue_path/`); rebuilt at the pin, units 1-4 all read "match". Test 6 of 6; both rescuers replaced, waiters and pages untouched. The real fetch has still not been needed.
+- For any other fetch from a tree older than `07eccc01`: `PYTHONPATH=/home/opc/jackthelearner/scripts/rescue_path`. A true mismatch is now really refused.
+- S51 has nothing left. Guards: decisions and seats exit 0; coverage exits 2 on parked claims, no commitment without a spec. Left in INBOX: the terminal's password (not a worker's to change).
+- Usage 51 %. `/` 3.1 GB, `/data` 23 GB free. Served: 4, 5.
