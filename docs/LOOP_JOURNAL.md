@@ -7199,3 +7199,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - My check of its shape also printed the number of lives per cell (6-9). No meals or starvations were seen, and the frozen rule does not use that number.
 - 5 of 5 seats RUNNING by Kaggle's own status: J61 units 1 (second segment) and 2, turned r5-1 and r5-2, swap 1462. J72 and P6's rerun 8-14 wait in the queue; J71 waits for the sitting.
 - Usage 38 %. `/` 3.0 GB, `/data` 24 GB free. Served: 4 (the runs are whole before they are read).
+
+## 2026-12-27 12:43Z · JACK · J64: the swap test's second kernel is home whole; nothing due to read, freeze, launch or build (usage rule (b))
+- Swap 1462: 8 of 8 cells rc 0, 50,016 decisions each, 8 brains kept, 1.74 h (1461 took 2.06): about 19 kernel-h for the ten. Results not opened.
+- 5 of 5 seats RUNNING by Kaggle's own status: J61 units 1 (second segment) and 2, turned r5-1 and r5-2, swap 1463. J72 and P6's rerun 8-14 wait in the queue; J71 waits for the sitting.
+- Found while listing processes: the web terminal's password is readable in `ps` (INBOX, value not written; it did land in this session's own transcript).
+- Usage 41 %. `/` 2.9 GB, `/data` 24 GB free. Served: 4 (the runs are whole before they are read).
