@@ -13,5 +13,7 @@ go() { # name units prefix decisions mode wanted
 go whole 10 e41m_s 1000000 e41m "READ ONCE"
 go half 10 e41m_s 500000 e41m "STOP: not whole"
 go nine 9 e41m_s 1000000 e41m "waiting for 10"
+go l7m 4 l7m_s 300000 l7m "READ ONCE"
+go l7half 4 l7m_s 150000 l7m "STOP: not whole"
 go r4 17 r4_s 500000 "" "READ ONCE"
 [ $fail = 0 ] && echo PASS || echo FAIL; exit $fail

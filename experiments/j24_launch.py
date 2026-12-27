@@ -274,6 +274,12 @@ VARIANTS = {
              "out": Path("/data/jack-logs/e4/1m/chains"), "tag": "e41m",
              "timing": Path("/data/jack-logs/e4/1m/timing_kernel.json"),
              "timing_cells": (("E41M-D", 980), ("H1M-H", 980)), "max_segments": 5},
+    # J72 (prereg/l7_machine.md, ruling 289): plain L7-B again, 300k, Kaggle CPU, ten cells -> 4 units. The page is checked at --pin;
+    # the kernel runs l7r's own commit (`code_pin`), whose own page is the file its hash check reads.
+    "l7m": {"prereg": "docs/research/prereg/l7_machine.md", "arms": ("L7-B",),
+            "out": Path("/data/jack-logs/j72/chains"), "tag": "l7m",
+            "timing": Path("/data/jack-logs/j72/timing_kernel.json"), "est_hours": 4.5,
+            "code_pin": "12211a68ad905056b86d5c4fabd7dfb8a916d568", "code_page": "docs/research/prereg/l7_places.md"},
 }
 
 
@@ -321,6 +327,12 @@ def l7r_pack() -> dict:
     """{unit: [(arm, seed), ...]} — two seeds' six cells, a unit -> 5 units (a seed's three stay together)."""
     from experiments.pilot_b2 import L7R_SEEDS
     return {i // 2 + 1: [(a, s) for s in L7R_SEEDS[i:i + 2] for a in jc.L7R_ARMS] for i in range(0, len(L7R_SEEDS), 2)}
+
+
+def l7m_pack() -> dict:
+    """{unit: [("L7-B", seed), ...]} — old (5201-5205) and new (5221-5225) seeds mixed in every kernel -> 4 units."""
+    from experiments.l7_machine import UNITS
+    return {i + 1: [("L7-B", s) for s in u] for i, u in enumerate(UNITS)}
 
 
 def r3_pack() -> dict:
@@ -461,7 +473,7 @@ def s2m_pack() -> dict:
 
 # Tags whose cells use stage2_read's contract (jc.s2_cell): stage 2's arms and
 # J49's E2 (same late-meals reader, seed + blind twin). Everything else: er_cell.
-S2_TAGS = ("s2", "s2m", "e2", "e2b", "e2c", "e3", "s2h", "h1m", "e4b", "e4r", "l7r", "lf4", "lf4p")   # s2h (J63): S2's 500k; e2b/e2c/e3: s2 contract, late >= 150k (jc.E2B_LATE_FROM)
+S2_TAGS = ("s2", "s2m", "e2", "e2b", "e2c", "e3", "s2h", "h1m", "e4b", "e4r", "l7r", "l7m", "lf4", "lf4p")   # s2h (J63): S2's 500k; e2b/e2c/e3: s2 contract, late >= 150k (jc.E2B_LATE_FROM)
 # e3 added 12-16 (J57, before its freeze): E3 records carry `lives`, not `race`, so under
 # er_cell `_whole` read EVERY E3 cell not whole and a chain would carry a finished unit.
 PACK = None          # {unit: cells} for a packed variant; None = one seed's ARMS a kernel
@@ -505,7 +517,7 @@ MAX_SEGS = rr.MAX_SEGMENTS
 def set_variant(name: str) -> None:
     global PREREG, ARMS, OUT, SEGS, TAG, TIMING_FILE, SEEDS, PACK, RUN_T, RELAUNCH, TIMING_CELLS, STAMP, MAX_SEGS
     global RESUME, COUNTED, TIMING_EST_H, TIMING_TIMEOUT_S, GPU_TIMING_CELLS, GPU_TIMING_FILE
-    global VENUE, EST_HOURS, ARM_T
+    global VENUE, EST_HOURS, ARM_T, CODE_PIN, CODE_PAGE
     if name not in VARIANTS:
         raise rr.Refused(f"j24_launch: no variant {name!r} (have {sorted(VARIANTS)})")
     v = VARIANTS[name]
@@ -519,6 +531,7 @@ def set_variant(name: str) -> None:
     TIMING_TIMEOUT_S = int(v.get("timing_timeout_s", 3 * 3600))
     GPU_TIMING_CELLS = v.get("gpu_timing_cells")   # None = this variant has no GPU venue
     GPU_TIMING_FILE = v.get("gpu_timing")
+    CODE_PIN, CODE_PAGE = v.get("code_pin"), v.get("code_page")   # None = the kernel runs --pin itself
     VENUE = v.get("venue", "kaggle-cpu")       # the race kernels' venue (ruling 217 (e))
     if VENUE not in VENUES:
         raise rr.Refused(f"j24_launch: variant {name!r} venue {VENUE!r}; have {VENUES}")
@@ -602,6 +615,10 @@ def set_variant(name: str) -> None:
     elif name == "h1m":
         from experiments.pilot_b2 import H1M_T
         PACK, RUN_T = h1m_pack(), H1M_T
+        SEEDS = tuple(sorted(PACK))
+    elif name == "l7m":
+        from experiments.pilot_b2 import L7_T
+        PACK, RUN_T = l7m_pack(), L7_T
         SEEDS = tuple(sorted(PACK))
     elif name == "e41m":
         from experiments.pilot_b2 import H1M_T
@@ -828,6 +845,10 @@ def job_body(seed: int, pin: str, segment: int = 0, T: int | None = None,
         expect = [(str(a), int(sd), int(n)) for a, sd, n in expect]
         if sorted((a, sd) for a, sd, _ in expect) != sorted(map(tuple, cl)):
             raise rr.Refused(f"j24_launch: relaunch receipts {expect} are not the cells {cl}")
+    page, code = PREREG, pin
+    if CODE_PIN:             # the page is frozen at `pin`; the kernel runs CODE_PIN and hashes a page that commit has
+        page, code = CODE_PAGE, CODE_PIN
+        text = subprocess.run(["git", "-C", str(REPO), "show", f"{code}:{page}"], capture_output=True, check=True).stdout
     job = _JOB
     if VENUE == "kaggle-gpu":   # ruling 217 (e): the probe's splice; CPU bodies byte-equal
         first = job.index("\n", job.index("+ __PINS__, check=True)")) + 1
@@ -838,13 +859,14 @@ def job_body(seed: int, pin: str, segment: int = 0, T: int | None = None,
             .replace("__CELLS__", repr([tuple(c) for c in cl]))
             .replace("__T__", repr(kernel_T(cl, T or RUN_T or J24_T)))
             .replace("__PINS__", repr(list(KERNEL_PINS)))
-            .replace("__PREREG__", repr(PREREG))
+            .replace("__PREREG__", repr(page))
             .replace("__PREREG_SHA__", repr(hashlib.sha256(text).hexdigest()))
             .replace("__SUMMARY__", repr(SUMMARY))
             .replace("__ROUND__", repr(TAG))
-            .replace("__PIN__", repr(pin)))
+            .replace("__PIN__", repr(code)))
 
 
+CODE_PIN = CODE_PAGE = None   # the variant's (`code_pin`); set_variant resets them
 EST_HOURS = 7.5   # the variant's (`est_hours`); set_variant resets it
 VENUE = "kaggle-cpu"
 SEGS = OUT / "segments"
@@ -879,7 +901,7 @@ def kernel(seed: int, pin: str, segment: int = 0) -> dict:
         sources = [rl["mount"]]
     moved = None
     if segment:
-        if prior[-1].get("pin") != pin:
+        if prior[-1].get("pin") != (CODE_PIN or pin):
             moved = pin_move(seed, segment, prior, pin)
         cl = rr.resumable(prior[-1])
         if not cl:
@@ -915,7 +937,7 @@ def kernel(seed: int, pin: str, segment: int = 0) -> dict:
         r = _from_artifacts(sub.artifacts, cl)
         if r is None:
             raise RuntimeError(f"j24 kernel s{seed} seg{segment}: {sub.message}")
-        r.update(round=TAG, rung="J24", pin=pin, segment=int(segment),
+        r.update(round=TAG, rung="J24", pin=CODE_PIN or pin, segment=int(segment),
                  spec_sha256=hashlib.sha256(prereg_at(pin)).hexdigest())
     r["kernel"] = {"job_id": sub.job_id, "duration_s": sub.duration_s,
                    "charge_seconds": sub.charge_seconds, "name": f"{TAG}_s{seed}", "pin": pin}
