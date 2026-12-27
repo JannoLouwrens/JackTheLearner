@@ -7226,3 +7226,11 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - `T0.17` and `LF.04b` carry their dispositions: `fail_unowned` 1 -> 0. `live_unauditable_pairs` 12 at floor 12, nothing to lower.
 - Side effect, asked in INBOX: any edit of `jack_env.py` now stales `XL.00` (4 more specs unreachable until it is re-bought). The two test files are 2 lines shorter net; the registry grew 6.
 - Guards: every commitment has a spec, no decision without a default, no act needed on the seats. Served: 4.
+
+## 2026-12-27 16:27Z · JACK · J64: a run about to outlast our own watcher now has a rescuer; three pieces came home whole, no read due
+- Turned unit 1 was running at 9.4 h (unit 2 took 8.3). Our poll stops at 11 h, Kaggle's CPU limit is 12; after our stop the waiter ends, units 3 and 5 never fly and a restart is refused ("already home").
+- `scripts/turned_rescue.sh`, one behind each waiter, both alive: fetches the pushed kernel, flies the rest through the frozen waiter, reads once. Test 5 of 5 with a planted Kaggle, through the frozen waiter's own code; the real fetch has not been needed yet. Page, rule and seeds untouched.
+- Home by exit code and length only: swap 1464 (8 cells), turned unit 2 (4 cells, 500k), J61 unit 1's second segment (H 1M, D 620k). Results not opened.
+- 4 kernels asked of Kaggle here plus turned unit 1: all five RUNNING. CPU waiters 11 of a cap of 12: one free place for any other lane.
+- INBOX: the check that a fetched kernel ran our code is skipped by a sub-second rounding.
+- Usage 45 %. `/` 3.1 GB, `/data` 23 GB free. Served: 4, 5 (the read does not die while workers are stopped on Tuesday).
