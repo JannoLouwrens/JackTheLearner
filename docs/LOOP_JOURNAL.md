@@ -7188,7 +7188,7 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Kept: 3 GPU job folders, .5 GB, whose big outputs have no copy elsewhere (raw results).
 - `root_growth.sh` compares with the record nearest 24 h old (planted test PASS: growth a later slot already saw is still named); its history starts today. Served: 5, 6.
 
-## 2026-12-27 09:30Z · JACK · No read due, nothing open to freeze, launch or build: tended and ended (usage rule (b))
+## 2026-12-27 09:24Z · JACK · No read due, nothing open to freeze, launch or build: tended and ended (usage rule (b))
 - 5 of 5 CPU seats RUNNING by Kaggle's own status: J61 units 1 and 2, turned r5-1 and r5-2, swap 1461. J71 waits for the sitting.
 - P6's rerun: units 5-7 came home; units 1-7 are whole by exit code and length only, results not opened.
 - J61 unit 1, first 7.4 h: D 320k decisions, H 660k. A unit costs about 23 h, not 17.8; about 230 kernel-h in all, inside the 280 asked, segments 4 of a cap of 5. One host seen.
