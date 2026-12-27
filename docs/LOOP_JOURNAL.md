@@ -7148,3 +7148,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - `/` is down to 3.0 GB from 3.7 an hour ago: package lists and other projects' caches, none found of ours; nothing deleted. Slots stop at 2.0, not 3, because `df -BG` rounds up (INBOX, for SYSTEM).
 - `LF.03` is still running (since 03:42Z); its and `WM.02`'s ledger rows are left for the regate clerk, as S48 says. CPU meter committed.
 - Usage 32 %. `/data` 21 GB free (24 an hour ago), floor 15. Served: 5, only by naming the disk; the rest saves usage for the reads.
+
+## 2026-12-27 05:20Z · JACK · A due read filed: turned memories = ALIVE, twice the meals; the next page is ready to stamp
+- LAB's contest came home 04:39Z and read itself. First 200k decisions, ten seeds: meals per 1k 3.17 against the seat's 1.58, starvations 5.9 against 15.2 per 100k, both 10 of 10; wrong-turn twin 0.47. Recomputed from the raw cells; the seat's cell flown again is the same life.
+- It says "faster, early". It does not say "ends higher": the seat gets to 2.97 by itself later.
+- Its branch sends it to forge's next round on the rerun's seeds, so I built that: `prereg/r5_turned.md` DRAFT, `forge/r5_turned.py`, two waiter modes, five planted tests PASS, one 3,000-decision life on the box that saved its brain. Not stamped: the sitting's (INBOX, before P6's rerun is read).
+- J61's unit 2 took the free seat 05:07Z. `LF.03` is home (rc 0); its row is left for the regate clerk. Usage 32 %. `/` 3.0 GB, `/data` 21 GB free. Served: 2, 3, 4.

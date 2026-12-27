@@ -105,7 +105,7 @@ Full text of folded entries is in git (`git log -p docs/LAB.md`).
 - 12-26 · **One lesson for sixteen bearings** (Learning core; `lab_turned.py`, `lab_turned_learn.py`, page `prereg/lab_turned.md`; long form in git at `a20edf82`).
   **Bet:** turn all he sees by one bin and the right push turns with it; teach him from memories turned by a random angle. **Kill:** meals ≤ 1.10 × the seat's over the first 200k decisions, ten seeds.
   **Prior:** 2203.04439 (its SAC baselines already learn from turned memories), 2310.17786. **Stage 1, no training: THIN** (dry lives fed 5 / 3 / 2 of 24; aim .57 against .38 from birth, .31 against .29 once stuck).
-  **Stage 2, FROZEN, FLYING** (kernel 1 home unopened, 2 pushed 21:51Z): T × 10 seeds, twin × 5; reads itself once → `/data/jack-logs/lab_turned/learn/read.txt`. If DEAD: nets that carry the turn. Philosophy 2, 3, 4.
+  **Stage 2: ALIVE** (read once 12-27 04:39Z, filed by JACK): meals 3.17 against the seat's 1.58, 10 of 10 seeds; starvations 0.39 ×; twin 0.47. Forge's next step: `prereg/r5_turned.md` (DRAFT). Philosophy 2, 3, 4.
 
 - 12-26 · **Two minds, one wheel** (Learning core; `lab_two_minds.py`; rule frozen before any judged life).
   **Bet:** one Jack with two nets that take turns every 10 seconds: if each net jams in places of its own, they free each other, with no detector, critic or hand rule.

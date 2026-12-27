@@ -164,6 +164,9 @@ if __name__ == "__main__":
     a = sys.argv[1:]
     if a[0] == "cell":
         print(json.dumps(cell(a[1], int(a[2]), int(a[3]) if len(a) > 3 else T_DEC)), flush=True)
+    elif a[0] == "submit" and a[1].startswith("r5-"):                 # forge round 5: another page, same learner; this name is what the seat counters count
+        from experiments.forge import r5_turned
+        sys.exit(r5_turned.submit(int(a[1][3:]), a[2]))
     elif a[0] == "submit":
         sys.exit(submit(int(a[1]), a[2]))
     elif a[0] == "read":

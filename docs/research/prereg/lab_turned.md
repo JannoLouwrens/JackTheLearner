@@ -50,5 +50,16 @@ DEAD → LAB.md. · a cell not whole → its unit once more, once.
 
 **Stage 1** (saved brains, no training; `lab_turned.py`, rule in its head) runs beside this and does not decide it.
 
-## RESULT
-(empty)
+## RESULT (read ONCE by its waiter, 2026-12-27 04:39Z; 16 of 16 cells whole; filed by JACK): **ALIVE**
+| 0–200,000 decisions | meals per 1k | starvations per 100k |
+|---|---|---|
+| **T, turned memories** (10 seeds) | **3.17** | **5.9** |
+| S, the seat (same seeds) | 1.58 | 15.2 |
+| X, push not turned (5 seeds) | 0.47 | 26.5 |
+
+- T over S: 2.00 × the meals, above on 10 of 10 seeds (p .001); starvations 0.39 ×, below on 10 of 10. The twin fails: under T on 5 of 5 and far under the seat.
+- The seat's cell flown again (1471) lived the same lives as the one on file, so this is round 4's program with one change.
+- "He learns to eat faster from turned memories, early in life." No seat moves: S's runs were seen before the page.
+- **Afterwards, deciding nothing.** By 50,000 decisions, meals T 1.79 / 3.31 / 3.61 / 3.96, S 1.38 / 1.52 / 1.64 / 1.79; starvations T 12.8 / 4.4 / 3.2 / 3.2, S 15.6 / 14.8 / 15.0 / 15.4.
+  He still climbs at the cut. The seat reaches 2.97 at 200–500k, so most of the gap may be speed; whether T ends higher is `r5_turned.md` (DRAFT).
+  Whether he now walks to food he sees when weak was not measured.
