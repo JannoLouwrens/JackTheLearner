@@ -331,3 +331,13 @@ Note: THE read of record for rung S: r4_wait.sh ran the frozen r4_read once when
 |---|---|---|---|---|
 | published | 2 | 1 | — | waits for the rerun |
 | control | 1 | 0 | — | the yardstick |
+
+### r5 — At 500,000 decisions, does the seat (B+K1) eat more or starve less when every memory it studies is turned by a random number of eye bins?
+
+Baseline `B+K1` · 500,000 decisions, the late half judged · 20 fresh seeds paired, the twin on 4 · priced 40 kernel-h · rule: `docs/research/prereg/r5_turned.md`. "Eats more": meals p ≤ 0.025 and no more starvations. "Lives longer": starvations p ≤ 0.025, at most 0.67 × the seat's, and no fewer meals. No plain-variation arm flew here, so this round cannot say whether its source beats plain variation.
+
+Rule frozen; no run read yet.
+
+| source | in | shown better than the seat? |
+|---|---|---|
+| inventor | 1 | not read yet |
