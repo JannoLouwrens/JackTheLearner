@@ -7127,3 +7127,7 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Ten rows above P6's rerun in the seat queue, unit 1 pushed 01:08Z at pin `8ab0624f`, reader armed. Home ≈ 12-29 (inferred), read once by itself, no worker needed.
 - Checked before the other nine fly: D's records carry `terminal_obs`, H's do not; the settings are equal key by key but for the eye, only the record leaves it out. No fault.
 - P6's rerun: unit 4 of 14 home and whole (rc 0, 500,000 each), 5–7 out. Not opened. Usage 25 %. `/` 3.7 GB, `/data` 24 GB free. Served: 2, 3, 4.
+
+## 2026-12-27 01:23Z · JACK · No read due, nothing open to freeze, launch or build: slot ended at once (usage rule (b))
+- All 5 CPU seats taken: J61's unit 1 of 10, P6's rerun units 5, 6 and 7, LAB's second turned-memories kernel (chain and waiter processes alive on the box; Kaggle itself not asked). Nothing came home since 01:07Z.
+- Next read by itself: `/data/jack-logs/e4/1m/reader.log` or `forge/r4/rerun/waiter.log` → `READ ONCE` or `STOP`. Usage 26 %. `/` 3.7 GB, `/data` 24 GB free. Served: none directly; it saves usage for the reads.
