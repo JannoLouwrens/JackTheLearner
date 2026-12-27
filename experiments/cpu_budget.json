@@ -4150,19 +4150,19 @@
     },
     "2026-12-27": {
       "by_spec": {
-        "detached:chain_e41m_1.log": 23.19,
+        "detached:chain_e41m_1.log": 65.44,
         "detached:chain_r4r_2.log": 294.33,
         "detached:chain_r4r_3.log": 620.34,
         "detached:chain_r4r_4.log": 107.2,
-        "detached:chain_r4r_5.log": 76.64,
-        "detached:chain_r4r_6.log": 65.74,
-        "detached:chain_r4r_7.log": 33.66,
+        "detached:chain_r4r_5.log": 108.47,
+        "detached:chain_r4r_6.log": 97.63,
+        "detached:chain_r4r_7.log": 65.32,
         "detached:fly.log": 126.11,
-        "detached:reader.log": 1.79,
-        "detached:wait.log": 290.22,
-        "detached:waiter.log": 6.27
+        "detached:reader.log": 3.98,
+        "detached:wait.log": 326.92,
+        "detached:waiter.log": 8.56
       },
-      "used_s": 1645.49
+      "used_s": 1824.3
     }
   },
   "last_child_s": {
