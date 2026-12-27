@@ -7166,3 +7166,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - What the number does say: where he eats, his critic is no better a guide than his own push (over it in 7 lives, under in 10).
 - J64 (2): the swap test's two new questions written, tested, stamped under ruling 285 (`2a564750`), two waiters wait for seats (5 of 5 taken). ENOUGH is weak: .31 if the loss is 8 %.
 - Next slot: INBOX answer on J71, else J72. `/` 3.0 GB, `/data` 20 GB free. Served: 3, 4, 7.
+
+## 2026-12-27 07:27Z · JACK · J72 frozen and queued: did the machine or the seeds make plain B eat 1.7 x more?
+- J71 waits for its INBOX answer; J64, J61 fly by themselves. So J72: `l7_machine.md` FROZEN (`fe249b84`), ten plain-B cells on Kaggle CPU, <= 18 kernel-h of 25 allowed, four rows above P6's rerun, reader armed. No cell has run.
+- The kernels run `l7r`'s own commit, not today's, so code cannot pose as the machine; world, body and learner files are the same bytes in the laptop's commit too. Planted tests PASS; no certificate went stale.
+- What it can say: SEEDS is right 87-92 % of the time if true. A real machine effect is named only 27-50 %, and pure luck says MACHINE in 12 %, so CANNOT TELL clears nobody.
+- Found: `l7r` kept no brains, so the arrow look in "Next up" has nothing to read (INBOX).
+- 5 of 5 seats taken. Usage 35 %. `/` 3.0 GB, `/data` 20 GB free. Served: 4.

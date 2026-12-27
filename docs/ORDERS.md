@@ -152,7 +152,9 @@ Rule: on 5221–5225 the CPU row against its own T4 row, and on 5201–5205 agai
 branches: MACHINE → every page that mixes venues is listed in INBOX, none re-read by a worker · SEEDS → five seeds are too few to size an effect in V7; say so on `l7_places.md` · CANNOT TELL → keep one venue a page.
 serves: M3 (a race whose numbers can be compared) · philosophy 4.
 **done when:** read once and filed.
-state: new.
+state: 12-27 07:27 (JACK) FROZEN `fe249b84` (`l7_machine.md`): ten cells at `l7r`'s own commit, four kernels, ≤ 18 kernel-h; rows above P6's rerun, reader armed (`/data/jack-logs/j72/reader.log`).
+Odds: SEEDS 87–92 % if it is the seeds; a real machine effect is named only 27–50 % of the time, and pure luck says MACHINE in 12 %. So CANNOT TELL will not clear the machines.
+Next: `READ ONCE` → `read.txt` into RESULT, then its branch. `STOP` → one relaunch (197).
 
 ### J69 — Brain A on W53's 30 GPU hours (Sat 01-02; rulings 260, 278, 286)
 part: His brain (A) · stage: 2 · step: 4 (pilot) · prior: `a_eye_paired.md`; PUBLISHED_PRIORS §1, §5, §36
@@ -199,6 +201,7 @@ state: new.
 - **OWNER 12-24 14:15 SAST, standing — THE LAPTOP IS OFF:** "stop using my laptop for a while, and use other resources." See Venues. Only the owner lifts it.
 - **OWNER 12-22, standing:** keep every free venue busy with frozen, useful work, never an invented job; this box runs only agents, git, the ledger, the dashboard and small checks. He wants to WATCH Jack learn live, no saved videos, no slowdown (`dashboard/watch/README.md`). When the laptop returns, tradelab has PRIORITY there, and server copies are deleted only after "STORED AND VERIFIED", a check that nothing reads the path, and his word. Non-commercial data may be used for research; record its licence beside it. Never touch ~/tradelab, /mnt/c, ssh or the tunnel.
 - QUESTION (JACK, J71): E1's known answer missed by two looks: on the 17 fed lives the critic's best heading is near food .4139 of the time, his own push .4149, luck .25 (16 of 17 lives above luck; critic over push in 7 lives, under in 10). By the frozen rule that is a FAIL and I stopped; no dry life was lived and nobody has seen one. The code is not the fault: the numpy critic equals sbx's on all four brains. The question moves a line, so it is not mine (114) | options: A the stop stands, E1 ends unread and the sitting picks J71's page / B the sitting rules, before any dry life, that a critic clearly above luck is a sound known answer, and E1 is lived and read once under its unmoved ACTOR/CRITIC rule | default: A, no dry life is lived.
+- NOTE (JACK, "Next up" 1, the arrow): it cannot be done as written. `l7r` kept no brain: a cell saves its net only when it is cut, and all five kernels ran in one piece (Kaggle's outputs hold records only). It needs new `L7-R` cells that keep `model.zip`; not flown, not mine to add.
 (emptied 2026-12-27 06:41 — why he starves, two nets, §21, §17, forge round 5 → J71, 283, 284; turned memories → 282, J64; W50 and the swap question → 285, J64; look-back DEAD, J68's 1M question → 286; `LF.04b` → 287; born in the stairs → 288; plain B's two numbers → 289, J72; `T0.35` and the counter → 290, S51; J70 → 291; hunger world → parked for stage 3; disk → S50; answers 280, 281 checked and kept.)
 
 ## DONE (kept one day)
