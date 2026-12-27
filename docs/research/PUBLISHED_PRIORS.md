@@ -721,6 +721,8 @@ Long form: `/data/jack-research/research_notes/walking_layer/` (`part_a_yu2018.m
 
 ## 17. Copying the hand forager into his network, and a learner handed the direction to food (2026-11-18; serves order J15, rows E2b and E2c; plan part "Learning to eat")
 
+*Re-check in progress 2026-12-27 (04:10 UTC), because a hand rule feeds 18 of 24 of his starving lives and he 3, and a told arrow hardly helps him: what makes a learner USE what he is given? (a) lives begun in his own hard moments (forge H1/H2), (b) a teacher's label on his own states, (c) a handed direction. The text below is of 11-18 until replaced; notes `/data/jack-research/sec17r_1227/`.*
+
 **Question.** J15's `prior:` pointed here; no such text existed. (a) A scripted teacher WITH memory copied by plain regression into a net WITHOUT memory, no corrections: what happens? (b) What does a learner handed bearing and distance to its goal need, and prove? Long form: `/data/jack-research/research_notes/j15_clone/`. Read in LaTeX source unless under Not verified.
 
 **Already known.**
