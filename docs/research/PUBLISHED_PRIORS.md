@@ -1765,3 +1765,22 @@ Long form: `/data/jack-research/sec39_keep/` — `A/` store size, `B/` batch mix
 - **Years.** Disk is not the limit, dilution is (inf): one 50k cycle draws 12.8M rows, 12 % of a year's 105M; evenly drawn, the last day is 0.3 % of a batch. FoG's floor fails there too (old rows outweigh recent ≈ 100 to 1): use a fixed recent share. Nobody has published a life past ≈ 25M rows with all kept.
 
 **Not verified.** Any split store or reservoir under resets; any recency sweep at resets this frequent; D'Oro 2023 (code only: keeps all); whether 2406.09329's subsets are even; SSD speed (official Dreamer and DrQ-v2 write to disk but sample from RAM).
+
+## 40. Food that is regrowing: do published worlds show it, and what happens to a learner who cannot tell? (2026-12-27; serves J71 / `prereg/ripe_look.md`, ruling 296, M3; plan parts "His world" + "Learning to eat"; written by a JACK worker, short)
+
+**Already known**
+- **Crafter shows it.** `Plant.texture` returns `plant-ripe` or `plant`; ripe means `grown > 300` steps; eating works only when ripe and sets `grown` to 0, so an eaten plant at once looks unripe (`crafter/objects.py`, main branch, read 12-27).
+- **Yoshida's ant removes it.** In `trp_env` `two_resource_env.py` (read 12-27), `step()` swaps every eaten object for `generate_new_object` of the same type at a random free place: no empty food ever stands in sight, and the count is constant.
+- **Looks that hide the state can cost without limit.** Singh, Jaakkola & Jordan 1994 (ICML; author's PDF read): the best memoryless policy, random or not, can be arbitrarily worse than the best policy that sees the state (Fact 3). A bound on the worst case, not a size for ours.
+- **Perceptual aliasing** (Whitehead & Ballard 1991, doi 10.1007/BF00058926): the learner's inner picture confounds world states, which "destabilizes" learning of the best policy; their cure is to look again before acting. From abstracts through a search tool; the paper itself refused the download.
+
+**Ours beside theirs**
+| | theirs | ours |
+|---|---|---|
+| an eaten food | looks unripe, or is gone | same look, feeds nobody for ≈ 251 decisions: DIFFERS |
+| a memory | Crafter's agents often have one | brain B has none: DIFFERS |
+
+**Ours, 12-27 (looks):** nearest food seen is ready on 21 % of 29,760 looks (four saved brains, 5–52 %); a hand rule eats 1.72 × with the sign. J68: a told, true place of ready food gave a learner 1.18 ×.
+
+**What the record does NOT answer.** One search found no test of one foraging world with the regrowth shown against hidden. How much a memoryless SAC learner loses to it is unknown.
+**Not verified.** Whitehead & Ballard's full text; which version of `trp_env` the 2024 papers ran; other regrowing worlds (NetHack, Neural MMO, Melting Pot) were not opened.

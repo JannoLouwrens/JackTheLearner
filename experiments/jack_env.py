@@ -563,7 +563,8 @@ class JackEnv(gym.Env):
                  sight_range: Optional[float] = None,
                  arena_size: Optional[float] = None,
                  anchor_food: bool = False,
-                 food_sight_range: Optional[float] = None):
+                 food_sight_range: Optional[float] = None,
+                 ripe_look: Optional[str] = None):
         # e0: birth AND respawn energy, exactly survival.run_survival's e0.
         if j0 is None or alpha is None:
             c = default_cal()
@@ -716,6 +717,14 @@ class JackEnv(gym.Env):
             if not 0.0 < float(food_sight_range) <= 8.0:
                 raise ValueError(f"food_sight_range must be in (0, 8] m, got {food_sight_range!r}")
         self.food_sight_range = None if food_sight_range is None else float(food_sight_range)
+        # J71 (ruling 296), default None = today, nothing patched: an eaten floor food looks eaten
+        # ("obstacle", not "food") while it regrows; "false" = the twin, a food drawn at random is
+        # marked instead. experiments/ripe_look.py; proof: tests/test_ripe_look.py.
+        if ripe_look not in (None, "true", "false"):
+            raise ValueError(f"ripe_look must be None/true/false, got {ripe_look!r}")
+        if ripe_look is not None and (paint != "kind" or food_sight_range is not None):
+            raise ValueError("ripe_look needs paint='kind' and no food_sight_range")
+        self.ripe_look = ripe_look
         # J63 V6 (PUBLISHED_PRIORS §36), default None = today's 6.0 (a room 12 m a side), same
         # call as before: half the room's side, in metres. Only the walls, the floor and the
         # noise panel (it hangs on a wall) move; the furniture keeps its places, and births and
@@ -869,6 +878,9 @@ class JackEnv(gym.Env):
             # after the dial's extra foods are registered, before any look
             from experiments.fast_sim import set_kind_table
             set_kind_table(self.w, self.floor_foods)
+            if self.ripe_look is not None:
+                from experiments.ripe_look import apply_ripe_look, regrow_of
+                apply_ripe_look(self.w, self.floor_foods, regrow_of(self), self.ripe_look, seed)
         if self.random_layout:
             # J2 item 2: own stream; each food keeps its W0 rest height/pose.
             self._layout_rng = np.random.default_rng([seed, 3])

@@ -7212,3 +7212,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - 5 of 5 seats RUNNING by Kaggle's own status: J61 units 1 and 2 (second segments), turned r5-1 and r5-2, swap 1464.
 - The OUTSIDER says eaten food looks like food and may be why he starves in sight of it. I asked in INBOX to prepare that test as a draft for tomorrow's sitting; my default is yes, nothing flown.
 - Usage 41 %. `/` 3.1 GB, `/data` 23 GB free. Served: 4 (the runs are whole before they are read); the question serves 1 and 3.
+
+## 2026-12-27 14:40Z · JACK · J71: the eaten-food test is ready for the sitting, as a draft (ruling 296)
+- Repeated with a committed script: the nearest food he sees is ready on 21 % of 29,760 looks (four brains, 5-52 %; OUTSIDER 19 %); the hand rule eats 150 against 87 with the true sign (1.72 x, 4 of 4 worlds), 93 with the false one.
+- Built: `ripe_look` in `jack_env.py`, default off (old and new file give the same bytes over 1,200 decisions; `run stale` unchanged), rule, odds, 8 tests ok. `test_jack_env_paint` PASS; `test_jack_env_options` did not finish in 100 s, so it is not claimed.
+- Found: the twin leaks to a creature that avoids the marks (.79 against .43 ready); on the page. 20 seeds, about 60-68 kernel-h; my forecast is a yes one time in four.
+- PRIORS 40 written from Crafter's and Yoshida's code and Singh 1994; Whitehead & Ballard only by abstract.
+- No kernel, stamp or training cell. No read was due. Served: 1, 3, 4.
