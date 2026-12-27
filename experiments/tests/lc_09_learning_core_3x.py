@@ -86,6 +86,11 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
+IMPL_DEPS = ["experiments/cores.py", "experiments/cores_dyn.py", "experiments/gpu.py",
+             "experiments/protocol.py", "experiments/survival.py", "experiments/survival_rec.py",
+             "experiments/tests/lc_02_throughput_floor.py",
+             "experiments/tests/lc_03_survival_screening.py", "experiments/w0.py", "playground.py"]
+
 N_DECISIONS = 1_200_000          # 3x LC.03 v2's 400k
 SEED_OFFSET = 140                # claim seeds 140, 141, 142
 ARMS = ("ppo-needs", "ppo-lp", "dreamer-xs", "wm-efe", "wm-latent",

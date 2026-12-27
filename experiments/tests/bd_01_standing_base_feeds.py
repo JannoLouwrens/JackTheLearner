@@ -55,7 +55,7 @@ from __future__ import annotations
 from ..protocol import Ledger, Status, run_spec
 from ..registry import BY_ID
 
-IMPL_DEPS = ['body_probe.py', 'w0.py', 'playground.py']
+IMPL_DEPS = ["experiments/body_probe.py", "experiments/w0.py", "playground.py"]
 
 SEED_OFFSET = 100
 N_BIRTHS = 40

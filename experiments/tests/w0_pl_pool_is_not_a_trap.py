@@ -54,7 +54,12 @@ import numpy as np
 from ..protocol import Ledger, Status, run_spec
 from ..registry import BY_ID
 
-IMPL_DEPS = ['body_probe.py', 'w0.py', 'playground.py']
+IMPL_DEPS = ["experiments/body_probe.py", "experiments/w0.py", "playground.py", "EpisodicMemory.py",
+             "WorkingMemory.py", "experiments/tests/lc_02_throughput_floor.py",
+             "experiments/tests/lf_01_life_to_natural_end.py",
+             "experiments/tests/lf_02_life_saved_and_resumed.py",
+             "experiments/tests/lf_03_learner_lives.py",
+             "experiments/tests/lf_04_living_teaches.py"]
 
 SEED_OFFSET = 100
 E_DEC = 40

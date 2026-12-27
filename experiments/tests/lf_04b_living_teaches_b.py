@@ -9,6 +9,8 @@ from __future__ import annotations
 import json
 
 from experiments import lf04b_read as R
+from ..protocol import Status, run_spec
+from ..registry import BY_ID
 
 IMPL_DEPS = ["experiments/lf04b.py", "experiments/lf04b_read.py", "experiments/lf04b_sizing.py", "experiments/protocol.py"]
 SEEDS = R.SEEDS
@@ -44,7 +46,6 @@ def _control(seed: int) -> dict:
 
 
 def _check(m: dict, c: dict):
-    from ..protocol import Status
     if m["nets_right"] != 1.0:
         return Status.VOID
     # flags are averaged over the seeds: 1.0 = every seed, 0.0 = none
@@ -54,6 +55,4 @@ def _check(m: dict, c: dict):
 
 def run(ledger=None):
     _judged()
-    from ..protocol import run_spec
-    from ..registry import BY_ID
     return run_spec(BY_ID["LF.04b"], _experiment, _check, control_fn=_control, ledger=ledger)

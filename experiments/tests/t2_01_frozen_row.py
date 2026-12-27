@@ -19,7 +19,8 @@ The old torch Gym-Humanoid implementation is `t201_torch_superseded.py`, unreach
 from __future__ import annotations
 
 from ..body import t201_row_spec as _S
-from ..protocol import Ledger
+from ..protocol import Ledger, run_spec
+from ..registry import BY_ID
 
 IMPL_DEPS = ["experiments/body/t201_row_spec.py", "experiments/body/t201_row_read.py"]
 
@@ -46,7 +47,5 @@ def _check(m: dict, c: dict):
 
 
 def run(ledger: Ledger | None = None):
-    from ..protocol import run_spec
-    from ..registry import BY_ID
     _S._CACHE.clear()
     return run_spec(BY_ID["T2.01"], _experiment, _check, control_fn=_control, ledger=ledger)

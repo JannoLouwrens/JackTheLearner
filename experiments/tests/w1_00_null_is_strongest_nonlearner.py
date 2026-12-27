@@ -173,9 +173,9 @@ from .w0_diag_exploration_reaches_food import (
     E0, MIN_LIVES_NULL, MIN_LIVES_SCHED, N_ACT, N_DECISIONS, SIGMA_GATE, TAU,
     _life_gain)
 
-IMPL_DEPS = ["experiments/w0.py", "experiments/drives.py",
-             "experiments/survival.py", "playground.py",
-             "experiments/tests/w0_diag_exploration_reaches_food.py"]
+IMPL_DEPS = ["experiments/w0.py", "experiments/drives.py", "experiments/survival.py",
+             "playground.py", "experiments/tests/w0_diag_exploration_reaches_food.py",
+             "experiments/gpu.py", "experiments/protocol.py"]
 
 # T3.06's grid, verbatim (its rig constants are T2.08's; copying rather than
 # importing keeps this module free of that module's import-time rig).

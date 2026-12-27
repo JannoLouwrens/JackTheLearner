@@ -71,6 +71,13 @@ import numpy as np
 
 from .lf_03_learner_lives import _Life
 
+IMPL_DEPS = ["EpisodicMemory.py", "WorkingMemory.py", "experiments/cores.py", "experiments/gpu.py",
+             "experiments/protocol.py", "experiments/registry.py",
+             "experiments/tests/lc_02_throughput_floor.py",
+             "experiments/tests/lf_01_life_to_natural_end.py",
+             "experiments/tests/lf_02_life_saved_and_resumed.py",
+             "experiments/tests/lf_03_learner_lives.py", "experiments/w0.py", "playground.py"]
+
 N_PILOT = 15
 N_LIVES = 15
 THIRD = 5

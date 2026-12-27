@@ -56,11 +56,11 @@ _ENV_BACKEND = os.environ.get("CR01_BACKEND", "")
 # creature/world code it imports). Hashed with this file into the unit
 # cache key, so a cached kernel result is reused only by the exact code
 # that produced it (D1.0's unit-cache rule, LESSONS_CORE 11).
-IMPL_DEPS = ["experiments/cr00_pilot.py", "experiments/cores.py",
-             "experiments/policy_loss.py", "experiments/w0.py",
-             "experiments/drives.py", "playground.py",
+IMPL_DEPS = ["experiments/cr00_pilot.py", "experiments/cores.py", "experiments/policy_loss.py",
+             "experiments/w0.py", "experiments/drives.py", "playground.py",
              "experiments/tests/lf_03_learner_lives.py",
-             "experiments/tests/lf_04_living_teaches.py"]
+             "experiments/tests/lf_04_living_teaches.py", "experiments/gpu.py",
+             "experiments/protocol.py", "experiments/registry.py"]
 UNIT_ROOT = Path("/data/tmp/cr01/units")
 
 

@@ -122,10 +122,10 @@ from .w1_02_outcomes_have_resolution import N_DEC, _borrow
 from . import w1_01_passivity_dies as _w101_mod
 
 IMPL_DEPS = ["experiments/w0.py", "experiments/drives.py", "playground.py",
-             "experiments/survival.py",
-             "experiments/tests/w0_diag_exploration_reaches_food.py",
+             "experiments/survival.py", "experiments/tests/w0_diag_exploration_reaches_food.py",
              "experiments/tests/w1_01_passivity_dies.py",
-             "experiments/tests/w1_02_outcomes_have_resolution.py"]
+             "experiments/tests/w1_02_outcomes_have_resolution.py", "experiments/gpu.py",
+             "experiments/protocol.py"]
 
 # the family has ONE declared horizon by construction (w1_01 imports N_DEC
 # from w1_02); if that ever stops being true this line refuses loudly

@@ -151,35 +151,16 @@ REPO = Path(__file__).resolve().parents[2]
 # (adding one here is the widening move UNREACHABLE_BASELINE's header
 # forbids for floors). DELETE an entry in the same commit that declares its
 # imports; P4 fails until you do.
-# 2026-09-06, 78th audit B2: ME.1/ME.3/ME.4/ME.5/ME.9/ME.10/T2.20/XL.00
-# declared their imports and their entries are deleted here, same commit —
-# the set follows the repairs down, 35 -> 27.
-# 2026-09-06 17:xx: the 18 cheap PASS certificates declared (ME.2, ME.8,
-# PG.7, PG.8, T0.03, T0.04, T0.06, T0.07, T0.14, T0.16, T0.25, T1.03,
-# T1.04, T1.05, T1.10, T1.11, T1.13, T2.12) and re-bought in the same slot,
-# 27 -> 9. What remains, and why each stays: D1.0's attempt 2 is IN FLIGHT
-# (editing its module under a live watcher risks a sha mismatch on the row
-# the watcher writes); T1.01/T1.06/T1.12/T2.00 are PASS certs whose re-buys
-# cost 17-63 min each — declare each ONLY in a slot that re-runs it, or the
-# declaration itself manufactures a DRIFTED claim; LF.01/T2.10/T3.09
-# hold FAIL/VOID rows whose re-runs are routed or held, so a declaration
-# would push them into the stale lane with no sanctioned way out.
-# 2026-09-07: PL.00 declared (playground.py, UnifiedBrain.py, eye_quality.py)
-# and deleted from BOTH sets in the same commit — its re-run was sanctioned
-# by the renderer-bakeoff disposition, 9 -> 8.
+# How the set drained (35 -> 5) is in git. What remains: T1.01/T1.06/T2.00 are
+# PASS certs whose re-buys cost 17-63 min each - declare each ONLY in a slot that
+# re-runs it; LF.01/T3.09 hold FAIL/VOID rows whose re-runs are routed or held.
+# 2026-12-27 (S48): D1.0 declared and deleted from both sets. Its paid units stay
+# at /data/d10_units/873e861e574bf28a; a worktree at f728dad8 still reads them.
 GRANDFATHERED = {
-    "D1.0": ("TrainingPipeline", "UnifiedBrain"),
     "LF.01": ("EpisodicMemory",),
     "T1.01": ("UnifiedBrain",),
     "T1.06": ("UnifiedBrain",),
-    # T1.12 deleted 2026-09-26: declared in the same commit and re-bought in
-    # the same slot, which is what this set's comment asks for.
     "T2.00": ("TrainingPipeline",),
-    # T2.10 deleted 2026-10-20: the widened domain added a second edge
-    # (nested `from ..protocol import Status`), and a grandfather entry may
-    # not widen — so T2.10 declared ALL its edges in the same commit and
-    # left both sets. Its FAIL row goes honestly stale; its re-run stays
-    # routed where it was.
     "T3.09": ("EpisodicMemory",),
 }
 
@@ -196,13 +177,9 @@ GRANDFATHERED = {
 # re-buy costs 17-63 min (T1.01/T1.06/T1.12/T2.00, same reasoning as the
 # direct set above): declare each ONLY in a slot that re-runs it.
 TRANSITIVE_GRANDFATHERED = {
-    "D1.0": ("TrainingPipeline.py", "UnifiedBrain.py"),
     "LC.03": ("experiments/tests/lc_02_throughput_floor.py",),
     "LC.07": ("experiments/tests/lc_02_throughput_floor.py",),
     "LF.01": ("EpisodicMemory.py",),
-    # T2.10 deleted 2026-10-20 alongside its direct entry (see above): it now
-    # declares EpisodicMemory.py and me_1_event_log.py itself, so this entry
-    # would have gone stale in the same commit.
     "ME.11": ("EpisodicMemory.py",
               "experiments/tests/me_11_a_lexical_incumbent.py",
               "experiments/tests/me_1_event_log.py"),
@@ -219,7 +196,6 @@ TRANSITIVE_GRANDFATHERED = {
     "T0.26": ("experiments/tests/ba_01_feels_the_fall.py",),
     "T1.01": ("UnifiedBrain.py",),
     "T1.06": ("UnifiedBrain.py",),
-    # T1.12 deleted 2026-09-26 — see the direct set above.
     "T2.00": ("TrainingPipeline.py",),
     "T3.09": ("EpisodicMemory.py",),
 }
@@ -364,6 +340,13 @@ def _compile_ok(src: bytes, name: str) -> bool:
         return False
 
 
+def _dangling(path, source=None) -> tuple:
+    """Declared paths naming no file: they hash as a constant, so the certificate
+    can never go stale through them (W0.PL and BD.01 named a `w0.py` until 12-27)."""
+    return tuple(d for d in impl_deps_of(path, source=source)[0]
+                 if not (REPO / d).is_file())
+
+
 def _sweep() -> tuple[dict, dict, list]:
     """(violators, transitive_violators, compile_failures) over every
     implemented registered spec."""
@@ -436,6 +419,13 @@ def _experiment(seed: int) -> dict:
                       and sha_now is not None and sha_mut is not None
                       and sha_now != sha_mut)
 
+    # REPORTING ONLY, no clause reads it; the planted one must be seen.
+    if _dangling("fx.py", b'IMPL_DEPS = ["w0.py", "playground.py"]') != ("w0.py",):
+        raise RuntimeError("the dangling-path listing missed its planted case")
+    dangling = {spec.id: d for spec in LADDER
+                if (p := module_path_for(spec.id, strict=True))
+                and (d := _dangling(p))}
+
     # P3 / P4 / P5 / P8 — the real ladder.
     violators, trans_violators, compile_bad = _sweep()
     new_violations = {sid: mods for sid, mods in violators.items()
@@ -481,6 +471,7 @@ def _experiment(seed: int) -> dict:
         "new_transitive_named": {**t_new, **t_widened},
         "transitive_grandfather_stale": len(t_stale),
         "transitive_grandfather_stale_named": dict(t_stale),
+        "dangling_declared_named": dangling,
         "compile_failures": len(compile_bad),
         "compile_failures_named": list(compile_bad),
     }
@@ -495,8 +486,6 @@ def _control(seed: int) -> dict:
     enters its domain. That wrong answer is the measured defect; a control
     that sees the violator would mean this spec measures nothing.
     """
-    from ..protocol import impl_deps_of
-
     population = {"fixture_violator.py": _FIXTURE_VIOLATOR,
                   "fixture_declarer.py": _FIXTURE_DECLARER}
     optin_violations = 0

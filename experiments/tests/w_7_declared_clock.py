@@ -49,7 +49,8 @@ from . import w_1_heat_balance as W1
 from . import w_2_needs_ledger as W2
 
 SPEC_ID = "W.7"
-IMPL_DEPS = ["playground.py", "experiments/needs.py", "experiments/drives.py"]
+IMPL_DEPS = ["playground.py", "experiments/needs.py", "experiments/drives.py",
+             "experiments/tests/w_1_heat_balance.py", "experiments/tests/w_2_needs_ledger.py"]
 
 K_DECLARED = 72.0                 # ruling 1. A constant, never read off the world.
 K_TOL_FRAC = 0.116                # registered: W.1(b)'s 1% bar ~ +/-11.6% in k

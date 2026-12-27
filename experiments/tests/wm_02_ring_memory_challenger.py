@@ -78,7 +78,8 @@ from ..protocol import Ledger, Status, run_spec
 from ..registry import BY_ID
 from . import wm_01_working_memory_earns_slots as W
 
-IMPL_DEPS = ['RingMemory.py', 'WorkingMemory.py']
+IMPL_DEPS = ["RingMemory.py", "WorkingMemory.py",
+             "experiments/tests/wm_01_working_memory_earns_slots.py"]
 
 SEED_OFFSET = 100          # claim seeds 100..104; the pilot read 0..4
 NOT_WORSE = 0.02           # per-seed tolerance against the incumbent

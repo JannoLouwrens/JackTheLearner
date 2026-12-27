@@ -44,6 +44,14 @@ from .lf_03_learner_lives import (HORIZON, _apply, _calibration, _capture,
                                   _load_checkpoint)
 from .lf_04_living_teaches import LIFE_CAP, _Life4, live_lives
 
+IMPL_DEPS = ["EpisodicMemory.py", "WorkingMemory.py", "experiments/cores.py",
+             "experiments/cpu_budget.py", "experiments/gpu.py", "experiments/protocol.py",
+             "experiments/registry.py", "experiments/tests/lc_02_throughput_floor.py",
+             "experiments/tests/lf_01_life_to_natural_end.py",
+             "experiments/tests/lf_02_life_saved_and_resumed.py",
+             "experiments/tests/lf_03_learner_lives.py",
+             "experiments/tests/lf_04_living_teaches.py", "playground.py"]
+
 N_HERE = 10
 M_THERE = 10
 K_EXAM = 5

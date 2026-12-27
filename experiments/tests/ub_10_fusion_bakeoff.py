@@ -404,10 +404,10 @@ from ..gpu import build_job, submit
 
 # The claim inherits UB.9's certificate; every file it rests on hashes into
 # impl_sha so drift goes stale loudly.
-IMPL_DEPS = ["experiments/hns_scene.py",
-             "experiments/tests/pg_7_hns_leakage.py",
-             "experiments/tests/ub_9_heard_not_seen.py",
-             "ContactAudio.py"]
+IMPL_DEPS = ["experiments/hns_scene.py", "experiments/tests/pg_7_hns_leakage.py",
+             "experiments/tests/ub_9_heard_not_seen.py", "ContactAudio.py",
+             "experiments/tests/t1_08_seed_variance.py",
+             "experiments/tests/t1_14_seed_noise_published.py"]
 
 SEEDS = [0, 1, 2]
 PILOT_SEED = 90

@@ -99,10 +99,11 @@ from .lf_02_life_saved_and_resumed import (  # noqa: E402
     _DRIVE_FIELDS, _W0_FIELDS, CorruptStore, _dy_digest, _g_digest,
     _mj_state, _save_atomic)
 
-IMPL_DEPS = ["playground.py", "experiments/w0.py", "experiments/drives.py",
-             "experiments/cores.py", "experiments/survival.py",
-             "EpisodicMemory.py", "ContactAudio.py",
-             "experiments/tests/lf_02_life_saved_and_resumed.py"]
+IMPL_DEPS = ["playground.py", "experiments/w0.py", "experiments/drives.py", "experiments/cores.py",
+             "experiments/survival.py", "EpisodicMemory.py", "ContactAudio.py",
+             "experiments/tests/lf_02_life_saved_and_resumed.py", "WorkingMemory.py",
+             "experiments/tests/lc_02_throughput_floor.py",
+             "experiments/tests/lf_01_life_to_natural_end.py"]
 
 REPO = Path(__file__).resolve().parents[2]
 PY = "/data/venvs/jackthelearner/bin/python"

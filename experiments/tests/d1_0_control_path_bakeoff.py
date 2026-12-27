@@ -280,6 +280,9 @@ from ..gpu import build_job, submit
 from ..protocol import Ledger, Status, run_spec
 from ..registry import BY_ID
 
+IMPL_DEPS = ["TrainingPipeline.py", "UnifiedBrain.py", "experiments/dispatch_guard.py",
+             "experiments/protocol.py"]
+
 # ---------------------------------------------------------------- constants --
 SEEDS = [0, 1, 2]
 ARMS = ["aprime", "b_split", "c_e2e", "d_mlp"]     # canonical order everywhere
