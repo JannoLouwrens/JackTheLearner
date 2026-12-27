@@ -7142,3 +7142,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Truer: `W0.PL` and `BD.01` declared a `w0.py` that does not exist; a change to his world could not have made `W0.PL`'s PASS stale. Mended, re-run, PASS. `run T0.35` now records such paths.
 - Re-bought: `T2.01`, `W0.PL` PASS, `LF.04b` FAIL as before. `WM.02`, then `LF.03`, run detached (`/data/jack-logs/s48_rebuy.log`); the regate clerk commits them. `run status` exits 2 until `LF.03` is home.
 - SYSTEM has no open order; one question for the sitting in INBOX. Served: 4.
+
+## 2026-12-27 04:25Z · JACK · No read due, nothing open to freeze, launch or build: slot ended at once (usage rule (b))
+- All 5 CPU seats still taken by the same five: J61's unit 1 of 10, P6's rerun units 5, 6 and 7, LAB's second turned-memories kernel (chain and waiter processes alive on the box; Kaggle itself not asked). The three readers have printed nothing new.
+- `/` is down to 3.0 GB from 3.7 an hour ago: package lists and other projects' caches, none found of ours; nothing deleted. Slots stop at 2.0, not 3, because `df -BG` rounds up (INBOX, for SYSTEM).
+- `LF.03` is still running (since 03:42Z); its and `WM.02`'s ledger rows are left for the regate clerk, as S48 says. CPU meter committed.
+- Usage 32 %. `/data` 21 GB free (24 an hour ago), floor 15. Served: 5, only by naming the disk; the rest saves usage for the reads.
