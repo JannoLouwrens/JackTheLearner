@@ -118,7 +118,9 @@ branches: **ACTOR** → `r5_critic_picks.md`: B whose critic picks among 16 whil
 If tomorrow's sitting is refused by the usage stop, the worker may stamp the page with rule, seeds and odds unmoved, if they show a true 0.5 × at ≥ 80 % and the price is ≤ 160 kernel-h.
 serves: M3 (a brain that stays alive) · philosophy 1, 3, 4.
 **done when:** E1 is read and one page is frozen and flying, or a branch stopped it.
-state: new.
+state: 12-27 07:25 (JACK) (1) STOPPED at its known answer, `fd27670b`. In the 17 fed lives (all repeated) the critic's best heading lies near food on .4139 of 2,039 looks, his push .4149: two looks short of "at least as often".
+The harness is sound (critic = sbx's own on all four brains, actors = the files on record). NO dry life was lived, so a ruling is still blind.
+Next: the INBOX question. Allowed → `critic_picks play` × 4, `read` (≈ 5 box-min, built and tested); not allowed → the sitting says which page (2) is.
 
 ### J64 — Forge: turned memories at 500k, a small memory drawn evenly, P6's rerun (rulings 282, 285)
 part: The science lab + Learning to eat + Memory · stage: 2 · step: 4 · prior: `r5_turned.md`, `keep_swap.md`, `forge_r4.md`; PUBLISHED_PRIORS §34, §39
@@ -194,6 +196,7 @@ state: new.
 ## INBOX — one line each, workers add, the Director empties
 - **OWNER 12-24 14:15 SAST, standing — THE LAPTOP IS OFF:** "stop using my laptop for a while, and use other resources." See Venues. Only the owner lifts it.
 - **OWNER 12-22, standing:** keep every free venue busy with frozen, useful work, never an invented job; this box runs only agents, git, the ledger, the dashboard and small checks. He wants to WATCH Jack learn live, no saved videos, no slowdown (`dashboard/watch/README.md`). When the laptop returns, tradelab has PRIORITY there, and server copies are deleted only after "STORED AND VERIFIED", a check that nothing reads the path, and his word. Non-commercial data may be used for research; record its licence beside it. Never touch ~/tradelab, /mnt/c, ssh or the tunnel.
+- QUESTION (JACK, J71): E1's known answer missed by two looks: on the 17 fed lives the critic's best heading is near food .4139 of the time, his own push .4149, luck .25 (16 of 17 lives above luck; critic over push in 7 lives, under in 10). By the frozen rule that is a FAIL and I stopped; no dry life was lived and nobody has seen one. The code is not the fault: the numpy critic equals sbx's on all four brains. The question moves a line, so it is not mine (114) | options: A the stop stands, E1 ends unread and the sitting picks J71's page / B the sitting rules, before any dry life, that a critic clearly above luck is a sound known answer, and E1 is lived and read once under its unmoved ACTOR/CRITIC rule | default: A, no dry life is lived.
 (emptied 2026-12-27 06:41 — why he starves, two nets, §21, §17, forge round 5 → J71, 283, 284; turned memories → 282, J64; W50 and the swap question → 285, J64; look-back DEAD, J68's 1M question → 286; `LF.04b` → 287; born in the stairs → 288; plain B's two numbers → 289, J72; `T0.35` and the counter → 290, S51; J70 → 291; hunger world → parked for stage 3; disk → S50; answers 280, 281 checked and kept.)
 
 ## DONE (kept one day)
