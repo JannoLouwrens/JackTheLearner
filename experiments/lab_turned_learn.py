@@ -167,6 +167,9 @@ if __name__ == "__main__":
     elif a[0] == "submit" and a[1].startswith("r5-"):                 # forge round 5: another page, same learner; this name is what the seat counters count
         from experiments.forge import r5_turned
         sys.exit(r5_turned.submit(int(a[1][3:]), a[2]))
+    elif a[0] == "submit" and a[1].startswith("rb-"):                 # the lab's tied nets (lab_ringborn), counted by the same name
+        from experiments import lab_ringborn
+        sys.exit(lab_ringborn.submit(int(a[1][3:]), a[2]))
     elif a[0] == "submit":
         sys.exit(submit(int(a[1]), a[2]))
     elif a[0] == "read":

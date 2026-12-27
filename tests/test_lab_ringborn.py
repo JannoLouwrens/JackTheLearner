@@ -6,6 +6,41 @@ from stable_baselines3.common.running_mean_std import RunningMeanStd
 from experiments import lab_ringborn as B, lab_turned as L
 
 
+def page():
+    import os
+    import subprocess
+    import tempfile
+    from experiments import stage2_venue as Q
+    flat = [c for u in B.UNITS for c in B.cells(u)]
+    assert len(flat) == len(set(flat)) == 16 and all(len(B.cells(u)) == 8 for u in B.UNITS)
+    f = lambda m, h=5.: {s: (m * (1 + .01 * (s % 3)), h) for s in B.SEEDS}
+    J = lambda *a: B.judge(*a)["says"]
+    assert J(f(4), f(.5), f(3), f(1.5)) == "ALIVE" and J(f(4, 6.), f(.5), f(3), f(1.5)) == "THIN" and J(f(3.1), f(.5), f(3), f(1.5)) == "THIN"
+    assert J(f(3), f(.5), f(3), f(1.5)) == "DEAD" and J(f(4), f(2), f(3), f(1.5)).startswith("NOT READ") and J(f(4), f(5), f(3), f(1.5)).startswith("NOT READ")
+    t, s = B.filed()
+    assert sorted(t) == sorted(s) == list(B.SEEDS)
+    real, head = Q.frozen, subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+    Q.frozen = lambda _: False
+    for go in (B.read, lambda: B.submit(1, head)):
+        try:
+            go()
+        except Q.Refused as e:
+            assert "FROZEN" in str(e)
+        else:
+            raise AssertionError("a draft flew")
+    Q.frozen = real
+    with tempfile.TemporaryDirectory() as d:                  # the waiter: holds behind round 5 and the swap test, then asks for a seat
+        r5 = os.path.join(d, "r5"); os.mkdir(r5)
+        env = dict(os.environ, TURNED_DRY="1", TURNED_OUT=d, TURNED_R5=r5, TURNED_SWAP=d + "/swap", JACK_SEATS="99")
+        say = lambda: subprocess.run(["bash", "scripts/turned_wait.sh", head, "rb-1"], env=env, capture_output=True, text=True).stdout
+        assert "would wait" in say()
+        open(d + "/swap", "w").write("x")
+        assert "round 5" in say()
+        for k in range(1, 7):
+            open(f"{r5}/r5_turned_{k}.json", "w").write("x")
+        assert "would submit" in say()
+
+
 def main():
     r = np.random.default_rng(0)
     o, a = r.normal(size=122).astype(np.float32), r.uniform(-1, 1, 8).astype(np.float32)
@@ -53,6 +88,7 @@ def main():
         got = Actor(z, np.random.default_rng(4)).act(o)
         want = np.tanh(np.asarray(dist.loc)[0] + np.asarray(dist.stddev())[0] * np.random.default_rng(4).standard_normal(8))
         assert np.allclose(got, want, atol=1e-4), "the saved brain is the brain"
+    page()
     print("PASS")
 
 

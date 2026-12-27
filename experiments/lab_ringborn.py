@@ -284,8 +284,119 @@ def look(out):
     return d
 
 
+# ---- the page: docs/research/prereg/lab_ringborn.md ----
+T_DEC, SEEDS, TWIN, UNITS = 200_000, tuple(range(1471, 1481)), tuple(range(1471, 1476)), (1, 2)
+PREREG, HOME = "docs/research/prereg/lab_ringborn.md", "/data/jack-logs/lab_ringborn"
+
+
+def cells(unit):
+    """E and Y of a seed side by side; the last is T's first cell again: is this still the program its ten runs on file came from?"""
+    flat = [(a, s) for s in SEEDS for a in (("E", "Y") if s in TWIN else ("E",))] + [("T", SEEDS[0])]
+    return flat[int(unit) - 1::2]
+
+
+def judge(e, y, t, s):
+    """{seed: (meals per 1k, starvations per 100k)} over 0-200,000: E, its twin Y, turned memories T and the seat S (both on file)."""
+    from experiments.stay_alive import flip_p
+    col = lambda d, i, seeds=SEEDS: np.array([d[k][i] for k in seeds], float)
+    ratio, p = col(e, 0).sum() / col(t, 0).sum(), flip_p(col(e, 0) - col(t, 0))
+    hunger = col(e, 1).sum(), col(t, 1).sum()
+    fails = all(y[k][0] < e[k][0] for k in TWIN) and col(y, 0, TWIN).sum() <= col(s, 0, TWIN).sum()
+    says = ("NOT READ: the twin did not fail" if not fails else "ALIVE" if ratio >= 1.10 and p <= .05 and hunger[0] <= hunger[1] else "DEAD" if ratio <= 1 else "THIN")
+    return dict(says=says, meals_ratio=round(float(ratio), 3), p=round(float(p), 4), seeds_above=int((col(e, 0) > col(t, 0)).sum()), starvations=[round(float(h), 1) for h in hunger],
+                twin_fails=bool(fails), E=col(e, 0).round(2).tolist(), T=col(t, 0).round(2).tolist(), Y=col(y, 0, TWIN).round(2).tolist())
+
+
+def filed():
+    """T's ten runs and the seat's, whole and already read."""
+    from experiments import lab_turned_learn as L
+    got = {k: r for u in L.UNITS for k, r in json.load(open(L.OUT / f"lab_turned_{u}.json"))["cells"].items()}
+    assert all(L.whole(got[f"T|{s}"], "T", s) for s in SEEDS)
+    return {s: got[f"T|{s}"]["lives"] for s in SEEDS}, {s: c["lives"] for s, c in L.seat().items()}
+
+
+def in_kernel(unit, outdir):
+    import subprocess
+    import time
+    from concurrent.futures import ThreadPoolExecutor, as_completed
+    out, t0 = {}, time.time()
+
+    def go(c):
+        p = subprocess.run([sys.executable, "-m", "experiments.lab_ringborn", "cell", *map(str, c), str(T_DEC), outdir], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+        try:
+            return dict(json.loads(p.stdout.strip().splitlines()[-1]), rc=p.returncode)
+        except (ValueError, IndexError):
+            return {"error": p.stdout[-800:], "rc": p.returncode or 1}
+    with ThreadPoolExecutor(4) as ex:
+        jobs = {ex.submit(go, c): c for c in cells(unit)}
+        for j in as_completed(jobs):
+            k = "%s|%d" % jobs[j]
+            out[k] = j.result()
+            print(f"TIMING {k} wall {time.time() - t0:.0f} s", "ERROR " + out[k]["error"][-300:] if out[k].get("error") else "", flush=True)
+            with open(f"{outdir}/lab_ringborn_{unit}.json", "w") as f:
+                json.dump({"cells": out}, f)
+
+
+def submit(unit, pin):
+    from pathlib import Path
+    from experiments import stage2_venue as Q
+    from experiments.gpu import build_job, result_json, submit as send
+    name, home = f"lab_ringborn_{int(unit)}.json", Path(HOME)
+    if int(unit) not in UNITS or (home / name).exists():
+        raise Q.Refused("no such unit, or already home")
+    b = Q.body(pin, PREREG, "experiments.lab_ringborn")
+    new = b.replace("in_kernel(os.environ['JACK_OUT'], os.cpu_count())", f"in_kernel({int(unit)}, os.environ['JACK_OUT'])")
+    assert new != b
+    sub = send(build_job(new), prefer="kaggle-cpu", est_hours=7.0, timeout_s=int(11 * 3600), fetch=[name], fetch_only=True)
+    if name not in sub.artifacts:
+        print("KERNEL FAILED:", sub.message, flush=True)
+        return 1
+    (home / name).write_text(json.dumps(dict(result_json(sub, name), job_id=sub.job_id)))
+    print("HOME", sub.job_id, flush=True)
+    return 0
+
+
+def read():
+    from experiments import stage2_venue as Q
+    from experiments.forge.r4w_read import same_lives
+    from experiments.lab_turned_learn import number
+    if not Q.frozen((Q.ROOT / PREREG).read_text()):
+        raise Q.Refused("not FROZEN")
+    got = {k: r for u in UNITS for k, r in json.load(open(f"{HOME}/lab_ringborn_{u}.json"))["cells"].items()}
+    want = [c for u in UNITS for c in cells(u)]
+    arm = lambda r: r.get("ring") or r.get("turned")
+    bad = [c for c in want if (lambda r: r.get("error") or (arm(r), r.get("seed"), r.get("decisions"), r.get("rc")) != (*c, T_DEC, 0))(got.get("%s|%d" % c) or {})]
+    if bad:
+        raise Q.Refused(f"not whole: {bad}")
+    t, s = filed()
+    n = {a: {k: number(got[f"{a}|{k}"]["lives"]) for b, k in want if b == a} for a in "EY"}
+    return dict(judge(n["E"], n["Y"], {k: number(v) for k, v in t.items()}, {k: number(v) for k, v in s.items()}),
+                t_again_same_lives=same_lives(got[f"T|{SEEDS[0]}"]["lives"], t[SEEDS[0]], T_DEC - 1))
+
+
+def odds(sims=1000):
+    """T's ten numbers redrawn for both arms (seeds not paired, so slightly careful), E's times the factors; the twin as T's twin X on file."""
+    from experiments.lab_turned_learn import number
+    t, s = filed()
+    pool, seat = np.array([number(v) for v in t.values()]), {k: number(v) for k, v in s.items()}
+    r = np.random.default_rng(0)
+    for fm, fh in ((.9, 1.1), (1, 1), (1.1, 1), (1.1, .9), (1.2, .9), (1.3, .8)):
+        hit = {}
+        for _ in range(sims):
+            a, b = (dict(zip(SEEDS, pool[r.integers(0, 10, 10)] * f)) for f in ((fm, fh), (1, 1)))
+            v = judge(a, {k: (.47, 27.) for k in TWIN}, b, seat)["says"]
+            hit[v] = hit.get(v, 0) + 1
+        print(f"meals {fm} x, starvations {fh} x:", {k: round(v / sims, 2) for k, v in sorted(hit.items())}, flush=True)
+
+
 if __name__ == "__main__":
     a = sys.argv[1:]
+    if a[:1] == ["odds"]:
+        odds()
+        sys.exit(0)
+    if a[:1] == ["read"]:
+        print(json.dumps(read(), indent=1))
+        sys.exit(0)
     if a[:1] == ["pilot"]:
         for c in a[2:]:
             arm, seed = c.split(":")
@@ -307,4 +418,9 @@ if __name__ == "__main__":
         sys.exit(0)
     if a[:1] != ["cell"]:
         sys.exit(__doc__)
-    print(json.dumps(cell(a[1], int(a[2]), int(a[3]) if len(a) > 3 else 200_000)), flush=True)
+    if a[1] == "T":
+        from experiments.lab_turned_learn import cell as shown
+        r = shown("T", int(a[2]), int(a[3]) if len(a) > 3 else T_DEC)
+    else:
+        r = cell(a[1], int(a[2]), int(a[3]) if len(a) > 3 else T_DEC, a[4] if len(a) > 4 else None)
+    print(json.dumps(r), flush=True)

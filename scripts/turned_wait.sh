@@ -4,6 +4,7 @@
 #   Launch from a clean worktree at the pushed PIN: JACK_REPO=WT JACK_WATCHER=cpu JACK_DETACHED_EST_S=0 scripts/launch_detached.sh /data/jack-logs/lab_turned/learn/wait.log scripts/turned_wait.sh PIN both
 #   UNIT r5a | r5b: units 1 3 5 | 2 4 6 of forge round 5's arm T (prereg/r5_turned.md, FROZEN only), one after the other; the later of the two reads ONCE when
 #   the seat's rerun is home too (P6's page is read by its own waiter). Logs in /data/jack-logs/forge/r5/turned/.
+#   UNIT rb: units 1, 2 of prereg/lab_ringborn.md, one after the other, then the read; they ask for a seat only after round 5's six units are home and the swap test is read.
 #   Counts and locks as lives_wait.sh does. TURNED_DRY=1: say what it would do now and stop.
 set -u
 cd "$(dirname "$0")/.." || exit 2
@@ -22,6 +23,13 @@ case "$U" in r5a|r5b)
   done
   mv "$cd_o/read.tmp" "$cd_o/read.txt"; echo "$(date -u +%FT%TZ) READ ONCE"; cat "$cd_o/read.txt"; exit 0;;
 esac
+RB=/data/jack-logs/lab_ringborn
+if [ "$U" = rb ]; then
+  for n in 1 2; do TURNED_OUT="${TURNED_OUT:-$RB}" bash scripts/turned_wait.sh "$PIN" rb-$n || { echo "STOP: unit $n did not come home; no read"; exit 1; }; done
+  o=${TURNED_OUT:-$RB}; [ -s "$o/read.txt" ] && { echo "HOME, read already"; exit 0; }
+  nice -n 19 "${TURNED_PY:-/data/venvs/jack-std/bin/python}" -m experiments.lab_ringborn read > "$o/read.tmp" 2>&1 || { cat "$o/read.tmp"; echo "STOP: the reader refused"; exit 1; }
+  mv "$o/read.tmp" "$o/read.txt"; echo "$(date -u +%FT%TZ) READ ONCE"; cat "$o/read.txt"; exit 0
+fi
 PY=(nice -n 19 "${TURNED_PY:-/data/venvs/jack-std/bin/python}"); O=${TURNED_OUT:-/data/jack-logs/lab_turned/learn}; mkdir -p "$O"
 J70=${TURNED_J70:-/data/jack-logs/j70/wait.log}; LOCK=${JACK_SEAT_LOCK:-/tmp/jack-seat-queue-v2.lock}; SEATS=${JACK_SEATS:-5}
 [ "$(git rev-parse HEAD)" = "$PIN" ] || { echo "STOP: not at the pin"; exit 1; }
@@ -30,8 +38,10 @@ busy() { echo $(( $(pgrep -fc 'experiments\.cpu_budget wrap detached:.* -m exper
 end=$(( $(date +%s) + 8*86400 )); was=
 while :; do
   first=J70; grep -qE 'submitting$|^STOP|READ ONCE' "$J70" 2>/dev/null && first=nobody; n=$(busy)
+  case "$U" in rb-*) first=nobody; [ -s "${TURNED_SWAP:-/data/jack-logs/forge/r4/swap/read.txt}" ] || first="the swap test"
+    for k in 1 2 3 4 5 6; do [ -s "${TURNED_R5:-$R5}/r5_turned_$k.json" ] || first="round 5"; done;; esac
   now="before us: $first; $n of $SEATS seats taken"; [ "$now" = "$was" ] || echo "$(date -u +%FT%TZ) $now"; was=$now
-  [ $first = nobody ] && [ "$n" -lt "$SEATS" ] && go=1 || go=
+  [ "$first" = nobody ] && [ "$n" -lt "$SEATS" ] && go=1 || go=
   [ -n "${TURNED_DRY:-}" ] && { [ -n "$go" ] && echo "DRY: would submit" || echo "DRY: would wait"; exit 0; }
   if [ -n "$go" ]; then
     exec 8>"$LOCK"
@@ -49,7 +59,7 @@ while :; do
   [ "$(date +%s)" -lt "$end" ] || { echo "STOP: eight days and no seat"; exit 1; }
   sleep "${TURNED_POLL_S:-120}"
 done
-case "$U" in r5-*) echo "HOME $U"; exit 0;; esac
+case "$U" in r5-*|rb-*) echo "HOME $U"; exit 0;; esac
 [ -s "$O/lab_turned_1.json" ] && [ -s "$O/lab_turned_2.json" ] || { echo "HOME, the other reads"; exit 0; }
 exec 9>"$O/read.lock"; flock 9; [ -s "$O/read.txt" ] && { echo "HOME, the other reads"; exit 0; }
 "${PY[@]}" -m experiments.lab_turned_learn read > "$O/read.tmp" 2>&1 || { cat "$O/read.tmp"; echo "STOP: the reader refused"; exit 1; }
