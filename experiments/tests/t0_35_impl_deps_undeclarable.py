@@ -13,11 +13,6 @@ and re-bought in the same slot; seven certificates that did not declare —
 while `run status`'s staleness lane printed **0 stale PASS rows**. One of
 them, `ME.9`, is named by id in `GOAL.md`.
 
-(The audit's list also named `ME.11.A`; measured here, that module never
-imports `EpisodicMemory` — its only mention is prose in the docstring. The
-count this spec ratchets is its OWN instrument's reading: 35 implemented
-specs, 30 of them PASS, enumerated below by name.)
-
 THE GENERALISABLE FORM, from LESSONS.md: an opt-in integrity check reports
 the health of the population that opted in, and that population is invisible
 in the output. The tool cannot distinguish "this certificate is fresh" from
@@ -106,9 +101,10 @@ instance (`T1.02/T1.08/T1.09`'s `JOB`-string `UnifiedBrain` imports; `T0.32`'s
       is clean, and the identical import AT MODULE TOP LEVEL reads clean —
       top-level relative imports of `experiments/*.py` are harness preamble,
       exempt by the scope decision in `undeclared_impl_imports`' docstring
-      (mandating them was measured at 72 violators, the mass-declaration
-      wave the transitive walker's scope note refuses; that wider hole is
-      REAL and REMAINS with its routed redesign).
+      (72 violators when measured; that wider hole is REAL and REMAINS).
+  P13 A DECLARED PATH NAMES A FILE (ruling 290): a path that names none hashes
+      as a constant, so its certificate can never go stale through it. The
+      planted case must be seen and the real ladder must hold none.
 
 THE CONTROL is the blind spot re-enacted, twice: the OPT-IN instrument —
 examine only modules that DECLARE `IMPL_DEPS`, the shape of both the
@@ -165,17 +161,10 @@ GRANDFATHERED = {
 }
 
 # ── P8's ratchet: transitive violators, BY NAME, shrink-only ────────────────
-# Measured 2026-09-07 by `transitive_impl_imports` over all implemented
-# registered specs: 20 violators. The audit hand-counted 8; the walker found
-# LC.03/LC.07/T0.26 and the direct-set overlap nobody added up. Same rules as
-# GRANDFATHERED above: DO NOT ADD OR WIDEN AN ENTRY — the repair is the
-# spec's own declaration; DELETE the entry in the same commit that declares
-# (P8 fails until you do). ME.11.A and ME.11.0 — the two LIVE PASSes the
-# 81st audit flagged — declared their reaches in this same commit and were
-# re-bought; they are deliberately absent. Everything below holds a FAIL,
-# VOID, PARKED or held row whose re-run is routed elsewhere, or a PASS whose
-# re-buy costs 17-63 min (T1.01/T1.06/T1.12/T2.00, same reasoning as the
-# direct set above): declare each ONLY in a slot that re-runs it.
+# Same rules as GRANDFATHERED above: DO NOT ADD OR WIDEN AN ENTRY - the repair is
+# the spec's own declaration; DELETE the entry in the commit that declares (P8
+# fails until you do), and declare only in a slot that re-runs it: what is left
+# holds a FAIL, VOID or held row, or a PASS whose re-buy costs 17-63 min.
 TRANSITIVE_GRANDFATHERED = {
     "LC.03": ("experiments/tests/lc_02_throughput_floor.py",),
     "LC.07": ("experiments/tests/lc_02_throughput_floor.py",),
@@ -419,9 +408,9 @@ def _experiment(seed: int) -> dict:
                       and sha_now is not None and sha_mut is not None
                       and sha_now != sha_mut)
 
-    # REPORTING ONLY, no clause reads it; the planted one must be seen.
-    if _dangling("fx.py", b'IMPL_DEPS = ["w0.py", "playground.py"]') != ("w0.py",):
-        raise RuntimeError("the dangling-path listing missed its planted case")
+    # P13 — planted: the first names no file, the second does.
+    dangling_fires = (_dangling("fx.py", b'IMPL_DEPS = ["w0.py", "playground.py"]')
+                      == ("w0.py",))
     dangling = {spec.id: d for spec in LADDER
                 if (p := module_path_for(spec.id, strict=True))
                 and (d := _dangling(p))}
@@ -471,6 +460,8 @@ def _experiment(seed: int) -> dict:
         "new_transitive_named": {**t_new, **t_widened},
         "transitive_grandfather_stale": len(t_stale),
         "transitive_grandfather_stale_named": dict(t_stale),
+        "dangling_fires_on_planted": dangling_fires,
+        "dangling_declared": len(dangling),
         "dangling_declared_named": dangling,
         "compile_failures": len(compile_bad),
         "compile_failures_named": list(compile_bad),
@@ -545,6 +536,8 @@ def _check(m: dict, c: dict) -> bool:
         "no_new_transitive": m.get("new_transitive", 1) == 0,
         "no_stale_transitive_grandfather":
             m.get("transitive_grandfather_stale", 1) == 0,
+        "dangling_fires_on_planted": m.get("dangling_fires_on_planted", False),
+        "no_dangling_declared": m.get("dangling_declared", 1) == 0,
         "all_modules_compile": m.get("compile_failures", 1) == 0,
     }
     m["properties_failed"] = sum(1 for v in props.values() if not v)

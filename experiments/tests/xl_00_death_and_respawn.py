@@ -19,7 +19,7 @@ around it, because a fall always ends in the same corner — would make every
 independence test is the load-bearing half of this spec, and it carries a
 positive control (a sampler that DOES respawn at the death site) which must
 trip it. A detector that has never seen its own positive control has measured
-nothing — T0.13, and it is why three of the five controls here are positive.
+nothing — T0.13, and it is why four of the six controls here are positive.
 
 THE SHORT-LIFE FIXTURE, declared. A random policy on full charge lives ~300
 simulated seconds; sixteen deaths per seed at three seeds is ~16 real minutes of
@@ -51,6 +51,7 @@ import math
 import numpy as np
 
 from .. import drives
+from ..jack_env import JackEnv
 from ..protocol import Ledger, Status, borrow_metrics, run_spec
 from ..registry import BY_ID
 from ..w0 import (MIN_LEGAL_SPAWNS, SIM_S_PER_DECISION, SPAWN_PENETRATION, W0,
@@ -67,8 +68,9 @@ from EpisodicMemory import EpisodicMemory   # noqa: E402
 # narrow one.
 # EpisodicMemory.py added 2026-09-06 (78th audit B2): the diary that must
 # survive death is this spec's central instrument and was an undeclared import.
+# jack_env.py added 2026-12-27: it holds `born_free` (ruling 292's clause).
 IMPL_DEPS = ["playground.py", "experiments/w0.py", "experiments/drives.py",
-             "EpisodicMemory.py"]
+             "experiments/jack_env.py", "EpisodicMemory.py"]
 
 # ── the pre-registered numbers, all of them, before the run ────────────────
 N_DECISIONS = 3000            # 600 simulated seconds per condition. A life at
@@ -140,21 +142,20 @@ DRIFT_E0 = (0.05, 0.025)      # the drifting world: e0 = 0.05 + 0.025 * life
 PENETRATION_MARGIN = 10.0
 
 # THE DRIFT CONTROL PAYS FOR ITS OWN MANIPULATION, SO IT GETS A LONGER BUDGET.
-# It plants a trend by LENGTHENING each successive life, which means that at a
-# fixed decision budget it collects FEWER lives than any other condition — 9,
-# where the experiment gets 13.7 — and the permutation p it can reach is set by
-# how many inversions n lives can absorb. Measured at N_DECISIONS = 3000: seeds
-# 0/2/3/4 came out perfectly monotone and hit the floor at 2.0e-5, while seed 1
-# drew two genuine inversions ([20, 31, 72, 50, 89, 69, 76, 87, 97]) and could
-# only reach p = 0.00262 against a gate of 0.001. The detector was not blind;
-# n = 9 was too small for the noise. Checked, not guessed: a rank statistic is
-# WORSE here (Spearman gave 0.00802 on that seed), because this is sampling
-# noise and not an outlier, so the fix is lives rather than a better statistic.
-# At 2.5x the budget all three seeds hit the floor — n = 15/16, and seed 1
-# clears its gate by 50x while carrying SIX inversions.
-# The gate P_MAX_CONTROL is UNCHANGED at 0.001. This buys the control the
-# evidence to reach it; it does not move it.
+# It plants a trend by LENGTHENING each life, so at 3000 decisions it collects 9
+# lives, not ~14, and one seed with two inversions could only reach p = 0.0026
+# against 0.001. At 2.5x the budget every seed hits the floor. The gate is
+# unchanged; the control gets the lives to reach it.
 DRIFT_DECISIONS = 7500
+
+# RULING 292. `spawn_legal_frac` asks W0's own rule, which calls the stairs and
+# the ramp ground and lets them through, so it read 1.0 over births inside them.
+# These births are judged from the contacts instead: with `born_free=True` none
+# may lie deeper than SPAWN_PENETRATION in anything but the floor; today's
+# default is the must-fail control and must show at least one, every seed.
+N_BIRTHS = 400                # per seed and side
+BIRTH_WORLD = dict(difficulty=0.75, random_layout=True, random_needs=0.34,
+                   food_floor_only=True)   # the options that move a birth
 
 
 def _calibration() -> tuple:
@@ -219,8 +220,9 @@ def _attainable_p(n: int) -> float:
     return max(PERM_P_FLOOR, 2.0 / orderings)
 
 
-def _deepest_obstacle_contact(w) -> float:
-    """The most negative contact distance between the body and a non-ground geom.
+def _deepest_obstacle_contact(w, passes=None) -> float:
+    """The most negative contact distance between the body and a non-ground geom
+    (or any geom not in `passes`, when given).
 
     The same filter `w0._penetrating()` applies — rover-rover pairs excluded (the
     arms fold against the torso in every pose) and ground excluded — but it
@@ -229,6 +231,7 @@ def _deepest_obstacle_contact(w) -> float:
     touches no obstacle at all, which is the failure mode that made two versions
     of the occupied-pose control read as a coin flip.
     """
+    passes = w.ground_gids if passes is None else passes
     deepest = 0.0
     for k in range(int(w.data.ncon)):
         con = w.data.contact[k]
@@ -236,10 +239,22 @@ def _deepest_obstacle_contact(w) -> float:
         mine = (g1 in w.body_gids, g2 in w.body_gids)
         if not any(mine) or all(mine):
             continue
-        if (g2 if mine[0] else g1) in w.ground_gids:
+        if (g2 if mine[0] else g1) in passes:
             continue
         deepest = min(deepest, float(con.dist))
     return deepest
+
+
+def _births_inside(seed: int, born_free: bool) -> int:
+    """Of N_BIRTHS rebirths, how many lie inside anything but the floor."""
+    env = JackEnv(seed=seed, born_free=born_free, **BIRTH_WORLD)
+    env.reset(seed=seed)
+    w, inside = env.w, 0
+    floor = {int(w.model.geom("floor").id)}
+    for _ in range(N_BIRTHS):
+        w.respawn()
+        inside += _deepest_obstacle_contact(w, floor) < -SPAWN_PENETRATION
+    return int(inside)
 
 
 def _perm_p_and_z(observed: float, null: np.ndarray) -> tuple:
@@ -448,35 +463,15 @@ def _experiment(seed: int) -> dict:
 
     # ── the legality predicate, known-answer both ways ──────────────────
     # THE OCCUPIED POSE IS READ FROM THE MODEL, AND ITS MARGIN IS MEASURED.
-    # This fixture has now been wrong twice, in the same way both times, and
-    # the second wrong version was a THEORY about geometry that was never
-    # checked against a contact:
-    #   v1  probed the literal (LADDER_X, LADDER_Y) — the point BETWEEN the
-    #       rails, where penetration depends on the torso radius against a
-    #       0.25 m half-width in a per-seed mutated world. 2 of 3 seeds agreed.
-    #   v2  probed `ladder_railL`'s live position, on the stated reasoning that
-    #       "a body standing at its own centre overlaps it under every
-    #       mutation". IT DOES NOT OVERLAP IT AT ALL. The whole ladder is
-    #       collision group contype/conaffinity = 4 and the rails never reach
-    #       the body; the ONLY obstacle contact at that pose is the TIP of
-    #       `rung1`, whose height is `ladder_rung_spacing` — a parameter
-    #       `mutate()` jitters. Measured across seeds 0..4: -0.023, +0.013,
-    #       -0.020, -0.025, -0.059 m against a 0.001 m tolerance. Reading the
-    #       pose off the live model fixed the wrong half; the answer was still
-    #       a coin flip on a mutated parameter, so v2 scored 0.667 exactly as
-    #       v1 had.
+    # Two earlier fixtures on the ladder hung on a mutated parameter and answered
+    # by coin flip (0.667); how is in git.
     # `welded_block` is the fixture that cannot be dodged: an unconditional
     # 0.15 m box welded at a fixed pos (playground.py:422 — note `fulcrum` is
     # deeper but sits behind `if p.seesaw`, so it is not unconditional), in the
     # body's own collision group. Measured depth -0.090 m on every seed of
     # 0..4, invariant, and the contact names the block itself.
     #
-    # AND THE MARGIN IS NO LONGER A CLAIM. The depth is recorded and gated:
-    # 90x the tolerance is the cushion, and a run whose fixture cannot clear
-    # PENETRATION_MARGIN VOIDs rather than answering. That is the same rule the
-    # permutation floor already carries, applied to geometry — a fixture must
-    # clear the ATTAINABLE range of the predicate it is interrogating, and the
-    # margin is measured rather than reasoned about.
+    # The depth is recorded and gated: under PENETRATION_MARGIN the run VOIDs.
     probe = W0(seed=seed, j0=j0, alpha=alpha)
     block = int(probe.model.geom("welded_block").id)
     probe.mujoco.mj_forward(probe.model, probe.data)
@@ -500,6 +495,10 @@ def _experiment(seed: int) -> dict:
     # ── the sampler, exercised directly ─────────────────────────────────
     m["uniform_z"] = _uniformity_z(uniform_legal_spawn, legal, seed)
 
+    # ── births clear of the stairs and the ramp (ruling 292) ────────────
+    m["births"] = float(N_BIRTHS)
+    m["births_inside"] = float(_births_inside(seed, born_free=True))
+
     # ── the lives ───────────────────────────────────────────────────────
     m.update(_live(seed, j0=j0, alpha=alpha))
     m["conjunction"] = float(
@@ -508,6 +507,7 @@ def _experiment(seed: int) -> dict:
         and m["corner_pose_accepted"] == 1.0
         and m["n_lives"] >= MIN_LIVES
         and m["spawn_legal_frac"] == 1.0
+        and m["births_inside"] == 0.0
         and abs(m["uniform_z"]) <= UNIFORM_Z_MAX
         and m["indep_p"] >= P_MIN_NULL
         and m["trend_p"] >= P_MIN_NULL
@@ -519,10 +519,10 @@ def _experiment(seed: int) -> dict:
 
 
 def _control(seed: int) -> dict:
-    """Five conditions. (b) and (d) share one run, and they may: the spawn
+    """Six conditions. (b) and (d) share one run, and they may: the spawn
     sampler cannot read the diary and the diary cannot read the sampler, so
-    neither rigging can move the other's statistic. (a), (c) and (e) are their
-    own — (c) needs no simulation at all."""
+    neither rigging can move the other's statistic. (a), (c), (e) and (f)
+    are their own — (c) needs no simulation at all."""
     j0, alpha, _ = _calibration()
     if j0 is None:
         return {"c_calibrated": 0.0}
@@ -533,6 +533,7 @@ def _control(seed: int) -> dict:
     drifting = _live(seed, j0=j0, alpha=alpha, drift=True)
     legal = W0(seed=seed, j0=j0, alpha=alpha).legal_spawns()
     biased_z = _uniformity_z(_biased_sampler, legal, seed)
+    born_inside = _births_inside(seed, born_free=False)
 
     # EVERY CONTROL GATE IS REDUCED TO A PER-SEED BOOLEAN HERE, NOT LEFT AS A
     # RAW STATISTIC FOR `_check` TO THRESHOLD. `run_spec` hands `_check` the
@@ -564,12 +565,14 @@ def _control(seed: int) -> dict:
         "c_drift_perm_z_ceiling": drifting["perm_z_ceiling"],
         "c_drift_slope": drifting["life_slope_s_per_life"],
         "c_drift_lives": drifting["n_lives"],
-        # ── the five gates, evaluated inside the seed ───────────────────
+        # ── the six gates, evaluated inside the seed ───────────────────
         "c_immortal_ok": float(immortal["deaths"] == 0.0),
         "c_at_death_ok": float(rigged["indep_p"] <= P_MAX_CONTROL),
         "c_biased_ok": float(biased_z > UNIFORM_Z_MAX),
         "c_wiped_ok": float(rigged["diary_life0_rows"] == 0.0),
         "c_drift_ok": float(drifting["trend_p"] <= P_MAX_CONTROL),
+        "c_births_inside": float(born_inside),
+        "c_births_ok": float(born_inside >= 1),
         # ── and the two attainability preconditions, likewise ───────────
         "c_at_death_attainable_ok": float(
             rigged["perm_p_attainable"] * PERM_MARGIN <= P_MAX_CONTROL),
@@ -627,6 +630,8 @@ def _check(m: dict, c: dict):
         return False                # (d) wiping the diary changed nothing
     if c.get("c_drift_ok", 0.0) != 1.0:
         return False                # (e) the trend detector is blind
+    if c.get("c_births_ok", 0.0) != 1.0:
+        return False                # (f) today's births show none inside
 
     # ── the claim ───────────────────────────────────────────────────────
     return bool(m.get("conjunction", 0.0) == 1.0)

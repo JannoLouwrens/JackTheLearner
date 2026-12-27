@@ -179,7 +179,8 @@ EXPANSION: list[Spec] = [
                "(runner-written vs hand-written) that it had no field to "
                "carry. Same shape as `attempt: 1, history: []` on five "
                "entries and as the Arm.cost lesson — a field that cannot "
-               "represent 'unknown' will silently claim a value."),
+               "represent 'unknown' will silently claim a value. "
+               "FAIL-DISPOSED: ruling-293 2026-12-27 — red only through W1.04's old row, held for stage 3."),
 
     Spec("T0.18", 0, "Every PASS is re-derivable from the record, and every control is read",
          hypothesis="Feeding each PASSing entry's RECORDED metrics back through "
@@ -4082,6 +4083,8 @@ EXPANSION: list[Spec] = [
                     "600 s at two independent starting charges); the body "
                     "reappears at a pose drawn UNIFORMLY from the legal spawn "
                     "set (chi-square z <= 4 over 20,000 draws), always legal, "
+                    "with `born_free=True` never deeper than SPAWN_PENETRATION in "
+                    "anything but the floor (0 of 400 births a seed), "
                     "and statistically INDEPENDENT of where it died "
                     "(two-sided permutation p >= 0.01 on paired-vs-shuffled "
                     "death->spawn distance); the diary survives every death "
@@ -4104,7 +4107,7 @@ EXPANSION: list[Spec] = [
                        "draws rather than assumed.",
          metric="death_respawn_diary_conjunction",
          budget=Budget.CPU, seeds=3, depends_on=["LC.02", "PS.01"],
-         control="FIVE, each on its pre-registered side, and three of them are "
+         control="SIX, each on its pre-registered side, and four of them are "
                  "POSITIVE controls for detectors that would otherwise be "
                  "unfalsifiable. (a) IMMORTAL (`lethal=False`, same decision "
                  "budget, same starting charge): deaths must be 0 - a death "
@@ -4118,7 +4121,9 @@ EXPANSION: list[Spec] = [
                  "life-0 rows must NOT survive. (e) DRIFTING WORLD (each new "
                  "body starts with more charge than the last): the trend p "
                  "MUST fall below 0.001 - T0.13's rule, a detector that has "
-                 "never seen its own positive control has measured nothing.",
+                 "never seen its own positive control has measured nothing. "
+                 "(f) TODAY'S BIRTHS (`born_free` off): at least 1 of 400 a "
+                 "seed MUST lie inside the stairs or the ramp (ruling 292).",
          kills="W0-2 and W0-3 as implemented, and with them LC.03/LC.04 - the "
                "learning-core bakeoff scores `life_gain` and "
                "`cross_life_transfer`, neither of which exists if death, the "
@@ -8621,7 +8626,7 @@ EXPANSION: list[Spec] = [
                "docs/research/prereg/lf04b_living_teaches_b.md. Not a retry of LF.04, which stays FAIL on the home-made "
                "learner: other brain, 1M decisions in place of 15 lives. M = max(20, 2 sd sqrt(2/5)) from pilot seed 4600's "
                "frozen twins only. A PASS says nothing of brain A and moves no seat. The lives fly on Kaggle CPU; the row "
-               "itself only reads them, hence cpu<1min."),
+               "itself only reads them, hence cpu<1min. FAIL-DISPOSED: ruling-287 2026-12-27."),
 
     Spec("LF.06", 2, "The hand-over: a Jack trained here still learns on another machine",
          hypothesis="The seated learning core (wm-latent), after N_HERE = 10 "
@@ -9170,7 +9175,8 @@ EXPANSION: list[Spec] = [
                       "spec), a grandfather entry that no longer matches a "
                       "live violation (stale allowlist = licence for silent "
                       "regression), a registered module that does not "
-                      "compile, or the detector missing the lazy known-"
+                      "compile, a declared path that names no file "
+                      "(ruling 290), or the detector missing the lazy known-"
                       "positive fixture / firing on the declarer fixture.",
          null_baseline="The OPT-IN instrument (the control): examine only "
                        "modules that declare IMPL_DEPS — the pre-audit "
