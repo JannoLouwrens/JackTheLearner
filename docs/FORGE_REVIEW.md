@@ -4,6 +4,68 @@ Newest week on top. Each page answers: did the one number move; which source
 paid; what to stop; are the goals and ladder sizes still right. Proposals to
 change the charter go to the Director's INBOX, not here.
 
+## Week ending Sun 2026-12-27 (FORGE, 02:10 UTC)
+
+**Did the one number move? No.** The seat (B + resets every 50k) still reads
+**0.809 at 1M**, never-trains twin 0.009. By the new ruler (ruling 273) the same
+ten runs starve 2.3 times per 100k decisions, the twin 27.4. No arm has taken
+the seat since 12-04: three rounds, about 464 kernel-hours.
+
+**Which source paid. None yet.** `published` put in P6, P2, P7 and K1-R.
+- P6 (fixed temperature) climbed three times and has never been shown better.
+  Its lead at 500k was +0.17 on round 3's seeds and +0.025 on round 4's. The
+  rerun decides; it names P6 13 % of the time if +0.025 is the truth.
+- P2 fell below the seat, P7 lost eating altogether (0.005), and K1-R costs him
+  (0.374 against 0.639, below on every seed by starvations).
+- `control` (C5) sits level with the seat: 0.814 against 0.809, then 0.579 against 0.639.
+- `inventor` and `recombine`: still 0 candidates, six weeks. LAB's turned
+  memories are flying and enter only if they read ALIVE.
+
+**What it cost** (kernel receipts matched to each chain's pushes):
+
+| what | kernel-h used / allowed |
+|---|---|
+| round 3, closed (rung S 40.2, rung M 241.4, side line 7.1) | 288.7 / 310 |
+| round 4, first read | 121.5 |
+| round 4, rerun: 4 of 14 units home, 3 out | 27.3, about 95 in all; round 4 then ≈ 217 / 300 |
+| W50, what a small memory costs | 25.9 (priced 24) |
+
+**What we learned about our own search.**
+1. **A climb is not a win.** A rung alone names a no-better arm 60 % of the
+   time. Fixed in round 4: a climb buys only a rerun on 20 fresh seeds.
+2. **Ten seeds are too few.** The seat itself scored 0.449 and 0.639 on two sets of ten.
+3. **We can only see big gains** (`r5_size.py`, today, the seat's 20 runs at 500k):
+
+| seeds an arm | eats 1.1 × | 1.2 × | 1.3 × | starves 0.8 × | 0.67 × | 0.5 × |
+|---|---|---|---|---|---|---|
+| 10 | .32 | .67 | .89 | .24 | .46 | .85 |
+| 20 | .46 | .91 | .99 | .33 | .71 | .99 |
+| 40 | .71 | .99 | 1.00 | .55 | .93 | 1.00 |
+
+   (Share of races in which a true gain is shown. It assumes the same factor on every seed.)
+   On the one real gap we have, K1-R, the three numbers (sustained rate, meals,
+   starvations) need about the same seeds. So changing the ruler buys no sharper
+   eye; it only asks the better question.
+
+**What to stop.** Racing small settings of the same recipe. They have given
+1.0–1.2 × in meals, the band we see worst, and the measured hole is elsewhere:
+weak, stuck and with food in sight he feeds himself in 3 of 24 lives, a simple
+hand rule in 18. Other brains of the same recipe jam in the same places.
+
+**Next: round 5 should go for that hole** (a proposal, in the INBOX). Two lines
+entered the pool today from the research desk's §21: some births hungry (H1), and
+some lives begun in his own stored stuck, hungry moments (H2). Judged by
+starvations with meals not below, 20 seeds at 500k: ≈ 49 kernel-h an arm. If its
+rule is frozen before P6's rerun is read, the rerun's 20 seat runs can serve as
+its ruler for free. That is also the best reason to let the rerun finish.
+
+**Are the goal and the ladder still right?** The goal, yes. The one number is
+near its ceiling at 1M, so 500k and starvations are where a gain can show. Rung S
+at ten seeds is a filter for large effects only.
+
+**Last week's three stops:** idle seats, fixed (the queue now fills them);
+an outcome with headroom, done (500k); the empty sources, still open.
+
 ## Weeks ending Sun 2026-12-13 and 12-20 (FORGE, written Mon 12-21 14:30 UTC — both Sunday pages missed)
 
 **Missed, said plainly:** no page on 12-13 (no FORGE slot wrote it), and 12-20
