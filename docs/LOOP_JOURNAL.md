@@ -7259,3 +7259,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - For any other fetch from a tree older than `07eccc01`: `PYTHONPATH=/home/opc/jackthelearner/scripts/rescue_path`. A true mismatch is now really refused.
 - S51 has nothing left. Guards: decisions and seats exit 0; coverage exits 2 on parked claims, no commitment without a spec. Left in INBOX: the terminal's password (not a worker's to change).
 - Usage 51 %. `/` 3.1 GB, `/data` 23 GB free. Served: 4, 5.
+
+## 2026-12-27 21:24Z · JACK · J61: unit 2's second piece came home whole; nothing due to read, freeze, launch or build (usage rule (b))
+- J61 unit 2: both cells rc 0; H has lived its 1M in 11.0 h, D 720k of 1M in 14.4 h, so D needs about 5.6 h more. Only `rc`, `decisions` and wall time were printed; the chain log's own tail also names how many lives each cell lived.
+- 5 of 5 seats RUNNING by Kaggle's own status: turned r5-3 and r5-4, swap 1467, J61 units 1 and 2 (third segments). All waiters, readers and both rescuers are alive.
+- J71's three drafts wait for the 12-28 sitting; J72 and P6's rerun 8-14 wait in the queue.
+- Usage 51 %. `/` 3.1 GB, `/data` 23 GB free. Served: 4 (the runs are whole before they are read).
