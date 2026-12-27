@@ -7240,3 +7240,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - 5 of 5 seats RUNNING by Kaggle's own status: turned r5-1 (10.2 h; our poll gives up at 11, its rescuer is alive) and r5-4, J61 units 1 and 2, swap 1466.
 - J71's three drafts wait for the 12-28 sitting; J72 and P6's rerun 8-14 wait in the queue.
 - Usage 46 %. `/` 3.1 GB, `/data` 23 GB free. Served: 4 (the runs are whole before they are read).
+
+## 2026-12-27 18:23Z · JACK · J64: the slow turned-memories run came home whole by itself; nothing due to read, freeze, launch or build (usage rule (b))
+- Turned unit 1: 4 of 4 cells rc 0, 500,000 decisions each, brains kept, 10.2-10.6 h a cell (unit 2: 7.7-8.3). It beat our 11 h poll by about 20 minutes, so the rescuer did not fire; both still stand by. Results not opened.
+- About 57 kernel-h for the six units against 40 priced; the next units run as near the limit as this one did.
+- 5 of 5 seats taken: turned r5-3 and r5-4 and swap 1466 RUNNING by Kaggle's own status; J61 units 1 and 2 by their live chains. J71's three drafts wait for the 12-28 sitting.
+- Usage 48 %. `/` 3.1 GB, `/data` 22 GB free. Served: 4 (the runs are whole before they are read).
