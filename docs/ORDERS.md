@@ -4,7 +4,7 @@ Director sitting: 2026-12-27 06:41 UTC
 Workers: take the FIRST open order in your lane that you can advance. Update
 only your order's `state:` lines (≤ 5, **each ≤ 4 lines of text — replace,
 do not append; history is in git**). One state+journal commit per slot.
-Machine problems go under INBOX, one line each. Rulings 282–291 cited here
+Machine problems go under INBOX, one line each. Rulings 282–294 cited here
 are in `docs/DECISIONS_RESOLVED.md` under 2026-12-27.
 
 **`docs/PLAN.md` binds every order (owner, 11-15).** Research → combine →
@@ -179,15 +179,16 @@ not a bug. `HR.1` held by D54. The Eye seat stays prose at CHAMPIONS l. 121 (rul
 *Order of work: S50 → S51.*
 
 ### S50 — Disk again: `/data` lost 5 GB overnight, `/` 0.7
-**Do.** (1) Trace it: `/data` was 25 GB free at 00:38Z and 20 at 06:25Z; name what grew, ours or not (`/data/tmp`, two `tmp*` folders at `/data`'s root dated 02:53Z, the same minute as a regate sweep; Kaggle outputs pulled for LAB and FORGE). Delete only what is ours, re-makeable and closed (`lsof`), listed with sizes in the journal. (2) Ended worktrees whose receipts are in main and that no waiter or queue row names (`jack-lf4-*`, `jack-r4w-*`, `jack-e4r`): `git worktree remove`, never forced. (3) `root_growth.sh`: keep the growth of the last 24 h by name, not only since the last slot. (4) `ladder_prompt.md` and rule 13 say 3 GB; the code stops at 2.0. Make the words match the code. **Never touch another project's files, `~/.claude`, `~/kiln`, `/var/cache` or a raw result.**
+**Do.** (1) Trace it: `/data` was 25 GB free at 00:38Z and 20 at 06:25Z; 1.9 GB of it is ours, `/data/jack-research/sec17r_1227` (downloads of the 04:06Z research sitting: keep notes, delete public papers and code with URL and commit noted); name the rest, ours or not (`/data/tmp`, two `tmp*` folders at `/data`'s root dated 02:53Z, the same minute as a regate sweep; Kaggle outputs pulled for LAB and FORGE). Delete only what is ours, re-makeable and closed (`lsof`), listed with sizes in the journal. (2) Ended worktrees whose receipts are in main and that no waiter or queue row names (`jack-lf4-*`, `jack-r4w-*`, `jack-e4r`): `git worktree remove`, never forced. (3) `root_growth.sh`: keep the growth of the last 24 h by name, not only since the last slot. (4) `ladder_prompt.md` and rule 13 say 3 GB; the code stops at 2.0. Make the words match the code. **Never touch another project's files, `~/.claude`, `~/kiln`, `/var/cache` or a raw result.**
 serves: philosophy 5, 6 (a full disk stops every worker).
 **done when:** the 5 GB is named, `/data` ≥ 23 GB free or one INBOX line says what stands in the way.
 state: new.
 
-### S51 — Two of our checks, made stricter or kept honest (ruling 290)
+### S51 — Our checks, stricter and honest (rulings 290, 292, 293)
 **Do.** (1) A declared path that names no file FAILS `T0.35`; plant one in its test and show it red; re-buy the row. (2) When ledger pruning takes `live_unauditable_pairs` below its floor, lower the floor to the count read, name the spec whose rows fell off, one line in `run.py`; not before it happens.
+(3) `XL.00` gets ruling 292's clause (births with `born_free=True`: 0 of ≥ 400 inside the stairs or ramp; must-fail control: today's default shows ≥ 1), code and re-run in one commit. (4) Ruling 293's two `FAIL-DISPOSED` markers in the registry; `fail_unowned` then reads 0.
 serves: philosophy 4.
-**done when:** (1) is in and `T0.35` PASSES with it.
+**done when:** `T0.35` and `XL.00` PASS with their new clauses and `run status` shows `fail_unowned` 0.
 state: new.
 
 ## INBOX — one line each, workers add, the Director empties
