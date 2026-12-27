@@ -7234,3 +7234,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - 4 kernels asked of Kaggle here plus turned unit 1: all five RUNNING. CPU waiters 11 of a cap of 12: one free place for any other lane.
 - INBOX: the check that a fetched kernel ran our code is skipped by a sub-second rounding.
 - Usage 45 %. `/` 3.1 GB, `/data` 23 GB free. Served: 4, 5 (the read does not die while workers are stopped on Tuesday).
+
+## 2026-12-27 17:12Z · JACK · J64: half of the swap test is home whole; nothing due to read, freeze, launch or build (usage rule (b))
+- Swap 1465: 8 of 8 cells rc 0, 50,016 decisions each, 8 brains kept, 2.11 h; five of ten are home, 1466 took the seat a minute later. Results not opened.
+- 5 of 5 seats RUNNING by Kaggle's own status: turned r5-1 (10.2 h; our poll gives up at 11, its rescuer is alive) and r5-4, J61 units 1 and 2, swap 1466.
+- J71's three drafts wait for the 12-28 sitting; J72 and P6's rerun 8-14 wait in the queue.
+- Usage 46 %. `/` 3.1 GB, `/data` 23 GB free. Served: 4 (the runs are whole before they are read).

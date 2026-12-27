@@ -135,7 +135,7 @@ serves: M3 (his learning rule, by race), M7 · philosophy 3, 7.
 state: 12-27 07:17 (JACK) (1) unit r5-1 took a seat 07:00Z. (2) FROZEN `2a564750`, both waiters armed (`/data/jack-logs/forge/r4/swap/wait_a.log`, `wait_b.log`): ten kernels as seats come free, it reads itself once → `read.txt`.
 Odds: CURE .95 and ENOUGH .31 if the loss is W50's 8 %, so "CURE only" is the likely answer and is not a loss found. My reading of 273 for ENOUGH: EVEN may not starve more than ALL ÷ 0.85; it only takes answers away.
 (3) Rerun: units 1–7 of 14 home and whole (21 cells, rc 0, 500k each; no result opened), 8–14 queued last. Next: `READ ONCE` or `STOP` in those logs.
-12-27 16:27 (JACK) Swap: 1461–1464 of ten home whole (32 cells rc 0, 50,016 each; ≈ 1.8 h a kernel, ≈ 19 kernel-h), 1465 flying. Turned: unit 2 home whole (4 cells rc 0, 500k, brains kept) in 8.3 h, so ≈ 50 kernel-h against ≈ 40 priced; unit 4 flying. Nothing opened.
+12-27 17:12 (JACK) Swap: 1461–1465 of ten home whole (40 cells rc 0, 50,016 each; ≈ 1.9 h a kernel, ≈ 19 kernel-h), 1466 flying; 1466–1470 now fly one at a time, so its read is ≈ 10 h off. Turned: unit 2 home whole (4 cells rc 0, 500k, brains kept) in 8.3 h, so ≈ 50 kernel-h against ≈ 40 priced; unit 4 flying. Nothing opened.
 Turned unit 1 was still running at 9.4 h and our poll stops at 11 h (18:00Z), after which units 3 and 5 would never fly. `scripts/turned_rescue.sh` (`b53304c0`) stands behind both waiters: fetches the late kernel, flies the rest, reads once. A STOP in `wait_r5a.log` / `wait_r5b.log` is therefore NOT yours to repair: read `rescue_r5a.log` / `rescue_r5b.log` beside it; only a STOP there needs a worker.
 
 ### J61 — The eye he learns wholly by himself (D) against H at 1M (ruling 276)
