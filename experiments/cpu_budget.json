@@ -4161,20 +4161,20 @@
         "T1.03": 253.88,
         "T1.05": 100.24,
         "W0.PL": 94.9,
-        "detached:chain_e41m_1.log": 215.33,
+        "detached:chain_e41m_1.log": 226.24,
         "detached:chain_r4r_2.log": 294.33,
         "detached:chain_r4r_3.log": 620.34,
         "detached:chain_r4r_4.log": 107.2,
-        "detached:chain_r4r_5.log": 269.51,
+        "detached:chain_r4r_5.log": 280.88,
         "detached:chain_r4r_6.log": 258.02,
         "detached:chain_r4r_7.log": 226.03,
         "detached:fly.log": 126.11,
-        "detached:reader.log": 13.66,
+        "detached:reader.log": 14.04,
         "detached:s48_rebuy.log": 4200.63,
-        "detached:wait.log": 487.46,
-        "detached:waiter.log": 18.29
+        "detached:wait.log": 538.04,
+        "detached:waiter.log": 18.68
       },
-      "used_s": 7603.44
+      "used_s": 7677.07
     }
   },
   "last_child_s": {
