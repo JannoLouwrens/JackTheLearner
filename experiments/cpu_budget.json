@@ -4170,14 +4170,14 @@
         "detached:chain_r4r_6.log": 397.69,
         "detached:chain_r4r_7.log": 365.5,
         "detached:fly.log": 126.11,
-        "detached:reader.log": 22.08,
+        "detached:reader.log": 22.14,
         "detached:s48_rebuy.log": 4609.71,
         "detached:wait.log": 538.04,
-        "detached:wait_r5a.log": 0.49,
-        "detached:wait_r5b.log": 0.47,
-        "detached:waiter.log": 26.64
+        "detached:wait_r5a.log": 0.63,
+        "detached:wait_r5b.log": 0.57,
+        "detached:waiter.log": 26.7
       },
-      "used_s": 8749.22
+      "used_s": 8749.58
     }
   },
   "last_child_s": {

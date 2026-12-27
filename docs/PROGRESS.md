@@ -1,4 +1,4 @@
-# PROGRESS — for the owner (written by the Director, Sunday 27 Dec 2026, 07:00 UTC)
+# PROGRESS — for the owner (written by the Director, Sunday 27 Dec 2026, 06:50 UTC)
 
 Glossary: *brain A* = a brain that learns by predicting what happens next;
 *brain B* = a simpler brain that learns by replaying what it lived; *a
@@ -6,13 +6,13 @@ decision* = one action, 0.2 seconds of his life; *a twin* = the same run with
 one thing broken on purpose, which must do worse; *D* = an eye he learns wholly
 by himself; *H* = an eye whose names he learns from what his mouth found; *the
 bigger room* = a larger test world where food is seen only from nearby; *a hand
-rule* = a simple written program, no learning, used only to measure; *frozen* =
-the pass rule is locked before any result exists.
+rule* = a simple written program, no learning, used only to measure; *a run* = one brain
+living many lives from a fresh start; *frozen* = the pass rule is locked before any result exists.
 
 ## In short
 
 **A little closer.** An eye that Jack learns entirely by himself has now fed him
-on five new test lives out of five. We also found what holds him back: he
+in five new test runs out of five. We also found what holds him back: he
 starves with food in plain sight. That is now the first job. No brain is chosen
 yet, and the living Jack cannot do anything new.
 
@@ -26,8 +26,8 @@ not new abilities.
 
 ## What moved since yesterday
 
-- **His own eye works again and again.** D fed him on 5 of 5 new lives; its twin,
-  fed noise, on none. Its long contest against H is flying, home about Wednesday.
+- **His own eye works again and again.** D fed him in 5 of 5 new runs; its twin,
+  fed noise, in none. Its long contest against H is flying, home about Wednesday.
 - **He learns to eat twice as fast from turned memories.** Each memory he learns
   from is turned by a random angle, so one meal teaches him about every
   direction. In early life he ate 3.2 meals per 1,000 decisions against 1.6, in
@@ -40,7 +40,7 @@ not new abilities.
 - **But being told where food is helps him only a little**: about a fifth more
   meals, less than the test asked.
 - **Does living teach him? Not proven.** He outlived his frozen twins every time,
-  by about 1,000 seconds, but on one of three lives his gain over his own youth
+  by about 1,000 seconds, but in one of three runs his gain over his own youth
   was 403 seconds where 453 was asked. That counts as a fail.
 - **A small memory costs him twice**: a little by forgetting, more by leaning too
   much on recent life. The second can probably be cured. A test is ordered.
