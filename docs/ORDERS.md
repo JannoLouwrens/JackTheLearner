@@ -118,7 +118,7 @@ branches: **ACTOR** → `r5_critic_picks.md`: B whose critic picks among 16 whil
 If tomorrow's sitting is refused by the usage stop, the worker may stamp the page with rule, seeds and odds unmoved, if they show a true 0.5 × at ≥ 80 % and the price is ≤ 160 kernel-h.
 serves: M3 (a brain that stays alive) · philosophy 1, 3, 4.
 **done when:** E1 is read and one page is frozen and flying, or a branch stopped it.
-state: 12-27 07:25 (JACK) (1) STOPPED at its known answer, `fd27670b`. In the 17 fed lives (all repeated) the critic's best heading lies near food on .4139 of 2,039 looks, his push .4149: two looks short of "at least as often".
+state: 12-27 07:11 (JACK) (1) STOPPED at its known answer, `fd27670b`. In the 17 fed lives (all repeated) the critic's best heading lies near food on .4139 of 2,039 looks, his push .4149: two looks short of "at least as often".
 The harness is sound (critic = sbx's own on all four brains, actors = the files on record). NO dry life was lived, so a ruling is still blind.
 Next: the INBOX question. Allowed → `critic_picks play` × 4, `read` (≈ 5 box-min, built and tested); not allowed → the sitting says which page (2) is.
 
@@ -131,7 +131,9 @@ prior: published — turned memories are the floor SAC baselines stand on (2203.
 branches: **turned: yes** → INBOX, the sitting rules the seat · NOT SHOWN → "faster, not shown higher", no seat · EATS LESS → closed. · **swap: CURE and ENOUGH** → a 300k store drawn evenly is what he carries to a person's machine (END-FIT row 2), INBOX · CURE only → it helps but is not enough; print the loss · neither → he needs his whole life; say so · a gate fails → NOT READ. · **P6** named by meals, lives not shown → "eats more", the sitting rules; not named → K1 keeps the seat. · any cell not whole → ruling 197's one relaunch.
 serves: M3 (his learning rule, by race), M7 · philosophy 3, 7.
 **done when:** all three are read once.
-state: 12-27 06:41 (Director) (1) armed. Rerun: units 1–4 of 14 home and whole, 5–7 out, 8–14 queued last.
+state: 12-27 07:17 (JACK) (1) unit r5-1 took a seat 07:00Z. (2) FROZEN `2a564750`, both waiters armed (`/data/jack-logs/forge/r4/swap/wait_a.log`, `wait_b.log`): ten kernels as seats come free, it reads itself once → `read.txt`.
+Odds: CURE .95 and ENOUGH .31 if the loss is W50's 8 %, so "CURE only" is the likely answer and is not a loss found. My reading of 273 for ENOUGH: EVEN may not starve more than ALL ÷ 0.85; it only takes answers away.
+(3) Rerun: units 1–4 of 14 home and whole, 5–7 out, 8–14 queued last. Next: `READ ONCE` or `STOP` in those logs.
 
 ### J61 — The eye he learns wholly by himself (D) against H at 1M (ruling 276)
 part: Eye · stage: 2 · step: 4 · prior: `e4_d_1m.md`; PUBLISHED_PRIORS §12, §35

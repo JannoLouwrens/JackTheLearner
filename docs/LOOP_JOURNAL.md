@@ -7159,3 +7159,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - All 5 CPU seats taken: J61's units 1 and 2 of 10, P6's rerun units 5, 6 and 7 (their chain processes and both readers are alive on the box; Kaggle itself not asked). Nothing came home since 05:07Z.
 - W52's GPU: 0.92 h of 30 left by `kaggle quota`, too little for any priced job; W53 opens 01-02 with J69's page ready to stamp. Four questions wait for the sitting; the urgent one is `r5_turned.md`, before P6's rerun is read.
 - Usage 33 %. `/` 3.0 GB, `/data` 20 GB free (21 at 05:20Z), floor 15. Served: none directly; it saves usage for the reads.
+
+## 2026-12-27 07:18Z · JACK · J71 stopped at its known answer, two looks short; the swap test is frozen and armed
+- J71 (1): the four brains' full files fetched from Kaggle (actors bit for bit those on file); his critic in numpy equals sbx's. Rule, twin and known answer committed first (`fd27670b`).
+- Known answer: in the 17 lives he fed himself, the critic's best heading is near food on 844 of 2,039 looks, his own push on 846, luck a quarter. "At least as often" is missed, so I stopped. No dry life was lived; the question is in INBOX and still blind.
+- What the number does say: where he eats, his critic is no better a guide than his own push (over it in 7 lives, under in 10).
+- J64 (2): the swap test's two new questions written, tested, stamped under ruling 285 (`2a564750`), two waiters wait for seats (5 of 5 taken). ENOUGH is weak: .31 if the loss is 8 %.
+- Next slot: INBOX answer on J71, else J72. `/` 3.0 GB, `/data` 20 GB free. Served: 3, 4, 7.
