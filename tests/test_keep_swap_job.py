@@ -120,10 +120,10 @@ def test_read_once_and_only_whole_and_only_frozen():
             own = K.own_rates()
             for i, s in enumerate(K.SEEDS):
                 b = own[i] + .2
-                J.home(s).write_text(json.dumps(unit(s, {"ALL": b, "EVEN": .7 * b + n[i], "RUNS": b + n[i], "K1R": .6 * b})))
+                J.home(s).write_text(json.dumps(unit(s, {"ALL": b, "EVEN": .8 * b + n[i], "RUNS": b + n[i], "K1R": .6 * b})))
             r = J.read()
-            assert (r["judge"]["ROWS"]["says"], r["judge"]["CHAINS"]["says"]) == ("costs him", "helps him") and "MIX" not in r["judge"], r["headline"]
-            assert "beside, deciding nothing" in r["headline"]
+            assert r["judge"]["CURE"]["yes"] is True and r["judge"]["ENOUGH"]["yes"] is False and "CURE only" in r["headline"], r["headline"]
+            assert "beside, deciding nothing: ROWS" in r["headline"] and "CHAINS" in r["headline"] and "95 % interval" in r["headline"]
             refused(J.read, "already read once")
             Path(d, "read.json").unlink()
             x = json.loads(J.home(1465).read_text())
@@ -134,21 +134,39 @@ def test_read_once_and_only_whole_and_only_frozen():
             jl.frozen, J.OUT = real, out
 
 
-def test_starvations_can_only_take_an_answer_away_and_nothing_gets_easier():
+def test_each_answer_and_each_gate():
     n = np.random.default_rng(2).normal(0, .1, (4, 10))
-    r = {a: 3.5 * m + n[i] for i, (a, m) in enumerate(zip(J.STORES, (1, .7, 1, .6)))}
-    flat = {a: np.full(10, 20.) for a in J.STORES}
-    says = lambda h: [K.judge(r, None, h)[q]["says"] for q in ("ROWS", "CHAINS")]
-    assert says(None) == says(flat) == ["costs him", "helps him"]
-    assert says(dict(flat, EVEN=np.full(10, 30.))) == ["costs him", "helps him"], "both point the same way"
-    assert says(dict(flat, EVEN=np.full(10, 10.))) == ["not shown", "not shown"], "he eats less there but starves less"
-    rng = np.random.default_rng(5)                     # Holm's divisors are three questions', with HALF or without it
-    for _ in range(200):
-        x = {a: 3.5 + rng.normal(0, .4, 10) for a in J.STORES}
-        x["K1R"] = x["K1R"] - 2
-        j = K.judge(x)
-        ps = sorted(j[q]["p"] for q in ("ROWS", "CHAINS"))
-        assert (min(ps) <= .05 / 3) == any(j[q]["says"] != "not shown" for q in ("ROWS", "CHAINS"))
+    say = lambda even, k1r, own=None: J.judge({a: 3.5 * m + n[i] for i, (a, m) in enumerate(zip(J.STORES, (1, even, 1, k1r)))}, own, {a: np.full(10, 5.) for a in J.STORES})
+    yes = lambda j: (j["CURE"]["yes"], j["ENOUGH"]["yes"])
+    assert yes(say(1, .7)) == (True, True) and yes(say(.8, .6)) == (True, False) and yes(say(.93, .93)) == (False, True) and yes(say(.7, .7)) == (False, False)
+    assert yes(say(.5, .7)) == (False, False), "eating less than K1-R was called a cure"
+    assert "CURE" not in say(1, 1) and not say(1, 1)["gate"] and "CURE" not in say(1, .7, np.full(10, 5.)) and "beside" in say(1, 1)
+    assert set(J.SAYS) == {(a, b) for a in (True, False) for b in (True, False)} and J.LIMIT == .15
+
+
+def test_the_interval_is_the_test_and_holm_is_over_two():
+    rng = np.random.default_rng(3)
+    seen = set()
+    for _ in range(60):
+        a, e = 3.5 + rng.normal(0, .3, 10), 3.5 * rng.uniform(.8, 1.05) + rng.normal(0, .3, 10)
+        g = e - .85 * a
+        under = K.flip_p(g) <= .05 and g.mean() > 0
+        assert under == (J.loss_interval(e, a)[1] < .15), "the upper end and the test disagree"
+        j = J.judge({"ALL": a, "EVEN": e, "RUNS": a, "K1R": a - 2}, None, None)
+        ps = {q: j[q]["p"] for q in ("CURE", "ENOUGH")}
+        assert j["ENOUGH"]["yes"] == (g.mean() > 0 and ps["ENOUGH"] <= (.05 if ps["CURE"] <= .025 and ps["CURE"] <= ps["ENOUGH"] else .025))
+        seen.add(under)
+    assert seen == {True, False}
+
+
+def test_starvations_can_only_take_an_answer_away():
+    n = np.random.default_rng(2).normal(0, .1, (4, 10))
+    r = {a: 3.5 * m + n[i] for i, (a, m) in enumerate(zip(J.STORES, (1, 1, 1, .6)))}
+    yes = lambda **h: tuple(J.judge(r, None, {a: np.full(10, h.get(a, 10.)) for a in J.STORES})[q]["yes"] for q in ("CURE", "ENOUGH"))
+    assert yes() == (True, True) and yes(EVEN=11.7, K1R=20.) == (True, True) and yes(EVEN=11.8, K1R=20.) == (True, False)
+    assert yes(EVEN=11., K1R=10.5) == (False, True) and yes(EVEN=30.) == (False, False)
+    r["EVEN"] = r["K1R"] + n[1] * .01 - .005
+    assert yes(EVEN=0.)[1] is False, "few starvations gave an answer the meals did not"
 
 
 if __name__ == "__main__":

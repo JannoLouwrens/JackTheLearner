@@ -1,4 +1,4 @@
-"""J64, prereg/keep_swap.md (DRAFT): five stores made from one B+K1 life's first 450,000 decisions; fresh nets live one 50k reset cycle on each.
+"""J64, prereg/keep_swap.md: five stores made from one B+K1 life's first 450,000 decisions; fresh nets live one 50k reset cycle on each.
 
 Which part of K1-R's loss is it: fewer rows, rows without the row that follows, or half of every batch recent? No arm is a candidate for a seat.
   ALL   every row, drawn evenly                    (what the seat holds at decision 450,000)
@@ -8,7 +8,7 @@ Which part of K1-R's loss is it: fewer rows, rows without the row that follows, 
   HALF  last 100k + all 450k, half and half        (W50's own buffer)
 In ALL, EVEN and RUNS a row he lives during the cycle is drawn as often as in ALL, so these three differ only in the old rows they hold.
 
-RULE, written before any cell: meals per 1k decisions lived in the cycle, a replay's fresh nets averaged, ten replays, paired, exact two-sided sign-flip.
+FIRST DRAFT'S RULE (12-27, ruling 285: the two gates stand; the questions in force are CURE and ENOUGH in keep_swap_job.judge): meals per 1k decisions lived in the cycle, a replay's fresh nets averaged, ten replays, paired, exact two-sided sign-flip.
   own   ALL not below what the life itself ate in its real 450-500k cycle, or NOT READ: the harness does not give back what is on file.
   gate  K1R below ALL at 5 %, or NOT READ: one cycle on a swapped store does not bring K1-R's loss back, so it cannot explain it.
   then three questions, Holm at 5 % over the three:  ROWS EVEN v ALL · CHAINS RUNS v EVEN · MIX HALF v ALL.

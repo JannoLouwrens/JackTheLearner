@@ -68,6 +68,11 @@ def main():
         (d / "carry" / "life.pkl").write_bytes(b"a body this code cannot read")
         assert cell("EVEN", 0)[1] == wa, "the saved body changed the cell"
         (d / "carry" / "life.pkl").write_bytes(body)
+        from experiments.forge import keep_swap_job as J
+        got = J.keep(ma, d / "kept" / "EVEN_1_0")
+        assert got["kept"] == "EVEN_1_0" and got["kept_mb"] > 1, got
+        assert tj._flat(SAC.load(str(d / "kept" / "EVEN_1_0" / "model.zip"))) == wa and (np.load(d / "kept" / "EVEN_1_0" / "scales.npz")["mean"] == ma.env.obs_rms.mean).all()
+        assert J.keep(None, d / "kept" / "x")["kept"] is None, "a brain that cannot be saved must not break the cell"
         n = ma.env.obs_rms.count
         assert 384 + 128 <= n < 384 + 140, f"input scales are not the life's, carried on: {n}"
         c, wc, _ = cell("RUNS", 0)

@@ -1,9 +1,8 @@
 # Pre-registration — which part of a small memory costs him? Fresh nets on five versions of one past (the swap test)
 
-**STATUS: DRAFT 2026-12-26 (JACK).** No judged cell exists; only a timing cell on a life that never learned may fly. The freeze is a sitting's (rulings 114, 135).
+**STATUS: FROZEN 2026-12-27 (JACK, by ruling 285: the Director's sitting ordered the two questions and the 15 %; the worker wrote rule, odds and tests, and this stamp).** No judged cell existed when the rule was written.
 
-**18:20Z, after W50 read line 3 BOTH, before any cell:** HALF is not flown (W50 answered MIX), so four stores × two nets × ten replays = 80 cells. Changed, and only so that nothing
-gets easier: Holm's divisors stay those of three questions; an answer whose starvations point the other way is "not shown" (ruling 273). **Read "Odds after W50" before stamping.**
+Four stores (HALF is not flown: W50 answered MIX) × two nets × ten replays = 80 cells. **The rule in force is "Rule" below.** The first draft's questions ROWS, CHAINS and MIX, with their odds, are in git (`5055555b`); ROWS and CHAINS are now printed and decide nothing.
 
 Plan: part His brain, stage 2, step 4. Serves M7 and CHAMPIONS' END-FIT row 2 (what he takes along to a person's machine).
 
@@ -34,37 +33,29 @@ settings otherwise. Number: meals per 1k decisions lived in those 50,000, the un
 
 In ALL, EVEN and RUNS a row lived during the cycle is drawn as often as in ALL, so they differ only in the old rows.
 
-## Rule (`experiments/forge/keep_swap.py`, read once; written before any cell)
-Ten replays, paired, a replay's nets averaged, exact two-sided sign-flip. Two gates, then three questions with Holm's correction at 5 %.
+## Rule (`experiments/forge/keep_swap_job.py`, `judge`; read once; written 12-27 before any judged cell)
+Ten replays, paired, a replay's two nets averaged, exact two-sided sign-flip. Two gates, unmoved, then two questions with Holm's correction at 5 % over the two.
 - **Gate 1, known answer:** ALL is not below what the life itself ate in that cycle. Else NOT READ: the harness is broken.
 - **Gate 2, the loss comes back:** K1R is below ALL. Else NOT READ: one cycle on a swapped store cannot explain K1-R's loss.
-- **ROWS** EVEN against ALL · **CHAINS** RUNS against EVEN · **MIX** HALF against ALL. Each: costs him / helps him / not shown.
+- **CURE:** EVEN eats more than K1R. Does drawing 300k rows evenly mend what K1-R's store costs him?
+- **ENOUGH:** EVEN's loss against ALL is under 15 %: the upper end of the loss's 95 % interval lies under it (the same exact test on EVEN − 0.85 × ALL). 15 % is ruling 285's.
+- **Starvations (ruling 273) can only take an answer away:** CURE, if EVEN starves more than K1R in sum; ENOUGH, if EVEN starves more than ALL ÷ 0.85 in sum. The second line is
+  the worker's reading of 273 for a "not much worse" claim: a loss of the same 15 % by the other count.
 
-It names no arm and moves no seat. "Not shown" never means "no cost".
+It names no arm and moves no seat. "Not shown" never means "no loss" and never means "too much". ENOUGH is asked for one 50k cycle on nets of 450k's age, not for a life.
 
-## Odds (`keep_swap odds`, 1,000 draws; chance each is shown)
-Noise of a paired gap 0.63 (neighbouring cycles of these lives; K1-R against the seat in its last cycle gives the same), 0.45 with two nets a replay.
-| truth | nets a replay | ROWS | CHAINS | MIX |
-|---|---|---|---|---|
-| few rows cost 20 % | 1 / 2 | 0.70 / 0.93 | 0.02 / 0.03 | 0.03 / 0.02 |
-| broken chains cost 20 % | 1 / 2 | 0.73 / 0.96 | 0.74 / 0.95 | 0.04 / 0.05 |
-| the mix costs 20 % | 1 / 2 | 0.03 / 0.03 | 0.02 / 0.03 | 0.68 / 0.95 |
-| **as the record predicts** (10 %, 5 %, +5 %) | 1 / 2 | **0.20 / 0.35** | 0.06 / 0.10 | 0.05 / 0.10 |
-
-**The weak place is the last row.** If each cause is as small as the record says, this test will most likely name none. It finds one big cause, not several small ones.
-
-**Odds after W50 (`keep_swap_job odds`, four stores, two nets, 2,000 draws).** W50 put the cost of dropping rows at 8 %, under the mix.
-| truth | ROWS shown | CHAINS shown | EVEN above K1R (beside, decides nothing) |
+## Odds (`keep_swap_job odds`, 2,000 draws; chance each is said)
+Noise taken from the file: meals 0.45 on a paired gap with two nets; starvations 3.1 per 100k on a store's cycle, tied to meals at −0.75 (rounds 3 and 4, 350–500k; inferred for a swapped cell).
+| truth (EVEN, K1R as shares of ALL) | CURE | ENOUGH | ENOUGH without the starvation line |
 |---|---|---|---|
-| few rows cost 20 % | 0.94 | 0.02 | 0.93 |
-| broken chains cost 20 % | 0.96 | 0.96 | 0.93 |
-| as the record predicts | 0.36 | 0.11 | 1.00 |
-| **8 %, by few rows** | **0.21** | 0.02 | 0.99 |
-| **8 %, by broken chains** | **0.24** | **0.23** | 0.98 |
+| 0.73, 0.73 (even drawing does nothing) | 0.02 | 0.00 | 0.00 |
+| 0.85, 0.73 (on the line) | 0.60 | **0.02** | 0.02 |
+| 0.90, 0.73 | 0.89 | 0.18 | 0.21 |
+| **0.92, 0.73 (what W50 measured)** | **0.95** | **0.31** | 0.38 |
+| 0.95, 0.73 | 0.98 | 0.50 | 0.64 |
+| 1.00, 0.73 | 1.00 | 0.73 | 0.95 |
 
-**So if W50 is right, this test names nothing three times in four.** What it would settle almost surely is another question: does a 300k store drawn EVENLY beat K1-R's? That is
-the cure W50 points at, and the reader prints it, but it is no question of this page. **For the sitting:** freeze as it is, or put EVEN against K1R (does it cure) and EVEN
-against ALL with a stated largest loss (is it enough) in place of ROWS and CHAINS. My choice is the second; it needs no new cell, only a rule written before the first.
+**So CURE will almost surely be settled, and ENOUGH most likely not:** if he loses 8 %, two times in three the page will say "CURE only". That is then a loss too small to rule out, not a loss found.
 
 ## Price and my advice
 (Superseded by the timing cell under Built: ≈ 17 kernel-h.) ≈ 0.7 kernel-h a cell (20 decisions a second, not timed): 50 cells ≈ 35, with two nets a replay ≈ 70, Kaggle CPU, 0 GPU. **Advice: read W50 first.** Line 1 or 3 there → fly this
@@ -75,6 +66,7 @@ The five stores, the judge and its odds, `tests/test_keep_swap.py` (contents, ag
 The cell (`run_cell`) runs on a tiny real life (`tests/test_keep_swap_cell.py`): the same cell twice gives the same nets and lives; another store or net number, other nets in the
 **same world**; training starts at once on the old rows; input scales and temperature are the life's (K1's reset keeps both), nets, optimisers and body are new; another seed's life is refused.
 **Known, the same for every arm:** those scales come from the cut (460k–680k decisions), not from 450k, and he starts the cycle in a new body.
+**Kept (12-27):** each cell leaves its brain and input scales in its kernel's output (`kept/STORE_SEED_NET/`), not fetched; a failed save is written down and costs the cell nothing.
 **The Kaggle job** (`experiments/forge/keep_swap_job.py`, `tests/test_keep_swap_job.py`): one replay a kernel, its round-3 kernel mounted and checked against its receipt, eight cells, four at a time;
 a judged replay is refused on a draft; `read` runs once, on ten whole files. `scripts/swap_wait.sh PIN UNIT...` takes the seats and reads (`scripts/test_swap_wait.sh`).
 **Timing cell, home 18:33Z** (`jack-cpu-1798309199`, pin `b2e9bc6f`; four stores at full size at once, 10,000 decisions, on R3-BK1-lr0 s1466, a life that never learned): 4 of 4 whole, 17.4 decisions a
@@ -85,8 +77,8 @@ loads only the rows, scales and temperature, shown equal to the old loader's. Wo
 **After the stamp:** push, a clean worktree at the pin, then two waiters, `swap_wait.sh PIN 1461 1462 1463 1464 1465` and `swap_wait.sh PIN 1466 1467 1468 1469 1470`.
 
 ## Branches
-ROWS costs, CHAINS not → he needs more rows: size it by PRIORS §10 (e). · CHAINS helps → a store of whole stretches enters a later round, on fresh seeds. · MIX costs → a small store drawn evenly. ·
-nothing shown → said so; no seeds added. · a gate fails → NOT READ, INBOX. · a cell errors → ruling 197's one relaunch.
+CURE and ENOUGH → a 300k store drawn evenly is what he carries to a person's machine (END-FIT row 2), INBOX. · CURE only → it helps, enough is not shown; print the loss and its interval. ·
+ENOUGH only → INBOX, the sitting's. · neither → nothing shows less than his whole life will do; say so. · a gate fails → NOT READ, INBOX. · a cell errors → ruling 197's one relaunch. No seeds added.
 
 ## RESULT
 (empty)

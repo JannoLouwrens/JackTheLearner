@@ -2,6 +2,11 @@
 
 One replay a kernel: the round-3 kernel that cut that B+K1 life is mounted, and four stores x two fresh nets live one 50k cycle each, four at a time.
 HALF is not flown: W50 (r4w_forget_or_mix.md) answered MIX on 12-26. 10 kernels, 80 cells.
+RULE (ruling 285, written 12-27 before any judged cell): both gates of keep_swap.judge stay; then two questions, Holm at 5 % over the two:
+  CURE    EVEN eats more than K1R: exact two-sided sign-flip over the ten replays, the mean above zero
+  ENOUGH  EVEN's loss against ALL is under 15 %: the same test on EVEN - 0.85 x ALL, which is the upper end of the loss's 95 % interval lying under 15 %
+Starvations can only take an answer away (ruling 273): CURE if EVEN starves more than K1R in sum; ENOUGH if EVEN starves more than ALL / 0.85 in sum, a loss
+of that same size by the other count. ROWS and CHAINS are printed and decide nothing. Every cell leaves its brain in the kernel's output (kept/), not fetched.
 The timing cell runs the four stores at full size for 10,000 decisions on a life that NEVER learned (R3-BK1-lr0): it measures speed and memory, nothing else.
     python -m experiments.forge.keep_swap_job submit timing PIN | submit SEED PIN | read | odds
 """
@@ -24,6 +29,7 @@ SEGS = "/data/jack-logs/forge/r3/chains/segments/*.json"
 STORES, NETS, LIFE = ("ALL", "EVEN", "RUNS", "K1R"), (0, 1), "R3-BK1"
 TIMING = {"life": "R3-BK1-lr0", "seed": 1466, "cycle": 10_000}
 WORKERS = 4
+LIMIT = 0.15             # the largest loss that still counts as enough: ruling 285, fixed before any cell
 TRAIN_FREQ = 32          # he learns every 32 decisions, so a cycle ends on the next multiple: 50,000 -> 50,016 (seen on the timing cell)
 
 
@@ -62,11 +68,24 @@ def key(p: dict, store: str, net: int) -> str:
     return f"{store}|{p['seed']}|{net}"
 
 
-def cell(store, net, life, seed, cycle, carry) -> dict:
+def keep(m, d) -> dict:
+    """His brain and input scales at the end of the cycle, left in the kernel's output. A failure here is written down and costs the cell nothing."""
+    try:
+        d = Path(d)
+        d.mkdir(parents=True, exist_ok=True)
+        m.save(str(d / "model.zip"))
+        rms = m.get_vec_normalize_env().obs_rms
+        np.savez(d / "scales.npz", mean=rms.mean, var=rms.var, count=rms.count)
+        return {"kept": d.name, "kept_mb": round((d / "model.zip").stat().st_size / 1e6, 1)}
+    except Exception as e:             # noqa: BLE001
+        return {"kept": None, "kept_error": repr(e)[-300:]}
+
+
+def cell(store, net, life, seed, cycle, carry, outdir) -> dict:
     import resource
     t0 = time.time()
     r = K.run_cell(store, int(seed), int(net), carry, life_arm=life, cycle=int(cycle))
-    r.pop("_model")
+    r.update(keep(r.pop("_model"), Path(outdir, "kept", f"{store}_{seed}_{net}")))
     return dict(r, life=life, rc=0, total_s=round(time.time() - t0, 1), peak_gb=round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1e6, 2))
 
 
@@ -82,7 +101,7 @@ def in_kernel(p: dict, outdir, root="/kaggle/input", workers: int = WORKERS) -> 
     f, out, t0 = Path(outdir, "swap.json"), {}, time.time()
 
     def go(c):
-        q = subprocess.run([sys.executable, "-m", "experiments.forge.keep_swap_job", "cell", c[0], str(c[1]), p["life"], str(p["seed"]), str(p["cycle"]), str(carry)],
+        q = subprocess.run([sys.executable, "-m", "experiments.forge.keep_swap_job", "cell", c[0], str(c[1]), p["life"], str(p["seed"]), str(p["cycle"]), str(carry), str(outdir)],
                            stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
         try:
             return dict(json.loads(q.stdout.strip().splitlines()[-1]), rc=q.returncode)
@@ -176,11 +195,46 @@ def read() -> dict:
     if bad:
         raise Refused(f"not whole: {bad}")
     meals, hunger = gather(units)
-    res = K.judge(meals, K.own_rates(), hunger)
+    res = judge(meals, K.own_rates(), hunger)
     out = {"judge": res, "meals": meals, "starvations": hunger, "own": K.own_rates(), "headline": headline(res, meals, hunger)}
     with os.fdopen(os.open(once, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o644), "w") as fh:
         fh.write(json.dumps(out, indent=1) + "\n")
     return out
+
+
+def loss_interval(even, full) -> tuple:
+    """The losses L (share of ALL) that the exact two-sided test at 5 % does not refuse: does EVEN eat (1 - L) x ALL?"""
+    e, a = np.asarray(even, float), np.asarray(full, float)
+    ok = [x for x in np.arange(-1, 1, .002) if K.flip_p(e - (1 - x) * a) > .05]
+    return round(float(min(ok)), 3), round(float(max(ok)), 3)
+
+
+def judge(meals: dict, own, hunger: dict | None) -> dict:
+    """The two gates, then CURE and ENOUGH. `own`, `hunger` None only in tests and odds of a part."""
+    g = K.judge(meals, own)
+    out = {k: g[k] for k in ("own", "gate", "gate_gap")}
+    m = {a: np.asarray(v, float) for a, v in meals.items()}
+    out["beside"] = {q: {"gap": float((m[x] - m[y]).mean()), "p": K.flip_p(m[x] - m[y])} for q, (x, y) in K.QUESTIONS.items() if {x, y} <= set(m)}
+    if not (out["own"] and out["gate"]):
+        return out
+    gap = {"CURE": m["EVEN"] - m["K1R"], "ENOUGH": m["EVEN"] - (1 - LIMIT) * m["ALL"]}
+    ps, alive = {q: K.flip_p(x) for q, x in gap.items()}, True
+    for i, q in enumerate(sorted(ps, key=ps.get)):                     # Holm over the two: the first that misses stops the other
+        alive = alive and ps[q] <= 0.05 / (2 - i)
+        out[q] = {"p": ps[q], "yes": bool(alive and gap[q].mean() > 0)}
+    if hunger is not None:
+        h = {a: float(np.mean(v)) for a, v in hunger.items()}
+        for q, most in (("CURE", h["K1R"]), ("ENOUGH", h["ALL"] / (1 - LIMIT))):
+            out[q].update(starves=h["EVEN"], at_most=most)
+            if out[q]["yes"] and h["EVEN"] > most + 1e-9:
+                out[q].update(yes=False, why="taken away by starvations")
+    return out
+
+
+SAYS = {(True, True): "CURE and ENOUGH: 300k rows drawn evenly are what he can carry to a person's machine",
+        (True, False): "CURE only: even drawing helps, but a loss under 15 % is not shown",
+        (False, True): "ENOUGH only: close to his whole life, yet not shown better than K1-R's store: INBOX, the sitting's",
+        (False, False): "NEITHER is shown: nothing here says less than his whole life will do"}
 
 
 def headline(res: dict, meals: dict, hunger: dict) -> str:
@@ -188,34 +242,42 @@ def headline(res: dict, meals: dict, hunger: dict) -> str:
     if not (res["own"] and res["gate"]):
         lines.append("NOT READ: " + ("the harness does not give back what is on file" if not res["own"] else "K1-R's loss did not come back in one cycle"))
     else:
-        lines += [f"{q} ({x} against {y}): {res[q]['says']} (gap {res[q]['gap']:+.2f}, p {res[q]['p']:.3f}, starvations {res[q]['starvations']:+.1f})"
-                  for q, (x, y) in K.QUESTIONS.items() if q in res]
-    g = np.asarray(meals["EVEN"]) - np.asarray(meals["K1R"])
-    return "\n".join(lines + [f"beside, deciding nothing: EVEN minus K1R {g.mean():+.2f} meals per 1k, p {K.flip_p(g):.3f}"])
+        lo, hi = loss_interval(meals["EVEN"], meals["ALL"])
+        lines += [SAYS[res["CURE"]["yes"], res["ENOUGH"]["yes"]]]
+        lines += [f"{q}: {'yes' if r['yes'] else 'not shown'} (p {r['p']:.3f}; EVEN starves {r['starves']:.1f}, at most {r['at_most']:.1f} allowed{'; ' + r['why'] if 'why' in r else ''})"
+                  for q, r in ((q, res[q]) for q in ("CURE", "ENOUGH"))]
+        lines.append(f"EVEN's loss against ALL: {1 - np.sum(meals['EVEN']) / np.sum(meals['ALL']):.1%}, 95 % interval {lo:.1%} to {hi:.1%}")
+    return "\n".join(lines + [f"beside, deciding nothing: {q} ({x} minus {y}) {res['beside'][q]['gap']:+.2f} meals per 1k, p {res['beside'][q]['p']:.3f}"
+                              for q, (x, y) in K.QUESTIONS.items() if q in res["beside"]])
 
 
 def odds(sims: int = 2000) -> None:
-    """The page's own odds with four stores and two nets, and one truth more: what W50 measured (dropping rows cost 8 % under the mix)."""
-    rng, sd = np.random.default_rng(0), 0.45
-    for name, t in {"nothing but the mix": (1, 1, .64), "few rows": (.8, .8, .64), "broken chains": (.8, 1, .64), "as the record expects": (.9, .95, .64),
-                    "as W50 measured, rows": (.92, .92, .73), "as W50 measured, chains": (.92, 1, .73)}.items():
-        hit = {"gate": 0, "ROWS": 0, "CHAINS": 0, "EVEN over K1R": 0}
+    """Noise from the file, before any cell: meals 0.45 on a paired gap with two nets (keep_swap.odds); starvations 4.4 per 100k on one store's cycle, 3.1 with
+    two nets, tied to the meals at -0.75 (rounds 3 and 4, 350-500k). Level 5 per 100k where he eats 3.5; a store that eats r x starves r^-1.8 x (K1-R: 0.65 x, 2.3 x)."""
+    rng = np.random.default_rng(0)
+    for name, t in {"even = K1-R, both 0.73": (.73, 1, .73), "even = K1-R, both 0.85": (.85, 1, .85), "even loses 15 %": (.85, 1, .73),
+                    "even loses 10 %": (.9, 1, .73), "as W50 measured, 8 %": (.92, 1, .73), "even loses 5 %": (.95, 1, .73), "even loses nothing": (1, 1, .73)}.items():
+        hit = {"gate": 0, "CURE": 0, "ENOUGH": 0, "both": 0, "ENOUGH by meals alone": 0}
         for _ in range(sims):
-            r = {a: 3.5 * m + rng.normal(0, sd / 2 ** .5, 10) for a, m in zip(STORES, (1, *t))}
-            j = K.judge(r)
+            r, h = {}, {}
+            for a, m in zip(STORES, (1, *t)):
+                e = rng.normal(size=(2, 10))
+                r[a] = 3.5 * m + .45 / 2 ** .5 * e[0]
+                h[a] = np.maximum(0, 5 * m ** -1.8 + 3.1 * (-.75 * e[0] + (1 - .75 ** 2) ** .5 * e[1]))
+            j, k = judge(r, None, h), judge(r, None, None)
             hit["gate"] += j["gate"]
-            for q in ("ROWS", "CHAINS"):
-                hit[q] += j["gate"] and j[q]["says"] != "not shown"
-            g = r["EVEN"] - r["K1R"]
-            hit["EVEN over K1R"] += bool(K.flip_p(g) <= .05 and g.mean() > 0)
-        print(name, {k: round(v / sims, 2) for k, v in hit.items()}, flush=True)
+            if j["gate"]:
+                c, n = j["CURE"]["yes"], j["ENOUGH"]["yes"]
+                for q, v in (("CURE", c), ("ENOUGH", n), ("both", c and n), ("ENOUGH by meals alone", k["ENOUGH"]["yes"])):
+                    hit[q] += v
+        print(name, {k: round(v / sims, 3) for k, v in hit.items()}, flush=True)
 
 
 if __name__ == "__main__":
     a = sys.argv[1:]
     try:
         if a[:1] == ["cell"]:
-            print(json.dumps(cell(*a[1:7]), default=float), flush=True)
+            print(json.dumps(cell(*a[1:8]), default=float), flush=True)
         elif a[:1] == ["submit"]:
             sys.exit(submit(a[1], a[2]))
         elif a[:1] == ["read"]:
