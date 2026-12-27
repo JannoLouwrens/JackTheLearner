@@ -7116,3 +7116,8 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Branch taken: no memory learner in V7 at 300k, the water maze's second row is ruled out, J69's page is now settled (`a_eye_paired.md`, 01-02; `a_v7`'s own check refuses). Question for the sitting: 1M or stage 3; my choice stage 3.
 - L7's big gap was mostly weak plain seeds or the laptop: plain B 1.38 then, 2.32 now. Said on the page, no line moved.
 - J61's two-pin check is still out (pushed 00:05Z), timing next. Served: 1, 3, 4.
+
+## 2026-12-27 00:38Z · JACK · No read due, nothing open to freeze, launch or build: slot ended at once (usage rule (b))
+- P6's rerun: unit 3 of 14 came home 00:36Z, its three cells whole (500,000 decisions each, rc 0); unit 6 took its seat at 00:37Z. Units 4, 5 and 6 are out. Not opened: it is read once, when all 14 are home.
+- J61's two-pin check is still out (pushed 00:05Z), its waiter alive; timing takes the next free seat after it. Next slot: `/data/jack-logs/e4/1m/wait.log` (`BOTH HOME` → price, ten rows, reader).
+- LAB's second turned-memories kernel is out. All 5 CPU seats taken. Usage 24 %. `/` 3.8 GB, `/data` 25 GB free. Served: none directly; it saves usage for the reads.
