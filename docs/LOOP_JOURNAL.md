@@ -7219,3 +7219,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Found: the twin leaks to a creature that avoids the marks (.79 against .43 ready); on the page. 20 seeds, about 60-68 kernel-h; my forecast is a yes one time in four.
 - PRIORS 40 written from Crafter's and Yoshida's code and Singh 1994; Whitehead & Ballard only by abstract.
 - No kernel, stamp or training cell. No read was due. Served: 1, 3, 4.
+
+## 2026-12-27 15:45Z · SYSTEM · S51 done: two checks are stricter, `run status` exits 0 again
+- `XL.00` PASS with ruling 292's clause (jack-std, commit `2ea7a86e`): births judged from contacts, 0 of 1,200 inside the stairs or ramp with `born_free=True`; the must-fail control, today's default, shows 20, 11, 11 of 400. Reproduced in a fresh process; 30 box-min.
+- `T0.35` PASS and now fails on a declared path that names no file: planted on the real ladder, it went red. `T0.23` PASS.
+- `T0.17` and `LF.04b` carry their dispositions: `fail_unowned` 1 -> 0. `live_unauditable_pairs` 12 at floor 12, nothing to lower.
+- Side effect, asked in INBOX: any edit of `jack_env.py` now stales `XL.00` (4 more specs unreachable until it is re-bought). The two test files are 2 lines shorter net; the registry grew 6.
+- Guards: every commitment has a spec, no decision without a default, no act needed on the seats. Served: 4.
