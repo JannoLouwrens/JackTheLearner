@@ -3,59 +3,52 @@
 > `SYSTEM.md` law 3a (owner, 2026-11-15): read before you race. This is the
 > standing reference for the PRIOR every race order must carry. One section per
 > question; the Researcher (`scripts/research_prompt.md`) adds and refreshes
-> them. One section per question, each ≤ 6 KB. Long form of §1 with every source link:
+> them. One section per question, each ≤ 6 KB. First long form of §1 (11-15):
 > `docs/research/PUBLISHED_EVIDENCE_2026-11-15.md` (six-part review, 2026-11-15;
 > its raw notes are in `/data/jack-research/research_notes/`).
 > **(inf)** = arithmetic or reasoning from published numbers, measured by nobody.
 > `$N` = `/data/jack-research/research_notes/Published evidence for building Jack`.
 
-## 1. Which whole brain, and how to test brains fairly (re-checked 2026-11-26 against 2024–26 work; written 11-15; serves M3 stage 2, `prereg/stage2_a_vs_b.md`, J14, J18)
+## 1. Which whole brain, and how to test brains fairly (re-checked 2026-12-27 against 2024–26 work; written 11-15; serves M3 stage 2, J69 / `prereg/a_eye_paired.md`, the forge's next page)
 
-Long form: `/data/jack-research/reports/sec1_recheck_which_brain_2026-11-26.md` — it holds the whole 11-15 text (its findings stand unless corrected here) and the three parts' notes.
+Long form: `/data/jack-research/sec1r_1227/{A,B,C}/report.md`; earlier text whole: `/data/jack-research/sec1_as_of_2026-11-26.md` (stands unless struck here). Numbers = arXiv ids. [E] = read off a figure by eye; (inf) = ours.
 
-**RE-CHECK UNDER WAY 2026-12-27 16:10 (serves J69, M3): what has appeared since 11-26 on world model against replay learner at ≤ 1M steps with sparse food, needs or missing memory; does the prediction loss alone carry the gain; what a paired seeing/blind test should show. Notes: `/data/jack-research/sec1r_1227/`. Until this line goes, the text below stands as of 11-26 (copy: `/data/jack-research/sec1_as_of_2026-11-26.md`).**
-
-**Question.** Does the 11-15 advice — world model A the main brain, replay learner B "the cheap control", A 10–200× more sample-efficient — survive what was published since? What does A cost with no Mac?
+**Question.** World model A or replay learner B, when food is sparse and senses miss things, at ≤ 1M steps? Does A win by imagining, or by the prediction loss that B could simply be given?
 
 **Already known**
-- **CORRECTED: on vector-input control, modern model-free beats both world models under one setting.** DMC proprio, 28 tasks, 500k agent steps: MR.Q 835, TD-MPC2 783, TD7 566, DreamerV3 530, PPO 254; dog-run DreamerV3 4, MR.Q 569 (MR.Q 2025, proprio table, arxiv.org/abs/2501.16142).
-- DMC-Hard (dog, humanoid), 1M, IQM: DreamerV3 0.008, SAC 0.069, TD-MPC2 0.464, BRO 0.772, SimbaV2 0.808. DMC-Easy: DreamerV3 0.813, SimbaV2 0.933 (arxiv.org/abs/2502.15280).
-- **Plain SAC is not that learner.** 40 tasks, IQM at 100k / 1M: SAC 0.007 / 0.316, TD-MPC2 0.204 / 0.842, BRO 0.254 / 0.945 (BRO 2024, arxiv.org/abs/2405.16158). The gap is closed by layer norm, residual blocks, a ~5M critic, resets, 2–10 updates a step: no world model.
-- Cost, HalfCheetah: MR.Q 4.1M params 49 training steps/s; DreamerV3 9.7M, 18; TD-MPC2 5.5M, 14 (MR.Q).
-- Survival at 1M (Craftax-classic, pixels; arxiv.org/abs/2502.01591 Table 1, Fig. 4): PPO 4.0M, no memory, 47.4% reward; a bigger net WITHOUT memory 41.8; bigger + GRU 55.5 in 15 min; DreamerV3 201M 47.2 in 2,100 min; best transformer world model 67.4–69.7 in 759–2,749 min, 8 H100 (human 65.0). That world model imagining from step 0: 33.5; without real data mixed in: 55.0, the model-free score.
-- Crafter's own episode files: Eat Cow in 1.5–6.5% of episodes at 0–50k, 15–37% at 1M; Collect Drink 24% → 64% by 100k and 90% at 1M (DreamerV2). Still water is learned ~10× sooner than moving food.
-- Where memory IS the task Dreamer's line still leads (R2I beats 13 model-free baselines on POPGym, at 400M steps, arxiv.org/abs/2403.04253).
-- One life, no resets: DQN, PPO, SAC all fail at 160M frames (AgarCL 2025, arxiv.org/abs/2505.18347).
-- DreamerV3 sizes with a score: 12M (v2: proprio 871 at 500k, 0.3 A100-days) and 18M size S (v1) — not "8M". `size1m` is the official proprio default, at train ratio 1024: still no published score. Dreamer 4 (2025) learns from 2,541 h of video: pretrained, ruled out.
-- Unchanged from 11-15: curriculum beats architecture (Avalon 0.716 vs 0.001); correlated noise; drive-difference reward; ~20 seeds per SD; 40k is under every foraging budget.
+- **All state seen: B's class wins.** All DMC, 1M, IQM: BRO .846, SimbaV2 .845, MR.Q .830, TD-MPC2 .696, plain SAC .326, DreamerV3 .286 (2602.14351 T2–3; rivals' numbers copied, no re-run). The best world-model row is SAC plus an ensemble, .871.
+- **STRUCK: "A against a memory learner: published by nobody."** Once, dense reward, 12 DMC tasks with 1–8 numbers seen (2612.02247 Fig. 7) [E]: at 1M a split, 4 : 4 : 4; Dreamer leads later. Its decoder was taught the FULL state; the recurrent SAC was plain. Roboschool, part hidden, 1M, 5 seeds (2212.07946 T3): the 2020 Dreamer beats recurrent model-free on 7 of 8; a model-free learner on a learned belief beats Dreamer on 8 of 8.
+- **STRUCK: "no score for `size1m`."** Air hockey, 19 numbers, 2-D push, 1M steps (2609.39151 §5): saves 99.6 %, memoryless PPO 90.7; puck hidden 400 ms, 96.9 against 33.3; memory wiped, 50.2. One Dreamer seed, no recurrent rival. A's size can learn and does use its memory.
+- **Most of the gain on vectors is the prediction loss, not planning.** MR.Q without its losses: hopper-stand 951 → 365, dog-run 569 → 68; easy tasks unmoved (DMC median −.05) (2501.16142). Adding a planner to MR.Q hurts, .84 → .65, unless ten critics vote by their minimum (.81) (2601.21306). Exception: Humanoid, loss alone .8k, model used 6.3k (2401.08898) [E].
+- **Bolted on carelessly it destroys SAC.** Next-state, reward or reconstruction loss beside a [256, 256] SAC: ≈ 0 on Lift where plain SAC learns; next-LATENT ≈ plain (2606.18469, 10 seeds) [E]. A separate feature net works: Walker 3402 → 5237 (OFENet, 2003.01629).
+- **With 256 useless numbers added:** TD3 .5k, + next-observation .7k, + next-latent 3.6k (Walker); Ant 0 for all (2401.08898) [E]. That noise is random each step; ours is structured, where no loss clearly wins (2406.17718).
+- **Eating moving food early: model-free leads.** Crafter's files, 150–300k, cows per 1k steps: Rainbow 1.13 ± .28, DreamerV2 .68 ± .12, PPO .67 ± .34, random .01. Dreamer leads on drinking (79 % of lives against 22). Life length hardly differs (168–189). Craftax-classic: DreamerV3 trails model-free at 100k–1M (2502.01591 Fig. 1).
+- **A blind world model that forages EXISTS** (EVAAA, NeurIPS 2025 D&B, sheeprl DreamerV3-S, ratio 1): it learns the easiest level (last life ≈ 22k steps, seeing ≈ 43k) and stays flat on the next three [E]; food choice .09 against .42. It still smelled food; seeds not stated. Without a curriculum the SEEING one also failed every later level.
+- **Blind can lead early.** PointGoal PPO: blind above RGB at first, then saturates; .62 / .64 / depth .89 at 75M (1904.01201).
 
 **Candidates**
-- **B+ — a normalised, residual, resettable replay learner (BRO / SimBa / MR.Q class). Now the best-supported learner on vector inputs at ≤ 1M.** Proven on 40–118 tasks, one setting, ~5M params. Weak at: never raced on sparse reward, memory or survival; no memory. Smallest: SimbaV2's 0.3M critic (figure only). Expect: the forge's keep setting is this class already (rung M: resets 84%, cautious critic 82% late-eating lives vs ~6% plain; owner line 11-26 02:25) — that B, not plain SAC, is the fair stage-2 arm.
-- **A — DreamerV3.** Now the weakest general agent on proprio control and behind a recurrent PPO on survival at 1M (47.2 vs 55.5) at 140× the minutes; its edge is memory and many or large senses. Nothing published supports A beating a B with memory at 1M.
-- **B+ with a small GRU.** +8.1 points on Craftax-classic at no extra time; a bigger net without it LOSES 5.6. Needs state stored in replay (§5).
-- **Dyna: B's backbone, plus a world model after 200k real steps.** The only way a world model won at 1M (+11.9 points, 50× the time, 58M params). No small version published.
+- **B (SAC class + resets).** Proven at ≤ 1M on dozens of tasks; weak when something is hidden. Working brain today.
+- **B + a next-latent loss in its OWN encoder: the cheap middle arm, never raced here.** MR.Q class, 4.1M params, 1 update a step; smallest recipe (Ni): encoder 2×512, latent 50, latent model 2×1024, weight 10, slow-copy target. Strength: hard bodies, useless inputs. Weak: little on easy tasks; no published test with resets on vectors, or on hunger. At our budget: a small gain, more likely under 1.25 × than over (inf).
+- **A (DreamerV3 `size1m`).** Strength: hidden things, long memory. Weak: dear, slow to eat, seed spread .7–.9 of the mean on sparse tasks at 100–300k (their files). At 300k: about level with B (inf).
+- **B with memory**, stage 3 (ruling 286): the fair rival wherever A's edge would be memory.
 
 **Ours beside theirs**
 
-| setting | published | ours | verdict |
+| setting | published | ours | cost |
 |---|---|---|---|
-| B's net | LN, residual, ~5M critic, resets | MLP [256, 256] (`brain_b.py:39-40`); SimBa option `pilot_b2.py:492` | plain SAC is the record's floor |
-| B's memory | GRU-256 | none | stage 2 would confound memory with the world model |
-| A size / ratio | 12M / 512 (paper); 1m / 1024 (code) | size S / 512, compile on, `32-true` (`rows.py:42,354`) | same; official is float16 |
-| A's cost | 0.3 A100-days per 500k | 5.0 T4-h per 100k (S); size1m 25.9 steps/s (`rows.py:46`) | 1M decisions ≈ 50 T4-h (S), ≈ 11 (1m) a seed (inf) |
-| race | 1M, 10 seeds | 1M, seeds OPEN (`prereg/stage2_a_vs_b.md`) | at size S one seed > a Kaggle week |
-| imagination starts | after 200k real steps | at once | unknown at our size |
+| A | 1M steps, size1m (hockey) | 300k, ratio 1, 4 rooms (`in_world.py:89,99`) | read at a third of the steps |
+| B's loss | encoder taught by prediction | critic only, SAC, no encoder loss (`pilot_b2.py:666`) | unknown: E1 |
+| B's memory | GRU | none | A over B would not say why |
+| spread, meals | .18–.50 (Crafter) | A .15 (4 lives), B .16 (10) (inf) | 8–10 seeds see 1.5 ×, not 1.25 × |
 
-**Known-answer check.** B+: dog-run or humanoid-walk at 1M (MR.Q 569 / 662, SimbaV2 class; plain SAC near 0) — the row that tells B+ from B; cost unmeasured on a 4-core kernel, timing cell first. A: §2. Mixed precision: sheeprl's maintainers read 114 → 32 ms a gradient step on an A100 (issue 336); fp16 on a T4 is unmeasured — a 20-minute cell.
+**Known-answer check.** B + loss: hopper-stand, 500k agent steps, loss on 951 / off 365 (MR.Q). CPU time unmeasured: a timing cell first. A: §2.
 
 **What the record does NOT answer**
-1. A against B+ on sparse reward, memory or survival: published by nobody. That IS stage 2. Prediction (inf): B+ ≥ A unless the task needs memory.
-2. Does A at train ratio 64 match 512 on proprio by 500k? No ablation exists (Crafter, 64 → 16: about −20%, read off a figure). One A2 row at ratio 64, ~1 T4-h a seed (inf): predict in band at 500k, a miss at 100k.
-3. Any score for `size1m`: rows A1–A3 are the only ones anywhere.
-4. JAX on a Kaggle TPU: no public run found; `jax.devices()` smoke first.
-5. A hunger/thirst reward learned from scratch with step counts: still none found.
+- **E1. Does the loss alone feed him?** V7, 300k, 10 seeds × {B, encoder with loss, same encoder without it}. Plain B alone is ≈ 3–4.5 h per 3 cells, so ≥ 30–45 kernel-h, the encoder's extra unmeasured (inf). Predict: loss over no-loss < 1.25 ×; P(≥ 1.25 ×) ≈ .2. If it wins, A must beat THIS arm, not plain B.
+- **E2 = J69.** Predict "seeing eats more", ≈ 1.5–2 ×, P(yes) ≈ .8 (inf). Trust meals over starvations. A "not shown" at 300k may be only early.
+- **E3. A against B on hunger, equal senses:** still nobody. Predict level at 300k.
 
-**Not verified:** MR.Q's hardware; which Craftax timings are one A100 (†) and which 8 H100; SimbaV2's DreamerV3 column is copied from MR.Q (500k agent steps, labelled 1M); values read off figures (SimbaV2 0.3M, DreamerV3 Fig. 6); EVAAA (2025 homeostatic benchmark, DQN/PPO/DreamerV3 baselines): README only; TD7 and CrossQ from rivals' tables; T4-hour sums are inference from our two timings; the 11-15 list (long form).
+**Not verified:** every [E]; EVAAA's ablation (its text says the blind "fail to learn", its own Fig. 25 shows level 1-1 learned); why SAC + loss fails; 2602.14351's copied rows (BRO's hard tasks .864 there, .772 in 2502.15280). **Not found:** Dreamer without imagination; the loss crossed with resets on vectors; a blind forager with no smell.
 
 ## 2. Building brain A (a Dreamer-style world model) correctly (re-checked 2026-11-27 against 2024–26 work and our rows A1–A3, A2-v1S; written 11-15; serves J14, J28 cell 2+3, M3; plan part "His brain")
 
