@@ -7121,3 +7121,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - P6's rerun: unit 3 of 14 came home 00:36Z, its three cells whole (500,000 decisions each, rc 0); unit 6 took its seat at 00:37Z. Units 4, 5 and 6 are out. Not opened: it is read once, when all 14 are home.
 - J61's two-pin check is still out (pushed 00:05Z), its waiter alive; timing takes the next free seat after it. Next slot: `/data/jack-logs/e4/1m/wait.log` (`BOTH HOME` → price, ten rows, reader).
 - LAB's second turned-memories kernel is out. All 5 CPU seats taken. Usage 24 %. `/` 3.8 GB, `/data` 25 GB free. Served: none directly; it saves usage for the reads.
+
+## 2026-12-27 01:12Z · JACK · J61: the learned eye's 1M contest with H is flying
+- Both owed checks home: the two pins live the SAME life (H, 60,000 decisions, one kernel); D runs 15.6 decisions a second, H 25.3 → ten units ≈ 178 kernel-h, ≈ 237 at worst, 280 allowed.
+- Ten rows above P6's rerun in the seat queue, unit 1 pushed 01:08Z at pin `8ab0624f`, reader armed. Home ≈ 12-29 (inferred), read once by itself, no worker needed.
+- Checked before the other nine fly: D's records carry `terminal_obs`, H's do not; the settings are equal key by key but for the eye, only the record leaves it out. No fault.
+- P6's rerun: unit 4 of 14 home and whole (rc 0, 500,000 each), 5–7 out. Not opened. Usage 25 %. `/` 3.7 GB, `/data` 24 GB free. Served: 2, 3, 4.

@@ -113,10 +113,9 @@ prior: published — a learned input filter rescues SAC from useless inputs; not
 branches: **REPEATS** → `e4_d_1m.md` is frozen by ruling 276: stamp, fly `e41m_twin` and the timing cell, then queue the ten units ahead of P6's rerun, reader armed, all by Sunday night. Stop and INBOX if the timing says > 280 kernel-h or the two pins differ. · **does not repeat** → D is closed, H stays; no more D seeds; delete nothing. · `STOP` → its words; ruling 197's one relaunch.
 serves: M5 (an eye that is wholly his) · philosophy 2, 3.
 **done when:** the repeat is in its RESULT block, and the 1M page is flying or void.
-state: 12-26 23:35 (JACK) **(2) READ ONCE 23:00Z: REPEATS** (`e4_d_repeat.md` RESULT, INBOX): D eats 5 of 5, sees 5 of 5, its noise twin 0 of 5. **`e4_d_1m.md` is FROZEN** (ruling 276).
-state: The two owed kernels go one after the other, before P6's rerun: **the two-pin check was submitted 12-27 00:05Z**; timing takes the next free seat after it. `/data/jack-logs/e4/1m/wait.log` → `BOTH HOME` or `STOP`.
-state: NEXT on `BOTH HOME`: price = D's and H's decisions a second in `e4/1m/timing_kernel.json` over 1M, ten units. ≤ 280 kernel-h → ten rows `/data/jack-logs/e4/1m/chain_e41m_N.log|WT_N|PIN|e41m|N` (N 1–10, one new worktree path each, PIN = the one in `wait.log`) above the rerun's rows in `seat_queue.txt`, then
-`JACK_WATCHER=cpu JACK_DETACHED_EST_S=0 scripts/launch_detached.sh /data/jack-logs/e4/1m/reader.log scripts/r4_wait.sh e41m`. More, or `STOP` with pins that differ → INBOX, nothing flies.
+state: 12-27 01:10 (JACK) Repeat READ: REPEATS (12-26). **The 1M page is FLYING:** the two pins are the SAME, the timing prices ten units at ≈ 178 kernel-h, ≈ 237 at worst (≤ 280 asked). Ten rows stand above P6's rerun in `seat_queue.txt`; unit 1 pushed 01:08Z, the others take each seat that frees.
+state: Each unit ≈ 18–24 h, so all ten are home ≈ 12-29 (inferred). The reader is armed and reads once by itself: `/data/jack-logs/e4/1m/reader.log` → `READ ONCE` or `STOP`.
+state: NEXT on `READ ONCE`: `read.txt` → the page's RESULT, INBOX, receipts. On `STOP`: `not whole` names the cell → ruling 197's one relaunch, then start the reader again. Nothing to do before.
 
 ### J70 — The V7 room asked in LIVES: does remembering places keep a creature alive there? (ruling 277)
 part: His world · stage: 2 · step: 4, instrument only (hand foragers, no learner) · prior: `stage2_venue_v7.md` RESULT; `stay_alive.md`; OUTSIDER 12-23 §1; PUBLISHED_PRIORS §36–38
@@ -163,7 +162,7 @@ serves: M3 (his learning rule, by race), M7 · philosophy 3, 7.
 state: 12-26 18:25 (JACK) **W50 READ: line 3, BOTH** (RESULT, INBOX). Forgetting costs him 0.19 meals per 1k (p .045), over-drawing recent life 0.62 (10 of 10 seeds), so the mix is the larger half.
 **`keep_swap`'s Kaggle job, waiter and read-once reader are BUILT, the page stays DRAFT** (`keep_swap_job.py`, 80 cells, HALF dropped). Timed: ≈ 17 kernel-h for all, not 56, 2.9 GB a cell. The first timing kernel died 4 of 4 (old saved bodies unreadable); mended.
 NEXT: the sitting's: freeze as is, or with the other rule (INBOX); then the two launch lines on the page. Nothing by hand before that.
-Rerun: units 1, 2 and 3 of 14 home and whole, 4, 5 and 6 out (12-27 00:40Z), reader armed (`rerun/waiter.log`). `STOP` = which cell to relaunch once.
+Rerun: units 1–4 of 14 home and whole, 5, 6 and 7 out (12-27 01:10Z), 8–14 wait behind J61's ten units; reader armed (`rerun/waiter.log`). `STOP` = which cell to relaunch once.
 
 ### J69 — Brain A on W53's 30 GPU hours (from Sat 01-02; rulings 260, 278)
 part: His brain (A) · stage: 2 · step: 4 (pilot) · prior: `a_pilot_v7.md`, `a_eye_paired.md`; PUBLISHED_PRIORS §1, §5, §36

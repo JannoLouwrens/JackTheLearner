@@ -4152,13 +4152,15 @@
       "by_spec": {
         "detached:chain_r4r_2.log": 294.33,
         "detached:chain_r4r_3.log": 620.34,
-        "detached:chain_r4r_4.log": 41.11,
-        "detached:chain_r4r_5.log": 23.1,
+        "detached:chain_r4r_4.log": 107.2,
+        "detached:chain_r4r_5.log": 44.59,
+        "detached:chain_r4r_6.log": 33.65,
         "detached:fly.log": 126.11,
-        "detached:wait.log": 118.4,
-        "detached:waiter.log": 2.71
+        "detached:reader.log": 0.05,
+        "detached:wait.log": 260.3,
+        "detached:waiter.log": 4.54
       },
-      "used_s": 1226.1
+      "used_s": 1491.11
     }
   },
   "last_child_s": {

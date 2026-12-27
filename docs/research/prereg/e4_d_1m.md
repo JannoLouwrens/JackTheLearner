@@ -104,8 +104,12 @@ beside H made 12–19. At 10–17 a unit takes 16–28 h, so **≈ 160–280 ker
 D, carried, seed 951, two redraws, two forced deaths. Every hash (nets six times, lives, trace) equals the one recorded on 12-26 02:30, so H and Z still equal `9da57d6f`.
 The flight's pin adds only text and `scripts/` to that commit.
 
+**Flown (12-27 01:09Z).** Two pins: SAME (H, 60,000 decisions, one kernel: lives, replay, nets). Timing cell (seed 980, 20,000 decisions): D 15.6 decisions a second, H 25.3, so a unit
+is 17.8 h and ten are ≈ 178 kernel-h; if the 5,000 decisions before he starts learning are taken as free, 11.7 a second, 23.7 h and ≈ 237. Both under 280. Ten rows queued above P6's rerun at pin
+`8ab0624f`, unit 1 pushed 01:08Z, reader armed (`reader.log`). The two arms' settings, compared key by key: equal but for the eye (`critic`, `mouth_eye`). H's records leave out `terminal_obs`; its setting is "dying", as D's.
+
 ## What it would not show
 Anything about brain A, the V7 room, or lives past 1M.
 
 ## RESULT
-(not flown)
+(flying since 12-27 01:08Z; not read)
