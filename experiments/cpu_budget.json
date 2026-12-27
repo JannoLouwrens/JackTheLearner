@@ -4153,12 +4153,12 @@
         "detached:chain_r4r_2.log": 294.33,
         "detached:chain_r4r_3.log": 620.34,
         "detached:chain_r4r_4.log": 41.11,
-        "detached:chain_r4r_5.log": 12.4,
+        "detached:chain_r4r_5.log": 23.1,
         "detached:fly.log": 126.11,
-        "detached:wait.log": 108.66,
-        "detached:waiter.log": 2.46
+        "detached:wait.log": 118.4,
+        "detached:waiter.log": 2.71
       },
-      "used_s": 1205.41
+      "used_s": 1226.1
     }
   },
   "last_child_s": {
