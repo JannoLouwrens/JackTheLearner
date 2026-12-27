@@ -134,7 +134,7 @@ serves: M3 (his learning rule, by race), M7 · philosophy 3, 7.
 **done when:** all three are read once.
 state: 12-27 07:17 (JACK) (1) unit r5-1 took a seat 07:00Z. (2) FROZEN `2a564750`, both waiters armed (`/data/jack-logs/forge/r4/swap/wait_a.log`, `wait_b.log`): ten kernels as seats come free, it reads itself once → `read.txt`.
 Odds: CURE .95 and ENOUGH .31 if the loss is W50's 8 %, so "CURE only" is the likely answer and is not a loss found. My reading of 273 for ENOUGH: EVEN may not starve more than ALL ÷ 0.85; it only takes answers away.
-(3) Rerun: units 1–4 of 14 home and whole, 5–7 out, 8–14 queued last. Next: `READ ONCE` or `STOP` in those logs.
+(3) Rerun: units 1–7 of 14 home and whole (21 cells, rc 0, 500k each; no result opened), 8–14 queued last. Next: `READ ONCE` or `STOP` in those logs.
 
 ### J61 — The eye he learns wholly by himself (D) against H at 1M (ruling 276)
 part: Eye · stage: 2 · step: 4 · prior: `e4_d_1m.md`; PUBLISHED_PRIORS §12, §35
@@ -144,6 +144,7 @@ branches: D beats H → the sitting moves the Eye seat from H's line to D's · H
 serves: M5 (an eye that is wholly his) · philosophy 2, 3.
 **done when:** the one read is in the RESULT block and INBOX.
 state: 12-27 01:10 (JACK) FLYING: two pins the SAME, ≈ 178 kernel-h, ≈ 237 at worst (≤ 280 asked). Home ≈ 12-30 (inferred: the turned and swap kernels go before units 3–10).
+12-27 09:30 (JACK) Unit 1's first segment is home, both cells rc 0 and carried on: in 7.4 h D lived 320k of 1M, H 660k. So D needs a 4th, short segment (cap 5): ≈ 23 h a unit against 17.8 priced, ≈ 230 kernel-h in all if the others run alike (one host seen). Under the 280 asked; nothing to change.
 
 ### J72 — Did the machine or the seeds make plain B eat 1.7 × more? (ruling 289)
 part: The science lab (its instrument) · stage: 2 · step: 4, a look, no verdict · prior: `l7_places.md`; OVERSIGHT 12-27 finding 1; PUBLISHED_PRIORS §36
