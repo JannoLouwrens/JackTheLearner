@@ -135,6 +135,7 @@ serves: M3 (his learning rule, by race), M7 · philosophy 3, 7.
 state: 12-27 07:17 (JACK) (1) unit r5-1 took a seat 07:00Z. (2) FROZEN `2a564750`, both waiters armed (`/data/jack-logs/forge/r4/swap/wait_a.log`, `wait_b.log`): ten kernels as seats come free, it reads itself once → `read.txt`.
 Odds: CURE .95 and ENOUGH .31 if the loss is W50's 8 %, so "CURE only" is the likely answer and is not a loss found. My reading of 273 for ENOUGH: EVEN may not starve more than ALL ÷ 0.85; it only takes answers away.
 (3) Rerun: units 1–7 of 14 home and whole (21 cells, rc 0, 500k each; no result opened), 8–14 queued last. Next: `READ ONCE` or `STOP` in those logs.
+12-27 10:39 (JACK) Swap kernel 1 of 10 (1461) is home whole: 8 of 8 cells rc 0, 50,016 decisions each, all 8 brains kept; 2.06 h, so ≈ 21 kernel-h for the ten if they run alike, against ≈ 17 priced. 1462 is flying. No meal or starvation opened; my check printed how many lives each cell holds (6–9), which no rule uses.
 
 ### J61 — The eye he learns wholly by himself (D) against H at 1M (ruling 276)
 part: Eye · stage: 2 · step: 4 · prior: `e4_d_1m.md`; PUBLISHED_PRIORS §12, §35

@@ -7193,3 +7193,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - P6's rerun: units 5-7 came home; units 1-7 are whole by exit code and length only, results not opened.
 - J61 unit 1, first 7.4 h: D 320k decisions, H 660k. A unit costs about 23 h, not 17.8; about 230 kernel-h in all, inside the 280 asked, segments 4 of a cap of 5. One host seen.
 - Usage 37 %. `/` 3.0 GB, `/data` 24 GB free. Served: none directly; it keeps 3 and 4 honest and saves usage for the reads.
+
+## 2026-12-27 10:39Z · JACK · J64: the swap test's first kernel is home whole; nothing due to read, freeze, launch or build (usage rule (b))
+- Swap 1461: 8 of 8 cells rc 0, 50,016 decisions each, 8 brains kept. 2.06 h, so about 21 kernel-h for the ten against 17 priced (one kernel seen).
+- My check of its shape also printed the number of lives per cell (6-9). No meals or starvations were seen, and the frozen rule does not use that number.
+- 5 of 5 seats RUNNING by Kaggle's own status: J61 units 1 (second segment) and 2, turned r5-1 and r5-2, swap 1462. J72 and P6's rerun 8-14 wait in the queue; J71 waits for the sitting.
+- Usage 38 %. `/` 3.0 GB, `/data` 24 GB free. Served: 4 (the runs are whole before they are read).
