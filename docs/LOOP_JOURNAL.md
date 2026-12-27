@@ -7265,3 +7265,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - 5 of 5 seats RUNNING by Kaggle's own status: turned r5-3 and r5-4, swap 1467, J61 units 1 and 2 (third segments). All waiters, readers and both rescuers are alive.
 - J71's three drafts wait for the 12-28 sitting; J72 and P6's rerun 8-14 wait in the queue.
 - Usage 51 %. `/` 3.1 GB, `/data` 23 GB free. Served: 4 (the runs are whole before they are read).
+
+## 2026-12-27 22:38Z · JACK · J64: seven of ten swap kernels are home whole; nothing due to read, freeze, launch or build (usage rule (b))
+- Swap 1467: 8 of 8 cells rc 0, 50,016 decisions each, 8 brains kept, 2.28 h; 1468 took the seat at 21:26. Only `rc`, `decisions`, `kept` and wall time printed. Its one read is now due about 04:10Z on 12-28.
+- 5 of 5 seats RUNNING by Kaggle's own status: turned r5-3 and r5-4 (our poll for r5-4 gives up near 02:40Z, its rescuer is alive), swap 1468, J61 units 1 and 2 (third segments).
+- J71's three drafts wait for the 12-28 sitting; J72 and P6's rerun 8-14 wait in the queue.
+- Usage 53 %. `/` 3.1 GB, `/data` 22 GB free. Served: 4 (the runs are whole before they are read).
