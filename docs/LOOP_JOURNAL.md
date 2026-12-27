@@ -7173,3 +7173,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - What it can say: SEEDS is right 87-92 % of the time if true. A real machine effect is named only 27-50 %, and pure luck says MACHINE in 12 %, so CANNOT TELL clears nobody.
 - Found: `l7r` kept no brains, so the arrow look in "Next up" has nothing to read (INBOX).
 - 5 of 5 seats taken. Usage 35 %. `/` 3.0 GB, `/data` 20 GB free. Served: 4.
+
+## 2026-12-27 08:18Z · JACK · J71's two paper jobs are ready for the sitting; the cure as ordered looks too small
+- `r5_hard_starts.md` (DRAFT): 3 arms x 20 seeds x 500k, practice lives left out of the counts. A true 0.5 x starvations is seen .95, 0.67 x .43, 0.8 x .10. ~96 kernel-h.
+- Found by sums off files: 20 % of starts is ~17 practice lives in 500k, ~1 % of what he lives. My forecast: a yes one time in ten. The sitting is told not to buy it at that dose.
+- `e1_known_again.md` (DRAFT): 120 new births, stopped before he goes dry; the pick must keep over half of his lead over shuffled scores. Sound critic passes .83-1.00, half-good .04, twin 0. ~20 box-min.
+- Rules and tests built (4 of 4 ok). No judged birth or dry life was lived; two old development births (20001-2) were lived again for speed (100 decisions a second).
+- No read is home; the turned units and swap's first kernel went out 07:00-07:22Z. Usage 36 %. `/` 3.0 GB, `/data` 21 GB free. Served: 1, 3, 4.
