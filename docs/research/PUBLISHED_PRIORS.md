@@ -853,7 +853,7 @@ The heading is worth 2–4 % of Q's spread; in two brains the twin critics agree
 **Known-answer check.** For 1–2: TAAC's small tasks (Mountain Car, Lunar Lander, Double Pendulum, all continuous; 100k). For 3: DMC Reacher Hard 951 ± 16 at 1M ([2610.20463](https://arxiv.org/abs/2610.20463), 7 seeds). CPU wall-clock unmeasured.
 
 **What the record does NOT answer**
-- **E1. Does holding cost the hand rule food?** Its pushes held 1 / 2 / 4 / 8 decisions, 8 worlds, no learner, box-minutes. Predict 2 and 4 keep ≥ 90 %, 8 loses more. Under 80 % is dropped.
+- **E1. Does holding cost the hand rule food?** Its pushes held 1 / 2 / 4 / 8 decisions, 8 worlds, no learner, box-minutes. Predict 2 and 4 keep ≥ 90 %, 8 loses more. Under 80 % is dropped. **READ 12-28 (`hold_look.py`): 1.07 / 1.03 / 1.02 at 2 / 4 / 8, then .89 at 16, .81 at 32, .46 at 64. Right for 2 and 4, wrong for 8: he can aim just as well with a push of 1.6 s.** Mountain Car in TAAC's Figure 9: SAC 0, hold 3 at 94 on 3 of 3.
 - **E2. Fixed hold in him**, at the longest hold E1 allows, against the seat, updates per lived decision equal; 10 seeds × 300k, timing cell first, ≈ 40 kernel-h an arm (inf). Predict 1.1–1.3 × meals; ≥ 1.25 × one time in four. If the gap and the twins' agreement do not rise, the reason was wrong.
 - **J71's known answer, asked again** (`e1_known_again.md`): this look predicts a MISS or a CRITIC (65 %).
 

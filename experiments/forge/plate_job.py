@@ -1,9 +1,11 @@
 """J71, the eaten plate: arms, Kaggle job, timing cell and read-once door for BOTH drafts (prereg/ripe_look.md, prereg/own_mark.md). Nothing is decided here:
 a page flies only when it reads FROZEN at the pin, its timing cell only when the page carries a line that starts "**TIMING GRANTED" (ruling 296 granted neither).
+Page hold (J73) flies from the same runner.
 
   page three = ripe_look.md   D today | S the world's true sign | X the false sign
   page four  = own_mark.md    Z today | S the world's true sign | O his own mark | F the false mark; all four carry 16 added numbers (zeros in Z and S), so one size of net
 Every arm: forge round 4's B + K1 in its room, born_free=True, 300,000 decisions, seeds 1721-1740; one seed's arms share one kernel, so 20 kernels for either page.
+  page hold  = hold.md        H one choice lasts HOLD["H"] decisions | B today | X 16; seeds 1741-1760, the look and the senses are today's (experiments/hold.py)
 Four: O is judged (over Z and F). S against Z, and O against S, are printed beside and decide nothing: S has no false twin on that page.
     python -m experiments.lab_turned_learn submit pl-PAGE-UNIT PIN      UNIT = 1..20 | timing (that name, because every seat counter already counts it)
     python -m experiments.forge.plate_job cell PAGE ARM SEED [DECISIONS] | timing PAGE | read PAGE
@@ -22,7 +24,9 @@ import numpy as np
 from experiments import ripe_page as P
 
 PAGES = {"three": dict(prereg="docs/research/prereg/ripe_look.md", arms=("D", "S", "X"), judged=("S", "D", "X")),
-         "four": dict(prereg="docs/research/prereg/own_mark.md", arms=("Z", "S", "O", "F"), judged=("O", "Z", "F"))}
+         "four": dict(prereg="docs/research/prereg/own_mark.md", arms=("Z", "S", "O", "F"), judged=("O", "Z", "F")),
+         "hold": dict(prereg="docs/research/prereg/hold.md", arms=("H", "B", "X"), judged=("H", "B", "X"), seeds=tuple(range(1741, 1761)), timing_seed=1740)}
+HOLD = {"H": 4, "X": 16}                                       # page hold (J73): decisions one choice lasts; B chooses every decision
 SIGN = {"S": "true", "X": "false"}                             # the world's look; every other arm lives in today's
 MARK = {"Z": "zero", "S": "zero", "O": "own", "F": "false"}    # page four only
 BRAIN, T, SEEDS = "R4-BK1", P.T, P.SEEDS
@@ -36,14 +40,18 @@ class Refused(RuntimeError):
     pass
 
 
+def seeds(page) -> tuple:
+    return PAGES[page].get("seeds", SEEDS)
+
+
 def plan(page, unit) -> dict:
     if page not in PAGES:
         raise Refused(f"no page {page!r}")
     if unit == "timing":
-        return dict(page=page, T=T_TIMING, cells=[(a, SEED_TIMING) for a in PAGES[page]["arms"]])
+        return dict(page=page, T=T_TIMING, cells=[(a, PAGES[page].get("timing_seed", SEED_TIMING)) for a in PAGES[page]["arms"]])
     if not str(unit).isdigit() or int(unit) not in UNITS:
         raise Refused(f"no unit {unit!r}")
-    return dict(page=page, T=T, cells=[(a, SEEDS[int(unit) - 1]) for a in PAGES[page]["arms"]])
+    return dict(page=page, T=T, cells=[(a, seeds(page)[int(unit) - 1]) for a in PAGES[page]["arms"]])
 
 
 def due(decisions) -> int:
@@ -123,25 +131,39 @@ def dress(own_make, page, arm, decisions, holder):
 
 def cell(page, arm, seed, decisions=T, keep=None) -> dict:
     from experiments import pilot_b as b, pilot_b2 as b2
-    R, h, made, own_make, own_b, own_cfg = b2.PILOT_RULE, {}, [], b2.make_world, b.make_b, b2.arm_cfg
+    R, h, made, own_make, own_b, own_cfg, own_lives = b2.PILOT_RULE, {}, [], b2.make_world, b.make_b, b2.arm_cfg, b.PilotLives
+    make_b = own_b
+    if page == "hold":
+        from experiments import hold as held
+        if arm in HOLD:
+            make_b, b.PilotLives = held.held_make_b(own_b, HOLD[arm]), held.held_lives(HOLD[arm])
 
     def catch(*a, **k):
-        made.append(own_b(*a, **k))
+        made.append(make_b(*a, **k))
         return made[-1]
     b2.make_world, b.make_b = dress(own_make, page, arm, decisions, h), catch
     b2.arm_cfg = lambda a: dict(own_cfg(a), param_resets=redraws(own_cfg(a)["param_resets"], decisions))
     try:
         r = b2.run_pilot_cell(BRAIN, seed, R["food_floor_only"], T=decisions, eye_frame=R["eye_frame"], motor_frame=R["motor_frame"], native_substep=R["native_substep"])
     finally:
-        b2.make_world, b.make_b, b2.arm_cfg = own_make, own_b, own_cfg
+        b2.make_world, b.make_b, b2.arm_cfg, b.PilotLives = own_make, own_b, own_cfg, own_lives
     r.pop("trace", None)
     w = h["w"]
     r.update(page=page, plate=arm, born_free=True, senses=int(w.observation_space.shape[0]), looks_with_food=w.looks, nearest_feeds=w.ready, looks_with_a_mark=w.shown)
+    if page == "hold":
+        m = made[-1][0] if isinstance(made[-1], tuple) else made[-1]
+        r.update(hold=HOLD.get(arm, 1), updates=int(m._n_updates), gap=held.gap(m))
     if keep:
         m = made[-1][0] if isinstance(made[-1], tuple) else made[-1]
         m.save(str(Path(keep, f"brain_{page}_{arm}_{seed}.zip")))
         r["kept"] = True
     return r
+
+
+def toys(page, unit) -> list:
+    """The known answer flies in page hold's timing kernel, after the cells that are timed."""
+    from experiments.hold import TOY_HOLDS, TOY_SEEDS
+    return [("toy", k, s) for k in TOY_HOLDS for s in TOY_SEEDS] if page == "hold" and unit == "timing" else []
 
 
 def in_kernel(page, unit, outdir):
@@ -150,16 +172,17 @@ def in_kernel(page, unit, outdir):
     f = Path(outdir, "plate.json")
 
     def go(c):
-        q = subprocess.run([sys.executable, "-m", "experiments.forge.plate_job", "cell", page, c[0], str(c[1]), str(p["T"])],
+        q = subprocess.run([sys.executable, "-m", "experiments.hold", "toy", *map(str, c[1:])] if c[0] == "toy" else
+                           [sys.executable, "-m", "experiments.forge.plate_job", "cell", page, c[0], str(c[1]), str(p["T"])],
                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
         try:
             return dict(json.loads(q.stdout.strip().splitlines()[-1]), rc=q.returncode)
         except (ValueError, IndexError):
             return {"error": q.stdout[-800:], "rc": q.returncode or 1}
     with ThreadPoolExecutor(4) as ex:
-        jobs = {ex.submit(go, c): c for c in p["cells"]}
+        jobs = {ex.submit(go, c): c for c in p["cells"] + toys(page, unit)}
         for j in as_completed(jobs):
-            k = "%s|%d" % jobs[j]
+            k = "|".join(map(str, jobs[j]))
             out[k] = j.result()
             print(f"TIMING {k} wall {time.time() - t0:.0f} s", "ERROR " + out[k]["error"][-300:] if out[k].get("error") else "", flush=True)
             f.write_text(json.dumps({"cells": out}))
@@ -212,10 +235,14 @@ def fault(r, page, arm, seed, decisions):
         return "broken"
     if (r.get("page"), r.get("plate"), r.get("seed"), r.get("born_free")) != (page, arm, seed, True):
         return "another cell"
-    if r.get("decisions") != due(decisions) or not r.get("lives"):
+    whole = due(decisions) <= (r.get("decisions") or 0) < due(decisions) + max(CHUNK, HOLD[arm]) if page == "hold" and arm in HOLD else r.get("decisions") == due(decisions)
+    if not whole or not r.get("lives"):
         return f"{r.get('decisions')} decisions of {due(decisions)}"
     if r.get("senses") != (138 if page == "four" else 122):
         return f"{r.get('senses')} senses"
+    if page == "hold" and (r.get("hold") != HOLD.get(arm, 1) or sum(x["decisions"] for x in r["lives"]) != r["decisions"] or "gap" not in r
+                           or r.get("param_resets_done") != sum(m < decisions for m in range(50_000, decisions, 50_000))):
+        return f"hold {r.get('hold')}, {r.get('param_resets_done')} redraws, or a clock that is not decisions lived"
     return None
 
 
@@ -243,16 +270,29 @@ def number(lives) -> tuple:
 
 def judge(page, runs) -> dict:
     arms = PAGES[page]["arms"]
-    n = {a: np.array([number(runs[a, s]["lives"]) for s in SEEDS]) for a in arms}
+    n = {a: np.array([number(runs[a, s]["lives"]) for s in seeds(page)]) for a in arms}
     g, today, twin = PAGES[page]["judged"]
     v = P.judge(n[g], n[today], n[twin])
-    share = lambda a: (lambda k, m: round(k / m, 3) if m else None)(*(sum(runs[a, s][q][1] for s in SEEDS) for q in ("nearest_feeds", "looks_with_food")))
+    share = lambda a: (lambda k, m: round(k / m, 3) if m else None)(*(sum(runs[a, s][q][1] for s in seeds(page)) for q in ("nearest_feeds", "looks_with_food")))
     out = dict(judged=g, today=today, twin=twin, **v, mean={a: n[a].mean(0).round(3).tolist() for a in arms}, by_seed={a: n[a].round(3).tolist() for a in arms},
                nearest_that_looks_like_food_feeds={a: share(a) for a in arms})
     if page == "four":
-        out["looks_with_a_mark"] = {a: sum(runs[a, s]["looks_with_a_mark"][1] for s in SEEDS) for a in arms}
+        out["looks_with_a_mark"] = {a: sum(runs[a, s]["looks_with_a_mark"][1] for s in seeds(page)) for a in arms}
         out["beside"] = dict(sign_over_today=P.over(n["S"], n["Z"]), own_mark_over_sign=P.over(n["O"], n["S"]))
+    if page == "hold":
+        out["gap"] = critics({a: [runs[a, s]["gap"] for s in seeds(page)] for a in arms})
+        out["updates"] = {a: int(np.median([runs[a, s]["updates"] for s in seeds(page)])) for a in arms}
     return out
+
+
+def critics(g) -> dict:
+    """Did holding sharpen his choice? share = best less worst of 16 headings over the spread of his Q, food in sight. ROSE iff H's is above B's, p <= .05, log ratio paired by seed."""
+    from experiments.stay_alive import flip_p
+    both = [(h, b) for h, b in zip(g["H"], g["B"]) if h["share"] and b["share"]]
+    p = lambda f: float(flip_p(np.array([f(h) - f(b) for h, b in both]))) if both else 1.0
+    out = dict(seeds=len(both), p_share=round(p(lambda x: np.log(x["share"])), 4), p_agree=round(p(lambda x: x["agree"]), 4))
+    med = lambda a, k: (lambda v: round(float(np.median(v)), 4) if v else None)([x[k] for x in g[a] if x[k] is not None])
+    return dict(out, rose=out["p_share"] <= .05, median={a: {k: med(a, k) for k in ("share", "agree")} for a in g})
 
 
 def read(page) -> dict:
@@ -277,7 +317,14 @@ def timing(page) -> dict:
     if any(bad.values()):
         raise Refused(f"not whole: {bad}")
     h = {a: c[f"{a}|{s}"]["wall_s"] / 3600 * T / T_TIMING for a, s in p["cells"]}
-    return dict(hours_a_cell={a: round(x, 2) for a, x in h.items()}, hours_a_kernel=round(max(h.values()), 2), kernel_hours_the_page=round(max(h.values()) * len(UNITS), 1))
+    more = {}
+    if page == "hold":
+        from experiments.hold import known
+        toy = {k: v for k, v in c.items() if k.startswith("toy|")}
+        if any(v.get("error") or v.get("rc") for v in toy.values()):
+            raise Refused(f"the known answer is not whole: { {k: v.get('error', '')[-200:] for k, v in toy.items()} }")
+        more = known(list(toy.values()))
+    return dict(more, hours_a_cell={a: round(x, 2) for a, x in h.items()}, hours_a_kernel=round(max(h.values()), 2), kernel_hours_the_page=round(max(h.values()) * len(UNITS), 1))
 
 
 if __name__ == "__main__":

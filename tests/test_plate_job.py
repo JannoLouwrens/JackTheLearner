@@ -64,7 +64,7 @@ def lived(page, arm, seed=1720, n=700):
 
 
 def test_arms():
-    R = {(p, a): lived(p, a) for p in J.PAGES for a in J.PAGES[p]["arms"]}
+    R = {(p, a): lived(p, a) for p in ("three", "four") for a in J.PAGES[p]["arms"]}
     D, S = R["three", "D"][1], R["three", "S"][1]
     assert D.shape[1] == 122 and R["four", "Z"][1].shape[1] == 138
     for (p, a), (r, o) in R.items():
@@ -119,10 +119,10 @@ def test_the_last_redraw_is_not_at_the_end():
 def test_plans():
     for p in J.PAGES:
         flat = [c for u in J.UNITS for c in J.plan(p, u)["cells"]]
-        assert len(flat) == len(set(flat)) == 20 * len(J.PAGES[p]["arms"]) and {s for _, s in flat} == set(range(1721, 1741))
+        assert len(flat) == len(set(flat)) == 20 * len(J.PAGES[p]["arms"]) and {s for _, s in flat} == set(range(1741, 1761) if p == "hold" else range(1721, 1741))
         assert all(len({s for _, s in J.plan(p, u)["cells"]}) == 1 for u in J.UNITS)
         t = J.plan(p, "timing")
-        assert t["T"] == 30_000 and not {s for _, s in t["cells"]} & set(J.SEEDS)
+        assert t["T"] == 30_000 and not {s for _, s in t["cells"]} & set(range(1721, 1740)) and not {s for _, s in t["cells"]} & set(J.seeds(p))
     refused(lambda: J.plan("four", 21), "no unit")
     refused(lambda: J.plan("five", 1), "no page")
 
@@ -148,7 +148,9 @@ def test_a_draft_does_not_fly():
 
 def rec(page, a, s, T=J.T, meals=10, die=0):
     lives = [dict(decisions=5000, floor_meals=meals, apples=0, cause="energy" if i % 10 < die else "capped") for i in range(T // 5000)]
-    return dict(page=page, plate=a, seed=s, born_free=True, rc=0, decisions=J.due(T), senses=138 if page == "four" else 122, lives=lives, wall_s=1000.0,
+    lives[-1]["decisions"] += J.due(T) - T
+    more = dict(hold=J.HOLD.get(a, 1), updates=T, param_resets_done=5 if T == J.T else 0, gap=dict(looks=900, share=.03, agree=.4)) if page == "hold" else {}
+    return dict(more, page=page, plate=a, seed=s, born_free=True, rc=0, decisions=J.due(T), senses=138 if page == "four" else 122, lives=lives, wall_s=1000.0,
                 looks_with_food=[10, 10], nearest_feeds=[2, 5], looks_with_a_mark=[0, 1])
 
 
@@ -158,7 +160,7 @@ def plant(d, page, better, **spoil):
         f = J.home(page, u)
         f.parent.mkdir(exist_ok=True)
         f.write_text(json.dumps({"cells": {f"{a}|{s}": dict(rec(page, a, s, meals=better.get(a, (10, 5))[0] + s % 3, die=better.get(a, (10, 5))[1]),
-                                                           **(spoil if (a, s) == (J.PAGES[page]["arms"][0], 1725) else {})) for a, s in J.plan(page, u)["cells"]}}))
+                                                           **(spoil if (a, s) == (J.PAGES[page]["arms"][0], J.seeds(page)[4]) else {})) for a, s in J.plan(page, u)["cells"]}}))
 
 
 def test_read():
@@ -191,9 +193,50 @@ def test_read():
         J.OUT, Q.frozen = keep
 
 
+def test_hold_page():
+    """J73: a short true life of H and of B through cell(), then the reader on planted ones."""
+    was = B.make_b, B.PilotLives
+    for a in "HB":
+        x = J.cell("hold", a, 1740, 5_600)
+        assert J.fault(dict(x, rc=0), "hold", a, 1740, 5_600) is None, (a, J.fault(dict(x, rc=0), "hold", a, 1740, 5_600))
+        assert x["hold"] == J.HOLD.get(a, 1) and x["gap"]["share"] > 0 and x["senses"] == 122
+        assert J.fault(dict(x, rc=0, hold=2), "hold", a, 1740, 5_600) and J.fault(dict(x, rc=0, param_resets_done=1), "hold", a, 1740, 5_600)
+    assert (B.make_b, B.PilotLives) == was
+    keep = J.OUT
+    try:
+        with tempfile.TemporaryDirectory(dir=TMP) as d:
+            plant(d, "hold", {"H": (20, 2)})
+            v = J.judge("hold", J.load("hold"))
+            assert v["says"] == "EATS MORE AND LIVES LONGER" and v["judged"] == "H" and not v["gap"]["rose"]
+            plant(d, "hold", {"H": (20, 2), "X": (20, 2)})
+            assert J.judge("hold", J.load("hold"))["says"].startswith("HELPS, BUT NOT")
+            g = lambda x: [dict(looks=900, share=x * (1 + i / 50), agree=.4) for i in range(20)]
+            assert J.critics(dict(H=g(.06), B=g(.03), X=g(.03)))["rose"] and not J.critics(dict(H=g(.03), B=g(.06), X=g(.03)))["rose"]
+            plant(d, "hold", {}, param_resets_done=6)
+            refused(lambda: J.load("hold"), "redraws")
+            c = {f"{a}|{s}": rec("hold", a, s, J.T_TIMING) for a, s in J.plan("hold", "timing")["cells"]}
+            toy = lambda three: {f"toy|{k}|{s}": dict(toy=k, seed=s, decisions=100_000, score=three if k == 3 else 0., rc=0) for _, k, s in J.toys("hold", "timing")}
+            for x, says in ((94., "HOLDS"), (0., "FAILS")):
+                J.home("hold", "timing").write_text(json.dumps({"cells": {**c, **toy(x)}}))
+                t = J.timing("hold")
+                assert t["KNOWN"] == says and t["hours_a_kernel"] == 2.78
+            J.home("hold", "timing").write_text(json.dumps({"cells": c}))
+            try:
+                J.timing("hold")
+            except ValueError:
+                pass
+            else:
+                raise AssertionError("a timing without the known answer was read")
+            assert J.toys("hold", 1) == J.toys("four", "timing") == []
+    finally:
+        J.OUT = keep
+
+
 def test_the_real_drafts_are_refused():
     """Until the sitting stamps one: read at HEAD, where nothing is granted yet. A stamped page passes this line by being FROZEN."""
     for p, v in J.PAGES.items():
+        if not (REPO / v["prereg"]).exists():
+            continue
         text = (REPO / v["prereg"]).read_text()
         assert J.allowed(text, 1) == Q.frozen(text)
 
