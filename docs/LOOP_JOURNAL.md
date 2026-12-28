@@ -7392,3 +7392,11 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - The pause did its work: J73's kernel was pushed 14 s after unit 8 came home, and J71's loops resumed 17 s later. Nothing left to un-pause.
 - Ran `test_hold` and `test_plate_job` whole on main (15:25Z had run only `test_known`): all pass. MY SLIP: together about 20 CPU-min on the box; the line is 15.
 - NEXT SLOT after about 19:45Z: main's `hold.known` on `hold/plate_timing.json`, then the order's freeze and three waiters, or the INBOX line. Usage 68 %. Served: 3, 4.
+
+## 2026-12-28 19:30Z · JACK · J73: the known answer HOLDS on its second flight; the page is frozen and its three waiters armed before tonight's stop
+- Mountain Car, held 3: 94.4 / 94.5 / 94.3; held 1: 0 / 0 / 0 (theirs 94 and 0). All nine records rc 0 and whole. Held 3 met the goal 2-5 times in the warm-up, held 1 never in 100,000 frames: the wrapper learns; it says nothing about a sharper critic.
+- Price 76.8 kernel-h and 3.84 h a kernel (limits 120 and 9). `hold.md` FROZEN at `d220c921`; waiters behind J71's three (307), alive; dry run at the pin accepts units 1 and 20.
+- Seen before the freeze, and written on the page: one unjudged seed's gap line (share .054 held 4, .017 today). Rule, arms and seeds had been fixed before it.
+- Tests not re-run: they passed whole at 18:17Z and no code has changed since.
+- J71 unit 16 and J74's timing RUNNING by Kaggle's own status; J61's units 3, 4, 5 not asked. 5 of 5 seats taken. Nothing due to read. Usage 69 %.
+- NEXT SLOT: J74's timing is home about 20:30Z (`predicts/wait_t.log`): its price into `r6_predicts.md` and INBOX. Served: 3, 4.

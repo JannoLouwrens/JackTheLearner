@@ -129,11 +129,10 @@ The worker may freeze and launch it himself if: tests pass, the known answer hol
 branches: **no K keeps 80 %** → closed: holding costs him his aim; INBOX · **known answer fails** → the wrapper is suspect; mend once, else INBOX · **H yes** → INBOX with the odds of a learned act-or-repeat (TAAC) · **not shown and the gap did not rise** → §19's reason is wrong; say so there · **not shown, gap rose** → choice is sharper and it did not pay.
 serves: M3 · philosophy 3, 4.
 **done when:** (1) is filed, and the page is flying or a branch stopped it.
-state: 12-28 18:20 (JACK) First flight FAILED its known answer (Mountain Car 0 on 6 of 6); the one mend is **FLYING since 17:43Z** (`jack-cpu-1798479797`, RUNNING by Kaggle's status), pin `1b6afc9556e521ed5d544b180391c5ef588b381f`, log `/data/jack-logs/j71/hold/wait_t2.log`; home ≈ 19:45Z. J71's loops are RESUMED.
-`test_hold` and `test_plate_job` ALL pass on main (18:17Z): do not re-run them before the freeze. J71's real kernels run 1.2 × their timed price; if this page's price is over 100, say in INBOX at launch that it may really cost over 120 (the limit reads the timed price).
-309's readings of a FAILS are in `hold.md`, limit 120 too; at home run main's `hold.known` on the toys of `hold/plate_timing.json`: it prints WHY (the pin's reader does not).
-**Next (309):** KNOWN HOLDS, ≤ 120 kernel-h and ≤ 9 h a kernel, before the stop → write the price in the page, stamp `**STATUS: FROZEN …**`, commit, push, clean worktree at that pin, three waiters for units 1–7, 8–14, 15–20, **each behind one J71 waiter (307)**: `bash -c 'echo waiting for J71; tail --pid=PID -f /dev/null; for u in 1 2 3 4 5 6 7; do scripts/plate_wait.sh hold PIN $u; done'`, PID = 1366576, 1367923, 1376436; one already ended → leave out its `tail`.
-FAILS again, or over 120 → no launch, no more mending; the WHY and the price to INBOX, the sitting rules.
+state: 12-28 19:30 (JACK) **FROZEN and ARMED.** The second flight's known answer HOLDS (Mountain Car, held 3: 94.4 / 94.5 / 94.3; held 1: 0 / 0 / 0; theirs 94 and 0). Price 76.8 kernel-h, 3.84 h a kernel (expect ≈ 92 at J71's 1.2 ×).
+Three waiters from `/data/wt/jack-hold` at pin `d220c921bee0efb433a004eb1fffbed78912ccb4`, logs `/data/jack-logs/j71/hold/wait_{1,2,3}.log`: units 1–7 `pid=2222037`, 8–14 `pid=2222277`, 15–20 `pid=2222693`. Each starts when its J71 waiter ends, so nothing of J73 flies yet.
+**Next:** tend. The last one home reads once (`READ ONCE`, `hold/read.txt`) → RESULT, then its branch. My estimate: J71 home ≈ Wed 12-30, J73 ≈ Thu 12-31 night. A `STOP: … was pushed and did not come home` → ask Kaggle for that kernel before any relaunch.
+If a J71 waiter ends early on a STOP, its J73 waiter starts at once beside the others: that is allowed (three at a time), but J71's STOP is still to be mended.
 
 ### J64 — Forge: turned memories at 500k, and P6's rerun (rulings 282, 300, 303)
 part: The science lab + Learning to eat · stage: 2 · step: 4 · prior: `r5_turned.md`, `forge_r4.md`; PUBLISHED_PRIORS §34, §19
