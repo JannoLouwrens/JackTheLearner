@@ -47,6 +47,11 @@ def test_read():
         raise AssertionError("a wrong set of cells was read")
 
 
+def test_read2():
+    t = lambda m: [dict(hold=h, world=w, n=L.N, meals=m[h], starved=0) for h in L.HOLDS2 for w in L.WORLDS2]
+    assert L.read2(t({1: 20, 32: 15, 64: 3}))["X_32_stands"] and not L.read2(t({1: 20, 32: 16, 64: 3}))["X_32_stands"]
+
+
 if __name__ == "__main__":
-    test_held(), test_read()
+    test_held(), test_read(), test_read2()
     print("PASS test_hold_look")
