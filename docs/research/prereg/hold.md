@@ -1,6 +1,6 @@
 # One choice lasts four decisions (`experiments/hold.py`, `hold_look.py`; J73, ruling 302; plan part: Learning to eat; seat Learning core)
 
-**STATUS: DRAFT 2026-12-28 (JACK). Built and tested; its control is X held 64 (ruling 306). It is frozen when the timing kernel says KNOWN HOLDS and ≤ 120 kernel-h, ≤ 9 h a kernel (ruling 309).**
+**STATUS: FROZEN 2026-12-28 (JACK, by rulings 302 and 309: tests pass, KNOWN HOLDS, 76.8 kernel-h of 120, 3.84 h a kernel of 9). H held 4 · B today · X held 64; seeds 1741–1760, 300,000 decisions, `born_free=True`; read once.**
 **TIMING GRANTED by order J73 (ruling 302): one kernel, one 30,000-decision cell of each arm (seed 1740, judged by no page) and TAAC's Mountain Car as the known answer.**
 
 **Question.** His critic rates the best and the worst of 16 headings only 2–4 % of Q's spread apart. If a push lasts four decisions, a wrong one costs more, so the critic has more to tell apart. Does he then eat more or starve less?
@@ -57,6 +57,8 @@ Each run now also reports how often the goal was found, in the warm-up and in al
 | on 0 or 1 | the toy never put the question: the wrapper is neither cleared nor blamed |
 
 One case the ruling does not name (JACK's addition): held 3 ends ≥ 80 on two seeds, but held 1 is within 30 of it. Then the wrapper did learn and the toy did not part the two holds. **No reading lets the page fly**, and the pass line does not move.
+**Second flight, 12-28 19:10Z: HOLDS** (`jack-cpu-1798479797`, pin `1b6afc95`): held 3 ends at 94.4, 94.5, 94.3; held 1 at 0, 0, 0; theirs 94 and 0. Held 3 met the goal 2, 4 and 5 times in the warm-up and 239–556 times in all; held 1 never, in 100,000 frames.
+So the limit above is what happened: the wrapper learns from held pushes; held 1 never had anything to learn from. It is no evidence that a hold sharpens a critic.
 
 **Rule.** `ripe_page.judge` unchanged (H for its sign, B for its today, X for its twin): late half, 150–300k, paired by seed, exact sign-flip, .025 for each of meals and starvations; a yes only over BOTH on the SAME number (ruling 273), and none if X is shown above B (306). Read once.
 **Odds of a yes** (`plate_job odds hold`, 2,000 draws from the seat's twenty runs on file, 20 seeds, not paired). X's meals .46 are the hand rule's; its starvations are a guess.
@@ -80,6 +82,8 @@ If X helps as much as H (1.3 / 0.67): yes .02, "the control did not fail" .74. A
 
 **Price:** guess ≈ 70–95 kernel-h (20 kernels of three cells); the timing kernel settles it (it flies X at 16, armed before 306: the same updates a decision, so the same price). **First timing, 12-28: 112.7 kernel-h, over the limit by 2.7** (H 5.46, B 5.64, X 5.40 h a cell), but its three cells shared four cores with the toys, which a unit of the page never does.
 The second flight runs the three cells first and alone, X at 64; its price is the one that counts, and over 120, or over 9 h a kernel, it does not fly (309; the limit was 110 by ruling 302, a budget and not a line that judges a result). Flies by `scripts/plate_wait.sh hold PIN UNIT...` (`/data/jack-logs/j71/hold/`).
+**Second timing, 12-28, the one that counts: 76.8 kernel-h, 3.84 h a kernel** (H 3.82, B 3.84, X 3.84 h a cell; X at 64). J71's real kernels ran 1.2 × their timed price: expect ≈ 92.
+**Seen before the freeze** (seed 1740, judged by no page): the first lives and the gap line of three 30,000-decision cells, one seed, no redraw yet: share .054 in H, .017 in B, .017 in X. Arms, rule and seeds were fixed before it and did not move.
 **Tests** (`tests/test_hold.py`, `tests/test_plate_job.py`, `tests/test_hold_look.py`): hold 1 through this code is today's brain B number for number (lives and nets, 5,600 decisions); a life's worth comes out as counted by hand
 at hold 1 and 4, dying or cut (8.52 and 8.47 of 8.50; 10.0 of 10), and a memory that forgets how long a hold was is caught. X held 64 lives, learns and is measured (12,800 decisions); a planted X above B refuses H's yes.
 
