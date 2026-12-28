@@ -113,3 +113,8 @@ Full text of folded entries is in git (`git log -p docs/LAB.md`).
   **Pilot, no training** (rule frozen `38dfb805`, 8 fresh worlds): the hand rule eats 155 today, 268 with the world's true sign, **245 with his own mark (1.58 ×, 8 of 8 over each rival)**, 162 false mark, 178 walking off.
   **ALIVE.** Beside four saved brains he marks .755 of empties, .067 of ready ones. Weak: the false mark seldom hid anything; its first build slid back onto the eaten food (58 on dev) and was mended before the freeze.
   A hand rule obeyed it; no learner has. Learner page drafted → INBOX (my forecast: a yes one time in five). Philosophy 1, 2, 3, 4.
+
+- 12-28 · **He teaches himself to GET to things** (Fast/slow coupling, control path; Learning core; `lab_own_way.py`, rule frozen in the file).
+  **Bet:** every stretch of his life ends somewhere, so in hindsight each push was right for getting THERE: a small net learns "from this look, to get there, push so" from thousands of such lessons before his first meal. No reward, no critic, no hand.
+  **May beat the holder:** B learns the way only from meals; starving in sight of food it eats 3 of 24 times, a hand rule 18. **Kill:** no more than 1.1 × a twin with shuffled lessons or than babble, or under half of the hand rule.
+  **Prior:** HER 1707.01495, GCSL 1912.06088 (own relabelled past, no expert), IBRL 2311.02198 (a policy proposing beside SAC). Our predict-then-push died on the compass eye.
