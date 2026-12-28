@@ -150,18 +150,24 @@ def gap(model, late=20_000, most=1_000) -> dict:
 
 # ---- the known answer -------------------------------------------------------------------------------------------------------------------------
 TOY_HOLDS, TOY_SEEDS, TOY_T = (1, 3), (1, 2, 3), 100_000
+TOY_WARM = 20_000            # the one mend (12-28). At 1,000 (one life) every run scored 0: random pushes held 3 reach the goal in 19 of 100 lives, held 1 in 0 of 100, and a
+#                              learner that never met the goal only learns to sit still. The paper gives no warm-up; 20,000 is its released TAAC config's (alf taac_bipedal_walker_conf.py).
 
 
-def toy(k, seed, T=TOY_T) -> dict:
+def toy(k, seed, T=TOY_T, warm=TOY_WARM) -> dict:
     """TAAC: lr 1e-4, discount .99, memory 1e5, batch 256, tau .005, 2 x 256 ReLU, one update a frame, entropy target log(.1 * 2), pay normalised and cut at 5.
-    Ours: an update for each frame LIVED (k after each choice), 1,000 random frames first (theirs is not given). Score: 20 greedy lives, plain pay."""
+    Ours: an update for each frame LIVED (k after each choice), TOY_WARM random frames first. Score: 20 greedy lives, plain pay.
+    found: times the goal was reached while he learned, and in the warm-up alone (so a 0 says whether there was anything to learn from)."""
     from stable_baselines3.common.vec_env import DummyVecEnv
     g = .99
     v = DummyVecEnv([lambda: HeldEnv(gym.make("MountainCarContinuous-v0"), k, g)])
-    m = HeldSAC("MlpPolicy", v, learning_rate=1e-4, gamma=g, buffer_size=100_000, batch_size=256, tau=.005, learning_starts=1_000, train_freq=1, gradient_steps=k,
+    m = HeldSAC("MlpPolicy", v, learning_rate=1e-4, gamma=g, buffer_size=100_000, batch_size=256, tau=.005, learning_starts=warm, train_freq=1, gradient_steps=k,
                 ent_coef="auto", target_entropy=float(np.log(.2)), policy_kwargs=dict(net_arch=[256, 256]), replay_buffer_class=HeldReplay,
                 replay_buffer_kwargs=dict(gamma=g, clip=5.0), seed=seed)
     m.learn(T)
+    b = m.replay_buffer
+    n = b.size()
+    goal, lived = b.rewards[:n, 0] > 50, np.cumsum(np.round(np.log(b.powers[:n, 0]) / np.log(g)))
     e, got = gym.make("MountainCarContinuous-v0"), []
     for j in range(20):
         (o, _), total, end = e.reset(seed=10_000 + j), 0.0, False
@@ -173,7 +179,8 @@ def toy(k, seed, T=TOY_T) -> dict:
                 if end:
                     break
         got.append(total)
-    return dict(toy=k, seed=seed, decisions=int(m.num_timesteps), updates=int(m._n_updates), score=round(float(np.mean(got)), 2))
+    return dict(toy=k, seed=seed, decisions=int(m.num_timesteps), updates=int(m._n_updates), score=round(float(np.mean(got)), 2),
+                found=int(goal.sum()), found_warm=int((goal & (lived <= warm)).sum()))
 
 
 def known(rows) -> dict:

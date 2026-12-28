@@ -126,8 +126,9 @@ def test_known():
     assert L.known(rows([0, 0, 0], [94, 94, 94]))["KNOWN"] == "HOLDS" and L.known(rows([0, 0, 0], [94, 94, 0]))["KNOWN"] == "HOLDS"
     for a, b in (([0, 0, 0], [94, 0, 0]), ([94, 94, 0], [94, 94, 0]), ([0, 0, 0], [0, 0, 0])):
         assert L.known(rows(a, b))["KNOWN"] == "FAILS"
-    r = L.toy(3, 1, T=1_300)
+    r = L.toy(3, 1, T=1_300, warm=1_000)
     assert r["decisions"] in (1_300, 1_301, 1_302) and 290 <= r["updates"] <= 310, r
+    assert L.TOY_WARM == 20_000 and r["found_warm"] <= r["found"]
 
 
 if __name__ == "__main__":

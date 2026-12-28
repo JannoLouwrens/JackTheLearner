@@ -181,12 +181,13 @@ def in_kernel(page, unit, outdir):
         except (ValueError, IndexError):
             return {"error": q.stdout[-800:], "rc": q.returncode or 1}
     with ThreadPoolExecutor(4) as ex:
-        jobs = {ex.submit(go, c): c for c in p["cells"] + toys(page, unit)}
-        for j in as_completed(jobs):
-            k = "|".join(map(str, jobs[j]))
-            out[k] = j.result()
-            print(f"TIMING {k} wall {time.time() - t0:.0f} s", "ERROR " + out[k]["error"][-300:] if out[k].get("error") else "", flush=True)
-            f.write_text(json.dumps({"cells": out}))
+        for batch in (p["cells"], toys(page, unit)):          # the timed cells fly alone, as a unit of the page does; the toys used to share the machine with them
+            jobs = {ex.submit(go, c): c for c in batch}
+            for j in as_completed(jobs):
+                k = "|".join(map(str, jobs[j]))
+                out[k] = j.result()
+                print(f"TIMING {k} wall {time.time() - t0:.0f} s", "ERROR " + out[k]["error"][-300:] if out[k].get("error") else "", flush=True)
+                f.write_text(json.dumps({"cells": out}))
 
 
 def allowed(text: str, unit) -> bool:

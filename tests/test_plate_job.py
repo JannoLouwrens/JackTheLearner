@@ -254,6 +254,29 @@ def test_hold_page():
         J.OUT = keep
 
 
+def test_timed_cells_fly_alone():
+    """The toys start only when every timed cell is home, and all nine land in the file."""
+    import tempfile, threading, time, types
+    seen, lock, own = [], threading.Lock(), J.subprocess.run
+
+    def run(cmd, **k):
+        toy = "experiments.hold" in cmd
+        with lock:
+            seen.append(("start", toy))
+        time.sleep(.05)
+        with lock:
+            seen.append(("end", toy))
+        return types.SimpleNamespace(stdout='{"x": 1}', returncode=0)
+    J.subprocess.run = run
+    try:
+        with tempfile.TemporaryDirectory(dir="/data/tmp") as d:
+            J.in_kernel("hold", "timing", d)
+            assert len(json.loads(open(d + "/plate.json").read())["cells"]) == 9
+    finally:
+        J.subprocess.run = own
+    assert max(i for i, x in enumerate(seen) if x == ("end", False)) < min(i for i, x in enumerate(seen) if x == ("start", True))
+
+
 def test_the_real_drafts_are_refused():
     """Until the sitting stamps one: read at HEAD, where nothing is granted yet. A stamped page passes this line by being FROZEN."""
     for p, v in J.PAGES.items():
