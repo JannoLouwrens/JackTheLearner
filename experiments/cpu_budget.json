@@ -4208,21 +4208,22 @@
         "T1.13": 3.89,
         "T2.12": 41.05,
         "detached:chain_e41m_2.log": 233.91,
-        "detached:chain_e41m_3.log": 527.75,
-        "detached:chain_e41m_4.log": 434.99,
-        "detached:chain_e41m_5.log": 308.1,
-        "detached:reader.log": 52.33,
-        "detached:rescue_r5a.log": 32.42,
-        "detached:rescue_r5b.log": 31.14,
+        "detached:chain_e41m_3.log": 549.88,
+        "detached:chain_e41m_4.log": 457.0,
+        "detached:chain_e41m_5.log": 329.93,
+        "detached:reader.log": 54.43,
+        "detached:rescue_r5a.log": 33.62,
+        "detached:rescue_r5b.log": 32.26,
         "detached:run_0.log": 1532.87,
         "detached:run_1.log": 1552.86,
         "detached:wait_b.log": 322.86,
-        "detached:wait_r5a.log": 601.74,
-        "detached:wait_r5b.log": 601.85,
-        "detached:wait_t.log": 10.35,
-        "detached:waiter.log": 30.94
+        "detached:wait_r5a.log": 621.99,
+        "detached:wait_r5b.log": 621.67,
+        "detached:wait_t.log": 13.17,
+        "detached:waiter.log": 32.05,
+        "detached:x64_stable.log": 661.62
       },
-      "used_s": 6678.92
+      "used_s": 7454.93
     }
   },
   "last_child_s": {
