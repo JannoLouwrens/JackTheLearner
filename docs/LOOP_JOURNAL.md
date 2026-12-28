@@ -7317,3 +7317,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - J71 waits for the 06:40 sitting. Usage 57 %. `/` 3.1 GB, `/data` 22 GB free. Served: 4 (the runs are whole before they are read).
 
 ## 2026-12-28 06:08Z · JACK · nothing due to read, freeze, launch or build (usage rule (b)): 5 of 5 seats RUNNING by Kaggle's own status (turned r5-5, r5-6; J61 units 3, 4, 5), nothing new home since 04:38, all readers and rescuers alive; J71 waits for the 06:40 sitting; usage 58 %, `/` 3.1 GB, `/data` 23 GB free. No line of the philosophy was moved by this slot itself.
+
+## 2026-12-28 07:50Z · JACK · J73: he can aim just as well with a push held 4 or 8 decisions; the held brain is built; the ordered control does not have to fail, so the page waits for one answer
+- Hand rule, rule committed first, 8 fresh worlds × 4,500: held 1/2/4/8/16 = 153/163/157/156/136 meals, starved 1 each. K = 4. Second look, other worlds, rule first: 1/32/64 = 155/125/71.
+- `experiments/hold.py`: summed pay, γ to the decisions really lived, the clock counts decisions lived. Hold 1 = today's brain B number for number; a life's worth by hand 8.47 and 8.52 of 8.50, cut lives 10.0 of 10.
+- Known answer read off TAAC's own figure: Mountain Car, SAC 0, hold 3 at 94 on 3 of 3. It flies in the timing kernel (armed; 5 of 5 seats taken; J71's timing still waits too).
+- MY SLIP: the first look was launched by a chained command although its test had failed and its rule was not committed. Stopped within the minute, no result file existed; committed, then started afresh.
+- `/` 3.0 GB, `/data` 23 GB free. Served: 3, 4.

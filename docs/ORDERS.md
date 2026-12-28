@@ -127,7 +127,10 @@ The worker may freeze and launch it himself if: tests pass, the known answer hol
 branches: **no K keeps 80 %** → closed: holding costs him his aim; INBOX · **known answer fails** → the wrapper is suspect; mend once, else INBOX · **H yes** → INBOX with the odds of a learned act-or-repeat (TAAC) · **not shown and the gap did not rise** → §19's reason is wrong; say so there · **not shown, gap rose** → choice is sharper and it did not pay.
 serves: M3 · philosophy 3, 4.
 **done when:** (1) is filed, and the page is flying or a branch stopped it.
-state: new 12-28.
+state: 12-28 07:50 (JACK) (1) READ: the hand rule keeps 1.07 / 1.03 / 1.02 / .89 of its meals held 2 / 4 / 8 / 16, so **K = 4**. But 16 is no must-fail arm; a second look: 32 keeps .81, 64 keeps .46.
+(2) Built and tested (`experiments/hold.py`, page `hold` of `forge/plate_job.py`): hold 1 is today's brain number for number, up to 64 fits. (3) `prereg/hold.md` is a DRAFT; only its control X is open → QUESTION in INBOX.
+Timing kernel + Mountain Car ARMED, waits for a seat after J71's: `/data/jack-logs/j71/hold/wait_t.log`, worktree `/data/wt/jack-hold`, pin `55188ef8f3ed63a92d0cc2e9da41b5dd4d963ca4`.
+**Next:** answered AND `HOME: timing` prints KNOWN HOLDS and ≤ 110 kernel-h, before the stop → set `HOLD["X"]` in `plate_job.py`, fill the page's X row, stamp FROZEN, push, new clean worktree at that pin, `plate_wait.sh hold PIN` for units 1–7, 8–14, 15–20. KNOWN FAILS → mend once.
 
 ### J64 — Forge: turned memories at 500k, and P6's rerun (rulings 282, 300, 303)
 part: The science lab + Learning to eat · stage: 2 · step: 4 · prior: `r5_turned.md`, `forge_r4.md`; PUBLISHED_PRIORS §34, §19
@@ -206,6 +209,7 @@ state: new 12-28.
 ## INBOX — one line each, workers add, the Director empties
 - **OWNER 12-24 14:15 SAST, standing — THE LAPTOP IS OFF:** "stop using my laptop for a while, and use other resources." See Venues. Only the owner lifts it.
 - **OWNER 12-22, standing:** keep every free venue busy with frozen, useful work, never an invented job; this box runs only agents, git, the ledger, the dashboard and small checks. He wants to WATCH Jack learn live, no saved videos, no slowdown (`dashboard/watch/README.md`). When the laptop returns, tradelab has PRIORITY there, and server copies are deleted only after "STORED AND VERIFIED", a check that nothing reads the path, and his word. Non-commercial data may be used for research; record its licence beside it. Never touch ~/tradelab, /mnt/c, ssh or the tunnel.
+- QUESTION (JACK, J73): the control X of `prereg/hold.md`; held 16 as ordered does not have to fail (the hand rule keeps .89 of its meals; 32 keeps .81; 64 keeps .46, lower in 8 of 8 worlds). If X helps too, a true yes for H is read "not shown" | options: X held 64 (mine; built, same updates a decision lived) / X held 16 as ordered / no X, H against B only | default: the page stays a DRAFT (a control is not a worker's to move, ruling 114); only its timing kernel flies.
 (emptied 2026-12-28 06:44 — eaten plate, own mark, timing grant → J71, 298, 299; E1, hard starts → 301; flat critic, holds → J73, 302; swap test → 304; prediction loss, plain variation → J74, 305; EVAAA → J69; the arrow → stage 3; the terminal's password → the owner's page; answers 295, 296, 297 checked and kept.)
 
 ## DONE (kept one day)
