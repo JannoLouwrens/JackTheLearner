@@ -806,6 +806,8 @@ Long form: `/data/jack-research/research_notes/senses_together/` (parts A, B, C)
 
 ## 19. A learner that ends below its untrained twin: entropy against reward size, the survival traps, and what published foragers were set to (2026-11-19; reward half re-checked 12-23 in §38; serves J11 (6), J15 (4) E2c, M3)
 
+> **RE-CHECK RUNNING (2026-12-28 04:10):** the oldest live M3 section. Asked: a learned or fixed temperature under a big sparse pay; a learner with NO actor (its critic scores set pushes); what 2024–26 foragers were set to and scored. Text below is as of 11-19 until replaced.
+
 **Question.** In J11's partial (20/40) every learning arm of brain B eats LESS than its learning-rate-0 twin (late meals/life 0.08–0.16 vs 0.82). B is SAC with a FIXED entropy coefficient 0.1 on 8 action dims, rewards un-normalised (`pilot_b.py:294-299`). What causes this on record, and what were published foragers set to? Picked because J11's prior ("arm K eats inside 300k") is contradicted and E2c runs the same setting. Long form: `/data/jack-research/research_notes/sec19/`.
 
 **Already known** (read in the papers' TeX source)
