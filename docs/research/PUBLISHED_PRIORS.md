@@ -1818,7 +1818,7 @@ Long form: `/data/jack-research/sec41_ownway/{A,B,C}/report.md`, our looks in `o
 **Candidates**
 1. **The draft with turns of 128, share .25 (inf).** Published good turns: 10–50 steps, 180 in one; ours follows from his own trip times.
 2. **B's critic picks the driver.** > 90 against 60 % for a uniform draw ([2302.00671](https://arxiv.org/abs/2302.00671)); no gain over random elsewhere ([1903.07400](https://arxiv.org/abs/1903.07400)). B's critic is nearly flat over pushes (§19): not first.
-3. **A learned chooser:** one small net scores each visible thing (kind, nearness, needs), masked to what is seen; picks the best, .1 at random; keeps it until arrival, stall or ≈ 25 decisions; target = did this trip pay (no look-ahead first). Not 80 separate outputs.
+3. **A learned chooser:** one small net scores each visible thing (kind, nearness, needs), masked to what is seen; picks the best, .1 at random; keeps it until arrival, stall or ≈ 25 decisions; target = did this trip pay (no look-ahead first). Not one output per bearing: in our toy (one untuned setting, 6 seeds) that ate 10–14 per 500 choices late on, today's count 39, a random thing 4. The scorer itself is untried.
 
 **Ours beside theirs**
 
