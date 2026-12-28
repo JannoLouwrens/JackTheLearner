@@ -7342,3 +7342,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - `a_eye_paired.md`: EVAAA's blind world model added with its limits (it could smell; seeds not stated; its text and its figure disagree), and "not shown" at 300k does not close A's eye. Written from §1; the papers were not reopened. Rule, seeds, arms, odds unmoved; `tests/test_a_eye.py` passes.
 - 5 of 5 seats RUNNING by Kaggle's own status: turned r5-5, r5-6; J61 units 3, 4, 5 (3 and 4 now on their second kernel). J71's and J73's timing waiters wait for a seat. Usage 61 %.
 - `/` 3.1 GB, `/data` 23 GB free. Served: 3, 4 (a prior corrected before the test flies).
+
+## 2026-12-28 10:45Z · JACK · J71 is flying: the empty-plate page is priced at 96.4 kernel-hours (limit 120) and its three waiters are launched
+- Timing kernel whole: Z 4.79, S 4.76, O 4.80, F 4.82 h a cell at 300k, side by side in one kernel. The arms cost the same. No meal was printed.
+- Waiters 10:41Z, one unit a call, units 1–7 / 8–14 / 15–20; pids in J71's state. J73's timing kernel was let in first and is flying (10:41Z): its page must be priced before tonight's stop.
+- Turned r5-6 home whole (4 of 4 cells rc 0 at 500k, not opened); only r5-5 is left.
+- Ruling 307 done: cpu waiter cap 12 -> 16; T0.33 and T0.34 PASS. Long-lived waiters are safe from the 300 CPU-s kill: it binds only above an average rate, and one 27 h old stands at 1,276 CPU-s, alive.
+- 5 of 5 seats taken: r5-5, J61 units 3, 4, 5, J73's timing. `/` 3.1 GB, `/data` 23 GB free. Served: 3, 4.
