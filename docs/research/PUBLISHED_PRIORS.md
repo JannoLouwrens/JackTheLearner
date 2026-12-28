@@ -28,7 +28,7 @@ Long form: `/data/jack-research/sec1r_1227/{A,B,C}/report.md`; earlier text whol
 
 **Candidates**
 - **B (SAC class + resets).** Proven at ≤ 1M on dozens of tasks; weak when something is hidden. Working brain today.
-- **B + a next-latent loss in its OWN encoder: the cheap middle arm, never raced here.** MR.Q class, 4.1M params, 1 update a step; smallest recipe (Ni): encoder 2×512, latent 50, latent model 2×1024, weight 10, slow-copy target. Strength: hard bodies, useless inputs. Weak: little on easy tasks; no published test with resets on vectors, or on hunger. At our budget: a small gain, more likely under 1.25 × than over (inf).
+- **B + a next-latent loss in its OWN encoder: the cheap middle arm, never raced here.** MR.Q class, 4.1M params, 1 update a step; smallest recipe (Ni): encoder 2×512, latent 50, latent model 2×1024, weight 10, slow-copy target. (Code read 12-28, `dcf9fc7c`: the 10 stands on the squared miss SUMMED over the 50 numbers; critic AND actor also teach the encoder; heads are 512 wide; it is TD3.) Strength: hard bodies, useless inputs. Weak: little on easy tasks; no published test with resets on vectors, or on hunger. At our budget: a small gain, more likely under 1.25 × than over (inf).
 - **A (DreamerV3 `size1m`).** Strength: hidden things, long memory. Weak: dear, slow to eat, seed spread .7–.9 of the mean on sparse tasks at 100–300k (their files). At 300k: about level with B (inf).
 - **B with memory**, stage 3 (ruling 286): the fair rival wherever A's edge would be memory.
 

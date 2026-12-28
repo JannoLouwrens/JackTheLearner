@@ -6,9 +6,10 @@ Page hold (J73) flies from the same runner.
   page four  = own_mark.md    Z today | S the world's true sign | O his own mark | F the false mark; all four carry 16 added numbers (zeros in Z and S), so one size of net
 Every arm: forge round 4's B + K1 in its room, born_free=True, 300,000 decisions, seeds 1721-1740; one seed's arms share one kernel, so 20 kernels for either page.
   page hold  = hold.md        H one choice lasts HOLD["H"] decisions | B today | X HOLD["X"], which must not help (ruling 306); seeds 1741-1760, the look and the senses are today's (experiments/hold.py)
+  page predicts = r6_predicts.md  P own encoder taught to predict | E the same encoder untaught | B today | C round 4's plain variation; seeds 1781-1800 (J74, experiments/predicts.py)
 Four: O is judged (over Z and F). S against Z, and O against S, are printed beside and decide nothing: S has no false twin on that page.
     python -m experiments.lab_turned_learn submit pl-PAGE-UNIT PIN      UNIT = 1..20 | timing (that name, because every seat counter already counts it)
-    python -m experiments.forge.plate_job cell PAGE ARM SEED [DECISIONS] | timing PAGE | read PAGE | odds hold
+    python -m experiments.forge.plate_job cell PAGE ARM SEED [DECISIONS] | timing PAGE | read PAGE | odds hold | odds predicts
 """
 from __future__ import annotations
 
@@ -25,7 +26,9 @@ from experiments import ripe_page as P
 
 PAGES = {"three": dict(prereg="docs/research/prereg/ripe_look.md", arms=("D", "S", "X"), judged=("S", "D", "X")),
          "four": dict(prereg="docs/research/prereg/own_mark.md", arms=("Z", "S", "O", "F"), judged=("O", "Z", "F")),
-         "hold": dict(prereg="docs/research/prereg/hold.md", arms=("H", "B", "X"), judged=("H", "B", "X"), seeds=tuple(range(1741, 1761)), timing_seed=1740)}
+         "hold": dict(prereg="docs/research/prereg/hold.md", arms=("H", "B", "X"), judged=("H", "B", "X"), seeds=tuple(range(1741, 1761)), timing_seed=1740),
+         "predicts": dict(prereg="docs/research/prereg/r6_predicts.md", arms=("P", "E", "B", "C"), judged=("P", "B", "E"), seeds=tuple(range(1781, 1801)), timing_seed=1801, timing_T=20_000)}
+LEARNER = {"C": "R4-C5"}                                       # page predicts: the charter's plain variation; every other arm is BRAIN
 HOLD = {"H": 4, "X": 64}                                       # page hold (J73): decisions one choice lasts; B chooses every decision. X = 64: ruling 306
 X_TIMED = 16                                                   # the timing cell flew X at 16 (pin 55188ef8), with the same updates a decision: its price stands (306)
 SIGN = {"S": "true", "X": "false"}                             # the world's look; every other arm lives in today's
@@ -49,7 +52,7 @@ def plan(page, unit) -> dict:
     if page not in PAGES:
         raise Refused(f"no page {page!r}")
     if unit == "timing":
-        return dict(page=page, T=T_TIMING, cells=[(a, PAGES[page].get("timing_seed", SEED_TIMING)) for a in PAGES[page]["arms"]])
+        return dict(page=page, T=PAGES[page].get("timing_T", T_TIMING), cells=[(a, PAGES[page].get("timing_seed", SEED_TIMING)) for a in PAGES[page]["arms"]])
     if not str(unit).isdigit() or int(unit) not in UNITS:
         raise Refused(f"no unit {unit!r}")
     return dict(page=page, T=T, cells=[(a, seeds(page)[int(unit) - 1]) for a in PAGES[page]["arms"]])
@@ -138,6 +141,9 @@ def cell(page, arm, seed, decisions=T, keep=None) -> dict:
         from experiments import hold as held
         if arm in HOLD:
             make_b, b.PilotLives = held.held_make_b(own_b, HOLD[arm]), held.held_lives(HOLD[arm])
+    if page == "predicts" and arm in "PE":
+        from experiments import predicts as X
+        make_b = X.make(own_b, X.WEIGHT if arm == "P" else 0)
 
     def catch(*a, **k):
         made.append(make_b(*a, **k))
@@ -145,7 +151,7 @@ def cell(page, arm, seed, decisions=T, keep=None) -> dict:
     b2.make_world, b.make_b = dress(own_make, page, arm, decisions, h), catch
     b2.arm_cfg = lambda a: dict(own_cfg(a), param_resets=redraws(own_cfg(a)["param_resets"], decisions))
     try:
-        r = b2.run_pilot_cell(BRAIN, seed, R["food_floor_only"], T=decisions, eye_frame=R["eye_frame"], motor_frame=R["motor_frame"], native_substep=R["native_substep"])
+        r = b2.run_pilot_cell(LEARNER.get(arm, BRAIN) if page == "predicts" else BRAIN, seed, R["food_floor_only"], T=decisions, eye_frame=R["eye_frame"], motor_frame=R["motor_frame"], native_substep=R["native_substep"])
     finally:
         b2.make_world, b.make_b, b2.arm_cfg, b.PilotLives = own_make, own_b, own_cfg, own_lives
     r.pop("trace", None)
@@ -154,6 +160,9 @@ def cell(page, arm, seed, decisions=T, keep=None) -> dict:
     if page == "hold":
         m = made[-1][0] if isinstance(made[-1], tuple) else made[-1]
         r.update(hold=HOLD.get(arm, 1), updates=int(m._n_updates), gap=held.gap(m))
+    if page == "predicts":
+        m = made[-1][0] if isinstance(made[-1], tuple) else made[-1]
+        r.update(weight=getattr(m, "weight", None), updates=int(m._n_updates), latent=dict(X.probe(m), pulls=X.pulls(m)) if arm in "PE" else None)
     if keep:
         m = made[-1][0] if isinstance(made[-1], tuple) else made[-1]
         m.save(str(Path(keep, f"brain_{page}_{arm}_{seed}.zip")))
@@ -247,6 +256,9 @@ def fault(r, page, arm, seed, decisions, hold=None):
     if page == "hold" and (r.get("hold") != hold or sum(x["decisions"] for x in r["lives"]) != r["decisions"] or "gap" not in r
                            or r.get("param_resets_done") != sum(m < decisions for m in range(50_000, decisions, 50_000))):
         return f"hold {r.get('hold')}, {r.get('param_resets_done')} redraws, or a clock that is not decisions lived"
+    if page == "predicts" and (r.get("pilot_arm") != LEARNER.get(arm, BRAIN) or r.get("weight") != {"P": 10.0, "E": 0.0}.get(arm)
+                               or r.get("param_resets_done") != sum(m < decisions for m in range(50_000, decisions, 50_000)) or (arm in "PE") != bool(r.get("latent"))):
+        return f"learner {r.get('pilot_arm')}, weight {r.get('weight')}, {r.get('param_resets_done')} redraws"
     return None
 
 
@@ -279,6 +291,8 @@ def judge(page, runs) -> dict:
     v = P.judge(n[g], n[today], n[twin])
     if page == "hold":
         v = hold_says(v, P.over(n[today], n[twin]))
+    if page == "predicts":
+        v = predicts_says(v, n["P"], n["C"], P.over(n["E"], n["B"]))
     share = lambda a: (lambda k, m: round(k / m, 3) if m else None)(*(sum(runs[a, s][q][1] for s in seeds(page)) for q in ("nearest_feeds", "looks_with_food")))
     out = dict(judged=g, today=today, twin=twin, **v, mean={a: n[a].mean(0).round(3).tolist() for a in arms}, by_seed={a: n[a].round(3).tolist() for a in arms},
                nearest_that_looks_like_food_feeds={a: share(a) for a in arms})
@@ -288,6 +302,37 @@ def judge(page, runs) -> dict:
     if page == "hold":
         out["gap"] = critics({a: [runs[a, s]["gap"] for s in seeds(page)] for a in arms})
         out["updates"] = {a: int(np.median([runs[a, s]["updates"] for s in seeds(page)])) for a in arms}
+    if page == "predicts":
+        out["latent"] = {a: {k: round(float(np.median([runs[a, s]["latent"][k] for s in seeds(page)])), 3) for k in ("directions", "miss_ratio")} for a in "PE"}
+    return out
+
+
+def predicts_says(v, taught, plain, layers) -> dict:
+    """ripe_page.judge's verdict in this page's words. The charter's clause: a yes on a number stands only if P's sum is also better there than plain variation's (C)."""
+    A, C = np.asarray(taught, float).sum(0), np.asarray(plain, float).sum(0)
+    keep = [w for w, ok in (("EATS MORE", A[0] > C[0]), ("LIVES LONGER", A[1] < C[1])) if w in v["says"] and ok]
+    says = {"THE SIGN COSTS HIM": "PREDICTING COSTS HIM", "HELPS, BUT NOT SHOWN TO BE THE TRUTH OF THE SIGN": "ABOVE TODAY, BUT NOT SHOWN TO BE THE LOSS"}.get(v["says"], v["says"])
+    if v["says"].startswith(("EATS", "LIVES")):
+        says = " AND ".join(keep) or "ABOVE BOTH, BUT NOT ABOVE PLAIN VARIATION"
+    return dict(v, says=says, over_plain_variation=dict(meals=round(float(A[0] / C[0]), 3), starved=round(float(A[1] / C[1]), 3) if C[1] else None), encoder_alone_over_today=layers)
+
+
+def predicts_odds(sims=2000, sizes=(20, 14, 10)) -> list:
+    """Odds of page predicts: the seat's twenty runs on file; P's and E's factors on (meals, starvations); B and C like the seat; not paired."""
+    pool, g, out = P.pool(), np.random.default_rng(0), []
+    for n in sizes:
+        flips = g.choice([-1., 1.], (4000, n))
+        quick = lambda d: float((flips @ np.asarray(d) >= np.sum(d) - 1e-9).mean())
+        draw = lambda k: pool[g.integers(0, len(pool), n)] * k
+        for p, e in (((1, 1), (1, 1)), ((1.1, .9), (1, 1)), ((1.25, .8), (1, 1)), ((1.25, .8), (.9, 1.1)), ((1.4, .67), (1, 1)), ((1.5, .5), (1, 1)), ((1.4, .67), (1.4, .67)), ((.7, 1.4), (1, 1))):
+            hit = {}
+            for _ in range(sims):
+                A, E, B, C = draw(p), draw(e), draw((1, 1)), draw((1, 1))
+                says = predicts_says(P.judge(A, B, E, n, quick), A, C, {})["says"]
+                k = "yes" if says.startswith(("EATS", "LIVES")) else says
+                hit[k] = hit.get(k, 0) + 1
+            out.append(dict(seeds=n, P=p, E=e, **{k: round(c / sims, 3) for k, c in sorted(hit.items())}))
+            print(json.dumps(out[-1]), flush=True)
     return out
 
 
@@ -351,8 +396,12 @@ def timing(page) -> dict:
     bad = {a: fault(c.get(f"{a}|{s}"), page, a, s, p["T"], as_flown(a)) for a, s in p["cells"]}
     if any(bad.values()):
         raise Refused(f"not whole: {bad}")
-    h = {a: c[f"{a}|{s}"]["wall_s"] / 3600 * T / T_TIMING for a, s in p["cells"]}
+    h = {a: c[f"{a}|{s}"]["wall_s"] / 3600 * T / p["T"] for a, s in p["cells"]}
     more = {}
+    if page == "predicts":                                     # 20,000 decisions hold 5,000 of warm-up, which cost next to nothing: scale by the decisions he learned on, a little dear
+        from experiments.pilot_b import WARMUP
+        h = {a: x * p["T"] / (p["T"] - WARMUP) for a, x in h.items()}
+        more = dict(latent={a: c[f"{a}|{s}"]["latent"] for a, s in p["cells"] if a in "PE"})
     if page == "hold":
         from experiments.hold import known
         toy = {k: v for k, v in c.items() if k.startswith("toy|")}
@@ -371,6 +420,8 @@ if __name__ == "__main__":
             print(json.dumps(timing(a[1])))
         elif a == ["odds", "hold"]:
             hold_odds()
+        elif a == ["odds", "predicts"]:
+            predicts_odds()
         elif a[:1] == ["read"]:
             print(json.dumps(read(a[1]), indent=1))
         else:
