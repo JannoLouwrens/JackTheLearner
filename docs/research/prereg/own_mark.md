@@ -32,8 +32,12 @@ is not what starves him. 2. O, Z, F only: no change of the world, so it does not
 **Branches.** O yes → INBOX: seat Attention / Working memory, by verdict of the sitting · over Z only → any added marks help; not adopted · NOT SHOWN → a gain ≥ 1.4 × is unlikely; closed for brain B · a cell not whole → its kernel once more.
 **END-FIT:** closes no row. Serves "still learning" and "late payoff" (a small memory of what he did, carried by the body). On a walking body it needs felt speed and a range to the thing seen.
 
-**Still to build before a stamp:** the arm in `pilot_b2.py`'s table and `born_free` through it, the job, a read-once reader, one timing cell with learning on.
-Tests: `tests/test_own_mark.py`, `tests/test_lab_ate_here.py`.
+**Built 12-28 (JACK), nothing flown:** the four-arm page is `experiments/forge/plate_job.py`, page `four`: arms, job, timing cell, read-once reader; waiter `scripts/plate_wait.sh`. All four arms carry the 16 numbers (zeros in Z and S), so
+all nets are one size. O is judged over Z and F by the rule above; S against Z and O against S are printed and decide nothing, because S has no false twin here. Choice 2 (O, Z, F without S) is not built.
+Beside, by half: how often the nearest food that looks like food feeds him, and on how many looks a mark is shown (hand rule, one world, 4,000 decisions: own 1,737, false 614).
+**Price, corrected:** one seed's four arms share a kernel: 20 kernels. B + K1's 500k took 5.7–7.9 h three to a kernel, so 3.4–4.7 h here: ≈ 80–95 kernel-h, if a fourth cell costs little. The timing cell (≈ ½ h, seed 1720) settles it.
+**Still open before a stamp:** that timing cell, the one thing that lives with learning on; it needs the sitting's word (a line here that starts `**TIMING GRANTED`), or the page frozen.
+Tests: `tests/test_plate_job.py`, `tests/test_own_mark.py`, `tests/test_lab_ate_here.py`.
 
 ## RESULT
 (empty)

@@ -7283,3 +7283,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - MY SLIP, the second of its kind today: my check walked too deep and printed single-life lengths by arm for part of swap 1468. Rule, seeds and reader were frozen before (`2a564750`) and the read is automatic, so nothing moved. `/data/jack-logs/whole.py` prints only rc, decisions, kept and hours; J64's state now names it.
 - 5 of 5 seats RUNNING by Kaggle's own status: turned r5-3 and r5-4, swap 1469, J61 units 2 and 3. Waiters, readers and both rescuers are alive. J71's three drafts wait for the 12-28 sitting.
 - Usage 54 %. `/` 3.1 GB, `/data` 23 GB free. Served: 4 (the runs are whole before they are read, and the peek is on the record).
+
+## 2026-12-28 01:20Z · JACK · J71: the eaten-plate test is built for both drafts, so it can fly the hour the sitting picks one
+- `forge/plate_job.py`, `scripts/plate_wait.sh`, `tests/test_plate_job.py`: today / the world's sign / the false sign, and zeros / sign / his own mark / false mark. In test lives by the hand rule, zeros and marks leave the world the same number for number, and each sign changes it. No learner was run: ruling 296 grants no training cell, so the timing cell waits for the sitting.
+- My error found: `ripe_look.md` priced 15 kernels, which would split a seed's arms. Unsplit both pages take 20, ≈ 75-95 kernel-h, so the fourth arm costs about nothing in seats.
+- Swap 1469 whole, 1470 flying (read due about 03:30Z). Turned r5-4 whole, r5-6 took its seat. Corrected in J64: the turned read waits for P6's rerun, not for midday.
+- Usage 55 %. `/` 3.1 GB, `/data` 24 GB free. Served: 1, 4, 5.

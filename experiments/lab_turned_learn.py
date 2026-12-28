@@ -170,6 +170,12 @@ if __name__ == "__main__":
     elif a[0] == "submit" and a[1].startswith("rb-"):                 # the lab's tied nets (lab_ringborn), counted by the same name
         from experiments import lab_ringborn
         sys.exit(lab_ringborn.submit(int(a[1][3:]), a[2]))
+    elif a[0] == "submit" and a[1].startswith("pl-"):                 # J71's eaten plate (forge/plate_job), counted by the same name
+        from experiments.forge import plate_job
+        try:
+            sys.exit(plate_job.submit(*a[1][3:].split("-"), a[2]))
+        except plate_job.Refused as e:
+            sys.exit(f"REFUSED: {e}")
     elif a[0] == "submit":
         sys.exit(submit(int(a[1]), a[2]))
     elif a[0] == "read":

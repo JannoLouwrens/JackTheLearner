@@ -64,8 +64,10 @@ The sign costs no time: the box plays 110 decisions a CPU-second with it, 97 wit
 **Branches.** a yes → INBOX: the sitting rules whether the sign becomes the room's standard, and which results are checked again in it. · over D only → not adopted; ask whether marks of any kind help. · NOT SHOWN → a gain ≥ 1.4 × is unlikely; J71 goes on. · the sign costs him → closed. · a cell not whole → its kernel once more, once.
 **END-FIT:** open. A real eaten plate looks eaten; the sign is in the world, not a part of him.
 
-**Still to build before a stamp:** the three arms in the pilot's arm table (`born_free` and `ripe_look` are not passed through it today), the job, a read-once reader, one timing cell with learning on.
-Tests: `tests/test_ripe_look.py` (the sign goes on at the meal and off when the food feeds again; the twin; its leak; only food and obstacle readings differ; the rule).
+**Built 12-28 (JACK), nothing flown:** `experiments/forge/plate_job.py`, page `three`: arms, job, timing cell, read-once reader; waiter `scripts/plate_wait.sh`.
+**The price above is wrong for this page:** 15 kernels of four cells would split a seed's arms, which the same line forbids. Unsplit it is 20 kernels at 3.4–4.7 h, ≈ 75–90 kernel-h, so the four-arm page of `own_mark.md` costs about the same seats.
+**Still open before a stamp:** the timing cell; it needs the sitting's word (a line here that starts `**TIMING GRANTED`), or the page frozen.
+Tests: `tests/test_plate_job.py`, `tests/test_ripe_look.py` (the sign goes on at the meal and off when the food feeds again; the twin; its leak; only food and obstacle readings differ; the rule).
 
 ## RESULT
 (empty)

@@ -1,0 +1,288 @@
+"""J71, the eaten plate: arms, Kaggle job, timing cell and read-once door for BOTH drafts (prereg/ripe_look.md, prereg/own_mark.md). Nothing is decided here:
+a page flies only when it reads FROZEN at the pin, its timing cell only when the page carries a line that starts "**TIMING GRANTED" (ruling 296 granted neither).
+
+  page three = ripe_look.md   D today | S the world's true sign | X the false sign
+  page four  = own_mark.md    Z today | S the world's true sign | O his own mark | F the false mark; all four carry 16 added numbers (zeros in Z and S), so one size of net
+Every arm: forge round 4's B + K1 in its room, born_free=True, 300,000 decisions, seeds 1721-1740; one seed's arms share one kernel, so 20 kernels for either page.
+Four: O is judged (over Z and F). S against Z, and O against S, are printed beside and decide nothing: S has no false twin on that page.
+    python -m experiments.lab_turned_learn submit pl-PAGE-UNIT PIN      UNIT = 1..20 | timing (that name, because every seat counter already counts it)
+    python -m experiments.forge.plate_job cell PAGE ARM SEED [DECISIONS] | timing PAGE | read PAGE
+"""
+from __future__ import annotations
+
+import json
+import os
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+import numpy as np
+
+from experiments import ripe_page as P
+
+PAGES = {"three": dict(prereg="docs/research/prereg/ripe_look.md", arms=("D", "S", "X"), judged=("S", "D", "X")),
+         "four": dict(prereg="docs/research/prereg/own_mark.md", arms=("Z", "S", "O", "F"), judged=("O", "Z", "F"))}
+SIGN = {"S": "true", "X": "false"}                             # the world's look; every other arm lives in today's
+MARK = {"Z": "zero", "S": "zero", "O": "own", "F": "false"}    # page four only
+BRAIN, T, SEEDS = "R4-BK1", P.T, P.SEEDS
+UNITS = tuple(range(1, len(SEEDS) + 1))
+T_TIMING, SEED_TIMING = 30_000, 1720                           # a seed no page judges
+OUT = Path("/data/jack-logs/j71")
+CHUNK = 32                                                     # he learns every 32 decisions: a life ends on the next multiple
+
+
+class Refused(RuntimeError):
+    pass
+
+
+def plan(page, unit) -> dict:
+    if page not in PAGES:
+        raise Refused(f"no page {page!r}")
+    if unit == "timing":
+        return dict(page=page, T=T_TIMING, cells=[(a, SEED_TIMING) for a in PAGES[page]["arms"]])
+    if not str(unit).isdigit() or int(unit) not in UNITS:
+        raise Refused(f"no unit {unit!r}")
+    return dict(page=page, T=T, cells=[(a, SEEDS[int(unit) - 1]) for a in PAGES[page]["arms"]])
+
+
+def due(decisions) -> int:
+    return -(-int(decisions) // CHUNK) * CHUNK
+
+
+def _outer():
+    from experiments.pilot_b import _Wrapper
+
+    class Plates(_Wrapper):
+        """Counts, by half of the run, whether the nearest floor food that LOOKS like food to him feeds him, and on how many looks a mark is shown. Reads only; draws nothing, changes nothing."""
+
+        def __init__(self, env, half):
+            super().__init__(env)
+            self.half, self.n, self.looks, self.ready, self.shown = half, 0, [0, 0], [0, 0], [0, 0]
+
+        FORWARD_SET = ("_pending_obs", "_truncated", "_died")
+
+        def __getattr__(self, name):
+            if name == "env" or name.startswith("__"):
+                raise AttributeError(name)
+            return getattr(self.env, name)
+
+        def __setattr__(self, name, value):
+            if name in Plates.FORWARD_SET:
+                setattr(self.env, name, value)
+            else:
+                super().__setattr__(name, value)
+
+        def reset(self, **kw):
+            return self.env.reset(**kw)
+
+        def step(self, action):
+            out = self.env.step(action)
+            je = self.env.unwrapped
+            w, d = je.w, je.w.drives
+            gid = {int(d._food[f][0]): f for f in je.floor_foods}
+            look = w.__dict__.get("_ripe_look")
+            eaten = look.marked() if look is not None and look.mode == "true" else {}     # "false" draws when asked, so it is never asked here
+            if look is not None and look.mode == "false":
+                eaten = {f: d.t < look.until[f] for f in look.foods}
+            hit = [(x, gid[int(g)]) for x, g in zip(w._row_dist, w._row_gid) if int(g) in gid and 0 <= x <= 8.0 and not eaten.get(gid[int(g)])]
+            h = int(self.n >= self.half)
+            self.shown[h] += bool(len(out[0]) > 122 and out[0][122:].any())
+            if hit:
+                self.looks[h] += 1
+                self.ready[h] += bool(d.t >= d._respawn_at[min(hit)[1]])
+            self.n += 1
+            return out
+    return Plates
+
+
+def dress(own_make, page, arm, decisions, holder):
+    """pilot_b2.make_world -> the arm's world. born_free everywhere; the sign is the world's, the mark is worn outside it."""
+    if arm not in PAGES[page]["arms"]:
+        raise Refused(f"no arm {arm!r} on page {page}")
+
+    def make(seed, *a, room=None, **k):
+        more = dict(room or {}, born_free=True, **({"ripe_look": SIGN[arm]} if arm in SIGN else {}))
+        env = own_make(seed, *a, room=more, **k)
+        je = env.unwrapped
+        if not je.born_free or je.ripe_look != SIGN.get(arm):
+            raise Refused("the world did not take the arm")
+        if page == "four":
+            from experiments.own_mark import OwnMark
+            env = OwnMark(env, MARK[arm], seed)
+        env = holder["w"] = _outer()(env, decisions // 2)
+        return env
+    return make
+
+
+def cell(page, arm, seed, decisions=T, keep=None) -> dict:
+    from experiments import pilot_b as b, pilot_b2 as b2
+    R, h, made, own_make, own_b = b2.PILOT_RULE, {}, [], b2.make_world, b.make_b
+
+    def catch(*a, **k):
+        made.append(own_b(*a, **k))
+        return made[-1]
+    b2.make_world, b.make_b = dress(own_make, page, arm, decisions, h), catch
+    try:
+        r = b2.run_pilot_cell(BRAIN, seed, R["food_floor_only"], T=decisions, eye_frame=R["eye_frame"], motor_frame=R["motor_frame"], native_substep=R["native_substep"])
+    finally:
+        b2.make_world, b.make_b = own_make, own_b
+    r.pop("trace", None)
+    w = h["w"]
+    r.update(page=page, plate=arm, born_free=True, senses=int(w.observation_space.shape[0]), looks_with_food=w.looks, nearest_feeds=w.ready, looks_with_a_mark=w.shown)
+    if keep:
+        m = made[-1][0] if isinstance(made[-1], tuple) else made[-1]
+        m.save(str(Path(keep, f"brain_{page}_{arm}_{seed}.zip")))
+        r["kept"] = True
+    return r
+
+
+def in_kernel(page, unit, outdir):
+    from concurrent.futures import ThreadPoolExecutor, as_completed
+    p, out, t0 = plan(page, unit), {}, time.time()
+    f = Path(outdir, "plate.json")
+
+    def go(c):
+        q = subprocess.run([sys.executable, "-m", "experiments.forge.plate_job", "cell", page, c[0], str(c[1]), str(p["T"])],
+                           stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+        try:
+            return dict(json.loads(q.stdout.strip().splitlines()[-1]), rc=q.returncode)
+        except (ValueError, IndexError):
+            return {"error": q.stdout[-800:], "rc": q.returncode or 1}
+    with ThreadPoolExecutor(4) as ex:
+        jobs = {ex.submit(go, c): c for c in p["cells"]}
+        for j in as_completed(jobs):
+            k = "%s|%d" % jobs[j]
+            out[k] = j.result()
+            print(f"TIMING {k} wall {time.time() - t0:.0f} s", "ERROR " + out[k]["error"][-300:] if out[k].get("error") else "", flush=True)
+            f.write_text(json.dumps({"cells": out}))
+
+
+def allowed(text: str, unit) -> bool:
+    from experiments.stage2_venue import frozen
+    return frozen(text) or (unit == "timing" and any(x.startswith("**TIMING GRANTED") for x in text.splitlines()))
+
+
+def body(page, unit, pin) -> str:
+    from experiments.j24_launch import REPO, _JOB
+    from experiments.pilot_b import KERNEL_PINS
+    if len(pin) != 40 or any(c not in "0123456789abcdef" for c in pin):
+        raise Refused("the pin must be a full 40-hex commit sha")
+    plan(page, unit)
+    prereg = PAGES[page]["prereg"]
+    text = subprocess.run(["git", "-C", str(REPO), "show", f"{pin}:{prereg}"], capture_output=True, text=True).stdout
+    if not allowed(text, unit):
+        raise Refused(f"{prereg} at {pin[:10]} is not FROZEN" + (" and grants no timing cell" if unit == "timing" else ""))
+    head = _JOB.split("assert hashlib.sha256(open(__PREREG__")[0]
+    return head.replace("__PINS__", repr(list(KERNEL_PINS))).replace("__PIN__", repr(pin)) + (
+        "from experiments.forge.plate_job import in_kernel\n"
+        f"in_kernel({page!r}, {str(unit)!r}, os.environ['JACK_OUT'])\n"
+        "print('DONE', flush=True)\n")
+
+
+def home(page, unit) -> Path:
+    return OUT / page / f"plate_{unit}.json"
+
+
+def submit(page, unit, pin) -> int:
+    from experiments.gpu import build_job, result_json, submit as send
+    b = body(page, unit, pin)
+    if home(page, unit).exists():
+        raise Refused("already home")
+    sub = send(build_job(b), prefer="kaggle-cpu", est_hours=1.0 if unit == "timing" else 6.0, timeout_s=11 * 3600, fetch=["plate.json"], fetch_only=True)
+    if "plate.json" not in sub.artifacts:
+        print("KERNEL FAILED:", sub.message, flush=True)
+        return 1
+    home(page, unit).parent.mkdir(parents=True, exist_ok=True)
+    home(page, unit).write_text(json.dumps(dict(result_json(sub, "plate.json"), pin=pin, job_id=sub.job_id)))
+    print("HOME", sub.job_id, flush=True)
+    return 0
+
+
+def fault(r, page, arm, seed, decisions):
+    """Why this record is not one whole cell of its arm, or None."""
+    if not r or r.get("error") or r.get("cut") or r.get("rc") != 0:
+        return "broken"
+    if (r.get("page"), r.get("plate"), r.get("seed"), r.get("born_free")) != (page, arm, seed, True):
+        return "another cell"
+    if r.get("decisions") != due(decisions) or not r.get("lives"):
+        return f"{r.get('decisions')} decisions of {due(decisions)}"
+    if r.get("senses") != (138 if page == "four" else 122):
+        return f"{r.get('senses')} senses"
+    return None
+
+
+def load(page) -> dict:
+    out, bad = {}, []
+    for u in UNITS:
+        if not home(page, u).exists():
+            raise Refused(f"unit {u} is not home")
+        got, p = json.loads(home(page, u).read_text())["cells"], plan(page, u)
+        for a, s in p["cells"]:
+            r = got.get(f"{a}|{s}")
+            why = fault(r, page, a, s, p["T"])
+            if why:
+                bad.append(f"{a}|{s}: {why}")
+            out[a, s] = r
+    if bad:
+        raise Refused(f"not whole: {bad}")
+    return out
+
+
+def number(lives) -> tuple:
+    from experiments.stay_alive import meals, starved
+    return meals(lives, P.LATE, T), starved(lives, P.LATE, T)
+
+
+def judge(page, runs) -> dict:
+    arms = PAGES[page]["arms"]
+    n = {a: np.array([number(runs[a, s]["lives"]) for s in SEEDS]) for a in arms}
+    g, today, twin = PAGES[page]["judged"]
+    v = P.judge(n[g], n[today], n[twin])
+    share = lambda a: (lambda k, m: round(k / m, 3) if m else None)(*(sum(runs[a, s][q][1] for s in SEEDS) for q in ("nearest_feeds", "looks_with_food")))
+    out = dict(judged=g, today=today, twin=twin, **v, mean={a: n[a].mean(0).round(3).tolist() for a in arms}, by_seed={a: n[a].round(3).tolist() for a in arms},
+               nearest_that_looks_like_food_feeds={a: share(a) for a in arms})
+    if page == "four":
+        out["looks_with_a_mark"] = {a: sum(runs[a, s]["looks_with_a_mark"][1] for s in SEEDS) for a in arms}
+        out["beside"] = dict(sign_over_today=P.over(n["S"], n["Z"]), own_mark_over_sign=P.over(n["O"], n["S"]))
+    return out
+
+
+def read(page) -> dict:
+    from experiments.stage2_venue import ROOT, frozen
+    if page not in PAGES:
+        raise Refused(f"no page {page!r}")
+    if not frozen((ROOT / PAGES[page]["prereg"]).read_text()):
+        raise Refused("not FROZEN")
+    once = OUT / page / "read.json"
+    if once.exists():
+        raise Refused(f"already read once: {once}")
+    r = judge(page, load(page))
+    with os.fdopen(os.open(once, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o644), "w") as f:
+        f.write(json.dumps(r, indent=1) + "\n")
+    return r
+
+
+def timing(page) -> dict:
+    """What the page is priced by. Only whole or not, and hours: no meal, no life."""
+    c, p = json.loads(home(page, "timing").read_text())["cells"], plan(page, "timing")
+    bad = {a: fault(c.get(f"{a}|{s}"), page, a, s, p["T"]) for a, s in p["cells"]}
+    if any(bad.values()):
+        raise Refused(f"not whole: {bad}")
+    h = {a: c[f"{a}|{s}"]["wall_s"] / 3600 * T / T_TIMING for a, s in p["cells"]}
+    return dict(hours_a_cell={a: round(x, 2) for a, x in h.items()}, hours_a_kernel=round(max(h.values()), 2), kernel_hours_the_page=round(max(h.values()) * len(UNITS), 1))
+
+
+if __name__ == "__main__":
+    a = sys.argv[1:]
+    try:
+        if a[:1] == ["cell"]:
+            print(json.dumps(cell(a[1], a[2], int(a[3]), int(a[4]) if len(a) > 4 else T, os.environ.get("JACK_OUT"))), flush=True)
+        elif a[:1] == ["timing"]:
+            print(json.dumps(timing(a[1])))
+        elif a[:1] == ["read"]:
+            print(json.dumps(read(a[1]), indent=1))
+        else:
+            sys.exit(__doc__)
+    except Refused as e:
+        sys.exit(f"REFUSED: {e}")

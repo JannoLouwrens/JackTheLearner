@@ -1,0 +1,212 @@
+"""experiments/forge/plate_job.py: each arm is the arm it says, no learner is trained here, nothing flies on a draft, the read refuses what is not whole and reads once.
+
+    PYTHONPATH=. nice -n 19 /data/venvs/jack-std/bin/python tests/test_plate_job.py
+"""
+import json
+import os
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+import numpy as np
+
+REPO = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO))
+from experiments import pilot_b as B, pilot_b2 as B2, stage2_venue as Q     # noqa: E402
+from experiments.forge import plate_job as J                                # noqa: E402
+
+PIN = subprocess.run(["git", "rev-parse", "HEAD"], cwd=REPO, capture_output=True, text=True).stdout.strip()
+TMP = os.environ.get("TMPDIR", "/data/tmp")
+
+
+def refused(f, words):
+    try:
+        f()
+    except J.Refused as e:
+        assert words in str(e), e
+    else:
+        raise AssertionError(f"not refused: {words}")
+
+
+def lived(page, arm, seed=1720, n=700):
+    """cell() with the learner taken out: the hand rule lives in exactly the world run_b would be given."""
+    from experiments.j24_bins_forager import BinsForager
+    seen, was = [], (B.run_b, B.make_b, B2.make_world)
+
+    class Net:
+        def save(self, p):
+            Path(p).write_text("net")
+
+    def no_learner(s, T, world=None, partial_path=None, **kw):
+        assert kw["ent_coef"] == "auto" and kw["param_resets"][0] == 50_000
+        B.make_b()
+        w, f = B.PilotLives(world(s), cap=300), BinsForager(5)         # a short cap: the censored respawn is walked through too
+        o, _ = w.reset(seed=s)
+        for _ in range(T):
+            seen.append(np.array(o))
+            o, _, term, trunc, info = w.step(f.act(np.asarray(o, float)))
+            if term or trunc:
+                o, _ = w.reset()
+                f.new_life()
+        w.lives.append(w._life_row({"ate_total": dict(w.env.w.drives.ate_total)}, "unfinished"))
+        return dict(seed=s, decisions=T, lives=w.lives)
+    B.run_b, fake = no_learner, (lambda *a, **k: Net())
+    B.make_b = fake
+    try:
+        with tempfile.TemporaryDirectory(dir=TMP) as d:
+            r = J.cell(page, arm, seed, n, keep=d)
+            assert os.listdir(d) == [f"brain_{page}_{arm}_{seed}.zip"]
+        assert B.make_b is fake and B2.make_world is was[2], "the patches must be taken off again"
+    finally:
+        B.run_b, B.make_b = was[:2]
+    return r, np.array(seen)
+
+
+def test_arms():
+    R = {(p, a): lived(p, a) for p in J.PAGES for a in J.PAGES[p]["arms"]}
+    D, S = R["three", "D"][1], R["three", "S"][1]
+    assert D.shape[1] == 122 and R["four", "Z"][1].shape[1] == 138
+    for (p, a), (r, o) in R.items():
+        assert r["page"] == p and r["plate"] == a and r["born_free"] and r["senses"] == o.shape[1]
+        assert len(r["lives"]) >= 3 and sum(r["looks_with_food"]) > 50 and r["looks_with_food"][1] > 0
+        assert all(k <= m for k, m in zip(r["nearest_feeds"], r["looks_with_food"]))
+    # Z is today's world with 16 zeros beside it; S of the two pages is one world
+    assert (R["four", "Z"][1][:, :122] == D).all() and not R["four", "Z"][1][:, 122:].any()
+    assert (R["four", "S"][1][:, :122] == S).all() and not R["four", "S"][1][:, 122:].any()
+    # the marks change nothing but themselves, and the two marks differ
+    O, F = R["four", "O"][1], R["four", "F"][1]
+    assert (O[:, :122] == D).all() and (F[:, :122] == D).all() and O[:, 122:].any()
+    # a random spot seldom has a food on it (own_mark.md's weak spot): F needs a longer life to show one, and shows fewer than O
+    (rf, f4), (ro, o4) = lived("four", "F", n=4000), lived("four", "O", n=4000)
+    assert (f4[:, :122] == o4[:, :122]).all() and 0 < sum(rf["looks_with_a_mark"]) < sum(ro["looks_with_a_mark"]), (rf["looks_with_a_mark"], ro["looks_with_a_mark"])
+    print("   looks with a mark, of 4000: own", ro["looks_with_a_mark"], "false", rf["looks_with_a_mark"])
+    assert not any(sum(R["four", a][0]["looks_with_a_mark"]) for a in "ZS")
+    # the signs do change what he sees, each its own way
+    X = R["three", "X"][1]
+    assert not (S == D).all() and not (X == D).all() and not (X == S).all()
+    # with the true sign, what looks like food feeds him (one decision's grace at a meal); without it, often not
+    s, d = R["three", "S"][0], R["three", "D"][0]
+    f = lambda r: sum(r["nearest_feeds"]) / sum(r["looks_with_food"])
+    assert f(s) > .98 > f(d), (f(s), f(d))
+
+
+def test_births_are_free():
+    w = J.dress(B2.make_world, "three", "D", 100, {})(3, food_floor_only=True, eye_frame="body", motor_frame="body", native_substep=True, paint="kind", eye="bins16")
+    assert w.unwrapped.born_free and w.unwrapped.ripe_look is None
+    refused(lambda: J.dress(B2.make_world, "three", "O", 100, {}), "no arm")
+
+
+def test_plans():
+    for p in J.PAGES:
+        flat = [c for u in J.UNITS for c in J.plan(p, u)["cells"]]
+        assert len(flat) == len(set(flat)) == 20 * len(J.PAGES[p]["arms"]) and {s for _, s in flat} == set(range(1721, 1741))
+        assert all(len({s for _, s in J.plan(p, u)["cells"]}) == 1 for u in J.UNITS)
+        t = J.plan(p, "timing")
+        assert t["T"] == 30_000 and not {s for _, s in t["cells"]} & set(J.SEEDS)
+    refused(lambda: J.plan("four", 21), "no unit")
+    refused(lambda: J.plan("five", 1), "no page")
+
+
+def test_a_draft_does_not_fly():
+    draft, grant, frozen = "**STATUS: DRAFT**", "**STATUS: DRAFT**\n**TIMING GRANTED by ruling 0**", "**STATUS: FROZEN x**"
+    assert [J.allowed(t, u) for t in (draft, grant, frozen) for u in ("timing", 1)] == [False, False, True, False, True, True]
+    real = J.allowed
+    try:
+        J.allowed = lambda t, u: False
+        refused(lambda: J.body("four", 1, PIN), "not FROZEN")
+        refused(lambda: J.body("four", "timing", PIN), "grants no timing cell")
+        J.allowed = lambda t, u: True
+        refused(lambda: J.body("four", 1, PIN[:10]), "40-hex")
+        for p in J.PAGES:
+            for u in (*J.UNITS, "timing"):
+                b = J.body(p, u, PIN)
+                compile(b, str(u), "exec")
+                assert f"in_kernel('{p}', '{u}', " in b and "__P" not in b and J.PAGES[p]["prereg"] not in b
+    finally:
+        J.allowed = real
+
+
+def rec(page, a, s, T=J.T, meals=10, die=0):
+    lives = [dict(decisions=5000, floor_meals=meals, apples=0, cause="energy" if i % 10 < die else "capped") for i in range(T // 5000)]
+    return dict(page=page, plate=a, seed=s, born_free=True, rc=0, decisions=J.due(T), senses=138 if page == "four" else 122, lives=lives, wall_s=1000.0,
+                looks_with_food=[10, 10], nearest_feeds=[2, 5], looks_with_a_mark=[0, 1])
+
+
+def plant(d, page, better, **spoil):
+    J.OUT = Path(d)
+    for u in J.UNITS:
+        f = J.home(page, u)
+        f.parent.mkdir(exist_ok=True)
+        f.write_text(json.dumps({"cells": {f"{a}|{s}": dict(rec(page, a, s, meals=better.get(a, (10, 5))[0] + s % 3, die=better.get(a, (10, 5))[1]),
+                                                           **(spoil if (a, s) == (J.PAGES[page]["arms"][0], 1725) else {})) for a, s in J.plan(page, u)["cells"]}}))
+
+
+def test_read():
+    keep = J.OUT, Q.frozen
+    try:
+        with tempfile.TemporaryDirectory(dir=TMP) as d:
+            Q.frozen = lambda t: False
+            J.OUT = Path(d)
+            refused(lambda: J.read("four"), "not FROZEN")
+            Q.frozen = lambda t: True
+            refused(lambda: J.read("four"), "unit 1 is not home")
+            says = lambda p, b: (plant(d, p, b), J.judge(p, J.load(p)))[1]
+            assert says("four", {"O": (20, 2)})["says"] == "EATS MORE AND LIVES LONGER"
+            assert says("four", {"O": (20, 2), "F": (20, 2)})["says"].startswith("HELPS, BUT NOT")
+            r = says("four", {"S": (20, 2)})
+            assert r["says"] == "NOT SHOWN" and r["beside"]["sign_over_today"]["eats"] and not r["beside"]["own_mark_over_sign"]["eats"]
+            assert says("four", {"O": (4, 8)})["says"] == "THE SIGN COSTS HIM" and says("four", {})["says"] == "NOT SHOWN"
+            assert says("three", {"S": (10, 2)})["says"] == "LIVES LONGER"
+            for bad, words in ((dict(decisions=299_968), "299968 decisions"), (dict(rc=1), "broken"), (dict(plate="O"), "another cell"),
+                               (dict(born_free=False), "another cell"), (dict(senses=122), "122 senses"), (dict(cut=True), "broken")):
+                plant(d, "four", {}, **bad)
+                refused(lambda: J.read("four"), words)
+            plant(d, "four", {"O": (20, 2)})
+            assert J.read("four")["judged"] == "O"
+            refused(lambda: J.read("four"), "already read once")
+            J.home("four", "timing").write_text(json.dumps({"cells": {f"{a}|{s}": rec("four", a, s, J.T_TIMING) for a, s in J.plan("four", "timing")["cells"]}}))
+            t = J.timing("four")
+            assert t["hours_a_kernel"] == 2.78 and set(t) == {"hours_a_cell", "hours_a_kernel", "kernel_hours_the_page"}
+    finally:
+        J.OUT, Q.frozen = keep
+
+
+def test_the_real_drafts_are_refused():
+    """Until the sitting stamps one: read at HEAD, where nothing is granted yet. A stamped page passes this line by being FROZEN."""
+    for p, v in J.PAGES.items():
+        text = (REPO / v["prereg"]).read_text()
+        assert J.allowed(text, 1) == Q.frozen(text)
+
+
+def test_waiter():
+    with tempfile.TemporaryDirectory(dir=TMP) as d:
+        fake = Path(d, "py")
+        fake.write_text(f'''#!/bin/bash
+echo "$*" >> {d}/calls
+case "$*" in *submit*) u=${{4##*-}}; [ "$u" = 7 ] && [ ! -e {d}/no ] && {{ touch {d}/no; echo busy; exit 1; }}
+  [ "$u" = 9 ] && [ -e {d}/lost ] && {{ echo "successfully pushed"; exit 1; }}; echo '{{}}' > {d}/four/plate_$u.json; echo HOME;;
+ *) echo READ;; esac
+''')
+        fake.chmod(0o755)
+        env = dict(os.environ, PLATE_PY=str(fake), PLATE_OUT=d, JACK_SEAT_LOCK=d + "/lock", JACK_SEATS="99", PLATE_HOLD_S="0", PLATE_POLL_S="0")
+        go = lambda *u: subprocess.run(["bash", "scripts/plate_wait.sh", "four", PIN, *map(str, u)], cwd=REPO, env=env, capture_output=True, text=True, timeout=60)
+        assert "HOME: timing" in go("timing").stdout
+        a = go(*range(1, 9))
+        assert a.returncode == 0 and a.stdout.strip().endswith("HOME: 1 2 3 4 5 6 7 8") and "no kernel was taken" in a.stdout, a
+        Path(d, "lost").touch()
+        b = go(9, 10)
+        assert b.returncode == 1 and "STOP: 9 was pushed" in b.stdout and not Path(d, "four/plate_10.json").exists(), b
+        Path(d, "lost").unlink()
+        c = go(*range(9, 21))
+        assert c.returncode == 0 and "READ ONCE" in c.stdout, c
+        assert go(20).stdout.strip().endswith("read already")
+        calls = Path(d, "calls").read_text().splitlines()
+        assert sum(x.endswith("read four") for x in calls) == 1 and all("lab_turned_learn submit pl-four-" in x for x in calls if "submit" in x), calls
+
+
+if __name__ == "__main__":
+    for k, f in list(globals().items()):
+        if k.startswith("test_"):
+            f()
+            print("ok", k, flush=True)

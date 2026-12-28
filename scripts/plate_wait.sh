@@ -1,0 +1,44 @@
+#!/bin/bash
+# plate_wait.sh PAGE PIN UNIT...   JACK J71: fly the eaten-plate page's kernels (experiments/forge/plate_job.py) one after the other, each on the next free one
+#   of the five Kaggle-CPU seats. PAGE = three | four; UNIT = timing or 1..20. plate_job itself refuses a page that is not FROZEN (timing: not GRANTED) at the pin.
+#   When all twenty units are home it reads ONCE. Several may run side by side on different units.
+#   Launch from a clean worktree at the pushed PIN: JACK_REPO=WT JACK_WATCHER=cpu JACK_DETACHED_EST_S=0 scripts/launch_detached.sh /data/jack-logs/j71/PAGE/wait_N.log scripts/plate_wait.sh PAGE PIN UNIT...
+#   Counts and locks as swap_wait.sh does. Ends in READ ONCE | HOME | STOP. PLATE_DRY=1: say what it would do now and stop.
+set -u
+cd "$(dirname "$0")/.." || exit 2
+PAGE=${1:?page}; PIN=${2:?pin}; shift 2; [ $# -ge 1 ] || { echo "STOP: no unit named"; exit 2; }
+case "$PAGE" in three|four) ;; *) echo "STOP: no page $PAGE"; exit 2;; esac
+PY=(nice -n 19 "${PLATE_PY:-/data/venvs/jack-std/bin/python}"); O=${PLATE_OUT:-/data/jack-logs/j71}/$PAGE; mkdir -p "$O"
+LOCK=${JACK_SEAT_LOCK:-/tmp/jack-seat-queue-v2.lock}; SEATS=${JACK_SEATS:-5}
+[ "$(git rev-parse HEAD)" = "$PIN" ] || { echo "STOP: not at the pin"; exit 1; }
+busy() { echo $(( $(pgrep -fc 'experiments\.cpu_budget wrap detached:.* -m experiments\.(j24_launch|forge\.r1_run) chain' || true)
+         + $(pgrep -fc '^[^ ]*python[^ ]* -m experiments\.(watermaze_launch kernel|lab_lookback submit|stage2_venue_lives submit|lab_turned_learn submit|forge\.keep_swap_job submit|e41m_twin fly|j24_launch timing) ' || true) )); }
+end=$(( $(date +%s) + 12*86400 ))
+for U in "$@"; do
+  [ -s "$O/plate_$U.json" ] && { echo "$U is home already"; continue; }
+  was=
+  while :; do
+    n=$(busy); [ "$n" = "$was" ] || echo "$(date -u +%FT%TZ) $U: $n of $SEATS seats taken"; was=$n
+    [ -n "${PLATE_DRY:-}" ] && { [ "$n" -lt "$SEATS" ] && echo "DRY: would submit" || echo "DRY: would wait"; exit 0; }
+    if [ "$n" -lt "$SEATS" ]; then
+      exec 8>"$LOCK"
+      if flock -n 8 && [ "$(busy)" -lt "$SEATS" ]; then
+        echo "$(date -u +%FT%TZ) $U: a seat is free: submitting"
+        JACK_WATCHER=cpu JACK_NO_FAILOVER=1 "${PY[@]}" -m experiments.lab_turned_learn submit "pl-$PAGE-$U" "$PIN" > "$O/submit_$U.try.log" 2>&1 8>&- & kid=$!
+        sleep "${PLATE_HOLD_S:-15}"; exec 8>&-
+        wait $kid; rc=$?; tail -n 5 "$O/submit_$U.try.log"
+        [ $rc = 0 ] && break
+        grep -q 'successfully pushed' "$O/submit_$U.try.log" && { echo "STOP: $U was pushed and did not come home; ask Kaggle before any relaunch"; exit 1; }
+        grep -q '^REFUSED' "$O/submit_$U.try.log" && { echo "STOP: $U refused"; exit 1; }
+        echo "$(date -u +%FT%TZ) $U: no kernel was taken; trying again"
+      else exec 8>&-; fi
+    fi
+    [ "$(date +%s)" -lt "$end" ] || { echo "STOP: twelve days and no seat"; exit 1; }
+    sleep "${PLATE_POLL_S:-120}"
+  done
+done
+[ "$*" = timing ] && { echo "$(date -u +%FT%TZ) HOME: timing"; "${PY[@]}" -m experiments.forge.plate_job timing "$PAGE"; exit; }
+for u in $(seq 1 20); do [ -s "$O/plate_$u.json" ] || { echo "$(date -u +%FT%TZ) HOME: $*"; exit 0; }; done
+exec 9>"$O/read.lock"; flock 9; [ -s "$O/read.txt" ] && { echo "HOME: $*; read already"; exit 0; }
+"${PY[@]}" -m experiments.forge.plate_job read "$PAGE" > "$O/read.tmp" 2>&1 || { cat "$O/read.tmp"; echo "STOP: the reader refused"; exit 1; }
+mv "$O/read.tmp" "$O/read.txt"; echo "$(date -u +%FT%TZ) READ ONCE"; cat "$O/read.txt"
