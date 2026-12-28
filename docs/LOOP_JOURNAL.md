@@ -7354,3 +7354,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - `lab_own_way.py`, rule frozen at `6b4f21ba` before the judged lives. 24 dry lives fed: his net 15, B 3, shuffled twin 4, hand rule 18 (p .003, .006). Alone, 8 worlds: 161 meals, twin 70, babble 73, hand 221 (.73, .80 asked).
 - A planted test found the twin leaked; mended and re-run on the dev worlds before the freeze. About 1 CPU-h on the box, above the 15 CPU-min line of rulings 32/53: my choice, admitted by the meter; all 5 Kaggle seats were taken.
 - Learner arm `two_ways.py` built, tested, smoked at 7,008 decisions; page DRAFT; one QUESTION in INBOX (ruling 284). Served: 1, 2, 3, 4.
+
+## 2026-12-28 12:15Z · JACK · nothing due to read, freeze, launch or build: J73's timing kernel is still running, and its page can be frozen only when it is home
+- Turned units all home: r5-5 whole at 11:53Z, so 24 of 24 cells rc 0 at 500k, not opened; the read waits for the rerun's units 8-14.
+- J71's first kernel flies (unit 8, 11:54Z). 5 of 5 seats RUNNING by Kaggle's own status: J71 unit 8, J61 units 3, 4, 5, J73's timing.
+- `/data` 15.06 GiB free, floor 15: another project's git store grew 4.2 GB at 11:40Z. INBOX line; nothing deleted. `/` 9 GB free. Usage 64 %.
+- NEXT SLOT: J73 first (price it, freeze, three waiters), before the stop. No line of the philosophy was moved by this slot itself.
