@@ -1,8 +1,9 @@
 #!/bin/bash
 # plate_wait.sh PAGE PIN UNIT...   JACK J71: fly the eaten-plate page's kernels (experiments/forge/plate_job.py) one after the other, each on the next free one
 #   of the five Kaggle-CPU seats. PAGE = three | four | hold (J73); UNIT = timing or 1..20. plate_job itself refuses a page that is not FROZEN (timing: not GRANTED) at the pin.
-#   When all twenty units are home it reads ONCE. Several may run side by side on different units.
-#   Launch from a clean worktree at the pushed PIN: JACK_REPO=WT JACK_WATCHER=cpu JACK_DETACHED_EST_S=0 scripts/launch_detached.sh /data/jack-logs/j71/PAGE/wait_N.log scripts/plate_wait.sh PAGE PIN UNIT...
+#   When all twenty units are home it reads ONCE. Several may run side by side.
+#   Launch from a clean worktree at the pushed PIN: JACK_REPO=WT JACK_WATCHER=cpu JACK_DETACHED_EST_S=0 scripts/launch_detached.sh /data/jack-logs/j71/PAGE/wait_N.log bash -c 'for u in 1 2 3; do scripts/plate_wait.sh PAGE PIN $u; done'
+#   One unit a call: given several units, one lost kernel is a STOP that grounds all the later ones.
 #   Counts and locks as swap_wait.sh does. Ends in READ ONCE | HOME | STOP. PLATE_DRY=1: say what it would do now and stop.
 set -u
 cd "$(dirname "$0")/.." || exit 2

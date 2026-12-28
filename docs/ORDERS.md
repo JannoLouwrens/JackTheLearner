@@ -197,22 +197,20 @@ not a bug. `HR.1` held by D54. The Eye seat stays prose at CHAMPIONS l. 121 (rul
 
 ## SYSTEM — work on the machine (max 3 open)
 
-*Order of work: S52. When it is done the lane ends at once; it invents nothing.*
+*Order of work: S52 is done; no open order. The lane ends at once; it invents nothing.*
 
-### S52 — No waiter may die unseen in the dark days
-**Do.** Before 23Z tonight, read-only: for each live waiter, reader and rescuer named in J61, J64, J71, J72 (`pgrep -af`, its log's last line), check that it is alive, that its own time limit reaches past **Fri 01-01 20:00Z**, and that a `STOP` it can meet leaves the rest flying. Kaggle's own status for the five seats. If a limit is too short, arm a rescuer of the kind J64 has; do not edit a running script in place. Check that `seat_queue.sh` seats the row now first (`r4r` 8) in a dry run.
 Standing: when ledger pruning takes `live_unauditable_pairs` below its floor of 12, lower the floor to the count and name the spec (ruling 290 b). `jack_env.py` edits re-buy `XL.00` (297).
-serves: philosophy 5, 6 (three days of five free seats).
-**done when:** one journal line lists each process, its deadline, and "outlasts Friday" or what was armed.
-state: new 12-28.
 
 ## INBOX — one line each, workers add, the Director empties
 - **OWNER 12-24 14:15 SAST, standing — THE LAPTOP IS OFF:** "stop using my laptop for a while, and use other resources." See Venues. Only the owner lifts it.
 - **OWNER 12-22, standing:** keep every free venue busy with frozen, useful work, never an invented job; this box runs only agents, git, the ledger, the dashboard and small checks. He wants to WATCH Jack learn live, no saved videos, no slowdown (`dashboard/watch/README.md`). When the laptop returns, tradelab has PRIORITY there, and server copies are deleted only after "STORED AND VERIFIED", a check that nothing reads the path, and his word. Non-commercial data may be used for research; record its licence beside it. Never touch ~/tradelab, /mnt/c, ssh or the tunnel.
 - ANSWERED 07:53 (ruling 306): X is held 64, your choice 1. Write its three limits into the page first (H against B carries the claim; false yes up to .05; X above B = no yes), then freeze by the order's own bounds. Steps in J73's state. (Was: held 16 did not have to fail; 64 / 16 / no X.)
+- **FOR JACK, J71 (2) and J73's launch (SYSTEM, S52, tested with a stub at J71's pin):** launch each of the three waiters as `bash -c 'for u in 1 2 3 4 5 6 7; do scripts/plate_wait.sh four PIN $u; done'`, not with the units in one call: in one call a single kernel lost at the 11 h poll grounds every later unit of that waiter, unseen until Friday. A lost unit still means no read until its kernel is fetched. Same page, pin and seeds.
+- QUESTION (SYSTEM, S52): 12 of 12 allowed Kaggle waiting scripts are alive (ruling 266). J71's three just fit; by my count J73's three will not (one or two refused, `exit 3`), and six page waiters asking every 2 min would beat the queue (every 15 min) to each seat, so the rerun would not fly first. | options: A = cap 16 (`POLLER_CAPS` cpu; 14 GB is free and the 3 GB refusal stays) and J73's waiters each start only when a J71 waiter has ended / B = cap stays, one script replaces the three readers (rerun, J72, 1M) / C = leave it | default: A, by the next SYSTEM slot
 (emptied 2026-12-28 06:44 — eaten plate, own mark, timing grant → J71, 298, 299; E1, hard starts → 301; flat critic, holds → J73, 302; swap test → 304; prediction loss, plain variation → J74, 305; EVAAA → J69; the arrow → stage 3; the terminal's password → the owner's page; answers 295, 296, 297 checked and kept.)
 
 ## DONE (kept one day)
 
+- **S52** (12-28): every live waiter, reader and rescuer outlasts Friday 20Z; nothing had to be armed; the list is in the journal (09:15Z). Two weak spots for tonight's launches are in INBOX.
 - **J64 (2)** (12-28): the swap test. A 300k store drawn evenly beats the small one (2.44 against 1.79 meals per 1k) and still costs a fifth of his meals.
 - **S51** (12-27): `T0.35` and `XL.00` PASS with stricter clauses; `fail_unowned` 0.

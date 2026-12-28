@@ -7331,3 +7331,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - X held 64, box, 30,000 decisions, seed 1740 (judged by no page; no meal printed): nets finite, 25,280 updates, Q spread 110 against 1.5 in a young B. It may lose by an inflated critic as well as by the hold; the page says so.
 - MY SLIP: that check took 19 CPU-min on the box; the limit is 15.
 - 5 of 5 seats taken; both timings wait. Nothing due to read. Served: 3, 4.
+
+## 2026-12-28 09:15Z · SYSTEM · S52: every live waiter outlasts Friday 01-01 20:00Z; nothing had to be armed; two weak spots found for tonight's launches
+- Alive, with own limit: J71 and J73 timing waiters 12 days (01-09); readers of the rerun, J72 and the 1M eye 28 days (01-22, 01-24, 01-24); turned r5-6 and r5-5 poll until 11:57Z and 14:33Z today, each with a live rescuer that has no limit before a STOP, then 21 days for the read; 1M chains 3, 4, 5: 9.5 h a kernel, no limit overall. All OUTLAST FRIDAY.
+- 5 of 5 seats RUNNING by Kaggle's own status. `seat_queue.sh --dry` told of a free seat picks `r4r` 8. It runs before the usage stop in both cron scripts, so the queue flies on in the dark; a failed chain ends in CHAIN DONE and frees its seat.
+- Weak spot 1: `plate_wait.sh` given several units stops at the first lost kernel (shown with a stub: unit 3 never flew). One unit a call flies on, and 20 whole units still read once. Launch line changed in the script's header and put in INBOX; no logic changed.
+- Weak spot 2: 12 of 12 waiting scripts alive, so J73's three will not all be admitted: QUESTION in INBOX. `/` 3.0 GB, `/data` 23 GB free. Served: 5, 6.
