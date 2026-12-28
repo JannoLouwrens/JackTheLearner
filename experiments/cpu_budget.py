@@ -417,8 +417,8 @@ def detached_used_s(path: Path | None = None) -> float:
 # it counts busy (safe side). S15 (2): each KIND has its own cap, which binds
 # only a launch declaring itself a watcher (`JACK_WATCHER`), never a box job.
 # A live poller's kind is its declared JACK_WATCHER, else `cpu` when its log
-# names a `jack-cpu-` kernel, else `gpu`. cpu 6 -> 12: ruling 266.
-POLLER_CAPS = {"gpu": 6, "cpu": 12, "laptop": 2}
+# names a `jack-cpu-` kernel, else `gpu`. cpu 6 -> 12: ruling 266; -> 16: 307.
+POLLER_CAPS = {"gpu": 6, "cpu": 16, "laptop": 2}
 POLLER_KINDS = tuple(POLLER_CAPS)
 MIN_FREE_GB = 3.0                 # ruling 266: under this, no detached launch
 ENV_WATCHER = "JACK_WATCHER"
@@ -547,7 +547,7 @@ def admit_detached(label: str, *, path: Path | None = None,
         return CpuDecision(False, est_s, 0.0, load,
                            f"detached cap: {pollers.get(watcher, 0)} "
                            f"{watcher} pollers waiting (max "
-                           f"{cap}, rulings 5 and 266)")
+                           f"{cap}, rulings 5, 266, 307)")
     if waiter_est is None:
         waiter_est = os.environ.get("JACK_DETACHED_EST_S")
     if is_waiter(watcher, waiter_est):

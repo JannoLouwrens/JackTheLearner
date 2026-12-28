@@ -189,7 +189,7 @@ def _experiment(seed: int) -> dict:
                        and "detached cap" in over.reason
                        and not crowd.admitted and "alive" in crowd.reason)
 
-        # rulings 5 and 266: a watcher at its OWN kind's cap (gpu 6, cpu 12,
+        # rulings 5, 266, 307: a watcher at its OWN kind's cap (gpu 6, cpu 16,
         # laptop 2) is refused, one below it admitted, whatever the other
         # kinds hold; a box job ("") is never refused by these caps; a fresh
         # or busy session is never classed a poller; low memory refuses all
@@ -199,7 +199,7 @@ def _experiment(seed: int) -> dict:
                          pollers={**POLLER_CAPS, watcher: n}, **kw)
         caps_ok = all(seat(k, n - 1).admitted and not seat(k, n).admitted
                       and f"{k} pollers" in seat(k, n).reason
-                      for k, n in {"gpu": 6, "cpu": 12, "laptop": 2}.items())
+                      for k, n in {"gpu": 6, "cpu": 16, "laptop": 2}.items())
         low = [seat(w, 0, free_gb=2.9, waiter_est="0") for w in ("cpu", "")]
         memory_ok = (seat("cpu", 6, free_gb=3.1).admitted
                      and not any(d.admitted for d in low)
