@@ -1,7 +1,7 @@
 # A-EYE: does brain A do better because he sees? (paired seeing and blind lives on H; ORDERS J69)
 
-**STATUS: DRAFT 2026-12-26 (JACK worker; first written 12-23, J62). Nothing has flown. Ruling 278: it is stamped at the 01-02 sitting if J70 misses or a told place is not of
-use; with no sitting by 01-02 09:00Z a worker stamps it as written.** No verdict on brains, no ledger row, no seat moves.
+**STATUS: DRAFT 2026-12-26 (JACK worker; first written 12-23, J62). Nothing has flown. ORDERS J69 of 12-28 is the freeze: a
+worker stamps it as written from Sat 01-02 00:00Z.** No verdict on brains, no ledger row, no seat moves.
 
 Plan: part His brain (A), stage 2, step 4. Serves M3; philosophy 3 and 4.
 Redone 12-26, before any life flew: the unit, the seeds, the venue, the rule (both counts, ruling 273), the odds, the reader. The old text is in git (`7de0cb20`).
@@ -12,7 +12,11 @@ Redone 12-26, before any life flew: the unit, the seeds, the venue, the rule (bo
   paths (SPL 62.9 against 83.0), after about 2 billion steps (Wijmans 2023, [2301.13261](https://arxiv.org/abs/2301.13261), Table 1, App. A.1; the sighted agent is another paper's, trained on other
   data). Question-only models beat the navigating ones on embodied question answering except when spawned nearest the object (50.3 against 53.6 there, 50.3 against 46.2 and 44.3 further off;
   Anand 2018, [1811.05013](https://arxiv.org/abs/1811.05013), Table 1). So a blind arm can do well and must be flown. In both the blind one is **told** something about the goal; our blind A is told nothing about food.
-- We found no published blind twin of a world-model learner that forages.
+- Corrected 12-28, before any life flew (this page said no such twin was published). **One blind world-model learner that forages is published:** EVAAA (NeurIPS 2025, DreamerV3-S; our account in
+  PUBLISHED_PRIORS §1, read off its figures by eye). Blind, it learned the easiest level (last life ≈ 22k steps, seeing ≈ 43k) and stayed flat on the next three. It could still smell food, and
+  ours cannot; its seeds are not stated; its own text says the blind one "fails to learn", which its figure does not show for the easiest level. Without a curriculum the seeing one failed the later levels too.
+- A blind learner can also lead early: on PointGoal it ran above the one with colour vision at first and then stopped gaining (.62 against .64 at 75M steps, depth .89;
+  [1904.01201](https://arxiv.org/abs/1904.01201), by way of §1). So at 300,000 decisions a blind twin may still be level with a seeing one that would pass it later.
 - Ours, on H, 150k–300k, per decisions **lived** (all read before this page was redone):
 
 | life | meals per 1k | starvations per 100k |
@@ -75,7 +79,7 @@ a week meets 5.2. No spare life fits, and in both weeks nothing else flies. No t
 
 ## Branches (nothing launches by itself)
 
-- **Helps** → A uses his eye on H at 300k; "through H" may be claimed for A. · **Not shown** → "through H" stays unclaimed; a gain under a half is not ruled out. · **Opposite ways** → both
+- **Helps** → A uses his eye on H at 300k; "through H" may be claimed for A. · **Not shown** → "through H" stays unclaimed; a gain under a half is not ruled out, and **it does not close A's eye**: 300,000 decisions may be too early. · **Opposite ways** → both
   counts to the sitting.
 
 ## What it cannot show

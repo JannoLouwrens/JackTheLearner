@@ -7337,3 +7337,8 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - 5 of 5 seats RUNNING by Kaggle's own status. `seat_queue.sh --dry` told of a free seat picks `r4r` 8. It runs before the usage stop in both cron scripts, so the queue flies on in the dark; a failed chain ends in CHAIN DONE and frees its seat.
 - Weak spot 1: `plate_wait.sh` given several units stops at the first lost kernel (shown with a stub: unit 3 never flew). One unit a call flies on, and 20 whole units still read once. Launch line changed in the script's header and put in INBOX; no logic changed.
 - Weak spot 2: 12 of 12 waiting scripts alive, so J73's three will not all be admitted: QUESTION in INBOX. `/` 3.0 GB, `/data` 23 GB free. Served: 5, 6.
+
+## 2026-12-28 09:24Z · JACK · J69's text step: brain A's page no longer says nobody published a blind forager; no result due, no seat free
+- `a_eye_paired.md`: EVAAA's blind world model added with its limits (it could smell; seeds not stated; its text and its figure disagree), and "not shown" at 300k does not close A's eye. Written from §1; the papers were not reopened. Rule, seeds, arms, odds unmoved; `tests/test_a_eye.py` passes.
+- 5 of 5 seats RUNNING by Kaggle's own status: turned r5-5, r5-6; J61 units 3, 4, 5 (3 and 4 now on their second kernel). J71's and J73's timing waiters wait for a seat. Usage 61 %.
+- `/` 3.1 GB, `/data` 23 GB free. Served: 3, 4 (a prior corrected before the test flies).

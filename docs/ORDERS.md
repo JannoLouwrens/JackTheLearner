@@ -169,7 +169,9 @@ prior: published — DreamerV3 leads where memory is needed at ≤ 1M; a blind t
 branches: A's eye pays → the A-against-B page is sized for the sitting · not shown → A is not raced on this eye yet; INBOX with the odds row that fits · a kernel lost → one relaunch (197), inside the week's hours.
 serves: M3 · philosophy 3, 4 · standing objective 3 (no free GPU week unspent).
 **done when:** the first four pairs are home whole and unopened.
-state: 12-26 08:18 (JACK) Page ready to stamp: seeds 4111–4139 four apart, Kaggle T4, 56.6 T4-h over two weeks. Yes 1–4 % if the eye is worth nothing, 99 % at 2.2 ×, 87–95 % at 1.5 ×, 40–47 % at 1.25 ×.
+state: 12-28 09:24 (JACK) The text step is DONE: the prior names EVAAA and its limits, and "not shown" does not close his eye; rule, seeds, arms, odds unmoved, tests pass.
+**Next:** from Sat 01-02 00:00Z the status line becomes `**STATUS: FROZEN …**`, push, then the launch line on the page (`a_eye may` says whether it may fly).
+Page ready to stamp: seeds 4111–4139 four apart, Kaggle T4, 56.6 T4-h over two weeks. Yes 1–4 % if the eye is worth nothing, 99 % at 2.2 ×, 87–95 % at 1.5 ×, 40–47 % at 1.25 ×.
 
 ### J74 — FORGE: B that also predicts what comes next (ruling 305)
 part: His brain + The science lab · stage: 2 · step: 2 · prior: PUBLISHED_PRIORS §1 (its E1)
