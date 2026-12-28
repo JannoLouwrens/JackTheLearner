@@ -68,7 +68,7 @@ through the sandboxed training entry point, never with repository write access.
   the existing launcher (`scripts/launch_detached.sh`, receipts in
   `experiments/gpu_submissions.jsonl`). Hold at most 2 Kaggle sessions; J-orders
   have priority.
-- Scratch and caches on `/data` only. If `/` has under 3.3 GB free, say so in
+- Scratch and caches on `/data` only. If `/` has under 2.3 GB free, say so in
   INBOX first.
 - Standing directive: no free GPU, TPU or CPU hour lapses while queued work
   exists — if sessions are idle and a frozen round is waiting, launch it.

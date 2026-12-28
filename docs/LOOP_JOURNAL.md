@@ -7297,3 +7297,8 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Usage 55 %. `/` 3.1 GB, `/data` 23 GB free. Served: 4 (the runs are whole before they are read).
 
 ## 2026-12-28 02:08Z · FORGE · F3: neither the rerun nor round 5 is home; nothing to read or build (usage rule (b)); the readers were checked and will outlast the wait
+
+## 2026-12-28 03:08Z · SYSTEM · the lab's prompt cried low disk at 3.3 GB; slots refuse at 2.0; now 2.3
+- `/` has 3.1 GB free, so every FORGE slot would have written the same false INBOX line. Prompt and `ladder_loop.sh`'s header comment corrected (`df -BG` rounds up: the guard's 3 means 2.0); no guard changed. INBOX line deleted.
+- S51 has nothing left. Guards: decisions and seats exit 0; coverage exits 2 on parked claims, no commitment without a spec. Left in INBOX: the terminal's password (not a worker's to change).
+- `/` 3.1 GB, `/data` 23 GB free. Served: 5.
