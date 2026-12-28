@@ -196,11 +196,19 @@ def test_read():
 def test_hold_page():
     """J73: a short true life of H and of B through cell(), then the reader on planted ones."""
     was = B.make_b, B.PilotLives
-    for a in "HB":
-        x = J.cell("hold", a, 1740, 5_600)
-        assert J.fault(dict(x, rc=0), "hold", a, 1740, 5_600) is None, (a, J.fault(dict(x, rc=0), "hold", a, 1740, 5_600))
+    assert J.HOLD == {"H": 4, "X": 64}
+    for a in "HBX":
+        n = 12_800 if a == "X" else 5_600              # 64 decisions a choice: 5,600 would be 88 choices, too few looks at food for `gap`
+        x = J.cell("hold", a, 1740, n)
+        assert J.fault(dict(x, rc=0), "hold", a, 1740, n) is None, (a, J.fault(dict(x, rc=0), "hold", a, 1740, n))
+        print("   ", a, x["decisions"], "decisions", x["updates"], "updates", x["gap"], flush=True)
         assert x["hold"] == J.HOLD.get(a, 1) and x["gap"]["share"] > 0 and x["senses"] == 122
-        assert J.fault(dict(x, rc=0, hold=2), "hold", a, 1740, 5_600) and J.fault(dict(x, rc=0, param_resets_done=1), "hold", a, 1740, 5_600)
+        assert J.fault(dict(x, rc=0, hold=2), "hold", a, 1740, n) and J.fault(dict(x, rc=0, param_resets_done=1), "hold", a, 1740, n)
+    # a hold cut by death moves the clock off the 32s: 30,005 of 30,000 is whole for a held arm (the timing asks 30,000), never for B
+    off = lambda a, n: (lambda r: dict(r, decisions=n, lives=[*r["lives"][:-1], dict(r["lives"][-1], decisions=r["lives"][-1]["decisions"] + n - r["decisions"])]))(rec("hold", a, 1740, 30_000))
+    says = lambda a, n: J.fault(off(a, n), "hold", a, 1740, 30_000)
+    assert says("H", 30_005) is says("H", 30_031) is says("X", 30_063) is says("B", 30_016) is None
+    assert says("H", 29_999) and says("H", 30_032) and says("X", 30_064) and says("B", 30_005)
     assert (B.make_b, B.PilotLives) == was
     keep = J.OUT
     try:
@@ -209,7 +217,12 @@ def test_hold_page():
             v = J.judge("hold", J.load("hold"))
             assert v["says"] == "EATS MORE AND LIVES LONGER" and v["judged"] == "H" and not v["gap"]["rose"]
             plant(d, "hold", {"H": (20, 2), "X": (20, 2)})
-            assert J.judge("hold", J.load("hold"))["says"].startswith("HELPS, BUT NOT")
+            assert J.judge("hold", J.load("hold"))["says"]== "THE CONTROL DID NOT FAIL: NO YES"
+            says = lambda b: (plant(d, "hold", b), J.judge("hold", J.load("hold")))[1]
+            assert says({"H": (30, 1), "X": (20, 5)})["says"] == "THE CONTROL DID NOT FAIL: NO YES", "even with H above X"
+            v = says({"H": (20, 2), "X": (4, 8)})
+            assert v["says"] == "EATS MORE AND LIVES LONGER" and v["control_costs"] and not says({})["control_costs"]
+            assert says({"X": (4, 8)})["says"] == "NOT SHOWN" and says({"H": (4, 8)})["says"] == "HOLDING COSTS HIM"
             g = lambda x: [dict(looks=900, share=x * (1 + i / 50), agree=.4) for i in range(20)]
             assert J.critics(dict(H=g(.06), B=g(.03), X=g(.03)))["rose"] and not J.critics(dict(H=g(.03), B=g(.06), X=g(.03)))["rose"]
             plant(d, "hold", {}, param_resets_done=6)
@@ -220,6 +233,15 @@ def test_hold_page():
                 J.home("hold", "timing").write_text(json.dumps({"cells": {**c, **toy(x)}}))
                 t = J.timing("hold")
                 assert t["KNOWN"] == says and t["hours_a_kernel"] == 2.78
+                x16 = {k: dict(v, hold=16) if k[0] == "X" else v for k, v in c.items()}      # as it was flown (306): priced, but never judged
+                J.home("hold", "timing").write_text(json.dumps({"cells": {**x16, **toy(x)}}))
+                assert J.timing("hold") == t
+            plant(d, "hold", {})
+            f = J.home("hold", 5)
+            was5 = json.loads(f.read_text())
+            was5["cells"][f"X|{J.seeds('hold')[4]}"]["hold"] = 16
+            f.write_text(json.dumps(was5))
+            refused(lambda: J.load("hold"), "hold 16")
             J.home("hold", "timing").write_text(json.dumps({"cells": c}))
             try:
                 J.timing("hold")

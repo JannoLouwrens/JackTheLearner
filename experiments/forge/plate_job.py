@@ -5,10 +5,10 @@ Page hold (J73) flies from the same runner.
   page three = ripe_look.md   D today | S the world's true sign | X the false sign
   page four  = own_mark.md    Z today | S the world's true sign | O his own mark | F the false mark; all four carry 16 added numbers (zeros in Z and S), so one size of net
 Every arm: forge round 4's B + K1 in its room, born_free=True, 300,000 decisions, seeds 1721-1740; one seed's arms share one kernel, so 20 kernels for either page.
-  page hold  = hold.md        H one choice lasts HOLD["H"] decisions | B today | X 16; seeds 1741-1760, the look and the senses are today's (experiments/hold.py)
+  page hold  = hold.md        H one choice lasts HOLD["H"] decisions | B today | X HOLD["X"], which must not help (ruling 306); seeds 1741-1760, the look and the senses are today's (experiments/hold.py)
 Four: O is judged (over Z and F). S against Z, and O against S, are printed beside and decide nothing: S has no false twin on that page.
     python -m experiments.lab_turned_learn submit pl-PAGE-UNIT PIN      UNIT = 1..20 | timing (that name, because every seat counter already counts it)
-    python -m experiments.forge.plate_job cell PAGE ARM SEED [DECISIONS] | timing PAGE | read PAGE
+    python -m experiments.forge.plate_job cell PAGE ARM SEED [DECISIONS] | timing PAGE | read PAGE | odds hold
 """
 from __future__ import annotations
 
@@ -26,7 +26,8 @@ from experiments import ripe_page as P
 PAGES = {"three": dict(prereg="docs/research/prereg/ripe_look.md", arms=("D", "S", "X"), judged=("S", "D", "X")),
          "four": dict(prereg="docs/research/prereg/own_mark.md", arms=("Z", "S", "O", "F"), judged=("O", "Z", "F")),
          "hold": dict(prereg="docs/research/prereg/hold.md", arms=("H", "B", "X"), judged=("H", "B", "X"), seeds=tuple(range(1741, 1761)), timing_seed=1740)}
-HOLD = {"H": 4, "X": 16}                                       # page hold (J73): decisions one choice lasts; B chooses every decision
+HOLD = {"H": 4, "X": 64}                                       # page hold (J73): decisions one choice lasts; B chooses every decision. X = 64: ruling 306
+X_TIMED = 16                                                   # the timing cell flew X at 16 (pin 55188ef8), with the same updates a decision: its price stands (306)
 SIGN = {"S": "true", "X": "false"}                             # the world's look; every other arm lives in today's
 MARK = {"Z": "zero", "S": "zero", "O": "own", "F": "false"}    # page four only
 BRAIN, T, SEEDS = "R4-BK1", P.T, P.SEEDS
@@ -229,18 +230,20 @@ def submit(page, unit, pin) -> int:
     return 0
 
 
-def fault(r, page, arm, seed, decisions):
-    """Why this record is not one whole cell of its arm, or None."""
+def fault(r, page, arm, seed, decisions, hold=None):
+    """Why this record is not one whole cell of its arm, or None. A hold cut by death moves the clock off the 32s, so a held run ends anywhere from the decisions asked
+    to one block later: only an unheld one must end on the 32."""
+    hold = hold or HOLD.get(arm, 1)
     if not r or r.get("error") or r.get("cut") or r.get("rc") != 0:
         return "broken"
     if (r.get("page"), r.get("plate"), r.get("seed"), r.get("born_free")) != (page, arm, seed, True):
         return "another cell"
-    whole = due(decisions) <= (r.get("decisions") or 0) < due(decisions) + max(CHUNK, HOLD[arm]) if page == "hold" and arm in HOLD else r.get("decisions") == due(decisions)
+    whole = decisions <= (r.get("decisions") or 0) < decisions + max(CHUNK, hold) if page == "hold" and arm in HOLD else r.get("decisions") == due(decisions)
     if not whole or not r.get("lives"):
         return f"{r.get('decisions')} decisions of {due(decisions)}"
     if r.get("senses") != (138 if page == "four" else 122):
         return f"{r.get('senses')} senses"
-    if page == "hold" and (r.get("hold") != HOLD.get(arm, 1) or sum(x["decisions"] for x in r["lives"]) != r["decisions"] or "gap" not in r
+    if page == "hold" and (r.get("hold") != hold or sum(x["decisions"] for x in r["lives"]) != r["decisions"] or "gap" not in r
                            or r.get("param_resets_done") != sum(m < decisions for m in range(50_000, decisions, 50_000))):
         return f"hold {r.get('hold')}, {r.get('param_resets_done')} redraws, or a clock that is not decisions lived"
     return None
@@ -273,6 +276,8 @@ def judge(page, runs) -> dict:
     n = {a: np.array([number(runs[a, s]["lives"]) for s in seeds(page)]) for a in arms}
     g, today, twin = PAGES[page]["judged"]
     v = P.judge(n[g], n[today], n[twin])
+    if page == "hold":
+        v = hold_says(v, P.over(n[today], n[twin]))
     share = lambda a: (lambda k, m: round(k / m, 3) if m else None)(*(sum(runs[a, s][q][1] for s in seeds(page)) for q in ("nearest_feeds", "looks_with_food")))
     out = dict(judged=g, today=today, twin=twin, **v, mean={a: n[a].mean(0).round(3).tolist() for a in arms}, by_seed={a: n[a].round(3).tolist() for a in arms},
                nearest_that_looks_like_food_feeds={a: share(a) for a in arms})
@@ -282,6 +287,34 @@ def judge(page, runs) -> dict:
     if page == "hold":
         out["gap"] = critics({a: [runs[a, s]["gap"] for s in seeds(page)] for a in arms})
         out["updates"] = {a: int(np.median([runs[a, s]["updates"] for s in seeds(page)])) for a in arms}
+    return out
+
+
+def hold_says(v, today_over_twin) -> dict:
+    """ripe_page.judge's verdict in this page's words, and ruling 306 (3): X shown above B on either number = the control did not fail, so no yes, whatever H did."""
+    bad = v["twin_over_today"]["eats"] or v["twin_over_today"]["lives"]
+    says = {"THE SIGN COSTS HIM": "HOLDING COSTS HIM", "HELPS, BUT NOT SHOWN TO BE THE TRUTH OF THE SIGN": "ABOVE TODAY, BUT NOT SHOWN ABOVE THE CONTROL"}.get(v["says"], v["says"])
+    return dict(v, says="THE CONTROL DID NOT FAIL: NO YES" if bad else says, control_costs=bool(today_over_twin["eats"] or today_over_twin["lives"]), today_over_twin=today_over_twin)
+
+
+HOLD_TRUTHS = tuple((h, x) for x in ((.46, 2), (.8, 1.25), (1, 1)) for h in ((1, 1), (1.1, .9), (1.2, .8), (1.3, .67), (1.4, .67), (1.5, .5))) + (((1.3, .67), (1.3, .67)),)
+
+
+def hold_odds(sims=2000, n=len(SEEDS)) -> list:
+    """Odds of page hold with a poor control (306): the seat's twenty runs on file, H's and X's factors on (meals, starvations); 20 seeds, not paired."""
+    pool, g, out = P.pool(), np.random.default_rng(0), []
+    flips = g.choice([-1., 1.], (4000, n))
+    quick = lambda d: float((flips @ np.asarray(d) >= np.sum(d) - 1e-9).mean())
+    draw = lambda k: pool[g.integers(0, len(pool), n)] * k
+    for h, x in HOLD_TRUTHS:
+        hit = {}
+        for _ in range(sims):
+            H, B, X = draw(h), draw((1, 1)), draw(x)
+            v = hold_says(P.judge(H, B, X, n, quick), P.over(B, X, quick))
+            for k in ("yes" if v["says"].startswith(("EATS", "LIVES")) else v["says"], *(["control seen to cost"] if v["control_costs"] else [])):
+                hit[k] = hit.get(k, 0) + 1
+        out.append(dict(H=h, X=x, **{k: round(c / sims, 3) for k, c in sorted(hit.items())}))
+        print(json.dumps(out[-1]), flush=True)
     return out
 
 
@@ -313,7 +346,8 @@ def read(page) -> dict:
 def timing(page) -> dict:
     """What the page is priced by. Only whole or not, and hours: no meal, no life."""
     c, p = json.loads(home(page, "timing").read_text())["cells"], plan(page, "timing")
-    bad = {a: fault(c.get(f"{a}|{s}"), page, a, s, p["T"]) for a, s in p["cells"]}
+    as_flown = lambda a: X_TIMED if page == "hold" and a == "X" and (c.get(f"X|{p['cells'][0][1]}") or {}).get("hold") == X_TIMED else None
+    bad = {a: fault(c.get(f"{a}|{s}"), page, a, s, p["T"], as_flown(a)) for a, s in p["cells"]}
     if any(bad.values()):
         raise Refused(f"not whole: {bad}")
     h = {a: c[f"{a}|{s}"]["wall_s"] / 3600 * T / T_TIMING for a, s in p["cells"]}
@@ -334,6 +368,8 @@ if __name__ == "__main__":
             print(json.dumps(cell(a[1], a[2], int(a[3]), int(a[4]) if len(a) > 4 else T, os.environ.get("JACK_OUT"))), flush=True)
         elif a[:1] == ["timing"]:
             print(json.dumps(timing(a[1])))
+        elif a == ["odds", "hold"]:
+            hold_odds()
         elif a[:1] == ["read"]:
             print(json.dumps(read(a[1]), indent=1))
         else:
