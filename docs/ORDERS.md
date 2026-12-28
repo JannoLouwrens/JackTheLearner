@@ -149,7 +149,7 @@ branches: D beats H → the sitting moves the Eye seat from H's line to D's · H
 serves: M5 (an eye that is wholly his) · philosophy 2, 3.
 **done when:** the one read is in the RESULT block and INBOX.
 state: 12-27 01:10 (JACK) FLYING: two pins the SAME, ≈ 178 kernel-h, ≈ 237 at worst (≤ 280 asked). Home ≈ 12-30 (inferred: the turned and swap kernels go before units 3–10).
-12-27 23:45 (JACK) Unit 1 of 10 is HOME WHOLE: D and H both rc 0 and 1,000,000 decisions (D 21.4 h in four segments, H 11.6 h in two). Unit 2: H done, D at 720k, its third segment flying. Unit 3 took the free seat at 23:22Z; 4–10 wait in the queue. ≈ 22 h a unit against 17.8 priced, ≈ 220–230 kernel-h in all if the rest run alike; under the 280 asked. Not opened.
+12-28 01:23 (JACK) Units 1 and 2 of 10 HOME WHOLE: all four cells rc 0 at 1,000,000 decisions (D 21.4 and 19.6 h, H 11.6 and 11.0 h). Units 3 (23:22Z) and 4 (01:22Z) flying; 5–10 wait in the queue. ≈ 20–22 h a unit against 17.8 priced, ≈ 205–230 kernel-h in all; under the 280 asked. Not opened.
 
 ### J72 — Did the machine or the seeds make plain B eat 1.7 × more? (ruling 289)
 part: The science lab (its instrument) · stage: 2 · step: 4, a look, no verdict · prior: `l7_places.md`; OVERSIGHT 12-27 finding 1; PUBLISHED_PRIORS §36

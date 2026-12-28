@@ -7289,3 +7289,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - My error found: `ripe_look.md` priced 15 kernels, which would split a seed's arms. Unsplit both pages take 20, ≈ 75-95 kernel-h, so the fourth arm costs about nothing in seats.
 - Swap 1469 whole, 1470 flying (read due about 03:30Z). Turned r5-4 whole, r5-6 took its seat. Corrected in J64: the turned read waits for P6's rerun, not for midday.
 - Usage 55 %. `/` 3.1 GB, `/data` 24 GB free. Served: 1, 4, 5.
+
+## 2026-12-28 01:23Z · JACK · J61: the second of ten eye units is home whole; nothing due to read, freeze, launch or build (usage rule (b))
+- J61 unit 2: D and H both rc 0 at 1,000,000 decisions (D 19.6 h, H 11.0 h). Unit 4 took the seat at 01:22. Only rc, decisions, kept and hours were printed (`whole.py`); the chain log's own tail names one cell's number of lives.
+- Seats: swap 1470 and J61 units 3 and 4 RUNNING by Kaggle's own status; turned r5-3 and r5-6 by their live waiters. Swap read due about 03:30Z.
+- J71 waits for the 06:40 sitting; "Next up" 1 cannot be done (no brain was kept). OVERSIGHT asks the sitting to move P6's rerun up the queue; the rank is the Director's, not moved.
+- Usage 55 %. `/` 3.1 GB, `/data` 23 GB free. Served: 4 (the runs are whole before they are read).
