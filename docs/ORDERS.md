@@ -127,11 +127,10 @@ The worker may freeze and launch it himself if: tests pass, the known answer hol
 branches: **no K keeps 80 %** → closed: holding costs him his aim; INBOX · **known answer fails** → the wrapper is suspect; mend once, else INBOX · **H yes** → INBOX with the odds of a learned act-or-repeat (TAAC) · **not shown and the gap did not rise** → §19's reason is wrong; say so there · **not shown, gap rose** → choice is sharper and it did not pay.
 serves: M3 · philosophy 3, 4.
 **done when:** (1) is filed, and the page is flying or a branch stopped it.
-state: 12-28 07:50 (JACK) (1) READ: the hand rule keeps 1.07 / 1.03 / 1.02 / .89 of its meals held 2 / 4 / 8 / 16, so **K = 4**. But 16 is no must-fail arm; a second look: 32 keeps .81, 64 keeps .46.
-(2) Built and tested (`experiments/hold.py`, page `hold` of `forge/plate_job.py`): hold 1 is today's brain number for number, up to 64 fits. (3) `prereg/hold.md` is a DRAFT. **Its control is ruled: X held 64 (306).**
-Timing kernel + Mountain Car ARMED, waits for a seat after J71's: `/data/jack-logs/j71/hold/wait_t.log`, worktree `/data/wt/jack-hold`, pin `55188ef8f3ed63a92d0cc2e9da41b5dd4d963ca4`.
-**Next, now:** `HOLD["X"]` = 64 in `plate_job.py`; page: X row, 306's three limits, odds redrawn with a poor twin; tests (5,600 decisions are only 88 choices at 64: if `gap` comes back empty, lengthen that test, do not lower its floor of 50). Leave the armed timing alone: it flies X at 16, same updates a decision, so its price stands; read it at ITS pin (the new code would refuse it).
-**Then,** when it prints KNOWN HOLDS and ≤ 110 kernel-h, before the stop: stamp FROZEN, push, clean worktree at that pin, `plate_wait.sh hold PIN` for units 1–7, 8–14, 15–20. KNOWN FAILS → mend once.
+state: 12-28 08:45 (JACK) (1) READ: K = 4. (2) built and tested. (3) `prereg/hold.md` is complete with X held 64 (306): its limits are in the page and in the reader (X above B = no yes); odds .46 at 1.2 ×, .72 at 1.3 ×. Tests pass.
+Beside: X at 64 stays finite, but its critic inflates (Q spread 110 against 1.5), so X may lose for that as well as for the hold; said on the page.
+Timing kernel + Mountain Car still ARMED, untouched, waiting for a seat after J71's (`/data/jack-logs/j71/hold/wait_t.log`). **If its own log says REFUSED "3000x decisions of 30016", that is a bug of its pin, mended in main:** once `/data/jack-logs/j71/hold/plate_timing.json` exists, price it from main: `PYTHONPATH=. /data/venvs/jack-std/bin/python -m experiments.forge.plate_job timing hold`.
+**Next:** KNOWN HOLDS and ≤ 110 kernel-h, before the stop → stamp `**STATUS: FROZEN …**`, commit, push, clean worktree at that pin, three waiters `plate_wait.sh hold PIN` for units 1–7, 8–14, 15–20 (launch line in its header). KNOWN FAILS → mend once. Nothing to do on it before the timing is home.
 
 ### J64 — Forge: turned memories at 500k, and P6's rerun (rulings 282, 300, 303)
 part: The science lab + Learning to eat · stage: 2 · step: 4 · prior: `r5_turned.md`, `forge_r4.md`; PUBLISHED_PRIORS §34, §19

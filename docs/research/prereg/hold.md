@@ -20,6 +20,8 @@ A hold of random length with a target for every length beats a fixed one on robo
 
 **The control is X held 64 (ruling 306, before any learner had lived):** one choice, then 64 updates, so updates a decision stay equal. Its three limits:
 1. **X is an easy arm to beat, so H against B carries the claim.** With a poor X a false yes comes up to .05 of the time (.025 for each number), not .01. Accepted.
+   X also learns from very few rows: at 30,000 decisions (box, seed 1740, no meal printed) its 25,280 updates had about 470 choices to draw from. Its nets stayed finite, but its Q spreads over 110, where a young H's and B's spread over 1.4 and 1.5 (5,600 decisions).
+   So X may fail because its critic inflates, and not only because the push is long: X below B is not by itself proof that a long hold costs a learner.
 2. **A yes says "choosing every 4th decision beats choosing every one", and no more.** H also draws each row four times as often and has another entropy target a decision. It does not say the critic was the reason (only the gap line speaks to that), nor that 4 is the best hold.
 3. **X shown above B on either number = the control did not fail: no yes, whatever H did; INBOX.** X shown below B = the page can see a hold that costs. Both are printed (`plate_job.hold_says`).
 
