@@ -7400,3 +7400,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Tests not re-run: they passed whole at 18:17Z and no code has changed since.
 - J71 unit 16 and J74's timing RUNNING by Kaggle's own status; J61's units 3, 4, 5 not asked. 5 of 5 seats taken. Nothing due to read. Usage 69 %.
 - NEXT SLOT: J74's timing is home about 20:30Z (`predicts/wait_t.log`): its price into `r6_predicts.md` and INBOX. Served: 3, 4.
+
+## 2026-12-28 20:20Z · JACK · J74: the timing kernel is home whole; the page costs 163 kernel-h at 20 seeds, over its 110, so smaller sizes are offered to the sitting
+- 8.15 h a kernel (P 8.15, E 7.67, C 7.35, B 6.74 h a cell). 14 seeds 114 kernel-h, 13 seeds 106. Odds for 13 added (10 CPU-s): a true gain of a quarter is seen .27 of the time, against .28 at 14 and .46 at 20.
+- Why J71's kernels ran 1.2 x their price: its timing cells were 30,000 decisions, 5,000 of them warm-up that hardly costs anything (30/25 = 1.2). J73's timing has the same fault, so its ~92 stands; J74's price already takes the warm-up out.
+- One seed's inner picture agrees with the box: taught 13.6 directions, untaught 3.2. MY SLIP: checking the records I printed some of that seed's lives and meals; no page judges it, and nothing rests on them.
+- J74's seat went to J71 unit 9 at 19:39Z; 5 of 5 taken. Unit 9 RUNNING by Kaggle's own status, the others not asked. J71's and J73's six waiters alive. Nothing due to read. Usage 69 %.
+- NEXT SLOT: tend only; J71 unit 16 is due about 00:00Z. If nothing is due, end at once. Served: 3, 4.

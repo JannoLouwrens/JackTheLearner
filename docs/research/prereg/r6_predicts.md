@@ -44,21 +44,23 @@ A yes only over BOTH B and E on the SAME number (273), and only if P's sum on th
 Beside, deciding nothing: E over B (what the extra layers alone do); how many directions the latent uses; whether P's guess beats "nothing changes".
 
 **Odds of a yes** (`plate_job odds predicts`, 2,000 draws from the seat's twenty runs on file, not paired; C as the seat).
-| truth: P's meals / starvations | E's | 20 seeds | 14 | 10 |
-|---|---|---|---|---|
-| 1 / 1 (false yes) | 1 / 1 | .00 | .00 | .00 |
-| 1.1 / 0.9 | 1 / 1 | .06 | .04 | .03 |
-| 1.25 / 0.8 | 1 / 1 | **.46** | .28 | .17 |
-| 1.25 / 0.8 | .9 / 1.1 | .60 | .40 | .26 |
-| 1.4 / 0.67 | 1 / 1 | **.86** | .65 | .44 |
-| 1.5 / 0.5 | 1 / 1 | .98 | .93 | .76 |
-| 1.4 / 0.67 | 1.4 / 0.67 (the layers, not the loss) | .03 | .03 | .02 |
-| 0.7 / 1.4: "predicting costs him" | 1 / 1 | .94 | .82 | .62 |
+| truth: P's meals / starvations | E's | 20 seeds | 14 | 13 | 10 |
+|---|---|---|---|---|---|
+| 1 / 1 (false yes) | 1 / 1 | .00 | .00 | .00 | .00 |
+| 1.1 / 0.9 | 1 / 1 | .06 | .04 | .04 | .03 |
+| 1.25 / 0.8 | 1 / 1 | **.46** | .28 | .27 | .17 |
+| 1.25 / 0.8 | .9 / 1.1 | .60 | .40 | .38 | .26 |
+| 1.4 / 0.67 | 1 / 1 | **.86** | .65 | .60 | .44 |
+| 1.5 / 0.5 | 1 / 1 | .98 | .93 | .90 | .76 |
+| 1.4 / 0.67 | 1.4 / 0.67 (the layers, not the loss) | .03 | .03 | .03 | .02 |
+| 0.7 / 1.4: "predicting costs him" | 1 / 1 | .94 | .82 | .77 | .62 |
 
 So NOT SHOWN will not mean "no better": a gain of a quarter is missed about one time in two at 20 seeds.
 
-**Price.** Expected from the box ≈ 8 h a kernel (P is the slowest), ≈ 160 kernel-h for 20 seeds: over 110. The timing kernel settles it.
-**Choice for the sitting:** 1. **14 seeds, ≈ 110 kernel-h.** 2. 20 seeds, ≈ 160. 3. Not before J71 and J73 are read. Fewer seeds need the page's seeds, the unit count and the waiter's last unit changed before the stamp.
+**Price, timed 12-28 (Kaggle, seed 1801, four cells of 20,000, all whole): 8.15 h a kernel, 163 kernel-h for 20 seeds: over 110.** Hours a cell: P 8.15, E 7.67, C 7.35, B 6.74.
+The 5,000 decisions of warm-up are already taken out. J71's real kernels ran 1.2 × their timed price because its timing left them in (30,000 / 25,000 = 1.2): do not add that 1.2 × here.
+Same kernel, his inner picture (one seed, judged by no page; the slot that checked the records also saw some of its lives and meals, and no choice here rests on them): P uses 13.6 directions and misses .38 of "nothing changes"; E uses 3.2. The loss now pulls about as hard as the critic (76 against 61), where the box's younger net had 52 against 8.4.
+**Choice for the sitting:** 1. **14 seeds, 114 kernel-h** (over 110, under the 120 that J71 and J73 were given). 2. 13 seeds, 106: the largest page inside 110. 3. 20 seeds, 163: the only size that sees a gain of a quarter about half the time. 4. Not before J71 and J73 are read. Fewer seeds need the page's seeds, the unit count and the waiter's last unit changed before the stamp.
 Dropping C saves nothing: a kernel lasts as long as P.
 
 **Known answer: NOT RUN, and the sitting should know it.** The published one (hopper-stand 951 with the losses, 365 without) is MR.Q's: another learner, with reward and ending losses beside the prediction.
