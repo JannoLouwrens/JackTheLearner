@@ -1806,7 +1806,7 @@ Long form: `/data/jack-research/sec41_ownway/{A,B,C}/report.md`, our looks in `o
 - **A weak guide gives nothing** ([2204.02372](https://arxiv.org/abs/2204.02372), 1M, 20 seeds): ant maze 15.7 → 81.5 with a fair one, 0 → 0 with a poor one.
 - **Data hazard low:** half own data cures a learner fed another's ([2110.14020](https://arxiv.org/abs/2110.14020), DQN); B keeps 75 %.
 - **Learning from relabelled past without a critic is quick but roundabout.** Point world, random data, return of 50 ([2202.04478](https://arxiv.org/abs/2202.04478) T1): 30.8 ± 1.7, with a critic 45.2 ± .1; with walls 24.1 / 36.2. Pushing objects: 5.4 against 91.6 % ([2410.06648](https://arxiv.org/abs/2410.06648)). Narrow data can make it worse than what it copies ([2206.03378](https://arxiv.org/abs/2206.03378)).
-- **Choosing a PLACE beats choosing a heading 4–15 ×** ([2004.09141](https://arxiv.org/abs/2004.09141) T1, DQN, 60,000 choices: 9.9 against 1.4; 18.3 against 1.2). Most of it stays when he re-chooses every 25 cm. Scoring each thing in view beat free x,y goals ([2206.01812](https://arxiv.org/abs/2206.01812), 100M+, *plot*).
+- **Choosing a PLACE beats choosing a heading 4–15 ×** ([2004.09141](https://arxiv.org/abs/2004.09141) T1, DQN, 60,000 choices: 9.9 against 1.4; 18.3 against 1.2). Scoring each thing in view beat free x,y goals ([2206.01812](https://arxiv.org/abs/2206.01812), 100M+, *plot*).
 - **Two levels learned at once often lose:** 0–.9 on 6 sparse walker tasks, where one practised first got 11–15 on five ([2110.10809](https://arxiv.org/abs/2110.10809) T1). On ant foraging a frozen low level beat a learning one ([1805.08296](https://arxiv.org/abs/1805.08296)).
 
 **Ours, off files and two-minute looks, 12-28 (they decide nothing)**
@@ -1833,9 +1833,9 @@ Long form: `/data/jack-research/sec41_ownway/{A,B,C}/report.md`, our looks in `o
 **Known-answer check.** PointReach, random data (2202.04478 T1): 2,000 episodes × 50, net 3 × 256, 250 updates; ≈ 2 s a seed. A rewrite from the paper gives 33.3 ± 1.2 (30.8 ± 1.7 published); our weight with horizon ≤ 10, 44.7 ± .2. That is the recipe, NOT `Way.learn`, which has not been put through it. For the chooser: none found with one number.
 
 **What the record does NOT answer**
-- **Do short turns rescue?** The 24 dry lives, Way and B by the coin, turns 32 against 128, several coins; no learning. ≈ 1 CPU-h (guess). Predict 128 feeds more. Do this before any timing cell.
+- **Do short turns rescue?** The 24 dry lives, Way and B by the coin, turns 32 against 128, several coins; no learning. ≈ 1 CPU-h (guess). Predict 128 feeds more. Before any timing cell.
 - **Does B itself learn from Way's turns?** Not from "meals in B's own turns": Way hands him over near food. Put each arm's saved B ALONE through the 24 dry lives.
 - **A learned chooser against the count rule,** same Way, twin with meals dealt to other trips, and Way sent to a RANDOM visible thing (the control "he learned where" needs). Predict: which kind pays, within 50 meals; kind given hunger, not under 100–200.
-- **Lessons of ≤ 10 against ≤ 25 decisions in his world:** 8 fresh worlds, < 1 CPU-h. Predict a small gain or none: he has inertia and walls.
+- **Lessons of ≤ 10 against ≤ 25 decisions in his world:** < 1 CPU-h. Predict little: he has inertia and walls.
 
-**Not verified:** *plot* results; most net sizes. **Not found:** a self-taught reacher beside SAC in one unbroken life; a sweep of the coin's share; a shuffled-lessons twin in any paper (ours is stricter); a cause for .73.
+**Not verified:** *plot* results; most net sizes. **Not found:** a self-taught reacher beside SAC in one unbroken life; a sweep of the coin's share; a shuffled-lessons twin.
