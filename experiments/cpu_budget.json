@@ -4211,15 +4211,16 @@
         "detached:chain_e41m_3.log": 430.56,
         "detached:chain_e41m_4.log": 338.33,
         "detached:chain_e41m_5.log": 211.62,
-        "detached:reader.log": 41.9,
-        "detached:rescue_r5a.log": 26.11,
-        "detached:rescue_r5b.log": 24.98,
+        "detached:reader.log": 41.97,
+        "detached:rescue_r5a.log": 26.17,
+        "detached:rescue_r5b.log": 25.05,
         "detached:wait_b.log": 322.86,
-        "detached:wait_r5a.log": 495.62,
-        "detached:wait_r5b.log": 495.71,
-        "detached:waiter.log": 24.84
+        "detached:wait_r5a.log": 496.73,
+        "detached:wait_r5b.log": 496.86,
+        "detached:wait_t.log": 0.08,
+        "detached:waiter.log": 24.9
       },
-      "used_s": 3051.25
+      "used_s": 3053.85
     }
   },
   "last_child_s": {

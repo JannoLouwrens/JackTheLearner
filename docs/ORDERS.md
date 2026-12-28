@@ -116,7 +116,7 @@ prior: published — worlds show a regrowing plant or remove it; a learner witho
 branches: **over 120 kernel-h** → INBOX, no launch · **timing not whole** → mend the job, not the page; one more timing cell · **own mark yes** → INBOX; it opens a race for a LEARNED memory of what he emptied, seats nothing (299) · **own mark not shown but the sign (S) well above zeros** → the mark is too poor; the sitting weighs the world's sign as the room's standard · **neither** → the empty plate is not what starves him; J73 leads · **any read** → then the scout's look (page, "Beside"), rule committed first, box.
 serves: M3 (a brain that stays alive), M2 · philosophy 1, 3, 4.
 **done when:** the page is read once and its branch done.
-state: 12-28 06:44 (Director) page frozen; job mended (it would have saved newborn brains). E1 is CLOSED without a verdict, hard starts not bought (301). No worker re-opens either.
+state: 12-28 06:44 (Director) FROZEN at pin `a33971eeb2956ee2b883bc881188dde8306f8b77`, worktree `/data/wt/jack-plate`; timing waiter ALIVE, waits for a seat (turned r5-6 or r5-5 frees one, ≈ 11–13Z). Job mended (it would have saved newborn brains); tests pass. E1 is CLOSED without a verdict, hard starts not bought (301). No worker re-opens either.
 
 ### J73 — Does holding a push help him choose? (ruling 302)
 part: Learning to eat + The science lab · stage: 2 · step: 2 → 4 · prior: PUBLISHED_PRIORS §19 (candidates 1–2, E1, E2); `docs/FIELD_WATCH.md` 12-28 N2
