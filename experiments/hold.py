@@ -190,7 +190,18 @@ def known(rows) -> dict:
     if len(rows) != 6 or set(R) != {(k, s) for k in TOY_HOLDS for s in TOY_SEEDS} or any(not TOY_T <= r["decisions"] < TOY_T + 3 for r in rows):
         raise ValueError("toy runs missing or not whole")
     one, three = ([R[k, s]["score"] for s in TOY_SEEDS] for k in TOY_HOLDS)
-    return dict(hold_1=one, hold_3=three, KNOWN="HOLDS" if sum(x >= 80 for x in three) >= 2 and np.mean(three) - np.mean(one) >= 30 else "FAILS")
+    if sum(x >= 80 for x in three) >= 2 and np.mean(three) - np.mean(one) >= 30:
+        return dict(hold_1=one, hold_3=three, KNOWN="HOLDS")
+    return dict(hold_1=one, hold_3=three, KNOWN="FAILS", WHY=why_fails([R[3, s] for s in TOY_SEEDS]))
+
+
+def why_fails(three) -> str:
+    """Ruling 309, written before the second flight came home: how a FAILS is read, from held 3's three runs. No reading lets the page fly."""
+    if any("found_warm" not in r for r in three):
+        return "not recorded"
+    if sum(r["score"] >= 80 for r in three) >= 2:
+        return "held 3 learned it, but held 1 did too: the toy did not part them"
+    return "the wrapper or its settings are at fault" if sum(r["found_warm"] > 0 for r in three) >= 2 else "the toy never put the question"
 
 
 if __name__ == "__main__":

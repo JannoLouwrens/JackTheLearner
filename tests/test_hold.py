@@ -126,6 +126,10 @@ def test_known():
     assert L.known(rows([0, 0, 0], [94, 94, 94]))["KNOWN"] == "HOLDS" and L.known(rows([0, 0, 0], [94, 94, 0]))["KNOWN"] == "HOLDS"
     for a, b in (([0, 0, 0], [94, 0, 0]), ([94, 94, 0], [94, 94, 0]), ([0, 0, 0], [0, 0, 0])):
         assert L.known(rows(a, b))["KNOWN"] == "FAILS"
+    assert "WHY" not in L.known(rows([0, 0, 0], [94, 94, 94])) and L.known(rows([0, 0, 0], [0, 0, 0]))["WHY"] == "not recorded"
+    met = lambda a, b, w: L.known([dict(r, found_warm=x, found=x + 1) for r, x in zip(rows(a, b), w)])["WHY"]
+    assert "wrapper" in met([0, 0, 0], [94, 0, 0], [0, 0, 0, 1, 0, 2]) and "never put" in met([0, 0, 0], [94, 0, 0], [5, 5, 5, 0, 0, 2])      # held 1's finds do not count
+    assert "did not part" in met([94, 94, 94], [94, 94, 94], [1] * 6)
     r = L.toy(3, 1, T=1_300, warm=1_000)
     assert r["decisions"] in (1_300, 1_301, 1_302) and 290 <= r["updates"] <= 310, r
     assert L.TOY_WARM == 20_000 and r["found_warm"] <= r["found"]

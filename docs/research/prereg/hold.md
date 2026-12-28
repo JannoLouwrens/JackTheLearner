@@ -1,6 +1,6 @@
 # One choice lasts four decisions (`experiments/hold.py`, `hold_look.py`; J73, ruling 302; plan part: Learning to eat; seat Learning core)
 
-**STATUS: DRAFT 2026-12-28 (JACK). Built and tested; its control is X held 64 (ruling 306). It is frozen when the timing kernel says KNOWN HOLDS and ≤ 110 kernel-h.**
+**STATUS: DRAFT 2026-12-28 (JACK). Built and tested; its control is X held 64 (ruling 306). It is frozen when the timing kernel says KNOWN HOLDS and ≤ 120 kernel-h, ≤ 9 h a kernel (ruling 309).**
 **TIMING GRANTED by order J73 (ruling 302): one kernel, one 30,000-decision cell of each arm (seed 1740, judged by no page) and TAAC's Mountain Car as the known answer.**
 
 **Question.** His critic rates the best and the worst of 16 headings only 2–4 % of Q's spread apart. If a push lasts four decisions, a wrong one costs more, so the critic has more to tell apart. Does he then eat more or starve less?
@@ -50,6 +50,13 @@ HOLDS iff hold 3 ends ≥ 80 on at least 2 of 3 seeds and its mean is ≥ 30 abo
 (box, no learner), and a learner that never met it only learns to push less (box, seed 1, both holds: goal never met, mean push down from .4 to .2 by 6,000 frames). So the toy asked for one lucky life, not whether the wrapper learns.
 **The one mend, committed before its flight:** 20,000 random frames. The paper gives no number; this is its authors' released TAAC config (`alf/examples/taac_bipedal_walker_conf.py`, a longer task). The pass line, seeds, holds and length are unmoved.
 Each run now also reports how often the goal was found, in the warm-up and in all. **Limit:** held 3 now wins mostly by finding the goal by chance; that shows the wrapper learns from held pushes, not that a hold sharpens a critic. A second FAILS → INBOX, no more mending.
+**How a second FAILS is read** (ruling 309; written 12-28 15:35Z, before that kernel had a seat; `hold.why_fails`), from the goals held 3 found in its 20,000 random frames:
+| held 3 met the goal in the warm-up | reading |
+|---|---|
+| on 2 or 3 of 3 seeds, and still fails | the wrapper or its settings are at fault; J73 stays shut until that is found |
+| on 0 or 1 | the toy never put the question: the wrapper is neither cleared nor blamed |
+
+One case the ruling does not name (JACK's addition): held 3 ends ≥ 80 on two seeds, but held 1 is within 30 of it. Then the wrapper did learn and the toy did not part the two holds. **No reading lets the page fly**, and the pass line does not move.
 
 **Rule.** `ripe_page.judge` unchanged (H for its sign, B for its today, X for its twin): late half, 150–300k, paired by seed, exact sign-flip, .025 for each of meals and starvations; a yes only over BOTH on the SAME number (ruling 273), and none if X is shown above B (306). Read once.
 **Odds of a yes** (`plate_job odds hold`, 2,000 draws from the seat's twenty runs on file, 20 seeds, not paired). X's meals .46 are the hand rule's; its starvations are a guess.
@@ -72,7 +79,7 @@ If X helps as much as H (1.3 / 0.67): yes .02, "the control did not fail" .74. A
 **END-FIT:** a fixed hold is an option of this rolling body: TAAC's walking bodies lost by it. A yes points to a hold he learns to keep or drop, not to this one.
 
 **Price:** guess ≈ 70–95 kernel-h (20 kernels of three cells); the timing kernel settles it (it flies X at 16, armed before 306: the same updates a decision, so the same price). **First timing, 12-28: 112.7 kernel-h, over the limit by 2.7** (H 5.46, B 5.64, X 5.40 h a cell), but its three cells shared four cores with the toys, which a unit of the page never does.
-The second flight runs the three cells first and alone, X at 64; its price is the one that counts, and over 110 it does not fly. Limit 110 (ruling 302). Flies by `scripts/plate_wait.sh hold PIN UNIT...` (`/data/jack-logs/j71/hold/`).
+The second flight runs the three cells first and alone, X at 64; its price is the one that counts, and over 120, or over 9 h a kernel, it does not fly (309; the limit was 110 by ruling 302, a budget and not a line that judges a result). Flies by `scripts/plate_wait.sh hold PIN UNIT...` (`/data/jack-logs/j71/hold/`).
 **Tests** (`tests/test_hold.py`, `tests/test_plate_job.py`, `tests/test_hold_look.py`): hold 1 through this code is today's brain B number for number (lives and nets, 5,600 decisions); a life's worth comes out as counted by hand
 at hold 1 and 4, dying or cut (8.52 and 8.47 of 8.50; 10.0 of 10), and a memory that forgets how long a hold was is caught. X held 64 lives, learns and is measured (12,800 decisions); a planted X above B refuses H's yes.
 
