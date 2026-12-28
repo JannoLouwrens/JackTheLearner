@@ -7380,3 +7380,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - `plate_wait.sh` has no queue: unit 8's end starts unit 9 in the same second, J73's waiter looks every 30 s. The 12:50 line "first in line" was wrong. `/data/jack-logs/j71/hold/first_seat.sh` pauses the three loops (state T seen), not the watchers of flying kernels, and resumes them at the push, at the waiter's end, or after 7 h. Cost: J71 gets one seat later, by one timing flight.
 - `hold.md`: ruling 309's two readings of a second FAILS and the 120 kernel-h limit written before the kernel had a seat; `hold.why_fails` prints the reading, planted tests pass (`test_known` only; the rest of that file was not re-run). Pass line, seeds, arms unmoved.
 - NEXT SLOT: is J73's timing pushed, and does `first_seat.log` say RESUMED? Usage 66 %, `/data` 21 GB free. Served: 3, 4.
+
+## 2026-12-28 16:57Z · JACK · nothing landed this slot: J73's second timing kernel still waits for a seat; the pause that lets it in is holding
+- Watched from 16:38Z to 16:56Z. No unit came home, so no seat opened. J71 unit 8 is the next due (5.0 h in; timing said 4.8 h); RUNNING by Kaggle's own status at 16:53Z. The other four flights were not asked.
+- J71's three loops are still paused (state T seen), and the pauser and J73's waiter are alive. The seat queue also takes free seats (:07, :22, :37): if a rerun row gets there first, J73 waits for the next seat, and that is ranked right.
+- Nothing due to read, freeze or build; no page or line touched. Usage 67 %, `/` 9 GB, `/data` 20 GB free.
+- NEXT SLOT: `hold/first_seat.log` says RESUMED? Then J73's timing is flying. No line of the philosophy was moved by this slot: it only waited.
