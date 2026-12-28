@@ -7386,3 +7386,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - J71's three loops are still paused (state T seen), and the pauser and J73's waiter are alive. The seat queue also takes free seats (:07, :22, :37): if a rerun row gets there first, J73 waits for the next seat, and that is ranked right.
 - Nothing due to read, freeze or build; no page or line touched. Usage 67 %, `/` 9 GB, `/data` 20 GB free.
 - NEXT SLOT: `hold/first_seat.log` says RESUMED? Then J73's timing is flying. No line of the philosophy was moved by this slot: it only waited.
+
+## 2026-12-28 18:20Z · JACK · J73's second timing kernel is flying (17:43Z); two of J71's twenty units are home whole; every test the freeze needs passes
+- J71 units 8 and 15: 4 of 4 cells rc 0 at 300k each, not opened. Unit 8's cells took 5.68-5.78 h where the timing kernel said 4.82: a timed price reads about a fifth low, so J71 is about 116 kernel-h, not 96.
+- The pause did its work: J73's kernel was pushed 14 s after unit 8 came home, and J71's loops resumed 17 s later. Nothing left to un-pause.
+- Ran `test_hold` and `test_plate_job` whole on main (15:25Z had run only `test_known`): all pass. MY SLIP: together about 20 CPU-min on the box; the line is 15.
+- NEXT SLOT after about 19:45Z: main's `hold.known` on `hold/plate_timing.json`, then the order's freeze and three waiters, or the INBOX line. Usage 68 %. Served: 3, 4.
