@@ -4209,15 +4209,15 @@
         "detached:chain_e41m_3.log": 272.69,
         "detached:chain_e41m_4.log": 180.36,
         "detached:chain_e41m_5.log": 54.03,
-        "detached:reader.log": 27.2,
+        "detached:reader.log": 27.27,
         "detached:rescue_r5a.log": 16.92,
         "detached:rescue_r5b.log": 16.27,
         "detached:wait_b.log": 322.86,
-        "detached:wait_r5a.log": 341.43,
+        "detached:wait_r5a.log": 342.57,
         "detached:wait_r5b.log": 341.37,
         "detached:waiter.log": 16.12
       },
-      "used_s": 2046.1
+      "used_s": 2047.31
     }
   },
   "last_child_s": {
