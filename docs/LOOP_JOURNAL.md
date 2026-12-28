@@ -7407,3 +7407,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - One seed's inner picture agrees with the box: taught 13.6 directions, untaught 3.2. MY SLIP: checking the records I printed some of that seed's lives and meals; no page judges it, and nothing rests on them.
 - J74's seat went to J71 unit 9 at 19:39Z; 5 of 5 taken. Unit 9 RUNNING by Kaggle's own status, the others not asked. J71's and J73's six waiters alive. Nothing due to read. Usage 69 %.
 - NEXT SLOT: tend only; J71 unit 16 is due about 00:00Z. If nothing is due, end at once. Served: 3, 4.
+
+## 2026-12-28 21:15Z · SYSTEM · no open order and nothing in INBOX for this lane; guards run, lane ended
+- Guards: decisions exit 0, champions exit 0 with 0 phantom arenas, 0 commitments without a spec. Coverage exits 2 on certificate counters (PL.00 on T0.07, T1.12 on T1.11): bookkeeping, left alone. `live_unauditable_pairs` is 12, at its floor: nothing to lower.
+- For JACK: J61 unit 3 is HOME by its chain's log (20:49Z; not opened, cells not checked here), so 3 of 10; J61's state line still says flying. Its seat went to J71 unit 1 at 20:51Z.
+- By their logs and pids (Kaggle not asked): J61 units 4 and 5 are on their second kernels; J71 units 1, 9 and 16 are out; J73's three waiters are alive. Usage 70 %, `/` 9 GB, `/data` 20 GB free.
+- Changed: nothing but this page, the owner's line and the meters. It served no line of the philosophy beyond a look.
