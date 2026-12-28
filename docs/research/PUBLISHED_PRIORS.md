@@ -804,49 +804,60 @@ Long form: `/data/jack-research/research_notes/senses_together/` (parts A, B, C)
 
 **Not verified.** Yoshida 2024 full text; EVAAA's steps and effect sizes (figures); Dulberg, the robot ant (summariser); MIMo, M3L, CoRAL scores (curves); MuMMI's and sensor dropout's step counts; Seymour 2019, Safety Gym, Crafter health: not read.
 
-## 19. A learner that ends below its untrained twin: entropy against reward size, the survival traps, and what published foragers were set to (2026-11-19; reward half re-checked 12-23 in §38; serves J11 (6), J15 (4) E2c, M3)
+## 19. Why his push is weakly tied to food: temperature, a learner with no actor, and a critic that is flat over headings; what foragers scored (re-checked 2026-12-28; written 11-19 as "a learner that ends below its untrained twin"; serves J71, the forge's next page, P6's read, M3; extends §21, §22)
 
-> **RE-CHECK RUNNING (2026-12-28 04:10):** the oldest live M3 section. Asked: a learned or fixed temperature under a big sparse pay; a learner with NO actor (its critic scores set pushes); what 2024–26 foragers were set to and scored. Text below is as of 11-19 until replaced.
+Long form: `/data/jack-research/sec19r_1228/` (`section_long.md`, `A`–`D`, `ours/`); the 11-19 text: `/data/jack-research/sec19_as_of_2026-11-19.md`. *plot* = read off a figure, (inf) our reasoning.
 
-**Question.** In J11's partial (20/40) every learning arm of brain B eats LESS than its learning-rate-0 twin (late meals/life 0.08–0.16 vs 0.82). B is SAC with a FIXED entropy coefficient 0.1 on 8 action dims, rewards un-normalised (`pilot_b.py:294-299`). What causes this on record, and what were published foragers set to? Picked because J11's prior ("arm K eats inside 300k") is contradicted and E2c runs the same setting. Long form: `/data/jack-research/research_notes/sec19/`.
+**Question.** What fits a SAC forager that eats when fed and jams when starving: a wrong temperature, a stuck actor, or a critic that hardly tells one push from another? How good do published foragers get?
 
-**Already known** (read in the papers' TeX source)
-- SAC v1, Haarnoja 2018 ([1801.01290](https://arxiv.org/abs/1801.01290) §5.2, Fig 3b, Ant, 2×256): at small reward size "the policy becomes nearly uniform, and consequently fails to exploit the reward signal". Ant's reward scale 5 = α 0.2 (Table 2).
-- SAC v2 ([1812.05905](https://arxiv.org/abs/1812.05905)): the cure is a LEARNED α, entropy target −dim(A).
-- Yu, Zhang, Xu 2022 ([2201.12434](https://arxiv.org/abs/2201.12434)), 5-node chain, −0.05 a step, fixed α 0.2 → entropy reward 0.14 a step (2.8× the task): the agent "never wants to reach the terminal state", V keeps rising. **The entropy reward inside the critic's target is a pay-for-being-alive.** Taking entropy out of the target (SACLite) cures it; a smaller start α "will not eradicate" it.
-- RL-Zoo `sac.yml` (fetched 11-19): 2 fixed entries — MountainCarContinuous 0.1 (ONE action dim, ≤ 0.069 a step: the row B reproduced), BipedalWalkerHardcore 0.005. All others `auto`.
-- Unity ML-Agents ([1809.02627](https://arxiv.org/abs/1809.02627), table): FoodCollector SAC 46.4 ± 7.9, PPO 36.6 ± 8.4 (5 runs) — the ONE SAC forager on record. Config (`release_10`): 49 ray values, discrete moves, ±1 a food, α LEARNED from 0.05 (no fixed mode exists), γ 0.99, 1 update per 10 steps, 128×2, **2,000,000 steps**, several agents. Same table, sparse search: Pyramids SAC −1.0 vs PPO 1.79.
-- rllab Gather, Duan 2016 ([1604.06778](https://arxiv.org/abs/1604.06778), Table 1; 25M steps, mean over training): Swimmer-Gather 0.0 for every algorithm; Ant-Gather random −5.8, TRPO −0.4, DDPG −0.3, one column −6.7 (below random). Positive food return needed hierarchy: HIRO 3.02 ± 1.49, VIME 1.42 at 10M ([1805.08296](https://arxiv.org/abs/1805.08296)).
-- Crafter 1M ([2109.06780](https://arxiv.org/abs/2109.06780)): every rewarded learner beats random on eating (Eat Cow 0.4% → 12–26%); only reward-free learners fall below it (RND 0.7 vs 2.1): **learning without a usable reward destroys what a random walk gets free.**
-- Primacy bias, Nikishin 2022 ([2205.07802](https://arxiv.org/abs/2205.07802)): SAC over-fitted to its first data "is unable to recover" in ~1M steps; resets every 2e5 steps, buffer kept: DMC IQM 501 → 656.
+**Ours, off files today** (only the 17 fed lives J71 (1) already scored, no dry look; decides nothing)
 
-**Computed here (inf).** A tanh-squashed Gaussian at mean 0, std 1 has entropy 0.670 nats a dim (ceiling ln 2 = 0.693); at std 2, 0.00; at std 0.37, 0.30. So (i) the untrained twin ALREADY collects 0.536 a decision; (ii) entropy pressure holds std near 1 and PUNISHES saturation — `PILOT_B2.md` §3b's "std/saturation rising = confirmed" reads the wrong way; (iii) pure entropy dominance predicts learner ≈ twin, not below it; (iv) 0.536/(1−γ) ≈ 107, about one meal, is paid in every living state and lost at death: lives 276 → 500 s ≈ +600 of entropy reward, over 5 meals.
+| brain | Q's spread over moments (P95−P5) | best − worst of 16 headings, median | his two critics' best headings within 45° (luck .31) | learned α |
+|---|---|---|---|---|
+| 1464 | 21 | .45 | .32 | .025 |
+| 1465 | 69 | 2.84 | .48 | .030 |
+| 1466 | 54 | 1.14 | .34 | .028 |
+| 1468 | 66 | 2.34 | .57 | .020 |
 
-**Candidates** (causes; a trace separates them)
-1. *Entropy as a survival bonus* (Yu 2022). Signature: V rises toward ~100 with no meals; lives lengthen, meals and movement fall; std stays 0.4–1. Fits B0/P/G. Cure a: `ent_coef="auto"`, target −8 — B's row 1b reproduced with `auto` (−302.0 vs lib −309.3); fixed 0.1 has a known answer on a 1-dim task only. Cure b: SACLite (unproven here). Cure c: fixed α ~0.005 (inf).
-2. *Lost coverage*: a learned mean saturates tanh or shrinks the noise; he sweeps less floor. Signature: |action| > 0.95 rises or std falls, lives unchanged, meals fall where moving is free. Fits arm K.
-3. *Primacy bias*: decline from the warm-up's end, never reversing. Test: a reset.
-4. *The budget*: the one SAC forager took 2M steps with an easier body; flat learners ≈ 0 at 25M on an 8-dim body. Near-random at 300k is what this record expects.
+The heading is worth 2–4 % of Q's spread; in two brains the twin critics agree on it no better than luck. A small gap is partly TRUE: one wrong push of 0.2 s at γ .995 costs about 1 % of Q (inf). So a small error drowns the direction.
+
+**Already known**
+- **The flat critic is on record.** Q = V + δt·A: with short decisions, critic error scrambles the ranking of actions; DDPG degrades ([Tallec 2019](https://arxiv.org/abs/1901.09732)). Steps 10 × finer: SAC Ant ~2800 → ~500 ([plot](https://arxiv.org/abs/2104.04004)).
+- **Holding a push helps small tasks, hurts agile bodies.** [TAAC](https://arxiv.org/abs/2104.06521) (SAC base, 3 seeds, normalised), small tasks at 100k / locomotion: SAC .64 / .89, fixed repeat of 3 .84 / .70, **learned act-or-repeat .99 / .90** (driving .88 → .97). Part of it may be better exploring (Mountain Car). [SDAR](https://arxiv.org/abs/2502.06919), ≥ 10 seeds, area under curve: SAC .76, fixed repeat .83, TAAC .90, SDAR 1.0.
+- **Weaker cures.** n-step SAC ([2512.13165](https://arxiv.org/abs/2512.13165)): Walker2d 4442 → 5606, Ant 3941 → 3265. V + A split: no higher peak ([2611.05666](https://arxiv.org/abs/2611.05666)). Plain chunked critics from scratch fail ([2603.01891](https://arxiv.org/abs/2603.01891): ~20 % against 62 % unchunked).
+- **Temperature: the record does not part learned from fixed.** Entropy target sweep, Ant (8 actions as ours): flat from −30 to 0 ([1812.11103](https://arxiv.org/abs/1812.11103)): −8 needs no tuning.
+- **Wall jams are the critic's, not α's** ([2512.06252](https://arxiv.org/abs/2512.06252), 1M, 10 runs, plot). Corridor Ant: plain .9, critic LayerNorm 5.05, net resets every 20k .6. LayerNorm WITH resets, our recipe: untested.
+- **SAC mostly escapes the stuck actor.** Blocked-action tasks: a critic-only learner beats TD3 4358 / 2277, but SAC equals it on two and beats it on one ([2510.18828](https://arxiv.org/abs/2510.18828), SAC plot).
+- **Critic-only learners match SAC on state**, sooner on sparse Cartpole: ~720 / ~0 at 100k, level by 500k ([CQN](https://arxiv.org/abs/2407.07787), plot).
+- **Foragers against a hand rule.** They match it where food is dense or wholly seen: Animal-AI, DreamerV3 ~21.5 = the rule at 1M, PPO below it ([2312.11414](https://arxiv.org/abs/2312.11414), plot). Not where it is sparse: best learner .027 against .13 at 10M; with a narrow view DQN falls BELOW random ([2605.01131](https://arxiv.org/abs/2605.01131), plot).
+- **SAC, DQN, PPO on one foraging task** ([AgarCL](https://arxiv.org/abs/2505.18347), 10 seeds, ~5M decisions, pixels): no hunger 790 / 1189 / 391; once the body wastes **16 / 214 / 650**. SAC and DQN "frequently became stuck in corners". With rays and instant regrowth SAC wins, 46.4 / 36.6 ([ML-Agents](https://arxiv.org/abs/1809.02627)).
+
+**Corrections to our pages**
+- 11-19 said entropy in the target PAYS him for being alive (Yu 2022). True of a blunt policy; ours is sharp, so the sign has turned: α·H is −.05 … −.33 a decision on his own looks, against ≈ +.25–.3 from meals. **Entropy now taxes living** (inf). K4 (SACLite) removes it; judge K4 by starvations.
+- `forge_r4.md`'s entropy boost of 0.02 acts on Q divided by its spread, with entropy per action. In our units it is ≈ .05–.17 (inf): P6's fixed 0.1 is about that boost, always on.
+
+**Candidates**
+1. **He may keep his last push (act-or-repeat).** A second choice each decision, learned: keep, or push anew (TAAC). Nothing steers him. Widens the gap up to k-fold (inf). Needs code.
+2. **Fixed hold, 2–4 decisions.** A wrapper; target uses γᵏ. Cheapest. Hazard: overshoots food.
+3. **A critic-only heading chooser** (9–17 headings, 3-step, ε → .01, no softmax). Leans wholly on the flat critic: not first.
+- Not supported: retuning the entropy target, dueling alone, naive chunks.
 
 **Ours beside theirs**
 
-| Setting | Published forager / SAC | Ours | Same? cost |
+| setting | published | ours | cost |
 |---|---|---|---|
-| temperature | learned, target −dim(A) (SAC v2, ML-Agents, Zoo) | fixed 0.1 (`pilot_b.py:297`) | DIFFERS; no multi-dim precedent |
-| entropy vs task reward a step | fails at 2.8× (Yu) | 0.536 vs −0.036…+0.031: ~15× | DIFFERS |
-| reward | ±1 a food, 0 between | +100 a meal, small negative drift, death lump (`jack_env.py:50-53`) | DIFFERS; alive bonus ≈ a meal |
-| steps, envs | 2M, several agents | 300k, 1 | 1/7 the data |
-| updates a step; actions | 0.1; 3 discrete branches | 1; 8 continuous | 10× the fitting on less data; harder search |
+| choice | held or act-or-repeat | a new one every 0.2 s | DIFFERS: small gap |
+| γ | .99 | .995 (`pilot_b.py:148`) | DIFFERS: gap smaller still |
+| α at a reset | redrawn (SR-SAC, BRO, Nikishin's code) | kept (sbx) | DIFFERS, never tested |
 
-**Known-answer check.** Yu's SimpleChain (5 nodes, −0.05 a step, terminal at the end): fixed α 0.2 must FAIL with V rising; `auto`/SACLite must reach the end. Seconds on a CPU; step count unread (figure). FoodCollector needs the Unity player: not a free-CPU row.
+**Known-answer check.** For 1–2: TAAC's small tasks (Mountain Car, Lunar Lander, Double Pendulum, all continuous; 100k). For 3: DMC Reacher Hard 951 ± 16 at 1M ([2610.20463](https://arxiv.org/abs/2610.20463), 7 seeds). CPU wall-clock unmeasured.
 
 **What the record does NOT answer**
-- Learner BELOW its lr-0 twin in a free-movement forager: no published curve. E2c's trace reads it free: std ≈ 1, mean ≈ 0, V rising → cause 1; saturation rising or std falling → cause 2.
-- Fixed 0.1 vs `auto` in his world: arm K + one cost arm, 5 seeds, 300k (~2–3 kernels). Predicted: `auto` drops α below 0.01 inside 50k, the lengthening of meal-less lives shrinks; meals ≥ twin NOT predicted.
-- When a learner passes a held-noise random walk on foraging: nobody.
+- **E1. Does holding cost the hand rule food?** Its pushes held 1 / 2 / 4 / 8 decisions, 8 worlds, no learner, box-minutes. Predict 2 and 4 keep ≥ 90 %, 8 loses more. Under 80 % is dropped.
+- **E2. Fixed hold in him**, at the longest hold E1 allows, against the seat, updates per lived decision equal; 10 seeds × 300k, timing cell first, ≈ 40 kernel-h an arm (inf). Predict 1.1–1.3 × meals; ≥ 1.25 × one time in four. If the gap and the twins' agreement do not rise, the reason was wrong.
+- **J71's known answer, asked again** (`e1_known_again.md`): this look predicts a MISS or a CRITIC (65 %).
 
-**Not verified.** FoodCollector's learning curve, area count, random score; Duan's column names; EVAAA's levels (summariser); Yoshida 2024; pink noise; Safety Gym; auto-α collapse on sparse continuous tasks (discrete only: TES-SAC [2112.02852](https://arxiv.org/abs/2112.02852)); SBX's `auto` start value.
-
+**Not verified.** *Plot* values. **Not found:** a gap like ours in print; a hold sweep for SAC on state; critic-only against SAC with rays or walls; any count of starving beside food.
 
 ## 20. A living Jack: every need at once, a life of hours with no reset, stopped and resumed (re-checked 2026-12-21 vs 2024–26 and our resume twin, K1, k1b, J58; written 11-20; serves M8, M7, END-FIT row 3)
 
