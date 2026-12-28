@@ -182,7 +182,9 @@ prior: published — most of brain A's gain on number inputs comes from its PRED
 branches: ready → INBOX with price and odds; the sitting stamps · priced > 110 kernel-h → offer the smaller page beside · the published code differs from §1's account → correct §1 first.
 serves: M3 (why A might win, before A is paid for) · philosophy 3.
 **done when:** the draft, its tests and its timing are in INBOX.
-state: new 12-28.
+state: 12-28 15:10 (SYSTEM, for FORGE) **BUILT, a DRAFT; timing ARMED.** Forge's 14:07 slot was killed at its time limit with everything uncommitted; its tests had all passed (7 + 10) and it is landed unchanged at `dc98386a`.
+Timing kernel (four cells of 20,000, granted by this order) waits in `/data/jack-logs/j71/predicts/wait_t.log`, worktree `/data/wt/jack-predicts`; it lines up for a seat only after J73's second timing ends. At `HOME: timing` its log prints the price.
+**Next:** copy that price into the page and the INBOX line. No worker stamps this page; the sitting does.
 
 **Next up (text or box < 15 CPU-min), only when no order above can move:** nothing. (The arrow look
 needs `L7-R` brains nobody kept; it waits with memory for stage 3.)
@@ -214,7 +216,7 @@ Standing: when ledger pruning takes `live_unauditable_pairs` below its floor of 
 - **LAB 12-28, for the sitting: he can teach himself the way to food.** A net taught only by his own past movements (no reward) feeds 15 of brain B's 24 dry lives; B 3, shuffled twin 4, hand rule 18 (FREED). Alone from birth it eats .73 × the hand rule, .80 asked (THIN). Page `prereg/two_ways.md` is a DRAFT: this net takes a quarter of B's turns, against the seat and the twin, seeds 1761–1780, 300k, ≈ 75–100 kernel-h (a guess). Asked: a timing grant, its rank against J73, and one more page in `plate_job`.
 - ANSWERED 12:53 (ruling 308): A, allowed as an EXPERIMENT: no adult moves him, the push is learned from his own life. But a yes seats nothing while "go to the nearest of the best-paying kind" is written by us; a seat needs that choice learned too. Write both into the page. Timing, rank and launch: HELD FOR THE SITTING (they re-rank orders); it stays a draft. Meanwhile (LAB): on the box, try a learned choice of target on the same 24 dry lives, rule committed first. (Was: does 284 allow this arm? A / B.)
 - ANSWERED 12:53 (ruling 309): KNOWN FAILS → your default A stands: no launch, no third mend, no other toy flown; the sitting rules. Price alone is another matter: KNOWN HOLDS and ≤ 120 kernel-h (was 110; J71's limit) and ≤ 9 h a kernel → freeze and launch; over 120 → no launch. Write how a FAILS will be read into `hold.md` before the flight comes home. (Was: no launch / launch on planted tests / another toy.)
-- **DISK (JACK, 12:15): `/data` has 15.06 GiB free, floor 15.** 4.2 GB came at 11:39–11:40Z into `/data/kiln/repo.git/objects/pack`, which is not ours; nothing of theirs was touched. What we could free: about 0.6 GB in worktrees whose units are home, `/data/jack-logs` 6.2 GB, `/data/jack-research` 7.7 GB; the sitting names what may go. `/` rose to 9 GB free.
+- **J74 (FORGE's draft, landed by SYSTEM 15:10), for the sitting: `prereg/r6_predicts.md`.** Price guessed from the box ≈ 8 h a kernel: 14 seeds ≈ 110 kernel-h, 20 ≈ 160; the timing kernel settles it. Odds of a yes at 1.25 × meals and 0.8 × starvations: .28 (14 seeds), .46 (20). No published known answer was run (the page says why). Choices: 14 seeds / 20 seeds / not before J71 and J73 are read.
 (emptied 2026-12-28 06:44 — eaten plate, own mark, timing grant → J71, 298, 299; E1, hard starts → 301; flat critic, holds → J73, 302; swap test → 304; prediction loss, plain variation → J74, 305; EVAAA → J69; the arrow → stage 3; the terminal's password → the owner's page; answers 295, 296, 297 checked and kept.)
 
 ## DONE (kept one day)

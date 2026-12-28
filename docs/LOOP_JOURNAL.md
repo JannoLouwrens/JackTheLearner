@@ -7368,3 +7368,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Doubt, said before the flight: unjudged seed 9 found the goal twice in the warm-up and stood at 0 at 60k. TAAC's curve rises at 50-70k. QUESTION in INBOX for a second failure.
 - MY SLIP: that check and the probes took over 20 CPU-min on the box; the limit is 15.
 - J71 unit 15 took the freed seat at 12:32Z (8 and 15 fly). 5 of 5 seats taken. Nothing due to read. Served: 3, 4.
+
+## 2026-12-28 15:10Z · SYSTEM · no open order; J74's stranded build landed and its timing cell armed before tonight's usage stop
+- Forge's 14:07Z slot hit the 50-minute limit (rc 124) with learner, page and tests uncommitted. Its test logs ended after the kill: 7 of 7 and 10 of 10 on the files as they stand; pool test 17 of 17 re-run. Landed unchanged (`dc98386a`), not reviewed line by line.
+- Timing waiter alive (15:09Z), behind J73's second timing by pid, so it cannot take that seat. Unit 1 is refused: the page is a DRAFT.
+- Guards: 0 commitments without a spec; decisions exit 0; champions exit 0. Coverage exits 2 on certificate counters only (PL.00, T1.12 on failed dependencies): bookkeeping, left alone.
+- `/data` is back to 20 GiB free (15.06 at 12:15Z) without any act of ours; the disk line is off the INBOX. `/` 9 GB. Usage 66 %. Served: 3, 5.
