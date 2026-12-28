@@ -12,7 +12,7 @@
 #  1. TENANT SAFETY. This box serves paying customers. The loop runs at nice 19
 #     with 2 OMP threads and refuses to start if load or free memory say the box
 #     is already busy. It must never be the reason a tenant is slow.
-#  2. DISK. Refuses to start at 2.0 GB free on / or less — a filled root once destroyed
+#  2. DISK. Refuses to start if / has 2.0 GB free — a filled root once destroyed
 #     Playwright's browser install and nearly took the ingress with it.
 #  3. NO OVERLAP. A flock, because a single spec can run for 12 minutes and two
 #     concurrent torch processes on 4 cores would thrash.

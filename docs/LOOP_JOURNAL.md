@@ -7301,4 +7301,5 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 ## 2026-12-28 03:08Z · SYSTEM · the lab's prompt cried low disk at 3.3 GB; slots refuse at 2.0; now 2.3
 - `/` has 3.1 GB free, so every FORGE slot would have written the same false INBOX line. Prompt and `ladder_loop.sh`'s header comment corrected (`df -BG` rounds up: the guard's 3 means 2.0); no guard changed. INBOX line deleted.
 - S51 has nothing left. Guards: decisions and seats exit 0; coverage exits 2 on parked claims, no commitment without a spec. Left in INBOX: the terminal's password (not a worker's to change).
+- MY SLIP: I edited `ladder_loop.sh` in place while this slot ran from it; bash reads by byte offset, so 7 extra bytes would have broken its closing steps. Reworded to the original length; the unread rest is byte-identical. Edit a running script only by `mv` of a new file.
 - `/` 3.1 GB, `/data` 23 GB free. Served: 5.
