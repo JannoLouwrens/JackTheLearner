@@ -4,7 +4,7 @@
 Every line here is backed by an experiment that could have failed;
 `experiments/ledger.json` holds the evidence.
 
-## 113 / 271 demonstrated
+## 115 / 271 demonstrated
 
 `[x]` proved · `[!]` failed, needs a fix · `[-]` blocked by a dependency · `[ ]` not run
 
@@ -307,7 +307,7 @@ Every line here is backed by an experiment that could have failed;
       - _asserts:_ Under `Spec.gate_mode='screen'` an arm below the 3-sigma learning gate is ELIMINATED rather than VOIDing the run, and every guard that makes that safe holds: two survivors are still required, the winner still cleared 3 sigma, the eliminated arms are still recorded, an escaped control still inverts the verdict to VOID, `validity` behaves exactly as before, and the mode is refused without a written rationale on the committed Spec.
       - _dies if:_ Any of the seven properties failing — above all P2: if `screen` changes the verdict of PS.01/J round 1, the mode was reverse-engineered to rescue the run that motivated it and must be reverted.
       - _then delete:_ `Spec.gate_mode='screen'` itself. If the battery cannot be made to pass, the mode is deleted and detector bakeoffs go back to escalating to the owner instead.
-- [!] **T0.23** A mistyped command cannot spend the GPU budget  — bad_argv_never_dispatched=True; bad_argv_refused=True
+- [x] **T0.23** A mistyped command cannot spend the GPU budget
       - _asserts:_ An argv containing any token the runner does not recognise is REFUSED whole — non-zero exit, and no spec dispatched, not even the ones it did recognise — while every well-formed argv (a read-only command, a bare spec id) behaves exactly as before.
       - _dies if:_ The runner reaching `cmd_run` for a spec named beside an unrecognised token, or the guard refusing an argv that was always legal.
       - _then delete:_ The claim that reading `experiments.run`'s output tells you what it did. If a token can be ignored, the command you typed and the command that ran are different commands.
@@ -772,7 +772,7 @@ Every line here is backed by an experiment that could have failed;
       - _dies if:_ No contrast vs the twin (the drive fails to couple to behaviour even when the behaviour is only 'stay where you already are'); or the contrast survives in the warm world (an enclosure preference wearing a thermal costume); or no working-vs-cosmetic differential (he cannot tell warmth even while standing in it).
       - _then delete:_ 'Too cold kills him' as a live claim. If a creature that only has to STAY under a roof to survive still shows no drive-coupled sheltering, the thermal drive teaches nothing at any horizon, and the shelter story is ours, not his.
 - [x] **XL.00** He dies, he reappears somewhere he did not choose, and the diary crosses
-      - _asserts:_ With `lethal=True`, W0 ends a life when energy or integrity reaches zero at the rate the drive arithmetic predicts (a resting body's implied 1/b is within 2% of 600 s at two independent starting charges); the body reappears at a pose drawn UNIFORMLY from the legal spawn set (chi-square z <= 4 over 20,000 draws), always legal, and statistically INDEPENDENT of where it died (two-sided permutation p >= 0.01 on paired-vs-shuffled death->spawn distance); the diary survives every death with a life index covering every life; and a NON-LEARNER's lives do not lengthen across >= 12 lives (two-sided permutation p >= 0.01 on the life-length slope).
+      - _asserts:_ With `lethal=True`, W0 ends a life when energy or integrity reaches zero at the rate the drive arithmetic predicts (a resting body's implied 1/b is within 2% of 600 s at two independent starting charges); the body reappears at a pose drawn UNIFORMLY from the legal spawn set (chi-square z <= 4 over 20,000 draws), always legal, with `born_free=True` never deeper than SPAWN_PENETRATION in anything but the floor (0 of 400 births a seed), and statistically INDEPENDENT of where it died (two-sided permutation p >= 0.01 on paired-vs-shuffled death->spawn distance); the diary survives every death with a life index covering every life; and a NON-LEARNER's lives do not lengthen across >= 12 lives (two-sided permutation p >= 0.01 on the life-length slope).
       - _dies if:_ Death never fires; or the implied drain disagrees with the arithmetic; or a spawn lands inside geometry; or the spawn distribution is non-uniform or correlated with the death site - which is `LT` 2.1's objection arriving through the respawn, an experimenter-supplied curriculum; or the diary does not survive; or the non-learner's lives lengthen anyway, in which case LC.03's `life_gain` measures the WORLD and every learning-core verdict built on it is void.
       - _then delete:_ W0-2 and W0-3 as implemented, and with them LC.03/LC.04 - the learning-core bakeoff scores `life_gain` and `cross_life_transfer`, neither of which exists if death, the respawn or the diary is broken. A wrong answer here is not a wrong answer about the world; it is a wrong answer about every arm scored in it.
 
@@ -1193,7 +1193,7 @@ Every line here is backed by an experiment that could have failed;
 
 ### Tier 0 — HARNESS — can we measure anything?
 
-- [!] **T0.32** The real-time factor is measured, recorded, and gates long runs  — achieved_s=1.208; ceiling_admitted=False
+- [!] **T0.32** The real-time factor is measured, recorded, and gates long runs  — achieved_s=1.21; ceiling_admitted=False
       - _asserts:_ For any declared control path, the harness measures sim-seconds per real second before a long run starts, and REFUSES a run whose projected duration exceeds the spec's timeout or the box's tenant-safety budget.
       - _dies if:_ A long run launching with a projected duration past its own timeout, OR a projection that differs from the achieved duration by >25%.
       - _then delete:_ Nothing directly; it prevents burning a Sunday quota on a run that could never have finished.
@@ -1205,9 +1205,9 @@ Every line here is backed by an experiment that could have failed;
       - _asserts:_ Every launch through scripts/launch_detached.sh is admitted against the same day ledger as the runner's children BEFORE it detaches, and bills its measured wall clock incrementally as it runs — split across the calendar days it spans — so a multi-day child appears in every day it occupied and a group-killed child undercharges by at most one heartbeat.
       - _dies if:_ A detached child that runs without moving the budget, a midnight-straddling interval billed to a single day, or an undercharge after SIGKILL of the process group exceeding one heartbeat plus slack.
       - _then delete:_ Nothing on the ladder; it protects the tenants, which SYSTEM.md ranks above the ladder.
-- [!] **T0.35** An implementation dependency cannot go undeclared  — compile_failures=0; compile_failures_named=[]
+- [x] **T0.35** An implementation dependency cannot go undeclared
       - _asserts:_ Every registered spec's implementation module, parsed statically (never imported), declares in IMPL_DEPS every repo-root module it imports at ANY nesting depth — except a named, shrink-only grandfather set of today's 35 measured violators, which may only lose entries — and every registered module compile()s (dp_04 carried a statement above its future-import for seven days; ast.parse accepts that, compile() refuses it).
-      - _dies if:_ A repo-root import absent from both IMPL_DEPS and the grandfather set (a NEW undeclared dependency, on any spec), a grandfather entry that no longer matches a live violation (stale allowlist = licence for silent regression), a registered module that does not compile, or the detector missing the lazy known-positive fixture / firing on the declarer fixture.
+      - _dies if:_ A repo-root import absent from both IMPL_DEPS and the grandfather set (a NEW undeclared dependency, on any spec), a grandfather entry that no longer matches a live violation (stale allowlist = licence for silent regression), a registered module that does not compile, a declared path that names no file (ruling 290), or the detector missing the lazy known-positive fixture / firing on the declarer fixture.
       - _then delete:_ The assumption that a green STALE-CLAIMS lane means the board is fresh. It means the DECLARING third of the board is fresh; this spec makes the other two thirds unable to hide.
 - [x] **T0.36** The blocker ranking's `frees` is the set repair buys
       - _asserts:_ For every terminal blocker `run blocked` ranks, every spec it lists under `frees` has nothing BROKEN left in the way once that root alone is repaired and re-run — checked by counterfactual against the live ladder, and against three hand-built graphs whose answers are written down first (the `_RANKER_FIXTURE` the shipped docstring has named, and nothing has ever supplied).
