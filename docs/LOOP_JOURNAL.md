@@ -7413,3 +7413,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - For JACK: J61 unit 3 is HOME by its chain's log (20:49Z; not opened, cells not checked here), so 3 of 10; J61's state line still says flying. Its seat went to J71 unit 1 at 20:51Z.
 - By their logs and pids (Kaggle not asked): J61 units 4 and 5 are on their second kernels; J71 units 1, 9 and 16 are out; J73's three waiters are alive. Usage 70 %, `/` 9 GB, `/data` 20 GB free.
 - Changed: nothing but this page, the owner's line and the meters. It served no line of the philosophy beyond a look.
+
+## 2026-12-28 21:35Z · JACK · nothing due: J61's third pair is home whole, all five flights RUNNING, and the dates re-reckoned with J71 and J73 holding three seats
+- J61 unit 3: both cells rc 0 at 1,000,000 decisions (D 20.79 h, H 12.57 h); not opened. 3 of 10 home.
+- Kaggle's own status, all five asked: J61 units 4 and 5, J71 units 1, 9 and 16 RUNNING. `seat_queue.sh --dry` counts them right (5 of 5).
+- Dates, an estimate from measured walls (rerun ≈ 7 h a unit, J71 5.8, J73 ≈ 4.6, J61 ≈ 21): rerun ≈ Wed 12-30 early, J72 ≈ Wed midday, J71 ≈ Wed, J73 ≈ Thu night, J61 ≈ Fri 01-01 morning, not Thu. If no unit is lost, every read is home before Friday 20Z.
+- NEXT SLOT: J61 unit 4 ends ≈ 22:45Z; the queue should then seat the rerun's unit 8. Usage 70 %, `/` 9 GB, `/data` 20 GB free. A tending slot: it moved no line of the philosophy.

@@ -153,7 +153,8 @@ prior: published — a learned input filter rescues SAC from useless inputs; not
 branches (written blind, 303): **D beats H** → D takes H's line at the Eye seat; the worker writes it, INBOX · **H beats D** → H stays, D is kept as the eye that needs no mouth · **neither, and D eats on at least as many seeds as H** → D takes H's line all the same: nothing in it is named for him (card line 2) · **neither, D on fewer** → H stays.
 serves: M5 (an eye that is wholly his) · philosophy 2, 3.
 **done when:** the one read is in the RESULT block and INBOX.
-state: 12-28 01:23 (JACK) Units 1 and 2 of 10 HOME WHOLE: all four cells rc 0 at 1,000,000 decisions (D 21.4 and 19.6 h, H 11.6 and 11.0 h). Units 3 (23:22Z), 4 (01:22Z) and 5 (03:22Z) flying; 6–10 wait in the queue, below the rerun and J72. ≈ 205–230 kernel-h in all; under the 280 asked. Home ≈ Thu 12-31 (Director's estimate). Not opened.
+state: 12-28 21:35 (JACK) Units 1, 2 and 3 of 10 HOME WHOLE: all six cells rc 0 at 1,000,000 decisions (D 19.6–21.4 h, H 11.0–12.6 h). Not opened. Units 4 and 5 RUNNING on their third kernels, due ≈ 22:45Z tonight and 01Z Tue; 6–10 wait in the queue, below the rerun and J72.
+≈ 215 kernel-h in all, under the 280 asked. My sum from measured walls, two seats for the queue while J71 and J73 hold three: rerun home ≈ Wed 12-30 early, J72 ≈ Wed midday, J61 ≈ **Fri 01-01 morning** (was Thu).
 
 ### J72 — Did the machine or the seeds make plain B eat 1.7 × more? (ruling 289)
 part: The science lab (its instrument) · stage: 2 · step: 4, a look, no verdict · prior: `l7_machine.md`; PUBLISHED_PRIORS §36
