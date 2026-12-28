@@ -97,6 +97,25 @@ def test_births_are_free():
     refused(lambda: J.dress(B2.make_world, "three", "O", 100, {}), "no arm")
 
 
+def test_the_last_redraw_is_not_at_the_end():
+    """What reaches the learner for a whole run: five redraws, none at 300,000; and the arm is handed back untouched."""
+    got, was, cfg = [], B.run_b, B2.arm_cfg
+
+    def look(s, T, **kw):
+        got.append((T, kw["param_resets"]))
+        raise KeyError("seen")
+    B.run_b = look
+    try:
+        J.cell("four", "O", 1721)
+    except KeyError:
+        pass
+    finally:
+        B.run_b = was
+    assert got == [(300_000, [50_000, 100_000, 150_000, 200_000, 250_000])], got
+    assert B2.arm_cfg is cfg and 300_000 in cfg(J.BRAIN)["param_resets"]
+    assert J.redraws([50_000, 100_000], 30_000) == [50_000]
+
+
 def test_plans():
     for p in J.PAGES:
         flat = [c for u in J.UNITS for c in J.plan(p, u)["cells"]]

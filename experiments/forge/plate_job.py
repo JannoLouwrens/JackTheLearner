@@ -50,6 +50,12 @@ def due(decisions) -> int:
     return -(-int(decisions) // CHUNK) * CHUNK
 
 
+def redraws(marks, decisions) -> list:
+    """K1's marks below the run's own end. A mark AT the end (300,000 here) would redraw the nets after the last decision and save a newborn (scout, 12-28).
+    No decision is lived after it, so meals and starvations cannot differ. A run shorter than the first mark keeps that one, which never comes."""
+    return [m for m in marks if m < decisions] or list(marks[:1])
+
+
 def _outer():
     from experiments.pilot_b import _Wrapper
 
@@ -117,16 +123,17 @@ def dress(own_make, page, arm, decisions, holder):
 
 def cell(page, arm, seed, decisions=T, keep=None) -> dict:
     from experiments import pilot_b as b, pilot_b2 as b2
-    R, h, made, own_make, own_b = b2.PILOT_RULE, {}, [], b2.make_world, b.make_b
+    R, h, made, own_make, own_b, own_cfg = b2.PILOT_RULE, {}, [], b2.make_world, b.make_b, b2.arm_cfg
 
     def catch(*a, **k):
         made.append(own_b(*a, **k))
         return made[-1]
     b2.make_world, b.make_b = dress(own_make, page, arm, decisions, h), catch
+    b2.arm_cfg = lambda a: dict(own_cfg(a), param_resets=redraws(own_cfg(a)["param_resets"], decisions))
     try:
         r = b2.run_pilot_cell(BRAIN, seed, R["food_floor_only"], T=decisions, eye_frame=R["eye_frame"], motor_frame=R["motor_frame"], native_substep=R["native_substep"])
     finally:
-        b2.make_world, b.make_b = own_make, own_b
+        b2.make_world, b.make_b, b2.arm_cfg = own_make, own_b, own_cfg
     r.pop("trace", None)
     w = h["w"]
     r.update(page=page, plate=arm, born_free=True, senses=int(w.observation_space.shape[0]), looks_with_food=w.looks, nearest_feeds=w.ready, looks_with_a_mark=w.shown)

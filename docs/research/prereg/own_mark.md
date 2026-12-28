@@ -1,6 +1,12 @@
 # He marks the food he just emptied, himself (`experiments/own_mark.py`; plan parts: Learning to eat + Memory; seats Attention (VACANT), Working memory)
 
-**STATUS: DRAFT 2026-12-27 (LAB). No learner has lived with it. Whether it flies, and beside or instead of `ripe_look.md`, is the sitting's.**
+**STATUS: FROZEN 2026-12-28 by the Director (rulings 298, 299): the FOUR-arm page, choice 1.** Z zeros · S the world's true sign · O his own mark · F the false mark; 20 seeds (1721–1740), 300,000 decisions, `born_free=True`,
+brain B + K1. Judged: O over Z and F, by the rule below, unchanged. Price limit 120 kernel-h by the timing cell; above it, stop and INBOX.
+**What it is and is not (ruling 299).** The mark is CARRIED FOR HIM by a hand-written tracker from his own senses; he learns only what it means. A yes therefore opens a race for a LEARNED memory of what he emptied and seats nothing as it stands.
+**The question is starvation, and no pilot has asked it:** in both pilots the hand rule starved 0 times in every arm, and the 24 dry lives behind J71 held no eaten food. That a life among empty plates taught him to distrust his eyes is a guess; this page is its test.
+A yes here is on B + K1; if turned memories take the seat (J64), it is asked once more on them before anything is adopted.
+**Beside, after the read, deciding nothing (scout 12-28, N1):** on stored looks from O's brains, his push with the mark as lived, faded to 0, moved to another food he sees, and (control) an equal change in bins without food. Its rule is committed before it is run.
+**Mended before the stamp:** redraws at or past a run's own end are dropped (`plate_job.redraws`), or every brain kept here would be newborn. A sound cell reads `param_resets_done` 5.
 
 **Question.** A food he has just eaten looks like food and feeds nobody for ≈ 251 decisions. `ripe_look.md` asks what happens if the WORLD shows that. Here the world stays as it is and he
 carries the knowledge: does brain B, raised with a mark of its own on the food it emptied, eat more or starve less?

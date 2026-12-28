@@ -1,6 +1,6 @@
 # Raise him where an eaten food looks eaten (`experiments/ripe_look.py`, `ripe_page.py`; J71; plan part: His world + Learning to eat)
 
-**STATUS: DRAFT 2026-12-27 (ruling 296: prepared, not flown). No cell is lived, nothing is stamped. World-rule races are stopped (order page); whether this is an exception, and whether it goes before hard starts, is the sitting's.**
+**STATUS: DRAFT, NOT TAKEN 2026-12-28 (ruling 298): its true sign flies as arm S of `own_mark.md`. (Was: prepared under 296, not flown.) No cell is lived, nothing is stamped. World-rule races are stopped (order page); whether this is an exception, and whether it goes before hard starts, is the sitting's.**
 
 **Question.** A food he has just eaten keeps the look of food and feeds nobody for about 50 s (≈ 251 decisions). Nothing tells him. Raised with a look that tells, does he eat more or starve less?
 
