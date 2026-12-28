@@ -1793,3 +1793,7 @@ Long form: `/data/jack-research/sec39_keep/` — `A/` store size, `B/` batch mix
 
 **What the record does NOT answer.** One search found no test of one foraging world with the regrowth shown against hidden. How much a memoryless SAC learner loses to it is unknown.
 **Not verified.** Whitehead & Ballard's full text; which version of `trp_env` the 2024 papers ran; other regrowing worlds (NetHack, Neural MMO, Melting Pot) were not opened.
+
+## 41. A way to places learned from his own past, beside the learner that is paid: does it help, and can he learn WHERE to go too? (2026-12-28; serves `prereg/two_ways.md`, `lab_own_way.py`, ruling 308, M3; plan parts "Learning to eat" + "The science lab")
+
+*(started 12-28 16:10Z; being filled in this slot; notes: `/data/jack-research/sec41_ownway/`)*
