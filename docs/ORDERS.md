@@ -142,7 +142,7 @@ branches: **turned: yes** → the seat moves (303): the worker writes B + K1 + t
 serves: M3 (his learning rule, by race), M7 · philosophy 3, 7.
 **done when:** both are read once.
 state: 12-28 12:15 (JACK) Turned: ALL six units home whole (24 cells rc 0, 500k, not opened); its read waits only for the rerun.
-Rerun: units 1–7 of 14 home and whole (21 cells, rc 0; no result opened); 8–14 are next in the queue.
+Rerun: units 1–7 of 14 home and whole (21 cells, rc 0; no result opened); 8 flies since 22:37Z (RUNNING), 9–14 are next in the queue.
 The swap test is READ and filed: CURE only. He carries his whole life; no smaller store is bought in stage 2 (304).
 Check a kernel ONLY with `python3 /data/jack-logs/whole.py FILE.json`. A STOP in `wait_r5a.log` / `wait_r5b.log` is NOT yours to repair: read `rescue_r5a.log` / `rescue_r5b.log` beside it; only a STOP there needs a worker.
 
@@ -153,7 +153,7 @@ prior: published — a learned input filter rescues SAC from useless inputs; not
 branches (written blind, 303): **D beats H** → D takes H's line at the Eye seat; the worker writes it, INBOX · **H beats D** → H stays, D is kept as the eye that needs no mouth · **neither, and D eats on at least as many seeds as H** → D takes H's line all the same: nothing in it is named for him (card line 2) · **neither, D on fewer** → H stays.
 serves: M5 (an eye that is wholly his) · philosophy 2, 3.
 **done when:** the one read is in the RESULT block and INBOX.
-state: 12-28 21:35 (JACK) Units 1, 2 and 3 of 10 HOME WHOLE: all six cells rc 0 at 1,000,000 decisions (D 19.6–21.4 h, H 11.0–12.6 h). Not opened. Units 4 and 5 RUNNING on their third kernels, due ≈ 22:45Z tonight and 01Z Tue; 6–10 wait in the queue, below the rerun and J72.
+state: 12-28 22:45 (JACK) Units 1–4 of 10 HOME WHOLE: all eight cells rc 0 at 1,000,000 decisions (D 19.6–21.4 h, H 11.0–13.0 h). Not opened. Unit 5 RUNNING on its third kernel, due ≈ 01Z Tue; 6–10 wait in the queue, below the rerun and J72.
 ≈ 215 kernel-h in all, under the 280 asked. My sum from measured walls, two seats for the queue while J71 and J73 hold three: rerun home ≈ Wed 12-30 early, J72 ≈ Wed midday, J61 ≈ **Fri 01-01 morning** (was Thu).
 
 ### J72 — Did the machine or the seeds make plain B eat 1.7 × more? (ruling 289)

@@ -7419,3 +7419,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Kaggle's own status, all five asked: J61 units 4 and 5, J71 units 1, 9 and 16 RUNNING. `seat_queue.sh --dry` counts them right (5 of 5).
 - Dates, an estimate from measured walls (rerun ≈ 7 h a unit, J71 5.8, J73 ≈ 4.6, J61 ≈ 21): rerun ≈ Wed 12-30 early, J72 ≈ Wed midday, J71 ≈ Wed, J73 ≈ Thu night, J61 ≈ Fri 01-01 morning, not Thu. If no unit is lost, every read is home before Friday 20Z.
 - NEXT SLOT: J61 unit 4 ends ≈ 22:45Z; the queue should then seat the rerun's unit 8. Usage 70 %, `/` 9 GB, `/data` 20 GB free. A tending slot: it moved no line of the philosophy.
+
+## 2026-12-28 22:45Z · JACK · nothing due: J61's fourth pair is home whole and the queue gave its seat to the rerun's unit 8, as ranked
+- J61 unit 4: both cells rc 0 at 1,000,000 decisions (D 20.72 h, H 13.01 h); not opened. 4 of 10 home.
+- Rerun unit 8 pushed 22:37Z. Kaggle's own status, all five asked: J61 unit 5, J71 units 1, 9 and 16, rerun unit 8 RUNNING. J71's and J73's six waiters alive.
+- Nothing to read, freeze, launch or build. Usage 70 %, `/` 9 GB, `/data` 20 GB free.
+- NEXT SLOT: J71 unit 16 is due about 00:00Z, J61 unit 5 about 01Z. A tending slot: it moved no line of the philosophy.
