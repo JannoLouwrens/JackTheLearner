@@ -7325,7 +7325,7 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - MY SLIP: the first look was launched by a chained command although its test had failed and its rule was not committed. Stopped within the minute, no result file existed; committed, then started afresh.
 - `/` 3.0 GB, `/data` 23 GB free. Served: 3, 4.
 
-## 2026-12-28 08:45Z · JACK · J73: the held-push page is complete with a control that must fail (held 64); only its timing kernel stands between it and the seats
+## 2026-12-28 08:34Z · JACK · J73: the held-push page is complete with a control that must fail (held 64); only its timing kernel stands between it and the seats
 - Ruling 306 written into page and reader: X above B on either number = no yes, planted and caught. Odds redrawn with a poor control: false yes .02 to .03; a true 1.2 × is seen .46 of the time, 1.3 × .72.
 - Bug found: a hold cut by death moves the clock off the 32s, and the timing asks 30,000 (no multiple of 32), so its own reader could have refused a whole cell. Mended in main; the armed kernel was left alone and is priced from main.
 - X held 64, box, 30,000 decisions, seed 1740 (judged by no page; no meal printed): nets finite, 25,280 updates, Q spread 110 against 1.5 in a young B. It may lose by an inflated critic as well as by the hold; the page says so.
