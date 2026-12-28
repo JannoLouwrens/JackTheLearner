@@ -1796,4 +1796,46 @@ Long form: `/data/jack-research/sec39_keep/` — `A/` store size, `B/` batch mix
 
 ## 41. A way to places learned from his own past, beside the learner that is paid: does it help, and can he learn WHERE to go too? (2026-12-28; serves `prereg/two_ways.md`, `lab_own_way.py`, ruling 308, M3; plan parts "Learning to eat" + "The science lab")
 
-*(started 12-28 16:10Z; being filled in this slot; notes: `/data/jack-research/sec41_ownway/`)*
+Long form: `/data/jack-research/sec41_ownway/{A,B,C}/report.md`, our looks in `ours/`. *plot* = the paper gives a curve only; (inf) = our reasoning.
+
+**Question.** A net taught by his own movements (Way) feeds 15 of brain B's 24 dry lives; B 3. If it drives a quarter of his turns, does B eat more? Can the choice of target be learned too?
+
+**Already known**
+- **Nearest test: a goal-reacher drives .2 of the stretches, the paid learner .8, one replay** ([1909.10618](https://arxiv.org/abs/1909.10618), 4 ant tasks, 10M, 5 seeds, *plot*). Equals a full hierarchy on all but one; five paid learners taking turns do too. Its goals were random, returns 3-step.
+- **Two SACs taking turns, sparse 2-D navigation, 300k** ([2503.18234](https://arxiv.org/abs/2503.18234)): .235 ± .184 → .403 ± .042; plain SAC 0. Share .08–.24: flat.
+- **A weak guide gives nothing** ([2204.02372](https://arxiv.org/abs/2204.02372), 1M, 20 seeds): ant maze 15.7 → 81.5 with a fair one, 0 → 0 with a poor one.
+- **Data hazard low:** half own data cures a learner fed another's ([2110.14020](https://arxiv.org/abs/2110.14020), DQN); B keeps 75 %.
+- **Learning from relabelled past without a critic is quick but roundabout.** Point world, random data, return of 50 ([2202.04478](https://arxiv.org/abs/2202.04478) T1): 30.8 ± 1.7, with a critic 45.2 ± .1; with walls 24.1 / 36.2. Pushing objects: 5.4 against 91.6 % ([2410.06648](https://arxiv.org/abs/2410.06648)). Narrow data can make it worse than what it copies ([2206.03378](https://arxiv.org/abs/2206.03378)).
+- **Choosing a PLACE beats choosing a heading 4–15 ×** ([2004.09141](https://arxiv.org/abs/2004.09141) T1, DQN, 60,000 choices: 9.9 against 1.4; 18.3 against 1.2). Most of it stays when he re-chooses every 25 cm. Scoring each thing in view beat free x,y goals ([2206.01812](https://arxiv.org/abs/2206.01812), 100M+, *plot*).
+- **Two levels learned at once often lose:** 0–.9 on 6 sparse walker tasks, where one practised first got 11–15 on five ([2110.10809](https://arxiv.org/abs/2110.10809) T1). On ant foraging a frozen low level beat a learning one ([1805.08296](https://arxiv.org/abs/1805.08296)).
+
+**Ours, off files and two-minute looks, 12-28 (they decide nothing)**
+- **The draft's turn is too short to rescue him.** Of the pilot's 15 rescues, ONE came within 32 decisions; the rest took 66–555 (median 150). A dry life has ≈ 665 left. Expected rescues of 24 at share .25: turns of 32, **1.9 to 7.5** (B's turns undo the way made, or do not); of 128, 5.9 to 6.5 (`turn_length.py`).
+- **Meals: expect ≈ 1.14 ×, not 1.3 ×, if B learns nothing from it.** Way alone 3.1 meals per 1k, the seat 2.0 (150–300k, the same room, other seeds and ages).
+- **The twin may cut starvations by itself:** babble and twin alone starved 4 times in 128,000 decisions, 3 per 100k; the seat 12.7. Few events, young lives. If so, O must also beat a better F, and the page's odds are too kind there.
+- **Why .73 of the hand rule?** Not known. Moving away from its goal, the net keeps to its own motion (cosine to goal −.16 to .14 above .3 m/s; ≈ 11 % of the time). Hiding felt speed at play made it worse (cosine .66 → .49; 25 → 16 meals in 6,000 decisions). Time spent near still is the same (48, hand rule 46 %).
+
+**Candidates**
+1. **The draft with turns of 128, share .25 (inf).** Published good turns: 10–50 steps, 180 in one; ours follows from his own trip times.
+2. **B's critic picks the driver.** > 90 against 60 % for a uniform draw ([2302.00671](https://arxiv.org/abs/2302.00671)); no gain over random elsewhere ([1903.07400](https://arxiv.org/abs/1903.07400)). B's critic is nearly flat over pushes (§19): not first.
+3. **A learned chooser:** one small net scores each visible thing (kind, nearness, needs), masked to what is seen; picks the best, .1 at random; keeps it until arrival, stall or ≈ 25 decisions; target = did this trip pay (no look-ahead first). Not 80 separate outputs.
+
+**Ours beside theirs**
+
+| setting | published | ours | cost |
+|---|---|---|---|
+| share, turn | .2; 10–50 steps | .25; 32 (`two_ways.py:28`) | DIFFERS from his trip times: see above |
+| lesson horizon | to the episode's end; ≤ 3 hurts | 3–25 (`lab_own_way.py:51`) | ≤ 10 was better in the point world, untested in his |
+| lesson weight | discount, critic | distance / time (`:122`) | helps only with a short horizon |
+| target returns | 3-step | 1-step (sbx) | DIFFERS; on SAC no proof either way (§22) |
+| target | random, or learned | nearest of the best-paid kind (`:164`) | the kind is learned, "nearest" is ours |
+
+**Known-answer check.** PointReach, random data (2202.04478 T1): 2,000 episodes × 50, net 3 × 256, 250 updates; ≈ 2 s a seed. A rewrite from the paper gives 33.3 ± 1.2 (30.8 ± 1.7 published); our weight with horizon ≤ 10, 44.7 ± .2. That is the recipe, NOT `Way.learn`, which has not been put through it. For the chooser: none found with one number.
+
+**What the record does NOT answer**
+- **Do short turns rescue?** The 24 dry lives, Way and B by the coin, turns 32 against 128, several coins; no learning. ≈ 1 CPU-h (guess). Predict 128 feeds more. Do this before any timing cell.
+- **Does B itself learn from Way's turns?** Not from "meals in B's own turns": Way hands him over near food. Put each arm's saved B ALONE through the 24 dry lives.
+- **A learned chooser against the count rule,** same Way, twin with meals dealt to other trips, and Way sent to a RANDOM visible thing (the control "he learned where" needs). Predict: which kind pays, within 50 meals; kind given hunger, not under 100–200.
+- **Lessons of ≤ 10 against ≤ 25 decisions in his world:** 8 fresh worlds, < 1 CPU-h. Predict a small gain or none: he has inertia and walls.
+
+**Not verified:** *plot* results; most net sizes. **Not found:** a self-taught reacher beside SAC in one unbroken life; a sweep of the coin's share; a shuffled-lessons twin in any paper (ours is stricter); a cause for .73.
