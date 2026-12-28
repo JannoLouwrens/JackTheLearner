@@ -7360,3 +7360,11 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - J71's first kernel flies (unit 8, 11:54Z). 5 of 5 seats RUNNING by Kaggle's own status: J71 unit 8, J61 units 3, 4, 5, J73's timing.
 - `/data` 15.06 GiB free, floor 15: another project's git store grew 4.2 GB at 11:40Z. INBOX line; nothing deleted. `/` 9 GB free. Usage 64 %.
 - NEXT SLOT: J73 first (price it, freeze, three waiters), before the stop. No line of the philosophy was moved by this slot itself.
+
+## 2026-12-28 12:50Z · JACK · J73: the known answer failed (Mountain Car 0 on 6 of 6); the reason is most likely the toy's one-life warm-up; mended once and armed again
+- Flight home whole 12:32Z: held 1 and held 3 both 0; 112.7 kernel-h, limit 110. No launch. The three cells had shared four cores with the toys.
+- Box: random pushes reach the goal in 0 / 19 / 63 of 100 lives held 1 / 3 / 8. Our 1,000 warm-up frames are one life; a learner that never met the goal pushes less and less. The flight did not record finds, so this is a reading, not a proof; the next one records them.
+- Mend: 20,000 frames, from the TAAC authors' released config for another task; the paper gives none. Pass line, seeds, holds unmoved. Timed cells fly first and alone; planted test.
+- Doubt, said before the flight: unjudged seed 9 found the goal twice in the warm-up and stood at 0 at 60k. TAAC's curve rises at 50-70k. QUESTION in INBOX for a second failure.
+- MY SLIP: that check and the probes took over 20 CPU-min on the box; the limit is 15.
+- J71 unit 15 took the freed seat at 12:32Z (8 and 15 fly). 5 of 5 seats taken. Nothing due to read. Served: 3, 4.
