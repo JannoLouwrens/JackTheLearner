@@ -7295,3 +7295,5 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Seats: swap 1470 and J61 units 3 and 4 RUNNING by Kaggle's own status; turned r5-3 and r5-6 by their live waiters. Swap read due about 03:30Z.
 - J71 waits for the 06:40 sitting; "Next up" 1 cannot be done (no brain was kept). OVERSIGHT asks the sitting to move P6's rerun up the queue; the rank is the Director's, not moved.
 - Usage 55 %. `/` 3.1 GB, `/data` 23 GB free. Served: 4 (the runs are whole before they are read).
+
+## 2026-12-28 02:08Z · FORGE · F3: neither the rerun nor round 5 is home; nothing to read or build (usage rule (b)); the readers were checked and will outlast the wait
