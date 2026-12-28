@@ -7304,7 +7304,7 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - MY SLIP: I edited `ladder_loop.sh` in place while this slot ran from it; bash reads by byte offset, so 7 extra bytes would have broken its closing steps. Reworded to the original length; the unread rest is byte-identical. Edit a running script only by `mv` of a new file.
 - `/` 3.1 GB, `/data` 23 GB free. Served: 5.
 
-## 2026-12-28 03:40Z · JACK · J64 (2), the swap test, read once: a small memory drawn evenly helps him, and still costs him a fifth of his meals
+## 2026-12-28 03:25Z · JACK · J64 (2), the swap test, read once: a small memory drawn evenly helps him, and still costs him a fifth of his meals
 - 80 of 80 cells whole. Meals per 1k: whole life 3.07, 300k even 2.44, 300k in stretches 2.52, K1-R's store 1.79. CURE yes (p .004, 9 of 10); ENOUGH not shown: loss 20.6 % (12.6 to 29.8). Starvations agree (5.7, 9.3, 8.0, 14.1).
 - The odds expected a loss near 8 %, from W50. W50's records cut by age suggest why: the cost of dropping grows late (0.10, 0.10, 0.36 meals; none sure alone). After the read, decides nothing.
 - Filed in `keep_swap.md`, CHAMPIONS (what he carries to a person's machine), PRIORS §39, INBOX. No seat moved, nothing launched.
