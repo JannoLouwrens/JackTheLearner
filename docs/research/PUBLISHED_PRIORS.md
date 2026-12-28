@@ -1740,7 +1740,7 @@ Long form: `/data/jack-research/sec39_keep/` — `A/` store size, `B/` batch mix
 1. **Whole life on disk, half recent (W50).** Proven in parts (FoG, 1M). Expect, against the seat, **+5 % (−7 … +20)** (inf); too small for ten seeds. Weak at years, below.
 2. **Same 300k, whole stretches instead of single rows** (reservoir of runs of ≥ 10, better 1,000, decisions). Proven for DQN at 1:10; never SAC. Costs nothing; stretches are less varied.
 3. **Small store + actor-only cloning at each reset.** Proven 1:100 with task labels.
-4. **300k drawn evenly, or a 300k FIFO.** The plain controls nobody flew.
+4. **300k drawn evenly, or a 300k FIFO.** The even one flew 12-28 for one cycle (`prereg/keep_swap.md`): 0.79 × his whole 450k, 1.36 × K1-R's store; stretches (candidate 2) 0.82 ×, not told from it. The FIFO never flew.
 
 **Ours beside theirs**
 
@@ -1756,7 +1756,7 @@ Long form: `/data/jack-research/sec39_keep/` — `A/` store size, `B/` batch mix
 
 **What the record does NOT answer**
 - **W50 as frozen.** Predict line 1, ≈ 80 %. Line 1 says "keeping fewer rows cost him", not which of the three; a 300k store may still be mendable (candidate 2).
-- **The swap, cheaper than new lives:** give fresh nets a seat life's first 450k rows and one 50k cycle: (a) all, (b) 300k even, (c) 300k in stretches, (d) K1-R's split, (e) all, half recent. ≈ 0.7 kernel-h a cell, 10 seeds × 5 ≈ 35 (inf). a–b prices rows, b–c chains, a–e the mix. Predict b 0.9, c ≥ b, d 0.8, e 1.05. Round 4's kernels kept no replay; round 3's cut lives did (listed 12-26), five B+K1 seeds ≥ 920k (§38).
+- **The swap, cheaper than new lives:** give fresh nets a seat life's first 450k rows and one 50k cycle: (a) all, (b) 300k even, (c) 300k in stretches, (d) K1-R's split, (e) all, half recent. ≈ 0.7 kernel-h a cell, 10 seeds × 5 ≈ 35 (inf). a–b prices rows, b–c chains, a–e the mix. Predict b 0.9, c ≥ b, d 0.8, e 1.05. Round 4's kernels kept no replay; round 3's cut lives did (listed 12-26), five B+K1 seeds ≥ 920k (§38). **ANSWERED 12-28 but for (e), not flown: b 0.79, c 0.82, d 0.58 of (a). The guesses were too kind.**
 - **Years.** Disk is not the limit, dilution is (inf): one 50k cycle draws 12.8M rows, 12 % of a year's 105M; evenly drawn, the last day is 0.3 % of a batch. FoG's floor fails there too (old rows outweigh recent ≈ 100 to 1): use a fixed recent share. Nobody has published a life past ≈ 25M rows with all kept.
 
 **Not verified.** Any split store or reservoir under resets; any recency sweep at resets this frequent; D'Oro 2023 (code only: keeps all); whether 2406.09329's subsets are even; SSD speed (official Dreamer and DrQ-v2 write to disk but sample from RAM).

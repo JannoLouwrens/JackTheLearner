@@ -81,4 +81,22 @@ CURE and ENOUGH → a 300k store drawn evenly is what he carries to a person's m
 ENOUGH only → INBOX, the sitting's. · neither → nothing shows less than his whole life will do; say so. · a gate fails → NOT READ, INBOX. · a cell errors → ruling 197's one relaunch. No seeds added.
 
 ## RESULT
-(empty)
+**Read once, 2026-12-28 03:19Z (pin `2a564750`): CURE only. "Even drawing helps, but a loss under 15 % is not shown."** 80 of 80 cells rc 0, 50,016 decisions each.
+| store | meals per 1k | of ALL | starvations per 100k |
+|---|---|---|---|
+| ALL | 3.07 | 1 | 5.7 |
+| EVEN | 2.44 | 0.79 | 9.3 |
+| RUNS | 2.52 | 0.82 | 8.0 |
+| K1R | 1.79 | 0.58 | 14.1 |
+
+- **Gates:** 1 passes: ALL 3.07 against 3.39 in the lives themselves, not shown below (p .21), though lower on 8 of 10. 2 passes: K1R below ALL by 1.28.
+- **CURE: yes.** EVEN over K1R by 0.65 (p .004, 9 of 10 replays), and he starves less.
+- **ENOUGH: not shown** (p .18). EVEN loses **20.6 %** (12.6 to 29.8 %). The starvation line would have refused it too (9.3, at most 6.7 allowed).
+- **Beside, deciding nothing:** ROWS −0.63 (p .002, EVEN below ALL on 10 of 10); CHAINS +0.08 (p .47): keeping whole stretches is not shown to help.
+
+**In words.** Drawing evenly wins back about half of what K1-R's store costs him in this cycle. The other half goes with the third of his old rows that was dropped. A loss is shown here, not merely "not ruled out";
+only its being above 15 % is unsettled. So nothing yet says less than his whole life will do.
+**Computed after the read, deciding nothing.** The odds table expected a loss near 8 %, from W50. That figure averages 200–500k, a stretch that starts with nothing dropped. W50 minus K1-R by age: 0.10 at 200–300k,
+0.10 at 300–400k, 0.36 at 400–500k (p .54, .36, .06). It fits a cost that grows as more is dropped; it does not show one, and the two tests drew their batches differently.
+**Limits.** One 50k cycle, fresh nets, 450k rows cut to 300k; not a life lived on such a store. Not known: what a larger store costs, or a longer life.
+**On the record:** single-life lengths by arm were printed before the read for replay 1466 and part of 1468 (12-27). Rule, seeds and reader were frozen before that and the read was automatic; nothing moved.
