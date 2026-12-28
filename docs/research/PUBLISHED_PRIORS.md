@@ -1806,7 +1806,7 @@ Long form: `/data/jack-research/sec41_ownway/{A,B,C}/report.md`, our looks in `o
 - **A weak guide gives nothing** ([2204.02372](https://arxiv.org/abs/2204.02372), 1M, 20 seeds): ant maze 15.7 → 81.5 with a fair one, 0 → 0 with a poor one.
 - **Data hazard low:** half own data cures a learner fed another's ([2110.14020](https://arxiv.org/abs/2110.14020), DQN); B keeps 75 %.
 - **Learning from relabelled past without a critic is quick but roundabout.** Point world, random data, return of 50 ([2202.04478](https://arxiv.org/abs/2202.04478) T1): 30.8 ± 1.7, with a critic 45.2 ± .1; with walls 24.1 / 36.2. Pushing objects: 5.4 against 91.6 % ([2410.06648](https://arxiv.org/abs/2410.06648)). Narrow data can make it worse than what it copies ([2206.03378](https://arxiv.org/abs/2206.03378)).
-- **Choosing a PLACE beats choosing a heading 4–15 ×** ([2004.09141](https://arxiv.org/abs/2004.09141) T1, DQN, 60,000 choices: 9.9 against 1.4; 18.3 against 1.2). Scoring each thing in view beat free x,y goals ([2206.01812](https://arxiv.org/abs/2206.01812), 100M+, *plot*).
+- **Choosing a PLACE beats choosing a heading 4–15 ×** ([2004.09141](https://arxiv.org/abs/2004.09141) T1, DQN, 60,000 choices, path planner given: 9.9 against 1.4; 18.3 against 1.2). Scoring each thing in view beat free x,y goals ([2206.01812](https://arxiv.org/abs/2206.01812), 100M+, *plot*).
 - **Two levels learned at once often lose:** 0–.9 on 6 sparse walker tasks, where one practised first got 11–15 on five ([2110.10809](https://arxiv.org/abs/2110.10809) T1). On ant foraging a frozen low level beat a learning one ([1805.08296](https://arxiv.org/abs/1805.08296)).
 
 **Ours, off files and two-minute looks, 12-28 (they decide nothing)**
