@@ -826,7 +826,7 @@ The heading is worth 2–4 % of Q's spread; in two brains the twin critics agree
 - **Holding a push helps small tasks, hurts agile bodies.** [TAAC](https://arxiv.org/abs/2104.06521) (SAC base, 3 seeds, normalised), small tasks at 100k / locomotion: SAC .64 / .89, fixed repeat of 3 .84 / .70, **learned act-or-repeat .99 / .90** (driving .88 → .97). Part of it may be better exploring (Mountain Car). [SDAR](https://arxiv.org/abs/2502.06919), ≥ 10 seeds, area under curve: SAC .76, fixed repeat .83, TAAC .90, SDAR 1.0.
 - **Weaker cures.** n-step SAC ([2512.13165](https://arxiv.org/abs/2512.13165)): Walker2d 4442 → 5606, Ant 3941 → 3265. V + A split: no higher peak ([2611.05666](https://arxiv.org/abs/2611.05666)). Plain chunked critics from scratch fail ([2603.01891](https://arxiv.org/abs/2603.01891): ~20 % against 62 % unchunked).
 - **Temperature: the record does not part learned from fixed.** Entropy target sweep, Ant (8 actions as ours): flat from −30 to 0 ([1812.11103](https://arxiv.org/abs/1812.11103)): −8 needs no tuning.
-- **Wall jams are the critic's, not α's** ([2512.06252](https://arxiv.org/abs/2512.06252), 1M, 10 runs, plot). Corridor Ant: plain .9, critic LayerNorm 5.05, net resets every 20k .6. LayerNorm WITH resets, our recipe: untested.
+- **Two cures for wall jams** ([2512.06252](https://arxiv.org/abs/2512.06252), 1M, 10 runs, plot). Corridor Ant: plain .9, critic LayerNorm 5.05, a higher α while pay stalls 4.5, net resets every 20k .6. LayerNorm WITH resets, our recipe: untested.
 - **SAC mostly escapes the stuck actor.** Blocked-action tasks: a critic-only learner beats TD3 4358 / 2277, but SAC equals it on two and beats it on one ([2510.18828](https://arxiv.org/abs/2510.18828), SAC plot).
 - **Critic-only learners match SAC on state**, sooner on sparse Cartpole: ~720 / ~0 at 100k, level by 500k ([CQN](https://arxiv.org/abs/2407.07787), plot).
 - **Foragers against a hand rule.** They match it where food is dense or wholly seen: Animal-AI, DreamerV3 ~21.5 = the rule at 1M, PPO below it ([2312.11414](https://arxiv.org/abs/2312.11414), plot). Not where it is sparse: best learner .027 against .13 at 10M; with a narrow view DQN falls BELOW random ([2605.01131](https://arxiv.org/abs/2605.01131), plot).
@@ -834,7 +834,7 @@ The heading is worth 2–4 % of Q's spread; in two brains the twin critics agree
 
 **Corrections to our pages**
 - 11-19 said entropy in the target PAYS him for being alive (Yu 2022). True of a blunt policy; ours is sharp, so the sign has turned: α·H is −.05 … −.33 a decision on his own looks, against ≈ +.25–.3 from meals. **Entropy now taxes living** (inf). K4 (SACLite) removes it; judge K4 by starvations.
-- `forge_r4.md`'s entropy boost of 0.02 acts on Q divided by its spread, with entropy per action. In our units it is ≈ .05–.17 (inf): P6's fixed 0.1 is about that boost, always on.
+- `forge_r4.md`'s entropy boost of 0.02 acts on Q divided by its spread, with entropy per action. In our units it is ≈ .05–.17 (inf): P6's fixed 0.1 is about that boost, always on; the boost itself (EB) stays unbuilt here.
 
 **Candidates**
 1. **He may keep his last push (act-or-repeat).** A second choice each decision, learned: keep, or push anew (TAAC). Nothing steers him. Widens the gap up to k-fold (inf). Needs code.
@@ -846,7 +846,7 @@ The heading is worth 2–4 % of Q's spread; in two brains the twin critics agree
 
 | setting | published | ours | cost |
 |---|---|---|---|
-| choice | held or act-or-repeat | a new one every 0.2 s | DIFFERS: small gap |
+| choice | held or act-or-repeat | a new one every 0.2 s (only its noise is held, 32) | DIFFERS: small gap |
 | γ | .99 | .995 (`pilot_b.py:148`) | DIFFERS: gap smaller still |
 | α at a reset | redrawn (SR-SAC, BRO, Nikishin's code) | kept (sbx) | DIFFERS, never tested |
 
