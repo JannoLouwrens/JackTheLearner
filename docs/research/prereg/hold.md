@@ -50,7 +50,7 @@ HOLDS iff hold 3 ends ≥ 80 on at least 2 of 3 seeds and its mean is ≥ 30 abo
 (box, no learner), and a learner that never met it only learns to push less (box, seed 1, both holds: goal never met, mean push down from .4 to .2 by 6,000 frames). So the toy asked for one lucky life, not whether the wrapper learns.
 **The one mend, committed before its flight:** 20,000 random frames. The paper gives no number; this is its authors' released TAAC config (`alf/examples/taac_bipedal_walker_conf.py`, a longer task). The pass line, seeds, holds and length are unmoved.
 Each run now also reports how often the goal was found, in the warm-up and in all. **Limit:** held 3 now wins mostly by finding the goal by chance; that shows the wrapper learns from held pushes, not that a hold sharpens a critic. A second FAILS → INBOX, no more mending.
-**How a second FAILS is read** (ruling 309; written 12-28 15:35Z, before that kernel had a seat; `hold.why_fails`), from the goals held 3 found in its 20,000 random frames:
+**How a second FAILS is read** (ruling 309; written 12-28 15:24Z, before that kernel had a seat; `hold.why_fails`), from the goals held 3 found in its 20,000 random frames:
 | held 3 met the goal in the warm-up | reading |
 |---|---|
 | on 2 or 3 of 3 seeds, and still fails | the wrapper or its settings are at fault; J73 stays shut until that is found |

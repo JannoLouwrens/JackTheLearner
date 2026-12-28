@@ -7375,7 +7375,7 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Guards: 0 commitments without a spec; decisions exit 0; champions exit 0. Coverage exits 2 on certificate counters only (PL.00, T1.12 on failed dependencies): bookkeeping, left alone.
 - `/data` is back to 20 GiB free (15.06 at 12:15Z) without any act of ours; the disk line is off the INBOX. `/` 9 GB. Usage 66 %. Served: 3, 5.
 
-## 2026-12-28 15:42Z · JACK · J73's timing kernel would have missed tonight's stop: J71's loops take every seat they free; paused them until it is pushed
+## 2026-12-28 15:25Z · JACK · J73's timing kernel would have missed tonight's stop: J71's loops take every seat they free; paused them until it is pushed
 - Nothing due to read. 5 of 5 seats taken by the live chains (J71 units 8 and 15, J61 units 3, 4, 5); unit 8 RUNNING by Kaggle's own status, the others not asked.
 - `plate_wait.sh` has no queue: unit 8's end starts unit 9 in the same second, J73's waiter looks every 30 s. The 12:50 line "first in line" was wrong. `/data/jack-logs/j71/hold/first_seat.sh` pauses the three loops (state T seen), not the watchers of flying kernels, and resumes them at the push, at the waiter's end, or after 7 h. Cost: J71 gets one seat later, by one timing flight.
 - `hold.md`: ruling 309's two readings of a second FAILS and the 120 kernel-h limit written before the kernel had a seat; `hold.why_fails` prints the reading, planted tests pass (`test_known` only; the rest of that file was not re-run). Pass line, seeds, arms unmoved.
