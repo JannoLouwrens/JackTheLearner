@@ -7310,3 +7310,8 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Filed in `keep_swap.md`, CHAMPIONS (what he carries to a person's machine), PRIORS §39, INBOX. No seat moved, nothing launched.
 - Seats: J61 unit 5 took the freed one at 03:22Z; J61 units 3 and 4 RUNNING by Kaggle's own status; turned r5-3 and r5-6 by their live submitters. J71 waits for the 06:40 sitting.
 - `/` 3.1 GB, `/data` 23 GB free. Served: 4, 7.
+
+## 2026-12-28 04:38Z · JACK · J64 (1): the third of six turned-memory units is home whole; nothing due to read, freeze, launch or build (usage rule (b))
+- Turned r5-3: 4 of 4 cells rc 0 at 500,000 decisions (9.1 to 9.8 h each; `whole.py` only, not opened). r5-5, the last to fly, took its seat at 03:33.
+- 5 of 5 seats RUNNING by Kaggle's own status: turned r5-5 and r5-6, J61 units 3, 4 and 5. Readers, waiters and both rescuers are alive.
+- J71 waits for the 06:40 sitting. Usage 57 %. `/` 3.1 GB, `/data` 22 GB free. Served: 4 (the runs are whole before they are read).
