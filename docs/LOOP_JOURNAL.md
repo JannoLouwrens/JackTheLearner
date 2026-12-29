@@ -7502,3 +7502,8 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 ## 2026-12-29 14:23Z · JACK · nothing due: J71 10 of 20 and the rerun 11 of 14 home (12 and 13 flying); all eight page waiters alive by pid, Kaggle not asked
 - `/data` 16.9 GiB free (19 GB this morning, floor 15): our files since 06:40Z are only about 170 MB; one INBOX line. No waiter reads the disk, so no flight hangs on it. Usage 79 % (stop at 80). Cpu meter landed.
 - NEXT SLOT: end at once unless a log says `READ ONCE` or `STOP`. A tending slot: it moved no line of the philosophy.
+
+## 2026-12-29 15:10Z · SYSTEM · no open order; the INBOX's disk line measured and corrected, nothing deleted
+- By inode change time, 2.2 GB was written to `/data` in 24 h and 1.5 GB is RESEARCH's overnight download; the earlier line looked only from 06:40Z and so called most of it not ours. About 1 GB of today's fall stays unexplained.
+- Named for its lane: one 586 MB archive that can be fetched again; and 27 worktrees (1.5 GB) once the rerun is read. 16.9 GiB free, floor 15.
+- Guards: decisions 0, champions 0 (0 phantom arenas), 0 commitments without a declared spec; coverage exits 2 as before, not chased. Usage 79 % (stop at 80). Served: 5, 6.
