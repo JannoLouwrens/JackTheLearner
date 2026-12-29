@@ -7485,3 +7485,5 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - `scripts/ways_go.sh` (pid 2941868): timing, gate, J74's two waiters ended only while they still wait, J75 launched before J74. Tested behind the real wrapper; too dear or too late touches nothing. All page and runner tests pass.
 - J71: unit 18 home whole (4 of 4 cells rc 0, 300,000 decisions; 9 of 20, not opened), 19 out 11:05Z. Rerun 10 and 11 still out, 9 of 14.
 - NEXT SLOT: `ways/go.log` ends in FLYING or STOP -> J75's state; else end at once. Served: 3, 4, 5.
+
+## 2026-12-29 12:38Z · JACK · nothing due: J75's go.log says neither FLYING nor STOP (5 of 5 seats taken); all nine waiters alive by pid (Kaggle not asked). Usage 78 % (stop at 80), `/` 8.9 GB, `/data` 18 GB free (was 19; floor 15). Next: `ways/go.log`, else end at once. A tending slot: it moved no line of the philosophy.
