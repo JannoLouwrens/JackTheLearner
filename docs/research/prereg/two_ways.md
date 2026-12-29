@@ -1,6 +1,8 @@
 # Brain B with a second way to move, which he taught himself, and that way alone (`experiments/two_ways.py`, page `ways` of `experiments/forge/plate_job.py`; J75; seats: Fast/slow coupling, Learning core)
 
-**STATUS: DRAFT 2026-12-29 (JACK, rewritten by order J75, ruling 312). No learner has been judged.** The LAB's draft of 12-28 (arm O with our rule for the target, turns of 32) is in git at `0878c78f`.
+**STATUS: FROZEN 2026-12-29 12:22Z (JACK, by order J75 step (5), ruling 312), 20 seeds, before its price is known and before any learner is judged.**
+It flies only if its timing kernel comes home whole and prices it at ≤ 9 h a kernel and ≤ 150 kernel-h, the order's limits; `plate_job submit` itself refuses a unit otherwise. Unpriced or dearer → nothing flies, and a worker does the order's branch.
+Why stamped first: the usage stop may come before the price, and page `predicts` would then take the seats for three days. Rule, arms, seeds and size do not depend on the price. The LAB's draft of 12-28 (arm O with our rule for the target, turns of 32) is in git at `0878c78f`.
 **TIMING GRANTED by ruling 312: one kernel, one 20,000-decision cell of each arm (seed 1810, judged by no page).**
 
 **Question.** Brain B learns the way to food only from meals, and starves in sight of it. A second learner teaches itself from everything he ever did, in hindsight and without reward: how to get to a thing, and which thing is worth it.
@@ -49,12 +51,12 @@ With O over F also shown on the same number → walking helps, and the choice ma
 Both go to INBOX for a sitting. Neither closes the share, neither seats anything, and neither is turned into a yes afterwards: a claim for the choice then needs a new page with fresh seeds.
 **END-FIT.** Serves "human-like body" (a fast path under a slow one, both his) and "still learning". On legs "push there" becomes "step there": the lessons are the same, the harder body is untested.
 
-**Price:** not timed yet. Limits by the order: ≤ 150 kernel-h, ≤ 9 h a kernel.
+**Price:** not timed at the stamp. Limits by the order: ≤ 150 kernel-h, ≤ 9 h a kernel (`plate_job may ways`; planted prices in `tests/test_ways_go.py`). The number, when it is home, stands in `/data/jack-logs/j71/ways/go.log`.
 **Kept in each kernel** (`JACK_OUT`): B whole, his actor with the scales of his senses (as `hand_over.py` plays it), the second learner's nets.
 **Tests** (`tests/test_ways_page.py`, `tests/test_plate_job.py`, `experiments/tests/test_two_ways.py`): with the coin off, today's learner number for number, memory and nets (5,600 decisions) · B's memory holds exactly the pushes the world was given · A has no brain B and drives every decision · a record of another arm, turn or length is refused ·
 planted reads: a yes; F above S refuses it, even with O above F; A above S moves no verdict.
 
-**Launch, after the stamp is pushed:** `scripts/plate_wait.sh ways PIN UNIT`, one unit a call, from a clean worktree at the pin; results in `/data/jack-logs/j71/ways/`.
+**Launch, no model needed:** `scripts/ways_go.sh PIN` flies the timing kernel, asks the gate, ends page `predicts`' two waiters while they still wait, and puts two waiters behind J73's, this page first. By hand: `scripts/plate_wait.sh ways PIN UNIT`, one unit a call, from a clean worktree at the pin; results in `/data/jack-logs/j71/ways/`.
 
 ## RESULT
 (empty)

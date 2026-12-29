@@ -10,7 +10,7 @@ Every arm: forge round 4's B + K1 in its room, born_free=True, 300,000 decisions
   page ways  = two_ways.md    S today | O a coin gives his self-taught mover a quarter of the turns | F the same, its choice taught wrongly | A that mover alone, no brain B; seeds 1761-1780 (J75)
 Four: O is judged (over Z and F). S against Z, and O against S, are printed beside and decide nothing: S has no false twin on that page.
     python -m experiments.lab_turned_learn submit pl-PAGE-UNIT PIN      UNIT = 1..20 | timing (that name, because every seat counter already counts it)
-    python -m experiments.forge.plate_job cell PAGE ARM SEED [DECISIONS] | timing PAGE | read PAGE | odds hold | odds predicts | odds ways
+    python -m experiments.forge.plate_job cell PAGE ARM SEED [DECISIONS] | timing PAGE | may PAGE | read PAGE | odds hold | odds predicts | odds ways
 """
 from __future__ import annotations
 
@@ -38,6 +38,7 @@ SIGN = {"S": "true", "X": "false"}                             # the world's loo
 MARK = {"Z": "zero", "S": "zero", "O": "own", "F": "false"}    # page four only
 BRAIN, T, SEEDS = "R4-BK1", P.T, P.SEEDS
 UNITS = tuple(range(1, len(SEEDS) + 1))
+LIMITS = {"ways": (9., 150.)}                                  # hours a kernel, kernel-hours the page: stamped before its price was known, so no unit flies unpriced or dearer
 T_TIMING, SEED_TIMING = 30_000, 1720                           # a seed no page judges
 OUT = Path("/data/jack-logs/j71")
 CHUNK = 32                                                     # he learns every 32 decisions: a life ends on the next multiple
@@ -255,6 +256,8 @@ def submit(page, unit, pin) -> int:
     b = body(page, unit, pin)
     if home(page, unit).exists():
         raise Refused("already home")
+    if unit != "timing":
+        may(page)
     sub = send(build_job(b), prefer="kaggle-cpu", est_hours=1.0 if unit == "timing" else 6.0, timeout_s=11 * 3600, fetch=["plate.json"], fetch_only=True)
     if "plate.json" not in sub.artifacts:
         print("KERNEL FAILED:", sub.message, flush=True)
@@ -485,6 +488,18 @@ def timing(page) -> dict:
     return dict(more, hours_a_cell={a: round(x, 2) for a, x in h.items()}, hours_a_kernel=round(max(h.values()), 2), kernel_hours_the_page=round(max(h.values()) * len(UNITS), 1))
 
 
+def may(page) -> dict:
+    """The price, or Refused: a page with LIMITS needs its timing cells home, whole and inside them."""
+    if page not in LIMITS:
+        return {}
+    if not home(page, "timing").exists():
+        raise Refused(f"page {page} is not priced yet")
+    t, (a_kernel, whole) = timing(page), LIMITS[page]
+    if not (t["hours_a_kernel"] <= a_kernel and t["kernel_hours_the_page"] <= whole):
+        raise Refused(f"too dear, limits {a_kernel} h a kernel and {whole} the page: {t}")
+    return t
+
+
 if __name__ == "__main__":
     a = sys.argv[1:]
     try:
@@ -492,6 +507,8 @@ if __name__ == "__main__":
             print(json.dumps(cell(a[1], a[2], int(a[3]), int(a[4]) if len(a) > 4 else T, os.environ.get("JACK_OUT"))), flush=True)
         elif a[:1] == ["timing"]:
             print(json.dumps(timing(a[1])))
+        elif a[:1] == ["may"]:
+            print("MAY FLY", json.dumps(may(a[1])))
         elif a == ["odds", "hold"]:
             hold_odds()
         elif a == ["odds", "predicts"]:
