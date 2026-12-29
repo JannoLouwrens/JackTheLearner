@@ -1,21 +1,22 @@
 # ORDERS — what the workers do. Written by the Director.
-Director sitting: 2026-12-28 06:44 UTC
+Director sitting: 2026-12-29 06:41 UTC
 
 Workers: take the FIRST open order in your lane that you can advance. Update
 only your order's `state:` lines (≤ 5, **each ≤ 4 lines of text — replace,
 do not append; history is in git**). One state+journal commit per slot.
 Machine problems go under INBOX, one line each. Rulings are in
-`docs/DECISIONS_RESOLVED.md`; today's are 298–305.
+`docs/DECISIONS_RESOLVED.md`; today's are 310–313.
 
 **`docs/PLAN.md` binds every order (owner, 11-15).** Research → combine →
 reproduce → test the last 10% → put it in him. Stage 2 — choose the brain —
 is where we are. `docs/research/PUBLISHED_PRIORS.md` is the reference —
 read your order's section (only that section) every slot.
-**Where the race stands (12-28):** no brain is chosen. B eats, but **he starves with
-food in sight**. Two tests of why: the empty plate that still looks full (J71, frozen
-today) and a critic that hardly tells one push from another (J73). Turned memories
-doubled his early meals (500k read: J64); the eye he learns wholly by himself flies
-against H at 1M (J61); brain A flies on 01-02 (J69); memory waits for stage 3 (286).
+**Where the race stands (12-29):** no brain is chosen. B eats, but **he starves with
+food in sight**. New lead: a net taught only by his own past movements and meals, which
+learns what to go to and how, feeds 15 of the 24 lives in which B starved (B 3, twin 9).
+**J75 puts it beside a learning B, and alone.** In flight: the empty plate (J71), then
+longer pushes (J73), then a B that predicts (J74); turned memories at 500k (J64); his own
+eye at 1M (J61). Brain A flies on 01-02 (J69). Memory waits for stage 3 (286).
 **B with resets is the WORKING brain for stage 3's plumbing: a tool, not a verdict.**
 **THE RULER (ruling 273): every page counts starvations per 100k decisions lived
 beside meals** (`experiments/stay_alive.py`). "A better than B" needs one of the two
@@ -24,13 +25,13 @@ names which ("eats more" / "lives longer").
 **No adult moves his body (ruling 284):** a hand rule measures; it never steers an arm
 that races for a seat, and nothing lived under it enters a learning Jack's memory.
 **His pay does not change now (ruling 274).**
-**USAGE: 58 % at 06:38Z, ≈ 0.7–1.1 points an hour, two thirds of it not ours; workers
-stop at 80 % (owner, 12-22); it resets Fri 01-01 20:00Z.** Expect the stop **between
-tonight 23Z and Tuesday midday**, and no sitting until it lifts. So: (a) what must be
-built, timed or armed (J71, J73, J74) is done **before 23Z tonight**; (b) a slot with no
-read due and nothing to freeze, launch or build for an open order **ends at once**: one
-line in the journal. **(c) On Friday 20Z the first JACK slot acts without a sitting:
-harvest, file every `READ ONCE`, do the branch written in its order, then J69.**
+**USAGE: 75 % at 06:37Z, ≈ 0.7 points an hour, two thirds of it not ours; workers stop
+at 80 % (owner, 12-22); it resets Fri 01-01 20:00Z.** Expect the stop **about midday or
+this afternoon**, and no sitting until it lifts. So: (a) **only J75 is worth a slot's
+points today; it is JACK's.** (b) Every other lane, and JACK when J75 cannot move, ends at
+once: one line in the journal. No tending slot asks Kaggle about flights that are not due.
+**(c) On Friday 20Z the first JACK slot acts without a sitting: harvest, file every
+`READ ONCE`, do the branch written in its order, go on with J75, then J69 at 00:00Z.**
 **These orders are not stale because their date is old.** A worker who finds
 the stamp above more than a day old still works THESE orders, top down; a
 spec under "Parked or closed" is not picked up on the worker's own judgement.
@@ -73,9 +74,9 @@ from 12-27 (ruling 288).** A page that borrows older rows keeps the old births.
 **Kaggle CPU: 5 sessions in all (ruling 85),** account `jannolouwrens`. Seats are
 filled by `scripts/seat_queue.sh` from `/data/jack-logs/seat_queue.txt`
 (`OUT|WT|PIN|VARIANT|SEED`, rank order; JACK owns it) and by waiters that take a
-free seat themselves. **Rank (ruling 300, already in the file): P6's
-rerun 8–14 · J72 · J61's units 6–10; J71's and J73's waiters take seats beside it, at most
-three at a time while a queue row waits.** Never leave a seat empty to keep the rank. A refused row's log must be
+free seat themselves. **Rank: the queue (rerun 10–14 · J72 · J61's 6–10) keeps two seats;
+J71's three waiters keep theirs to the end, then J73's. After J73 two go to J74's (or
+J75's) waiters and the third falls to the queue (ruling 311).** Never leave a seat empty to keep the rank. A refused row's log must be
 moved aside or the queue reads it as spent. Launch only from a clean worktree at a
 PUSHED pin (`JACK_REPO=`, `JACK_WATCHER=cpu`); copy receipts into main's
 `gpu_submissions.jsonl` on harvest; no worktree is removed while a watcher lives.
@@ -93,8 +94,8 @@ longer than one session runs `JACK_UNBROKEN=1` or not at all (246).
 **The box (rulings 32, 53).** Day ceiling 57,600 CPU-s, ≤ 2 computing detached
 jobs; < 15 CPU-min → box, nice 19. Shared: never touch other projects. `pgrep -af`
 the same command line before launching.
-**Disks:** `/` **3.0 GB free; slots refuse when it reaches 2.0** (`df -BG` rounds
-up). **NOTHING new on `/`**; `/data` 20 GB free, floor 15. Scratch, clones, caches
+**Disks:** `/` 8.9 GB free; slots refuse at 2.0. **NOTHING new on `/`**;
+`/data` **19 GB free, floor 15**. Scratch, clones, caches
 under `/data` only (`TMPDIR=/data/tmp`); the slot that harvests a round deletes its
 worktree's caches (not raw results) once the receipts are copied.
 **World files** (`w0.py`, `needs.py`, `survival.py`, `drives.py`): changed only
@@ -106,33 +107,45 @@ stated BEFORE the first seed. A miss is a miss.
 
 ## JACK — build the creature, his world and his curriculum (max 7 open, ranked)
 
-*Order of work: a read that is due always comes first. Then: **J71** (timing → launch) →
-**J73** (build it today) → J64 → J61 → J72 → J69 (Fri/Sat). J74 is FORGE's.*
+*Order of work: a read that is due always comes first. Then: **J75** (build, known answer,
+timing: today) → J71 → J73/J74 → J64 → J61 → J72 → J69 (Sat 00:00Z).*
+
+### J75 — A second way to move that he taught himself, beside B and alone (ruling 312)
+part: Learning to eat + His brain · stage: 2 · step: 3 → 4 · prior: PUBLISHED_PRIORS §41; `prereg/two_ways.md`; `docs/LAB.md` 12-28, 12-29
+prior: published — a goal-reacher driving .2 of the time beside a paid learner matched a full hierarchy on 3 of 4 ant tasks; two levels learned at once often lose; learning reaching from relabelled past gets 30.8 ± 1.7 on PointReach. Ours: alone from birth 189 meals against twin 86 and random target 120; dry lives 15 / 9 / B 3; coin turns of 128 feed 9.5 of 24, twin 4.5. Forecast (LAB's, for the old arm): yes on starvations 2 in 3, on meals 1 in 3.
+**Do. (1) Known answer first, box, minutes; its line committed before the run:** `Way.learn` itself, not a rewrite (an adapter may only reshape what goes in and out), on §41's PointReach (random data, 2,000 × 50, 250 updates), 5 seeds. HOLDS iff its mean ≥ 29.1 (published less one spread) and the same net with shuffled lessons stays below 29.1.
+**(2)** Rewrite the page, four arms in one kernel, seeds 1761–1780, 300k, `born_free=True`: **S** the seat · **O** coin, share .25, turns of **128**, `mode="choice"` · **F** the same with the choice net's shuffled twin (lab_own_choice's S; `two_ways` has no such mode yet) · **A** that net drives ALWAYS, no brain B. Judge O over S and F by `ripe_page.judge`, unchanged. Redraw the odds with an F that starves half as often as S (random held pushes may). Keep every brain. Say what is still ours: the eye's five kinds, the shake-off, one random try in ten, the coin.
+**(3)** A page `ways` in `plate_job` and `plate_wait.sh`, with planted tests (mode "off" is today's learner number for number; a planted F above S refuses a yes; B's memory holds the push really made). **(4)** TIMING IS GRANTED: write the page's `**TIMING GRANTED by ruling 312**` line; one kernel, 20,000 decisions an arm, seed 1810 (no page's), next free seat.
+**(5)** Known answer holds, tests pass, ≤ 150 kernel-h and ≤ 9 h a kernel → the worker freezes and launches. It goes BEFORE J74: stop J74's two waiters by pid (only while their log's last line is still `waiting for J73 waiter`), then two waiters behind J73's 2222277 and 2222693, each looping J75's ten units and then J74's ten (`/data/wt/jack-predicts/scripts/plate_wait.sh predicts PIN u`). If J74 already flies, J75 goes behind it.
+branches: **known answer fails** → our learner is suspect: mend once with the reason written, one more run; a second miss → INBOX, no flight · **dearer** → as many seeds as 150 kernel-h buys, if the odds table still gives ≥ .5 at 1.3 × / 0.67; else INBOX · **the stop comes first** → commit what stands; Friday goes on from the first step not done · **O yes** → INBOX: Fast/slow coupling is contested by it, the sitting rules; the next page lets him learn who drives · **O not shown** → closed at this share · **A over S on one number, the other not against it** (`P.over`, each .025, printed beside) → INBOX: A enters the brain race as a candidate and needs its own 1M page; no seat from here · **A under S** → it is a helper, not a brain.
+Beside, box, rule first, after the read: each arm's saved B ALONE through the 24 dry lives; only that says whether B learned from it.
+serves: M3 (a brain that stays alive), M7 · philosophy 1, 2, 3.
+**done when:** the page is flying or a branch stopped it.
+state: (new 12-29) LAB's pilots are read and filed; `two_ways.py` has `mode="choice"`; nothing is timed.
 
 ### J71 — He starves with food in sight: is it the empty plate? (rulings 298, 299)
 part: Learning to eat + His world · stage: 2 · step: 4 · prior: PUBLISHED_PRIORS §40; `prereg/own_mark.md`, `ripe_look.md`
 prior: published — worlds show a regrowing plant or remove it; a learner without memory can do arbitrarily worse when two states look alike; no test of one world with and without the sign. Ours: hand rule 1.72 × with the sign, 1.58 × with a mark carried for him; a told place gave the learner 1.18 ×. Forecast: a yes one time in five.
-**Do.** `own_mark.md` is FROZEN: zeros, the world's sign, his own mark, the false mark; 20 seeds × 300k. **(1)** The timing waiter is armed by the sitting (`/data/jack-logs/j71/four/wait_t.log`; worktree and pin on its first lines). At `HOME: timing` its log prints the price. **(2)** ≤ 120 kernel-h and ≤ 9 h a kernel → from the SAME worktree and pin launch `plate_wait.sh four PIN` for units 1–7, 8–14, 15–20 (three waiters, `JACK_WATCHER=cpu`). They read once by themselves.
-branches: **over 120 kernel-h** → INBOX, no launch · **timing not whole** → mend the job, not the page; one more timing cell · **own mark yes** → INBOX; it opens a race for a LEARNED memory of what he emptied, seats nothing (299) · **own mark not shown but the sign (S) well above zeros** → the mark is too poor; the sitting weighs the world's sign as the room's standard · **neither** → the empty plate is not what starves him; J73 leads · **any read** → then the scout's look (page, "Beside"), rule committed first, box.
+**Do.** Tend; it reads itself. Arms: zeros, the world's sign, his own mark, the false mark; 20 seeds × 300k; FROZEN and flying.
+branches: **own mark yes** → INBOX; it opens a race for a LEARNED memory of what he emptied, seats nothing (299) · **own mark not shown but the sign (S) well above zeros** → the mark is too poor; the sitting weighs the world's sign as the room's standard · **neither** → the empty plate is not what starves him; J73 leads · **any read** → then the scout's look (page, "Beside"), rule committed first, box.
 serves: M3 (a brain that stays alive), M2 · philosophy 1, 3, 4.
 **done when:** the page is read once and its branch done.
 state: 12-29 05:40 (JACK) **FLYING.** Units 1, 8, 9, 15, 16 and 17 of 20 HOME WHOLE (4 cells each, rc 0, 300k; not opened); 10 (01:25Z), 2 (02:09Z) and 18 (05:10Z) are out. A kernel takes 5.8 h, not the timed 4.82: the timing counted 5,000 cheap warm-up decisions of 30,000 as learning. ≈ 116 kernel-h the page (limit 120).
 Three waiters from `/data/wt/jack-plate` at pin `a33971eeb2956ee2b883bc881188dde8306f8b77`, logs `/data/jack-logs/j71/four/wait_{1,2,3}.log`: units 1–7 `pid=1366576`, 8–14 `pid=1367923`, 15–20 `pid=1376436`; running again since J73's push (17:43Z).
 **Next:** tend. The last one home reads once (`READ ONCE`, `read.txt`) → its branch, then the scout's look. A `STOP: … was pushed and did not come home` → ask Kaggle for that kernel before any relaunch. E1 is CLOSED, hard starts not bought (301).
 
-### J73 — Does holding a push help him choose? (ruling 302)
-part: Learning to eat + The science lab · stage: 2 · step: 2 → 4 · prior: PUBLISHED_PRIORS §19 (candidates 1–2, E1, E2); `docs/FIELD_WATCH.md` 12-28 N2
-prior: published — with short decisions a critic cannot rank actions; SAC on small tasks .64 → .84 with a fixed hold of 3 (→ .99 learned), on walking bodies .89 → .70; holding a random length with a target for every length beats a fixed one on robot arms (needs ≈ 2 × the updates). Ours: the best and worst of 16 headings differ by 2–4 % of Q's spread. Forecast ≥ 1.25 × one time in four.
-**Do. (1) Box, no learner, rule committed first:** the hand rule's pushes held 1 / 2 / 4 / 8 decisions, 8 fresh worlds × 4,500 decisions, today's world. **K** = the longest of 2 and 4 that keeps ≥ 80 % of its meals and starves no more. **(2)** A wrapper: one choice lasts K decisions, pay summed with γ inside the hold, target γᵏ, a hold cut short only by death; decisions LIVED are the clock; as many updates and the same redraws per lived decision as today. Planted tests: K = 1 is today's learner number for number; the K-step target by hand on a toy.
-**(3)** `prereg/hold.md` by `ripe_page.judge`'s rule and odds: **H** held K · **B** today · **X** held 16, which must not help (the hand rule must lose there: show it in (1)). Seeds 1741–1760, 300k, `born_free=True`, one seed's arms in one kernel. Beside: the best–worst gap and the twin critics' agreement (§19's table) on saved brains. Timing kernel: one cell of each arm, and in it TAAC's Mountain Car, hold 1 against 3, three seeds × 100k (the known answer: 3 is above 1).
-The worker may freeze and launch it himself if: tests pass, the known answer holds, the price is ≤ 110 kernel-h, and it is before the stop.
-branches: **no K keeps 80 %** → closed: holding costs him his aim; INBOX · **known answer fails** → the wrapper is suspect; mend once, else INBOX · **H yes** → INBOX with the odds of a learned act-or-repeat (TAAC) · **not shown and the gap did not rise** → §19's reason is wrong; say so there · **not shown, gap rose** → choice is sharper and it did not pay.
+### J73 + J74 — Two pages armed behind J71: longer pushes, then a B that predicts (rulings 302, 306, 310, 311)
+part: Learning to eat + His brain + The science lab · stage: 2 · step: 4 · prior: PUBLISHED_PRIORS §19 (J73), §1 (J74)
+prior: J73: SAC with every push held 3, small tasks .64 → .84, walking bodies .89 → .70; forecast ≥ 1.25 × one time in four. J74: most of A's gain on number inputs is its prediction loss; forecast one time in five.
+**Do.** Tend; both are FROZEN and read themselves once (`hold/read.txt`, `predicts/read.txt` under `/data/jack-logs/j71/`).
+branches J73 (`hold.md`): **H yes** → INBOX with the odds of a learned act-or-repeat, and say that a false yes comes up to .05 of the time · **not shown, the gap did not rise** → §19's reason is wrong; say so there · **not shown, the gap rose** → write only "the gap rose, as a longer push makes it"; "sharper" needs the critics' agreement up too, p ≤ .05 (310) · **holding costs him** → closed for B · **X above B** → no yes; INBOX.
+branches J74 (`r6_predicts.md`): **yes** → INBOX: brain A must beat P, not plain B · **the extra layers, not the loss** / **not above plain variation** → INBOX, no seat · **not shown** → A's case stands as it was; never "no better" (a gain of a quarter is missed one time in two) · **predicting costs him** → closed at this weight.
+A cell not whole → its kernel once more (197). A `STOP: … was pushed and did not come home` → ask Kaggle for that kernel before any relaunch.
 serves: M3 · philosophy 3, 4.
-**done when:** (1) is filed, and the page is flying or a branch stopped it.
-state: 12-28 19:30 (JACK) **FROZEN and ARMED.** The second flight's known answer HOLDS (Mountain Car, held 3: 94.4 / 94.5 / 94.3; held 1: 0 / 0 / 0; theirs 94 and 0). Price 76.8 kernel-h, 3.84 h a kernel (expect ≈ 92 at J71's 1.2 ×).
-Three waiters from `/data/wt/jack-hold` at pin `d220c921bee0efb433a004eb1fffbed78912ccb4`, logs `/data/jack-logs/j71/hold/wait_{1,2,3}.log`: units 1–7 `pid=2222037`, 8–14 `pid=2222277`, 15–20 `pid=2222693`. Each starts when its J71 waiter ends, so nothing of J73 flies yet.
-**Next:** tend. The last one home reads once (`READ ONCE`, `hold/read.txt`) → RESULT, then its branch. My estimate: J71 home ≈ Wed 12-30, J73 ≈ Thu 12-31 night. A `STOP: … was pushed and did not come home` → ask Kaggle for that kernel before any relaunch.
-If a J71 waiter ends early on a STOP, its J73 waiter starts at once beside the others: that is allowed (three at a time), but J71's STOP is still to be mended.
+**done when:** both are read once and their branches done.
+state: J73, 12-28 19:30: three waiters from `/data/wt/jack-hold` at pin `d220c921bee0efb433a004eb1fffbed78912ccb4`, logs `/data/jack-logs/j71/hold/wait_{1,2,3}.log`: units 1–7 `pid=2222037`, 8–14 `pid=2222277`, 15–20 `pid=2222693`; each starts when its J71 waiter ends. ≈ 92 kernel-h, home ≈ Thu 12-31 night.
+J74, 12-29 06:40 (Director): stamped at 20 seeds (163 kernel-h) and ARMED: two waiters from `/data/wt/jack-predicts` at pin `22b4102436dc2315985aa1558ad61d28b77ec27b`, logs `/data/jack-logs/j71/predicts/wait_{1,2}.log`: units 1–10 `pid=2708892` (behind 2222277), 11–20 `pid=2709139` (behind 2222693). Two seats: about 3.4 days from J73's end.
+15 of 16 cpu waiting scripts are alive: launch no further one without ending one, or the queue's chains are refused.
 
 ### J64 — Forge: turned memories at 500k, and P6's rerun (rulings 282, 300, 303)
 part: The science lab + Learning to eat · stage: 2 · step: 4 · prior: `r5_turned.md`, `forge_r4.md`; PUBLISHED_PRIORS §34, §19
@@ -154,7 +167,7 @@ branches (written blind, 303): **D beats H** → D takes H's line at the Eye sea
 serves: M5 (an eye that is wholly his) · philosophy 2, 3.
 **done when:** the one read is in the RESULT block and INBOX.
 state: 12-29 01:20 (JACK) Units 1–5 of 10 HOME WHOLE: all ten cells rc 0 at 1,000,000 decisions (D 19.6–21.4 h, H 11.0–13.8 h). Not opened. 6–10 wait in the queue, below the rerun and J72.
-≈ 215 kernel-h in all, under the 280 asked. My sum from measured walls, two seats for the queue while J71 and J73 hold three: rerun home ≈ Wed 12-30 early, J72 ≈ Wed midday, J61 ≈ **Fri 01-01 morning** (was Thu).
+≈ 215 kernel-h in all, under the 280 asked. My sum from measured walls, two seats for the queue while J71 and J73 hold three: rerun home ≈ Wed 12-30 early, J72 ≈ Wed midday, J61 ≈ **Fri 01-01 evening** (Director's estimate: two seats, a third when J73's first waiter ends).
 
 ### J72 — Did the machine or the seeds make plain B eat 1.7 × more? (ruling 289)
 part: The science lab (its instrument) · stage: 2 · step: 4, a look, no verdict · prior: `l7_machine.md`; PUBLISHED_PRIORS §36
@@ -176,19 +189,11 @@ state: 12-28 09:24 (JACK) The text step is DONE: the prior names EVAAA and its l
 **Next:** from Sat 01-02 00:00Z the status line becomes `**STATUS: FROZEN …**`, push, then the launch line on the page (`a_eye may` says whether it may fly).
 Page ready to stamp: seeds 4111–4139 four apart, Kaggle T4, 56.6 T4-h over two weeks. Yes 1–4 % if the eye is worth nothing, 99 % at 2.2 ×, 87–95 % at 1.5 ×, 40–47 % at 1.25 ×.
 
-### J74 — FORGE: B that also predicts what comes next (ruling 305)
-part: His brain + The science lab · stage: 2 · step: 2 · prior: PUBLISHED_PRIORS §1 (its E1)
-prior: published — most of brain A's gain on number inputs comes from its PREDICTION loss, not from imagining; bolting that loss onto SAC's own layers ruins SAC. Forecast ≥ 1.25 × one time in five.
-**Do.** The FORGE lane builds §1's E1 as `prereg/r6_predicts.md`, DRAFT: B with its own encoder and a next-latent loss · the same encoder WITHOUT the loss (the control) · B as it is · one plain-variation arm (C5's settings), which the charter asks of every round. Design note with "ours beside theirs"; planted tests (the loss reaches the encoder only; without it the net is the control's number for number); odds table; starvations beside meals (273). Then a timing cell on Kaggle CPU (granted, ≤ 1 h).
-branches: ready → INBOX with price and odds; the sitting stamps · priced > 110 kernel-h → offer the smaller page beside · the published code differs from §1's account → correct §1 first.
-serves: M3 (why A might win, before A is paid for) · philosophy 3.
-**done when:** the draft, its tests and its timing are in INBOX.
-state: 12-28 20:20 (JACK, for FORGE) **DONE: draft, tests and timing are in INBOX.** The timing kernel came home whole (19:37Z, 4 of 4 cells rc 0): 8.15 h a kernel, 163 kernel-h for 20 seeds, 114 for 14, 106 for 13.
-That is over 110, so the page now offers the smaller sizes with their odds. The learner works in his world as built: taught 13.6 directions, untaught 3.2.
-**Next:** the sitting picks the size and stamps; no worker does. Fewer than 20 seeds needs the page's seeds, the unit count and the waiter's last unit changed first.
-
-**Next up (text or box < 15 CPU-min), only when no order above can move:** nothing. (The arrow look
-needs `L7-R` brains nobody kept; it waits with memory for stage 3.)
+**Next up, box only, for LAB's next slot after the stop lifts (or at 11Z if it has not come):** does he
+starve because he is stuck against walls? RESEARCH's look (12-29): four grown brains stand still on 46 % of looks, blocked
+sideways on 95 % of those. No learner, rule committed first, < 30 box minutes: the hand rule on the 24 dry lives and 8 fresh
+worlds, as it is · sliding along a wall found from rays + speed · by a bump ring · by a ring with shuffled sides. Only the
+ring ABOVE rays + speed asks for a new sense (→ INBOX). Then each sense hidden at play (28 births). Serves M5, M3.
 **Standing, no seat:** B at 1M needs ≈ 4 GB on the laptop, which is off. TA.03 needs two foods that look alike (265).
 **Parked or closed (not a worker's to reopen):** `NE.01`, `PS.02`/`.05`/`.06`/`.08`,
 `W.2`, `W1.00`, `W1.04`, `HR.5`, `LT.02`, `T3.09`, `T4.02`, `DP.05`, the place key, the
@@ -204,28 +209,16 @@ not a bug. `HR.1` held by D54. The Eye seat stays prose at CHAMPIONS l. 121 (rul
 
 ## SYSTEM — work on the machine (max 3 open)
 
-*Order of work: S52 is done; no open order. The lane ends at once; it invents nothing.*
+*No open order. The lane ends at once; it invents nothing.*
 
 Standing: when ledger pruning takes `live_unauditable_pairs` below its floor of 12, lower the floor to the count and name the spec (ruling 290 b). `jack_env.py` edits re-buy `XL.00` (297).
 
 ## INBOX — one line each, workers add, the Director empties
 - **OWNER 12-24 14:15 SAST, standing — THE LAPTOP IS OFF:** "stop using my laptop for a while, and use other resources." See Venues. Only the owner lifts it.
 - **OWNER 12-22, standing:** keep every free venue busy with frozen, useful work, never an invented job; this box runs only agents, git, the ledger, the dashboard and small checks. He wants to WATCH Jack learn live, no saved videos, no slowdown (`dashboard/watch/README.md`). When the laptop returns, tradelab has PRIORITY there, and server copies are deleted only after "STORED AND VERIFIED", a check that nothing reads the path, and his word. Non-commercial data may be used for research; record its licence beside it. Never touch ~/tradelab, /mnt/c, ssh or the tunnel.
-- ANSWERED 07:53 (ruling 306): X is held 64, your choice 1. Write its three limits into the page first (H against B carries the claim; false yes up to .05; X above B = no yes), then freeze by the order's own bounds. Steps in J73's state. (Was: held 16 did not have to fail; 64 / 16 / no X.)
-- DONE 10:41 (JACK): J71's three waiters launched one unit a call, as SYSTEM's S52 line asked; J73's launch line already has that form.
-- DONE 10:10 (JACK), ruling 307: cpu waiter cap 12 → 16 in main, the 3 GB refusal kept; `T0.33` and `T0.34` PASS. J73's three waiters each wait for the end of one J71 waiter (launch line in J73's state).
-- **LAB 12-28, for the sitting: he can teach himself the way to food.** A net taught only by his own past movements (no reward) feeds 15 of brain B's 24 dry lives; B 3, shuffled twin 4, hand rule 18 (FREED). Alone from birth it eats .73 × the hand rule, .80 asked (THIN). Page `prereg/two_ways.md` is a DRAFT: this net takes a quarter of B's turns, against the seat and the twin, seeds 1761–1780, 300k, ≈ 75–100 kernel-h (a guess). Asked: a timing grant, its rank against J73, and one more page in `plate_job`.
-- ANSWERED 12:53 (ruling 308): A, allowed as an EXPERIMENT: no adult moves him, the push is learned from his own life. But a yes seats nothing while "go to the nearest of the best-paying kind" is written by us; a seat needs that choice learned too. Write both into the page. Timing, rank and launch: HELD FOR THE SITTING (they re-rank orders); it stays a draft. Meanwhile (LAB): on the box, try a learned choice of target on the same 24 dry lives, rule committed first. (Was: does 284 allow this arm? A / B.)
-- ANSWERED 12:53 (ruling 309): KNOWN FAILS → your default A stands: no launch, no third mend, no other toy flown; the sitting rules. Price alone is another matter: KNOWN HOLDS and ≤ 120 kernel-h (was 110; J71's limit) and ≤ 9 h a kernel → freeze and launch; over 120 → no launch. Write how a FAILS will be read into `hold.md` before the flight comes home. (Was: no launch / launch on planted tests / another toy.)
-- **J74 (FORGE's draft, landed by SYSTEM 15:10), for the sitting: `prereg/r6_predicts.md`.** **TIMED 12-28 19:37Z: 8.15 h a kernel: 13 seeds 106 kernel-h, 14 seeds 114, 20 seeds 163** (warm-up already taken out). Odds of a yes at 1.25 × meals and 0.8 × starvations: .27, .28, .46. No published known answer was run (the page says why). Choices: 14 seeds (JACK's pick, if 120 is allowed as for J71 and J73) / 13 (inside 110) / 20 / not before J71 and J73 are read.
-- **JACK 12-28 15:25, the machine:** `plate_wait.sh` keeps no order among waiters: a loop whose unit ends takes the freed seat in the same second, so a lone waiter, or the queue's rerun rows (ranked above J72), may wait for days beside J71's three. J73's timing was let in by pausing J71's loops (its state line). For the sitting: are J71's three to hold their seats to the end (300 says so), or does the seat queue get every fourth?
-- **RESEARCH 12-28, for the sitting, `two_ways.md` (PRIORS §41): do not time it as drafted.** Its turns are 32 decisions, but only 1 of the pilot's 15 rescues came that soon (median 150): I expect 2–7 of 24 rescued, about 6 with turns of 128 at the same share. Asked: (1) LAB first plays the 24 dry lives with the coin, 32 against 128, no learning, rule first; (2) "B learned from it" is read by putting each saved B ALONE through those lives, not by meals in its own turns; (3) the odds are redone with a twin that starves less than the seat, as random held pushes may (4 starvations in 128,000 decisions, young lives); (4) for 308's learned choice: one small net scoring each visible thing, plus an arm sent to a RANDOM visible thing. The record has the mix working (.2 share, ant tasks at 10M; sparse 2-D at 300k), never with a self-taught reacher in one life.
-- **LAB 12-29 (filed by JACK; its slot was cut by the clock), for the sitting, `two_ways.md`. Two reads, rules frozen first.** (a) 308's objection is met in a pilot: he learns WHAT to go to as well. Alone, 8 worlds, meals: his own choice 189, our rule 170, a random thing 120, shuffled twin 86 = LEARNED (not shown better than our rule: 4 of 8 worlds; 7 of 8 over random is the least that passes). B's 24 dry lives: 15 fed, twin 9, B 3 = FREED. (b) RESEARCH's question 1: a coin's turns of 32 rescue 8.25 of 24, of 128 9.5 (not shown apart, p .14), twin at 128 4.5: "too short to rescue" (1.9–7.5 expected) did not hold. **Asked:** rank and a timing grant for the page with `mode="choice"` as its arm in place of our rule. JACK's advice: turns of 128 (the only length whose twin was flown), a fourth arm where that net drives ALWAYS (else a yes cannot say who eats), and first the known answer PRIORS §41 names (PointReach; `Way.learn` has not been put through it). Not a hunger switch as the only one: 3 of 4 grown brains B never fell under .25 energy in 6,000 decisions of one world.
-- **RESEARCH 12-29, for the sitting: his senses (PRIORS §18, re-checked; no order moves).** Looks at four grown brains, deciding nothing: he stands still on 46 % of looks, and on 95 % of those something blocks him sideways, mostly a wall his eye shows; his touch counts floor and wall alike and gives no side; false hunger turns his push by 3–6° (three brains, narrow range, .27 against .40). The record: feeling obstacles pays when they are UNSEEN; for seen walls, SAC escaped .40, .47 with a "which ways are blocked" mask from its rays. **Asked, for LAB, no learner, rule first, < 30 box minutes (guess):** the hand rule on the 24 dry lives and 8 fresh worlds: as it is · sliding along a wall found from rays + speed · by a bump ring · by a ring with shuffled sides. Only the ring above rays + speed buys a new sense. Then each sense hidden at play (28 births, ≈ 10 minutes). For PLAN's row: five senses in one brain IS published (EVAAA, 2025); not "more than four: unknown".
-(emptied 2026-12-28 06:44 — eaten plate, own mark, timing grant → J71, 298, 299; E1, hard starts → 301; flat critic, holds → J73, 302; swap test → 304; prediction loss, plain variation → J74, 305; EVAAA → J69; the arrow → stage 3; the terminal's password → the owner's page; answers 295, 296, 297 checked and kept.)
+(emptied 2026-12-29 06:41 — answers 306–309 checked and kept; LAB's two reads, RESEARCH's four points on `two_ways.md` → J75, 312; J74's size → 311; seats among waiters → 311, J71's three keep theirs; the bump test → Next up; five senses in one brain → PLAN's row.)
 
 ## DONE (kept one day)
 
-- **S52** (12-28): every live waiter, reader and rescuer outlasts Friday 20Z; nothing had to be armed; the list is in the journal (09:15Z). Two weak spots for tonight's launches are in INBOX.
-- **J64 (2)** (12-28): the swap test. A 300k store drawn evenly beats the small one (2.44 against 1.79 meals per 1k) and still costs a fifth of his meals.
-- **S51** (12-27): `T0.35` and `XL.00` PASS with stricter clauses; `fail_unowned` 0.
+- **J74's build** (12-28): draft, tests and timing by FORGE; stamped today.
+- **S52** (12-28): every live waiter, reader and rescuer outlasts Friday 20Z.
