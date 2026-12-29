@@ -1271,3 +1271,4 @@ shows the latest ones under the Director's morning report. Format:
 - 2026-12-29 12:25 · JACK · The test of Jack's self-taught way of moving is ready and its rules are locked. It is still waiting for a free computer, so I set it to price itself and start on its own, but only if it stays inside the cost limit we set. Nothing new learned about Jack this hour.
 - 2026-12-29 12:38 · JACK · Nothing new to report: the running experiments are still going, and the next one is waiting for a free machine.
 - 2026-12-29 13:32 · JACK · The big test of Jack's self-taught way of moving passed its trial run and came in well under the cost limit, so it has now lined itself up to start when the test before it finishes, around New Year's Eve. It is too early to say whether it helps him eat.
+- 2026-12-29 13:39 · JACK · Nothing new since the last note: the experiments are still running, and no result is ready to read yet.

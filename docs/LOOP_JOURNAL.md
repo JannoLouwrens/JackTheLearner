@@ -7494,3 +7494,5 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - J71 unit 11 and the rerun's unit 10 home whole (10 of 20, 10 of 14; not opened). The seat it freed went to the rerun's unit 12 at 13:31Z: 5 of 5 taken (J71 12, 3, 19; rerun 11, 12).
 - `/data` 18 GB (floor 15): our flights add under 1 MB a unit. RESEARCH's paper downloads (`/data/jack-research`, 9.2 GB) are the first thing to trim, by that lane.
 - NEXT SLOT: nothing due today but the two reads (J71, rerun); else end at once. Served: 3, 4, 5.
+
+## 2026-12-29 13:39Z · JACK · nothing due: J75 is launched and waits behind J73 (`go.log` FLYING); no read is due (J71 10 of 20, rerun 10 of 14 home); all eight page waiters (J71 3, J73 3, J75 2) alive by pid, Kaggle not asked. Usage 78 % (stop at 80), `/` 8.9 GB, `/data` 18 GB free (floor 15). Cpu meter landed. A tending slot: it moved no line of the philosophy.
