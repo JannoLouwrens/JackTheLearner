@@ -7446,3 +7446,7 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Usage 73 %, `/` 9 GB, `/data` 20 GB free. Changed: nothing but this page, the owner's line and the cpu meter. It served no line of the philosophy beyond a look.
 
 ## 2026-12-29 04:25Z · JACK · nothing due: no unit came home since 02:40Z, all five flights RUNNING by Kaggle's own status (J71 units 17, 10, 2; rerun units 8, 9), J71's and J73's six waiters alive; J71 5 of 20, rerun 7 of 14, J61 5 of 10. Usage 74 %, `/` 9 GB, `/data` 19 GB free (floor 15). Next: J71 unit 17 due about 05Z, rerun unit 8 about 05:40Z. A tending slot: it moved no line of the philosophy.
+
+## 2026-12-29 05:40Z · JACK · nothing due: J71's unit 17 is home whole (6 of 20), its seat went to unit 18 at 05:10Z
+- Unit 17: 4 of 4 cells rc 0 at 300,000 decisions (5.7-5.8 h a cell); not opened. Kaggle's own status, all five asked: J71 units 10, 2, 18 and the rerun's units 8, 9 RUNNING. J71's and J73's six waiters alive. Rerun 7 of 14, J61 5 of 10.
+- Usage 74 %, `/` 9 GB, `/data` 19 GB free (floor 15). Next: the rerun's unit 8 is due any minute, J71 unit 10 about 07:15Z, unit 2 about 08Z. A tending slot: it moved no line of the philosophy.
