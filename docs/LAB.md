@@ -117,3 +117,12 @@ Full text of folded entries is in git (`git log -p docs/LAB.md`).
   **The 24 dry lives of brain B, the wheel given to his net: 15 fed**; B alone 3, twin 4, hand rule 18 (by birth 11–1, p .003; 10–1, p .006): **FREED**. He starved 0 times in 64,000 decisions, twin and babble 2 each.
   So he can teach himself most of the skill B lacks, starting after 1,500 decisions (5 minutes); the push needs no meal. Weak: his push lies only partly along the way (cosine .42–.71; the hand is 1). Going to the NEAREST thing of the best-paying kind is built in; only the push and the count are learned.
   Next: beside brain B, a quarter of the turns (`two_ways.py`, built, tested; page `prereg/two_ways.md`, DRAFT) → INBOX. Philosophy 1, 2, 3, 4; END-FIT 1.
+
+- 12-29 · **He learns WHAT to go to** (Fast/slow coupling; Attention, VACANT; `lab_own_choice.py`, rule frozen at `12a40d18`). **ALIVE.**
+  **Bet:** one small net scores each thing he sees; every time he stood at a thing it fed him or it did not, and in hindsight that is the lesson. **Kill:** ≤ 1.1 × the shuffled twin or a random thing, or under half of our rule.
+  **Pilot:** 8 fresh worlds × 8,000 decisions from birth, meals after infancy: **his own choice 189**, our rule (nearest of the best-paying kind) 170, a random thing 120, shuffled twin 86 (8 of 8 over the twin, 7 of 8 over random): **LEARNED**. Not shown better than our rule (4 of 8 worlds).
+  The mark of emptied food: 222, but better on only 5 of 8 worlds: not shown to help. **B's 24 dry lives: 15 fed**, twin 9, B alone 3 (by birth 10–0, p .001; 7–1, p .035): **FREED**; our rule 16.
+  Weak: 7 of 8 is the least that passes; the twin gets 9 because its PUSH is taught properly and only its choice is wrong. He starved 0 times, twin and random 1 each: too few to say anything. Still ours: the five kinds his eye names, the shake-off, one random try in ten. No brain B learned beside it.
+- 12-29 · **How long should each turn at the wheel be?** (`lab_turns.py`, rule frozen at `38e9b502`; RESEARCH's question). The 24 dry lives, a coin (.25), four coins each, no learning. Fed of 24: turns of 32 **8.25**, of 128 **9.5**, shuffled twin at 128 4.5, B alone 3.
+  **SHORT IS ENOUGH; both rescue** (over B p .020 and .011; 128 over its twin 9–0, p .002; 128 over 32 p .14). 32 has no twin of its own and stands just over its bar of 8. In 5 of its 33 rescues, and 7 of 38 at 128, his net never drove: chance fed him.
+  Next for both: INBOX; `two_ways.py` now has `mode="choice"` and a hunger switch, tested. Philosophy 1, 3, 4.

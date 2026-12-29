@@ -41,3 +41,19 @@ def test_he_takes_his_share():
         W.BABBLE, T.EVERY, W.STEPS = keep
     assert .1 < env.turns[1] / 1_800 < .45 and len(env.me.past.look) == 2_000
     assert all(np.allclose(p[3][6:8], q) for p, q in zip(S, env.me.past.push))
+
+
+def test_hunger_hands_over_and_his_own_choice_drives():
+    keep = W.BABBLE, T.EVERY, W.STEPS, T.LOW
+    W.BABBLE, T.EVERY, W.STEPS, T.LOW = 200, 200, 5, .9
+    try:
+        env = T.TwoWays(RL.room(20391), "choice", 1, switch="hunger")
+        felt = []
+        S = _stream(env, 1_200)
+        felt = [float(x[0][T.ENERGY]) for x in S]
+    finally:
+        W.BABBLE, T.EVERY, W.STEPS, T.LOW = keep
+    J, g = env.me, np.random.default_rng(5)
+    took = [not np.allclose(g.uniform(-1, 1, 8).astype(np.float32), x[3]) for x in S]
+    assert took[201:] == [e < .9 for e in felt[200:-1]] and 0 < sum(took) < 1_000 and not any(took[:200])
+    assert len(J.fed) == len(J.marks) == len(J.trip) == len(J.past.look) == 1_200

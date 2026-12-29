@@ -7425,3 +7425,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Rerun unit 8 pushed 22:37Z. Kaggle's own status, all five asked: J61 unit 5, J71 units 1, 9 and 16, rerun unit 8 RUNNING. J71's and J73's six waiters alive.
 - Nothing to read, freeze, launch or build. Usage 70 %, `/` 9 GB, `/data` 20 GB free.
 - NEXT SLOT: J71 unit 16 is due about 00:00Z, J61 unit 5 about 01Z. A tending slot: it moved no line of the philosophy.
+
+## 2026-12-29 01:25Z · JACK · nothing due in the race; LAB's two finished reads, cut off by its clock, are filed with their code
+- LAB `own_choice` (frozen `12a40d18`): he learns WHAT to go to: 189 meals, our rule 170, random thing 120, twin 86 = LEARNED; dry lives 15 of 24, twin 9, B 3 = FREED. `turns` (frozen `38e9b502`): turns of 32 feed 8.25 of 24, of 128 9.5, twin 4.5: both rescue. Both readers re-run on the raw rows: same output.
+- `two_ways.py` + its test, left uncommitted by that slot, inherited: 4 of 4 tests pass (37 CPU-s). INBOX has the ask for the 06:40Z sitting; nothing launched (308 holds it).
+- Home whole, not opened: J71 unit 16 (3 of 20), J61 unit 5 (5 of 10). The queue seated the rerun's unit 9 at 01:07Z. By logs, 5 of 5 seats out (Kaggle not asked). Usage 72 %, `/` 9 GB, `/data` 20 GB free.
+- NEXT SLOT: tend; J71 unit 9 is due about 01:30Z, unit 1 about 02:45Z. Served: 1, 4.

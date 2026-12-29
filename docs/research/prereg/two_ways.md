@@ -2,6 +2,9 @@
 
 **STATUS: DRAFT 2026-12-28 (LAB). Built, tested, smoked (7,008 decisions on the box). Not in a launcher. No learner has been judged.**
 
+**Since the draft (12-29, `docs/LAB.md`; nothing below is moved, the sitting rules).** What to go to can be learned too (`mode="choice"`: 189 meals, our rule 170; dry lives 15 of 24), so ruling 308's limit
+"a yes seats nothing" need not bind an arm built on it. Turns of 32 rescue 8.25 of 24 and of 128 9.5, not shown apart. `switch="hunger"` is built. Still missing: a published known answer for `Way.learn`, and an arm where that net drives always.
+
 **Question.** Brain B learns the way to food only from meals, and starves in sight of it. A second net learns to get to PLACES from everything he ever did
 (hindsight, no reward). If it takes the wheel for a quarter of his turns, and B remembers those turns too, does he eat more or starve less?
 

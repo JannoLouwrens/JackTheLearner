@@ -1,10 +1,11 @@
 """Brain B with a second way to move: the net that teaches itself to get to things (lab_own_way.py) takes the wheel for some turns (LAB 12-28). Opt-in; no launcher names it yet.
 
-TwoWays      wraps his world. Every TURN decisions a coin (chance SHARE) says who pushes in the next TURN: brain B, or his own Way net going to what his own meals
-             have paid for. The Way net learns from everything he lived, whoever pushed. What was really pushed is told in info["pushed"].
+TwoWays      wraps his world. Who pushes: brain B, or his own Way net going to what his own meals have paid for. switch "coin": every TURN decisions, by chance SHARE;
+             switch "hunger": the Way net whenever he feels his energy under LOW (12-29: on the dry lives that is 15 of 24 fed). The Way net learns from everything he lived, whoever pushed. What was really pushed is told in info["pushed"].
 PushedReplay SB3's memory, same draws; a row holds the push that was MADE, so brain B learns from the turns it did not drive (off-policy, as IBRL 2311.02198 and
              JSRL 2204.02372 do with another's policy; here the other is himself).
-  mode "own"    his Way net
+  mode "own"    his Way net, target by our rule (a count for each kind, the nearest of it)
+  mode "choice" his Way net, and what to go to is his own learned choice too (lab_own_choice.py's C; ruling 308)
   mode "false"  THE TWIN: the same net taught with shuffled lessons: as many turns away from brain B, as much other pushing, no knowledge in it
   mode "off"    the coin is thrown and brain B always drives: today's learner, number for number (tests/test_two_ways.py)
 """
@@ -16,11 +17,14 @@ import sys
 import numpy as np
 from stable_baselines3.common.buffers import ReplayBuffer
 
+from experiments import lab_own_choice as C
 from experiments import lab_own_way as W
 from experiments.pilot_b import _Wrapper
 
-TURN, SHARE, MODES = 32, .25, ("own", "false", "off")
+TURN, SHARE, MODES = 32, .25, ("own", "choice", "false", "off")
 EVERY, RECENT = 1_000, 50_000              # he takes lessons every EVERY decisions, from his last RECENT
+
+ENERGY, LOW = -6, .25                      # where he feels his energy; hand_over.py's "dry"
 
 
 class Wheel(W.Jack):
@@ -51,6 +55,31 @@ class Wheel(W.Jack):
         self.way.learn(P)
 
 
+class ChoiceWheel(C.Jack):
+    """lab_own_choice's Jack, who may also only watch: what brain B walked up to is a lesson for his choice as well."""
+
+    def __init__(self, seed):
+        super().__init__("C", seed)
+        self.learns = False
+
+    drive = Wheel.drive
+
+    def watch(self, o, push):
+        self.past.see(o)
+        self.fed.append(bool(self.t and float(o[W.E_DOT]) > 0))
+        self.trip.append((0, 0, 0))
+        self.marks.append(np.zeros(16, np.float32))
+        self.past.add(o, push)
+        self.t += 1
+
+    def lessons_now(self):
+        for P, names in ((self.past, ("look", "v", "turn", "push", "life")), (self, ("fed", "trip", "marks"))):
+            for k in names:
+                setattr(P, k, getattr(P, k)[-RECENT:])
+        self.way.learn(self.past)
+        self.choice.learn(*self.lessons())
+
+
 class TwoWays(_Wrapper):
     FORWARD_SET = ("_pending_obs", "_truncated", "_died")                      # as handed_sense.HandedSense
 
@@ -65,12 +94,12 @@ class TwoWays(_Wrapper):
         else:
             object.__setattr__(self, name, value)
 
-    def __init__(self, env, mode="own", seed=0, share=SHARE):
-        if mode not in MODES:
-            raise ValueError(mode)
+    def __init__(self, env, mode="own", seed=0, share=SHARE, switch="coin"):
+        if mode not in MODES or switch not in ("coin", "hunger"):
+            raise ValueError((mode, switch))
         super().__init__(env)
-        self.mode, self.share, self.coin = mode, share, np.random.default_rng([seed, 0x2A75])
-        self.me = Wheel("X" if mode == "false" else "O", seed) if mode != "off" else None
+        self.mode, self.share, self.switch, self.coin = mode, share, switch, np.random.default_rng([seed, 0x2A75])
+        self.me = None if mode == "off" else ChoiceWheel(seed) if mode == "choice" else Wheel("X" if mode == "false" else "O", seed)
         self.n, self.mine, self.turns, self.fed, self.o = 0, False, [0, 0], [], None      # fed: (decision, was it his second way that drove)
 
     def reset(self, **kw):
@@ -84,7 +113,11 @@ class TwoWays(_Wrapper):
 
     def step(self, action):
         u = np.asarray(action, np.float32)
-        if self.n % TURN == 0:
+        if self.switch == "hunger":
+            was, self.mine = self.mine, self.me is not None and self.me.way.ready and bool(self.o[ENERGY] < LOW)
+            if self.mine and not was:
+                self.me._fresh()
+        elif self.n % TURN == 0:
             self.mine = bool(self.coin.random() < self.share) and self.me is not None and self.me.way.ready
             if self.me:
                 self.me._fresh()
@@ -99,7 +132,7 @@ class TwoWays(_Wrapper):
         if self.o[W.E_DOT] > 0:
             self.fed.append((self.n, int(self.mine)))
         if self.me and self.n >= W.BABBLE and self.n % EVERY == 0:
-            self.me.lessons()
+            (self.me.lessons_now if self.mode == "choice" else self.me.lessons)()
         return o, r, term, trunc, dict(info, pushed=u)
 
 
