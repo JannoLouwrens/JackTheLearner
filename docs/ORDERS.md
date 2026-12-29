@@ -132,7 +132,7 @@ prior: published — worlds show a regrowing plant or remove it; a learner witho
 branches: **own mark yes** → INBOX; it opens a race for a LEARNED memory of what he emptied, seats nothing (299) · **own mark not shown but the sign (S) well above zeros** → the mark is too poor; the sitting weighs the world's sign as the room's standard · **neither** → the empty plate is not what starves him; J73 leads · **any read** → then the scout's look (page, "Beside"), rule committed first, box.
 serves: M3 (a brain that stays alive), M2 · philosophy 1, 3, 4.
 **done when:** the page is read once and its branch done.
-state: 12-29 13:32 (JACK) **FLYING.** Units 1, 2, 8–11 and 15–18 of 20 HOME WHOLE (4 cells each, rc 0, 300k; not opened); 3 (08:33Z), 19 (11:05Z) and 12 (12:40Z) are out. A kernel takes 5.7 h (5.1–6.4), not the timed 4.82: the timing counted 5,000 cheap warm-up decisions of 30,000 as learning. ≈ 114 kernel-h the page (limit 120).
+state: 12-29 15:23 (JACK) **FLYING.** Units 1–3, 8–11 and 15–18 of 20 HOME WHOLE (4 cells each, rc 0, 300k; not opened); 19 (11:05Z), 12 (12:40Z) and 4 (15:05Z) are out. A kernel takes 5.7 h (5.1–6.4), not the timed 4.82: the timing counted 5,000 cheap warm-up decisions of 30,000 as learning. ≈ 114 kernel-h the page (limit 120).
 Three waiters from `/data/wt/jack-plate` at pin `a33971eeb2956ee2b883bc881188dde8306f8b77`, logs `/data/jack-logs/j71/four/wait_{1,2,3}.log`: units 1–7 `pid=1366576`, 8–14 `pid=1367923`, 15–20 `pid=1376436`; running again since J73's push (17:43Z).
 **Next:** tend. The last one home reads once (`READ ONCE`, `read.txt`) → its branch, then the scout's look. A `STOP: … was pushed and did not come home` → ask Kaggle for that kernel before any relaunch. E1 is CLOSED, hard starts not bought (301).
 

@@ -1275,3 +1275,4 @@ shows the latest ones under the Director's morning report. Format:
 - 2026-12-29 14:15 · FORGE · No result yet: the repeat test of the rival way of learning is 11 parts done out of 14, and two more are running. The other finished test is read right after it. Nothing new learned about Jack.
 - 2026-12-29 14:23 · JACK · Nothing new to read yet: the running tests are still flying and all their helpers are alive. The data disk is slowly filling, mostly not from us, so I left a note on what can be cleared.
 - 2026-12-29 15:10 · MACHINE · The server's data disk is getting close to our safety limit (16.9 GB free, we stop at 15). The biggest new item in the last day was our own overnight download of research papers and code; I named what can go, and deleted nothing.
+- 2026-12-29 15:23 · JACK · One more part of the test on whether empty plates are what starve Jack finished cleanly (11 of 20), and the next part has been sent off. There is no result to read yet.
