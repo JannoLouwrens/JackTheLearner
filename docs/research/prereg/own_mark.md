@@ -35,7 +35,7 @@ the nearest food is ready on .305 of all looks, and on .626 of the looks where i
 **Choice for the sitting (mine first).** 1. **One page of four arms, ≈ 85 kernel-h: today + zeros (Z), the world's sign (S), O, F.** S is the ceiling: S yes and O no says the mark is not good enough; neither says the empty plate
 is not what starves him. 2. O, Z, F only: no change of the world, so it does not ask for an exception to "world-rule races are stopped". 3. `ripe_look.md` first, O only if S says yes.
 
-**Branches.** O yes → INBOX: seat Attention / Working memory, by verdict of the sitting · over Z only → any added marks help; not adopted · NOT SHOWN → a gain ≥ 1.4 × is unlikely; closed for brain B · a cell not whole → its kernel once more.
+**Branches.** O yes → INBOX: a race for a LEARNED memory of what he emptied; it seats nothing (ruling 299; old words struck 12-29, unread) · over Z only → any added marks help; not adopted · NOT SHOWN → a gain ≥ 1.4 × is unlikely; closed for brain B · a cell not whole → its kernel once more.
 **END-FIT:** closes no row. Serves "still learning" and "late payoff" (a small memory of what he did, carried by the body). On a walking body it needs felt speed and a range to the thing seen.
 
 **Built 12-28 (JACK), nothing flown:** the four-arm page is `experiments/forge/plate_job.py`, page `four`: arms, job, timing cell, read-once reader; waiter `scripts/plate_wait.sh`. All four arms carry the 16 numbers (zeros in Z and S), so

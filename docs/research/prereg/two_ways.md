@@ -1,6 +1,7 @@
 # Brain B with a second way to move, which he taught himself (`experiments/two_ways.py`, `lab_own_way.py`; seats: Fast/slow coupling, Learning core)
 
 **STATUS: DRAFT 2026-12-28 (LAB). Built, tested, smoked (7,008 decisions on the box). Not in a launcher. No learner has been judged.**
+**TO BE REWRITTEN by order J75 (ruling 312, 12-29) before any flight:** arms S, O (learned choice, turns of 128, share .25), F (its shuffled twin), A (that net drives always); known answer first. The arms and turn length below are the old draft's.
 
 **Since the draft (12-29, `docs/LAB.md`; nothing below is moved, the sitting rules).** What to go to can be learned too (`mode="choice"`: 189 meals, our rule 170; dry lives 15 of 24), so ruling 308's limit
 "a yes seats nothing" need not bind an arm built on it. Turns of 32 rescue 8.25 of 24 and of 128 9.5, not shown apart. `switch="hunger"` is built. Still missing: a published known answer for `Way.learn`, and an arm where that net drives always.

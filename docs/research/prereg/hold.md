@@ -77,7 +77,7 @@ If X helps as much as H (1.3 / 0.67): yes .02, "the control did not fail" .74. A
 "The gap ROSE" iff log share is higher in H than in B, paired by seed, p ≤ .05. The two critics' agreement within 45° (luck .31) is printed and decides nothing.
 
 **Branches.** known answer FAILS → the wrapper is suspect; mend once, else INBOX · **H yes** → INBOX with the odds of a learned act-or-repeat (TAAC) · **not shown, the gap did not rise** → §19's reason is wrong, say so there ·
-**not shown, the gap rose** → his choice is sharper and it did not pay · **holding costs him** → closed for brain B · **the control did not fail** → no yes; INBOX · a cell not whole → its kernel once more (197).
+**not shown, the gap rose** → *(reworded 12-29 by ruling 310, before any unit had flown)* a longer push moves his life further, so the best and worst headings part by themselves: say only "the gap rose, as a longer push makes it". "His choice is sharper and it did not pay" may be written only if the two critics' agreement also rose in H over B (`critics`' p_agree ≤ .05, already in the reader) · **holding costs him** → closed for brain B · **the control did not fail** → no yes; INBOX · a cell not whole → its kernel once more (197).
 **END-FIT:** a fixed hold is an option of this rolling body: TAAC's walking bodies lost by it. A yes points to a hold he learns to keep or drop, not to this one.
 
 **Price:** guess ≈ 70–95 kernel-h (20 kernels of three cells); the timing kernel settles it (it flies X at 16, armed before 306: the same updates a decision, so the same price). **First timing, 12-28: 112.7 kernel-h, over the limit by 2.7** (H 5.46, B 5.64, X 5.40 h a cell), but its three cells shared four cores with the toys, which a unit of the page never does.
