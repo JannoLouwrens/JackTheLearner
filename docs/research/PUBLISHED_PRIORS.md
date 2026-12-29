@@ -757,34 +757,34 @@ Long form: `/data/jack-research/sec17r_1227/` (`section_long.md`, `A`–`C/notes
 
 **Not verified:** *plot* values; seeds in 2408.05744, 2603.17468; 2605.09109's text and plots partly disagree. **Not found:** hungry or near-death starts, with against without, in any survival agent; restarts or teacher steps under redraws; a rule steering only in a learner's own stuck moments; SAC with rays, goal on against off, ≤ 1M.
 
-## 18. The other senses, all together: touch, balance, pain, temperature, body-state, and many senses in one small brain (re-checked 2026-12-29 vs 2022–26 work and four looks at our own brains; written 11-19; serves PLAN part "Other senses, all together" (step 1), M5, stage 3; J73's neighbour question: why he stands still)
+## 18. The other senses, all together: touch, balance, pain, temperature, body-state, and many senses in one small brain (re-checked 2026-12-29 vs 2022–26 work and four looks at our own brains; written 11-19; serves PLAN part "Other senses, all together" (step 1), M5, stage 3)
 
 Long form: `/data/jack-research/sec18r_1229/` (`section_long.md`, `{A,B,C}/report.md`, looks in `ours/`); the 11-19 text: `/data/jack-research/sec18_as_of_2026-11-19.md`. *plot* = read off a figure; (inf) = our reasoning. Taste: §32. Smell: §14.
 
 **Question.** How do many senses live in one from-scratch brain, which are worth adding, and how is a sense shown to be used?
 
 **Already known**
-- **Five senses in one from-scratch brain has been done** (CORRECTS 11-19's "never more than 3"): [EVAAA](https://www.proceedings.com/content/085/085713-2094open.pdf), DreamerV3-S, ≈ 100k steps a level. Success on ten unseen tests, our means of its cells: all .20 · needs hidden .06 · eye .11 · heat .21 · collision .24 · smell .26. No error bars, seeds not found. On its warmth test alone heat (.32 → .09) and collision (→ .13) matter.
+- **Five senses in one from-scratch brain has been done** (CORRECTS 11-19's "never more than 3"): [EVAAA](https://www.proceedings.com/content/085/085713-2094open.pdf), DreamerV3-S, ≈ 100k steps a level. Success on ten unseen tests, our means of its cells: all .20 · needs hidden .06 · eye .11 · heat .21 · collision .24 · smell .26. No error bars, seeds not found. Heat matters on its warmth test (.32 → .09).
 - **SAC on plain numbers, 3 senses** ([2204.00117](https://arxiv.org/abs/2204.00117), 10 seeds, 50k training steps): eye 77 %, eye + own joints 89, + touch 92; touch alone 12.
-- **Useless inputs cost SAC-256 little if small in scale** ([2506.00563](https://arxiv.org/abs/2506.00563), 20 tasks, 12 seeds, ≈ 2M; our means): 2 / 32 / 128 noise numbers 701 / 653 / 568; 32 of them at std .2 → 8: 683 → 502. Running normalisation per number, which we have, is the input fix that works (2410.09754).
-- Attention over small vector senses: 0–1 of 5 seeds learned Walker (Skand, CoRL 2024). Whole-sense dropout buys robustness, not score (1705.10422).
+- **Useless inputs cost SAC-256 little if small in scale** ([2506.00563](https://arxiv.org/abs/2506.00563), 20 tasks, 12 seeds, ≈ 2M; our means): 2 / 32 / 128 noise numbers 701 / 653 / 568; 32 of them at std .2 → 8: 683 → 502. The fix, running normalisation, we have (2410.09754).
+- Attention over small vector senses: ≤ 1 of 5 seeds learned Walker (Skand 2024). Whole-sense dropout: robustness, not score (1705.10422).
 - **Stuck at walls, eye given:** vacuum robot, SAC + lidar, no touch: escapes .400; + a mask of blocked moves from the lidar .469; + planner's moves in the replay .564; both .758 ([2503.03208](https://arxiv.org/abs/2503.03208)). **Feeling pays when the obstacle is UNSEEN and training had unseen ones:** 84.0 against 33.3 %; all visible, a tie ([2310.03581](https://arxiv.org/abs/2310.03581)).
-- **Balance:** walkers get gravity 3 + gyro 3 at the pelvis; without them survival 96.1 → 90.4 % ([2608.29487](https://arxiv.org/abs/2608.29487)). "Boolean touch ≈ force" is not settled (2409.07409, confounded).
-- **Several needs:** separate networks help mostly by exploring more, and 4 → 8 needs hurts one network ([PNAS 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10334746/)). Yoshida ([IJCNN 2023 suppl.](https://github.com/ugo-nama-kun/hrl_bs_ijcnn2023), *plot*): split values add nothing; a policy GATED by the needs lives ≈ 9,700 of 10,000 steps, a plain one ≈ 1,200 (1-D, 4 needs). Ant: food + warmth ≈ 5e7 steps.
+- **Balance:** walkers get gravity 3 + gyro 3 at the pelvis; without them survival 96.1 → 90.4 % ([2608.29487](https://arxiv.org/abs/2608.29487)). "Boolean ≈ force" is not settled (2409.07409).
+- **Several needs:** separate networks help mostly by exploring more, and 4 → 8 needs hurts one network ([PNAS 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10334746/)). Yoshida ([IJCNN 2023 suppl.](https://github.com/ugo-nama-kun/hrl_bs_ijcnn2023), *plot*): split values add nothing; a policy GATED by the needs lives ≈ 9,700 of 10,000 steps, a plain one ≈ 1,200 (1-D, 4 needs).
 - **Under drive-difference pay, needs that grow fast make a learner farm one need:** 0 / 9 / 18 of 20 seeds at 1/160, 1/40, 1/30 a step ([2611.01183](https://arxiv.org/abs/2611.01183)). Ours pays meals (274): a warning for stage 3.
 - **Warmth as a PLACE was learned only with a spatial sense** (EVAAA's 9 numbers, .52 → .94).
 - **Pain:** a damage penalty taught safety (> 80 against ≈ 0 %, one task, [2606.31993](https://arxiv.org/abs/2606.31993)); as a bare input, weak evidence.
 - **False hunger is a published test** ([2612.37772](https://arxiv.org/abs/2612.37772), PPO + LSTM, 1.3e8 steps, 5 seeds): shown false thirst, 52–85 % were at their water soon after, 9–17 % unpatched.
 
 **Ours, four looks 12-29 (four grown B+K1 brains, bins16 eye, births at energy .4; they decide nothing)**
-- **What moves his push?** One sense dealt from another of his lives: eye turns it 37–75°, own motion 11–18°, touch 5–9°, ear 2–8°, **needs 1–6°**. False hunger (energy .27 for .40, all else true): 0–6°, though his critic lowers its value in 3 of 4. He hardly acts on hunger; near-full against starving is untested.
+- **What moves his push?** One sense dealt from another of his lives: eye turns it 37–75°, own motion 11–18°, touch 5–9°, ear 2–8°, **needs 1–6°**. False hunger (energy .27 for .40, all else true; three brains, the fourth had no range): 3–6°; the critic's value drops in 2 of 3. Near-full against starving: untested.
 - **He is still (< .05 m/s) on 46 % of 3,231 looks (24 births; stuck lives last longer, so they weigh more), and on 95 % of those something blocks him sideways.** Mostly a wall (84 % of blocked looks), which his eye shows on that side every time; stairs 15 %, in 3 births, shown near on 12 %.
 - **His touch does not say "wall".** Four flags, no side; floor and wall count alike (3.0 flags up when still, 2.0 moving). A reader on held-out births: "am I blocked" .83 AUC from eye + motion, .86 with touch; the side missed by 54° and 49° (luck 90).
 
 **Candidates**
-1. **One vector, normalised per number, as now** for B. Encoders per sense only if J74 pays. A: one key a sense (EVAAA's code is the template).
+1. **One vector, normalised per number, as now** for B. A: one key a sense (EVAAA's code).
 2. **A bump ring:** 8 sectors in his own heading, floor left out. Record: little for walls he sees, more for low stairs.
-3. **"Which ways are blocked", computed from his rays.** Best-backed for walls. The mask itself is ours, not learned: as a sense allowed (inf), as a rule on his push barred by 284.
+3. **"Which ways are blocked", computed from his rays.** Best-backed for walls. As a sense, allowed (inf); as a rule on his push, barred (284).
 4. **Needs that gate the push,** once two needs matter (proven in tiny worlds).
 5. New senses: gravity 3 + gyro 3; warmth = 1 body number + 8–9 around him; pain = predicted or paid, not only shown.
 
@@ -797,14 +797,13 @@ Long form: `/data/jack-research/sec18r_1229/` (`section_long.md`, `{A,B,C}/repor
 | balance | gravity 3 + gyro 3 | upright cosine, height (`w0.py:303`) | no tilt side, no turning |
 | last push | an input (2608.29487) | not given | "I push and do not move" is hidden |
 
-**Known-answer check.** Needs: Yoshida's Field world, 3 needs ([env](https://github.com/ugo-nama-kun/tiny_homeostasis), `ppo_mp.py --attention-policy`): life ≈ 2,600 → 10,000 steps by ≈ .2M (*plot*). The env runs 17,000 steps/s on one core here; training untimed.
+**Known-answer check.** Needs: Yoshida's Field world, 3 needs ([env](https://github.com/ugo-nama-kun/tiny_homeostasis), `ppo_mp.py --attention-policy`): life ≈ 2,600 → 10,000 steps by ≈ .2M (*plot*). 17,000 env steps/s on one core here; training untimed.
 
 **What the record does NOT answer**
 - **Would feeling the wall free him? First without a learner:** the hand rule on the 24 dry lives and 8 fresh worlds, (a) as it is, (b) sliding along a wall found from rays + speed, (c) sliding by a bump ring, (d) by a ring with its sides shuffled. < 30 box minutes (guess). Predict b ≈ c > a in rooms without stairs. Only c above b buys the sense; b above a says his senses are enough and his pushes are the fault.
 - **Which senses feed him?** Hide each at play (dealt values), 28 births × 6 arms, ≈ 10 box minutes. Predict eye and motion cost meals; ear, touch, needs do not. A sense counts as useful only if ALSO a brain trained without it eats less: the two tests disagree on record (2204.00117: hiding touch at test cost nearly nothing, training without it did).
-- A second need added to one already met: nobody. Stage 3.
 
-**Not verified:** *plot* values; EVAAA's seeds; Yoshida 2024's text (abstract only); seeds of 2503.03208. **Not found:** a bump sense with against without in a wheeled learner; Dreamer's per-sense loss weights swept; learned shade-seeking.
+**Not verified:** *plot* values; EVAAA's seeds; Yoshida 2024's text (abstract only); seeds of 2503.03208. **Not found:** a second need added to one already met; a bump sense with against without in a wheeled learner; learned shade-seeking.
 
 ## 19. Why his push is weakly tied to food: temperature, a learner with no actor, and a critic that is flat over headings; what foragers scored (re-checked 2026-12-28; written 11-19 as "a learner that ends below its untrained twin"; serves J71, the forge's next page, P6's read, M3; extends §21, §22)
 
