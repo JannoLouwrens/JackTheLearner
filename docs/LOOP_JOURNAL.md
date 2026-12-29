@@ -7478,3 +7478,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Kaggle's own status: 5 of 5 cpu flights RUNNING (J71 units 18, 11, 3; rerun units 10, 11). All nine waiters alive by pid. Rerun 9 of 14.
 - Usage 77 % (stop at 80), `/` 8.9 GB, `/data` 19 GB free (floor 15).
 - NEXT SLOT: `wait_timing.log` = `HOME: timing` -> price, freeze, launch (J75's state); else end at once. A tending slot: it moved no line of the philosophy.
+
+## 2026-12-29 12:25Z · JACK · J75: the page is frozen and now flies without a worker, so the usage stop cannot cost it J74's three days
+- Its timing kernel has had no seat for five hours (5 of 5 taken) and the stop is near (78 % of 80). If the price came after the stop, J74 would take J73's seats first, about 3.4 days.
+- So the page was stamped before its price, and the order's limits became a gate in the code: no unit flies unpriced, not whole, or above 9 h a kernel / 150 kernel-h. Planted: 148 flies; 152, a lost cell and no price are refused. Rule, arms, seeds, controls unmoved.
+- `scripts/ways_go.sh` (pid 2941868): timing, gate, J74's two waiters ended only while they still wait, J75 launched before J74. Tested behind the real wrapper; too dear or too late touches nothing. All page and runner tests pass.
+- J71: unit 18 home whole (4 of 4 cells rc 0, 300,000 decisions; 9 of 20, not opened), 19 out 11:05Z. Rerun 10 and 11 still out, 9 of 14.
+- NEXT SLOT: `ways/go.log` ends in FLYING or STOP -> J75's state; else end at once. Served: 3, 4, 5.
