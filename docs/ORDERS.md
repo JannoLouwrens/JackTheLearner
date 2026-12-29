@@ -121,7 +121,9 @@ branches: **known answer fails** → our learner is suspect: mend once with the 
 Beside, box, rule first, after the read: each arm's saved B ALONE through the 24 dry lives; only that says whether B learned from it.
 serves: M3 (a brain that stays alive), M7 · philosophy 1, 2, 3.
 **done when:** the page is flying or a branch stopped it.
-state: (new 12-29) LAB's pilots are read and filed; `two_ways.py` has `mode="choice"`; nothing is timed.
+state: 12-29 07:35 (JACK) Steps (1)–(3) DONE. **Known answer HOLDS** (`lab_way_known.py`, rule `d573f4a8` before the run): 46.2 ± .1 of 50, five seeds; published 30.8; shuffled 3.5. Page rewritten to S / O / F / A, built, tests pass (off = today's learner; memory = pushes made; F above S refuses).
+(4) TIMING ARMED: waiter `pid=2738782`, `/data/wt/jack-ways` at `8a96fb6d2e3dcbff27007c233384460fcd49ba85`, log `/data/jack-logs/j71/ways/wait_timing.log`; J71's waiters refill their own seats, so it goes when a rerun unit ends (my guess 10:30–13Z), then under an hour.
+**Next:** log says `HOME: timing` → `python -m experiments.forge.plate_job timing ways` (jack-std) gives the price → write it on the page → (5). Fewer than 20 seeds are not worth it (16 give .47 at 1.3 / .67). Before the freeze look for the answer to the INBOX question on arm F.
 
 ### J71 — He starves with food in sight: is it the empty plate? (rulings 298, 299)
 part: Learning to eat + His world · stage: 2 · step: 4 · prior: PUBLISHED_PRIORS §40; `prereg/own_mark.md`, `ripe_look.md`
@@ -130,7 +132,7 @@ prior: published — worlds show a regrowing plant or remove it; a learner witho
 branches: **own mark yes** → INBOX; it opens a race for a LEARNED memory of what he emptied, seats nothing (299) · **own mark not shown but the sign (S) well above zeros** → the mark is too poor; the sitting weighs the world's sign as the room's standard · **neither** → the empty plate is not what starves him; J73 leads · **any read** → then the scout's look (page, "Beside"), rule committed first, box.
 serves: M3 (a brain that stays alive), M2 · philosophy 1, 3, 4.
 **done when:** the page is read once and its branch done.
-state: 12-29 05:40 (JACK) **FLYING.** Units 1, 8, 9, 15, 16 and 17 of 20 HOME WHOLE (4 cells each, rc 0, 300k; not opened); 10 (01:25Z), 2 (02:09Z) and 18 (05:10Z) are out. A kernel takes 5.8 h, not the timed 4.82: the timing counted 5,000 cheap warm-up decisions of 30,000 as learning. ≈ 116 kernel-h the page (limit 120).
+state: 12-29 05:40 (JACK) **FLYING.** Units 1, 8, 9, 10, 15, 16 and 17 of 20 HOME WHOLE (4 cells each, rc 0, 300k; not opened); 2 (02:09Z), 18 (05:10Z) and 11 (07:22Z) are out. A kernel takes 5.8 h, not the timed 4.82: the timing counted 5,000 cheap warm-up decisions of 30,000 as learning. ≈ 116 kernel-h the page (limit 120).
 Three waiters from `/data/wt/jack-plate` at pin `a33971eeb2956ee2b883bc881188dde8306f8b77`, logs `/data/jack-logs/j71/four/wait_{1,2,3}.log`: units 1–7 `pid=1366576`, 8–14 `pid=1367923`, 15–20 `pid=1376436`; running again since J73's push (17:43Z).
 **Next:** tend. The last one home reads once (`READ ONCE`, `read.txt`) → its branch, then the scout's look. A `STOP: … was pushed and did not come home` → ask Kaggle for that kernel before any relaunch. E1 is CLOSED, hard starts not bought (301).
 
@@ -216,6 +218,7 @@ Standing: when ledger pruning takes `live_unauditable_pairs` below its floor of 
 ## INBOX — one line each, workers add, the Director empties
 - **OWNER 12-24 14:15 SAST, standing — THE LAPTOP IS OFF:** "stop using my laptop for a while, and use other resources." See Venues. Only the owner lifts it.
 - **OWNER 12-22, standing:** keep every free venue busy with frozen, useful work, never an invented job; this box runs only agents, git, the ledger, the dashboard and small checks. He wants to WATCH Jack learn live, no saved videos, no slowdown (`dashboard/watch/README.md`). When the laptop returns, tradelab has PRIORITY there, and server copies are deleted only after "STORED AND VERIFIED", a check that nothing reads the path, and his word. Non-commercial data may be used for research; record its licence beside it. Never touch ~/tradelab, /mnt/c, ssh or the tunnel.
+- QUESTION (JACK, J75): the control F walks well, only to the wrong things; if walking alone halves his starvations, F is shown above S in half the draws and the page can hardly say yes (.01 at O 1.3 / .67, .27 at 1.3 / .5). Keep "F above S = no yes"? | options: A keep it, and that verdict goes to a sitting, share not closed / B drop that clause, a yes still needs O over both S and F (.01, .44) | default: A, as ordered; no worker moves a clause. Odds: `two_ways.md`, "The weak spot".
 (emptied 2026-12-29 06:41 — answers 306–309 checked and kept; LAB's two reads, RESEARCH's four points on `two_ways.md` → J75, 312; J74's size → 311; seats among waiters → 311, J71's three keep theirs; the bump test → Next up; five senses in one brain → PLAN's row.)
 
 ## DONE (kept one day)

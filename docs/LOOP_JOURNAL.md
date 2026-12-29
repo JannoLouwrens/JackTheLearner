@@ -7455,3 +7455,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - 6 of 6 cells rc 0 at 500,000 decisions (unit 8 7.0-7.1 h a cell, unit 9 4.5 h); not opened. The queue seats one unit a call, so I called it a second time (06:08Z) and no seat waited for :22.
 - Kaggle's own status: J71 units 10, 2, 18 and the rerun's unit 10 RUNNING; unit 11 pushed (rc 0), status not asked after. J71's and J73's six waiters alive. J71 6 of 20, J61 5 of 10.
 - Usage 75 % (stop at 80), `/` 9 GB, `/data` 19 GB free (floor 15). Next: J71 unit 10 about 07:15Z, unit 2 about 08Z. A tending slot: it moved no line of the philosophy.
+
+## 2026-12-29 07:35Z · JACK · J75: his self-taught mover's known answer HOLDS, the page is rewritten and built, its timing kernel is armed
+- Known answer (rule committed first, `d573f4a8`): `Way.learn` itself on PointReach, 46.2 +- .1 of 50 over five seeds; published 30.8 +- 1.7; shuffled lessons 3.5. It shows he learns to reach; it says nothing of the choice of target or of a body with speed.
+- Page `ways` (`8a96fb6d`): S / O / F / A, seeds 1761-1780. With the coin off it is today's learner number for number; B's memory equals the pushes the world got; A has no brain B; a planted F above S refuses a yes. All of `test_ways_page.py`, `test_two_ways.py` and `test_plate_job.py` pass (its waiter test only on a second run alone: I had moved HEAD under the first).
+- Found by the odds: if F (walks well, wrong things) halves starvations by itself, a yes at 1.3 / .67 falls from .62 to .01. Asked in INBOX, the clause not moved.
+- Timing waiter pid 2738782, all 5 seats taken; a price is likely about midday. J71's unit 10 home whole (7 of 20, not opened), unit 11 out 07:22Z. Usage 75 %.
+- NEXT SLOT: `wait_timing.log` = `HOME: timing` -> price, freeze, step (5); else end at once. Served: 1, 2, 4.
