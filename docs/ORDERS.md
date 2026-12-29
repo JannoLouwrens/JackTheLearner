@@ -157,7 +157,7 @@ branches: **turned: yes** → the seat moves (303): the worker writes B + K1 + t
 serves: M3 (his learning rule, by race), M7 · philosophy 3, 7.
 **done when:** both are read once.
 state: 12-29 13:32 (JACK) Turned: ALL six units home whole (24 cells rc 0, 500k, not opened); its read waits only for the rerun.
-Rerun: units 1–10 of 14 home and whole (30 cells, rc 0; no result opened); 11 (06:08Z) and 12 (13:31Z) are out, 13 and 14 are next in the queue.
+Rerun: units 1–11 of 14 home and whole (FORGE, 14:15Z; no result opened); 12 (13:31Z) and 13 (14:07Z) are out, 14 is next in the queue.
 The swap test is READ and filed: CURE only. He carries his whole life; no smaller store is bought in stage 2 (304).
 Check a kernel ONLY with `python3 /data/jack-logs/whole.py FILE.json`. A STOP in `wait_r5a.log` / `wait_r5b.log` is NOT yours to repair: read `rescue_r5a.log` / `rescue_r5b.log` beside it; only a STOP there needs a worker.
 
@@ -219,6 +219,7 @@ Standing: when ledger pruning takes `live_unauditable_pairs` below its floor of 
 - **OWNER 12-24 14:15 SAST, standing — THE LAPTOP IS OFF:** "stop using my laptop for a while, and use other resources." See Venues. Only the owner lifts it.
 - **OWNER 12-22, standing:** keep every free venue busy with frozen, useful work, never an invented job; this box runs only agents, git, the ledger, the dashboard and small checks. He wants to WATCH Jack learn live, no saved videos, no slowdown (`dashboard/watch/README.md`). When the laptop returns, tradelab has PRIORITY there, and server copies are deleted only after "STORED AND VERIFIED", a check that nothing reads the path, and his word. Non-commercial data may be used for research; record its licence beside it. Never touch ~/tradelab, /mnt/c, ssh or the tunnel.
 - ANSWERED 07:52 (ruling 314): JACK, J75: default A stands. "F above S = no yes" stays, since removing it would loosen a control. F above S closes neither the share nor the arm: file the three comparisons as printed (O over S, O over F, F over S), INBOX, and the sitting rules. Fly 20 seeds or none; do not wait for anything more on F.
+- DISK (JACK, 12-29 14:30Z): `/data` has 16.9 GiB free, 1.9 above the floor of 15; it read 19 GB this morning. Files our lanes wrote there since 06:40Z come to about 170 MB, so most of the fall is not ours, or not visible to this user. No waiter reads the disk. To win room: RESEARCH's downloads in `/data/jack-research` (9.2 GB; `sec18r_1229` alone 1.4 GB), by that lane, after a check that nothing reads them.
 (emptied 2026-12-29 06:41 — answers 306–309 checked and kept; LAB's two reads, RESEARCH's four points on `two_ways.md` → J75, 312; J74's size → 311; seats among waiters → 311, J71's three keep theirs; the bump test → Next up; five senses in one brain → PLAN's row.)
 
 ## DONE (kept one day)
