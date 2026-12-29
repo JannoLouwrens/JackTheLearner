@@ -1,38 +1,57 @@
-# Brain B with a second way to move, which he taught himself (`experiments/two_ways.py`, `lab_own_way.py`; seats: Fast/slow coupling, Learning core)
+# Brain B with a second way to move, which he taught himself, and that way alone (`experiments/two_ways.py`, page `ways` of `experiments/forge/plate_job.py`; J75; seats: Fast/slow coupling, Learning core)
 
-**STATUS: DRAFT 2026-12-28 (LAB). Built, tested, smoked (7,008 decisions on the box). Not in a launcher. No learner has been judged.**
-**TO BE REWRITTEN by order J75 (ruling 312, 12-29) before any flight:** arms S, O (learned choice, turns of 128, share .25), F (its shuffled twin), A (that net drives always); known answer first. The arms and turn length below are the old draft's.
+**STATUS: DRAFT 2026-12-29 (JACK, rewritten by order J75, ruling 312). No learner has been judged.** The LAB's draft of 12-28 (arm O with our rule for the target, turns of 32) is in git at `0878c78f`.
+**TIMING GRANTED by ruling 312: one kernel, one 20,000-decision cell of each arm (seed 1810, judged by no page).**
 
-**Since the draft (12-29, `docs/LAB.md`; nothing below is moved, the sitting rules).** What to go to can be learned too (`mode="choice"`: 189 meals, our rule 170; dry lives 15 of 24), so ruling 308's limit
-"a yes seats nothing" need not bind an arm built on it. Turns of 32 rescue 8.25 of 24 and of 128 9.5, not shown apart. `switch="hunger"` is built. Still missing: a published known answer for `Way.learn`, and an arm where that net drives always.
+**Question.** Brain B learns the way to food only from meals, and starves in sight of it. A second learner teaches itself from everything he ever did, in hindsight and without reward: how to get to a thing, and which thing is worth it.
+If it takes the wheel for a quarter of his turns, and B remembers those turns too, does he eat more or starve less? And what does that second learner do with no B at all?
 
-**Question.** Brain B learns the way to food only from meals, and starves in sight of it. A second net learns to get to PLACES from everything he ever did
-(hindsight, no reward). If it takes the wheel for a quarter of his turns, and B remembers those turns too, does he eat more or starve less?
+**Prior** (PUBLISHED_PRIORS §41). A goal-reacher driving .2 of the stretches beside a paid learner matched a full hierarchy on 3 of 4 ant tasks (1909.10618). Two levels learned at once often lose (2110.10809). A learner fed only another's data collapses, half of its own cures it (2110.14020); here 75 % is B's.
+Ours, rules frozen first (`docs/LAB.md` 12-28, 12-29): from birth alone 189 meals, our count rule 170, a random target 120, shuffled twin 86; 24 dry lives 15 fed, twin 9, B 3; by a coin in turns of 128, 9.5 fed. Lives of 8,000 decisions, not 300,000; no learner beside it.
+**Forecast** (LAB's, for the old arm): a yes on starvations two times in three, on meals one in three. **The worker's, after the odds below: a yes one time in four,** because the twin moves well too.
 
-**Prior.** Own past relabelled teaches reaching with no expert (GCSL 1912.06088; HER 1707.01495). A second policy that proposes pushes beside an off-policy learner:
-IBRL 2311.02198, JSRL 2204.02372, both from an outside teacher; here the other is himself. Hazard on record: a learner fed only another's data collapses, 10–20 % own data cures it
-(Tandem 2110.14020); here 75 % is B's own. Ours, the pilot
-(`lab_own_way.py`, rule frozen first): alone from birth his net eats 161 meals in 52,000 decisions, shuffled twin 70, babble 73, hand rule 221 (THIN: .73 of the hand, .80 asked); handed the wheel in brain B's 24 dry lives it
-feeds 15, B alone 3, twin 4, hand 18 (p .003, .006). **Forecast: a yes on starvations two times in three, on meals one time in three.**
+**Known answer: HOLDS, 12-29** (`experiments/lab_way_known.py`, rule committed at `d573f4a8` before the run). `Way.learn` itself, called once (250 updates), on PointReach with 2,000 random lives of 50 steps:
+**46.2 ± .1 of 50, five seeds; published 30.8 ± 1.7 (2202.04478, Table 1); the same net with shuffled lessons 3.5 (13.3 at most);** straight at the goal 46.5. Above the published number for reasons we know: a horizon of 3–25 instead of the whole life, and pushes always of full length.
+It shows the learner learns to reach. It says nothing of the choice of target (no published number was found for it), nor of a body with speed of its own and held pushes.
 
-**What is his and what is ours.** His: the net that pushes, and the count of what each kind of thing has paid. Ours, built in: that he goes to the NEAREST thing of the best-paying kind,
-the shake-off after 2 s stuck, and the coin. No hand rule moves him (ruling 284): untaught, or taught wrongly, this net goes nowhere useful. Whether that is enough under 284 is the sitting's to say.
-
-**Arms** (all new, `born_free=True`, B + K1, round 4's room, 300,000 decisions, one seed's arms in one kernel; seeds 1761–1780, used by nothing).
+**Arms** (all new, `born_free=True`, round 4's room, 300,000 decisions, seeds 1761–1780, one seed's four arms in one kernel).
 | arm | |
 |---|---|
-| **S** | the seat |
-| **O** | every 32 decisions a coin (.25) gives the next 32 to his own Way net; B remembers the pushes that were made |
-| **F**, must not help | the same coin, the same net taught with shuffled lessons |
+| **S** | the seat: B + K1 |
+| **O** | every 128 decisions a coin (.25) gives the next 128 to the second learner; B keeps the pushes that were really made |
+| **F**, must not help | the same coin, the same learner of the way; in what it learns to CHOOSE, each meal is dealt to another thing he stood at |
+| **A** | that second learner drives always, from birth; no brain B |
 
-**Rule.** `ripe_page.judge` unchanged (O for its sign, S for its today, F for its twin): late half, paired by seed, exact sign-flip, .025 for each of meals and starvations, a yes only over BOTH on the SAME number,
-none if F is shown above S. Read once, no extension. Its odds are `hold.md`'s table (same judge, seeds and length): a true 1.3 × / 0.67 is found about seven times in ten.
-**Beside, decides nothing:** meals in B's own turns against meals in the second way's (`fed`, `turns`). If B's own turns feed no more a decision than the seat's, O carries him and teaches him nothing: the headline must say so.
+**What is still ours, in O, F and A:** the five kinds of thing his eye names; that he shakes himself loose with a random push when stuck for 2 s; one goal in ten drawn at random; the coin, its .25 and its 128; that he babbles for his first 1,500 decisions; that a goal is a thing in sight. No hand rule steers him (284).
+**Settings that differ from the pilot's:** he takes lessons every 1,000 decisions (pilot 250), from his last 50,000 (pilot: all), in O, F and A alike. A drops a goal only when he arrives, is stuck, loses it from sight or dies; O and F drop it also when the wheel changes hands.
 
-**Branches.** O yes, B's own turns better too → race the coin (learned: B's critic picks who drives) and one shared trunk for both nets · O yes, only the second way eats → he has a working fast path; the seat in
-question is Fast/slow coupling, not the learning rule · NOT SHOWN → the pilot's gain does not survive beside a learner; closed at this share · O below S → closed.
+**Rule.** `ripe_page.judge` unchanged (O for its sign, S for its today, F for its twin): late half, paired by seed, exact sign-flip, .025 for each of meals and starvations; a yes only over BOTH S and F on the SAME number (273); none if F is shown above S on either. Read once, no extension.
+**Beside, decides nothing here:** A over S and S over A by the same test (`P.over`, each .025) · meals per 1,000 of his late decisions by who drove. B's own turns may look good only because he was handed over near food: whether B LEARNED from it is asked after the read, each saved B ALONE through the 24 dry lives (box, rule first).
+
+**Odds of a yes** (`plate_job odds ways`, 2,000 draws from the seat's twenty runs on file, not paired). F's effect is a guess: the pilot's twin fed 9 of 24 dry lives where B fed 3.
+| truth: O's meals / starvations | F 1 / 1, 20 seeds | F 1 / 1, 16 | F 1 / 1, 13 | F 1 / .5, 20 | F .9 / .5, 20 |
+|---|---|---|---|---|---|
+| 1 / 1 (false yes) | .00 | .00 | .00 | .00 | .00 |
+| 1.14 / .67 | .32 | .32 | .30 | .01 | .01 |
+| **1.3 / .67** | **.62** | .47 | .38 | **.01** | **.01** |
+| 1.3 / .5 | .95 | .93 | .87 | .27 | .41 |
+| 1.3 / .25 | .97 | .96 | .95 | .51 | .86 |
+| 1.5 / .5 | .96 | .93 | .88 | .32 | .49 |
+
+**The weak spot, seen before any flight.** If F, which walks well to the wrong things, halves his starvations by walking alone, then F is itself shown above S in about half the draws, and the page says THE CONTROL DID NOT FAIL whatever O does (F 1 / .5: .49–.51).
+Without that one clause the same columns give .01, .44, .98, .49. The clause is the order's and stays unless a sitting moves it before the first kernel; it is asked in INBOX. Fewer than 20 seeds are not worth flying: 16 give .47 at 1.3 / .67.
+
+**Branches** (J75). **O yes** → INBOX: Fast/slow coupling is contested by it, the sitting rules; the next page lets him learn who drives · **O not shown** → closed at this share · **THE SECOND WAY COSTS HIM** → closed ·
+**THE CONTROL DID NOT FAIL, or ABOVE TODAY BUT NOT ABOVE THE TWIN** → no yes; INBOX: walking somewhere may be the cure and the choice not needed; the sitting rules ·
+**A over S on one number, the other not against it** → INBOX: A enters the brain race as a candidate and needs its own 1M page; no seat from here · **A under S** → it is a helper, not a brain · a cell not whole → its kernel once more (197).
 **END-FIT.** Serves "human-like body" (a fast path under a slow one, both his) and "still learning". On legs "push there" becomes "step there": the lessons are the same, the harder body is untested.
-**Price.** The seat's plus lessons once per 1,000 decisions: a guess of 75–100 kernel-h for 60 cells. Timing cell first, as J73.
+
+**Price:** not timed yet. Limits by the order: ≤ 150 kernel-h, ≤ 9 h a kernel.
+**Kept in each kernel** (`JACK_OUT`): B whole, his actor with the scales of his senses (as `hand_over.py` plays it), the second learner's nets.
+**Tests** (`tests/test_ways_page.py`, `tests/test_plate_job.py`, `experiments/tests/test_two_ways.py`): with the coin off, today's learner number for number, memory and nets (5,600 decisions) · B's memory holds exactly the pushes the world was given · A has no brain B and drives every decision · a record of another arm, turn or length is refused ·
+planted reads: a yes; F above S refuses it, even with O above F; A above S moves no verdict.
+
+**Launch, after the stamp is pushed:** `scripts/plate_wait.sh ways PIN UNIT`, one unit a call, from a clean worktree at the pin; results in `/data/jack-logs/j71/ways/`.
 
 ## RESULT
 (empty)

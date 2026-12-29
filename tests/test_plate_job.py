@@ -119,10 +119,10 @@ def test_the_last_redraw_is_not_at_the_end():
 def test_plans():
     for p in J.PAGES:
         flat = [c for u in J.UNITS for c in J.plan(p, u)["cells"]]
-        assert len(flat) == len(set(flat)) == 20 * len(J.PAGES[p]["arms"]) and {s for _, s in flat} == set(dict(hold=range(1741, 1761), predicts=range(1781, 1801)).get(p, range(1721, 1741)))
+        assert len(flat) == len(set(flat)) == 20 * len(J.PAGES[p]["arms"]) and {s for _, s in flat} == set(dict(hold=range(1741, 1761), predicts=range(1781, 1801), ways=range(1761, 1781)).get(p, range(1721, 1741)))
         assert all(len({s for _, s in J.plan(p, u)["cells"]}) == 1 for u in J.UNITS)
         t = J.plan(p, "timing")
-        assert t["T"] == (20_000 if p == "predicts" else 30_000) and not {s for _, s in t["cells"]} & set(range(1721, 1740)) and not {s for _, s in t["cells"]} & set(J.seeds(p))
+        assert t["T"] == (20_000 if p in ("predicts", "ways") else 30_000) and not {s for _, s in t["cells"]} & set(range(1721, 1740)) and not {s for _, s in t["cells"]} & set(J.seeds(p))
     refused(lambda: J.plan("four", 21), "no unit")
     refused(lambda: J.plan("five", 1), "no page")
 

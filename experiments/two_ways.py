@@ -1,4 +1,4 @@
-"""Brain B with a second way to move: the net that teaches itself to get to things (lab_own_way.py) takes the wheel for some turns (LAB 12-28). Opt-in; no launcher names it yet.
+"""Brain B with a second way to move: the net that teaches itself to get to things (lab_own_way.py) takes the wheel for some turns (LAB 12-28). Opt-in; only forge/plate_job's page "ways" flies it (J75).
 
 TwoWays      wraps his world. Who pushes: brain B, or his own Way net going to what his own meals have paid for. switch "coin": every TURN decisions, by chance SHARE;
              switch "hunger": the Way net whenever he feels his energy under LOW (12-29: on the dry lives that is 15 of 24 fed). The Way net learns from everything he lived, whoever pushed. What was really pushed is told in info["pushed"].
@@ -6,13 +6,16 @@ PushedReplay SB3's memory, same draws; a row holds the push that was MADE, so br
              JSRL 2204.02372 do with another's policy; here the other is himself).
   mode "own"    his Way net, target by our rule (a count for each kind, the nearest of it)
   mode "choice" his Way net, and what to go to is his own learned choice too (lab_own_choice.py's C; ruling 308)
-  mode "false"  THE TWIN: the same net taught with shuffled lessons: as many turns away from brain B, as much other pushing, no knowledge in it
+  mode "shuffled" THE TWIN of "choice": he gets to places as well, but each meal is dealt to another thing he stood at (lab_own_choice.py's S)
+  mode "alone"  "choice" drives always and there is no brain B (run_alone); no coin, and a goal is dropped only when he arrives, is stuck or dies
+  mode "false"  THE TWIN of "own": the same net taught with shuffled lessons: as many turns away from brain B, as much other pushing, no knowledge in it
   mode "off"    the coin is thrown and brain B always drives: today's learner, number for number (tests/test_two_ways.py)
 """
 from __future__ import annotations
 
 import json
 import sys
+import time
 
 import numpy as np
 from stable_baselines3.common.buffers import ReplayBuffer
@@ -21,7 +24,7 @@ from experiments import lab_own_choice as C
 from experiments import lab_own_way as W
 from experiments.pilot_b import _Wrapper
 
-TURN, SHARE, MODES = 32, .25, ("own", "choice", "false", "off")
+TURN, SHARE, MODES = 32, .25, ("own", "choice", "shuffled", "alone", "false", "off")
 EVERY, RECENT = 1_000, 50_000              # he takes lessons every EVERY decisions, from his last RECENT
 
 ENERGY, LOW = -6, .25                      # where he feels his energy; hand_over.py's "dry"
@@ -58,8 +61,8 @@ class Wheel(W.Jack):
 class ChoiceWheel(C.Jack):
     """lab_own_choice's Jack, who may also only watch: what brain B walked up to is a lesson for his choice as well."""
 
-    def __init__(self, seed):
-        super().__init__("C", seed)
+    def __init__(self, seed, kind="C"):
+        super().__init__(kind, seed)
         self.learns = False
 
     drive = Wheel.drive
@@ -94,13 +97,13 @@ class TwoWays(_Wrapper):
         else:
             object.__setattr__(self, name, value)
 
-    def __init__(self, env, mode="own", seed=0, share=SHARE, switch="coin"):
+    def __init__(self, env, mode="own", seed=0, share=SHARE, switch="coin", turn=TURN, half=0):
         if mode not in MODES or switch not in ("coin", "hunger"):
             raise ValueError((mode, switch))
         super().__init__(env)
-        self.mode, self.share, self.switch, self.coin = mode, share, switch, np.random.default_rng([seed, 0x2A75])
-        self.me = None if mode == "off" else ChoiceWheel(seed) if mode == "choice" else Wheel("X" if mode == "false" else "O", seed)
-        self.n, self.mine, self.turns, self.fed, self.o = 0, False, [0, 0], [], None      # fed: (decision, was it his second way that drove)
+        self.mode, self.share, self.switch, self.turn, self.half, self.coin = mode, share, switch, turn, half, np.random.default_rng([seed, 0x2A75])
+        self.me = None if mode == "off" else ChoiceWheel(seed, "S" if mode == "shuffled" else "C") if mode in ("choice", "shuffled", "alone") else Wheel("X" if mode == "false" else "O", seed)
+        self.n, self.mine, self.turns, self.late, self.fed, self.o = 0, False, [0, 0], [0, 0], [], None      # fed: (decision, was it his second way that drove)
 
     def reset(self, **kw):
         e = self.env
@@ -113,26 +116,29 @@ class TwoWays(_Wrapper):
 
     def step(self, action):
         u = np.asarray(action, np.float32)
-        if self.switch == "hunger":
+        if self.mode == "alone":
+            self.mine = True                                                   # from birth: his own infancy too
+        elif self.switch == "hunger":
             was, self.mine = self.mine, self.me is not None and self.me.way.ready and bool(self.o[ENERGY] < LOW)
             if self.mine and not was:
                 self.me._fresh()
-        elif self.n % TURN == 0:
+        elif self.n % self.turn == 0:
             self.mine = bool(self.coin.random() < self.share) and self.me is not None and self.me.way.ready
             if self.me:
                 self.me._fresh()
         if self.mine:
-            u = self.me.drive(self.o).astype(np.float32)
+            u = (self.me.act if self.mode == "alone" else self.me.drive)(self.o).astype(np.float32)
         elif self.me:
             self.me.watch(self.o, u[6:8])
+        self.late[int(self.mine)] += self.n >= self.half
         self.n += 1
         self.turns[int(self.mine)] += 1
         o, r, term, trunc, info = self.env.step(u)
         self.o = np.asarray(o, float)
         if self.o[W.E_DOT] > 0:
             self.fed.append((self.n, int(self.mine)))
-        if self.me and self.n >= W.BABBLE and self.n % EVERY == 0:
-            (self.me.lessons_now if self.mode == "choice" else self.me.lessons)()
+        if self.me and self.n >= W.BABBLE and (self.n % EVERY == 0 or self.mode == "alone" and self.n == W.BABBLE):       # alone, nobody else can push till the next one
+            (self.me.lessons_now if isinstance(self.me, ChoiceWheel) else self.me.lessons)()
         return o, r, term, trunc, dict(info, pushed=u)
 
 
@@ -140,6 +146,25 @@ class PushedReplay(ReplayBuffer):
     def add(self, obs, next_obs, action, reward, done, infos):
         action = np.stack([i.get("pushed", a) for i, a in zip(infos, np.asarray(action))])
         super().add(obs, next_obs, action, reward, done, infos)
+
+
+def remembering(own):
+    """pilot_b.make_b with the memory that holds the push that was made."""
+    return lambda venv, *a, **k: own(venv, *a, **dict(k, replay_buffer_class=PushedReplay))
+
+
+def run_alone(seed, T, world=None, partial_path=None, **brain_b) -> dict:
+    """pilot_b.run_b's place taken by nobody: the world's own "alone" driver lives T decisions. brain_b's settings are not used."""
+    from experiments.pilot_b import PilotLives, _world_stamp
+    w, still = PilotLives(world(seed), partial_path=partial_path), np.zeros(8, np.float32)
+    w.reset(seed=seed)
+    t_wall, t_cpu = time.time(), time.process_time()
+    for _ in range(int(T)):
+        _, _, term, trunc, info = w.step(still)
+        if term or trunc:
+            w.reset()
+    lives = list(w.lives) + ([w._life_row({"ate_total": dict(w.env.w.drives.ate_total)}, "unfinished")] if w.n else [])
+    return dict(arm="alone", seed=seed, T=int(T), decisions=int(T), wall_s=round(time.time() - t_wall, 1), cpu_s=round(time.process_time() - t_cpu, 1), world=_world_stamp(w.env), lives=lives)
 
 
 def cell(arm, seed, decisions) -> dict:
