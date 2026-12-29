@@ -39,11 +39,14 @@ It shows the learner learns to reach. It says nothing of the choice of target (n
 | 1.5 / .5 | .96 | .93 | .88 | .32 | .49 |
 
 **The weak spot, seen before any flight.** If F, which walks well to the wrong things, halves his starvations by walking alone, then F is itself shown above S in about half the draws, and the page says THE CONTROL DID NOT FAIL whatever O does (F 1 / .5: .49–.51).
-Without that one clause the same columns give .01, .44, .98, .49. The clause is the order's and stays unless a sitting moves it before the first kernel; it is asked in INBOX. Fewer than 20 seeds are not worth flying: 16 give .47 at 1.3 / .67.
+Without that one clause the same columns give .01, .44, .98, .49. **Asked and answered before any flight (ruling 314, 12-29): the clause stays,** since dropping it would loosen a control. Fewer than 20 seeds are not worth flying: 16 give .47 at 1.3 / .67.
 
 **Branches** (J75). **O yes** → INBOX: Fast/slow coupling is contested by it, the sitting rules; the next page lets him learn who drives · **O not shown** → closed at this share · **THE SECOND WAY COSTS HIM** → closed ·
-**THE CONTROL DID NOT FAIL, or ABOVE TODAY BUT NOT ABOVE THE TWIN** → no yes; INBOX: walking somewhere may be the cure and the choice not needed; the sitting rules ·
+**ABOVE TODAY BUT NOT ABOVE THE TWIN** → no yes; INBOX: the choice is not shown to add; the sitting rules · **THE CONTROL DID NOT FAIL** → no yes; read as the next paragraph says ·
 **A over S on one number, the other not against it** → INBOX: A enters the brain race as a candidate and needs its own 1M page; no seat from here · **A under S** → it is a helper, not a brain · a cell not whole → its kernel once more (197).
+**How F above S is read (ruling 314, written before any flight).** File the three comparisons as printed: O over S (`over_today`), O over F (`over_twin`), F over S (`twin_over_today`).
+With O over F also shown on the same number → walking helps, and the choice may add to it. With O over F not shown → walking may be the cure, and the choice is "not shown to add", never "not needed".
+Both go to INBOX for a sitting. Neither closes the share, neither seats anything, and neither is turned into a yes afterwards: a claim for the choice then needs a new page with fresh seeds.
 **END-FIT.** Serves "human-like body" (a fast path under a slow one, both his) and "still learning". On legs "push there" becomes "step there": the lessons are the same, the harder body is untested.
 
 **Price:** not timed yet. Limits by the order: ≤ 150 kernel-h, ≤ 9 h a kernel.

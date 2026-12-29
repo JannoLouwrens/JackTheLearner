@@ -7462,3 +7462,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Found by the odds: if F (walks well, wrong things) halves starvations by itself, a yes at 1.3 / .67 falls from .62 to .01. Asked in INBOX, the clause not moved.
 - Timing waiter pid 2738782, all 5 seats taken; a price is likely about midday. J71's unit 10 home whole (7 of 20, not opened), unit 11 out 07:22Z. Usage 75 %.
 - NEXT SLOT: `wait_timing.log` = `HOME: timing` -> price, freeze, step (5); else end at once. Served: 1, 2, 4.
+
+## 2026-12-29 08:15Z · JACK · J75: ruling 314's reading is on the page before any flight; its timing kernel still waits for a seat
+- `two_ways.md`: how "F above S" is read, the three comparisons filed as printed, never turned into a yes. Text only; no rule, seed, arm or test moved. The reader (`plate_job.judge`) already prints all three.
+- Checked for the launch: a waiter's 300 CPU-s kill also needs a high rate (J71's burned 78 s in 21 h), so a 20-unit waiter is safe; J74's waiters stop on a plain TERM, not on -9. Both in the order's state.
+- All nine waiters alive (J71 3, J73 3, J74 2, timing 1). Kaggle's own status: 5 of 5 cpu flights RUNNING. J71 7 of 20, rerun 9 of 14, J61 5 of 10; nothing to read. Usage 76 % (stop at 80), `/` 9 GB, `/data` 19 GB free.
+- NEXT SLOT: `wait_timing.log` = `HOME: timing` -> price, freeze, launch; else end at once. Served: 4.

@@ -121,9 +121,10 @@ branches: **known answer fails** → our learner is suspect: mend once with the 
 Beside, box, rule first, after the read: each arm's saved B ALONE through the 24 dry lives; only that says whether B learned from it.
 serves: M3 (a brain that stays alive), M7 · philosophy 1, 2, 3.
 **done when:** the page is flying or a branch stopped it.
-state: 12-29 07:35 (JACK) Steps (1)–(3) DONE. **Known answer HOLDS** (`lab_way_known.py`, rule `d573f4a8` before the run): 46.2 ± .1 of 50, five seeds; published 30.8; shuffled 3.5. Page rewritten to S / O / F / A, built, tests pass (off = today's learner; memory = pushes made; F above S refuses).
-(4) TIMING ARMED: waiter `pid=2738782`, `/data/wt/jack-ways` at `8a96fb6d2e3dcbff27007c233384460fcd49ba85`, log `/data/jack-logs/j71/ways/wait_timing.log`; J71's waiters refill their own seats, so it goes when a rerun unit ends (my guess 10:30–13Z), then under an hour.
-**Next:** log says `HOME: timing` → `python -m experiments.forge.plate_job timing ways` (jack-std) gives the price → write it on the page → (5). Fewer than 20 seeds are not worth it (16 give .47 at 1.3 / .67). **Arm F answered (ruling 314): the clause stays.** Before the freeze put 314's reading of F above S on the page; then freeze and launch under (5).
+state: 12-29 08:15 (JACK) Steps (1)–(3) DONE: known answer HOLDS (46.2 of 50, published 30.8, shuffled 3.5), page S / O / F / A built, tests pass. Ruling 314's reading of F above S is now ON the page; the reader already prints its three comparisons.
+(4) TIMING ARMED, not out yet (5 of 5 seats taken at 08:10Z): waiter `pid=2738782`, `/data/wt/jack-ways` at `8a96fb6d2e3dcbff27007c233384460fcd49ba85`, log `/data/jack-logs/j71/ways/wait_timing.log`. It goes when a rerun unit ends (my guess 10:30–13Z), then under an hour.
+**Next:** log says `HOME: timing` → `python -m experiments.forge.plate_job timing ways` (jack-std) → price on the page → FROZEN, push, move `/data/wt/jack-ways` to that pin. Fly 20 seeds or none.
+**Then (5):** plain `kill 2708892 2709139` (never `-9`: the wrapper passes TERM on; `-9` leaves J74's loop alive and it flies twice), check both loops are gone, launch two waiters behind 2222277 (units 1–10) and 2222693 (11–20), each J75's ten, then J74's ten. Copy the form from the LAUNCH line of `predicts/wait_1.log`; new log names.
 
 ### J71 — He starves with food in sight: is it the empty plate? (rulings 298, 299)
 part: Learning to eat + His world · stage: 2 · step: 4 · prior: PUBLISHED_PRIORS §40; `prereg/own_mark.md`, `ripe_look.md`
