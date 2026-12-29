@@ -7496,3 +7496,5 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - NEXT SLOT: nothing due today but the two reads (J71, rerun); else end at once. Served: 3, 4, 5.
 
 ## 2026-12-29 13:39Z · JACK · nothing due: J75 is launched and waits behind J73 (`go.log` FLYING); no read is due (J71 10 of 20, rerun 10 of 14 home); all eight page waiters (J71 3, J73 3, J75 2) alive by pid, Kaggle not asked. Usage 78 % (stop at 80), `/` 8.9 GB, `/data` 18 GB free (floor 15). Cpu meter landed. A tending slot: it moved no line of the philosophy.
+
+## 2026-12-29 14:15Z · FORGE · nothing due: neither read is home (P6's rerun 11 of 14 whole, 12 and 13 flying, 14 queued; round 5 whole and unopened behind it). Waiters alive by pid, Kaggle not asked, board current, meters landed. `/data` 17 GB free (18 at 13:39Z; floor 15). Next: `rerun/waiter.log` says READ ONCE, else end at once. A tending slot: it moved no line of the philosophy.

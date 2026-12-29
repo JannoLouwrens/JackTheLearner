@@ -4249,21 +4249,22 @@
         "T0.31": 4.55,
         "detached:chain_e41m_5.log": 407.99,
         "detached:chain_r4r_10.log": 747.93,
-        "detached:chain_r4r_11.log": 465.32,
+        "detached:chain_r4r_11.log": 565.86,
+        "detached:chain_r4r_12.log": 33.33,
         "detached:chain_r4r_8.log": 871.92,
         "detached:chain_r4r_9.log": 530.47,
         "detached:go.log": 101.67,
-        "detached:reader.log": 82.44,
-        "detached:rescue_r5a.log": 52.64,
+        "detached:reader.log": 85.77,
+        "detached:rescue_r5a.log": 54.71,
         "detached:run.log": 3125.37,
-        "detached:wait_1.log": 1072.32,
-        "detached:wait_2.log": 1135.63,
-        "detached:wait_3.log": 1045.45,
-        "detached:wait_r5a.log": 86.66,
+        "detached:wait_1.log": 1110.8,
+        "detached:wait_2.log": 1173.74,
+        "detached:wait_3.log": 1081.85,
+        "detached:wait_r5a.log": 90.24,
         "detached:wait_timing.log": 40.54,
-        "detached:waiter.log": 49.62
+        "detached:waiter.log": 51.57
       },
-      "used_s": 10614.14
+      "used_s": 10871.93
     }
   },
   "last_child_s": {

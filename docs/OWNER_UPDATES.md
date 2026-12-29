@@ -1272,3 +1272,4 @@ shows the latest ones under the Director's morning report. Format:
 - 2026-12-29 12:38 · JACK · Nothing new to report: the running experiments are still going, and the next one is waiting for a free machine.
 - 2026-12-29 13:32 · JACK · The big test of Jack's self-taught way of moving passed its trial run and came in well under the cost limit, so it has now lined itself up to start when the test before it finishes, around New Year's Eve. It is too early to say whether it helps him eat.
 - 2026-12-29 13:39 · JACK · Nothing new since the last note: the experiments are still running, and no result is ready to read yet.
+- 2026-12-29 14:15 · FORGE · No result yet: the repeat test of the rival way of learning is 11 parts done out of 14, and two more are running. The other finished test is read right after it. Nothing new learned about Jack.
