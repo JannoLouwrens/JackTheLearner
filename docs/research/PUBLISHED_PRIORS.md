@@ -757,7 +757,7 @@ Long form: `/data/jack-research/sec17r_1227/` (`section_long.md`, `A`–`C/notes
 
 **Not verified:** *plot* values; seeds in 2408.05744, 2603.17468; 2605.09109's text and plots partly disagree. **Not found:** hungry or near-death starts, with against without, in any survival agent; restarts or teacher steps under redraws; a rule steering only in a learner's own stuck moments; SAC with rays, goal on against off, ≤ 1M.
 
-## 18. The other senses, all together: touch, balance, taste, pain, temperature, body-state, and many senses in one small brain (2026-11-19; serves PLAN part "Other senses, all together" (step 0), M5; stage 3)
+## 18. The other senses, all together: touch, balance, taste, pain, temperature, body-state, and many senses in one small brain (re-check open 2026-12-29, notes in `/data/jack-research/sec18r_1229/`; written 11-19; serves PLAN part "Other senses, all together" (step 0), M5; stage 3)
 
 Long form: `/data/jack-research/research_notes/senses_together/` (parts A, B, C). Nothing pretrained is inside any agent below.
 
