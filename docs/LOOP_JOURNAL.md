@@ -7450,3 +7450,8 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 ## 2026-12-29 05:40Z · JACK · nothing due: J71's unit 17 is home whole (6 of 20), its seat went to unit 18 at 05:10Z
 - Unit 17: 4 of 4 cells rc 0 at 300,000 decisions (5.7-5.8 h a cell); not opened. Kaggle's own status, all five asked: J71 units 10, 2, 18 and the rerun's units 8, 9 RUNNING. J71's and J73's six waiters alive. Rerun 7 of 14, J61 5 of 10.
 - Usage 74 %, `/` 9 GB, `/data` 19 GB free (floor 15). Next: the rerun's unit 8 is due any minute, J71 unit 10 about 07:15Z, unit 2 about 08Z. A tending slot: it moved no line of the philosophy.
+
+## 2026-12-29 06:10Z · JACK · nothing due: J64's rerun units 8 and 9 are home whole (9 of 14), units 10 and 11 took their seats
+- 6 of 6 cells rc 0 at 500,000 decisions (unit 8 7.0-7.1 h a cell, unit 9 4.5 h); not opened. The queue seats one unit a call, so I called it a second time (06:08Z) and no seat waited for :22.
+- Kaggle's own status: J71 units 10, 2, 18 and the rerun's unit 10 RUNNING; unit 11 pushed (rc 0), status not asked after. J71's and J73's six waiters alive. J71 6 of 20, J61 5 of 10.
+- Usage 75 % (stop at 80), `/` 9 GB, `/data` 19 GB free (floor 15). Next: J71 unit 10 about 07:15Z, unit 2 about 08Z. A tending slot: it moved no line of the philosophy.

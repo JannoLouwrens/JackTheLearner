@@ -141,8 +141,8 @@ prior: published — turned memories are the floor SAC baselines stand on (2203.
 branches: **turned: yes** → the seat moves (303): the worker writes B + K1 + turned into CHAMPIONS' learning-rule seat with the page as its evidence, `champions --check` exits 0, INBOX; pages frozen before keep their brain, pages after use the new one, and J71's and J73's yes are asked again on it · **NOT SHOWN** → "faster, not shown higher", no seat · **EATS LESS** → closed. · **P6** named by lives or by both → INBOX for the sitting; by meals only → "eats more", the sitting rules; not named → K1 keeps the seat. · a cell not whole → 197's one relaunch.
 serves: M3 (his learning rule, by race), M7 · philosophy 3, 7.
 **done when:** both are read once.
-state: 12-29 01:20 (JACK) Turned: ALL six units home whole (24 cells rc 0, 500k, not opened); its read waits only for the rerun.
-Rerun: units 1–7 of 14 home and whole (21 cells, rc 0; no result opened); 8 (22:37Z) and 9 (01:07Z) are out, 10–14 are next in the queue.
+state: 12-29 06:10 (JACK) Turned: ALL six units home whole (24 cells rc 0, 500k, not opened); its read waits only for the rerun.
+Rerun: units 1–9 of 14 home and whole (27 cells, rc 0; no result opened); 10 (06:07Z) and 11 (06:08Z) are out, 12–14 are next in the queue.
 The swap test is READ and filed: CURE only. He carries his whole life; no smaller store is bought in stage 2 (304).
 Check a kernel ONLY with `python3 /data/jack-logs/whole.py FILE.json`. A STOP in `wait_r5a.log` / `wait_r5b.log` is NOT yours to repair: read `rescue_r5a.log` / `rescue_r5b.log` beside it; only a STOP there needs a worker.
 

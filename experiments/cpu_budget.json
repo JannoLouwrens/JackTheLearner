@@ -4246,18 +4246,18 @@
         "T0.26": 233.0,
         "T0.30": 41.21,
         "detached:chain_e41m_5.log": 407.99,
-        "detached:chain_r4r_8.log": 354.95,
-        "detached:chain_r4r_9.log": 282.05,
-        "detached:reader.log": 34.16,
-        "detached:rescue_r5a.log": 22.07,
+        "detached:chain_r4r_8.log": 871.92,
+        "detached:chain_r4r_9.log": 530.47,
+        "detached:reader.log": 37.19,
+        "detached:rescue_r5a.log": 24.11,
         "detached:run.log": 3125.37,
-        "detached:wait_1.log": 442.23,
-        "detached:wait_2.log": 443.1,
-        "detached:wait_3.log": 439.77,
-        "detached:wait_r5a.log": 35.92,
-        "detached:waiter.log": 20.34
+        "detached:wait_1.log": 477.16,
+        "detached:wait_2.log": 478.66,
+        "detached:wait_3.log": 475.32,
+        "detached:wait_r5a.log": 39.2,
+        "detached:waiter.log": 22.18
       },
-      "used_s": 6303.93
+      "used_s": 7185.55
     }
   },
   "last_child_s": {
