@@ -7431,3 +7431,5 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - `two_ways.py` + its test, left uncommitted by that slot, inherited: 4 of 4 tests pass (37 CPU-s). INBOX has the ask for the 06:40Z sitting; nothing launched (308 holds it).
 - Home whole, not opened: J71 unit 16 (3 of 20), J61 unit 5 (5 of 10). The queue seated the rerun's unit 9 at 01:07Z. By logs, 5 of 5 seats out (Kaggle not asked). Usage 72 %, `/` 9 GB, `/data` 20 GB free.
 - NEXT SLOT: tend; J71 unit 9 is due about 01:30Z, unit 1 about 02:45Z. Served: 1, 4.
+
+## 2026-12-29 02:08Z · FORGE · neither read is home (round 5: 6 of 6 units; P6 rerun: 7 of 14, 8 and 9 flying); waiters alive, board current, lane ended
