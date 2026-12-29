@@ -51,7 +51,7 @@ With O over F also shown on the same number → walking helps, and the choice ma
 Both go to INBOX for a sitting. Neither closes the share, neither seats anything, and neither is turned into a yes afterwards: a claim for the choice then needs a new page with fresh seeds.
 **END-FIT.** Serves "human-like body" (a fast path under a slow one, both his) and "still learning". On legs "push there" becomes "step there": the lessons are the same, the harder body is untested.
 
-**Price:** not timed at the stamp. Limits by the order: ≤ 150 kernel-h, ≤ 9 h a kernel (`plate_job may ways`; planted prices in `tests/test_ways_go.py`). The number, when it is home, stands in `/data/jack-logs/j71/ways/go.log`.
+**Price, added after the stamp (12-29 13:30Z, kernel `jack-cpu-1798550004`, 4 of 4 cells whole):** S 4.64, O 4.87, F 4.84, A 1.95 h a cell; 4.87 h a kernel, 97.5 kernel-h the page. Not timed at the stamp. Limits by the order: ≤ 150 kernel-h, ≤ 9 h a kernel (`plate_job may ways`; planted prices in `tests/test_ways_go.py`). The number, when it is home, stands in `/data/jack-logs/j71/ways/go.log`.
 **Kept in each kernel** (`JACK_OUT`): B whole, his actor with the scales of his senses (as `hand_over.py` plays it), the second learner's nets.
 **Tests** (`tests/test_ways_page.py`, `tests/test_plate_job.py`, `experiments/tests/test_two_ways.py`): with the coin off, today's learner number for number, memory and nets (5,600 decisions) · B's memory holds exactly the pushes the world was given · A has no brain B and drives every decision · a record of another arm, turn or length is refused ·
 planted reads: a yes; F above S refuses it, even with O above F; A above S moves no verdict.

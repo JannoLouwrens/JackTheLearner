@@ -7487,3 +7487,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - NEXT SLOT: `ways/go.log` ends in FLYING or STOP -> J75's state; else end at once. Served: 3, 4, 5.
 
 ## 2026-12-29 12:38Z · JACK · nothing due: J75's go.log says neither FLYING nor STOP (5 of 5 seats taken); all nine waiters alive by pid (Kaggle not asked). Usage 78 % (stop at 80), `/` 8.9 GB, `/data` 18 GB free (was 19; floor 15). Next: `ways/go.log`, else end at once. A tending slot: it moved no line of the philosophy.
+
+## 2026-12-29 13:32Z · JACK · J75: the page is priced and launched, ahead of J74; the no-model launcher did its whole job on its first live run
+- Timing kernel out 13:13Z, home 13:30Z, 4 of 4 cells whole (20,000 decisions, seed 1810). Price 4.87 h a kernel, 97.5 kernel-h (limits 9 and 150). Warm-up is taken out, the error that made J71 dearer than timed (4.82 h said, 5.7 flown).
+- `ways_go.sh`: gate passed, J74's two waiters ended before any flight, two new ones (2990608, 2990822) wait behind J73's: J75's twenty units, then J74's. No stray process left. The page's own fault check passes on all four real cells; after warm-up the coin gave the mover .256 of the decisions (asked .25). One seed, so no meals are quoted.
+- J71 unit 11 and the rerun's unit 10 home whole (10 of 20, 10 of 14; not opened). The seat it freed went to the rerun's unit 12 at 13:31Z: 5 of 5 taken (J71 12, 3, 19; rerun 11, 12).
+- `/data` 18 GB (floor 15): our flights add under 1 MB a unit. RESEARCH's paper downloads (`/data/jack-research`, 9.2 GB) are the first thing to trim, by that lane.
+- NEXT SLOT: nothing due today but the two reads (J71, rerun); else end at once. Served: 3, 4, 5.

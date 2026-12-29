@@ -121,10 +121,9 @@ branches: **known answer fails** → our learner is suspect: mend once with the 
 Beside, box, rule first, after the read: each arm's saved B ALONE through the 24 dry lives; only that says whether B learned from it.
 serves: M3 (a brain that stays alive), M7 · philosophy 1, 2, 3.
 **done when:** the page is flying or a branch stopped it.
-state: 12-29 12:25 (JACK) Steps (1)–(3) DONE: known answer HOLDS (46.2 of 50, published 30.8, shuffled 3.5), page S / O / F / A built. **Page FROZEN before its price is known, and it flies by itself:** the price gate (≤ 9 h, ≤ 150 kernel-h, cells whole) sits in `plate_job submit`, tested with planted prices.
-One script does (4) and (5) with no model: `scripts/ways_go.sh`, `pid=2941868`, `/data/wt/jack-ways` at pin `63cfce8f25765f89f98dcfe59c3ce29742447c40` (do not move that worktree), log `/data/jack-logs/j71/ways/go.log`. It replaced the old timing waiter. Its timing kernel took a seat at 13:13Z (`jack-cpu-1798550004`, RUNNING at 13:27Z).
-It flies the timing kernel, asks the gate, ends J74's two waiters (only while they still wait for J73), then launches two waiters behind 2222277 and 2222693: J75's ten units each, then J74's ten.
-**Next:** last line `FLYING` → copy the price onto the page, write the new pids of `ways/wait_{1,2}.log` here and in J74, tend. `STOP` → its line says why: too dear → the "dearer" branch (fewer than 20 seeds are not worth flying: INBOX); not whole → one relaunch. Neither yet → end at once.
+state: 12-29 13:32 (JACK) Steps (1)–(5) DONE; **the page is priced and LAUNCHED, and waits behind J73.** Known answer 46.2 of 50 (published 30.8, shuffled 3.5). Timing kernel home 13:30Z, 4 of 4 cells whole: S 4.64, O 4.87, F 4.84, A 1.95 h a cell, warm-up taken out → 4.87 h a kernel, **97.5 kernel-h** (limits 9 and 150).
+Two waiters from `/data/wt/jack-ways` at pin `63cfce8f25765f89f98dcfe59c3ce29742447c40`, logs `/data/jack-logs/j71/ways/wait_{1,2}.log`: units 1–10 `pid=2990608` (behind 2222277), 11–20 `pid=2990822` (behind 2222693); each then flies J74's ten. Do not move that worktree.
+**Next:** nothing is due before J73's units 8–20 are home (≈ Thu 12-31 night); then about two days on two seats. The last one home reads once (`ways/read.txt`) → its branch, then each arm's saved B alone through the 24 dry lives, rule first. A `STOP: … was pushed` → ask Kaggle for that kernel first.
 
 ### J71 — He starves with food in sight: is it the empty plate? (rulings 298, 299)
 part: Learning to eat + His world · stage: 2 · step: 4 · prior: PUBLISHED_PRIORS §40; `prereg/own_mark.md`, `ripe_look.md`
@@ -133,7 +132,7 @@ prior: published — worlds show a regrowing plant or remove it; a learner witho
 branches: **own mark yes** → INBOX; it opens a race for a LEARNED memory of what he emptied, seats nothing (299) · **own mark not shown but the sign (S) well above zeros** → the mark is too poor; the sitting weighs the world's sign as the room's standard · **neither** → the empty plate is not what starves him; J73 leads · **any read** → then the scout's look (page, "Beside"), rule committed first, box.
 serves: M3 (a brain that stays alive), M2 · philosophy 1, 3, 4.
 **done when:** the page is read once and its branch done.
-state: 12-29 13:27 (JACK) **FLYING.** Units 1, 2, 8–11 and 15–18 of 20 HOME WHOLE (4 cells each, rc 0, 300k; not opened); 3 (08:33Z), 19 (11:05Z) and 12 (12:40Z) are out. A kernel takes 5.7 h (5.1–6.4), not the timed 4.82: the timing counted 5,000 cheap warm-up decisions of 30,000 as learning. ≈ 114 kernel-h the page (limit 120).
+state: 12-29 13:32 (JACK) **FLYING.** Units 1, 2, 8–11 and 15–18 of 20 HOME WHOLE (4 cells each, rc 0, 300k; not opened); 3 (08:33Z), 19 (11:05Z) and 12 (12:40Z) are out. A kernel takes 5.7 h (5.1–6.4), not the timed 4.82: the timing counted 5,000 cheap warm-up decisions of 30,000 as learning. ≈ 114 kernel-h the page (limit 120).
 Three waiters from `/data/wt/jack-plate` at pin `a33971eeb2956ee2b883bc881188dde8306f8b77`, logs `/data/jack-logs/j71/four/wait_{1,2,3}.log`: units 1–7 `pid=1366576`, 8–14 `pid=1367923`, 15–20 `pid=1376436`; running again since J73's push (17:43Z).
 **Next:** tend. The last one home reads once (`READ ONCE`, `read.txt`) → its branch, then the scout's look. A `STOP: … was pushed and did not come home` → ask Kaggle for that kernel before any relaunch. E1 is CLOSED, hard starts not bought (301).
 
@@ -147,7 +146,7 @@ A cell not whole → its kernel once more (197). A `STOP: … was pushed and did
 serves: M3 · philosophy 3, 4.
 **done when:** both are read once and their branches done.
 state: J73, 12-28 19:30: three waiters from `/data/wt/jack-hold` at pin `d220c921bee0efb433a004eb1fffbed78912ccb4`, logs `/data/jack-logs/j71/hold/wait_{1,2,3}.log`: units 1–7 `pid=2222037`, 8–14 `pid=2222277`, 15–20 `pid=2222693`; each starts when its J71 waiter ends. ≈ 92 kernel-h, home ≈ Thu 12-31 night.
-J74, 12-29 06:40 (Director): stamped at 20 seeds (163 kernel-h) and ARMED: two waiters from `/data/wt/jack-predicts` at pin `22b4102436dc2315985aa1558ad61d28b77ec27b`, logs `/data/jack-logs/j71/predicts/wait_{1,2}.log`: units 1–10 `pid=2708892` (behind 2222277), 11–20 `pid=2709139` (behind 2222693). Two seats: about 3.4 days from J73's end.
+J74, 12-29 13:32 (JACK): 20 seeds (163 kernel-h), pin `22b4102436dc2315985aa1558ad61d28b77ec27b` in `/data/wt/jack-predicts`, now BEHIND J75 as ordered: its old waiters (2708892, 2709139) were ended before any flight; J75's 2990608 and 2990822 fly units 1–10 and 11–20 after their own. Two seats: about 3.4 days from J75's end.
 15 of 16 cpu waiting scripts are alive: launch no further one without ending one, or the queue's chains are refused.
 
 ### J64 — Forge: turned memories at 500k, and P6's rerun (rulings 282, 300, 303)
@@ -157,8 +156,8 @@ prior: published — turned memories are the floor SAC baselines stand on (2203.
 branches: **turned: yes** → the seat moves (303): the worker writes B + K1 + turned into CHAMPIONS' learning-rule seat with the page as its evidence, `champions --check` exits 0, INBOX; pages frozen before keep their brain, pages after use the new one, and J71's and J73's yes are asked again on it · **NOT SHOWN** → "faster, not shown higher", no seat · **EATS LESS** → closed. · **P6** named by lives or by both → INBOX for the sitting; by meals only → "eats more", the sitting rules; not named → K1 keeps the seat. · a cell not whole → 197's one relaunch.
 serves: M3 (his learning rule, by race), M7 · philosophy 3, 7.
 **done when:** both are read once.
-state: 12-29 13:27 (JACK) Turned: ALL six units home whole (24 cells rc 0, 500k, not opened); its read waits only for the rerun.
-Rerun: units 1–10 of 14 home and whole (30 cells, rc 0; no result opened); 11 (06:08Z) is out, 12–14 are next in the queue (10's seat went to J75's timing kernel).
+state: 12-29 13:32 (JACK) Turned: ALL six units home whole (24 cells rc 0, 500k, not opened); its read waits only for the rerun.
+Rerun: units 1–10 of 14 home and whole (30 cells, rc 0; no result opened); 11 (06:08Z) and 12 (13:31Z) are out, 13 and 14 are next in the queue.
 The swap test is READ and filed: CURE only. He carries his whole life; no smaller store is bought in stage 2 (304).
 Check a kernel ONLY with `python3 /data/jack-logs/whole.py FILE.json`. A STOP in `wait_r5a.log` / `wait_r5b.log` is NOT yours to repair: read `rescue_r5a.log` / `rescue_r5b.log` beside it; only a STOP there needs a worker.
 
