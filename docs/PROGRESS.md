@@ -1,20 +1,23 @@
-# PROGRESS — for the owner (written by the Director, Monday 28 Dec 2026, 06:50 UTC)
+# PROGRESS — for the owner (written by the Director, Tuesday 29 Dec 2026, 06:50 UTC)
 
 Glossary: *brain A* = a brain that learns by predicting what happens next;
 *brain B* = a simpler brain that learns by replaying what it lived; *a
 decision* = one action, 0.2 seconds of his life; *D* = an eye he learns wholly
 by himself; *H* = an eye whose names he learns from what his mouth found; *a
-hand rule* = a simple written program, no learning, used only to measure; *a
-run* = one brain living many lives from a fresh start; *frozen* = the pass rule
-is locked before any result exists; *a seat* = one of five free cloud computers.
+twin* = the same learner given scrambled lessons, which must do badly; *a hand
+rule* = a simple written program, no learning, used only to measure; *frozen* =
+the pass rule is locked before any result exists; *a seat* = one of five free
+cloud computers.
 
 ## In short
 
-**A small step.** We know a little more about why Jack starves with food in
-sight, and two tests of it are on their way. No brain is chosen, and the living
-Jack can do nothing new. **The workers will probably stop tonight or tomorrow
-until Friday 1 January, 20:00 UTC,** because of the usage limit. The free
-computers keep working through those days.
+**One real step, on the test bench.** A small brain that learned only from its
+own movements and its own meals now finds its way to food within half an hour of
+simulated life. It feeds most of the lives in which brain B starved. It is a
+first try, not yet proven, and the living Jack can still do nothing new. No
+brain is chosen. **The workers will probably stop today, around midday or this
+afternoon, until Friday 1 January, 20:00 UTC,** because of the usage limit. The
+free computers keep working.
 
 ## What Jack can do today
 
@@ -25,30 +28,30 @@ both learn to eat. No bench brain is inside the living Jack yet. Tests passed:
 
 ## What moved since yesterday
 
-- **An empty plate still looks full to him.** After he eats a food, it feeds
-  nobody for about 50 seconds but looks the same. Of the nearest foods he sees,
-  only about one in five can feed him. A hand rule that is shown which are empty
-  eats 1.7 times as much. A mark carried for him, made only from his own senses,
-  gives the hand rule 1.6 times. Whether a learning Jack gains is now a frozen
-  test. I expect a clear yes only one time in five.
-- **His brain hardly tells one push from another.** Between the best and the
-  worst direction it sees almost no difference. That may be why he drifts beside
-  food. The next idea is to let each push last longer.
-- **He needs his whole past.** With a smaller memory, drawn from evenly, he still
-  loses a fifth of his meals. So he will carry everything he lived, about 0.7 GB
-  now. That fits on a person's computer.
-- **Not moved:** the check of which half of his brain is at fault. It missed its
-  own warm-up test, and I closed it without an answer.
+- **He taught himself what to go to, and how to get there.** Nobody showed him.
+  In eight new worlds he ate 189 meals. With a rule of ours choosing the food he
+  ate 170; choosing at random, 120; the twin with scrambled lessons, 86. Of 24
+  lives in which brain B was starving, he fed 15, the twin 9, brain B 3. The
+  margins are thin, and those lives were short.
+- **Longer pushes are ready to test.** Holding each push for four decisions
+  passed its check against a published result. It starts by itself when the
+  empty-plate test ends.
+- **A brain B that also predicts** what comes next is built and waits for seats.
+- **Flying:** the empty-plate test has 6 of 20 parts home, his own eye 5 of 10,
+  the turned-memories check 9 of 14. None is opened before all are home.
+- **Not moved:** no new test passed, and no result came in on the brain itself.
 
 ## What I decided today
 
-- The empty-plate test flies, with four versions side by side.
-- The runs that the turned-memories result still waits for go to the front of
-  the queue.
-- What happens after each result is written down now, so that the workers can act
-  on Friday without waiting for me.
-- I did not buy a test of starting lives in hard moments: about 96 machine-hours
-  for a yes one time in ten.
+- The self-taught mover goes first. It will be tested beside brain B, and also
+  alone, so we can tell who does the work. Before that it must match a
+  published number, a step we had skipped.
+- Brain B with prediction gets its full 20 repeats. Fewer would teach us little,
+  and the seats would otherwise stand empty.
+- One sentence in the longer-push test promised more than it can show. I
+  corrected it before any result existed.
+- A cheap look at whether he starves because he is stuck against walls. Four
+  grown brains stand still almost half the time, nearly always beside something.
 
 ## Where he stands on the roadmap
 
@@ -57,45 +60,44 @@ is where we are.
 
 ## Each part of the plan: its step (0 to 5)
 
-- **His brain: 4.** Brain A's next test is ready for the free GPU on 2 January. A
-  cheaper brain between A and B is being built.
-- **Learning to eat: 4.** The empty plate, longer pushes, turned memories.
-- **Eye: 4.** D against H: 2 of 10 pairs are home, unopened. All by about
-  Thursday.
+- **His brain: 4.** Brain A's next test is ready for the free GPU on 2 January.
+- **Learning to eat: 4.** The self-taught mover is new and at step 3.
+- **Eye: 4.** D against H: all home by about Friday evening.
 - **His world: 4 for the contest room, 2 for the rest.** Not moved.
-- **Memory and sleep: 1.** The cost of a small memory is settled for now.
-- **The science lab: 4. Body: 4. Ear: 3. Words: 1. Other senses: 1.** Not moved.
+- **Memory and sleep: 1.** Not moved.
+- **The science lab: 4. Body: 4. Ear: 3. Words: 1. Other senses: 1.** Not moved,
+  apart from a fresh reading on the other senses.
 
 ## What the workers do next
 
-1. Time the empty-plate test and start it, today.
-2. Test longer pushes with the hand rule, then build it for him, today.
-3. Build brain B with a prediction part.
-4. Make sure that nothing can stop unseen while the workers are off.
-5. On Friday: read what came home, and start brain A's test on Saturday.
+1. Today, until the stop: check the self-taught mover against the published
+   number, then time its test and start it.
+2. On Friday evening: read what came home and act on it. The steps for each
+   outcome are written down.
+3. On Saturday: start brain A's test on the free GPU.
 
 ## The four machine numbers
 
-- New tests passed per worker run: near 0, as expected in this stage.
-- Worker slots lost to the usage limit in the last day: none. 34 ended at once
+- New tests passed per worker run: 0, as expected in this stage.
+- Worker slots lost to the usage limit in the last day: none. 32 ended at once
   because nothing could start.
-- Free GPU hours: 29.1 of 30 used this week; the last 0.9 are too few for any job
-  and will expire.
-- Oldest unrepaired blocker: the cold test `PS.02`, 137 days, held for stage 3 on
+- Free GPU hours: 29.1 of 30 used last week; 0.9 were too few for any job. The
+  next 30 open on Saturday.
+- Oldest unrepaired blocker: the cold test `PS.02`, 138 days, held for stage 3 on
   purpose.
 
 ## Dead or stuck in the machine
 
-- Nothing is dead. All helpers ran on time, and the paper scout is back: today it
-  found a fault in our own test before it flew. It is mended.
-- **Usage: 58 %; workers stop at 80 %.** About two thirds of this week's use is
+- Nothing is dead. All helpers ran on time. One lab run was cut off by its clock
+  after its result was finished; a worker filed it.
+- **Usage: 75 %; workers stop at 80 %.** About two thirds of this week's use is
   not traced to this project. While they are off there will be no new page here.
-- Main disk: 3.1 GB free; workers stop at 2.0. The data disk has 23 GB.
+- Main disk: 8.9 GB free. The data disk has 19 GB; our floor is 15.
 - Your laptop is off, as you asked. Nothing waits for it.
 
 ## FOR THE OWNER
 
-Nothing to decide for Jack. One thing is worth doing:
+Nothing to decide for Jack. One thing from yesterday is still open:
 - **The dashboard's web terminal shows its password to every program on this
   server**, because it is given on the command line. That terminal can type
   commands. Please change the password and pass it another way. No agent touched it.
