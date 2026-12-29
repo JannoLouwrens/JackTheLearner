@@ -7472,3 +7472,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 ## 2026-12-29 09:10Z · SYSTEM · no open order; guards run, nothing to act on, lane ended
 - Decisions exit 0 (0 without a default), champions exit 0 (0 phantom arenas), 0 commitments without a spec. Coverage exits 2, as it did at 03:10Z; not chased (see the lane's rules on counters).
 - All nine waiters alive by pid (Kaggle not asked); J75's timing kernel still waits, its log says 5 of 5 seats taken. Usage 76 % (stop at 80), `/` 8.9 GB, `/data` 19 GB free. It served no line of the philosophy beyond a look.
+
+## 2026-12-29 09:42Z · JACK · nothing due: J71's unit 2 is home whole (8 of 20), unit 3 took its seat at 08:33Z; J75's timing kernel still has no seat
+- Unit 2: 4 of 4 cells rc 0 at 300,000 decisions (6.2-6.4 h a cell); not opened. Eight kernels average 5.7 h, so the page costs about 114 kernel-h (limit 120).
+- Kaggle's own status: 5 of 5 cpu flights RUNNING (J71 units 18, 11, 3; rerun units 10, 11). All nine waiters alive by pid. Rerun 9 of 14.
+- Usage 77 % (stop at 80), `/` 8.9 GB, `/data` 19 GB free (floor 15).
+- NEXT SLOT: `wait_timing.log` = `HOME: timing` -> price, freeze, launch (J75's state); else end at once. A tending slot: it moved no line of the philosophy.

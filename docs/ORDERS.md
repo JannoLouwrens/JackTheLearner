@@ -122,7 +122,7 @@ Beside, box, rule first, after the read: each arm's saved B ALONE through the 24
 serves: M3 (a brain that stays alive), M7 · philosophy 1, 2, 3.
 **done when:** the page is flying or a branch stopped it.
 state: 12-29 08:15 (JACK) Steps (1)–(3) DONE: known answer HOLDS (46.2 of 50, published 30.8, shuffled 3.5), page S / O / F / A built, tests pass. Ruling 314's reading of F above S is now ON the page; the reader already prints its three comparisons.
-(4) TIMING ARMED, not out yet (5 of 5 seats taken at 08:10Z): waiter `pid=2738782`, `/data/wt/jack-ways` at `8a96fb6d2e3dcbff27007c233384460fcd49ba85`, log `/data/jack-logs/j71/ways/wait_timing.log`. It goes when a rerun unit ends (my guess 10:30–13Z), then under an hour.
+(4) TIMING ARMED, not out yet (5 of 5 seats taken at 09:40Z): waiter `pid=2738782`, `/data/wt/jack-ways` at `8a96fb6d2e3dcbff27007c233384460fcd49ba85`, log `/data/jack-logs/j71/ways/wait_timing.log`. It goes when a rerun unit ends (my guess 10:30–13Z), then under an hour.
 **Next:** log says `HOME: timing` → `python -m experiments.forge.plate_job timing ways` (jack-std) → price on the page → FROZEN, push, move `/data/wt/jack-ways` to that pin. Fly 20 seeds or none.
 **Then (5):** plain `kill 2708892 2709139` (never `-9`: the wrapper passes TERM on; `-9` leaves J74's loop alive and it flies twice), check both loops are gone, launch two waiters behind 2222277 (units 1–10) and 2222693 (11–20), each J75's ten, then J74's ten. Copy the form from the LAUNCH line of `predicts/wait_1.log`; new log names.
 
@@ -133,7 +133,7 @@ prior: published — worlds show a regrowing plant or remove it; a learner witho
 branches: **own mark yes** → INBOX; it opens a race for a LEARNED memory of what he emptied, seats nothing (299) · **own mark not shown but the sign (S) well above zeros** → the mark is too poor; the sitting weighs the world's sign as the room's standard · **neither** → the empty plate is not what starves him; J73 leads · **any read** → then the scout's look (page, "Beside"), rule committed first, box.
 serves: M3 (a brain that stays alive), M2 · philosophy 1, 3, 4.
 **done when:** the page is read once and its branch done.
-state: 12-29 05:40 (JACK) **FLYING.** Units 1, 8, 9, 10, 15, 16 and 17 of 20 HOME WHOLE (4 cells each, rc 0, 300k; not opened); 2 (02:09Z), 18 (05:10Z) and 11 (07:22Z) are out. A kernel takes 5.8 h, not the timed 4.82: the timing counted 5,000 cheap warm-up decisions of 30,000 as learning. ≈ 116 kernel-h the page (limit 120).
+state: 12-29 09:40 (JACK) **FLYING.** Units 1, 2, 8, 9, 10, 15, 16 and 17 of 20 HOME WHOLE (4 cells each, rc 0, 300k; not opened); 18 (05:10Z), 11 (07:22Z) and 3 (08:33Z) are out. A kernel takes 5.7 h (5.1–6.4), not the timed 4.82: the timing counted 5,000 cheap warm-up decisions of 30,000 as learning. ≈ 114 kernel-h the page (limit 120).
 Three waiters from `/data/wt/jack-plate` at pin `a33971eeb2956ee2b883bc881188dde8306f8b77`, logs `/data/jack-logs/j71/four/wait_{1,2,3}.log`: units 1–7 `pid=1366576`, 8–14 `pid=1367923`, 15–20 `pid=1376436`; running again since J73's push (17:43Z).
 **Next:** tend. The last one home reads once (`READ ONCE`, `read.txt`) → its branch, then the scout's look. A `STOP: … was pushed and did not come home` → ask Kaggle for that kernel before any relaunch. E1 is CLOSED, hard starts not bought (301).
 
