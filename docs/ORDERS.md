@@ -123,7 +123,7 @@ serves: M3 (a brain that stays alive), M7 · philosophy 1, 2, 3.
 **done when:** the page is flying or a branch stopped it.
 state: 12-29 07:35 (JACK) Steps (1)–(3) DONE. **Known answer HOLDS** (`lab_way_known.py`, rule `d573f4a8` before the run): 46.2 ± .1 of 50, five seeds; published 30.8; shuffled 3.5. Page rewritten to S / O / F / A, built, tests pass (off = today's learner; memory = pushes made; F above S refuses).
 (4) TIMING ARMED: waiter `pid=2738782`, `/data/wt/jack-ways` at `8a96fb6d2e3dcbff27007c233384460fcd49ba85`, log `/data/jack-logs/j71/ways/wait_timing.log`; J71's waiters refill their own seats, so it goes when a rerun unit ends (my guess 10:30–13Z), then under an hour.
-**Next:** log says `HOME: timing` → `python -m experiments.forge.plate_job timing ways` (jack-std) gives the price → write it on the page → (5). Fewer than 20 seeds are not worth it (16 give .47 at 1.3 / .67). Before the freeze look for the answer to the INBOX question on arm F.
+**Next:** log says `HOME: timing` → `python -m experiments.forge.plate_job timing ways` (jack-std) gives the price → write it on the page → (5). Fewer than 20 seeds are not worth it (16 give .47 at 1.3 / .67). **Arm F answered (ruling 314): the clause stays.** Before the freeze put 314's reading of F above S on the page; then freeze and launch under (5).
 
 ### J71 — He starves with food in sight: is it the empty plate? (rulings 298, 299)
 part: Learning to eat + His world · stage: 2 · step: 4 · prior: PUBLISHED_PRIORS §40; `prereg/own_mark.md`, `ripe_look.md`
@@ -218,7 +218,7 @@ Standing: when ledger pruning takes `live_unauditable_pairs` below its floor of 
 ## INBOX — one line each, workers add, the Director empties
 - **OWNER 12-24 14:15 SAST, standing — THE LAPTOP IS OFF:** "stop using my laptop for a while, and use other resources." See Venues. Only the owner lifts it.
 - **OWNER 12-22, standing:** keep every free venue busy with frozen, useful work, never an invented job; this box runs only agents, git, the ledger, the dashboard and small checks. He wants to WATCH Jack learn live, no saved videos, no slowdown (`dashboard/watch/README.md`). When the laptop returns, tradelab has PRIORITY there, and server copies are deleted only after "STORED AND VERIFIED", a check that nothing reads the path, and his word. Non-commercial data may be used for research; record its licence beside it. Never touch ~/tradelab, /mnt/c, ssh or the tunnel.
-- QUESTION (JACK, J75): the control F walks well, only to the wrong things; if walking alone halves his starvations, F is shown above S in half the draws and the page can hardly say yes (.01 at O 1.3 / .67, .27 at 1.3 / .5). Keep "F above S = no yes"? | options: A keep it, and that verdict goes to a sitting, share not closed / B drop that clause, a yes still needs O over both S and F (.01, .44) | default: A, as ordered; no worker moves a clause. Odds: `two_ways.md`, "The weak spot".
+- ANSWERED 07:52 (ruling 314): JACK, J75: default A stands. "F above S = no yes" stays, since removing it would loosen a control. F above S closes neither the share nor the arm: file the three comparisons as printed (O over S, O over F, F over S), INBOX, and the sitting rules. Fly 20 seeds or none; do not wait for anything more on F.
 (emptied 2026-12-29 06:41 — answers 306–309 checked and kept; LAB's two reads, RESEARCH's four points on `two_ways.md` → J75, 312; J74's size → 311; seats among waiters → 311, J71's three keep theirs; the bump test → Next up; five senses in one brain → PLAN's row.)
 
 ## DONE (kept one day)
