@@ -6033,3 +6033,21 @@ Not decided here: the timing cell, its rank against J73 and the launch. They re-
 **309 — If the held-push wrapper fails its known answer twice, nothing flies (J73, `hold.md`; JACK's question).** The worker's default stands. Launching on the planted tests alone would drop a gate after it had failed, which ruling 114 forbids: those tests show that the sums are right, not that a learner learns through the wrapper. Another toy chosen after two misses would be shopping for a pass; the sitting may order one, with its line written first. The worker may draft it, not fly it.
 **How a second FAILS is to be read, written into the page before the flight comes home,** from the count of goals found that each run now reports: held 3 met the goal in the warm-up on at least 2 of 3 seeds and still fails → the wrapper or its settings are at fault, and J73 stays shut until that is found; met on fewer → the toy never put the question, and the wrapper is neither cleared nor blamed. Neither reading lets the page fly, and the pass line does not move.
 **The price limit goes from 110 to 120 kernel-h, and ≤ 9 h a kernel.** That is J71's limit for a page of the same size. It is a budget, not a line that judges a result; no learner of the page has been judged; and losing the days until the next sitting over 2.7 kernel-h would be waste. Over 120 → no launch. Seeds, length, arms, rule and control do not move.
+
+## LG.13 — WINNER — meaning-mass
+meaning-mass beats topk-softmax by 4.13 sigma and clears the null by 56.00 sigma.
+
+metric: `match_both`  ·  null 0.192 ± 0.014  ·  gate mode: `screen`
+
+> **screen rationale** (why these arms are observables, not learners): The arms are OBSERVABLES, not learners, and the rig makes that structural rather than asserted: every arm is a deterministic function of ONE already-cached verdict table (1588 frozen log-probabilities, content-hash keyed) that no arm can perturb, and no arm has a parameter fitted to anything. A low score is therefore a property of the RULE and not evidence that its run broke, which is exactly the case `validity` mode would mis-VOID. The gate is unmoved at 3 sigma and MIN_FINISHERS still applies. Declared in advance and not expected to bind: LG.10's published incumbent reads match 0.60-0.78 against a 0.18 null, so the mode is on the record before any arm number exists rather than switched on after a VOID.
+
+| arm | mean | sigma over null | gate | admitted | cost |
+|---|---|---|---|---|---|
+| meaning-mass | 1.000 | 56.00 | pass | — | 1.0 |
+| topk-softmax | 0.850 | 18.13 | pass | — | 2.0 |
+| softmax-full | 0.694 | 8.59 | pass | — | 1.0 |
+| topk-uniform | 0.661 | 32.52 | pass | — | 1.0 |
+| control:state-free-prompt | 0.064 | -5.02 | FAIL | — | 1.0 |
+
+*admitted `—` = no admissibility predicate was supplied; nothing was checked and nothing is asserted.*
+
