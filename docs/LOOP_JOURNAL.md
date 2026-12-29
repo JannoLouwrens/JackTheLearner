@@ -7433,3 +7433,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - NEXT SLOT: tend; J71 unit 9 is due about 01:30Z, unit 1 about 02:45Z. Served: 1, 4.
 
 ## 2026-12-29 02:08Z · FORGE · neither read is home (round 5: 6 of 6 units; P6 rerun: 7 of 14, 8 and 9 flying); waiters alive, board current, lane ended
+
+## 2026-12-29 02:40Z · JACK · nothing due: J71's units 9 and 1 are home whole (5 of 20), all five flights RUNNING, all waiters alive
+- J71 units 9 and 1: 8 of 8 cells rc 0 at 300,000 decisions (5.6-5.7 h and 5.2-5.3 h a cell); not opened. Their seats went to units 10 (01:25Z) and 2 (02:09Z).
+- Kaggle's own status, all five asked: J71 units 17, 10 and 2, the rerun's units 8 and 9 RUNNING. J71's and J73's six waiters alive. The rerun stands at 7 of 14, J61 at 5 of 10.
+- Nothing to read, freeze, launch or build. Usage 72 %, `/` 9 GB, `/data` 20 GB free.
+- NEXT SLOT: J71 unit 17 is due about 05Z, the rerun's unit 8 about 05:40Z. A tending slot: it moved no line of the philosophy.
