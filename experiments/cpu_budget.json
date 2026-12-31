@@ -4308,13 +4308,13 @@
         "VO.01": 147.14,
         "W.1": 21.29,
         "detached:chain_e41m_7.log": 674.86,
-        "detached:chain_e41m_8.log": 419.9,
-        "detached:chain_e41m_9.log": 254.16,
-        "detached:reader.log": 25.05,
-        "detached:wait_1.log": 579.04,
-        "detached:wait_2.log": 1046.91
+        "detached:chain_e41m_8.log": 546.63,
+        "detached:chain_e41m_9.log": 381.19,
+        "detached:reader.log": 32.52,
+        "detached:wait_1.log": 818.47,
+        "detached:wait_2.log": 1334.47
       },
-      "used_s": 4087.04
+      "used_s": 4875.26
     }
   },
   "last_child_s": {
