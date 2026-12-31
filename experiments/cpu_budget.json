@@ -4307,15 +4307,15 @@
         "T2.08": 408.79,
         "VO.01": 147.14,
         "W.1": 21.29,
-        "detached:chain_e41m_10.log": 321.06,
+        "detached:chain_e41m_10.log": 447.79,
         "detached:chain_e41m_7.log": 674.86,
         "detached:chain_e41m_8.log": 1133.98,
         "detached:chain_e41m_9.log": 1471.64,
-        "detached:reader.log": 77.86,
-        "detached:wait_1.log": 2538.04,
-        "detached:wait_2.log": 2232.16
+        "detached:reader.log": 85.37,
+        "detached:wait_1.log": 2668.26,
+        "detached:wait_2.log": 2420.87
       },
-      "used_s": 9536.72
+      "used_s": 9989.89
     }
   },
   "last_child_s": {
