@@ -190,11 +190,7 @@ state: 12-28 09:24 (JACK) The text step is DONE: the prior names EVAAA and its l
 **Next:** from Sat 01-02 00:00Z the status line becomes `**STATUS: FROZEN …**`, push, then the launch line on the page (`a_eye may` says whether it may fly).
 Page ready to stamp: seeds 4111–4139 four apart, Kaggle T4, 56.6 T4-h over two weeks. Yes 1–4 % if the eye is worth nothing, 99 % at 2.2 ×, 87–95 % at 1.5 ×, 40–47 % at 1.25 ×.
 
-**Next up, box only, for LAB's next slot after the stop lifts (or at 11Z if it has not come):** does he
-starve because he is stuck against walls? RESEARCH's look (12-29): four grown brains stand still on 46 % of looks, blocked
-sideways on 95 % of those. No learner, rule committed first, < 30 box minutes: the hand rule on the 24 dry lives and 8 fresh
-worlds, as it is · sliding along a wall found from rays + speed · by a bump ring · by a ring with shuffled sides. Only the
-ring ABOVE rays + speed asks for a new sense (→ INBOX). Then each sense hidden at play (28 births). Serves M5, M3.
+**Next up:** the bump test is DONE (LAB 01-01, `docs/LAB.md`): NOT WHY; no new sense asked for. Each sense hidden at play (28 births) is still open.
 **Standing, no seat:** B at 1M needs ≈ 4 GB on the laptop, which is off. TA.03 needs two foods that look alike (265).
 **Parked or closed (not a worker's to reopen):** `NE.01`, `PS.02`/`.05`/`.06`/`.08`,
 `W.2`, `W1.00`, `W1.04`, `HR.5`, `LT.02`, `T3.09`, `T4.02`, `DP.05`, the place key, the
@@ -223,6 +219,7 @@ Standing: when ledger pruning takes `live_unauditable_pairs` below its floor of 
 - J71's look (JACK 01-01 21:40Z): he steers by his own mark (17 of 17 brains), so a learned memory has a brain that can read it. For the sitting and SYSTEM: pages `four`, `hold` and `predicts` save his nets WITHOUT the running scales of his senses (only `ways` keeps both), so their brains replay only on borrowed scales. Cheap to mend for the next page (`snapshot` in `plate_job.cell`); the flying pins cannot change.
 - J72 = MACHINE (JACK 01-01): the laptop's rows are the low ones (1.68 ×). Pages that set laptop rows beside another venue's, from a search of the ten preregs that name the laptop: `l7_places.md` (T4 rows against L7's laptop 1.11 and 1.38). The other nine name one venue for all their cells, or I found no cross-venue comparison in their text; I did not check their cells. None re-read.
 - J73 (JACK 01-01): its first flight, 79 kernel-h, is unread and lost to our own guard (all 20 cells of B; `hold.md`). Flying once more, whole. A lesson for the sitting: the side measure first met a real-length life in the real flight; 20 kernels failed alike and no waiter looked at rc until the reader did. **SYSTEM 01-01 21:15Z, `02551f80`: done for pages launched from there on. `plate_wait.sh` stops a page before its next push once a home unit has a dead cell, and two pushes in one second get two names. Waiters already flying keep their older pins: J73's lines have their own check, J74's and J75's have neither, so look at the first J74 unit home for rc 0.**
+- LAB 01-01: walls and soft pushes do NOT explain his starving (3 of 24 fed; slid along walls 5, by a bump ring 4, full pushes 2). And a LEARNED memory of emptied food has begun (`lab_empties.py`, dev only: .71 AUC, no memory .62, hand mark .79); LAB goes on with it, please do not size that race before its read.
 (emptied 2026-12-29 06:41 — answers 306–309 checked and kept; LAB's two reads, RESEARCH's four points on `two_ways.md` → J75, 312; J74's size → 311; seats among waiters → 311, J71's three keep theirs; the bump test → Next up; five senses in one brain → PLAN's row.)
 
 ## DONE (kept one day)

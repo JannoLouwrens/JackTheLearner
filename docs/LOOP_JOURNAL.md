@@ -7541,3 +7541,8 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - No actor of the page fetched; J75 17 of 20 home, unopened. Five Kaggle CPU seats taken, J73's three among them.
 - J69 checked, not stamped (its week opens 00:00Z): its tests pass, `a_eye may` refuses only because the page is a draft. GPU 0.92 h left of W52.
 - NEXT SLOT from 00:00Z: J69 (stamp, push, `quota`, `a_eye fly 4`). Served: 3, 4.
+
+## 2027-01-01 23:55Z · LAB · walls and soft pushes are not why he starves (DEAD twice); a learned memory of emptied food begun, dev only
+- `lab_slide` (frozen 12-29, cut by the usage stop): the two cut files replayed whole, their filed lives repeat; read once. Fed of 24: B 3, rays 5, ring 4, shuffled 3, full 2, blind 1. No new sense.
+- `lab_empties`: 16 of his own lives recorded, net trained on 12. Far food full or empty, unseen lives: AUC .71, no memory .62, hand mark .79. One seed, no twin yet, no rule frozen: no claim.
+- NEXT LAB SLOT: LAB.md's last entry; data and nets in `/data/jack-logs/lab/empties`. Served: 2, 3, 4.

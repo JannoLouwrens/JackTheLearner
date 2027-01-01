@@ -109,14 +109,8 @@ Full text of folded entries is in git (`git log -p docs/LAB.md`).
 - Folded 12-28 (long form in git at `6b4f21ba`): 12-27 **"I just ate from that one"** (Attention, VACANT; `lab_ate_here.py`, `own_mark.py`; at a meal he marks that food and carries the mark himself) **ALIVE** for a hand rule: 245 meals against 155
   today, 268 with the world's true sign, 162 false mark, 178 walking off; 8 of 8 worlds → ENTERED, `own_mark.md`, J71.
 
-- 12-28 · **He teaches himself to GET to things** (Fast/slow coupling, control path; Learning core; `lab_own_way.py`, rule frozen in the file).
-  **Bet:** every stretch of his life ends somewhere, so in hindsight each push was right for getting THERE: a small net learns "from this look, to get there, push so" from thousands of such lessons before his first meal. No reward, no critic, no hand.
-  **May beat the holder:** B learns the way only from meals; starving in sight of food it eats 3 of 24 times, a hand rule 18. **Kill:** no more than 1.1 × a twin with shuffled lessons or than babble, or under half of the hand rule.
-  **Prior:** HER 1707.01495, GCSL 1912.06088 (own relabelled past, no expert), IBRL 2311.02198 (a policy proposing beside SAC). Our predict-then-push died on the compass eye.
-  **Pilot** (rule frozen `6b4f21ba`; no brain B in it). From birth, 8 fresh worlds × 8,000 decisions, meals after infancy: **he 161**, twin 70, babble 73 (8 of 8 over each), hand rule 221. That is .73 of the hand, .80 was asked: **THIN**.
-  **The 24 dry lives of brain B, the wheel given to his net: 15 fed**; B alone 3, twin 4, hand rule 18 (by birth 11–1, p .003; 10–1, p .006): **FREED**. He starved 0 times in 64,000 decisions, twin and babble 2 each.
-  So he can teach himself most of the skill B lacks, starting after 1,500 decisions (5 minutes); the push needs no meal. Weak: his push lies only partly along the way (cosine .42–.71; the hand is 1). Going to the NEAREST thing of the best-paying kind is built in; only the push and the count are learned.
-  Next: beside brain B, a quarter of the turns (`two_ways.py`, built, tested; page `prereg/two_ways.md`, DRAFT) → INBOX. Philosophy 1, 2, 3, 4; END-FIT 1.
+- Folded 01-01 (long form in git at `ebe93129`): 12-28 **he teaches himself to GET to things** (Fast/slow coupling; `lab_own_way.py`; hindsight lessons, no reward) **FREED** on B's 24 dry lives:
+  15 fed (B 3, twin 4, hand 18); alone from birth **THIN**: 161 meals, twin 70, babble 73, hand 221 (.73, .80 asked) → ENTERED, `two_ways.md`, J75.
 
 - 12-29 · **He learns WHAT to go to** (Fast/slow coupling; Attention, VACANT; `lab_own_choice.py`, rule frozen at `12a40d18`). **ALIVE.**
   **Bet:** one small net scores each thing he sees; every time he stood at a thing it fed him or it did not, and in hindsight that is the lesson. **Kill:** ≤ 1.1 × the shuffled twin or a random thing, or under half of our rule.
@@ -126,3 +120,14 @@ Full text of folded entries is in git (`git log -p docs/LAB.md`).
 - 12-29 · **How long should each turn at the wheel be?** (`lab_turns.py`, rule frozen at `38e9b502`; RESEARCH's question). The 24 dry lives, a coin (.25), four coins each, no learning. Fed of 24: turns of 32 **8.25**, of 128 **9.5**, shuffled twin at 128 4.5, B alone 3.
   **SHORT IS ENOUGH; both rescue** (over B p .020 and .011; 128 over its twin 9–0, p .002; 128 over 32 p .14). 32 has no twin of its own and stands just over its bar of 8. In 5 of its 33 rescues, and 7 of 38 at 128, his net never drove: chance fed him.
   Next for both: INBOX; `two_ways.py` now has `mode="choice"` and a hunger switch, tested. Philosophy 1, 3, 4.
+
+- 01-01 · **Does he starve because he is blocked, or pushes too softly?** (Touch, VACANT; control path; ruling 313; `lab_slide.py`, rule frozen `089f08df`). **DEAD, both.**
+  Fed of B's 24 dry lives: as he is 3; turned along the wall by his rays 5, by a new bump ring 4, by a shuffled ring 3; every push at full size 2, its random twin 1: **NOT WHY** twice.
+  Hand rule, 8 worlds: 165 meals as it is, rays 162, ring 144, shuffled ring 171. **No bump sense is asked for.** Full pushes in ordinary life 93 against 80, 5 of 8 pairs: not shown.
+  So a reflex frees him from walls in part (still .85 → .68) and he still does not go to the food: WHERE he pushes is the fault. Beside, no claim: both mends together 7. Philosophy 3, 4.
+- 01-01 · **He learns to remember which food he emptied** (Attention, VACANT; Working memory; `lab_empties.py`, 7,089 weights). **OPEN, dev only, no rule frozen, nothing claimed.**
+  **Bet:** J71's mark was carried FOR him. Here sixteen bearings keep 8 numbers each; each look, every bearing looks back at the last look and takes over what was kept there; taught only by "the food I stood at fed me, or not".
+  **Kill (to freeze):** the hand rule obeying it eats ≤ 1.1 × today, or no more than the same net without memory (N) or taught with dealt meals (X).
+  **Prior:** Neural Map 1702.08360, EgoMap 2002.02286 (abstracts only): an egocentric memory moved by GIVEN own motion, learned by reward. Here the moving is learned too; none found with regrowing food.
+  **Dev** (12 of his own lives, 96,000 decisions; 2 unseen lives; is the nearest food, > 1.5 m off, full? AUC): with memory **.71**, without .62, hand-written mark .79. One seed; X not trained.
+  Next: a sharper start for the look-back (`dev_L2.pt`, in training), then X, `play` on worlds 20351-2 (today 42 meals, hand mark 59), freeze, judge on fresh worlds. Philosophy 2, 3, 4; END-FIT late payoff.
