@@ -30,6 +30,10 @@ It shows the learner learns to reach. It says nothing of the choice of target (n
 **Rule.** `ripe_page.judge` unchanged (O for its sign, S for its today, F for its twin): late half, paired by seed, exact sign-flip, .025 for each of meals and starvations; a yes only over BOTH S and F on the SAME number (273); none if F is shown above S on either. Read once, no extension.
 **Beside, decides nothing here:** A over S and S over A by the same test (`P.over`, each .025) · meals per 1,000 of his late decisions by who drove. B's own turns may look good only because he was handed over near food: whether B LEARNED from it is asked after the read, each saved B ALONE through the 24 dry lives (box, rule first).
 
+**The look after the read, rule committed 01-01 with the page unread and none of its actors fetched** (`experiments/ways_dry.py`, its head is the rule; `tests/test_ways_dry.py`). S's, O's and F's saved B, 60 in all, each ALONE through the 24 dry lives; the unit is the training seed, its number the lives fed.
+B LEARNED FROM IT iff O feeds more than S (exact sign-flip, .025); FROM THE CHOICE iff more than F too; POORER iff S feeds more than O; CANNOT TELL iff neither and S does not beat a newborn; else NOT SHOWN. It seats nothing. Arm A has no B, so it is not in it.
+Odds (a brain's own scatter, .10, is a guess): no effect .02–.03; 2 lives of 24 more .39–.46; 3 more .71–.76; 5 more .99. So a gain of two lives is missed more often than not.
+
 **Odds of a yes** (`plate_job odds ways`, 2,000 draws from the seat's twenty runs on file, not paired). F's effect is a guess: the pilot's twin fed 9 of 24 dry lives where B fed 3.
 | truth: O's meals / starvations | F 1 / 1, 20 seeds | F 1 / 1, 16 | F 1 / 1, 13 | F 1 / .5, 20 | F .9 / .5, 20 |
 |---|---|---|---|---|---|
