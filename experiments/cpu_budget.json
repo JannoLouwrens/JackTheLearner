@@ -4333,11 +4333,11 @@
         "T0.31": 6.74,
         "detached:chain_e41m_10.log": 537.34,
         "detached:reader.log": 33.97,
-        "detached:wait_1.log": 1812.77,
-        "detached:wait_2.log": 1879.6,
-        "detached:wait_3.log": 148.98
+        "detached:wait_1.log": 1817.84,
+        "detached:wait_2.log": 1888.48,
+        "detached:wait_3.log": 153.39
       },
-      "used_s": 4576.47
+      "used_s": 4594.83
     }
   },
   "last_child_s": {
