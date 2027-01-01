@@ -7521,3 +7521,4 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - At launch units 1 and 8 were pushed in one second under one kernel name; caught before any harm, unit 1 comes home by its version number (`version_rescue.py`). I stopped my own unit-1 watcher twice for it, no kernel. → INBOX, SYSTEM.
 - `test_hold` all pass; `test_plate_job` its fast ones and the real H and B cells pass; its X cell was cut short to free the memory a waiter needed.
 - NEXT SLOT: the scout's look on J71 (rule first, box). From 00:00Z J69: stamp, push, `a_eye fly 4`. About 08-10Z J75 reads itself. Served: 1, 3, 4.
+- Disk: `/data` stood at 14.7 GiB free, under the floor of 15. Removed the 29 clean worktrees of read rounds (r4r, e41m, l7m units; no process in them, results are in `/data/jack-logs`): 16.3 GiB now. RESEARCH's 586 MB archive in `sec18r_1229` is still there.
