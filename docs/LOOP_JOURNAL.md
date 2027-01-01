@@ -7512,3 +7512,11 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Unit 4 was submitted to the freed seat at 15:05Z and its watcher is alive; the rerun is 11 of 14 by its last count (12 and 13 out). All eight page waiters alive by pid, Kaggle not asked. J75 waits behind J73.
 - Usage 79 % (stop at 80), `/` 8.9 GB, `/data` 17 GB free (floor 15). Meters landed.
 - NEXT SLOT: end at once unless a log says `READ ONCE` or `STOP`. A tending slot: it moved no line of the philosophy.
+
+## 2027-01-01T20:32Z · JACK · J71, J64, J61, J72 read and filed; J73's first flight found lost to our own guard, mended and flying again
+- **His own mark of what he emptied: eats 1.35 x, starves .66 x** over today and over the false mark (20 seeds). Beside: a world that shows the empty plate feeds him 2.7 x. → INBOX (a learned memory of it).
+- **Turned memories at 500k: 1.36 x meals, .37 x starvations** → learning-rule seat. **D beats H at 1M: 1.33 x, 10 of 10** → eye line. P6 not named (p .15; lives p .12). J72: MACHINE, the laptop rows are 1.68 x low.
+- J73: 20 of 20 B cells died after 300,000 decisions, in a side number that took a full memory for a forgetful one. 79 kernel-h unread. Fixed; the exact case is now a test; a side number can no longer cost a life. Whole kernels again, 3 waiters; they fly J74's far end afterwards (`plate_tail.sh`).
+- Three seats had stood empty since about 12-31 evening: the queue was spent and two lines were left. 5 of 5 taken again. J75 16 of 20 home whole, unopened.
+- `test_hold` all pass; `test_plate_job` its fast ones and the real H and B cells pass; its X cell was cut short to free the memory a waiter needed.
+- NEXT SLOT: the scout's look on J71 (rule first, box). From 00:00Z J69: stamp, push, `a_eye fly 4`. About 08-10Z J75 reads itself. Served: 1, 3, 4.

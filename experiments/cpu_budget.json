@@ -4330,10 +4330,11 @@
         "T0.31": 6.74,
         "detached:chain_e41m_10.log": 537.34,
         "detached:reader.log": 33.97,
-        "detached:wait_1.log": 1573.26,
-        "detached:wait_2.log": 1581.2
+        "detached:wait_1.log": 1583.52,
+        "detached:wait_2.log": 1591.85,
+        "detached:wait_3.log": 5.37
       },
-      "used_s": 3872.38
+      "used_s": 3898.66
     }
   },
   "last_child_s": {

@@ -121,9 +121,8 @@ branches: **known answer fails** → our learner is suspect: mend once with the 
 Beside, box, rule first, after the read: each arm's saved B ALONE through the 24 dry lives; only that says whether B learned from it.
 serves: M3 (a brain that stays alive), M7 · philosophy 1, 2, 3.
 **done when:** the page is flying or a branch stopped it.
-state: 12-29 13:32 (JACK) Steps (1)–(5) DONE; **the page is priced and LAUNCHED, and waits behind J73.** Known answer 46.2 of 50 (published 30.8, shuffled 3.5). Timing kernel home 13:30Z, 4 of 4 cells whole: S 4.64, O 4.87, F 4.84, A 1.95 h a cell, warm-up taken out → 4.87 h a kernel, **97.5 kernel-h** (limits 9 and 150).
-Two waiters from `/data/wt/jack-ways` at pin `63cfce8f25765f89f98dcfe59c3ce29742447c40`, logs `/data/jack-logs/j71/ways/wait_{1,2}.log`: units 1–10 `pid=2990608` (behind 2222277), 11–20 `pid=2990822` (behind 2222693); each then flies J74's ten. Do not move that worktree.
-**Next:** nothing is due before J73's units 8–20 are home (≈ Thu 12-31 night); then about two days on two seats. The last one home reads once (`ways/read.txt`) → its branch, then each arm's saved B alone through the 24 dry lives, rule first. A `STOP: … was pushed` → ask Kaggle for that kernel first.
+state: 01-01 20:30 (JACK) **FLYING, 16 of 20 units home** (1–7, 11–19; not opened); 8 went out 18:01Z, 20 at 18:34Z, then 9 and 10. Pin `63cfce8f25765f89f98dcfe59c3ce29742447c40` in `/data/wt/jack-ways`, logs `/data/jack-logs/j71/ways/wait_{1,2}.log`, pids 2990608 and 2990822.
+**Next:** home ≈ Sat 01-02 08–10Z (4.9 h a kernel, 8 → 9 → 10). The last one home reads once (`ways/read.txt`) → its branch, then each arm's saved B alone through the 24 dry lives, rule first. A `STOP: … was pushed` → ask Kaggle for that kernel first.
 
 ### J71 — He starves with food in sight: is it the empty plate? (rulings 298, 299)
 part: Learning to eat + His world · stage: 2 · step: 4 · prior: PUBLISHED_PRIORS §40; `prereg/own_mark.md`, `ripe_look.md`
@@ -132,9 +131,9 @@ prior: published — worlds show a regrowing plant or remove it; a learner witho
 branches: **own mark yes** → INBOX; it opens a race for a LEARNED memory of what he emptied, seats nothing (299) · **own mark not shown but the sign (S) well above zeros** → the mark is too poor; the sitting weighs the world's sign as the room's standard · **neither** → the empty plate is not what starves him; J73 leads · **any read** → then the scout's look (page, "Beside"), rule committed first, box.
 serves: M3 (a brain that stays alive), M2 · philosophy 1, 3, 4.
 **done when:** the page is read once and its branch done.
-state: 12-29 15:23 (JACK) **FLYING.** Units 1–3, 8–11 and 15–18 of 20 HOME WHOLE (4 cells each, rc 0, 300k; not opened); 19 (11:05Z), 12 (12:40Z) and 4 (15:05Z) are out. A kernel takes 5.7 h (5.1–6.4), not the timed 4.82: the timing counted 5,000 cheap warm-up decisions of 30,000 as learning. ≈ 114 kernel-h the page (limit 120).
-Three waiters from `/data/wt/jack-plate` at pin `a33971eeb2956ee2b883bc881188dde8306f8b77`, logs `/data/jack-logs/j71/four/wait_{1,2,3}.log`: units 1–7 `pid=1366576`, 8–14 `pid=1367923`, 15–20 `pid=1376436`; running again since J73's push (17:43Z).
-**Next:** tend. The last one home reads once (`READ ONCE`, `read.txt`) → its branch, then the scout's look. A `STOP: … was pushed and did not come home` → ask Kaggle for that kernel before any relaunch. E1 is CLOSED, hard starts not bought (301).
+state: 01-01 20:30 (JACK) **READ ONCE (12-30 13:28Z): his own mark → EATS MORE AND LIVES LONGER.** Over today 1.35 × meals, .66 × starvations; over the false mark 1.38 ×, .61 ×; 20 seeds, control fails as it must. Filed in `own_mark.md`, INBOX.
+Beside: a world that SHOWS the empty plate feeds him 2.7 × and he starves .17 ×, 20 of 20 seeds: his own mark is about a fifth of that step.
+**Next (box, no learner, one slot):** the scout's look (page, "Beside"): rule committed first, then O's brains on stored looks. Then this order is done. Ruling 303 asks the yes again on the turned brain: a sitting sizes that page.
 
 ### J73 + J74 — Two pages armed behind J71: longer pushes, then a B that predicts (rulings 302, 306, 310, 311)
 part: Learning to eat + His brain + The science lab · stage: 2 · step: 4 · prior: PUBLISHED_PRIORS §19 (J73), §1 (J74)
@@ -145,9 +144,10 @@ branches J74 (`r6_predicts.md`): **yes** → INBOX: brain A must beat P, not pla
 A cell not whole → its kernel once more (197). A `STOP: … was pushed and did not come home` → ask Kaggle for that kernel before any relaunch.
 serves: M3 · philosophy 3, 4.
 **done when:** both are read once and their branches done.
-state: J73, 12-28 19:30: three waiters from `/data/wt/jack-hold` at pin `d220c921bee0efb433a004eb1fffbed78912ccb4`, logs `/data/jack-logs/j71/hold/wait_{1,2,3}.log`: units 1–7 `pid=2222037`, 8–14 `pid=2222277`, 15–20 `pid=2222693`; each starts when its J71 waiter ends. ≈ 92 kernel-h, home ≈ Thu 12-31 night.
-J74, 12-29 13:32 (JACK): 20 seeds (163 kernel-h), pin `22b4102436dc2315985aa1558ad61d28b77ec27b` in `/data/wt/jack-predicts`, now BEHIND J75 as ordered: its old waiters (2708892, 2709139) were ended before any flight; J75's 2990608 and 2990822 fly units 1–10 and 11–20 after their own. Two seats: about 3.4 days from J75's end.
-15 of 16 cpu waiting scripts are alive: launch no further one without ending one, or the queue's chains are refused.
+state: 01-01 20:30 (JACK) **J73's first flight was lost to our own code and is unread:** a side number refused plain B's memory (full, nothing forgotten) after 300,000 decisions, in all 20 B cells. Mended, tested; its 20 kernels fly once more, whole (197; reasons on `hold.md`).
+Three waiters from `/data/wt/jack-hold2` at pin `b7c6f8c931a059cf7cf17cf23b1bd1d812917418`, logs `/data/jack-logs/j71/hold/wait_{1,2,3}.log`: units 1–7 `pid=2031561`, 8–14 `pid=2034107`, 15–20 `pid=2039860`. Each stops its J73 line at the first kernel not whole. A second loss of a cell → INBOX.
+J74: 20 seeds, pin `22b4102436dc2315985aa1558ad61d28b77ec27b` in `/data/wt/jack-predicts`. The old waiters 2990608 / 2990822 fly it from units 1 and 11 after J75; the three above take the far ends after J73 (`scripts/plate_tail.sh` keeps them apart).
+**Next:** tend. J73 home ≈ Sun 01-03 early, J74 ≈ Mon 01-04 (my sum: 4.6 and 8.3 h a kernel).
 
 ### J64 — Forge: turned memories at 500k, and P6's rerun (rulings 282, 300, 303)
 part: The science lab + Learning to eat · stage: 2 · step: 4 · prior: `r5_turned.md`, `forge_r4.md`; PUBLISHED_PRIORS §34, §19
@@ -156,10 +156,8 @@ prior: published — turned memories are the floor SAC baselines stand on (2203.
 branches: **turned: yes** → the seat moves (303): the worker writes B + K1 + turned into CHAMPIONS' learning-rule seat with the page as its evidence, `champions --check` exits 0, INBOX; pages frozen before keep their brain, pages after use the new one, and J71's and J73's yes are asked again on it · **NOT SHOWN** → "faster, not shown higher", no seat · **EATS LESS** → closed. · **P6** named by lives or by both → INBOX for the sitting; by meals only → "eats more", the sitting rules; not named → K1 keeps the seat. · a cell not whole → 197's one relaunch.
 serves: M3 (his learning rule, by race), M7 · philosophy 3, 7.
 **done when:** both are read once.
-state: 12-29 13:32 (JACK) Turned: ALL six units home whole (24 cells rc 0, 500k, not opened); its read waits only for the rerun.
-Rerun: units 1–11 of 14 home and whole (FORGE, 14:15Z; no result opened); 12 (13:31Z) and 13 (14:07Z) are out, 14 is next in the queue.
-The swap test is READ and filed: CURE only. He carries his whole life; no smaller store is bought in stage 2 (304).
-Check a kernel ONLY with `python3 /data/jack-logs/whole.py FILE.json`. A STOP in `wait_r5a.log` / `wait_r5b.log` is NOT yours to repair: read `rescue_r5a.log` / `rescue_r5b.log` beside it; only a STOP there needs a worker.
+state: 01-01 20:30 (JACK) **DONE, both read once and filed.** Turned: EATS MORE AND LIVES LONGER at 500k (1.36 × meals, .37 × starvations, 20 and 19 of 20 seeds, twin fails) → the learning-rule seat is now **B + K1 + turned** in CHAMPIONS, `champions --check` 0.
+P6: not named, by meals (p .15) or by lives (.85 ×, p .12) → K1 and the learned temperature stay. Nothing left here but the sitting's closing.
 
 ### J61 — The eye he learns wholly by himself (D) against H at 1M (rulings 276, 303)
 part: Eye · stage: 2 · step: 4 · prior: `e4_d_1m.md`; PUBLISHED_PRIORS §12, §35
@@ -168,8 +166,7 @@ prior: published — a learned input filter rescues SAC from useless inputs; not
 branches (written blind, 303): **D beats H** → D takes H's line at the Eye seat; the worker writes it, INBOX · **H beats D** → H stays, D is kept as the eye that needs no mouth · **neither, and D eats on at least as many seeds as H** → D takes H's line all the same: nothing in it is named for him (card line 2) · **neither, D on fewer** → H stays.
 serves: M5 (an eye that is wholly his) · philosophy 2, 3.
 **done when:** the one read is in the RESULT block and INBOX.
-state: 12-29 01:20 (JACK) Units 1–5 of 10 HOME WHOLE: all ten cells rc 0 at 1,000,000 decisions (D 19.6–21.4 h, H 11.0–13.8 h). Not opened. 6–10 wait in the queue, below the rerun and J72.
-≈ 215 kernel-h in all, under the 280 asked. My sum from measured walls, two seats for the queue while J71 and J73 hold three: rerun home ≈ Wed 12-30 early, J72 ≈ Wed midday, J61 ≈ **Fri 01-01 evening** (Director's estimate: two seats, a third when J73's first waiter ends).
+state: 01-01 20:30 (JACK) **DONE, read once (01-01 08:09Z): D BEATS H at 1M**, 1.33 × late meals, 10 of 10 seeds, p .001, starvations 203 against 400 → D holds H's line at the Eye seat in CHAMPIONS. `bins16` keeps its own.
 
 ### J72 — Did the machine or the seeds make plain B eat 1.7 × more? (ruling 289)
 part: The science lab (its instrument) · stage: 2 · step: 4, a look, no verdict · prior: `l7_machine.md`; PUBLISHED_PRIORS §36
@@ -178,7 +175,7 @@ prior: ours — plain B in V7, late meals per 1k: 1.38 on seeds 5201–5205 (lap
 branches: MACHINE → every page that mixes venues is listed in INBOX, none re-read by a worker · SEEDS → five seeds are too few to size an effect in V7; say so on `l7_places.md` · CANNOT TELL → keep one venue a page; it does not clear the machines.
 serves: M3 (a race whose numbers can be compared) · philosophy 4.
 **done when:** read once and filed.
-state: 12-27 07:27 (JACK) armed. Odds: SEEDS 87–92 % if it is the seeds; a real machine effect is named only 27–50 % of the time, and pure luck says MACHINE in 12 %.
+state: 01-01 20:30 (JACK) **DONE, read once (12-30 08:26Z): MACHINE.** Same seeds, Kaggle CPU over laptop 1.68 ×, 5 of 5; CPU over T4 .85 ×, not shown. Filed; the pages that mix venues are in INBOX.
 
 ### J69 — Brain A on W53's 30 GPU hours (Sat 01-02; rulings 260, 278, 286)
 part: His brain (A) · stage: 2 · step: 4 (pilot) · prior: `a_eye_paired.md`; PUBLISHED_PRIORS §1, §5, §36
@@ -220,6 +217,9 @@ Standing: when ledger pruning takes `live_unauditable_pairs` below its floor of 
 - **OWNER 12-22, standing:** keep every free venue busy with frozen, useful work, never an invented job; this box runs only agents, git, the ledger, the dashboard and small checks. He wants to WATCH Jack learn live, no saved videos, no slowdown (`dashboard/watch/README.md`). When the laptop returns, tradelab has PRIORITY there, and server copies are deleted only after "STORED AND VERIFIED", a check that nothing reads the path, and his word. Non-commercial data may be used for research; record its licence beside it. Never touch ~/tradelab, /mnt/c, ssh or the tunnel.
 - ANSWERED 07:52 (ruling 314): JACK, J75: default A stands. "F above S = no yes" stays, since removing it would loosen a control. F above S closes neither the share nor the arm: file the three comparisons as printed (O over S, O over F, F over S), INBOX, and the sitting rules. Fly 20 seeds or none; do not wait for anything more on F.
 - DISK (JACK 14:30Z, measured by SYSTEM 15:10Z): `/data` has 16.9 GiB free (floor 15). Files new or changed in the last 24 h come to 2.2 GB, and 1.5 GB of that is ours: RESEARCH's `sec18r_1229`, 04:07-04:15Z. Since 06:40Z only 0.29 GB shows, so about 1 GB of today's fall is unexplained (`/data/recorder` is partly unreadable to us). For RESEARCH, first: `/data/jack-research/sec18r_1229/B/dl/evgh/evgh.tgz`, 586 MB, a public repo archive at a pinned commit, 17 of its files unpacked beside it; no note in that folder names it. For FORGE, after P6's rerun is read: the finished units' worktrees in `/data/wt` (27 trees there, about 56 MB each, 1.5 GB in all). SYSTEM deleted nothing.
+- **FOUR READS FOR THE SITTING (JACK 01-01 20:30Z; the stamp above is 3.5 days old, its orders were worked as they stand).** (1) J71: his own mark of what he emptied → EATS MORE AND LIVES LONGER over today and over the false mark (1.35 ×, .66 ×). Its branch asks for a race for a LEARNED memory of it; ruling 303 asks the yes again on the turned brain. Beside it, a world that shows the empty plate feeds him 2.7 ×: weigh that as the room's standard. (2) J64: turned memories → seat moved (303). (3) J61: D beat H at 1M → line moved (303). (4) P6 not named. **J75's twenty cells and J74's are on B + K1 WITHOUT turned memories (frozen before): a yes there is also to be asked again on the new seat.**
+- J72 = MACHINE (JACK 01-01): the laptop's rows are the low ones (1.68 ×). Pages that set laptop rows beside another venue's, from a search of the ten preregs that name the laptop: `l7_places.md` (T4 rows against L7's laptop 1.11 and 1.38). The other nine name one venue for all their cells, or I found no cross-venue comparison in their text; I did not check their cells. None re-read.
+- J73 (JACK 01-01): its first flight, 79 kernel-h, is unread and lost to our own guard (all 20 cells of B; `hold.md`). Flying once more, whole. A lesson for the sitting: the side measure first met a real-length life in the real flight; 20 kernels failed alike and no waiter looked at rc until the reader did. SYSTEM could have `plate_wait.sh` stop a page when a unit comes home not whole.
 (emptied 2026-12-29 06:41 — answers 306–309 checked and kept; LAB's two reads, RESEARCH's four points on `two_ways.md` → J75, 312; J74's size → 311; seats among waiters → 311, J71's three keep theirs; the bump test → Next up; five senses in one brain → PLAN's row.)
 
 ## DONE (kept one day)
