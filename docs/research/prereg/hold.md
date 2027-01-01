@@ -87,5 +87,12 @@ The second flight runs the three cells first and alone, X at 64; its price is th
 **Tests** (`tests/test_hold.py`, `tests/test_plate_job.py`, `tests/test_hold_look.py`): hold 1 through this code is today's brain B number for number (lives and nets, 5,600 decisions); a life's worth comes out as counted by hand
 at hold 1 and 4, dying or cut (8.52 and 8.47 of 8.50; 10.0 of 10), and a memory that forgets how long a hold was is caught. X held 64 lives, learns and is measured (12,800 decisions); a planted X above B refuses H's yes.
 
+**First flight, 12-30 to 12-31 (pin `d220c921`, 20 kernels, 79 kernel-h): NOT READ, all twenty cells of B lost to our own code.** Each B lived its 300,000 decisions. Then the side number (`hold.gap`) refused a memory that is "full", and the cell died before its lives were written.
+His memory holds 300,000 rows and he had lived 300,000 decisions: full, and nothing forgotten. H and X store one row a choice, so theirs never filled. The timing cell (30,000) and the tests (5,600) could not see it.
+The reader refused the page and named the twenty cells; no meal or life of H or X was opened. Every record stands unread in `/data/jack-logs/j71/hold/first_flight/`.
+**Mended 01-01:** full counts as forgotten only when he lived more decisions than it holds (test: the same life with a memory of exactly its length gives the same numbers; one of 32 rows less is refused), and a side number that cannot be taken no longer costs the life (`plate_job.beside`). Nothing he lives or learns changed.
+**Second flight = the branch "a cell not whole → its kernel once more":** all twenty kernels, all three arms, same seeds, rule and arms. B alone would cost about 25 kernel-h instead of 80, but would set B on other machines than H and X, and J72 has just read that machines matter; this page promised one kernel a seed.
+The ≤ 120 kernel-h limit is read as one flight's price (≈ 80). **The second flight is the one that is judged, whatever the first one's H and X hold.** A second loss of any cell → INBOX.
+
 ## RESULT
 (empty)

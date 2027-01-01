@@ -47,5 +47,14 @@ git worktree add --detach /data/wt/r5-turned PIN
 for u in r5a r5b; do JACK_REPO=/data/wt/r5-turned JACK_WATCHER=cpu JACK_DETACHED_EST_S=0 scripts/launch_detached.sh /data/jack-logs/forge/r5/turned/wait_$u.log scripts/turned_wait.sh PIN $u; done
 ```
 
-## RESULT
-(empty)
+## RESULT (read ONCE by its waiter 2026-12-29 21:25Z; pin `37b3be81`, 24 of 24 cells whole, seat = the rerun's B+K1): EATS MORE AND LIVES LONGER
+
+| late half, 250-500k, mean of 20 seeds | meals per 1k | starvations per 100k |
+|---|---|---|
+| S, the seat B + K1 | 2.83 | 7.0 |
+| **T, turned memories** | **3.86 (1.36 ×)** | **2.56 (.37 ×)** |
+| X, the push not turned (4 seeds; must fail) | .58 | 23.9 |
+
+- T eats more on 20 of 20 seeds and starves less on 19, one tie. Both p print as 0.0 (rounded). The twin fails on 4 of 4.
+- So he does not only learn faster: he ends higher at 500k. Not shown: 1M, legs, or any other room.
+- **Branch, written blind (ruling 303 a): the learning-rule seat moves to B + K1 + turned memories** (`docs/CHAMPIONS.md`). Pages frozen before this keep their brain; pages after use the new one.

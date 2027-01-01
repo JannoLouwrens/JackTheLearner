@@ -113,6 +113,11 @@ this size sees a gain of 0.06.
 - **K1-R loses clearly**: with only 300k decisions kept his score is 59 % of what it is with his whole life kept. Beside the rule, but the interval is far from 0.
 - The rerun: P6 and B+K1 on 1481–1500, 14 units, variant `r4r`, `scripts/r4_wait.sh rerun`. Only its test may name P6.
 
+## RESULT, the rerun (read ONCE by its waiter 2026-12-30 00:18Z; 14 units, seeds 1481-1500; the round 212.3 kernel-h of 300): NOTHING NAMED, B + K1 keeps its place against P6
+- Late sustained rate: P6 .595, B + K1 .538; paired gap +.056 (-.030 to +.142), p = .153 against .05.
+- By lives (`stay_alive read r4r`, 01-01 20:12Z): P6's starvations .85 × the seat's, lower on 12 of 20 seeds, p = .12, and the rule asks .67 ×: not shown.
+- A fixed temperature is not shown better. It is not shown worse either: a gain this small is missed more often than found.
+
 ## Beside it: why K1-R lost, forgetting or the batch mix? (JACK 12-26, records on file, no life flown, names no arm)
 The line above credits his lost memories, but K1-R changes two things: it drops part of his life, and half of every batch comes from the last 100k.
 The two start at different times: the mix at decision 100,000, the dropping at 200,000 (until then the reservoir holds everything).

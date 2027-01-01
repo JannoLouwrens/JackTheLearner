@@ -120,6 +120,10 @@ column current. Gates reading "none registered" are registered when their part o
 
 **Eye seat in his world (the food eye stage 2 launches on) — 12-05 19:25 UTC, J38:** `bins16` (16-ray kind bins) holds **BY VERDICT** (J30, EATS); the race against the hindsight eye (`prereg/eye_race.md`, 20 seeds × 500k) read ONCE **NOT SHOWN — width** (C-hind beat its random-table twin on 1/5 shared seeds; means holder 3.400 vs hindsight 3.354 late meals / 1k). Seat unchanged; the challenger's lab line is closed. Not yet a formal row in the table above or a SEAT DECLARATION — the sitting's to add.
 
+**The eye he learns wholly by himself (H's line) — 2027-01-01, J61:** **D**, one small net shared by his 128 rays and taught only by brain B's own losses, **takes the line from H**, the eye named by his mouth. Evidence: `prereg/e4_d_1m.md`, read ONCE: D over H 1.33 × in late meals at 1M, 10 of 10 seeds, p .001, starvations 203 against 400. Ruling 303 (b), written before the read. `bins16` keeps the seat above until a page asks that question. Unseated by: an eye that beats D over ten seeds at 1M, lives counted.
+
+**Learning rule of the working brain B — 2027-01-01, J64:** **B + K1 + turned memories** (every remembered moment turned by a random number of eye bins, sight, motion and push together; `experiments/lab_turned_learn.py`) takes the seat from B + K1. Evidence: `prereg/r5_turned.md`, read ONCE: 1.36 × the meals and .37 × the starvations at 500k, 20 and 19 of 20 seeds, the wrong-turn twin failing 4 of 4. Ruling 303 (a), written before the read. An option of this rolling body: on a humanoid only the left-right mirror is exact (ruling 282). P6 was not named in the rerun (p .15), so the temperature stays learned. It does not say that brain B is the brain: that race is open.
+
 ### THE FIVE SENSE SEATS ADDED BY THE ANATOMY AUDIT, 2026-08-30
 
 The Review's Sunday anatomy audit compares this seat list against GOAL.md. Of

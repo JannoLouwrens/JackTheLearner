@@ -312,6 +312,16 @@ case "$*" in *submit*) u=${{4##*-}}; [ "$u" = 7 ] && [ ! -e {d}/no ] && {{ touch
         assert sum(x.endswith("read four") for x in calls) == 1 and all("lab_turned_learn submit pl-four-" in x for x in calls if "submit" in x), calls
 
 
+def test_a_side_number_never_costs_a_life():
+    def broken(m):
+        raise ValueError("a memory that forgot")
+    g = J.beside(broken, None)
+    assert g["share"] is None and "forgot" in g["not_taken"] and J.beside(lambda m: {"share": 1}, None) == {"share": 1}
+    ok = dict(looks=900, share=.03, agree=.4)
+    c = J.critics(dict(H=[g, ok], B=[ok, ok], X=[ok, g]))
+    assert c["seeds"] == 1 and c["median"]["H"]["share"] == .03
+
+
 if __name__ == "__main__":
     for k, f in list(globals().items()):
         if k.startswith("test_"):

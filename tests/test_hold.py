@@ -80,8 +80,9 @@ def test_hold_1_is_today():
     R, made = B2.PILOT_RULE, []
     own_b, own_l = B.make_b, B.PilotLives
 
-    def run(k):
+    def run(k, size=None):
         def catch(*a, **kw):
+            kw = kw if size is None else dict(kw, buffer_size=size)
             made.append((own_b if k is None else L.held_make_b(own_b, k))(*a, **kw))
             return made[-1]
         B.make_b, B.PilotLives = catch, own_l if k is None else L.held_lives(k)
@@ -101,7 +102,17 @@ def test_hold_1_is_today():
     assert abs(made[2]._n_updates - made[0]._n_updates) <= 32 and 1_400 <= made[2].replay_buffer.size() <= 1_420
     e = run(64)
     assert 5_600 <= e["decisions"] < 5_664 and sum(x["decisions"] for x in e["lives"]) == e["decisions"] and abs(made[3]._n_updates - made[0]._n_updates) <= 64
-    assert L.gap(made[0], late=3_000)["looks"] > 50
+    whole = L.gap(made[0], late=3_000)
+    assert whole["looks"] > 50
+    # J73's first flight: his memory holds exactly the life he lived. Full, nothing lost: the same life, the same numbers. One learning block less room, and it did forget.
+    run(None, 5_600), run(None, 5_568)
+    assert made[4].replay_buffer.full and made[4].replay_buffer.pos == 0 and L.gap(made[4], late=3_000) == whole
+    try:
+        L.gap(made[5], late=3_000)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("a memory that forgot must be caught")
     with __import__("tempfile").TemporaryDirectory(dir="/data/tmp") as d:
         made[2].save(d + "/b.zip")
         assert same(SAC.load(d + "/b.zip").policy.qf_state.params, made[2].policy.qf_state.params)

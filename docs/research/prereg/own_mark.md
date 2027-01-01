@@ -45,5 +45,19 @@ Beside, by half: how often the nearest food that looks like food feeds him, and 
 **Still open before a stamp:** that timing cell, the one thing that lives with learning on; it needs the sitting's word (a line here that starts `**TIMING GRANTED`), or the page frozen.
 Tests: `tests/test_plate_job.py`, `tests/test_own_mark.py`, `tests/test_lab_ate_here.py`.
 
-## RESULT
-(empty)
+## RESULT (read ONCE by its waiter 2026-12-30 13:28Z; pin `a33971ee`, 80 of 80 cells whole, 112 kernel-h): HIS OWN MARK: EATS MORE AND LIVES LONGER
+
+| late half, mean of 20 seeds | meals per 1k | starvations per 100k |
+|---|---|---|
+| Z, today (zeros) | 2.05 | 12.8 |
+| **O, his own mark** | **2.77** | **8.4** |
+| F, the false mark (must not help) | 2.01 | 13.7 |
+| S, the world's true sign (beside) | 5.50 | 2.1 |
+
+- **O over Z: meals 1.35 ×, starvations .66 ×. O over F: 1.38 ×, .61 ×.** Both numbers pass over both others. Seed by seed O eats more on 17 of 20 against Z and 18 of 20 against F. The control failed as it must (F over Z .98 ×, 1.07 ×).
+- My forecast was a yes one time in five at 1.1-1.25 ×: too low.
+- **Beside, deciding nothing: a world that shows the empty plate feeds him 2.7 × and he starves a sixth as often (20 of 20 seeds on both).** His own mark gives him about a fifth of that step. S has no false twin here, so this is not a claim; but not knowing which food is ready is a large part of why he starves with food in sight.
+- Limits. The mark was carried FOR him by a rule, in his own flat senses; he did not learn it. It seats nothing (ruling 299). It was flown on B + K1 without turned memories; ruling 303 asks the yes again on the new seat.
+- The nearest food that looks like food to him feeds him on about half the looks: Z .55, O .51, F .55 (S 1.00, by the sign).
+
+**Branch: O yes → INBOX**, a race for a LEARNED memory of what he emptied. The scout's look is still owed, its rule first.

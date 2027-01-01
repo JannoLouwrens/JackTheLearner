@@ -111,5 +111,9 @@ is 17.8 h and ten are ≈ 178 kernel-h; if the 5,000 decisions before he starts 
 ## What it would not show
 Anything about brain A, the V7 room, or lives past 1M.
 
-## RESULT
-(flying since 12-27 01:08Z; not read)
+## RESULT (read ONCE by its reader 2027-01-01 08:09Z; pin `8ab0624f`, all ten units whole): D BEATS H at 1M
+- D eats at 1M on 4 of the 5 home seeds (rule 1 asks 4). **D over H 1.33 × in late meals, higher on 10 of 10 seeds, p = .00098**; late starvations, summed, 203 against 400.
+- Mean late meals per 1k: D 3.52, H 2.70. Home seeds 1.26 ×, fresh seeds 1.40 ×: the two halves agree.
+- I expected D's lead, if it was only an earlier start, to vanish here. It did not.
+- Limits: brain B + K1 without turned memories, this room, 1M decisions. Nothing about brain A or the V7 room. The labelled `bins16` was not on this page.
+- **Branch, written blind (ruling 303 b): D takes H's line at the Eye seat.** `bins16` keeps the seat it holds by verdict until a page asks that question.

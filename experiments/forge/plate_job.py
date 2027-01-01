@@ -140,6 +140,14 @@ def dress(own_make, page, arm, decisions, holder):
     return make
 
 
+def beside(measure, m) -> dict:
+    """A number printed beside never costs a lived life: if it cannot be taken, the record says why and the seed drops out of `critics`, which prints how many it used."""
+    try:
+        return measure(m)
+    except Exception as e:                                     # 12-30: twenty lives of 300,000 decisions were lost to one ValueError here
+        return dict(looks=None, share=None, agree=None, not_taken=repr(e)[:200])
+
+
 def cell(page, arm, seed, decisions=T, keep=None) -> dict:
     from experiments import pilot_b as b, pilot_b2 as b2
     R, h, made, own_make, own_b, own_cfg, own_lives = b2.PILOT_RULE, {}, [], b2.make_world, b.make_b, b2.arm_cfg, b.PilotLives
@@ -174,7 +182,7 @@ def cell(page, arm, seed, decisions=T, keep=None) -> dict:
     r.update(page=page, plate=arm, born_free=True, senses=int(w.observation_space.shape[0]), looks_with_food=w.looks, nearest_feeds=w.ready, looks_with_a_mark=w.shown)
     if page == "hold":
         m = made[-1][0] if isinstance(made[-1], tuple) else made[-1]
-        r.update(hold=HOLD.get(arm, 1), updates=int(m._n_updates), gap=held.gap(m))
+        r.update(hold=HOLD.get(arm, 1), updates=int(m._n_updates), gap=beside(held.gap, m))
     if page == "predicts":
         m = made[-1][0] if isinstance(made[-1], tuple) else made[-1]
         r.update(weight=getattr(m, "weight", None), updates=int(m._n_updates), latent=dict(X.probe(m), pulls=X.pulls(m)) if arm in "PE" else None)

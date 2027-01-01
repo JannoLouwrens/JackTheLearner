@@ -135,7 +135,7 @@ def table(turned, own) -> dict:
 def gap(model, late=20_000, most=1_000) -> dict:
     """On his own looks with food in sight, from the last `late` decisions lived (evenly thinned to `most`), at the pushes he made."""
     b, n, lived = model.replay_buffer, model.replay_buffer.size(), 0
-    if b.full:
+    if b.full and int(model.num_timesteps) > b.buffer_size:    # exactly full has lost nothing: 300,000 rows of 300,000 decisions (this refused all twenty B cells of J73's first flight)
         raise ValueError("a memory that forgot")
     held = np.round(np.log(b.powers[:n, 0]) / np.log(b.gamma)) if hasattr(b, "powers") else np.ones(n)
     first = n - int(np.searchsorted(np.cumsum(held[::-1]), late))

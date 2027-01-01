@@ -74,4 +74,4 @@ A weakness: a newborn who never eats lasts ≈ 2,700–3,300 decisions, so the c
 Mean per 100k over the judged seeds: B 11.9, R 9.8, Rx 14.9. With seeds 5221 and 5222 beside: 0.644 × (p .018) and 0.822 × (p .12), the same answers.
 Both rulers agree here. I had predicted yes on both pairs; wrong on the second. None of the branches above names this pair of answers, so nothing follows from this page; ORDERS J68 has the branch ("not of use").
 
-`r4r`: (not read)
+`r4r` (read ONCE 2027-01-01 20:12Z, twenty seeds): **NOT SHOWN.** P6 against B + K1: starvations .846 ×, lower on 12 seeds, higher on 8, p = .12 (asked: p ≤ .05 and ≤ .67 ×). As forecast.

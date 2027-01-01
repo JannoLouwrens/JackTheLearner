@@ -28,5 +28,13 @@ So SEEDS can be believed. A real machine effect is missed half the time or more,
 
 **Branches.** MACHINE → every page that mixes venues is listed in INBOX, none re-read by a worker · SEEDS → five seeds are too few to size an effect in V7; said on `l7_places.md` · CANNOT TELL → one venue a page stays.
 
-## RESULT
-Not read.
+## RESULT (read ONCE by its reader 2026-12-30 08:26Z): MACHINE
+| pair, same seeds | ratio of sums | seeds the CPU is higher on | trips |
+|---|---|---|---|
+| Kaggle CPU over laptop, 5201-5205 | **1.68 ×** (1.01-3.68) | 5 of 5 | yes |
+| Kaggle CPU over T4, 5221-5225 | .85 × (.52-1.05) | 2 of 5 | no |
+
+- New seeds over old, both on the CPU: .85 ×. So the new seeds are not the easier ones; the old gap is not the seeds'.
+- **What it says: the laptop rows are the low ones.** Kaggle's CPU and T4 are not told apart, which does not clear them.
+- Limits, from this page's own table: pure luck says MACHINE in 12 %; the code pins also differ (the world, body, needs and learner files are the same byte for byte), so "machine" means the machine and its libraries. Why the laptop feeds him less is not known.
+- **Branch:** the pages that mix venues are named in INBOX; none is re-read by a worker.
