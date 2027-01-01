@@ -121,8 +121,10 @@ branches: **known answer fails** → our learner is suspect: mend once with the 
 Beside, box, rule first, after the read: each arm's saved B ALONE through the 24 dry lives; only that says whether B learned from it.
 serves: M3 (a brain that stays alive), M7 · philosophy 1, 2, 3.
 **done when:** the page is flying or a branch stopped it.
-state: 01-01 20:30 (JACK) **FLYING, 16 of 20 units home** (1–7, 11–19; not opened); 8 went out 18:01Z, 20 at 18:34Z, then 9 and 10. Pin `63cfce8f25765f89f98dcfe59c3ce29742447c40` in `/data/wt/jack-ways`, logs `/data/jack-logs/j71/ways/wait_{1,2}.log`, pids 2990608 and 2990822.
-**Next:** home ≈ Sat 01-02 08–10Z (4.9 h a kernel, 8 → 9 → 10). The last one home reads once (`ways/read.txt`) → its branch, then each arm's saved B alone through the 24 dry lives, rule first. A `STOP: … was pushed` → ask Kaggle for that kernel first.
+state: 01-01 22:55 (JACK) **FLYING, 17 of 20 units home** (1–8, 11–19; not opened); 20 went out 18:34Z, 9 at 22:30Z, then 10. Pin `63cfce8f25765f89f98dcfe59c3ce29742447c40` in `/data/wt/jack-ways`, logs `/data/jack-logs/j71/ways/wait_{1,2}.log`, pids 2990608 and 2990822.
+Home ≈ Sat 01-02 08–10Z (4.9 h a kernel). The last one home reads once (`ways/read.txt`) → its branch. A `STOP: … was pushed` → ask Kaggle for that kernel first.
+**The look after it is built, its rule committed blind (`4a4b3ada`, `experiments/ways_dry.py`, text on the page).** Unit 0 is done: the filed lives repeat 24 of 24, a newborn feeds 1 of 24.
+**Next, after the read:** `ways_dry fetch`, then from main, one `launch_detached.sh` on the box, one worker: `bash -c 'for u in $(seq 1 20); do nice -n 19 /data/venvs/jack-std/bin/python -m experiments.ways_dry play $u /data/jack-logs/j71/ways_dry/lives_$u.jsonl || exit 1; done'` (≈ 10 min a unit, 3.5 h and 12,500 CPU-s in all: check the day's ceiling), then `ways_dry read` once.
 
 ### J71 — He starves with food in sight: is it the empty plate? (rulings 298, 299)
 part: Learning to eat + His world · stage: 2 · step: 4 · prior: PUBLISHED_PRIORS §40; `prereg/own_mark.md`, `ripe_look.md`

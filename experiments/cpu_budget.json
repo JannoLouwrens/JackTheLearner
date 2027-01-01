@@ -4332,12 +4332,13 @@
         "T0.27": 3.79,
         "T0.31": 6.74,
         "detached:chain_e41m_10.log": 537.34,
+        "detached:play_0.log": 413.87,
         "detached:reader.log": 33.97,
-        "detached:wait_1.log": 1817.84,
-        "detached:wait_2.log": 1888.48,
-        "detached:wait_3.log": 153.39
+        "detached:wait_1.log": 1826.21,
+        "detached:wait_2.log": 1903.98,
+        "detached:wait_3.log": 161.91
       },
-      "used_s": 4594.83
+      "used_s": 5041.09
     }
   },
   "last_child_s": {
