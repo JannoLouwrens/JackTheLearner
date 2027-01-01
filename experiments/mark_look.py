@@ -1,6 +1,6 @@
 """The scout's look on J71 (prereg/own_mark.md, "Beside"): does a grown O brain's PUSH use the mark on food he emptied? No learner. It decides nothing and seats nothing.
 
-    python -m experiments.mark_look live UNIT N OUTDIR      one O brain lives N decisions (his own noise, his own mark); his looks are stored
+    python -m experiments.mark_look live UNIT N OUTDIR [WORLD_BASE]      one O brain lives N decisions (his own noise, his own mark); his looks are stored
     python -m experiments.mark_look scales OUTDIR           gate: is a brain played on borrowed scales still itself?
     python -m experiments.mark_look read OUTDIR             once
 
@@ -22,6 +22,8 @@ A brain counts with >= 30 used looks; fewer than 16 such brains = VOID. k = the 
 Gate, first: each of the ten filed brains on its own stored looks, its own scales against the mean of the OTHER nine: median over brains of the mean cosine between the
 two pushes >= .9, else VOID. Beside: the same verdict with each of the ten filed brains' scales in place of their mean.
 Beside: does he also turn from a mark on bare floor (flees_bare_mark > 0)? Marks never stood there in his life, so either answer is no fault.
+SECOND LOOK, committed 2027-01-01 after the first was read VOID (12 brains of 20 had 30 used looks: 1,000 decisions hold too few meals). Seen then: FADE > 0 on 11 of those
+12, MOVE > 0 on 12. So this one is a repeat, not blind: new worlds 20800 + unit, N = 3,000, nothing else moved, judged on its own looks alone; VOID again = closed.
 What a yes cannot say: that the push is why he starves less; that he knows for how long a food stays empty.
 """
 from __future__ import annotations
@@ -195,7 +197,7 @@ if __name__ == "__main__":
     a = sys.argv[1:]
     if a[:1] == ["live"]:
         u, n = int(a[1]), int(a[2])
-        O = live(dress(*brain(u), pooled(donors())), 20600 + u, n)
+        O = live(dress(*brain(u), pooled(donors())), (int(a[4]) if len(a) > 4 else 20600) + u, n)
         np.save(Path(a[3], f"looks_{u}.npy"), O)
         print(u, O.shape)
     elif a[:1] == ["scales"]:

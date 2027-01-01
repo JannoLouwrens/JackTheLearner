@@ -62,7 +62,10 @@ Tests: `tests/test_plate_job.py`, `tests/test_own_mark.py`, `tests/test_lab_ate_
 
 **Branch: O yes → INBOX**, a race for a LEARNED memory of what he emptied. The scout's look is still owed, its rule first.
 
-## THE SCOUT'S LOOK (rule committed 2027-01-01 21:27Z, before any O brain was played; `experiments/mark_look.py`, its docstring is the rule)
+## THE SCOUT'S LOOK (rule committed 2027-01-01 21:25Z, before any O brain was played; `experiments/mark_look.py`, its docstring is the rule)
 
 Decides nothing. Each O brain lives 1,000 decisions in a fresh world; on looks with a marked and an unmarked food in sight: his push as lived, marks faded, the mark moved to the unmarked food, and the control, the same mark on floor without food. Needs 15 of 20 brains on each of four counts.
 One fault found first: the kernels kept his nets but not the scales of his senses. They are borrowed from ten filed brains of the same room (marks: recovered from the zip), and a gate on those ten says whether a brain on borrowed scales is still itself; below .9 the look is VOID.
+
+**First look, read once (21:30Z): VOID.** The gate held (cosine .947 in the middle; four of ten under .9), but only 12 of 20 brains had 30 usable looks; 16 were needed. 1,000 decisions hold too few meals.
+**Second look, same rule, committed before it ran:** new worlds, 3,000 decisions, judged on its own looks alone. Not blind: the first had shown the faded mark pulling him back on 11 of 12 brains, the moved mark on 12 of 12.
