@@ -7522,3 +7522,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - `test_hold` all pass; `test_plate_job` its fast ones and the real H and B cells pass; its X cell was cut short to free the memory a waiter needed.
 - NEXT SLOT: the scout's look on J71 (rule first, box). From 00:00Z J69: stamp, push, `a_eye fly 4`. About 08-10Z J75 reads itself. Served: 1, 3, 4.
 - Disk: `/data` stood at 14.7 GiB free, under the floor of 15. Removed the 29 clean worktrees of read rounds (r4r, e41m, l7m units; no process in them, results are in `/data/jack-logs`): 16.3 GiB now. RESEARCH's 586 MB archive in `sec18r_1229` is still there.
+
+## 2027-01-01 21:15Z · SYSTEM · no open order; the INBOX's two faults from J73's lost flight mended (`02551f80`)
+- **One push, one name.** Eight pushes at one frozen second now get eight kernel names (old rule: one). The name keeps its shape, because the rescue script, the board and the receipt join all parse it.
+- **A page stops at its first dead unit.** `plate_wait.sh` reads the units at home before each push; all 20 dead units of J73's first flight trip it, and the old script fails the new test. That flight cost 79 kernel-h.
+- Not covered: waiters already flying run older pins. J73's lines carry their own check; J74's and J75's have none (J75 is 16 of 20 home) → look at J74's first unit (INBOX).
+- Smaller: two finished waiters and their tests deleted (+74/-142 lines). T0.12, T0.22, T0.24 re-bought, PASS, 31 s of box cpu; `run status` shows nothing newly red. Served: 5.
