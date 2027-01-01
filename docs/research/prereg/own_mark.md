@@ -61,3 +61,8 @@ Tests: `tests/test_plate_job.py`, `tests/test_own_mark.py`, `tests/test_lab_ate_
 - The nearest food that looks like food to him feeds him on about half the looks: Z .55, O .51, F .55 (S 1.00, by the sign).
 
 **Branch: O yes → INBOX**, a race for a LEARNED memory of what he emptied. The scout's look is still owed, its rule first.
+
+## THE SCOUT'S LOOK (rule committed 2027-01-01 21:27Z, before any O brain was played; `experiments/mark_look.py`, its docstring is the rule)
+
+Decides nothing. Each O brain lives 1,000 decisions in a fresh world; on looks with a marked and an unmarked food in sight: his push as lived, marks faded, the mark moved to the unmarked food, and the control, the same mark on floor without food. Needs 15 of 20 brains on each of four counts.
+One fault found first: the kernels kept his nets but not the scales of his senses. They are borrowed from ten filed brains of the same room (marks: recovered from the zip), and a gate on those ten says whether a brain on borrowed scales is still itself; below .9 the look is VOID.
