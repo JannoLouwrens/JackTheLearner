@@ -4327,12 +4327,13 @@
         "T0.15": 3.78,
         "T0.25": 10.15,
         "T0.27": 3.79,
-        "detached:chain_e41m_10.log": 294.1,
-        "detached:reader.log": 17.83,
-        "detached:wait_1.log": 364.88,
-        "detached:wait_2.log": 366.9
+        "T0.31": 6.74,
+        "detached:chain_e41m_10.log": 422.49,
+        "detached:reader.log": 25.45,
+        "detached:wait_1.log": 494.8,
+        "detached:wait_2.log": 497.34
       },
-      "used_s": 1183.58
+      "used_s": 1586.69
     }
   },
   "last_child_s": {
@@ -4403,7 +4404,7 @@
     "T0.28": 97.64,
     "T0.29": 179.23,
     "T0.30": 41.21,
-    "T0.31": 8.46,
+    "T0.31": 6.74,
     "T0.32": 7.82,
     "T0.33": 2.68,
     "T0.34": 30.99,
