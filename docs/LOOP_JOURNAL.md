@@ -7528,3 +7528,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - **A page stops at its first dead unit.** `plate_wait.sh` reads the units at home before each push; all 20 dead units of J73's first flight trip it, and the old script fails the new test. That flight cost 79 kernel-h.
 - Not covered: waiters already flying run older pins. J73's lines carry their own check; J74's and J75's have none (J75 is 16 of 20 home) → look at J74's first unit (INBOX).
 - Smaller: two finished waiters and their tests deleted (+74/-142 lines). T0.12, T0.22, T0.24 re-bought, PASS, 31 s of box cpu; `run status` shows nothing newly red. Served: 5.
+
+## 2027-01-01 21:40Z · JACK · J71 finished: the scout's look says he steers by his own mark of what he emptied
+- No learner, box, about 20 CPU-min. Rule and planted tests committed first (`53c13a14`). First look VOID (12 of 20 brains with enough looks, 16 needed); repeat on new worlds at 3,000 decisions, same rule (`1877598a`), not blind.
+- **17 of 17 brains:** mark faded, his push swings back to the emptied food by .80 of a full push (control .20); mark moved to another food, he leaves that one by 1.38 (control .11; 16 of 17 over it).
+- Found: these kernels kept his nets but not the scales of his senses. Borrowed from ten filed brains, with a gate (.947, bar .9; four of ten under it). INBOX.
+- J73, J74, J75 not touched. NEXT SLOT from 00:00Z: J69 (stamp, push, `quota`, `a_eye fly 4`); J75 reads itself about 08-10Z. Served: 1, 4.

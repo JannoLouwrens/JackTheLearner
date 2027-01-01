@@ -69,3 +69,18 @@ One fault found first: the kernels kept his nets but not the scales of his sense
 
 **First look, read once (21:30Z): VOID.** The gate held (cosine .947 in the middle; four of ten under .9), but only 12 of 20 brains had 30 usable looks; 16 were needed. 1,000 decisions hold too few meals.
 **Second look, same rule, committed before it ran:** new worlds, 3,000 decisions, judged on its own looks alone. Not blind: the first had shown the faded mark pulling him back on 11 of 12 brains, the moved mark on 12 of 12.
+
+### RESULT of the second look (read once 2027-01-01 21:35Z, `/data/jack-logs/j71/four/look2/read.json`): HE STEERS BY IT
+
+17 of 20 brains had 30 usable looks (two never had one, one had 4); 13 of 17 were needed.
+
+| change to what he senses | change in his push (full push = 1) | brains |
+|---|---|---|
+| mark faded → toward the food he emptied | +.80 (control: +.20) | 17 of 17; over the control 17 of 17 |
+| mark moved to another food → from that food to the old one | +1.38 (control: +.11) | 17 of 17; over the control 16 of 17 |
+
+- As he lives, he pushes away from the food he emptied (-.49) and toward the other one (+.24).
+- He learned only what the mark MEANS; the mark itself is still carried for him by a rule. So a learned memory that made such a mark would meet a brain that can use it.
+- He also turns from a mark on bare floor (+.39 on average), about half as strongly as from one on food: part of the habit is "away from the mark", not "this food is empty".
+- The same verdict on each of ten filed brains' scales in place of their mean.
+- Limits. His scales are borrowed, and the gate on that was met in the middle only (.947; four of ten brains under .9, the lowest .83). It was a second try, after a VOID whose numbers had been seen. It reads his push on single looks: not why he starves less, nor whether he knows when the food is back.
