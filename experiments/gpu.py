@@ -1162,6 +1162,28 @@ def reattach_code_check(slug: str, local_sha: Optional[str],
 NOSESSION_S = 300.0
 
 
+NAME_CLOCK = Path("/tmp/jack-kernel-second")
+
+
+def _own_second(t0: float, clock: Optional[Path] = None) -> int:
+    """`t0`'s whole second, or the next one no other push on this box has taken.
+
+    Two pushes in one second got one kernel name, and the second became a new
+    VERSION of the first (J73, 2027-01-01). The name keeps its shape, since the
+    epoch in it is parsed in several places. A clock over a minute ahead is not ours.
+    """
+    with open(clock or NAME_CLOCK, "a+") as f:
+        fcntl.flock(f.fileno(), fcntl.LOCK_EX)
+        f.seek(0)
+        last = f.read().strip()
+        mine = int(t0)
+        if last.isdigit() and mine <= int(last) <= mine + 60:
+            mine = int(last) + 1
+        f.truncate(0)
+        f.write(str(mine))
+    return mine
+
+
 def _push_refused(rc: int, out: str) -> bool:
     return rc != 0 or "error" in out.lower()
 
@@ -1366,7 +1388,7 @@ def run_on_kaggle(script: Path, timeout_s: int = 1800,
         except ValueError:
             pass
     else:
-        slug = f"jack-{'cpu' if cpu else 'tpu' if tpu else 'ladder'}-{int(t0)}"
+        slug = f"jack-{'cpu' if cpu else 'tpu' if tpu else 'ladder'}-{_own_second(t0)}"
     # Pascal-compatible torch first (GPU only), then the job itself.
     (work / "kernel.py").write_text(_kernel_body(script.read_text(), cpu or tpu))
 

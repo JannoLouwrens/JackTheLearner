@@ -14,11 +14,19 @@ LOCK=${JACK_SEAT_LOCK:-/tmp/jack-seat-queue-v2.lock}; SEATS=${JACK_SEATS:-5}
 [ "$(git rev-parse HEAD)" = "$PIN" ] || { echo "STOP: not at the pin"; exit 1; }
 busy() { echo $(( $(pgrep -fc 'experiments\.cpu_budget wrap detached:.* -m experiments\.(j24_launch|forge\.r1_run) chain' || true)
          + $(pgrep -fc '^[^ ]*python[^ ]* -m experiments\.(watermaze_launch kernel|lab_lookback submit|stage2_venue_lives submit|lab_turned_learn submit|forge\.keep_swap_job submit|e41m_twin fly|j24_launch timing) ' || true) )); }
+# The first unit home that is not whole (no cells, or one with an error or rc not 0). The reader refuses such a page, so nothing more of it is flown: J73 lost 79 kernel-hours, 20 kernels failing alike (01-01).
+broken() { python3 -I -c '
+import json, sys
+for p in sys.argv[1:]:
+    try: c = json.load(open(p)).get("cells") or {}
+    except (OSError, ValueError): continue   # gone, or being written this moment
+    if not c or any(v.get("error") or v.get("rc") != 0 for v in c.values()): print(p); break' "$O"/plate_[0-9]*.json; }
 end=$(( $(date +%s) + 12*86400 ))
 for U in "$@"; do
   [ -s "$O/plate_$U.json" ] && { echo "$U is home already"; continue; }
   was=
   while :; do
+    b=$(broken); [ -z "$b" ] || { echo "STOP: $b came home not whole; move it away to fly this page again"; exit 1; }
     n=$(busy); [ "$n" = "$was" ] || echo "$(date -u +%FT%TZ) $U: $n of $SEATS seats taken"; was=$n
     [ -n "${PLATE_DRY:-}" ] && { [ "$n" -lt "$SEATS" ] && echo "DRY: would submit" || echo "DRY: would wait"; exit 0; }
     if [ "$n" -lt "$SEATS" ]; then
