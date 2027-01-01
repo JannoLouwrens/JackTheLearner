@@ -4307,15 +4307,24 @@
         "T2.08": 408.79,
         "VO.01": 147.14,
         "W.1": 21.29,
-        "detached:chain_e41m_10.log": 447.79,
+        "detached:chain_e41m_10.log": 533.73,
         "detached:chain_e41m_7.log": 674.86,
         "detached:chain_e41m_8.log": 1133.98,
         "detached:chain_e41m_9.log": 1471.64,
-        "detached:reader.log": 85.37,
-        "detached:wait_1.log": 2668.26,
-        "detached:wait_2.log": 2420.87
+        "detached:reader.log": 90.29,
+        "detached:wait_1.log": 2811.01,
+        "detached:wait_2.log": 2504.73
       },
-      "used_s": 9989.89
+      "used_s": 10307.36
+    },
+    "2027-01-01": {
+      "by_spec": {
+        "detached:chain_e41m_10.log": 41.92,
+        "detached:reader.log": 2.73,
+        "detached:wait_1.log": 47.35,
+        "detached:wait_2.log": 46.35
+      },
+      "used_s": 138.35
     }
   },
   "last_child_s": {
