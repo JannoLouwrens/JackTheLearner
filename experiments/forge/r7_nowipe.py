@@ -4,13 +4,16 @@
   D  neither turned nor redrawn, the old collapse: says whether the turning is what holds him; no gate
 The base T (B + K1 + turned memories) is round 5's own twenty cells, 1481-1500, already read: N and V fly on those seeds, D on the first four.
 Three kernels first (four seeds of each arm). N that eats half of T or less there has collapsed, and the other eight do not fly.
-    python -m experiments.forge.r7_nowipe cell ARM SEED [DECISIONS] | first | read | odds
+    python -m experiments.forge.r7_nowipe cell ARM SEED [DECISIONS] | first | read | odds | timing | may
+    python -m experiments.lab_turned_learn submit pl-nowipe-UNIT PIN      UNIT = 1..11 | timing; scripts/plate_wait.sh nowipe flies them
 """
 from __future__ import annotations
 
 import json
 import os
+import subprocess
 import sys
+import time
 from pathlib import Path
 
 import numpy as np
@@ -24,9 +27,12 @@ TURNED = {"N": True, "V": True, "D": False}
 REDRAWS = {"N": 0, "V": 9, "D": 0}
 UNITS, FIRST_UNITS = tuple(range(1, 12)), (1, 2, 3)
 PREREG = "docs/research/prereg/r7_nowipe.md"
-OUT = Path("/data/jack-logs/forge/r7")
+OUT = Path("/data/jack-logs/j71/nowipe")                       # beside plate_job's pages: the same waiter flies it
 P_EACH, KEEP, HALF = R5.P_EACH, 0.9, 0.5
 Refused = R5.Refused
+T_TIMING, TIMING = 60_000, (("N", 1898), ("V", 1898), ("N", 1899), ("V", 1899))   # ruling 316: past the redraw at 50,000, seeds no page judges; twice, so the machine is as full as a page's unit
+TIMED_REDRAWS = {"N": 0, "V": 1}
+CAP_H, MOST = 11.5, 125.                                          # hours a kernel may take; kernel-hours the page may cost
 
 
 def cells(unit) -> list:
@@ -73,17 +79,105 @@ def cell(arm, seed, T=T_DEC, keep=None) -> dict:
     return r
 
 
-def why_not_whole(r, arm, seed):
+def why_not_whole(r, arm, seed, T=T_DEC, redraws=REDRAWS):
     r = r or {}
     got = tuple(r.get(k) for k in ("r7", "seed", "decisions", "rc", "turned", "redraws"))
-    want = (arm, seed, T_DEC, 0, TURNED[arm], REDRAWS[arm])
+    want = (arm, seed, T, 0, TURNED[arm], redraws[arm])
     return r.get("error") or (None if got == want else f"{got}, not {want}")
+
+
+def plan(unit) -> tuple:
+    """(cells, decisions) of one kernel"""
+    return (list(TIMING), T_TIMING) if unit == "timing" else (cells(unit), T_DEC)
+
+
+def in_kernel(unit, outdir):
+    from concurrent.futures import ThreadPoolExecutor, as_completed
+    (todo, T), out, t0 = plan(unit), {}, time.time()
+
+    def go(c):
+        q = subprocess.run([sys.executable, "-m", "experiments.forge.r7_nowipe", "cell", c[0], str(c[1]), str(T)], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+        try:
+            return dict(json.loads(q.stdout.strip().splitlines()[-1]), rc=q.returncode)
+        except (ValueError, IndexError):
+            return {"error": q.stdout[-800:], "rc": q.returncode or 1}
+    with ThreadPoolExecutor(4) as ex:
+        jobs = {ex.submit(go, c): c for c in todo}
+        for j in as_completed(jobs):
+            k = "%s|%d" % jobs[j]
+            out[k] = j.result()
+            print(f"TIMING {k} wall {time.time() - t0:.0f} s", "ERROR " + out[k]["error"][-300:] if out[k].get("error") else "", flush=True)
+            Path(outdir, "plate.json").write_text(json.dumps({"cells": out}))
+
+
+def body(unit, pin) -> str:
+    """The kernel's program: plate_job's, with this page and this module."""
+    from experiments.forge import plate_job as J
+    from experiments.j24_launch import REPO, _JOB
+    from experiments.pilot_b import KERNEL_PINS
+    if len(pin) != 40 or any(c not in "0123456789abcdef" for c in pin):
+        raise Refused("the pin must be a full 40-hex commit sha")
+    plan(unit)
+    text = subprocess.run(["git", "-C", str(REPO), "show", f"{pin}:{PREREG}"], capture_output=True, text=True).stdout
+    if not J.allowed(text, unit):
+        raise Refused(f"{PREREG} at {pin[:10]} is not FROZEN" + (" and grants no timing cell" if unit == "timing" else ""))
+    head = _JOB.split("assert hashlib.sha256(open(__PREREG__")[0]
+    return head.replace("__PINS__", repr(list(KERNEL_PINS))).replace("__PIN__", repr(pin)) + (
+        "from experiments.forge.r7_nowipe import in_kernel\n"
+        f"in_kernel({str(unit)!r}, os.environ['JACK_OUT'])\n"
+        "print('DONE', flush=True)\n")
+
+
+def home(unit) -> Path:
+    return OUT / f"plate_{unit}.json"
+
+
+def submit(unit, pin) -> int:
+    from experiments.gpu import build_job, result_json, submit as send
+    b = body(unit, pin)
+    if home(unit).exists():
+        raise Refused("already home")
+    if unit != "timing":
+        may()
+        if int(unit) not in FIRST_UNITS and not first()["says"].startswith("FLY"):
+            raise Refused("the first three kernels closed this round")
+    sub = send(build_job(b), prefer="kaggle-cpu", est_hours=1.5 if unit == "timing" else 9.5, timeout_s=int(CAP_H * 3600), fetch=["plate.json"], fetch_only=True)
+    if "plate.json" not in sub.artifacts:
+        print("KERNEL FAILED:", sub.message, flush=True)
+        return 1
+    OUT.mkdir(parents=True, exist_ok=True)
+    home(unit).write_text(json.dumps(dict(result_json(sub, "plate.json"), pin=pin, job_id=sub.job_id)))
+    print("HOME", sub.job_id, flush=True)
+    return 0
+
+
+def timing() -> dict:
+    """What the round is priced by: whole or not, and hours. No meal, no life. Scaled by the decisions he learned on, a little dear."""
+    from experiments.pilot_b import WARMUP
+    c = json.loads(home("timing").read_text())["cells"]
+    bad = {f"{a}|{s}": why_not_whole(c.get(f"{a}|{s}"), a, s, T_TIMING, TIMED_REDRAWS) for a, s in TIMING}
+    if any(bad.values()):
+        raise Refused(f"not whole: {bad}")
+    lost = {k: r.get("kept") for k, r in c.items() if r.get("kept") is not True}
+    if lost:
+        raise Refused(f"his nets are not kept with the scales of his senses: {lost}")
+    h = {k: round(r["wall_s"] / 3600 * T_DEC / (T_TIMING - WARMUP), 2) for k, r in c.items()}
+    return dict(hours_a_cell=h, hours_a_kernel=max(h.values()), kernel_hours_the_page=round(max(h.values()) * len(UNITS), 1))
+
+
+def may() -> dict:
+    if not home("timing").exists():
+        raise Refused("round 7 is not priced yet")
+    t = timing()
+    if not (t["hours_a_kernel"] <= CAP_H and t["kernel_hours_the_page"] <= MOST):
+        raise Refused(f"too dear, limits {CAP_H} h a kernel and {MOST} the page: {t}")
+    return t
 
 
 def numbers(units, out=None) -> dict:
     out, n = Path(out or OUT), {}
     for u in units:
-        f = out / f"r7_{u}.json"
+        f = out / f"plate_{u}.json"
         if not f.exists():
             raise Refused(f"unit {u} is not home")
         got = json.loads(f.read_text())["cells"]
@@ -172,6 +266,8 @@ if __name__ == "__main__":
             print(json.dumps(cell(a[1], int(a[2]), int(a[3]) if len(a) > 3 else T_DEC, os.environ.get("JACK_OUT"))), flush=True)
         elif a[:1] in (["first"], ["read"]):
             print(json.dumps({"first": first, "read": read}[a[0]](), indent=1))
+        elif a[:1] in (["timing"], ["may"]):
+            print(json.dumps({"timing": timing, "may": may}[a[0]]()))
         elif a[:1] == ["odds"]:
             for k, v in odds().items():
                 print("meals %s x, starvations %s x:" % k, v)

@@ -177,10 +177,11 @@ if __name__ == "__main__":
         from experiments import lab_ringborn
         sys.exit(lab_ringborn.submit(int(a[1][3:]), a[2]))
     elif a[0] == "submit" and a[1].startswith("pl-"):                 # J71's eaten plate (forge/plate_job), counted by the same name
-        from experiments.forge import plate_job
+        from experiments.forge import plate_job, r7_nowipe              # page nowipe (J78) has a module of its own
+        page, unit = a[1][3:].split("-")
         try:
-            sys.exit(plate_job.submit(*a[1][3:].split("-"), a[2]))
-        except plate_job.Refused as e:
+            sys.exit(r7_nowipe.submit(unit, a[2]) if page == "nowipe" else plate_job.submit(page, unit, a[2]))
+        except (plate_job.Refused, r7_nowipe.Refused) as e:
             sys.exit(f"REFUSED: {e}")
     elif a[0] == "submit":
         sys.exit(submit(int(a[1]), a[2]))

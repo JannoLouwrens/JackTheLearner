@@ -1,6 +1,8 @@
 # Forge round 7: with turned memories, can his nets be left alone? (`experiments/forge/r7_nowipe.py`; plan part: Learning to eat; seat: Learning core)
 
-**STATUS: DRAFT 2027-01-02 by FORGE. Nothing flown. A sitting freezes it or not.**
+**STATUS: DRAFT 2027-01-02 by FORGE. Nothing flown. FORGE freezes it under J78 (ruling 320) once it is priced at ≤ 125 kernel-h and every test passes.**
+**TIMING GRANTED by ruling 316**: one kernel, N and V, 60,000 decisions, at most 3 kernel-h. Each flies twice (seeds 1898 and 1899, which no page judges), so the machine is as full as a page's
+unit makes it; that costs no more kernel-hours. N must report 0 redraws and V 1. Hours only; never compared with T.
 
 **Why now.** The working learner redraws his actor and critics from nothing every 50,000 decisions (K1). Round 5's own cells
 (`python -m experiments.forge.turned_base`, 20 seeds, late half) show what that costs him now that his memories are turned:
@@ -29,7 +31,9 @@ not help SAC at all (401 with, 500 without). AGAINST: ours is a collapse, not th
 | D | no redraws and no turning | 1481–1484 |
 
 44 cells, 11 kernels of four. Round 5's cells took 7.7–10.6 h, so about 8–10.6 h a kernel, **≈ 105 kernel-h, at most 125**. Each cell keeps its nets and the scales of his senses.
-T's numbers are known and T won on these seeds, so they may flatter it. That makes a yes for N harder, not easier.
+T's numbers are known and T won on these seeds, so they may flatter it, which makes EATS MORE harder. **But the idea came from T's own starvations on these same seeds** (the table above): if the 49 in
+the first tenth were partly luck, T's starvations are too high and LIVES LONGER comes easier. Written before any flight (ruling 316): **a yes by LIVES LONGER alone moves no seat until N and T
+have both flown on fresh seeds**, and by J78 no yes of any kind moves a seat before 20 fresh seeds of both.
 
 **Early stop, after kernels 1–3 (≈ 30 kernel-h).** N's late meals on 1481–1484 at most half of T's → COLLAPSED; the other eight do not fly. It can only end the round, never say yes.
 
@@ -58,5 +62,5 @@ If N is truly the same on both numbers, the rule says so only half the time (its
 · WORSE or COLLAPSED → the redraw stays and its hole is the target: pool line P3 (the fresh nets study his memories before they act). · NOT SHOWN → no seat moves; P3 next.
 · A cell not whole → its kernel once more, once.
 
-**Open before a freeze.** (1) The job, submit door and waiter are not written. (2) A kernel's cap: one of round 5's cells took 10.64 h against an 11 h cap; use 11.5. (3) For the sitting:
-20 fresh seeds of T as well would cost ≈ 45 kernel-h and remove the flattery.
+**Flying it** (page `nowipe`, records in `/data/jack-logs/j71/nowipe/`). `scripts/plate_wait.sh nowipe PIN UNIT` from a clean worktree at a pushed pin; cap 11.5 h a kernel. It stops at the first
+dead cell. Units 4–11 ask for no seat before 1–3 are home, and the door refuses them if N has collapsed. No unit flies unpriced, or above 11.5 h a kernel or 125 kernel-h the round.
