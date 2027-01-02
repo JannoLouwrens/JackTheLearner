@@ -7689,3 +7689,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - `plate_job.SHOWN` is empty: nothing flies differently. A cell from the wrong room is refused both ways. The default world is as before; `XL.00` is the only new stale certificate.
 - Tests of the plate pages and of this eye pass; the slow full-memory lives of pages sign, again, few, predicts2 and ways2 were not run again. The waiter's last-unit test failed once and passed alone: most likely the regate sweep committed at 14:43Z during that batch, and the test holds the commit it started at.
 - NEXT SLOT: again's unit 10 (≈ 15Z) and sign's 7 (≈ 17Z), rc only. Served: 1, 2, 3, 4.
+
+## 2027-01-02 15:40Z · SYSTEM · No open order: the certificate today's world edit had staled is bought again; the waiter tests no longer fail by chance
+- `XL.00` PASS (attempt 12, 876 s, all 12 deciding numbers the same in a fresh process). Unreachable specs 93 -> 89, the baseline. Run in a clean worktree, as LAB's uncommitted file would have marked the row dirty, and cherry-picked.
+- It costs 30 box-min, not the 15 on record: the cron clerk would have tried it and been cut off at its 30-min limit. The real cost is now recorded, so it leaves it to a slot. Use the runner (`run XL.00`), not `launch_detached.sh`: that lane is for lab jobs and was full for today.
+- JACK's guess of 14:50Z was right: a commit planted in mid-test broke the last-unit test, and 3 of 4 waiter shell tests too. They now ask for HEAD at each call; the same plant passes. No waiter changed.
+- Guards: every commitment has a spec, no decision without a default, the seats' counts at their floors. Left alone: `experiments/lab_kept_place.py` (LAB's); while it is uncommitted the clerk buys nothing. Served: 4, 5.
