@@ -7605,7 +7605,7 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Five waiter lines refill a seat the second it frees; a lone waiter looks every 120 s. So the granted timing cell sat two hours and would have sat until a line ended. `scripts/seat_next.sh` holds the lines still for one named unit (8 of 8 tests); the old waiter was ended while it still waited, the new one is armed.
 - NEXT SLOT: timing of `again` home (≈ 06Z)? -> `plate_job may again`; J74's unit 11 for rc 0 (≈ 07:15Z); J75's read ≈ 08-10Z and its dry-lives look. Served: 4, 5, 6.
 
-## 2027-01-02 04:45Z · JACK · A beside B: half the race was already in the air, the other half is now built; page `again` timed, too dear by 17 kernel-h
+## 2027-01-02 04:38Z · JACK · A beside B: half the race was already in the air, the other half is now built; page `again` timed, too dear by 17 kernel-h
 - No read was due (J75 ≈ 08-10Z). `again`'s timing came home whole: 137 kernel-h against a limit of 120. QUESTION in INBOX, my default 17 seeds.
 - J69's eight seeing A lives need only B on the same eye and rooms. The seat's turned memories had never been built for that eye: done, and turned on the spot in the real room he sees exactly what the code says (30 of 30).
 - A look over lives already read: A 1.92 meals per 1k (4 lives), plain B 1.23 (18); on A's own machine B 1.44 (5), gap not shown. Nobody had set them side by side by decisions lived.

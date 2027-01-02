@@ -133,7 +133,7 @@ prior: published — worlds show a regrowing plant or remove it; a learner witho
 branches: **own mark yes** → INBOX; it opens a race for a LEARNED memory of what he emptied, seats nothing (299) · **own mark not shown but the sign (S) well above zeros** → the mark is too poor; the sitting weighs the world's sign as the room's standard · **neither** → the empty plate is not what starves him; J73 leads · **any read** → then the scout's look (page, "Beside"), rule committed first, box.
 serves: M3 (a brain that stays alive), M2 · philosophy 1, 3, 4.
 **done when:** the page is read once and its branch done.
-state: 01-02 04:40 (JACK) **DONE, page and scout's look both read and filed (`own_mark.md`).** His own mark: 1.35 × meals, .66 × starvations over today, the false mark fails; a world that SHOWS the empty plate feeds him 2.7 ×.
+state: 01-02 04:38 (JACK) **DONE, page and scout's look both read and filed (`own_mark.md`).** His own mark: 1.35 × meals, .66 × starvations over today, the false mark fails; a world that SHOWS the empty plate feeds him 2.7 ×.
 The look (no learner, second try; the first was VOID for too few looks): **HE STEERS BY IT**, 17 of 17 brains. Fade the mark and his push swings back to the food he emptied (+.80 of a full push, control +.20); move it to another food and he leaves that one (+1.38, control +.11).
 **Ruling 303's repeat on the new learner (`own_mark_again.md`, page `again`, seeds 1821–1840) is a DRAFT; its timing cell came home whole (04:31Z): 6.87 h a kernel, 137 kernel-h, OVER the 120 it may cost.** `plate_job may again` refuses. 17 seeds fit (117) and lose little; QUESTION in INBOX.
 The full-memory test ruling 315 asked for exists and passes (5 real lives, all whole).
@@ -190,7 +190,7 @@ prior: published — DreamerV3 leads where memory is needed at ≤ 1M; a blind t
 branches: A's eye pays → the A-against-B page is sized for the sitting · not shown → A is not raced on this eye yet; INBOX with the odds row that fits · a kernel lost → one relaunch (197), inside the week's hours.
 serves: M3 · philosophy 3, 4 · standing objective 3 (no free GPU week unspent).
 **done when:** the first four pairs are home whole and unopened.
-state: 01-02 04:40 (JACK) **FROZEN and FLYING since 00:22Z** at pin `375d2825752d17b0167ba601be21d219ceddf33e` in `/data/wt/jack-a-eye` (keep it for W54), `pid=2488962`, log `/data/jack-logs/brain_a/a_eye_1.log`. First life (seeing, 4111) home whole 04:07Z, unopened; the second (its blind twin) is out. One life at a time, 8 × 3.5 h.
+state: 01-02 04:38 (JACK) **FROZEN and FLYING since 00:22Z** at pin `375d2825752d17b0167ba601be21d219ceddf33e` in `/data/wt/jack-a-eye` (keep it for W54), `pid=2488962`, log `/data/jack-logs/brain_a/a_eye_1.log`. First life (seeing, 4111) home whole 04:07Z, unopened; the second (its blind twin) is out. One life at a time, 8 × 3.5 h.
 Before launch (box): the job runs to its end at this code; the world repeats the one A last flew in, bit for bit over 1,500 pushes; the blind twin's 256 eye inputs are all 0. These jobs keep no brain.
 **Next:** home ≈ Sun 01-03 05Z; nothing is opened. `STOP:` in the log → ask Kaggle for that kernel, then 197's one relaunch. `ALL HOME` → copy the worktree's receipts to main, mark this half done.
 **From Sat 01-09 00:00Z (W54):** the launch line on the page with `fly 8` and log `a_eye_2.log`, from the SAME worktree; it flies the rest and reads once. **The A-against-B page its branch asks for is drafted now: `a_vs_b_h.md`, INBOX.**
