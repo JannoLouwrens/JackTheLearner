@@ -58,3 +58,13 @@ for u in r5a r5b; do JACK_REPO=/data/wt/r5-turned JACK_WATCHER=cpu JACK_DETACHED
 - T eats more on 20 of 20 seeds and starves less on 19, one tie. Both p print as 0.0 (rounded). The twin fails on 4 of 4.
 - So he does not only learn faster: he ends higher at 500k. Not shown: 1M, legs, or any other room.
 - **Branch, written blind (ruling 303 a): the learning-rule seat moves to B + K1 + turned memories** (`docs/CHAMPIONS.md`). Pages frozen before this keep their brain; pages after use the new one.
+
+## Beside, after the read (1): his twenty turned brains in the 24 dry lives (`experiments/turned_dry.py`, rule at `c9fe4df2`, read ONCE 2027-01-02 06:13Z): LESS
+
+Lives fed of 24, a brain: turned 7.1 (sd 3.2, 20 brains) · five older B on fitted scales 16.8 (2.6) · the same five on their own scales 17.0. p .00002 for "less". Fitting the scales did nothing to older B (84 against 85 of 120).
+
+**It does not say that turned brains are worse at getting loose. The comparison was unfair, and this was seen only after the read:**
+- The rule took the five older brains "that did not live these lives". Those are the five that NEVER went dry in their own 14 hungry births (70 of 70 fed); the four left out fed 34 of 56. So the older arm was picked for being good, the turned arm was not.
+- The turned nets were saved 50,000 decisions after a wipe, the end of a cycle, where plain B starves most (`since_reset.txt`); the older five were saved elsewhere in theirs.
+- Fitted scales could only be checked on plain B. The rule already said that LESS carries that doubt.
+No second look at these lives. The fair one is on fresh births, below.
