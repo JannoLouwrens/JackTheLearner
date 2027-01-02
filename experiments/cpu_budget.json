@@ -4351,12 +4351,12 @@
         "detached:a_eye_1.log": 909.74,
         "detached:run_1461.log": 543.91,
         "detached:run_1466.log": 696.32,
-        "detached:wait_1.log": 870.67,
-        "detached:wait_2.log": 826.86,
-        "detached:wait_3.log": 452.45,
+        "detached:wait_1.log": 874.09,
+        "detached:wait_2.log": 829.13,
+        "detached:wait_3.log": 453.6,
         "detached:wait_timing.log": 107.65
       },
-      "used_s": 5005.24
+      "used_s": 5012.08
     }
   },
   "last_child_s": {

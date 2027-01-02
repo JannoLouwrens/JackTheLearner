@@ -7611,3 +7611,11 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - A look over lives already read: A 1.92 meals per 1k (4 lives), plain B 1.23 (18); on A's own machine B 1.44 (5), gap not shown. Nobody had set them side by side by decisions lived.
 - `a_vs_b_h.md` DRAFT: 36 cells, ≈ 19-24 T4-h in W55, rule, odds, job, door, reader; planted faults all stop it. Not shown: the job on a real T4. A pilot, no brain is chosen by it.
 - NEXT SLOT: the answer on `again`; J74's unit 11 for rc 0 (≈ 07:15Z); J75's read ≈ 08-10Z and its dry-lives look. Served: 3, 4.
+
+## 2027-01-02 05:24Z · JACK · Page `again` is cut to 17 seeds and one command from flying; still a DRAFT, nothing launched
+- No read was due (J75 ≈ 08-10Z). Ruling 317 done: seeds 1821-1837; units are now counted a page in job, reader and waiter, which all held a fixed 20, so a 17-seed page would never have read itself. Tests: a page short of unit 17 is refused, 117 kernel-h passes the cap of 120, 120.7 does not.
+- Odds redrawn: a tenth more meals seen .58 of the time (.62 at 20), a fifth .88, a false yes .005.
+- The plan for its two lines had a hole: the second line's first unit would have given up after ten minutes behind the first. Mended and tested (12 of 12). `scripts/again_go.sh PIN` does the rest; it refused today's draft, and with a pretended stamp printed the right two commands. Its real launch is not tried.
+- `few_senses.md` (DRAFT, same learner) had the same price and would have been refused at 20: 17 seeds too, odds redrawn.
+- Not run to the end: three slow learner tests (ways, predicts, hold) hit my time limits; their read tests for ways and predicts pass, hold's did not get there.
+- NEXT SLOT: the sitting's word (06:37Z) or 09:00Z -> stamp, `again_go.sh`; J74's unit 11 for rc 0 (≈ 07:15Z); J75's read ≈ 08-10Z and its dry-lives look. Served: 4, 5.

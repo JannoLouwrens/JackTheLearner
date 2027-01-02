@@ -1,6 +1,6 @@
 #!/bin/bash
 # plate_wait.sh PAGE PIN UNIT...   JACK J71: fly the eaten-plate page's kernels (experiments/forge/plate_job.py) one after the other, each on the next free one
-#   of the five Kaggle-CPU seats. PAGE = three | four | hold (J73) | predicts (J74) | ways (J75) | again (J71 on the new learner) | few (fewer senses from birth); UNIT = timing or 1..20 (again: 1..17, ruling 317). plate_job itself refuses a page that is not FROZEN (timing: not GRANTED) at the pin.
+#   of the five Kaggle-CPU seats. PAGE = three | four | hold (J73) | predicts (J74) | ways (J75) | again (J71 on the new learner) | few (fewer senses from birth); UNIT = timing or 1..20 (again, few: 1..17, ruling 317). plate_job itself refuses a page that is not FROZEN (timing: not GRANTED) at the pin.
 #   When all its units are home it reads ONCE. Several may run side by side.
 #   Launch from a clean worktree at the pushed PIN: JACK_REPO=WT JACK_WATCHER=cpu JACK_DETACHED_EST_S=0 scripts/launch_detached.sh /data/jack-logs/j71/PAGE/wait_N.log bash -c 'for u in 1 2 3; do scripts/plate_wait.sh PAGE PIN $u; done'
 #   One unit a call: given several units, one lost kernel is a STOP that grounds all the later ones.
@@ -9,7 +9,7 @@ set -u
 cd "$(dirname "$0")/.." || exit 2
 PAGE=${1:?page}; PIN=${2:?pin}; shift 2; [ $# -ge 1 ] || { echo "STOP: no unit named"; exit 2; }
 case "$PAGE" in three|four|hold|predicts|ways|again|few) ;; *) echo "STOP: no page $PAGE"; exit 2;; esac
-LAST=20; [ "$PAGE" = again ] && LAST=17   # plate_job.units; tests/test_plate_job.py holds the two together
+LAST=20; case "$PAGE" in again|few) LAST=17;; esac   # plate_job.units; tests/test_plate_job.py holds the two together
 PY=(nice -n 19 "${PLATE_PY:-/data/venvs/jack-std/bin/python}"); O=${PLATE_OUT:-/data/jack-logs/j71}/$PAGE; mkdir -p "$O"
 LOCK=${JACK_SEAT_LOCK:-/tmp/jack-seat-queue-v2.lock}; SEATS=${JACK_SEATS:-5}
 [ "$(git rev-parse HEAD)" = "$PIN" ] || { echo "STOP: not at the pin"; exit 1; }

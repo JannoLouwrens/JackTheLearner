@@ -13,7 +13,7 @@ Useless numbers cost SAC little when small in scale: 32 of them 653 against 701 
 No page was found that removes senses from a foraging SAC with needs. Ours: above; false motion turned his push 11–18° and cost no food.
 **My forecast: not shown, a little more likely than not (.55); a yes .35, carried by motion, since without it he cannot know how fast he rolls; the three cost him .10.**
 
-**Arms**, all on B + K1 + turned memories (the learning-rule seat), today's world, 300,000 decisions, `born_free=True`, 20 new seeds 1841–1860, one seed's arms in one Kaggle CPU kernel:
+**Arms**, all on B + K1 + turned memories (the learning-rule seat), today's world, 300,000 decisions, `born_free=True`, 17 new seeds 1841–1857 (written as 20; cut 01-02 on price, before any grant or cell), one seed's arms in one Kaggle CPU kernel:
 | arm | ear (16 numbers), touch (8), motion (12) |
 |---|---|
 | **G** | as they are: the seat, today |
@@ -29,15 +29,15 @@ The eye and the needs are true in every arm. Every arm has 122 numbers, so one s
 **Odds** (`plate_job odds few`, 2,000 draws; the seat's twenty runs on file, 1481–1500, 150–300k: 3.68 meals per 1k, 2.9 starvations per 100k; seeds not paired; N = 1)
 | G's truth against N: meals / starvations | W against N | yes | cost him | above none, not above false | not shown |
 |---|---|---|---|---|---|
-| the same / the same | the same | .002 | .02 | .02 | .96 |
-| the same / the same | 0.9 × / 1.1 × | .02 | .02 | .00 | .96 |
-| 1.1 × / 0.9 × | the same | .63 | .00 | .11 | .26 |
-| 1.2 × / 0.8 × | the same | .89 | .00 | .04 | .07 |
-| 1.35 × / 0.66 × | the same | 1.00 | .00 | .00 | .00 |
-| 0.9 × / 1.1 × | as bad as G | .00 | .75 | .00 | .25 |
-| 0.83 × / 1.25 × | as bad as G | .00 | .94 | .00 | .06 |
+| the same / the same | the same | .005 | .02 | .02 | .96 |
+| the same / the same | 0.9 × / 1.1 × | .02 | .02 | .01 | .95 |
+| 1.1 × / 0.9 × | the same | .61 | .00 | .13 | .26 |
+| 1.2 × / 0.8 × | the same | .88 | .00 | .05 | .07 |
+| 1.35 × / 0.66 × | the same | .99 | .00 | .00 | .01 |
+| 0.9 × / 1.1 × | as bad as G | .00 | .71 | .00 | .29 |
+| 0.83 × / 1.25 × | as bad as G | .00 | .92 | .00 | .08 |
 
-It sees a tenth of his meals about two times in three, by meals; starvations are too few to see well (`own_mark_again.md`). A gain under a tenth is missed more often than not.
+(Redrawn 01-02 at 17 seeds.) It sees a tenth of his meals about three times in five, by meals; starvations are too few to see well (`own_mark_again.md`). A gain under a tenth is missed more often than not.
 
 **Branches, written blind.** **yes** → INBOX: the senses earn their place as they are; M over N and G over M (beside) say what to look at next, and name no single sense. ·
 **ABOVE NONE, BUT NOT SHOWN ABOVE FALSE ONES** → not shown to be what the senses SAY; INBOX. ·
@@ -47,7 +47,7 @@ It sees a tenth of his meals about two times in three, by meals; starvations are
 
 **Limits.** The three go together; only motion is parted from the rest. Blank from birth is not the same as a body without the sense: the numbers stay, at 0. Needs are not asked (he must always feel hunger). One room, 300,000 decisions. W's false senses come from his own worse, earlier self.
 
-**Price.** As `own_mark_again.md`, same learner and world: that page's timing cell prices this one closely (page `four`: 112 kernel-h for 80 cells). Own timing cell: 20,000 decisions an arm, seed 1861, needs a grant. `plate_job may few` refuses above 9 h a kernel or 120 kernel-h.
+**Price.** As `own_mark_again.md`, same learner and world: that page's timing cell prices this one closely (6.87 h a kernel, 01-02: 137 kernel-h at 20 seeds, which its own gate would refuse; **117 at 17, so it is 17**). Own timing cell: 20,000 decisions an arm, seed 1861, needs a grant. `plate_job may few` refuses above 9 h a kernel or 120 kernel-h.
 
 **Tests** (`tests/test_plate_job.py`): blind pushes live the same lives in all four arms, so G is today's world number for number, eye and needs are true in every arm, and every false look is one he truly had in an earlier life, played on in order;
 five real lives of 5,600 decisions with learning on and a memory exactly full, W also with one that forgot a third and redrew its nets: all whole, his nets kept with the scales of his senses; planted records that were given something else are refused.
