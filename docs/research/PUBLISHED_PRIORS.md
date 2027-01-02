@@ -1842,3 +1842,7 @@ Long form: `/data/jack-research/sec41_ownway/{A,B,C}/report.md`, our looks in `o
 - **Lessons of ≤ 10 against ≤ 25 decisions in his world:** < 1 CPU-h. Predict little: he has inertia and walls.
 
 **Not verified:** *plot* results; most net sizes. **Not found:** a self-taught reacher beside SAC in one unbroken life; a sweep of the coin's share; a shuffled-lessons twin.
+
+## 42. A LEARNED memory of the food he emptied: which memory, taught by what, and how long must it hold? (2027-01-02, in progress; serves J71's branch (rulings 299, 315: a race for a learned memory), `experiments/lab_empties.py`, M3, M7; plan parts "Memory and sleep" + "Learning to eat")
+
+Picked because J71's branch opens this race and no section covers it. Notes: `/data/jack-research/sec42_emptied/{A,B,C,main}/`.
