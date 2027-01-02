@@ -82,3 +82,20 @@ So, by 314: a second way to walk helps even when it walks to the wrong things, a
 - **Against the new seat** (B + K1 + turned memories, its twenty runs of r5_turned over the same 150–300k; other seeds, other births, another page, so a hint only): the seat eats more (3.68 against 2.94) and starves more (2.93 against .37). Neither is simply better.
 
 **What this does not say.** A has no false twin that also drives alone, so how much of A is his choice and how much is steady walking is open. Parts of A are ours, not learned: the five kinds of thing his eye names, the shake when stuck, one goal in ten at random, the 1,500 decisions of babble, that a goal is a thing in sight. One room, 300,000 decisions, a body that slides.
+
+## Beside, after the read: each saved B ALONE through the 24 dry lives (`experiments/ways_dry.py`, rule committed 01-01 before any actor was fetched; read ONCE 2027-01-02 11:47Z): B LEARNED FROM IT, the choice is not shown to add
+
+Lives fed of 24 where an older B went dry with food in sight; 20 training seeds, paired; every life on file repeated, none missing.
+| who was B's company while he learned | lives fed of 480 | a brain |
+|---|---|---|
+| S, nobody | 40 | 2.0 of 24 |
+| F, the mover with the wrongly taught choice | 102 | 5.1 |
+| **O, his mover** | **123** | **6.2** |
+| a newborn net (one) | | 1 |
+
+O over S p < .00001 (shown) · O over F p .12 (not shown) · F over S p .0003 (beside, decides nothing).
+**In words:** nobody helps him here, and the B that shared the wheel gets loose three times as often as the B that did not. So part of page `ways`' gain sits in B himself, and is not only food he was carried to.
+Company that walks well to the wrong things taught him most of it, as the page's own comparisons said (F over S). "Not shown to add" is not "the choice teaches nothing": O's sum is the higher one, and a gain of two lives is missed more often than not.
+
+**What it does not say.** He still fails in 18 of 24, so he has not learned to do without the mover (alone it fed 15 of these lives, in the LAB). Every B here was saved 50,000 decisions after a wipe, his weakest stretch: on other lives of his cycle the numbers would be others.
+The seat's turned brains fed 7.1 of these same 24 (`r5_turned.md`; 500,000 decisions, other seeds, fitted scales): a hint that turning memories already teaches some of this, and a reason to ask it again on the seat and not to carry the 3 × over. Nothing is seated, and the page's "no yes" stands.
