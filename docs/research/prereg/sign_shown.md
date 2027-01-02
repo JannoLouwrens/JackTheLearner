@@ -46,7 +46,9 @@ So "not shown" here means a gain under about a fifth. "Lives longer" needs about
 **Price:** a guess of ≈ 5.2 h a kernel, ≈ 62 kernel-h (three of page `again`'s four cells). `plate_job may sign` refuses above 9 h a kernel or 90 kernel-h. Dearer → 10 seeds, 1881–1890, before any cell; still dearer → INBOX.
 
 **Tests** (`tests/test_plate_job.py`): planted reads, and a cell with another arm's sign, or not learned on turned memories with five redraws, is no cell · D is today's world number for number · the true sign is the truth at every food and decision · the false sign marks as much food-time within a tenth and never says "ready" truly above chance (.03) ·
-a turned memory turns the sign with his eye, bin for bin · the waiter reads at unit 12, not before · every arm on an exactly full memory, and X on one that had forgotten a third and redrew. What ran and what it said: below.
+a turned memory turns the sign with his eye, bin for bin · the waiter reads at unit 12, not before · every arm on an exactly full memory, and X on one that had forgotten a third and redrew. 
+All ran and passed on the box 01-02 07:14–07:30Z. In the room (hand rule, 12,000 decisions an arm): true sign, .795 of food-time marked and .795 regrowing, every mark true; false sign, .537 marked and .540 regrowing in its own life, but a marked food was regrowing .43 of the time and an unmarked one .66: as foretold, for one who avoids marks they point the wrong way, never the right one.
+Full memory, learning on, 5,600 decisions: D, S, X and the forgotten-and-redrawn X all whole. Not covered: 300,000 decisions, their hours and their memory on the kernel.
 
 **Branches, written blind.** **Yes** → the sign is the standing setting of the ENTRY room for pages frozen after it (318); the hidden plate stays as the next rung, the one that asks for memory; INBOX · **S over D, not over X** → any look that changes helps; no setting moves; INBOX ·
 **not shown** → the 2.7 × belonged to the old learner; the room stays · **the sign costs him** → the room stays; INBOX · **a cell not whole** → the page stops by itself, its kernel once more (197).

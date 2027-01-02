@@ -7626,3 +7626,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Its kernels left out the scales of his senses. Plain borrowing was poor on his own last look (9 of 20 under .9, two pointing backwards), so the scales are now fitted from that look: on ten filed brains, whose scales are known, cosine .955 against .893, closer on 10 of 10.
 - Limits: five older brains beside 20, nothing paired, older B had more practice; a yes stands the doubt about the scales, a no does not.
 - NEXT SLOT: file `/data/jack-logs/turned_dry/read.txt` (J64's state); the sitting's word on `again`, or 09:00Z; J75's read ≈ 08Z and its dry-lives look (not beside this one: two box jobs at most). Served: 1, 3, 4.
+
+## 2027-01-02 07:40Z · JACK · Show him the empty plate: page built, tested, its timing first in line; `again` launched; the predicting brain rebuilt on the new seat
+- J76: the last slot died at its time limit with the page's code uncommitted; inherited, tested, page written (`sign_shown.md`, 12 seeds: a fifth more meals seen .83 of the time, false yes .004). Waiting for a seat since 07:30Z.
+- J71: both lines of `again` launched, no kernel out yet. The fair look: NOT READ. Turned brains fed in 366 of 480 hungry births, plain B in 147, but plain B's borrowed scales failed the look's own gate (.54 of .67). Nothing moves.
+- J77: `predicts2` drafted and tested on turned memories; 1.25 × seen .87 of the time at 17 seeds. May come out dear.
+- Fault found before its read: J73's control X also lives with the false sign. Written on `hold.md` and INBOX; H against B is clean.
+- NEXT SLOT: sign timing home -> `plate_job may sign`, freeze, `again_go.sh` with GO_PAGE=sign; J75's read ≈ 08Z and its dry-lives look. Served: 1, 3, 4.

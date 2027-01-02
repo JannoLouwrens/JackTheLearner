@@ -68,3 +68,17 @@ Lives fed of 24, a brain: turned 7.1 (sd 3.2, 20 brains) · five older B on fitt
 - The turned nets were saved 50,000 decisions after a wipe, the end of a cycle, where plain B starves most (`since_reset.txt`); the older five were saved elsewhere in theirs.
 - Fitted scales could only be checked on plain B. The rule already said that LESS carries that doubt.
 No second look at these lives. The fair one is on fresh births, below.
+
+## Beside, after the read (2): the fair look on fresh hungry births (`experiments/turned_fair.py`, rule at `4ba88368`, read ONCE 2027-01-02 07:30Z): NOT READ
+
+Twenty turned brains and twenty plain B, both saved 50,000 decisions after a wipe, dressed alike; the same 24 hungry births each.
+| | births fed of 480 | ran dry | of those, fed after all | meals in ordinary life, over what its own record promised |
+|---|---|---|---|---|
+| T, turned memories | **366** (18.3 of 24) | 136 | 22 | **.89** |
+| Z, plain B | 147 (7.4) | 371 | 38 | **.54** |
+| s, nine filed plain brains on their own scales (beside) | 170 of 216 (18.9 of 24) | 51 | 5 | |
+
+- The difference is there (p prints as 0.0 for "more"), but plain B on borrowed scales ate only .54 of what its own record promised, and the rule asked for .67. So the low arm may be a badly dressed net and not a worse brain: **the look decides nothing**, as its rule says.
+- What can be seen all the same, as description only: the turned brains wear the borrowed scales well (.89), and the nine plain brains on their own scales were fed about as often as they were (18.9 and 18.3; other ages, other points of the cycle).
+- It lends no support to the first look's LESS. Once dry, few got loose in any arm (22 of 136, 38 of 371, 5 of 51).
+- No extension and no second look, by its rule. From page `again` on, nets are kept with the scales of his senses, so a later look needs no borrowing.

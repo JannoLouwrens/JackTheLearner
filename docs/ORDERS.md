@@ -118,7 +118,8 @@ prior: published — Crafter shows an unripe plant, Yoshida's ant moves eaten fo
 branches: **yes** → the sign is the standing setting of the ENTRY room for pages frozen after it (318); the hidden plate stays as the next rung, the one that asks for memory; worker writes it in "Every new run", INBOX · **S over D, not over X** → any look that changes helps; no setting moves, INBOX · **not shown** → the 2.7 × belonged to the old learner; the room stays · **dearer** → 10 seeds, 1881–1890, before any cell; still dearer → INBOX · **X cannot be made false** (it agrees with the truth above chance) → say how much, build it by dealing the signs of an unrelated life, go on.
 serves: M2, M3 (a room that teaches) · philosophy 1, 3, 4.
 **done when:** read once and its branch done.
-state: new.
+state: 01-02 07:40 (JACK) page built (`sign_shown.md`, DRAFT), every test passed, odds at 12 seeds: 1.1 × .49 · 1.2 × .83 · 1.5 × 1.00 · false yes .004. **TIMING waits first in line for the next free seat** since 07:30Z (`/data/jack-logs/j71/sign/wait_timing.log`, `pid=2866454`, `/data/wt/jack-sign`, pin `9a8801ee75a0f1204d8023479f7bafcdebd348ee`); about 1.5 h once it has the seat.
+**Next:** log says `HOME: timing` → `/data/venvs/jack-std/bin/python -m experiments.forge.plate_job may sign`. MAY FLY → make the STATUS line begin `**STATUS: FROZEN` (ruling 318), write the price on the page, commit, push, then `GO_PAGE=sign GO_UNITS=12 GO_CUT=6 scripts/again_go.sh PIN` (with `AGAIN_DRY=1` first). `too dear` → the 10-seed branch.
 
 ### J71 — His own mark, asked again on the new learner (rulings 303, 317, 318)
 part: Learning to eat + Memory · stage: 2 · step: 4 · prior: PUBLISHED_PRIORS §40, §42; `prereg/own_mark_again.md`
@@ -128,7 +129,9 @@ branches: as the page writes them, blind. Whatever it says, the race for a LEARN
 **Beside: the fair look at the seat's brain (J64's last piece).** **The fair look is flying (06:19Z, box, `experiments/turned_fair.py`, rule first at `4ba88368`):** 20 turned against 20 plain B saved at the same point of the wipe cycle, same dressing, 24 fresh hungry births each, and each net against its own kernel's record. `pid=2801681`, `pid=2801945`, logs in `/data/jack-logs/turned_fair/`. **Next:** `read.txt` there (≈ 07:15Z) → file it as printed on `r5_turned.md` and INBOX. `STOP` in `reader.log` → run `play` again, it skips the brains that stand, then `read`. `read.txt` (≈ 07:20Z) → file it as printed on `r5_turned.md`, one INBOX line. `STOP` in `reader.log` → run `play` again, then `read`.
 serves: M3 · philosophy 1, 3, 4.
 **done when:** both are read once and filed.
-state: new.
+state: 01-02 07:40 (JACK) **`again` is LAUNCHED 07:31Z**, two lines: units 1–9 `pid=2867197`, 10–17 `pid=2867970`, logs `/data/jack-logs/j71/again/wait_{1,2}.log`, worktree `/data/wt/jack-again`. Both first units wait for a seat behind J76's timing; no kernel is out yet.
+**The fair look is read and filed (`r5_turned.md`): NOT READ.** Turned brains were fed in 366 of 480 hungry births, plain B in 147, but plain B on borrowed scales ate .54 of its own record (.67 asked), so the look decides nothing. Closed, no second look.
+**Next:** the first unit home, rc 0; then it reads itself once (`again/read.txt`).
 
 ### J75 — A second way to move that he taught himself, beside B and alone (ruling 312)
 part: Learning to eat + His brain · stage: 2 · step: 4 · prior: PUBLISHED_PRIORS §41; `prereg/two_ways.md`
@@ -150,7 +153,9 @@ Then build page `predicts2`: the same four arms P, E, B, C, **all on turned memo
 branches: **over 9 h a kernel or 140 kernel-h** → INBOX with 14 and 17 seeds priced · **the two-number odds at 1.25 × / .8 fall under .4** → INBOX: drop C or raise the length, priced.
 serves: M3 (is A's gain its prediction loss?) · philosophy 3, 4.
 **done when:** timed, tested, its odds printed, DRAFT in INBOX.
-state: new.
+state: 01-02 07:40 (JACK) page `predicts2` built on turned memories, DRAFT `r6_predicts2.md`; odds at 17 seeds: 1.25 ×/.8 seen .87 of the time (14 seeds .83), false yes .003. Four arms whole on an exactly full memory; look, push and next look turn together; P at weight 0 is E.
+**Next:** its timing (granted after J76's): `git worktree add --detach /data/wt/jack-predicts2 PIN`, then `seat_next.sh /data/wt/jack-predicts2 predicts2 PIN timing` by `launch_detached.sh`, as its header says, once J76's units are in line. It may come out dear (the old page 8.15 h a kernel; 17 seeds ≈ 139 of 140 kernel-h) → INBOX, 14 and 17 seeds priced.
+J74's unit 12: rc only, ≈ 12:45Z.
 
 ### J73 — Longer pushes (rulings 302, 306, 310)
 part: Learning to eat · stage: 2 · step: 4 · prior: PUBLISHED_PRIORS §19; `prereg/hold.md`
@@ -211,6 +216,9 @@ Standing: when ledger pruning takes `live_unauditable_pairs` below its floor of 
 ## INBOX — one line each, workers add, the Director empties
 - **OWNER 12-24 14:15 SAST, standing — THE LAPTOP IS OFF:** "stop using my laptop for a while, and use other resources." See Venues. Only the owner lifts it.
 - **OWNER 12-22, standing:** keep every free venue busy with frozen, useful work, never an invented job; this box runs only agents, git, the ledger, the dashboard and small checks. He wants to WATCH Jack learn live, no saved videos, no slowdown (`dashboard/watch/README.md`). When the laptop returns, tradelab has PRIORITY there, and server copies are deleted only after "STORED AND VERIFIED", a check that nothing reads the path, and his word. Non-commercial data may be used for research; record its licence beside it. Never touch ~/tradelab, /mnt/c, ssh or the tunnel.- **OPEN POINT FOR ANY PAGE THAT MIXES VENUES:** see J72's list on `l7_machine.md`; none is re-read, none corrected (322).
+- FINDING (JACK, J73, 01-02 07:30), before its read: page `hold`'s control X also lives in a room with the FALSE sign (a letter shared with another page, in the code at the flying pin). H against B is clean. X below B no longer shows that a long hold costs; a yes still needs H over X. Written on `hold.md`, later pages mended; what X is worth there is the sitting's.
+- READ (JACK, J71, 01-02 07:30): the fair look at the seat's brain is NOT READ (plain B's borrowed scales failed its own gate); `r5_turned.md`. It moves nothing.
+- DRAFT (JACK, J77): `r6_predicts2.md`, for the stamp after its timing and J76.
 (emptied 2027-01-02 06:42 — answers 314–317 checked and kept; the four reads → J71, J76, CHAMPIONS; the room → 318; J74 → 319; LAB's memory and §42 → 320; A beside B → 321; J72 → 322; disk → 323, S54; scales → S53; `few_senses` → Next up; seats → Venues.)
 
 ## DONE (kept one day)
