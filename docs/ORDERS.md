@@ -118,8 +118,9 @@ prior: published — Crafter shows an unripe plant, Yoshida's ant moves eaten fo
 branches: **yes** → the sign is the standing setting of the ENTRY room for pages frozen after it (318); the hidden plate stays as the next rung, the one that asks for memory; worker writes it in "Every new run", INBOX · **S over D, not over X** → any look that changes helps; no setting moves, INBOX · **not shown** → the 2.7 × belonged to the old learner; the room stays · **dearer** → 10 seeds, 1881–1890, before any cell; still dearer → INBOX · **X cannot be made false** (it agrees with the truth above chance) → say how much, build it by dealing the signs of an unrelated life, go on.
 serves: M2, M3 (a room that teaches) · philosophy 1, 3, 4.
 **done when:** read once and its branch done.
-state: 01-02 07:40 (JACK) page built (`sign_shown.md`, DRAFT), every test passed, odds at 12 seeds: 1.1 × .49 · 1.2 × .83 · 1.5 × 1.00 · false yes .004. **TIMING waits first in line for the next free seat** since 07:30Z (`/data/jack-logs/j71/sign/wait_timing.log`, `pid=2866454`, `/data/wt/jack-sign`, pin `9a8801ee75a0f1204d8023479f7bafcdebd348ee`); about 1.5 h once it has the seat.
-**Next:** log says `HOME: timing` → `/data/venvs/jack-std/bin/python -m experiments.forge.plate_job may sign`. MAY FLY → make the STATUS line begin `**STATUS: FROZEN` (ruling 318), write the price on the page, commit, push, then `GO_PAGE=sign GO_UNITS=12 GO_CUT=6 scripts/again_go.sh PIN` (with `AGAIN_DRY=1` first). `too dear` → the 10-seed branch.
+state: 01-02 08:50 (JACK) **FROZEN (`sign_shown.md`), timing kernel out since 08:34Z** (`/data/jack-logs/j71/sign/wait_timing.log`, `/data/wt/jack-sign`), home ≈ 10Z.
+**The page then flies by itself:** `/data/jack-logs/j71/sign/go.log` (`pid=2920916`, `scripts/go_when_timed.sh`, pin `46070ea914df1273ffac2ba5b26c7f37f3cf853d`) waits for the timing, asks the price gate (≤ 9 h, ≤ 90 kernel-h) and launches two lines of six, ahead of `again`'s next units.
+**Next:** `go.log` ends `FLYING: page sign` → write the price (`plate_timing.json`, `plate_job may sign`) on the page, tend. `STOP` with `too dear` → the 10-seed branch (the page needs a new stamp); any other `STOP` → read why, then `again_go.sh` by hand as its header says.
 
 ### J71 — His own mark, asked again on the new learner (rulings 303, 317, 318)
 part: Learning to eat + Memory · stage: 2 · step: 4 · prior: PUBLISHED_PRIORS §40, §42; `prereg/own_mark_again.md`
@@ -129,7 +130,7 @@ branches: as the page writes them, blind. Whatever it says, the race for a LEARN
 **Beside: the fair look at the seat's brain (J64's last piece).** **The fair look is flying (06:19Z, box, `experiments/turned_fair.py`, rule first at `4ba88368`):** 20 turned against 20 plain B saved at the same point of the wipe cycle, same dressing, 24 fresh hungry births each, and each net against its own kernel's record. `pid=2801681`, `pid=2801945`, logs in `/data/jack-logs/turned_fair/`. **Next:** `read.txt` there (≈ 07:15Z) → file it as printed on `r5_turned.md` and INBOX. `STOP` in `reader.log` → run `play` again, it skips the brains that stand, then `read`. `read.txt` (≈ 07:20Z) → file it as printed on `r5_turned.md`, one INBOX line. `STOP` in `reader.log` → run `play` again, then `read`.
 serves: M3 · philosophy 1, 3, 4.
 **done when:** both are read once and filed.
-state: 01-02 07:40 (JACK) **`again` is LAUNCHED 07:31Z**, two lines: units 1–9 `pid=2867197`, 10–17 `pid=2867970`, logs `/data/jack-logs/j71/again/wait_{1,2}.log`, worktree `/data/wt/jack-again`. Both first units wait for a seat behind J76's timing; no kernel is out yet.
+state: 01-02 08:50 (JACK) **`again` is FLYING**, two lines: units 1–9 `pid=2867197`, 10–17 `pid=2867970`, logs `/data/jack-logs/j71/again/wait_{1,2}.log`, worktree `/data/wt/jack-again`. Units 1 and 10 went out 08:44Z and 08:46Z, home ≈ 15Z.
 **The fair look is read and filed (`r5_turned.md`): NOT READ.** Turned brains were fed in 366 of 480 hungry births, plain B in 147, but plain B on borrowed scales ate .54 of its own record (.67 asked), so the look decides nothing. Closed, no second look.
 **Next:** the first unit home, rc 0; then it reads itself once (`again/read.txt`).
 
@@ -140,10 +141,9 @@ prior: published — a goal-reacher driving .2 of the time beside a paid learner
 branches: **O yes** → INBOX, and draft the same page on the seat's learner (17 seeds, ≤ 120 kernel-h, same rule); no flight before a sitting · **O not shown** → closed at this share; A (alone) is still read · **F above S** → no yes; file the three comparisons as printed (314) · **A over S on one number, the other not against it** → INBOX: A becomes a candidate brain and needs its own page on the new seat · **A under S** → a helper, not a brain.
 serves: M3, M7 · philosophy 1, 2, 3.
 **done when:** page and look are both filed.
-state: 01-02 05:55 (JACK) **FLYING, 19 of 20 units home** (not opened); unit 10 went out 03:02Z. Pin `63cfce8f25765f89f98dcfe59c3ce29742447c40` in `/data/wt/jack-ways`, logs `/data/jack-logs/j71/ways/wait_{1,2}.log`, pids 2990608 and 2990822.
-Home ≈ Sat 01-02 08Z (4.9 h a kernel). The last one home reads once (`ways/read.txt`) → its branch. A `STOP: … was pushed` → ask Kaggle for that kernel first.
-**The look after it is built, its rule committed blind (`4a4b3ada`, `experiments/ways_dry.py`, text on the page).** Unit 0 is done: the filed lives repeat 24 of 24, a newborn feeds 1 of 24.
-**Next, after the read:** `ways_dry fetch`, then from main, one `launch_detached.sh` on the box, one worker: `bash -c 'for u in $(seq 1 20); do nice -n 19 /data/venvs/jack-std/bin/python -m experiments.ways_dry play $u /data/jack-logs/j71/ways_dry/lives_$u.jsonl || exit 1; done'` (≈ 10 min a unit, 3.5 h and 12,500 CPU-s in all: check the day's ceiling), then `ways_dry read` once.
+state: 01-02 08:50 (JACK) **READ ONCE, filed on `two_ways.md`: THE CONTROL DID NOT FAIL, no yes.** O over S 1.44 × meals, .19 × starvations; over F 1.21 ×, .62 ×; F over S 1.19 ×, .31 ×, all shown. A alone over S 1.55 ×, .026 ×. Both branches are in INBOX for the sitting.
+**The dry-lives look runs by itself** (box, `pid=2921718`, `/data/jack-logs/j71/ways_dry/chain.log`: fetch, 20 units, read once), ≈ 3.5 h, home ≈ 12:30Z.
+**Next:** log says `READ ONCE` → file `ways_dry/read.json` as printed on `two_ways.md`, one INBOX line, J75 DONE. `STOP: unit U` → move `lives_U.jsonl` aside, play units U..20 again, then `ways_dry read`.
 
 ### J77 — Brain B that also predicts, on the new seat (J74 rebuilt; ruling 319)
 part: His brain · stage: 2 · step: 2 → 4 · prior: PUBLISHED_PRIORS §1; `prereg/r6_predicts.md`
@@ -153,8 +153,9 @@ Then build page `predicts2`: the same four arms P, E, B, C, **all on turned memo
 branches: **over 9 h a kernel or 140 kernel-h** → INBOX with 14 and 17 seeds priced · **the two-number odds at 1.25 × / .8 fall under .4** → INBOX: drop C or raise the length, priced.
 serves: M3 (is A's gain its prediction loss?) · philosophy 3, 4.
 **done when:** timed, tested, its odds printed, DRAFT in INBOX.
-state: 01-02 07:40 (JACK) page `predicts2` built on turned memories, DRAFT `r6_predicts2.md`; odds at 17 seeds: 1.25 ×/.8 seen .87 of the time (14 seeds .83), false yes .003. Four arms whole on an exactly full memory; look, push and next look turn together; P at weight 0 is E.
-**Next:** its timing (granted after J76's): `git worktree add --detach /data/wt/jack-predicts2 PIN`, then `seat_next.sh /data/wt/jack-predicts2 predicts2 PIN timing` by `launch_detached.sh`, as its header says, once J76's units are in line. It may come out dear (the old page 8.15 h a kernel; 17 seeds ≈ 139 of 140 kernel-h) → INBOX, 14 and 17 seeds priced.
+state: 01-02 08:50 (JACK) page `predicts2` built on turned memories, DRAFT `r6_predicts2.md`; odds at 17 seeds: 1.25 ×/.8 seen .87 of the time (14 seeds .83), false yes .003.
+**Its timing launches by itself once J76's lines are out** (`pid=2921228`, `/data/jack-logs/j71/predicts2/wait_timing.log`, `/data/wt/jack-predicts2`, pin `46070ea914df1273ffac2ba5b26c7f37f3cf853d`). `STOP: page sign did not launch` there → after J76 is mended, `seat_next.sh` by hand as its header says.
+**Next:** `HOME: timing` → `plate_job may predicts2`; it may come out dear (the old page 8.15 h a kernel; 17 seeds ≈ 139 of 140 kernel-h) → INBOX, 14 and 17 seeds priced.
 J74's unit 12: rc only, ≈ 12:45Z.
 
 ### J73 — Longer pushes (rulings 302, 306, 310)
@@ -164,7 +165,7 @@ prior: SAC with every push held 3: small tasks .64 → .84, walking bodies .89 �
 branches: **H yes** → INBOX with the odds of a learned act-or-repeat; a false yes comes up to .05 of the time · **not shown, the gap did not rise** → §19's reason is wrong, say so there · **not shown, the gap rose** → only "the gap rose, as a longer push makes it"; "sharper" needs the critics' agreement up too, p ≤ .05 (310) · **holding costs him** → closed for B · **X above B** → no yes; INBOX. A second loss of a cell → INBOX.
 serves: M3 · philosophy 3, 4.
 **done when:** read once, branch done.
-state: 01-02 05:55 (JACK) 6 of 20 units home, every cell rc 0 (1, 2, 8, 9, 15, 16; not opened). **J73's first flight was lost to our own code and is unread:** a side number refused plain B's memory (full, nothing forgotten) after 300,000 decisions, in all 20 B cells. Mended, tested; its 20 kernels fly once more, whole (197; reasons on `hold.md`).
+state: 01-02 08:50 (JACK) 7 of 20 units home, every cell rc 0 (1, 2, 3, 8, 9, 15, 16; not opened). **J73's first flight was lost to our own code and is unread:** a side number refused plain B's memory (full, nothing forgotten) after 300,000 decisions, in all 20 B cells. Mended, tested; its 20 kernels fly once more, whole (197; reasons on `hold.md`).
 Three waiters from `/data/wt/jack-hold2` at pin `b7c6f8c931a059cf7cf17cf23b1bd1d812917418`, logs `/data/jack-logs/j71/hold/wait_{1,2,3}.log`: units 1–7 `pid=2093548`, 8–14 `pid=2034107`, 15–20 `pid=2039860`. Each stops its J73 line at the first kernel not whole. A second loss of a cell → INBOX. Unit 1 is version 1 of `jack-cpu-1798835152`, unit 8 is version 2 (one name, pushed in one second); `scripts/version_rescue.py` brings unit 1 home by its version.
 Its three lines end by trying J74's far units: `STOP: not at the pin` there is right (319).
 
@@ -175,7 +176,7 @@ prior: published — DreamerV3 leads where memory is needed at ≤ 1M; a blind f
 branches: **A's eye pays** or **not shown** → A beside B flies either way; the eye's own row goes to INBOX with the odds row that fits · a kernel lost → one relaunch (197) inside the week's hours · **timing over 4 h a kernel or 26 T4-h** → INBOX · **J76 says yes before 01-16** → the sitting says in which room A beside B flies; A's lives are in today's.
 serves: M3 · philosophy 3, 4 · standing objective 3.
 **done when:** the timing kernel is home and W54's half is launched.
-state: 01-02 04:38 (JACK) **FROZEN and FLYING since 00:22Z** at pin `375d2825752d17b0167ba601be21d219ceddf33e` in `/data/wt/jack-a-eye` (keep it for W54), `pid=2488962`, log `/data/jack-logs/brain_a/a_eye_1.log`. First life (seeing, 4111) home whole 04:07Z, unopened; the second (its blind twin) is out. One life at a time, 8 × 3.5 h.
+state: 01-02 04:38 (JACK) **FROZEN and FLYING since 00:22Z** at pin `375d2825752d17b0167ba601be21d219ceddf33e` in `/data/wt/jack-a-eye` (keep it for W54), `pid=2488962`, log `/data/jack-logs/brain_a/a_eye_1.log`. First pair (seeing and blind, 4111) home 04:07Z and 08:25Z, unopened; the third life is out. One life at a time, 8 × 3.5 h.
 Before launch (box): the job runs to its end at this code; the world repeats the one A last flew in, bit for bit over 1,500 pushes; the blind twin's 256 eye inputs are all 0. These jobs keep no brain.
 **Next:** home ≈ Sun 01-03 05Z; nothing is opened. `STOP:` in the log → ask Kaggle for that kernel, then 197's one relaunch. `ALL HOME` → copy the worktree's receipts to main, mark this half done.
 
@@ -218,6 +219,7 @@ Standing: when ledger pruning takes `live_unauditable_pairs` below its floor of 
 - **OWNER 12-22, standing:** keep every free venue busy with frozen, useful work, never an invented job; this box runs only agents, git, the ledger, the dashboard and small checks. He wants to WATCH Jack learn live, no saved videos, no slowdown (`dashboard/watch/README.md`). When the laptop returns, tradelab has PRIORITY there, and server copies are deleted only after "STORED AND VERIFIED", a check that nothing reads the path, and his word. Non-commercial data may be used for research; record its licence beside it. Never touch ~/tradelab, /mnt/c, ssh or the tunnel.- **OPEN POINT FOR ANY PAGE THAT MIXES VENUES:** see J72's list on `l7_machine.md`; none is re-read, none corrected (322).
 - FINDING (JACK, J73, 01-02 07:30), before its read: page `hold`'s control X also lives in a room with the FALSE sign (a letter shared with another page, in the code at the flying pin). H against B is clean. X below B no longer shows that a long hold costs; a yes still needs H over X. Written on `hold.md`, later pages mended; what X is worth there is the sitting's.
 - READ (JACK, J71, 01-02 07:30): the fair look at the seat's brain is NOT READ (plain B's borrowed scales failed its own gate); `r5_turned.md`. It moves nothing.
+- **READ (JACK, J75, 01-02 08:45), for the sitting, two rulings:** (1) THE CONTROL DID NOT FAIL, no yes; by 314: a second way of walking helps, the choice may add to it (O over S, O over F and F over S all shown, on meals and on starvations). (2) **His mover ALONE beat the old seat: 1.55 × meals, .026 × starvations**, so it is a candidate brain and is owed its page on the new seat. Against the new seat's filed runs (other seeds and births, a hint): it eats less, 2.94 against 3.68, and starves far less, .37 against 2.93. It is flat from its first 50,000 decisions on, where B climbs. It flew without a false twin driving alone: that page needs one. My proposal: one page on the seat's learner, 17 seeds, five arms: seat, seat + mover, seat + wrong mover, mover alone, wrong mover alone; it also asks whether mover and turned memories add up. Price unknown.
 - DRAFT (JACK, J77): `r6_predicts2.md`, for the stamp after its timing and J76.
 (emptied 2027-01-02 06:42 — answers 314–317 checked and kept; the four reads → J71, J76, CHAMPIONS; the room → 318; J74 → 319; LAB's memory and §42 → 320; A beside B → 321; J72 → 322; disk → 323, S54; scales → S53; `few_senses` → Next up; seats → Venues.)
 

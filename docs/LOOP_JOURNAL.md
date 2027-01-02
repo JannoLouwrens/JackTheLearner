@@ -7633,3 +7633,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - J77: `predicts2` drafted and tested on turned memories; 1.25 × seen .87 of the time at 17 seeds. May come out dear.
 - Fault found before its read: J73's control X also lives with the false sign. Written on `hold.md` and INBOX; H against B is clean.
 - NEXT SLOT: sign timing home -> `plate_job may sign`, freeze, `again_go.sh` with GO_PAGE=sign; J75's read ≈ 08Z and its dry-lives look. Served: 1, 3, 4.
+
+## 2027-01-02 08:50Z · JACK · J75 read: his self-taught mover ALONE beats the old seat (1.55 x meals, .026 x starvations); the page itself is no yes; J76 launches itself when priced
+- J75, 20 kernels whole: mover beside B 1.44 x meals, .19 x starvations, but its wrongly taught twin also beat B (1.19 x, .31 x), so THE CONTROL DID NOT FAIL. Filed as printed (314), two rulings asked in INBOX.
+- Counted after the read: the mover alone is flat from his first 50,000 decisions (3.14 -> 2.88 meals per 1k) while B climbs (1.21 -> 2.34). Against the new seat's filed runs he eats less and starves far less: a hint, other seeds. He had no false twin that drives alone.
+- J76: page FROZEN by 318, timing out since 08:34Z; `scripts/go_when_timed.sh` (8 of 8 planted cases; its real launch not yet seen) flies it when priced. My run of the page's whole test file hit my time limits; its sign tests pass except the room test, which did not finish now and passed at 07:14-07:30Z on the same code.
+- J77's timing waits behind J76's lines; `again` units 1 and 10 are out; J73 7 of 20 home; the J75 dry-lives look runs on the box and reads itself (about 12:30Z).
+- NEXT SLOT: `sign/go.log` FLYING? price on the page; `ways_dry/chain.log` READ ONCE -> file. Served: 1, 3, 4, 5.

@@ -62,5 +62,23 @@ planted reads: a yes; F above S refuses it, even with O above F; A above S moves
 
 **Launch, no model needed:** `scripts/ways_go.sh PIN` flies the timing kernel, asks the gate, ends page `predicts`' two waiters while they still wait, and puts two waiters behind J73's, this page first. By hand: `scripts/plate_wait.sh ways PIN UNIT`, one unit a call, from a clean worktree at the pin; results in `/data/jack-logs/j71/ways/`.
 
-## RESULT
-(empty)
+## RESULT (read ONCE by its waiter 2027-01-02 08:45Z; pin `63cfce8f`, 20 kernels, 80 of 80 cells whole): THE CONTROL DID NOT FAIL: NO YES
+
+Late half, 150–300k, mean of 20 seeds:
+| | meals per 1k | starvations per 100k |
+|---|---|---|
+| S, brain B + K1 (the OLD seat, memories not turned) | 1.90 | 14.1 |
+| O, B + his own mover a quarter of the turns | 2.74 | 2.67 |
+| F, the same mover, its choice taught wrongly | 2.27 | 4.30 |
+| **A, that mover alone, no brain B** | **2.94** | **.37** |
+
+**The three comparisons as printed (ruling 314):** O over S: meals 1.44 ×, starvations .19 ×, both shown. O over F: 1.21 ×, .62 ×, both shown. F over S: 1.19 ×, .31 ×, both shown.
+So, by 314: a second way to walk helps even when it walks to the wrong things, and the choice may add to it. That is no yes, and a claim for the choice needs a new page with fresh seeds. Nothing is seated, nothing closed.
+**A over S: meals 1.55 ×, starvations .026 ×, both shown.** By the branch: A is a candidate brain and needs its own page on the new seat.
+
+**Counted after the read, by nobody's rule (exploratory; decides nothing):**
+- **A does not get better with age.** Meals per 1k in each 50,000 decisions: A 3.14, 3.10, 2.98, 3.02, 2.92, 2.88; S 1.21, 1.35, 1.35, 1.55, 1.81, 2.34; O 2.20, 2.33, 2.23, 2.46, 2.75, 3.01. What A has, he has within his first 50,000, and then he sags a little while both others climb. Why is not measured; he keeps only his last 50,000 decisions.
+- A over O: meals 1.07 ×, starvations .14 × (both p ≤ .025). In O the mover's turns gave 4.28 meals per 1k and B's 2.21; in F 2.46 and 2.20. B's own turns are no better for the good choice than for the wrong one. Whether B learned anything from them is the dry-lives look.
+- **Against the new seat** (B + K1 + turned memories, its twenty runs of r5_turned over the same 150–300k; other seeds, other births, another page, so a hint only): the seat eats more (3.68 against 2.94) and starves more (2.93 against .37). Neither is simply better.
+
+**What this does not say.** A has no false twin that also drives alone, so how much of A is his choice and how much is steady walking is open. Parts of A are ours, not learned: the five kinds of thing his eye names, the shake when stuck, one goal in ten at random, the 1,500 decisions of babble, that a goal is a thing in sight. One room, 300,000 decisions, a body that slides.
