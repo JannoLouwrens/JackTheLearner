@@ -327,17 +327,264 @@ Baseline `B+K1` · outcome `sustained_rate` (requires eating) · rung S 500,000 
 
 Note: THE read of record for rung S: r4_wait.sh ran the frozen r4_read once when all 17 units were home (50 cells x 500,000). It names nothing: P6 leads the seat by 0.025, paired gap -0.14 to +0.19, and only buys its rerun on seeds 1481-1500 (ruling 264; queued, J64). K1-R is clearly below the seat.
 
+**Look 2, attempt 1** (2026-12-30 00:18 UTC, reader output sha256 `eff3c02abf9f`): Rerun on 20 fresh seeds, judged on those alone: **nothing named**; `B+K1` keeps the seat. Cost of the whole round 212.3 of 300 kernel-h.
+
+| arm | source | mean | p (named at ≤ 0.05) | same-seed gap to base, 95 % (decides nothing) | result |
+|---|---|---|---|---|---|
+| `B+K1` | baseline | 0.5385 | — | — | the thing to beat |
+| `P6` | published | 0.5946 | 0.1526 | +0.0561 (-0.0296 to +0.1418) | not named |
+
+```
+{
+ "read": "rerun",
+ "means": {
+  "B+K1": 0.5384563112407349,
+  "P6": 0.5945747745052193
+ },
+ "zero_scored": [],
+ "kernel_hours_round": 212.3,
+ "over_budget": false,
+ "beside_paired_gap": {
+  "P6": {
+   "mean": 0.0561,
+   "ci95": [
+    -0.0296,
+    0.1418
+   ]
+  }
+ },
+ "status": "OK",
+ "p": {
+  "P6": 0.15264236788160593
+ },
+ "line": 0.05,
+ "better_than_the_seat": [],
+ "read_at": "2026-12-30T00:18:00Z"
+}
+```
+
+Note: THE read of record for the rerun: its waiter ran the frozen r4_read once, 12-30 00:18Z, 40 cells x 500,000 on seeds 1481-1500. P6 is not named and B+K1 keeps its place against it; a gain this small is missed more often than found. By lives (stay_alive read r4r): P6 starves .85 x, p .12: not shown.
+
 | source | in | climbed S (buys a rerun) | named by the rerun | paying? |
 |---|---|---|---|---|
-| published | 2 | 1 | — | waits for the rerun |
-| control | 1 | 0 | — | the yardstick |
+| published | 2 | 1 | 0 | **NO** |
+| control | 1 | 0 | 0 | the yardstick |
 
 ### r5 — At 500,000 decisions, does the seat (B+K1) eat more or starve less when every memory it studies is turned by a random number of eye bins?
 
 Baseline `B+K1` · 500,000 decisions, the late half judged · 20 fresh seeds paired, the twin on 4 · priced 40 kernel-h · rule: `docs/research/prereg/r5_turned.md`. "Eats more": meals p ≤ 0.025 and no more starvations. "Lives longer": starvations p ≤ 0.025, at most 0.67 × the seat's, and no fewer meals. No plain-variation arm flew here, so this round cannot say whether its source beats plain variation.
 
-Rule frozen; no run read yet.
+**Look 1, attempt 1** (2026-12-29 21:25 UTC, reader output sha256 `d0e2c7cac745`): `T` **EATS MORE AND LIVES LONGER**.
+
+| arm | seeds | late meals per 1k | late starvations per 100k | p, meals | p, starvations |
+|---|---|---|---|---|---|
+| `B+K1` | 20 | 2.832 | 7 | — | — |
+| `T` (inventor) | 20 | 3.862 | 2.56 | 0 | 0 |
+| `X` (twin, must fail: it did) | 4 | 0.5839 | 23.9 | — | — |
+
+```
+{
+ "says": "EATS MORE AND LIVES LONGER",
+ "meals": [
+  3.8623,
+  2.8324
+ ],
+ "meals_ratio": 1.3636,
+ "p_meals": 0.0,
+ "starvations": [
+  2.56,
+  7.0
+ ],
+ "p_starvations": 0.0,
+ "twin_fails": true,
+ "twin_meals": 0.5839,
+ "T": {
+  "1481": [
+   3.654792888888889,
+   2.4
+  ],
+  "1484": [
+   3.5405795555555555,
+   4.4
+  ],
+  "1489": [
+   3.6682386666666664,
+   1.6
+  ],
+  "1495": [
+   3.8236497777777774,
+   4.4
+  ],
+  "1490": [
+   3.9663755555555555,
+   2.8
+  ],
+  "1496": [
+   3.813836444444444,
+   3.2
+  ],
+  "1482": [
+   4.133344,
+   1.2
+  ],
+  "1485": [
+   4.129253333333333,
+   2.4
+  ],
+  "1491": [
+   3.7318066666666665,
+   4.0
+  ],
+  "1497": [
+   3.683324,
+   3.6
+  ],
+  "1486": [
+   3.4707134394238586,
+   3.2
+  ],
+  "1492": [
+   4.1095093333333335,
+   1.2
+  ],
+  "1498": [
+   3.405699111111111,
+   4.0
+  ],
+  "1483": [
+   3.627096,
+   2.0
+  ],
+  "1487": [
+   4.221109812108559,
+   2.8
+  ],
+  "1493": [
+   4.234346666666666,
+   1.2
+  ],
+  "1499": [
+   4.172048,
+   1.2
+  ],
+  "1488": [
+   3.9817005806614487,
+   2.0
+  ],
+  "1494": [
+   3.933182888657028,
+   2.8
+  ],
+  "1500": [
+   3.9458384201077195,
+   0.8
+  ]
+ },
+ "S": {
+  "1481": [
+   2.6248848710449346,
+   8.0
+  ],
+  "1482": [
+   2.248,
+   10.8
+  ],
+  "1495": [
+   3.293516,
+   4.8
+  ],
+  "1496": [
+   3.1581941264310607,
+   6.0
+  ],
+  "1497": [
+   3.044777777777778,
+   4.8
+  ],
+  "1498": [
+   2.4673237661883096,
+   8.8
+  ],
+  "1499": [
+   2.713808,
+   4.0
+  ],
+  "1500": [
+   2.2614555555555556,
+   10.0
+  ],
+  "1483": [
+   2.8702357435197823,
+   3.2
+  ],
+  "1484": [
+   2.974005317577548,
+   5.6
+  ],
+  "1485": [
+   2.268083832335329,
+   10.8
+  ],
+  "1486": [
+   1.7309237555135477,
+   15.6
+  ],
+  "1487": [
+   3.7593613950691527,
+   3.6
+  ],
+  "1488": [
+   2.748,
+   6.8
+  ],
+  "1489": [
+   2.398448888888889,
+   9.2
+  ],
+  "1490": [
+   3.214847111111111,
+   3.6
+  ],
+  "1491": [
+   2.848,
+   7.6
+  ],
+  "1492": [
+   2.0899395555555556,
+   11.6
+  ],
+  "1493": [
+   4.192775013234515,
+   2.4
+  ],
+  "1494": [
+   3.7413308857273977,
+   2.8
+  ]
+ },
+ "X": {
+  "1481": [
+   0.5550384976525822,
+   24.0
+  ],
+  "1484": [
+   0.5,
+   26.4
+  ],
+  "1482": [
+   0.6179434797412324,
+   22.8
+  ],
+  "1483": [
+   0.6627201625190452,
+   22.4
+  ]
+ }
+}
+```
+
+Note: THE read of record: its waiter ran the frozen reader once, 12-29 21:25Z; the seat is the rerun's own B+K1 on the same seeds. By ruling 303 (a), written before the read, B + K1 + turned memories takes the learning-rule seat. p prints as 0.0 because it is rounded to four places.
 
 | source | in | shown better than the seat? |
 |---|---|---|
-| inventor | 1 | not read yet |
+| inventor | 1 | yes; the sitting rules the seat |
