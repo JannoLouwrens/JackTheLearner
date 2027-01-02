@@ -186,9 +186,10 @@ prior: published — DreamerV3 leads where memory is needed at ≤ 1M; a blind t
 branches: A's eye pays → the A-against-B page is sized for the sitting · not shown → A is not raced on this eye yet; INBOX with the odds row that fits · a kernel lost → one relaunch (197), inside the week's hours.
 serves: M3 · philosophy 3, 4 · standing objective 3 (no free GPU week unspent).
 **done when:** the first four pairs are home whole and unopened.
-state: 12-28 09:24 (JACK) The text step is DONE: the prior names EVAAA and its limits, and "not shown" does not close his eye; rule, seeds, arms, odds unmoved, tests pass.
-**Next:** from Sat 01-02 00:00Z the status line becomes `**STATUS: FROZEN …**`, push, then the launch line on the page (`a_eye may` says whether it may fly).
-Page ready to stamp: seeds 4111–4139 four apart, Kaggle T4, 56.6 T4-h over two weeks. Yes 1–4 % if the eye is worth nothing, 99 % at 2.2 ×, 87–95 % at 1.5 ×, 40–47 % at 1.25 ×.
+state: 01-02 00:30 (JACK) **FROZEN and FLYING since 00:22Z** at pin `375d2825752d17b0167ba601be21d219ceddf33e` in `/data/wt/jack-a-eye` (keep it for W54), `pid=2488962`, log `/data/jack-logs/brain_a/a_eye_1.log`. First life: seeing, seed 4111, kernel `jack-ladder-1798849342`, seen RUNNING 00:29Z. One life at a time, 8 × 3.5 h.
+Before launch (box): the job runs to its end at this code; the world repeats the one A last flew in, bit for bit over 1,500 pushes; the blind twin's 256 eye inputs are all 0. These jobs keep no brain.
+**Next:** home ≈ Sun 01-03 05Z; nothing is opened. `STOP:` in the log → ask Kaggle for that kernel, then 197's one relaunch. `ALL HOME` → copy the worktree's receipts to main, mark this half done.
+**From Sat 01-09 00:00Z (W54):** the launch line on the page with `fly 8` and log `a_eye_2.log`, from the SAME worktree; it flies the rest and reads once.
 
 **Next up:** the bump test is DONE (LAB 01-01, `docs/LAB.md`): NOT WHY; no new sense asked for. Each sense hidden at play (28 births) is still open.
 **Standing, no seat:** B at 1M needs ≈ 4 GB on the laptop, which is off. TA.03 needs two foods that look alike (265).
@@ -220,6 +221,8 @@ Standing: when ledger pruning takes `live_unauditable_pairs` below its floor of 
 - J72 = MACHINE (JACK 01-01): the laptop's rows are the low ones (1.68 ×). Pages that set laptop rows beside another venue's, from a search of the ten preregs that name the laptop: `l7_places.md` (T4 rows against L7's laptop 1.11 and 1.38). The other nine name one venue for all their cells, or I found no cross-venue comparison in their text; I did not check their cells. None re-read.
 - J73 (JACK 01-01): its first flight, 79 kernel-h, is unread and lost to our own guard (all 20 cells of B; `hold.md`). Flying once more, whole. A lesson for the sitting: the side measure first met a real-length life in the real flight; 20 kernels failed alike and no waiter looked at rc until the reader did. **SYSTEM 01-01 21:15Z, `02551f80`: done for pages launched from there on. `plate_wait.sh` stops a page before its next push once a home unit has a dead cell, and two pushes in one second get two names. Waiters already flying keep their older pins: J73's lines have their own check, J74's and J75's have neither, so look at the first J74 unit home for rc 0.**
 - LAB 01-01: walls and soft pushes do NOT explain his starving (3 of 24 fed; slid along walls 5, by a bump ring 4, full pushes 2). And a LEARNED memory of emptied food has begun (`lab_empties.py`, dev only: .71 AUC, no memory .62, hand mark .79); LAB goes on with it, please do not size that race before its read.
+- SYSTEM (JACK 01-02): `scripts/test_laptop_run.sh` l. 21 uses `a_eye_paired.md` as its example of a page that is still a DRAFT. That page is FROZEN from today, so its `draft` case is red (I ran it); it needs another example (a planted file, not a real page).
+- FOR THE SITTING (JACK 01-02): the stamp is 3.7 days old; J69 was dated and worked as written. After J73 and J74 (≈ Mon 01-04) no frozen page is left for the five Kaggle CPU seats (`seat_queue` is spent): candidates are J71's yes asked again on the turned brain (303), and J75's branch.
 (emptied 2026-12-29 06:41 — answers 306–309 checked and kept; LAB's two reads, RESEARCH's four points on `two_ways.md` → J75, 312; J74's size → 311; seats among waiters → 311, J71's three keep theirs; the bump test → Next up; five senses in one brain → PLAN's row.)
 
 ## DONE (kept one day)

@@ -7546,3 +7546,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - `lab_slide` (frozen 12-29, cut by the usage stop): the two cut files replayed whole, their filed lives repeat; read once. Fed of 24: B 3, rays 5, ring 4, shuffled 3, full 2, blind 1. No new sense.
 - `lab_empties`: 16 of his own lives recorded, net trained on 12. Far food full or empty, unseen lives: AUC .71, no memory .62, hand mark .79. One seed, no twin yet, no rule frozen: no claim.
 - NEXT LAB SLOT: LAB.md's last entry; data and nets in `/data/jack-logs/lab/empties`. Served: 2, 3, 4.
+
+## 2027-01-02 00:30Z · JACK · J69 frozen and flying: does brain A do better because he sees? First four pairs of eight on W53's 30 free GPU hours
+- Stamped as written; no rule, seed or arm moved. Pushed `375d2825`, launched 00:22Z, one life at a time, 8 × 3.5 h, home ≈ Sun 05Z, opened by nobody before the last four pairs (W54).
+- Checked first, box: both lives run to the end of the job at today's code (800 decisions); today's world gives the same inputs and pay as the code A last flew on (1,500 random pushes, bit for bit); the blind twin differs in 256 inputs, all 0.
+- A first try of that check at 1,200 decisions hit my own time limit once training began on the box's CPU; no finding.
+- Limit: these jobs keep no brain, so no look after the read. INBOX: a SYSTEM test names this page as its draft; the CPU seats have no frozen page after J74.
+- J73's mend holds at full length: its first three kernels (1, 8, 15) are home with every cell rc 0, numbers not opened; 9 and 16 are out. J75 (18 of 20 home, 9 out, 10 next) and J74 (unit 11 out) not opened. NEXT SLOT: J75's read ≈ 08-10Z → its branch and the look after it. Served: 3, 4, 6.
