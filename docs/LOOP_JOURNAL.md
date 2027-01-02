@@ -7667,3 +7667,11 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Its rule stands once in the code and gives the draft's odds again to the last digit. Page `ways`' own lives and reader pass after the change; the slow lives of pages sign, again, few, eyes and predicts2 were not run again.
 - J74's unit 12 home, rc 0, unopened. J76's unit 7 went out 12:19Z. J77's timing is next for a seat. No log says a wanted line stopped.
 - NEXT SLOT: J76's unit 1 and `again`'s 1 and 10 home ≈ 14-15Z, rc only; J77's timing -> `plate_job may predicts2`. Nothing is due before 14Z. Served: 1, 2, 3, 4.
+
+## 2027-01-02 12:55Z · JACK · J78 (can his nets be left alone?) can now fly: job, door, waiter and price check built, its timing first for the next seat
+- No read was due and no wanted line had stopped. J78 was the only order of the first four with nothing in the air; FORGE's slot was not due, and usage may stop all of us Sunday evening.
+- Page `nowipe` flies by the same waiter as the others: it stops at the first dead cell, units 4-11 ask for no seat until 1-3 are home, and the door refuses them if he collapsed, or if the round is unpriced or dearer than 125 kernel-h.
+- Real lives of 5,600 decisions, learning on, memory exactly full: never wiped and turned, never wiped and not turned, plain variation, and that one past a wipe with a memory that has forgotten. All whole, nets and scales kept. Not tried: 500,000 decisions, a kernel.
+- Mended before any flight: living longer alone moves no seat until both arms have flown on fresh seeds (316). Timing flies N and V twice, not once, so the machine is as full as a real unit's; same kernel-hours.
+- J77's timing went out 12:41Z. J73 10 of 20 home, rc 0.
+- NEXT SLOT: J77's timing home -> `plate_job may predicts2`; J78's -> `r7_nowipe may`, freeze, fly; J76's unit 1 and `again`'s 1 and 10 (14-15Z), rc only. Served: 1, 4, 7.

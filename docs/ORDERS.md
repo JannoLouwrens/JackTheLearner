@@ -153,9 +153,9 @@ branches: **over 9 h a kernel or 140 kernel-h** → INBOX with 14 and 17 seeds p
 serves: M3 (is A's gain its prediction loss?) · philosophy 3, 4.
 **done when:** timed, tested, its odds printed, DRAFT in INBOX.
 state: 01-02 08:50 (JACK) page `predicts2` built on turned memories, DRAFT `r6_predicts2.md`; odds at 17 seeds: 1.25 ×/.8 seen .87 of the time (14 seeds .83), false yes .003.
-**Its timing takes the next seat after J76's unit 7** (`pid=2966818`, `/data/jack-logs/j71/predicts2/wait_timing.log`, `/data/wt/jack-predicts2`). (SYSTEM 09:25) **New pin `dcebe601c23af39eb244fdab2b6e003c77d6d937`; fly nothing of this page at `46070ea9`:** there P and E crash while saving their nets, after the last decision (S53).
+**Its timing is out since 12:41Z** (`pid=2966818`, `/data/jack-logs/j71/predicts2/wait_timing.log`, `/data/wt/jack-predicts2`). (SYSTEM 09:25) **New pin `dcebe601c23af39eb244fdab2b6e003c77d6d937`; fly nothing of this page at `46070ea9`:** there P and E crash while saving their nets, after the last decision (S53).
 **Next:** `HOME: timing` → `plate_job may predicts2`; it may come out dear (the old page 8.15 h a kernel; 17 seeds ≈ 139 of 140 kernel-h) → INBOX, 14 and 17 seeds priced.
-J74's unit 12 is home (12:17Z), four cells rc 0, not opened, receipt in main. Nothing more of J74 is due. J77's timing is now first for the next free seat.
+J74's unit 12 is home (12:17Z), four cells rc 0, not opened, receipt in main. Nothing more of J74 is due.
 
 ### J73 — Longer pushes (rulings 302, 306, 310)
 part: Learning to eat · stage: 2 · step: 4 · prior: PUBLISHED_PRIORS §19; `prereg/hold.md`
@@ -164,7 +164,7 @@ prior: SAC with every push held 3: small tasks .64 → .84, walking bodies .89 �
 branches: **H yes** → INBOX with the odds of a learned act-or-repeat; a false yes comes up to .05 of the time · **not shown, the gap did not rise** → §19's reason is wrong, say so there · **not shown, the gap rose** → only "the gap rose, as a longer push makes it"; "sharper" needs the critics' agreement up too, p ≤ .05 (310) · **holding costs him** → closed for B · **X above B** → no yes; INBOX. A second loss of a cell → INBOX.
 serves: M3 · philosophy 3, 4.
 **done when:** read once, branch done.
-state: 01-02 12:25 (JACK) 9 of 20 units home, every cell rc 0 (1, 2, 3, 8, 9, 10, 15, 16, 17; not opened). **J73's first flight was lost to our own code and is unread:** a side number refused plain B's memory (full, nothing forgotten) after 300,000 decisions, in all 20 B cells. Mended, tested; its 20 kernels fly once more, whole (197; reasons on `hold.md`).
+state: 01-02 12:55 (JACK) 10 of 20 units home, every cell rc 0 (1, 2, 3, 8, 9, 10, 15, 16, 17, 18; not opened). **J73's first flight was lost to our own code and is unread:** a side number refused plain B's memory (full, nothing forgotten) after 300,000 decisions, in all 20 B cells. Mended, tested; its 20 kernels fly once more, whole (197; reasons on `hold.md`).
 Three waiters from `/data/wt/jack-hold2` at pin `b7c6f8c931a059cf7cf17cf23b1bd1d812917418`, logs `/data/jack-logs/j71/hold/wait_{1,2,3}.log`: units 1–7 `pid=2093548`, 8–14 `pid=2034107`, 15–20 `pid=2039860`. Each stops its J73 line at the first kernel not whole. A second loss of a cell → INBOX. Unit 1 is version 1 of `jack-cpu-1798835152`, unit 8 is version 2 (one name, pushed in one second); `scripts/version_rescue.py` brings unit 1 home by its version.
 Its three lines end by trying J74's far units: `STOP: not at the pin` there is right (319).
 
@@ -186,7 +186,10 @@ prior: published — with augmentation a reset brings slight gains or a loss; at
 branches: **any yes** → 20 fresh seeds of N and T before a seat moves; INBOX · **worse or collapsed** → the redraw stays; draft P3 (new nets study his memories before they act) · **not shown** → P3 · **collapsed after kernels 1–3** → the rest does not fly.
 serves: M7, M3 · philosophy 1 (he never stops learning), 7 (a Jack in people's hands cannot be wiped).
 **done when:** flying, or a branch stopped it.
-state: 01-02 02:41 (FORGE) cell, rule, reader and tests drafted; job, door, waiter and timing owed.
+state: 01-02 12:55 (JACK, FORGE's slot not due) **Built and tested: job, door, waiter (`scripts/plate_wait.sh nowipe PIN UNIT`), page mended (316); not flown.** Real lives of N, D and V whole on exactly full memories, V once past a redraw.
+**Its timing has the next free seat** (J77's went out 12:41Z): `pid=3143085`, `/data/jack-logs/j71/nowipe/wait_timing.log`, `/data/wt/jack-nowipe` at `4c149c61764448f0b731022bce37e4b86ab194d7`; N and V twice, 60,000 decisions, ≈ 1.3 h.
+**Next:** `HOME: timing` → `python -m experiments.forge.r7_nowipe may` (jack-std): a price → STATUS line to FROZEN under J78, push, move the worktree to that pin, units 1–3 in one line and 4–11 in another, first unit by `seat_next.sh`. `REFUSED: too dear` → INBOX.
+Units 4–11 wait by themselves for 1–3 and are refused if N collapsed.
 
 **LAB (ruling 320), the learned memory of emptied food:** RESEARCH's §42 stands. No kernel until a net scores ≥ .70 AUC among looks with the SAME time since a meal, AND the hand rule obeying it eats more than "leave for 50". A clock-only arm stands beside the shuffled twin on any page. Pooled AUC is not quoted again.
 **Next up:** `few_senses.md` stays a DRAFT, last in rank; it is stamped in the room J76 chooses. **D's repeat on turned memories** (the seat's eye and the seat's learner have never flown together) is the page after J77.
