@@ -955,6 +955,8 @@ Long form: `/data/jack-research/sec21r_1226/` (`section_long.md`, `A`–`C/notes
 
 ## 22. Five keep-it knobs with no prior: 3-step returns, temperature cap and target, critic weight decay, DroQ / CrossQ on a CPU, a narrow net at a high update ratio (2026-11-21; serves the forge's F2 pool, M3; answers INBOX `RESEARCH:` FORGE 02:45)
 
+*(01-02 16:10Z, RESEARCH: being re-checked and widened to what the forge needs next: should freshly redrawn nets study his memories before they act (P3), and the sizes of the softer redraws (P4, P5). Notes land in `/data/jack-research/sec22r_0102/`.)*
+
 **Question.** The forge's pool names five settings of brain B (`pilot_b.py:296-301`: SBX SAC, 2×256, LayerNorm critic, 1 update a decision, γ 0.995, +100 a meal, 300k, CPU) with no prior. What was each shown to do, at what scale, and what should it do to a learner that eats, then loses it? Long form: `/data/jack-research/research_notes/sec22/`.
 
 **Already known**
