@@ -35,6 +35,22 @@ So SEEDS can be believed. A real machine effect is missed half the time or more,
 | Kaggle CPU over T4, 5221-5225 | .85 × (.52-1.05) | 2 of 5 | no |
 
 - New seeds over old, both on the CPU: .85 ×. So the new seeds are not the easier ones; the old gap is not the seeds'.
-- **What it says: the laptop rows are the low ones.** Kaggle's CPU and T4 are not told apart, which does not clear them.
+- **What it says: the laptop rows are the low ones** (too strong; see the look below). Kaggle's CPU and T4 are not told apart, which does not clear them.
 - Limits, from this page's own table: pure luck says MACHINE in 12 %; the code pins also differ (the world, body, needs and learner files are the same byte for byte), so "machine" means the machine and its libraries. Why the laptop feeds him less is not known.
 - **Branch:** the pages that mix venues are named in INBOX; none is re-read by a worker.
+
+## The branch finished, and how strong "MACHINE" is (JACK 2027-01-02; after the read, decides nothing, no cell flown; `l7_machine pairs`)
+OVERSIGHT 01-02 found two things: the headline was quoted harder than it was shown, and the pages had been searched by their text, not their cells. Both are right.
+- **Right wording: the rule said MACHINE; a poor laptop is about twice as likely as luck (27 % against 12 %), not shown.** Never correct a number by 1.68.
+- Five pairs cannot do better: all five one way is p .06 at best, and that is what they gave (.062). One seed is equal (1.01 ×), the others 1.3–3.7 ×.
+- **One seed is not one life on two machines.** All 13 pairs on file live the same first 1–5 lives (2,600–14,800 decisions), then part. After that a pair shares its room and little else.
+- Against a laptop that spoils learning: brain A and brain B both repeated their published or library scores there (12-23), B's library cells to the decimal. That is a small task, not his world.
+- **A second pair was on file:** his blind arm, same world, settings and seeds 3101–3103, on T4 (`e2b`) and CPU (`e2c`). T4 over CPU 1.11, 1.35, 1.40 ×. With L7-B's five: higher on 6 of 8, middle 1.26 ×, p .03 on ratios, .09 on meals; I chose
+  the tests after seeing the rows. A hint, not a finding. It points at brain A's comparisons: A flies on the T4, B has mostly flown on CPU.
+
+**Pages by their cells** (each filed kernel's receipt or its own record). One venue inside every judged page but one. Rows from two venues stand side by side in:
+- `l7_places.md`: T4 rows beside L7's laptop rows, in a look and in its odds; its verdict is T4 only.
+- `a_pilot_h.md`, `a_pilot_h2.md`, `a_pilot_e2.md`, `a_pilot_s2.md`: brain A on T4 beside brain B on CPU. Each page says it decides nothing.
+- `e4_learned_eye.md` part (a), the one page with two venues inside: three seeds T4, two CPU, but both arms of a seed on the same one.
+- `e4_d_repeat.md`: its "7 of 8 seeds" adds T4 seeds to CPU seeds; each is held against its own kernel's blind twin.
+Not covered: brain A's, hand-forager, LAB and learner-test files carry no venue my scan could read; for them only the pages' words were read. J73–J75 and J69 were not opened.

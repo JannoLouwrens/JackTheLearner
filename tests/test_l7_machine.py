@@ -84,8 +84,17 @@ def test_reader():
         refused("already read once")
 
 
+def test_pairs():
+    """Where two lives part is found, and five pairs all one way can never say more than 2 in 32."""
+    a = [{"decisions": n, "reward": -float(n)} for n in (3000, 2000, 4000)]
+    b = a[:2] + [dict(a[2], reward=-1.0)]
+    assert M.shared(a, b) == (2, 5000) and M.shared(a, a) == (3, 9000) and M.shared(a, [dict(a[0], decisions=1)]) == (0, 0)
+    assert M.flip([1, 2, 3, 4, 5]) == 2 / 32 and M.flip([1, -1]) == 1.0
+
+
 if __name__ == "__main__":
     test_door()
     test_judge()
     test_reader()
+    test_pairs()
     print("test_l7_machine: ALL PASS")

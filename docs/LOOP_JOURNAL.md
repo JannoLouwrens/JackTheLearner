@@ -7566,3 +7566,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Ruling 315's test: every arm lived 5,600 real decisions with learning on and a memory exactly full at the end; the mark's arm also with a third forgotten and its nets redrawn once. All five records whole, nets and senses' scales kept (`c296373e`, 6 min of box). Not covered: 300,000 decisions, their hours and memory on the kernel.
 - Timing line on the page, pushed; its waiter takes the next free seat (≈ 03:30Z by my guess). The page itself stays a DRAFT until the sitting, or 09:00Z.
 - NEXT SLOT: timing home → `plate_job may again`; J75's read ≈ 08-10Z and its dry-lives look; look at J74's first unit for rc 0. Served: 3, 4.
+
+## 2027-01-02 01:27Z · JACK · J72's branch finished by the cells; its "MACHINE" was quoted too hard and is corrected
+- No read was due (J75 ≈ 08-10Z); every seat is busy. Took the auditor's finding 4. No cell flown, no rule touched.
+- The rule's word stands, its strength does not: five pairs all one way are p .06 at best; a poor laptop about 2 to 1 over luck. Not shown; nobody corrects by 1.68.
+- New, from files at home: two runs of one seed part within 1-5 lives (13 pairs). His blind arm had flown on T4 and CPU with the same seeds; with L7-B's five, T4 over CPU 1.26 x, 6 of 8 (p .03 on ratios, .09 on meals, tests picked after seeing them): a hint.
+- So an A-against-B page should fly B on the T4 beside A (INBOX). Seven pages set two venues side by side; no verdict rests on it that I found. Brain A's, hand and LAB files name no venue: only their pages' words were read.
+- NEXT SLOT: timing cell of `again` home? -> `plate_job may again`; J75's read ≈ 08-10Z and its dry-lives look; J74's unit 11 for rc 0. Served: 4.
