@@ -4346,20 +4346,21 @@
         "PG.7": 205.66,
         "T0.01": 57.3,
         "T0.14": 49.66,
-        "T0.28": 98.26,
+        "T0.28": 192.18,
         "T0.29": 184.13,
-        "detached:a_eye_1.log": 1704.4,
-        "detached:go.log": 0.06,
+        "T0.31": 4.68,
+        "detached:a_eye_1.log": 1715.32,
+        "detached:go.log": 0.67,
         "detached:play.log": 6116.31,
         "detached:play_back.log": 6003.7,
         "detached:run_1461.log": 543.91,
         "detached:run_1466.log": 696.32,
-        "detached:wait_1.log": 1356.13,
-        "detached:wait_2.log": 1313.17,
-        "detached:wait_3.log": 663.73,
-        "detached:wait_timing.log": 118.97
+        "detached:wait_1.log": 1367.9,
+        "detached:wait_2.log": 1333.53,
+        "detached:wait_3.log": 732.51,
+        "detached:wait_timing.log": 129.66
       },
-      "used_s": 19114.34
+      "used_s": 19336.07
     }
   },
   "last_child_s": {
@@ -4427,10 +4428,10 @@
     "T0.25": 10.15,
     "T0.26": 233.0,
     "T0.27": 3.79,
-    "T0.28": 98.26,
+    "T0.28": 93.92,
     "T0.29": 184.13,
     "T0.30": 41.21,
-    "T0.31": 6.74,
+    "T0.31": 4.68,
     "T0.32": 7.82,
     "T0.33": 2.68,
     "T0.34": 30.99,
