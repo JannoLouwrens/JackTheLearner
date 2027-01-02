@@ -163,6 +163,8 @@ def test_the_option():
     for m in R.MODES:
         L = JackEnv(ripe_look=m, **kw).w._ripe_look
         assert L.mode == m and all(abs(x - 50.2) < .3 for x in L.regrow.values())
+        own = JackEnv(ripe_look=m, **dict(kw, eye="row128", paint="namebits")).w          # his own eye's unlabelled rays take the same sign (01-02)
+        assert own._ripe_look.mode == m and own._ripe_look.regrow == L.regrow
     for bad in (dict(kw, ripe_look="maybe"), dict(seed=5, ripe_look="true")):
         try:
             JackEnv(**bad)

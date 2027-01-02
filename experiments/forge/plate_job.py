@@ -53,6 +53,7 @@ HOLD = {"H": 4, "X": 64}                                       # page hold (J73)
 X_TIMED = 16                                                   # the timing cell flew X at 16 (pin 55188ef8), with the same updates a decision: its price stands (306)
 SIGN = {"S": "true", "X": "false"}                             # the world's look; every other arm lives in today's
 SIGNED = ("three", "four", "again", "sign")                    # the pages whose S and X mean that. Until 01-02 page hold's X (a push held 64) took the false sign by its letter: hold.md says so
+SHOWN = ()                                                     # pages whose EVERY arm lives in the room that shows the empty plate. J76 says yes -> the sitting names them here, before the page's timing
 MARK = {"Z": "zero", "S": "zero", "O": "own", "F": "false"}    # pages four and again
 MARKED = ("four", "again")
 BRAIN, T, SEEDS = "R4-BK1", P.T, P.SEEDS
@@ -75,7 +76,7 @@ def units(page) -> tuple:
 
 
 def look_of(page, arm):
-    return SIGN.get(arm) if page in SIGNED else None
+    return "true" if page in SHOWN else SIGN.get(arm) if page in SIGNED else None
 
 
 def own_eye(page, arm) -> bool:
@@ -264,7 +265,7 @@ def cell(page, arm, seed, decisions=T, keep=None) -> dict:
         r.update(two_ways=two.mode, turn=two.turn, turns=two.turns, late_turns=two.late, fed=two.fed, trips=two.me.trips, effort=two.me.effort.tolist())
     if page == "few":
         r["given"] = h["given"].record()
-    if page == "sign":
+    if page == "sign" or page in SHOWN:
         r["sign"] = dict(look=w.unwrapped.ripe_look, food_decisions=w.sign.tolist())
     if page in TURNED:                                         # read off the learner that lived, not off the page's name
         m = made[-1][0] if isinstance(made[-1], tuple) else made[-1]
@@ -365,6 +366,10 @@ def fault(r, page, arm, seed, decisions, hold=None):
         return f"{r.get('decisions')} decisions of {due(decisions)}"
     if r.get("senses") != (138 if page in MARKED else 1194 if own_eye(page, arm) else 122):
         return f"{r.get('senses')} senses"
+    if page in SHOWN and not_shown(r.get("sign"), "true"):
+        return not_shown(r.get("sign"), "true")
+    if page not in SHOWN and page not in SIGNED and (r.get("sign") or {}).get("look"):
+        return "he lived in the room that shows the empty plate; this page is not in SHOWN"
     if page == "hold" and (r.get("hold") != hold or sum(x["decisions"] for x in r["lives"]) != r["decisions"] or "gap" not in r
                            or r.get("param_resets_done") != sum(m < decisions for m in range(50_000, decisions, 50_000))):
         return f"hold {r.get('hold')}, {r.get('param_resets_done')} redraws, or a clock that is not decisions lived"
@@ -397,12 +402,18 @@ def fault(r, page, arm, seed, decisions, hold=None):
 def sign_fault(r, arm, decisions):
     if r.get("turned") is not True or r.get("marks_turned") is not False or r.get("param_resets_done") != sum(m < decisions for m in range(50_000, decisions, 50_000)):
         return f"turned {r.get('turned')}, marks turned {r.get('marks_turned')}, {r.get('param_resets_done')} redraws"
-    s = r.get("sign") or {}
+    why = not_shown(r.get("sign"), SIGN.get(arm))
+    return why and why.replace("the sign shown is not the room's", f"the sign shown is not arm {arm}'s")
+
+
+def not_shown(s, look):
+    """Why this life did not see the plates as `look` shows them (None, "true", "false"), or None."""
+    s = s or {}
     n = np.array(s.get("food_decisions") or np.zeros((2, 2, 2), int)).sum(0)
-    if s.get("look") != SIGN.get(arm) or not n.sum():
+    if s.get("look") != look or not n.sum():
         return f"look {s.get('look')}"
-    if {"D": n[1].any(), "S": n[0, 1] or n[1, 0], "X": False}[arm]:
-        return f"the sign shown is not arm {arm}'s: {n.tolist()}"
+    if {None: n[1].any(), "true": n[0, 1] or n[1, 0], "false": False}[look]:
+        return f"the sign shown is not the room's: {n.tolist()}"
     return None
 
 

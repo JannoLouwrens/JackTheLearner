@@ -4,6 +4,8 @@ Today a floor food that was just eaten keeps the look of food and feeds nobody u
   "true"   while a floor food regrows, the rays that hit it report "obstacle" instead of "food"; back to "food" when it feeds again
   "false"  the twin: at each floor meal ONE food drawn evenly from ALL floor foods (the eaten one too) is marked for as long as the eaten one
            takes to regrow. A food marked again while marked stays marked for both spells, so as much food-time is marked as in "true"
+On unlabelled rays (paint="namebits", the eye he learns himself; 01-02) there is no "obstacle" to report: an eaten food NAME gets eight bits of its own, a hash of
+"NAME eaten" made as every other look is. Nothing says that the two looks belong together, or that one of them feeds him.
 Only that look changes: distances, rewards, needs, places, timers and every world draw are today's; the twin draws from a stream of its own.
 
     python -m experiments.ripe_look brain BRAIN WORLD_SEED DECISIONS OUT.jsonl     a saved brain plays today's room: is the food he sees ready?
@@ -31,8 +33,8 @@ class Look:
     def __init__(self, w, floor_foods, regrow, mode, seed):
         if mode not in MODES:
             raise ValueError(f"ripe_look must be one of {MODES}, got {mode!r}")
-        if not w.__dict__.get("_paint_kind"):
-            raise ValueError("ripe_look is built for paint='kind' only")
+        if not w.__dict__.get("_paint_kind") and w.__dict__.get("_namebits") is None:
+            raise ValueError("ripe_look is built for paint='kind' and paint='namebits' only")
         if w.__dict__.get("_food_sight") is not None:
             raise ValueError("ripe_look is not built beside food_sight_range")
         d = w.drives
@@ -54,15 +56,33 @@ class Look:
         return {n: bool(d.t < self.until[n]) for n in self.foods}
 
 
+def eaten_bits(w, foods) -> dict:
+    """name -> (its look full, its look eaten), for the unlabelled rays. Refused if an eaten food would look like anything else in this world."""
+    import hashlib
+    out = {}
+    for n in foods:
+        h = hashlib.sha256(f"{n} eaten".encode()).digest()[0]
+        out[n] = (w._namebits[int(w.drives._food[n][0])].copy(), np.array([(h >> b) & 1 for b in range(w._namebits.shape[1])], np.float32))
+    for i, n in enumerate(foods):
+        if (w._namebits == out[n][1]).all(1).any() or any((out[n][1] == out[m][1]).all() for m in foods[:i]):
+            raise ValueError(f"{n}, eaten, would look like something else in this world")
+    return out
+
+
 def apply_ripe_look(w, floor_foods, regrow, mode, seed) -> None:
-    """Patch one W0 instance. Call after the kind table is set and every other eye patch."""
+    """Patch one W0 instance. Call after the kind table (or the name bits) is set and every other eye patch."""
     from experiments.fast_sim import KINDS
     look = Look(w, floor_foods, regrow, mode, seed)
     inner = w.observe
+    bits = None if w.__dict__.get("_namebits") is None else eaten_bits(w, look.foods)
 
     def observe(self):
         for n, m in look.marked().items():
-            self._kind_of[int(self.drives._food[n][0])] = KINDS.index("obstacle" if m else "food")
+            g = int(self.drives._food[n][0])
+            if bits is None:
+                self._kind_of[g] = KINDS.index("obstacle" if m else "food")
+            else:
+                self._namebits[g] = bits[n][int(m)]
         return inner()
 
     w._ripe_look = look

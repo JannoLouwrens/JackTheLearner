@@ -59,7 +59,12 @@ neighbours D once made only 7–9 a second (`e4_d_1m.md`), which would be 9–11
 - Planted reads: each half of the rule refuses alone; a cell that learned another way is no cell.
 Not covered: 300,000 decisions (one such cell holds about 2.9 GB of memories, two to a kernel).
 
-**If J76 says yes, one piece is missing.** The empty-plate sign works only on labelled rays: `jack_env` refuses it beside unlabelled ones. In that room an eaten food would need another set of eight numbers, in `jack_env.py` (which re-buys `XL.00`), before D can fly beside B fairly.
+**If J76 says yes: the room that shows the empty plate now works for his own eye too (built 01-02 14:40Z; until then `jack_env` refused it).**
+- What he sees: an eaten `obj0` changes its eight numbers for eight others, a hash of "obj0 eaten" made as every other look is, until it feeds again. So he has three new looks to learn, one a food, where the labelled eye is told one word, "obstacle", that it knows already. That is against D, and stands as it is: telling him that the three mean one thing would be a label of ours.
+- To use it: `plate_job.SHOWN = ("eyes",)` before the timing, all three arms; a cell from the other room is refused either way. `SHOWN` is empty today. It takes any page (`ways2`, `predicts2`), but only page `eyes` was lived in it.
+- Measured: one life of 3,000 decisions lived twice by the hand rule's pushes, ray by ray: each ray on a food shows the eaten look exactly while that food regrows, when the labelled eye says "obstacle"; no other thing in the room has either look. Rewards, deaths and his other 42 numbers are equal in both eyes.
+- His real learner there: D and the seat each lived 5,600 decisions, learning on, memory exactly full, whole by the reader's check. Not tried: U, 300,000 decisions, a kernel.
+- The odds above are today's room's; nothing says they hold in the other.
 
 **Branches, written blind.**
 - **keeps up** → INBOX: D is proposed for the Eye seat and our labels leave him; then the same question at 1M, because the look above says he starves more there.

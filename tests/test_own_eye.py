@@ -164,8 +164,93 @@ def test_lives(T=5_600, seed=1953):
         B.make_b, B2.arm_cfg, E.TurnedRays = own, cfg, was
 
 
+def test_the_empty_plate_on_his_own_rays(n=3_000, seed=1953):
+    """The room that shows the empty plate (SHOWN), lived twice by the hand rule's pushes: ray by ray his own eye is told what the labelled eye is told, and no more; off, page eyes lives in today's room."""
+    from experiments.j24_bins_forager import BinsForager
+    was = J.SHOWN
+    world = lambda arm: J.dress(B2.make_world, "eyes", arm, n, {})(seed, food_floor_only=True, eye_frame="body", motor_frame="body", native_substep=True, move_cost_dial=True, reward=B2.arm_cfg(J.BRAIN)["reward"],
+                                                                   terminal_obs="dying", **({k: E.EYE[k] for k in ("eye", "paint")} if arm == "D" else dict(eye="bins16", paint="kind")))
+    try:
+        assert world("D").unwrapped.ripe_look is None and world("B").unwrapped.ripe_look is None
+        J.SHOWN = ("eyes",)
+        X, Y = world("D"), world("B")
+        x, y, F = X.reset(seed=seed)[0], Y.reset(seed=seed)[0], BinsForager(seed)
+        wx, wy, foods = X.unwrapped.w, Y.unwrapped.w, X.unwrapped.floor_foods
+        gid = {f: int(wx.drives._food[f][0]) for f in foods}
+        full = {f: np.array([(__import__("hashlib").sha256(f.encode()).digest()[0] >> b) & 1 for b in range(8)], np.float32) for f in foods}
+        eaten, seen = {f: q[1] for f, q in eaten_bits_of(wx, foods, full).items()}, {"full": 0, "eaten": 0, "came back": 0}
+        gone = set()
+        for _ in range(n):
+            u = F.act(np.asarray(y, float))
+            x, rx, tx, cx, _ = X.step(u)
+            y, ry, ty, cy, _ = Y.step(u)
+            assert rx == ry and tx == ty and np.array_equal(x[E.SIGHT:], y[80:])
+            rays, kinds = np.asarray(x[:E.SIGHT]).reshape(128, 9), np.asarray(wy._row_last).reshape(128, -1)
+            assert np.array_equal(rays[:, 0], kinds[:, 0].astype(rays.dtype))
+            if tx or cx:                                       # the dying look: the world has moved on under it
+                X.reset(), Y.reset(), F.new_life()
+                continue
+            for f in foods:
+                at = (wx._row_gid == gid[f]) & (rays[:, 0] < 1)
+                away = wx.drives.t < wx.drives._respawn_at[f]
+                assert (rays[at, 1:] == (eaten if away else full)[f]).all()
+                assert (kinds[at, 1 + (2 if away else 0)] == 1).all()
+                other = ~at
+                assert not (rays[other, 1:] == eaten[f]).all(1).any() and not (rays[other, 1:] == full[f]).all(1).any(), "nothing else looks like it"
+                seen["eaten" if away else "full"] += int(at.any())
+                seen["came back"] += int(f in gone and not away)
+                gone = gone | {f} if away else gone - {f}
+        print("    looks", seen, "| food-decisions [marked][regrowing]", X.sign.sum(0).tolist())
+        assert min(seen.values()) > 0 and J.not_shown(dict(look="true", food_decisions=X.sign.tolist()), "true") is None and J.not_shown(dict(look="true", food_decisions=X.sign.tolist()), None)
+    finally:
+        J.SHOWN = was
+
+
+def eaten_bits_of(w, foods, full):
+    """The eaten looks, with the table put back to the full ones first (a food may be regrowing now)."""
+    from experiments.ripe_look import eaten_bits
+    held = w._namebits.copy()
+    for f in foods:
+        w._namebits[int(w.drives._food[f][0])] = full[f]
+    out = eaten_bits(w, foods)
+    w._namebits[:] = held
+    return out
+
+
+def test_an_eaten_look_that_is_taken_is_refused():
+    from types import SimpleNamespace as S
+    from experiments.ripe_look import eaten_bits
+    look = lambda s: np.array([(__import__("hashlib").sha256(s.encode()).digest()[0] >> b) & 1 for b in range(8)], np.float32)
+    w = lambda *names: S(_namebits=np.array([look(x) for x in names]), drives=S(_food={"obj0": (0, .3)}))
+    assert not np.array_equal(*eaten_bits(w("obj0", "wall0"), ["obj0"])["obj0"])
+    try:
+        eaten_bits(w("obj0", "obj0 eaten"), ["obj0"])
+    except ValueError:
+        return
+    raise AssertionError("not refused")
+
+
+def test_a_life_in_the_shown_room(T=5_600, seed=1953):
+    """D and the seat live whole there, learning on, memory exactly full; each record is refused when the page is not in SHOWN, and a life from today's room when it is."""
+    own, was = B.make_b, J.SHOWN
+    try:
+        for a in "DB":
+            B.make_b = lambda *q, **k: own(*q, **{**k, "buffer_size": T})
+            J.SHOWN = ("eyes",)
+            with tempfile.TemporaryDirectory(dir=TMP) as d:
+                r = json.loads(json.dumps(dict(J.cell("eyes", a, seed, T, keep=d), rc=0)))
+            assert r["kept"] is True and J.fault(r, "eyes", a, seed, T) is None, J.fault(r, "eyes", a, seed, T)
+            today = dict(r, sign=None)
+            assert J.fault(today, "eyes", a, seed, T)
+            J.SHOWN = ()
+            assert "shows the empty plate" in J.fault(r, "eyes", a, seed, T) and J.fault(today, "eyes", a, seed, T) is None
+            print("   ", a, r["decisions"], "decisions | food-decisions by half [marked][regrowing]", r["sign"]["food_decisions"], flush=True)
+    finally:
+        B.make_b, J.SHOWN = own, was
+
+
 if __name__ == "__main__":
     for k, f in list(globals().items()):
-        if k.startswith("test_") and not (k == "test_lives" and "fast" in sys.argv):
+        if k.startswith("test_") and not (k in ("test_lives", "test_a_life_in_the_shown_room") and "fast" in sys.argv):
             f()
             print("ok", k, flush=True)
