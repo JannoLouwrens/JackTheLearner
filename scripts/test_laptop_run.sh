@@ -33,7 +33,7 @@ has started 'laprun j0-home  -- bash tmp/job_j0-home.sh j0-home' "started under 
 go home     2 "already read" 0 0 "$WALLS"
 E=world go gpu 0 "READ ONCE" 1 2 -
 has started 'laprun j0-gpu --gpu --' "brain A goes to the freezable GPU lane"
-go draft    2 "does not say" 0 0 "$DRAFT"
+PIN=3073c6b3; go draft 2 "does not say" 0 0 "$DRAFT"; PIN=$PUSHED   # a past commit: there the page stays a draft for good
 go stamp    2 "does not say" 0 0 "$WALLS:STATUS-B"
 go noabout  2 "ABOUT.json" 0 0 -
 E=nope go env 2 "no environment nope" 0 0 -

@@ -7593,3 +7593,8 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Tests: pushes that look at nothing live the same lives in all arms, so only what is handed over differs; five real lives of 5,600 decisions with a full memory, learning on, all whole. First try of my own test was wrong twice (it forgot the look a life ends on; the first look of a life repeats at each birth), the code was not. Not run here: 300,000 decisions.
 - Odds: a tenth more meals is seen 63 % of the time, a fifth 89 %. Forecast: not shown .55, yes .35, cost .10.
 - NEXT SLOT: timing of `again` home? -> `plate_job may again`; J75's read ≈ 08-10Z and its dry-lives look; J74's unit 11 for rc 0. Served: 1, 3, 4.
+
+## 2027-01-02 03:10Z · SYSTEM · The laptop launcher's test is green again; no open order
+- `scripts/test_laptop_run.sh`: its "a draft page starts nothing" case used a live page that JACK froze today. It now reads that page at a fixed past commit (`3073c6b3`), where it stays a draft. All cases pass; the launcher is untouched and the test is no longer.
+- INBOX looked at, nothing else done: his nets with the scales of his senses are already kept by the pages `again` and `few`. `/data` has 16 GB free (floor 15); RESEARCH's 586 MB public archive is still there and is RESEARCH's to delete.
+- Served: 4 (a guard whose test can be trusted).
