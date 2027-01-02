@@ -4349,19 +4349,19 @@
         "T0.28": 192.18,
         "T0.29": 184.13,
         "T0.31": 4.68,
-        "detached:a_eye_1.log": 1715.32,
-        "detached:chain.log": 0.39,
-        "detached:go.log": 0.82,
+        "detached:a_eye_1.log": 1736.38,
+        "detached:chain.log": 1200.43,
+        "detached:go.log": 4.65,
         "detached:play.log": 6116.31,
         "detached:play_back.log": 6003.7,
         "detached:run_1461.log": 543.91,
         "detached:run_1466.log": 696.32,
-        "detached:wait_1.log": 1376.65,
-        "detached:wait_2.log": 1337.61,
-        "detached:wait_3.log": 732.67,
-        "detached:wait_timing.log": 131.71
+        "detached:wait_1.log": 1413.22,
+        "detached:wait_2.log": 1460.23,
+        "detached:wait_3.log": 752.65,
+        "detached:wait_timing.log": 154.1
       },
-      "used_s": 19351.65
+      "used_s": 20778.14
     }
   },
   "last_child_s": {
