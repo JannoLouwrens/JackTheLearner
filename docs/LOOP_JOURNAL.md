@@ -7560,3 +7560,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Odds, from the new seat's own runs: a yes .002 at no effect, .62 at 1.1 x meals, .89 at 1.2 x. He now starves about 4 times in a judged half, so a repeat of .66 x starvations would be seen only 2 times in 5.
 - `test_waiter` was red since yesterday's guard (its stub brought home an empty file); the stub now brings a whole cell, the guard is untouched.
 - NEXT SLOT: J75's read; the INBOX question's answer (default after 3 h: timing cell, then freeze if inside its price). Served: 3, 4.
+
+## 2027-01-02 01:20Z · JACK · J71 again: the full-memory test passes, the timing cell is granted and waits for a seat
+- No read was due (J75 ≈ 08-10Z); all five Kaggle CPU seats and the GPU are busy.
+- Ruling 315's test: every arm lived 5,600 real decisions with learning on and a memory exactly full at the end; the mark's arm also with a third forgotten and its nets redrawn once. All five records whole, nets and senses' scales kept (`c296373e`, 6 min of box). Not covered: 300,000 decisions, their hours and memory on the kernel.
+- Timing line on the page, pushed; its waiter takes the next free seat (≈ 03:30Z by my guess). The page itself stays a DRAFT until the sitting, or 09:00Z.
+- NEXT SLOT: timing home → `plate_job may again`; J75's read ≈ 08-10Z and its dry-lives look; look at J74's first unit for rc 0. Served: 3, 4.

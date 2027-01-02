@@ -4343,11 +4343,11 @@
     "2027-01-02": {
       "by_spec": {
         "detached:a_eye_1.log": 54.34,
-        "detached:wait_1.log": 208.01,
-        "detached:wait_2.log": 226.38,
-        "detached:wait_3.log": 141.9
+        "detached:wait_1.log": 210.03,
+        "detached:wait_2.log": 228.65,
+        "detached:wait_3.log": 142.96
       },
-      "used_s": 630.63
+      "used_s": 635.98
     }
   },
   "last_child_s": {
