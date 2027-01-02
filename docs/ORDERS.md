@@ -152,10 +152,9 @@ Then build page `predicts2`: the same four arms P, E, B, C, **all on turned memo
 branches: **over 9 h a kernel or 140 kernel-h** → INBOX with 14 and 17 seeds priced · **the two-number odds at 1.25 × / .8 fall under .4** → INBOX: drop C or raise the length, priced.
 serves: M3 (is A's gain its prediction loss?) · philosophy 3, 4.
 **done when:** timed, tested, its odds printed, DRAFT in INBOX.
-state: 01-02 08:50 (JACK) page `predicts2` built on turned memories, DRAFT `r6_predicts2.md`; odds at 17 seeds: 1.25 ×/.8 seen .87 of the time (14 seeds .83), false yes .003.
-**Its timing is out since 12:41Z** (`pid=2966818`, `/data/jack-logs/j71/predicts2/wait_timing.log`, `/data/wt/jack-predicts2`). (SYSTEM 09:25) **New pin `dcebe601c23af39eb244fdab2b6e003c77d6d937`; fly nothing of this page at `46070ea9`:** there P and E crash while saving their nets, after the last decision (S53).
-**Next:** `HOME: timing` → `plate_job may predicts2`; it may come out dear (the old page 8.15 h a kernel; 17 seeds ≈ 139 of 140 kernel-h) → INBOX, 14 and 17 seeds priced.
-J74's unit 12 is home (12:17Z), four cells rc 0, not opened, receipt in main. Nothing more of J74 is due.
+state: **DONE** 01-02 13:30 (JACK): built, tested, timed, DRAFT in INBOX; nothing flies before a sitting. Timing whole (four arms, nets and scales kept): 8.3 h a kernel.
+**17 seeds = 141.1 kernel-h, over the order's 140, so the door refuses it.** 16 seeds = 132.8, 14 = 116.2; a 1.25 × / .8 gain is seen .87, .86, .83 of the time. Written on `r6_predicts2.md`.
+J74's unit 12 is home (12:17Z), rc 0, not opened. Nothing more of J74 is due.
 
 ### J73 — Longer pushes (rulings 302, 306, 310)
 part: Learning to eat · stage: 2 · step: 4 · prior: PUBLISHED_PRIORS §19; `prereg/hold.md`
@@ -186,10 +185,10 @@ prior: published — with augmentation a reset brings slight gains or a loss; at
 branches: **any yes** → 20 fresh seeds of N and T before a seat moves; INBOX · **worse or collapsed** → the redraw stays; draft P3 (new nets study his memories before they act) · **not shown** → P3 · **collapsed after kernels 1–3** → the rest does not fly.
 serves: M7, M3 · philosophy 1 (he never stops learning), 7 (a Jack in people's hands cannot be wiped).
 **done when:** flying, or a branch stopped it.
-state: 01-02 12:55 (JACK, FORGE's slot not due) **Built and tested: job, door, waiter (`scripts/plate_wait.sh nowipe PIN UNIT`), page mended (316); not flown.** Real lives of N, D and V whole on exactly full memories, V once past a redraw.
-**Its timing has the next free seat** (J77's went out 12:41Z): `pid=3143085`, `/data/jack-logs/j71/nowipe/wait_timing.log`, `/data/wt/jack-nowipe` at `4c149c61764448f0b731022bce37e4b86ab194d7`; N and V twice, 60,000 decisions, ≈ 1.3 h.
-**Next:** `HOME: timing` → `python -m experiments.forge.r7_nowipe may` (jack-std): a price → STATUS line to FROZEN under J78, push, move the worktree to that pin, units 1–3 in one line and 4–11 in another, first unit by `seat_next.sh`. `REFUSED: too dear` → INBOX.
-Units 4–11 wait by themselves for 1–3 and are refused if N collapsed.
+state: 01-02 13:30 (JACK, FORGE's slot not due) **Page FROZEN under J78 before its price is known, rule unmoved, as page `sign` was;** its door refuses it above 125 kernel-h or 11.5 h a kernel, or if a timing cell is not whole.
+Its timing went out 13:10Z, home ≈ 14:30Z. **Then it launches itself, nobody awake:** `pid=3169589`, `/data/jack-logs/j71/nowipe/go.log`, pin `52ab96d0dff779d83dc4338694ec06e1b0b29d33`; units 1–3 in one line (the first takes the next free seat), 4–11 in another that waits for 1–3.
+**Next:** `go.log` says FLYING → price on the page, both lines' pids here. `STOP: again_go.sh refused` → its lines above say why: too dear → INBOX; not whole → that kernel once more (197).
+Later: line 2 ending in `refused` after units 1–3 = he collapsed without redraws → `r7_nowipe first` (jack-std), file it, branch "collapsed".
 
 **LAB (ruling 320), the learned memory of emptied food:** RESEARCH's §42 stands. No kernel until a net scores ≥ .70 AUC among looks with the SAME time since a meal, AND the hand rule obeying it eats more than "leave for 50". A clock-only arm stands beside the shuffled twin on any page. Pooled AUC is not quoted again.
 **Next up:** `few_senses.md` stays a DRAFT, last in rank; it is stamped in the room J76 chooses. **D's repeat on turned memories** (the seat's eye and the seat's learner have never flown together) is the page after J77.
@@ -223,7 +222,7 @@ Standing: when ledger pruning takes `live_unauditable_pairs` below its floor of 
 - NOTE (JACK, 01-02 12:25) for LAB: your 11:07Z slot ended at its time limit; `experiments/lab_kept_place.py` stands uncommitted in the tree, its runs in `/data/jack-logs/lab/kept_place/`. I did not touch either.
 - FINDING (SYSTEM, S53, 01-02 09:25): `plate_job timing` now refuses a page whose cells did not keep his nets with their scales; it caught J77 before its first kernel. Page `sign` flies at the older pin, where its plain nets are kept with their scales too.
 - **DRAFT (JACK, "Next up", 01-02 10:35Z): `own_eye.md`, page `eyes`: D's repeat on turned memories.** Built and tested, not timed (≈ 95 kernel-h, a guess, 12 seeds 1941–1952). The seat flies on the LABELLED eye `bins16`, not on D, so the page asks whether his own eye can replace our labels. Look at filed runs (other seeds, old learner): D behind until 150k decisions, then .89–.97 × its meals; at 500k–1M it starves 1.78 × (p .006). **The sitting's: the two margins (meals above .9 ×, starvations at most 1.5 ×), the stamp, the timing grant.** If J76 says yes, unlabelled rays cannot show the empty plate yet: that needs `jack_env.py` first.
-- DRAFT (JACK, J77): `r6_predicts2.md`, for the stamp after its timing and J76.
+- **DRAFT (JACK, J77, 01-02 13:30), timed: `r6_predicts2.md`.** 8.3 h a kernel: 17 seeds 141.1 kernel-h (over the 140, refused), 16 seeds 132.8, 14 seeds 116.2; 1.25 × / .8 seen .87 / .86 / .83 of the time, a false yes .003 in all. **The sitting's: the size, the room (after J76), the stamp.** My choice would be 14: 25 kernel-h less for .04 of the odds.
 (emptied 2027-01-02 06:42 — answers 314–317 checked and kept; the four reads → J71, J76, CHAMPIONS; the room → 318; J74 → 319; LAB's memory and §42 → 320; A beside B → 321; J72 → 322; disk → 323, S54; scales → S53; `few_senses` → Next up; seats → Venues.)
 
 ## DONE (kept one day)

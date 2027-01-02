@@ -33,7 +33,8 @@ Nobody has published it with turned memories, with needs, or with a brain redraw
 
 Far above the order's floor of .4: the new seat's twenty runs differ much less from each other than the old one's, where the same gain was seen .46 of the time at 20 seeds. These odds are for today's room; another room needs its own.
 
-**Price:** the old page's kernels were timed at 8.15 h on plain memories, so ≈ 139 kernel-h at 17 seeds, just under the cap of 140, and the turn costs a little more: **it may well come out dear.** `plate_job may predicts2` refuses above 9 h a kernel or 140 kernel-h. Dearer → INBOX with 14 and 17 seeds priced. 14 seeds lose little (.83 against .87).
+**Price, measured 01-02 13:08Z** (one kernel, seed 1918, four arms whole, nets and scales kept; no meal looked at): hours a cell P 8.3, C 7.62, E 7.8, B 7.06, so **8.3 h a kernel; 17 seeds = 141.1 kernel-h, over the order's 140: REFUSED.**
+16 seeds = 132.8 (1.25 × / .8 seen .86 of the time, false yes .003, 1.1 × / .9 .58) · 14 seeds = 116.2 (.83, .002, .53). The size is the sitting's: no seed has been flown, and the limit was not moved.
 
 **Tests** (`tests/test_predicts.py`, `tests/test_plate_job.py`), 01-02: on turned memories P with weight 0 is E number for number, and with the loss it is not · look, push and next look of each row fit one and the same turn, and the rows are not all turned alike · planted reads, and a cell that did not learn on turned memories is refused.
 Full memory in his world, learning on, 5,600 decisions, seed 1918: P, E, B and C all whole by the reader's own check, and each refused when it is another learner. His inner picture there, one young net: P uses 11.0 directions and misses .73 of "nothing changes", E uses 2.0 (the critic pulls 8.2 on P's encoder, the prediction 14.7). Not covered: 300,000 decisions.

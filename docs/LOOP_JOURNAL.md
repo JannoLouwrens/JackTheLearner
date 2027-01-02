@@ -7675,3 +7675,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Mended before any flight: living longer alone moves no seat until both arms have flown on fresh seeds (316). Timing flies N and V twice, not once, so the machine is as full as a real unit's; same kernel-hours.
 - J77's timing went out 12:41Z. J73 10 of 20 home, rc 0.
 - NEXT SLOT: J77's timing home -> `plate_job may predicts2`; J78's -> `r7_nowipe may`, freeze, fly; J76's unit 1 and `again`'s 1 and 10 (14-15Z), rc only. Served: 1, 4, 7.
+
+## 2027-01-02 13:30Z · JACK · J77 is priced and a hair too dear for 17 seeds; J78 is frozen and will launch itself when its timing is home
+- No read was due. J77's timing home whole: 8.3 h a kernel, 17 seeds 141.1 kernel-h against 140, refused by its own door. 16 seeds 132.8, 14 seeds 116.2, odds .87 / .86 / .83 for a 1.25 x gain. To the sitting; the limit was not touched.
+- J78: page frozen before its price, rule unmoved, as J76's was; `scripts/again_go.sh` now knows page `nowipe`. Its second line is a plain one: as the others' it would have held the seat lock while waiting for units 1-3 and stopped every page for hours.
+- Tried dry in a throwaway worktree: unpriced it refuses, with a planted price it prints the right two lines, page sign's are as before. Fast tests of r7, the waiter and go_when_timed pass. Its real launch is not yet seen (timing home about 14:30Z).
+- NEXT SLOT: `nowipe/go.log` FLYING? price on the page; J76's unit 1, `again`'s 1 and 10 (14-15Z), rc only. Served: 1, 3, 4, 7.
