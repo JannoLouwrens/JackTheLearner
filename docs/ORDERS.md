@@ -15,7 +15,8 @@ read your order's section (only that section) every slot.
 **B + K1 + turned memories** (1.36 × meals, .37 × starvations at 500k), and the eye he
 learns wholly by himself (D) beat H at 1M. Biggest effect on file: a world that SHOWS the
 empty plate feeds him 2.7 ×, on the old learner and without a false twin. **J76 tests that
-properly; until it is read, no new page is frozen on the question "which learner".**
+properly; until it is read, no new page is frozen on the question
+"which learner" (J78 excepted: its base already lived in today's room).**
 **New pages fly on the seat's learner (ruling 319).** A page frozen on an older one is finished
 only if it is mostly flown.
 **B with resets is the WORKING brain for stage 3's plumbing: a tool, not a verdict.**
