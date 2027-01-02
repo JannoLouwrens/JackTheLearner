@@ -7586,3 +7586,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - The new base is steadier between seeds (meals sd 7 % of the mean, 22 % before): 10 seeds an arm now see 1.1 x the meals 92 % of the time.
 - `prereg/r7_nowipe.md` DRAFT, 8 of 8 tests, one of them in his real world for 6,000 decisions: N lives the base's own life until a redraw is due. 2310.07418's figures were not read, its sentences were.
 - NEXT SLOT: r7's job, submit door, waiter; Sunday the weekly page. Served: 3, 4, 5, 7.
+
+## 2027-01-02 02:40Z · JACK · Does he need ear, touch and motion to grow up well? Page, arms, odds and tests built; DRAFT, nothing flown
+- No read was due (J75 ≈ 08-10Z), the timing cell of `again` still waits (5 of 5 seats taken). Took the open half of the last slot's look: hiding a sense at play says nothing about a learner who never had it.
+- Four arms on the seat's learner: all senses | ear, touch, motion 0 from birth | those three false, out of his own earlier lives | motion alone. Eye and needs true in all. A yes needs all-senses over both none and false.
+- Tests: pushes that look at nothing live the same lives in all arms, so only what is handed over differs; five real lives of 5,600 decisions with a full memory, learning on, all whole. First try of my own test was wrong twice (it forgot the look a life ends on; the first look of a life repeats at each birth), the code was not. Not run here: 300,000 decisions.
+- Odds: a tenth more meals is seen 63 % of the time, a fifth 89 %. Forecast: not shown .55, yes .35, cost .10.
+- NEXT SLOT: timing of `again` home? -> `plate_job may again`; J75's read ≈ 08-10Z and its dry-lives look; J74's unit 11 for rc 0. Served: 1, 3, 4.

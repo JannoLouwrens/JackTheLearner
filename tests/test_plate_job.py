@@ -29,37 +29,44 @@ def refused(f, words):
         raise AssertionError(f"not refused: {words}")
 
 
-def lived(page, arm, seed=1720, n=700):
+def lived(page, arm, seed=1720, n=700, blind=False):
     """cell() with the learner taken out: the hand rule lives in exactly the world run_b would be given."""
     from experiments.j24_bins_forager import BinsForager
-    seen, was = [], (B.run_b, B.make_b, B2.make_world)
+    from experiments import watch_b
+    seen, was, snap = [], (B.run_b, B.make_b, B2.make_world), watch_b.snapshot
 
     class Net:
         def save(self, p):
             Path(p).write_text("net")
+
+        def get_vec_normalize_env(self):
+            return None
 
     def no_learner(s, T, world=None, partial_path=None, **kw):
         assert kw["ent_coef"] == "auto" and kw["param_resets"][0] == 50_000
         B.make_b()
         w, f = B.PilotLives(world(s), cap=300), BinsForager(5)         # a short cap: the censored respawn is walked through too
         o, _ = w.reset(seed=s)
+        g = np.random.default_rng(s)
         for _ in range(T):
             seen.append(np.array(o))
-            o, _, term, trunc, info = w.step(f.act(np.asarray(o, float)))
+            if blind and len(seen) % 20 == 1:                            # pushes that look at nothing, held 20 decisions: he starves, and a new life begins
+                push = np.r_[np.zeros(6), g.uniform(-1, 1, 2)]
+            o, _, term, trunc, info = w.step(push if blind else f.act(np.asarray(o, float)))
             if term or trunc:
                 o, _ = w.reset()
                 f.new_life()
         w.lives.append(w._life_row({"ate_total": dict(w.env.w.drives.ate_total)}, "unfinished"))
         return dict(seed=s, decisions=T, lives=w.lives)
     B.run_b, fake = no_learner, (lambda *a, **k: Net())
-    B.make_b = fake
+    B.make_b, watch_b.snapshot = fake, lambda m, v: {}              # no learner, so no nets to keep
     try:
         with tempfile.TemporaryDirectory(dir=TMP) as d:
             r = J.cell(page, arm, seed, n, keep=d)
-            assert os.listdir(d) == [f"brain_{page}_{arm}_{seed}.zip"]
+            assert sorted(os.listdir(d)) == [f"actor_{page}_{arm}_{seed}.npz"] * (page == "few") + [f"brain_{page}_{arm}_{seed}.zip"]
         assert B.make_b is fake and B2.make_world is was[2], "the patches must be taken off again"
     finally:
-        B.run_b, B.make_b = was[:2]
+        B.run_b, B.make_b, watch_b.snapshot = *was[:2], snap
     return r, np.array(seen)
 
 
@@ -119,10 +126,10 @@ def test_the_last_redraw_is_not_at_the_end():
 def test_plans():
     for p in J.PAGES:
         flat = [c for u in J.UNITS for c in J.plan(p, u)["cells"]]
-        assert len(flat) == len(set(flat)) == 20 * len(J.PAGES[p]["arms"]) and {s for _, s in flat} == set(dict(hold=range(1741, 1761), predicts=range(1781, 1801), ways=range(1761, 1781), again=range(1821, 1841)).get(p, range(1721, 1741)))
+        assert len(flat) == len(set(flat)) == 20 * len(J.PAGES[p]["arms"]) and {s for _, s in flat} == set(dict(hold=range(1741, 1761), predicts=range(1781, 1801), ways=range(1761, 1781), again=range(1821, 1841), few=range(1841, 1861)).get(p, range(1721, 1741)))
         assert all(len({s for _, s in J.plan(p, u)["cells"]}) == 1 for u in J.UNITS)
         t = J.plan(p, "timing")
-        assert t["T"] == (20_000 if p in ("predicts", "ways", "again") else 30_000) and not {s for _, s in t["cells"]} & set(range(1721, 1740)) and not {s for _, s in t["cells"]} & set(J.seeds(p))
+        assert t["T"] == (20_000 if p in ("predicts", "ways", "again", "few") else 30_000) and not {s for _, s in t["cells"]} & set(range(1721, 1740)) and not {s for _, s in t["cells"]} & set(J.seeds(p))
     refused(lambda: J.plan("four", 21), "no unit")
     refused(lambda: J.plan("five", 1), "no page")
 
@@ -215,9 +222,65 @@ def test_again_page():
         globals()["rec"] = own
 
 
-def test_again_on_a_full_memory():
+def test_few_gives_what_it_says():
+    """Pushes that look at nothing: the four arms live the SAME lives, and only what is handed over may differ."""
+    R = {a: lived("few", a, n=2000, blind=True) for a in J.PAGES["few"]["arms"]}
+    G, N, W, M = (R[a][1] for a in "GNWM")
+    assert (G == lived("three", "D", n=2000, blind=True)[1]).all(), "G is today's world, number for number"
+    for x in (N, W, M):
+        assert x.shape == G.shape and (x[:, :80] == G[:, :80]).all() and (x[:, 116:] == G[:, 116:]).all(), "the eye and the needs are true in every arm"
+    assert G[:, 80:96].any() and G[:, 96:104].any() and G[:, 104:116].any(1).all()
+    assert not N[:, 80:116].any() and not M[:, 80:104].any() and (M[:, 104:116] == G[:, 104:116]).all()
+    lives = [x["decisions"] for x in R["W"][0]["lives"]]
+    first, starts = lives[0], np.cumsum([0] + lives[:-1])
+    assert len(lives) > 4 and not W[:first, 80:116].any() and R["W"][0]["given"]["first"] == first + 1, "the look a life ends on is counted too"
+    rows = {}
+    for i, x in enumerate(G[:, 80:116]):
+        rows.setdefault(x.tobytes(), i)                                          # the first time he had it: the very first look of a life repeats from birth to birth
+    at = [(i, rows.get(W[i, 80:116].tobytes())) for i in range(first, len(W))]       # None: the look one of his lives ended on, which he never acted on
+    assert sum(a is None for _, a in at) <= 2 * len(lives)
+    assert all(a < starts[np.searchsorted(starts, i, "right") - 1] for i, a in at if a is not None), "only looks he truly had, in an EARLIER life"
+    went = [b[1] - a[1] for a, b in zip(at, at[1:]) if a[1] is not None and b[1] is not None]
+    assert np.mean(np.array(went) == 1) > .95, "played on in order"
+    for a in "GNWM":
+        from experiments.few_senses import MODES, fault
+        g = R[a][0]["given"]
+        assert [m for m in MODES if fault(g, m) is None] == [J.GIVEN[a]], (a, g)
+
+
+def test_few_page():
+    """Planted reads: a yes needs G over N and over W; a cell that was given something else, or learned another way, is no cell."""
+    import functools
+    keep, own = (J.OUT, Q.frozen), rec
+    n = J.T
+    true, none, part = dict(ear=n, touch=n, motion=n), dict(ear=9, touch=9, motion=0), dict(ear=9, touch=9, motion=n)
+    full = dict(ear=n, touch=n, motion=n)
+    given = dict(G=dict(true=true, blank=none), N=dict(true=none, blank=full), M=dict(true=part, blank=dict(full, motion=0)), W=dict(true=none, blank=dict(full, motion=700)))
+    try:
+        with tempfile.TemporaryDirectory(dir=TMP) as d:
+            globals()["rec"] = functools.wraps(own)(lambda page, a, *b, **k: dict(own(page, a, *b, **k), turned=True, marks_turned=False, param_resets_done=5,
+                                                                               given=dict(given[a], mode=J.GIVEN[a], looks=n, first=700)))
+            Q.frozen = lambda t: True
+            says = lambda b: (plant(d, "few", b), J.judge("few", J.load("few")))[1]
+            assert says({"G": (20, 2)})["says"] == "EATS MORE AND LIVES LONGER"
+            assert says({"G": (20, 2), "W": (20, 2)})["says"] == "ABOVE NONE, BUT NOT SHOWN ABOVE FALSE ONES"
+            assert says({"G": (4, 8)})["says"] == "THE THREE SENSES COST HIM" and says({})["says"] == "NOT SHOWN"
+            v = says({"M": (20, 2)})
+            assert v["says"] == "NOT SHOWN" and v["beside"]["M_over_G"]["eats"] and not v["beside"]["N_over_G"]["eats"]
+            for bad, words in ((dict(turned=False), "redraws"), (dict(marks_turned=True), "redraws"), (dict(param_resets_done=6), "redraws"), (dict(given=None), "given"),
+                               (dict(given=dict(given["N"], mode="all", looks=n, first=700)), "given"), (dict(given=dict(given["G"], mode="none", looks=n, first=700)), "given")):
+                plant(d, "few", {}, **bad)
+                refused(lambda: J.load("few"), words)
+            refused(lambda: J.may("few"), "not priced yet")
+    finally:
+        J.OUT, Q.frozen = keep
+        globals()["rec"] = own
+
+
+def test_again_on_a_full_memory(page="again"):
     """Ruling 315: a real life of every arm with learning on, its memory exactly full at the end (as at 300,000 decisions), and one of O that has forgotten a third
     and redrawn its nets: the record is whole, can be written down, and his nets and the scales of his senses are kept. J73 lost 20 kernels where this was not tried."""
+    seed = J.PAGES[page]["timing_seed"]
     own, cfg, T, seen = B.make_b, B2.arm_cfg, 5_600, []
 
     def sized(n):
@@ -227,24 +290,29 @@ def test_again_on_a_full_memory():
             return seen[-1]
         return make
     try:
-        for a, n, marks in (*((a, T, None) for a in J.PAGES["again"]["arms"]), ("O", 3_712, [5_300])):
+        for a, n, marks in (*((a, T, None) for a in J.PAGES[page]["arms"]), ({"again": "O", "few": "W"}[page], 3_712, [5_300])):
             B.make_b = sized(n)
             if marks:
                 B2.arm_cfg = lambda x: dict(cfg(x), param_resets=marks)
             with tempfile.TemporaryDirectory(dir=TMP) as d:
-                r = json.loads(json.dumps(dict(J.cell("again", a, 1820, T, keep=d), rc=0)))
-                assert sorted(os.listdir(d)) == [f"actor_again_{a}_1820.npz", f"brain_again_{a}_1820.zip"]
-                k = np.load(Path(d, f"actor_again_{a}_1820.npz"))
-                assert k["mean"].shape == k["var"].shape == (138,) and all(np.isfinite(k[x]).all() for x in k.files)
+                r = json.loads(json.dumps(dict(J.cell(page, a, seed, T, keep=d), rc=0)))
+                assert sorted(os.listdir(d)) == [f"actor_{page}_{a}_{seed}.npz", f"brain_{page}_{a}_{seed}.zip"]
+                k = np.load(Path(d, f"actor_{page}_{a}_{seed}.npz"))
+                assert k["mean"].shape == k["var"].shape == (138 if page == "again" else 122,) and all(np.isfinite(k[x]).all() for x in k.files)
             m = seen[-1][0] if isinstance(seen[-1], tuple) else seen[-1]
             q = m.replay_buffer
             assert q.full and q.size() == n and q.pos == r["decisions"] % n and m._n_updates > 0, (q.full, q.pos, n)
-            assert r["param_resets_done"] == bool(marks) and r["kept"] and r["turned"] and r["marks_turned"]
-            assert J.fault(dict(r, param_resets_done=0), "again", a, 1820, T) is None, J.fault(r, "again", a, 1820, T)
+            assert r["param_resets_done"] == bool(marks) and r["kept"] and r["turned"] and r["marks_turned"] == (page == "again")
+            assert J.fault(dict(r, param_resets_done=0), page, a, seed, T) is None, J.fault(r, page, a, seed, T)
             J.number(r["lives"])
-            print("   ", a, r["decisions"], "decisions in a memory of", n, "|", m._n_updates, "updates | redraws", r["param_resets_done"], "| marks seen", r["looks_with_a_mark"], flush=True)
+            print("   ", a, r["decisions"], "decisions in a memory of", n, "|", m._n_updates, "updates | redraws", r["param_resets_done"], "|", r.get("given") or r["looks_with_a_mark"], flush=True)
     finally:
         B.make_b, B2.arm_cfg = own, cfg
+
+
+def test_few_on_a_full_memory():
+    """The same for page few (ruling 315's lesson): every arm, learning on, and W with a memory that forgot and nets redrawn once."""
+    test_again_on_a_full_memory("few")
 
 
 def test_hold_page():
