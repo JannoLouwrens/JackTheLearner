@@ -215,6 +215,38 @@ def test_again_page():
         globals()["rec"] = own
 
 
+def test_again_on_a_full_memory():
+    """Ruling 315: a real life of every arm with learning on, its memory exactly full at the end (as at 300,000 decisions), and one of O that has forgotten a third
+    and redrawn its nets: the record is whole, can be written down, and his nets and the scales of his senses are kept. J73 lost 20 kernels where this was not tried."""
+    own, cfg, T, seen = B.make_b, B2.arm_cfg, 5_600, []
+
+    def sized(n):
+        def make(*a, **k):
+            assert k.get("buffer_size") is None, "the page's memory holds the whole life"
+            seen.append(own(*a, **{**k, "buffer_size": n}))
+            return seen[-1]
+        return make
+    try:
+        for a, n, marks in (*((a, T, None) for a in J.PAGES["again"]["arms"]), ("O", 3_712, [5_300])):
+            B.make_b = sized(n)
+            if marks:
+                B2.arm_cfg = lambda x: dict(cfg(x), param_resets=marks)
+            with tempfile.TemporaryDirectory(dir=TMP) as d:
+                r = json.loads(json.dumps(dict(J.cell("again", a, 1820, T, keep=d), rc=0)))
+                assert sorted(os.listdir(d)) == [f"actor_again_{a}_1820.npz", f"brain_again_{a}_1820.zip"]
+                k = np.load(Path(d, f"actor_again_{a}_1820.npz"))
+                assert k["mean"].shape == k["var"].shape == (138,) and all(np.isfinite(k[x]).all() for x in k.files)
+            m = seen[-1][0] if isinstance(seen[-1], tuple) else seen[-1]
+            q = m.replay_buffer
+            assert q.full and q.size() == n and q.pos == r["decisions"] % n and m._n_updates > 0, (q.full, q.pos, n)
+            assert r["param_resets_done"] == bool(marks) and r["kept"] and r["turned"] and r["marks_turned"]
+            assert J.fault(dict(r, param_resets_done=0), "again", a, 1820, T) is None, J.fault(r, "again", a, 1820, T)
+            J.number(r["lives"])
+            print("   ", a, r["decisions"], "decisions in a memory of", n, "|", m._n_updates, "updates | redraws", r["param_resets_done"], "| marks seen", r["looks_with_a_mark"], flush=True)
+    finally:
+        B.make_b, B2.arm_cfg = own, cfg
+
+
 def test_hold_page():
     """J73: a short true life of H and of B through cell(), then the reader on planted ones."""
     was = B.make_b, B.PilotLives

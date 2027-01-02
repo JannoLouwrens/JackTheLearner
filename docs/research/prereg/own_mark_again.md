@@ -1,6 +1,7 @@
 # His own mark, asked again on the new learner (`plate_job` page `again`; plan parts: Learning to eat + Memory; ruling 303)
 
-**STATUS: DRAFT 2027-01-02 (JACK), written before any cell of it lived.** Nothing flies from a draft.
+**STATUS: DRAFT 2027-01-02 (JACK), written before any cell of it lived.** No page cell flies from a draft.
+**TIMING GRANTED by ruling 315: one kernel, one 20,000-decision cell of each arm (seed 1820, judged by no page).**
 
 **Why again.** `own_mark.md` said yes on B + K1: 1.35 × meals, .66 × starvations, over today and over the false mark. Turned memories have since taken the learning-rule seat,
 and ruling 303 asks that yes again there "before anything is adopted". It is not sure to repeat: turned memories alone gave 1.36 × meals and .37 × starvations, so much of what the mark mended may be mended already.
@@ -36,6 +37,9 @@ These kernels keep his nets **with the scales of his senses**, which page `four`
 
 **The page sees meals well and starvations poorly,** because he now starves about four times in a judged half. A repeat of .66 × would be called "lives longer" only two times in five: silence on starvations is not "no fewer".
 **My forecast: 1.1–1.2 × meals; a yes two times in three, by meals alone.**
+
+**The full memory (ruling 315; J73 lost 20 kernels here).** `test_again_on_a_full_memory`, 01-02, learning on, 5,600 decisions: each arm with a memory exactly full at the end, as 300,000 of 300,000 will be, and O with one that had forgotten a third and redrew its nets once.
+All five records are whole by the reader's own check, can be written down, and keep his nets with the scales of his senses. Not covered: 300,000 decisions themselves, their hours and their memory on the kernel.
 
 **Price.** Page `four` flew its 80 cells for 112 kernel-h. A timing cell first (20,000 decisions an arm, seed 1820, which no page judges); `plate_job may` refuses above 9 h a kernel or 120 kernel-h the page.
 
