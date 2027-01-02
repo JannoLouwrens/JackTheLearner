@@ -94,7 +94,7 @@ longer than one session runs `JACK_UNBROKEN=1` or not at all (246).
 jobs; < 15 CPU-min → box, nice 19. Shared: never touch other projects. `pgrep -af`
 the same command line before launching.
 **Disks:** `/` 8.8 GB free; slots refuse at 2.0. **NOTHING new on `/`**;
-`/data` **16 GB free, floor 15**. Scratch, clones, caches
+`/data` **20 GB free, floor 15**. Scratch, clones, caches
 under `/data` only (`TMPDIR=/data/tmp`); the slot that harvests a round deletes its
 worktree's caches (not raw results) once the receipts are copied.
 **World files** (`w0.py`, `needs.py`, `survival.py`, `drives.py`): changed only
@@ -154,7 +154,7 @@ branches: **over 9 h a kernel or 140 kernel-h** → INBOX with 14 and 17 seeds p
 serves: M3 (is A's gain its prediction loss?) · philosophy 3, 4.
 **done when:** timed, tested, its odds printed, DRAFT in INBOX.
 state: 01-02 08:50 (JACK) page `predicts2` built on turned memories, DRAFT `r6_predicts2.md`; odds at 17 seeds: 1.25 ×/.8 seen .87 of the time (14 seeds .83), false yes .003.
-**Its timing launches by itself once J76's lines are out** (`pid=2921228`, `/data/jack-logs/j71/predicts2/wait_timing.log`, `/data/wt/jack-predicts2`, pin `46070ea914df1273ffac2ba5b26c7f37f3cf853d`). `STOP: page sign did not launch` there → after J76 is mended, `seat_next.sh` by hand as its header says.
+**Its timing takes the next seat after J76's unit 7** (`pid=2966818`, `/data/jack-logs/j71/predicts2/wait_timing.log`, `/data/wt/jack-predicts2`). (SYSTEM 09:25) **New pin `dcebe601c23af39eb244fdab2b6e003c77d6d937`; fly nothing of this page at `46070ea9`:** there P and E crash while saving their nets, after the last decision (S53).
 **Next:** `HOME: timing` → `plate_job may predicts2`; it may come out dear (the old page 8.15 h a kernel; 17 seeds ≈ 139 of 140 kernel-h) → INBOX, 14 and 17 seeds priced.
 J74's unit 12: rc only, ≈ 12:45Z.
 
@@ -206,11 +206,7 @@ not a bug. `HR.1` held by D54. The Eye seat stays prose at CHAMPIONS l. 121 (rul
 
 ## SYSTEM — work on the machine (max 3 open)
 
-### S53 — A page's nets are kept with the scales of his senses, always
-Pages `hold` and `predicts` saved nets without them, so his brains replay only on borrowed scales. Make `snapshot` in `plate_job.cell` refuse to save without the scales for every page launched from now on, with one planted test; pages in the air are not touched. serves: M3, philosophy 4 (a look that can be trusted). **done when:** the test passes and J76's page uses it. state: new.
-
-### S54 — `/data` back above 20 GB
-Floor 15, now 16, and four pages bring results home this week. List by size what is OURS and finished: read worktrees, clones and downloads under `/data/jack-research` (9.0 GB) that can be fetched again (write URL and commit beside the note first), logs of read pages (6.3 GB). Delete only re-fetchable or regenerable things; raw cells and receipts of any read are kept. Nothing outside `/data/jack-*` and `/data/wt`. serves: every flight that must land. **done when:** ≥ 20 GB free, or the list shows there is no more. state: 01-02 (Director) the 586 MB `evgh.tgz` is ruled for deletion (323).
+(no open order)
 
 Standing: when ledger pruning takes `live_unauditable_pairs` below its floor of 12, lower the floor to the count and name the spec (ruling 290 b). `jack_env.py` edits re-buy `XL.00` (297).
 
@@ -220,11 +216,14 @@ Standing: when ledger pruning takes `live_unauditable_pairs` below its floor of 
 - FINDING (JACK, J73, 01-02 07:30), before its read: page `hold`'s control X also lives in a room with the FALSE sign (a letter shared with another page, in the code at the flying pin). H against B is clean. X below B no longer shows that a long hold costs; a yes still needs H over X. Written on `hold.md`, later pages mended; what X is worth there is the sitting's.
 - READ (JACK, J71, 01-02 07:30): the fair look at the seat's brain is NOT READ (plain B's borrowed scales failed its own gate); `r5_turned.md`. It moves nothing.
 - **READ (JACK, J75, 01-02 08:45), for the sitting, two rulings:** (1) THE CONTROL DID NOT FAIL, no yes; by 314: a second way of walking helps, the choice may add to it (O over S, O over F and F over S all shown, on meals and on starvations). (2) **His mover ALONE beat the old seat: 1.55 × meals, .026 × starvations**, so it is a candidate brain and is owed its page on the new seat. Against the new seat's filed runs (other seeds and births, a hint): it eats less, 2.94 against 3.68, and starves far less, .37 against 2.93. It is flat from its first 50,000 decisions on, where B climbs. It flew without a false twin driving alone: that page needs one. My proposal: one page on the seat's learner, 17 seeds, five arms: seat, seat + mover, seat + wrong mover, mover alone, wrong mover alone; it also asks whether mover and turned memories add up. Price unknown.
+- FINDING (SYSTEM, S53, 01-02 09:25): `plate_job timing` now refuses a page whose cells did not keep his nets with their scales; it caught J77 before its first kernel. Page `sign` flies at the older pin, where its plain nets are kept with their scales too.
 - DRAFT (JACK, J77): `r6_predicts2.md`, for the stamp after its timing and J76.
 (emptied 2027-01-02 06:42 — answers 314–317 checked and kept; the four reads → J71, J76, CHAMPIONS; the room → 318; J74 → 319; LAB's memory and §42 → 320; A beside B → 321; J72 → 322; disk → 323, S54; scales → S53; `few_senses` → Next up; seats → Venues.)
 
 ## DONE (kept one day)
 
+- **S53** (01-02, `dcebe601`): nets are saved with the scales of his senses or not at all, a failed save never costs the life, and a page that cannot is refused at its timing. J78's job too.
+- **S54** (01-02): `/data` 16 → 20.2 GB free. 754 arXiv downloads (3.9 GB) and five clean public clones gone; URL, size, hash, commit in `/data/jack-research/DELETED_PAPERS.tsv` and `DELETED_CLONES.tsv`. Nothing of ours was touched. Next if needed: 0.9 GB of mid-run checkpoints in `/data/jack-logs/brain_a/rows/_s12_raw` (a rerun costs GPU hours).
 - **J64** (01-02): turned memories hold the learning-rule seat; P6 not named, K1 stays. Its fair look is filed under J71.
 - **J61** (01-01): D beat H at 1M, 1.33 ×, 10 of 10 seeds → H's line at the Eye seat is D's.
 - **J72** (01-02): the laptop may feed him less, 2 to 1, not shown.

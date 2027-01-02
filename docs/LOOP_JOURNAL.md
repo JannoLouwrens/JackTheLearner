@@ -7640,3 +7640,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - J76: page FROZEN by 318, timing out since 08:34Z; `scripts/go_when_timed.sh` (8 of 8 planted cases; its real launch not yet seen) flies it when priced. My run of the page's whole test file hit my time limits; its sign tests pass except the room test, which did not finish now and passed at 07:14-07:30Z on the same code.
 - J77's timing waits behind J76's lines; `again` units 1 and 10 are out; J73 7 of 20 home; the J75 dry-lives look runs on the box and reads itself (about 12:30Z).
 - NEXT SLOT: `sign/go.log` FLYING? price on the page; `ways_dry/chain.log` READ ONCE -> file. Served: 1, 3, 4, 5.
+
+## 2027-01-02 09:30Z · SYSTEM · Nets are kept with the scales of his senses or not at all; that check found J77 would have crashed in half its cells; /data back to 20 GB
+- S53: one function in `plate_job.py` saves both or neither; a failed save is written in the record and never costs the life; `timing` refuses a page that cannot keep them. J78's job uses it.
+- Found by running it: J77's arms P and E have another shape of actor and crashed while saving, after the last decision. No kernel had flown. All four arms now live and save on a full memory (5,600 decisions; 300,000 not tried). Its old waiter was ended by pid, the new one is armed at `dcebe601`; the old one would also have given up after ten minutes behind J76's unit 7.
+- S54: 16 -> 20.2 GB free; 754 arXiv files and five public clones deleted, each with its address and hash (commit for clones) written first.
+- Tests: the page tests touched pass, with the real lives of pages hold, sign and predicts2; page again's and few's full-memory lives were not run again. Served: 4, 5, 6.
