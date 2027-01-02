@@ -1843,6 +1843,56 @@ Long form: `/data/jack-research/sec41_ownway/{A,B,C}/report.md`, our looks in `o
 
 **Not verified:** *plot* results; most net sizes. **Not found:** a self-taught reacher beside SAC in one unbroken life; a sweep of the coin's share; a shuffled-lessons twin.
 
-## 42. A LEARNED memory of the food he emptied: which memory, taught by what, and how long must it hold? (2027-01-02, in progress; serves J71's branch (rulings 299, 315: a race for a learned memory), `experiments/lab_empties.py`, M3, M7; plan parts "Memory and sleep" + "Learning to eat")
+## 42. A LEARNED memory of the food he emptied: which memory, taught by what, and how long must it hold? (2027-01-02; serves J71's branch (rulings 299, 315: a race for a learned memory), `experiments/lab_empties.py`, M3, M7; plan parts "Memory and sleep" + "Learning to eat")
 
-Picked because J71's branch opens this race and no section covers it. Notes: `/data/jack-research/sec42_emptied/{A,B,C,main}/`.
+Notes: `/data/jack-research/sec42_emptied/{A,B,C,main}/notes.md`. [T] read in the source, [A] abstract, [E] off a figure, **[P]** our look today at LAB's recorded DEV lives (one seed a net; no claim), (inf) reasoning.
+
+**Question.** A hand-carried mark gave 1.35 × meals. What is known about learning it from scratch?
+
+**Already known**
+- **Size of the prize.** Simulated forager, 8 refilling sites: distance + time since eaten earns 1.33 × distance alone; .96 × when it is often too full to eat (Janson 2019, [fevo.2019.00125](https://www.frontiersin.org/articles/10.3389/fevo.2019.00125/full)) [T]. Our 1.35 × fits; nothing found supports 2.7 ×.
+- **The fade should match the refill** (Bracis 2015, [PMC4542208](https://pmc.ncbi.nlm.nih.gov/articles/PMC4542208/)) [T]. Bats took ≈ 400 visits to adjust to faster feeders ([thesis, ch. 5](https://edoc.ub.uni-muenchen.de/5130/1/Toelch_Ulf.pdf)) [T].
+- **Felt motion must MOVE the memory, not just enter it.** Error at 150 steps: shifted by the known motion .033, no shift .133, motion only as an input .136 (FloWM, [2601.01075](https://arxiv.org/abs/2601.01075)) [T].
+- **Teach "where" directly.** Finding 3 objects, 70M steps: no helper loss 21.8 %, "seen before?" 22.4, direction 40.2, all three 49.2 ([2107.06011](https://arxiv.org/abs/2107.06011)) [T]. True places were the labels.
+- **Marking objects pays when place is perfect:** no map 10 %, learned map 27, told object map 59 (MultiON, 40M, [2012.03912](https://arxiv.org/abs/2012.03912)) [T].
+- **Start the keep bias near log(span):** copy task, T = 500, an LSTM at bias 1 stays at the memoryless level ([1804.11188](https://arxiv.org/abs/1804.11188)) [T]. The training window must hold both the meal and its use ([2403.04253](https://arxiv.org/abs/2403.04253)) [T].
+- **A memory taught beside the learner works:** a supervised belief LSTM from replay beat the no-label agents on 4 of 4 sparse tasks ([1905.06424](https://arxiv.org/abs/1905.06424)) [T, curves; PRIVILEGED labels]. Against: end-to-end ≥ a frozen encoder on MiniGrid ([2401.08898](https://arxiv.org/abs/2401.08898)) [T].
+- **Simple traces can win:** DQN + a fading reward trace beat a GRU-DQN at 10M; a recurrent PPO did best ([2605.01131](https://arxiv.org/abs/2605.01131)) [E].
+
+**Measured today [P]**
+- **The .71 is mostly a clock.** "Decisions since my last meal", one number, predicts "the far food I see is full" at AUC **.92 / .88** (two pairs of unseen lives), above the hand mark (.79 / .81). It cannot say WHICH food is empty. Compared only between looks with the same time since a meal:
+
+| far food, same clock | with memory (L / L2) | no memory | dealt meals (twin) | hand mark |
+|---|---|---|---|---|
+| lives 20373–74 (LAB's) | .58 / .60 | .55 | **.60** | .73 |
+| lives 20375–76 | .69 / .67 | .67 | .59 | .80 |
+
+  So the net is not shown to know which food he emptied: a gain of 0 to .05 over no memory.
+- **Why (inf):** at their mean gates the trained nets keep ≤ 2.5 % over 250 looks, and the soft look-back smears the bearings.
+- **One item is nearly enough:** the newest mark alone gives the hand mark's .79 (all marks .80).
+- **The hand mark fails by PLACE, not age.** On food he truly emptied it is right .94–.96 at every age up to 250 while it has stayed on its food; after ≥ 15 looks without one, .11–.17. Hidden or mis-tracked: not in the files. It is no ceiling.
+
+**Candidates**
+1. **One entry per meal** (place, age; 1–4 slots), moved by a learned motion. No smear; age makes the fade easy. Weakness: wrong motion still loses it; event against dense writing has no clean published test.
+2. **The ring, mended:** ONE learned turn for all 16 bearings, its own turn loss, keep biases spread over log 1–750, a write that sees the old memory. Nearest to the record.
+3. **Plain GRU with a clock-sized gate:** the baseline. At 3B steps 512 units clearly beat none ([2506.06981](https://arxiv.org/abs/2506.06981)) [E]; expect little at ≤ 1M.
+
+**Ours beside theirs**
+| setting | published | ours (`lab_empties.py`) | cost |
+|---|---|---|---|
+| motion | moves the memory | an input to a soft look-back (`Ring.back`) | differs: smears |
+| lesson for "where" | direction, true labels | none; only fed / not fed | differs: likely the largest |
+| keep bias | ≈ log 250 = 5.5 | 4.0 | differs: 1 % left |
+| window | ≥ span | 400 > 251 | same; early lessons can lack their meal |
+| data | 7M steps and up | 96,000 decisions, ≈ 300 meals | far below any record |
+| labels | privileged | his own meals, placed by a hand-written turn estimate (`lab_own_way.py` `turn`) | unpublished; that estimate is ours, not his |
+
+**Known-answer check.** (a) Copy task, T = 500, LSTM-128, bias 1 against log-uniform: the first must stall, the second not (box; time it first). (b) Planted: the ring given the true turn and one mark must still name its bearing after 250 looks; minutes.
+
+**What the record does NOT answer**
+- E1. Ring with the turn supplied (dev, ≈ 15 CPU-min): is motion the fault? Predict same-clock .60 → ≥ .70.
+- E2. Candidate 1 against 2 on the same lives, 3 seeds, beside "no memory + the clock", the twin, and the last food only. Predict 1 wins.
+- E3. In his life, 20 seeds: today | learned | its twin | clock only; ≈ 112 kernel-h as page `four`. Predict 1.1 ×, which page `again` would see .62 of the time. **Not before E2 reaches .70 same-clock and feeds the hand rule better than "leave for 50".**
+- Plugging in (inf): freeze the memory at each 50k redraw and recompute it over the whole replay. Once he avoids "empty" food he never learns it refilled: ignore the belief on a few % of approaches (1 % cured a like loop in simulated classifiers, [2305.09035](https://arxiv.org/abs/2305.09035) [T]).
+
+**Not verified.** MapNet's numbers; [E] sizes. **Not found:** any agent shown to learn a refill time per place for food that looks the same; a memory taught by its own outcomes within 1M steps.
