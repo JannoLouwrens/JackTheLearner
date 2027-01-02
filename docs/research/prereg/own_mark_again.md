@@ -42,6 +42,7 @@ These kernels keep his nets **with the scales of his senses**, which page `four`
 All five records are whole by the reader's own check, can be written down, and keep his nets with the scales of his senses. Not covered: 300,000 decisions themselves, their hours and their memory on the kernel.
 
 **Price.** Page `four` flew its 80 cells for 112 kernel-h. A timing cell first (20,000 decisions an arm, seed 1820, which no page judges); `plate_job may` refuses above 9 h a kernel or 120 kernel-h the page.
+**Timed 01-02 04:31Z** (seed 1820, four cells whole, only hours asked): 6.87 h a kernel, **137 kernel-h the page: over 120, so it does not fly as written.** 17 seeds would be 117: a yes at 1.1 × .58 of the time (.62 at 20), at 1.2 × .88 (.89), at the old effect .99, by luck .005. INBOX asks.
 
 **Branches, written blind.** **yes** → INBOX: the race for a LEARNED memory of what he emptied is run on the new seat; the mark itself seats nothing (ruling 299: it is carried for him) ·
 **O over Z only** → any added marks help; not adopted · **NOT SHOWN** → the gain belonged to the old learner, or is under a tenth; the learned-memory race must show its own worth on the new seat first; INBOX ·

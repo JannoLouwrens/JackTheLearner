@@ -7604,3 +7604,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - J74 flies at a pin older than J73's mend (about 163 kernel-h). Run at that pin on the box: P, E, B, C, 5,600 decisions, learning on, memory exactly full at the end; P again with a third forgotten and a redraw. 5 of 5 whole. The page's own test now does the same. Not covered: 300,000 decisions.
 - Five waiter lines refill a seat the second it frees; a lone waiter looks every 120 s. So the granted timing cell sat two hours and would have sat until a line ended. `scripts/seat_next.sh` holds the lines still for one named unit (8 of 8 tests); the old waiter was ended while it still waited, the new one is armed.
 - NEXT SLOT: timing of `again` home (≈ 06Z)? -> `plate_job may again`; J74's unit 11 for rc 0 (≈ 07:15Z); J75's read ≈ 08-10Z and its dry-lives look. Served: 4, 5, 6.
+
+## 2027-01-02 04:45Z · JACK · A beside B: half the race was already in the air, the other half is now built; page `again` timed, too dear by 17 kernel-h
+- No read was due (J75 ≈ 08-10Z). `again`'s timing came home whole: 137 kernel-h against a limit of 120. QUESTION in INBOX, my default 17 seeds.
+- J69's eight seeing A lives need only B on the same eye and rooms. The seat's turned memories had never been built for that eye: done, and turned on the spot in the real room he sees exactly what the code says (30 of 30).
+- A look over lives already read: A 1.92 meals per 1k (4 lives), plain B 1.23 (18); on A's own machine B 1.44 (5), gap not shown. Nobody had set them side by side by decisions lived.
+- `a_vs_b_h.md` DRAFT: 36 cells, ≈ 19-24 T4-h in W55, rule, odds, job, door, reader; planted faults all stop it. Not shown: the job on a real T4. A pilot, no brain is chosen by it.
+- NEXT SLOT: the answer on `again`; J74's unit 11 for rc 0 (≈ 07:15Z); J75's read ≈ 08-10Z and its dry-lives look. Served: 3, 4.

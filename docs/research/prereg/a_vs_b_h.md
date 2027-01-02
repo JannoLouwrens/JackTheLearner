@@ -1,6 +1,6 @@
 # A-VS-B-H: brain A beside the seat's brain B, in the same rooms, on the same eye, at 300,000 decisions
 
-**STATUS: DRAFT 2027-01-02 (JACK worker). Nothing has flown, no job door is built, and only a sitting freezes this. A PILOT: whatever it says, no brain is chosen by it** (PLAN asks 1M decisions, about twenty runs and the battery).
+**STATUS: DRAFT 2027-01-02 (JACK worker). Nothing has flown, and only a sitting freezes this or grants its timing cell. A PILOT: whatever it says, no brain is chosen by it** (PLAN asks 1M decisions, about twenty runs and the battery).
 
 Plan: part His brain, stage 2, step 4. Serves M3; philosophy 3 and 4. It is the page J69's branch "A's eye pays → the A-against-B page is sized for the sitting" asks for, sized before J69 is read.
 
@@ -66,8 +66,15 @@ So 32 cells see a half more, either way, about nine times in ten; a quarter more
 
 ## Price
 
-36 cells. Four cells of this eye shared one T4 for 2.7 h (`e4r`, flown); at four a kernel that is 9 kernels, **≈ 21–24 T4-h**; six a kernel (as `l7r` flew) may bring it to about 16–18, not timed. W53 and W54
-belong to J69, so **W55 (opens Sat 01-16)**. Needs one timing kernel, about .5 T4-h. On Kaggle CPU it would cost about 40 kernel-h and no waiting, but a win of A could then be the machine's.
+36 cells. Four cells of this eye shared one T4 for 2.7 h (`e4r`, flown; its H cells alone took 1.9–2.3 h of it); at four a kernel that is 9 kernels, **≈ 19–24 T4-h**. W53 and W54
+belong to J69, so **W55 (opens Sat 01-16)**. It needs one timing kernel first, about .5 T4-h; over 4 h a kernel or 26 T4-h in all the code flies nothing. On Kaggle CPU it would cost about 40 kernel-h and no waiting, but a win of A could then be the machine's.
+
+Launch, once stamped and pushed (timing first; `fly timing PIN` needs a line that starts `**TIMING GRANTED`):
+
+    git worktree add --detach /data/wt/jack-avb PIN
+    JACK_REPO=/data/wt/jack-avb JACK_WATCHER=gpu JACK_NO_FAILOVER=1 scripts/launch_detached.sh /data/jack-logs/brain_a/a_vs_b_h.log /data/venvs/jack-std/bin/python -m experiments.a_vs_b_h fly PIN
+
+One kernel at a time; a unit is launched once; the first kernel with a dead cell stops the rest. It reads by itself when all nine are home and J69 has been read.
 
 ## Branches
 
@@ -82,7 +89,9 @@ belong to J69, so **W55 (opens Sat 01-16)**. Needs one timing kernel, about .5 T
 - The memory is SB3's, dice and all, when the turn is off; one moment, one angle; what he lived stays as lived; X turns no push.
 - The learner is the seat's but for the eye, paint and the count of bearings. The rule can say each thing and refuses a yes the other number speaks against.
 - Real lives of 5,600 decisions, learning on, memory exactly full, and one that forgot and was redrawn: B, X and B again, all three whole.
-- **Owed before a freeze:** the job, its submit door and waiter (stops at the first dead cell), the reader with a planted twin, the timing kernel. Not shown: 300,000 decisions.
+- The flight, with planted kernels: a draft flies nothing; a dead cell, a lost kernel, a dear price and a short week each stop it; a unit never flies twice by itself; a cell not on the
+  T4 is refused; a twin that does not fail is not read; B's number is the mean of his four rooms.
+- **Owed before a freeze:** the timing kernel. Not shown: this job on a real T4, and 300,000 decisions.
 
 ## RESULT
 

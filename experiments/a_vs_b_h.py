@@ -5,12 +5,17 @@ seat of 01-01, on the same eye in the same four rooms, one life-run a room, thei
     python -m experiments.a_vs_b_h look              the lives already read, A against plain B on eye H: a look, no verdict
     python -m experiments.a_vs_b_h odds              what the page's rule can show
     python -m experiments.a_vs_b_h cell ARM SEED [DECISIONS]      B turned memories | X its twin that must fail, the push not turned
+    python -m experiments.a_vs_b_h may | fly timing PIN | fly PIN        one Kaggle T4 kernel after the other; stops at the first that is not whole; then reads, if J69 is read
+    python -m experiments.a_vs_b_h read                                  once
 """
 from __future__ import annotations
 
 import glob
 import json
+import subprocess
 import sys
+import time
+from pathlib import Path
 
 import numpy as np
 
@@ -157,13 +162,208 @@ def odds(draws=3000, seed=1) -> list:
     return rows
 
 
-if __name__ == "__main__":
-    a = sys.argv[1:]
+# ---- the flight
+ROOT = Path(__file__).resolve().parents[1]
+PREREG = "docs/research/prereg/a_vs_b_h.md"
+OUT = Path("/data/jack-logs/brain_a/a_vs_b_h")
+UNITS, TWIN, T_TIMING = tuple(range(1, 10)), A_SEEDS[:4], 30_000
+MAX_KERNEL_H, MAX_PAGE_H, SPARE_H, PER_KERNEL, WARMUP = 4., 26., .5, 4, 5_000
+
+
+class Refused(RuntimeError):
+    pass
+
+
+def cells(unit) -> list:
+    """Units 1-8: B in the four rooms of one A seed. Unit 9: the twin. Timing: rooms no page judges."""
+    if unit == "timing":
+        return [("B", 4090), ("B", 4091), ("B", 4092), ("X", 4093)]
+    if int(unit) not in UNITS:
+        raise Refused(f"no unit {unit!r}")
+    return [("X", s) for s in TWIN] if int(unit) == 9 else [("B", A_SEEDS[int(unit) - 1] + i) for i in range(ROOMS)]
+
+
+def fault(r, arm, seed, decisions, gpu=True):
+    """Why this record is not one whole cell, or None."""
+    from experiments.forge.plate_job import due
+    if not r or r.get("error") or r.get("cut") or r.get("rc") != 0:
+        return "broken"
+    want = dict(learner=arm, seed=seed, decisions=due(decisions), turned=ARMS[arm], mouth_eye="H", param_resets_done=sum(m < decisions for m in range(50_000, decisions, 50_000)))
+    want.update({"jax_backend": "gpu"} if gpu else {})
+    bad = [f"{k} {r.get(k)!r}" for k, v in want.items() if r.get(k) != v]
+    return ", ".join(bad) or (None if r.get("lives") else "no lives")
+
+
+def in_kernel(unit, outdir):
+    from concurrent.futures import ThreadPoolExecutor, as_completed
+    f, out, t0, n = Path(outdir, "avb.json"), {}, time.time(), T_TIMING if unit == "timing" else T
+
+    def go(c):
+        q = subprocess.run([sys.executable, "-m", "experiments.a_vs_b_h", "cell", c[0], str(c[1]), str(n)], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+        try:
+            return dict(json.loads(q.stdout.strip().splitlines()[-1]), rc=q.returncode)
+        except (ValueError, IndexError):
+            return {"error": q.stdout[-800:], "rc": q.returncode or 1}
+    with ThreadPoolExecutor(PER_KERNEL) as ex:
+        jobs = {ex.submit(go, c): c for c in cells(unit)}
+        for j in as_completed(jobs):
+            k = "%s|%d" % jobs[j]
+            out[k] = j.result()
+            print(f"TIMING {k} wall {time.time() - t0:.0f} s", "ERROR " + out[k]["error"][-300:] if out[k].get("error") else "", flush=True)
+            f.write_text(json.dumps({"cells": out}))
+
+
+def allowed(text, unit) -> bool:
+    from experiments.stage2_venue import frozen
+    return frozen(text) or unit == "timing" and any(x.startswith("**TIMING GRANTED") for x in text.splitlines())
+
+
+def body(unit, pin, page=None) -> str:
+    """The T4 job of j24_launch's flown GPU cells (ruling 217), with this page's cells in it."""
+    from experiments import j24_launch as jl
+    from experiments.pilot_b import KERNEL_PINS
+    if len(pin) != 40 or any(c not in "0123456789abcdef" for c in pin):
+        raise Refused("the pin must be a full 40-hex commit sha")
+    cells(unit)
+    text = page if page is not None else subprocess.run(["git", "-C", str(ROOT), "show", f"{pin}:{PREREG}"], capture_output=True, text=True).stdout
+    if not allowed(text, unit):
+        raise Refused(f"{PREREG} at {pin[:10]} is not FROZEN" + (" and grants no timing cell" if unit == "timing" else ""))
+    job = jl._JOB.split("assert hashlib.sha256(open(__PREREG__")[0]
+    first = job.index("\n", job.index("+ __PINS__, check=True)")) + 1
+    return (jl._GPU_ENV + job[:first] + jl._GPU_TRIO + job[first:]).replace("__PINS__", repr(list(KERNEL_PINS))).replace("__PIN__", repr(pin)) + (
+        f"from experiments.a_vs_b_h import in_kernel\nin_kernel({unit!r}, os.environ['JACK_OUT'])\nprint('DONE', flush=True)\n")
+
+
+def home(unit, out=OUT) -> Path:
+    return Path(out, f"avb_{unit}.json")
+
+
+def check(unit, out=OUT) -> dict:
+    got, n = json.loads(home(unit, out).read_text())["cells"], T_TIMING if unit == "timing" else T
+    bad = [f"{a}|{s}: {w}" for a, s in cells(unit) if (w := fault(got.get(f"{a}|{s}"), a, s, n))]
+    if bad:
+        raise Refused(f"unit {unit} not whole: {bad}")
+    return got
+
+
+def price(out=OUT) -> float:
+    """Hours a kernel, from the slowest timed cell: its first 5,000 decisions learn nothing, so the rest carry the cost; .15 h to set up."""
+    slow = max(float(r["wall_s"]) for r in check("timing", out).values())
+    return slow / (T_TIMING - WARMUP) * T / 3600 + .15
+
+
+def may(out=OUT) -> float:
+    if not home("timing", out).exists():
+        raise Refused("not timed yet")
+    h = price(out)
+    if h > MAX_KERNEL_H or h * len(UNITS) > MAX_PAGE_H:
+        raise Refused(f"{h:.2f} h a kernel, {h * len(UNITS):.1f} T4-h in all: over {MAX_KERNEL_H} or {MAX_PAGE_H}")
+    return h
+
+
+def submit(unit, pin, hours) -> dict:
+    from experiments.gpu import build_job, result_json, submit as send
+    sub = send(build_job(body(unit, pin)), prefer="kaggle", gpu="T4", est_hours=hours, timeout_s=int((MAX_KERNEL_H + .5) * 3600), fetch=["avb.json"], fetch_only=True)
+    if "avb.json" not in sub.artifacts:
+        raise Refused(f"unit {unit} did not come home: {sub.message}")
+    return dict(result_json(sub, "avb.json"), pin=pin, job_id=sub.job_id)
+
+
+def fly(units, pin, out=OUT, left=None, send=submit, sleep=time.sleep, now=time.time, days=9., reader=None, a_read=None) -> int:
+    """One kernel at a time; the first that is not whole stops the rest. A unit is launched once: its .tried file stays."""
+    from experiments.brain_a import a_eye, a_v7
+    left, a_read = left or a_v7.quota_left, Path(a_read or a_eye.OUT / "read.json")
+    say, end = lambda *a: print(time.strftime("%FT%TZ", time.gmtime()), *a, flush=True), now() + days * 86400
+    Path(out).mkdir(parents=True, exist_ok=True)
+    try:
+        for u in units:
+            hours = 1. if u == "timing" else may(out)
+            if not home(u, out).exists():
+                body(u, pin) if send is submit else None
+                tried = Path(out, f"avb_{u}.tried")
+                if tried.exists():
+                    raise Refused(f"unit {u} was launched before and is not home; ask Kaggle, never fly it twice")
+                while (h := left()) is None or h < hours + SPARE_H:
+                    if now() > end:
+                        raise Refused("the week never had the hours")
+                    sleep(900)
+                tried.write_text(time.strftime("%FT%TZ", time.gmtime()))
+                say(f"unit {u}: {h} h left, launching at {hours:.2f} h")
+                home(u, out).write_text(json.dumps(send(u, pin, hours)))
+            check(u, out)
+            say(f"HOME: {u}")
+    except Refused as e:
+        say("STOP:", e)
+        return 1
+    if units == ["timing"]:
+        say(f"{price(out):.2f} h a kernel, {price(out) * len(UNITS):.1f} T4-h in all")
+    elif a_read.exists():
+        say("READ ONCE", json.dumps((reader or read)(), indent=1))
+    else:
+        say("ALL HOME; not read: J69 is not read yet")
+    return 0
+
+
+def judge(a_rows, b_cells, x_cells) -> dict:
+    """a_rows {seed: (meals, starvations)}; b_cells, x_cells {room: (meals, starvations)}. The twin is asked first."""
+    if not all(x_cells[s][0] < b_cells[s][0] for s in TWIN):
+        res = {"says": "NOT READ: the twin did not fail"}
+    elif len(a_rows) < MIN_PAIRS:
+        res = {"says": f"NOT ANSWERED: {len(a_rows)} whole pairs, {MIN_PAIRS} needed"}
+    else:
+        b = {s: np.mean([b_cells[s + i] for i in range(ROOMS)], 0) for s in a_rows}
+        res = rule(*([v[s][k] for s in a_rows] for v, k in ((a_rows, 0), (a_rows, 1), (b, 0), (b, 1))))
+        res["by seed, A then B"] = {s: [round(float(x), 2) for x in (*a_rows[s], *b[s])] for s in a_rows}
+    return dict(res, twin={s: [round(x_cells[s][0], 2), round(b_cells[s][0], 2)] for s in TWIN})
+
+
+def read(out=OUT) -> dict:
+    from experiments.brain_a import a_eye, a_v7
+    from experiments.brain_a.a_pilot_rate_probe import probe
+    once = Path(out, "read.json")
+    if not allowed((ROOT / PREREG).read_text(), 1):
+        raise Refused("the page is not FROZEN")
+    if once.exists():
+        raise Refused(f"already read: {once}")
+    if not (a_eye.OUT / "read.json").exists():
+        raise Refused("J69 is not read yet")
+    if away := [u for u in UNITS if not home(u, out).exists()]:
+        raise Refused(f"not home: {away}")
+    n = {(a, s): (meals(r["lives"], LATE, T), starved(r["lives"], LATE, T)) for u in UNITS for got in [check(u, out)] for a, s in cells(u) for r in [got[f"{a}|{s}"]]}
+    recs = {s: a_v7.record("eh", s) for s in A_SEEDS}
+    lost = {s: w for s, r in recs.items() if (w := a_v7.fault(r, "eh", s))}
+    A = {s: (probe(r)["late_rate_per_1k"], a_v7.late_starved(r["lives"])) for s, r in recs.items() if s not in lost}
+    res = dict(judge(A, {s: v for (a, s), v in n.items() if a == "B"}, {s: v for (a, s), v in n.items() if a == "X"}), lost=lost, read_at=time.strftime("%FT%TZ", time.gmtime()))
+    with open(once, "x") as h:
+        h.write(json.dumps(res, indent=1) + "\n")
+    return res
+
+
+def main(a) -> int:
     if a[:1] == ["look"]:
         print(json.dumps(look(), indent=1))
     elif a[:1] == ["odds"]:
         odds()
     elif a[:1] == ["cell"]:
-        print(json.dumps(cell(a[1], int(a[2]), *map(int, a[3:4]))), flush=True)
+        from experiments.j24_launch import device_check
+        dev = device_check()                                      # in the T4 job: refuses a cell that is not on the GPU
+        print(json.dumps(dict(cell(a[1], int(a[2]), *map(int, a[3:4])), **{k: v for k, v in dev.items() if k == "jax_backend"})), flush=True)
+    elif a[:1] == ["may"]:
+        print(f"it may fly: {may():.2f} h a kernel")
+    elif a[:2] == ["fly", "timing"] and len(a) == 3:
+        return fly(["timing"], a[2])
+    elif a[:1] == ["fly"] and len(a) == 2:
+        return fly(list(UNITS), a[1])
+    elif a[:1] == ["read"]:
+        print(json.dumps(read(), indent=1))
     else:
-        sys.exit(__doc__)
+        print(__doc__)
+        return 2
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main(sys.argv[1:]))
+    except Refused as e:
+        sys.exit(f"REFUSED: {e}")
