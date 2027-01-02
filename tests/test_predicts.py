@@ -108,10 +108,21 @@ def test_a_saved_brain_opens():
 
 
 def test_true_lives():
-    """Each arm lives in his world through cell(): the right learner, whole, and refused when it is another."""
-    was, n = B.make_b, 5_600
-    R = {a: dict(J.cell("predicts", a, 1801, n), rc=0) for a in "PEBC"}
-    assert B.make_b is was
+    """Each arm lives in his world through cell(): the right learner, whole, and refused when it is another. His memory is exactly full at the end, as at 300,000
+    decisions (J73 lost 20 kernels to a side number that had never met that)."""
+    was, n, seen = B.make_b, 5_600, []
+
+    def sized(*a, **k):
+        assert k.get("buffer_size") is None, "the page's memory holds the whole life"
+        seen.append(was(*a, **{**k, "buffer_size": n}))
+        return seen[-1]
+    B.make_b = sized
+    try:
+        R = {a: dict(J.cell("predicts", a, 1801, n), rc=0) for a in "PEBC"}
+        assert B.make_b is sized
+    finally:
+        B.make_b = was
+    assert len(seen) == 4 and all(m.replay_buffer.full and m.replay_buffer.pos == 0 for m in (x[0] if isinstance(x, tuple) else x for x in seen))
     for a, r in R.items():
         assert J.fault(r, "predicts", a, 1801, n) is None, (a, J.fault(r, "predicts", a, 1801, n))
         print("   ", a, r["pilot_arm"], r["updates"], "updates", r["latent"], flush=True)

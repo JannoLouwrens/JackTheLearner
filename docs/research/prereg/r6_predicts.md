@@ -74,6 +74,9 @@ NOT SHOWN → A's case stands as it was; no seat · PREDICTING COSTS HIM → clo
 **Tests** (`tests/test_predicts.py`): P with weight 0 is E number for number · the loss moves the encoder and its own net, never the heads, never the slow copy · the actor cannot move the encoder and always acts through the critic's ·
 a redraw takes all of it · it learns to foresee the planted world · each arm lives through `cell()`, and a record of another learner is refused · planted reads give each verdict.
 
+Added 01-02, page flying and unread, nothing in it moved: at the flying pin all four arms lived 5,600 decisions, learning on, in a memory exactly full at the end (P once more with a third forgotten and a redraw). Every record was whole, side numbers too.
+So what cost J73 its first flight does not happen here. Not covered: 300,000 decisions, their hours and memory on the kernel.
+
 **Launch, after the stamp is pushed:** `scripts/plate_wait.sh predicts PIN UNIT`, one unit a call, from a clean worktree at the pin; results in `/data/jack-logs/j71/predicts/`.
 
 ## RESULT

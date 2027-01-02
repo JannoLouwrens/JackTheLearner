@@ -7598,3 +7598,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - `scripts/test_laptop_run.sh`: its "a draft page starts nothing" case used a live page that JACK froze today. It now reads that page at a fixed past commit (`3073c6b3`), where it stays a draft. All cases pass; the launcher is untouched and the test is no longer.
 - INBOX looked at, nothing else done: his nets with the scales of his senses are already kept by the pages `again` and `few`. `/data` has 16 GB free (floor 15); RESEARCH's 586 MB public archive is still there and is RESEARCH's to delete.
 - Served: 4 (a guard whose test can be trusted).
+
+## 2027-01-02 03:40Z · JACK · J74 cannot die the way J73 did; J71's timing cell could never have got its seat, now it is first in line
+- No read was due. J75: 19 of 20 units home, all four cells whole in each (only faults asked, no number opened); unit 10 is out, home ≈ 08Z.
+- J74 flies at a pin older than J73's mend (about 163 kernel-h). Run at that pin on the box: P, E, B, C, 5,600 decisions, learning on, memory exactly full at the end; P again with a third forgotten and a redraw. 5 of 5 whole. The page's own test now does the same. Not covered: 300,000 decisions.
+- Five waiter lines refill a seat the second it frees; a lone waiter looks every 120 s. So the granted timing cell sat two hours and would have sat until a line ended. `scripts/seat_next.sh` holds the lines still for one named unit (8 of 8 tests); the old waiter was ended while it still waited, the new one is armed.
+- NEXT SLOT: timing of `again` home (≈ 06Z)? -> `plate_job may again`; J74's unit 11 for rc 0 (≈ 07:15Z); J75's read ≈ 08-10Z and its dry-lives look. Served: 4, 5, 6.
