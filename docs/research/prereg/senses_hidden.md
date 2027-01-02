@@ -28,5 +28,21 @@ So it sees a sense that carries half his meals, and mostly misses one that carri
 
 **Price.** ≈ 490 lives, ≈ 15 CPU-min on the box.
 
-## RESULT
-(empty)
+## RESULT (read once, 2027-01-02 01:54Z; 560 lives, all whole; `/data/jack-logs/senses_hidden/read.json`)
+**EYE: HE USES IT. Ear, touch, motion, needs: NOT SHOWN.** T2 (other noise) does not differ, so the look stands.
+
+| false sense | decisions without food, of 450 | more than T, a life (95 %, t on 10 brains, added after the read) | p | fed of 70 |
+|---|---|---|---|---|
+| none (T) | 185 | | | 49 |
+| none, other noise (T2) | 171 | −14 (−42 to 14) | .85 | 51 |
+| **eye** | **362** | **+176 (108 to 245)** | **.002** | **22** |
+| ear | 199 | +13 (−21 to 48) | .21 | 47 |
+| touch | 200 | +14 (−10 to 39) | .11 | 50 |
+| motion | 174 | −11 (−50 to 27) | .74 | 51 |
+| needs | 190 | +5 (−19 to 28) | .35 | 47 |
+| ear, touch and needs at once | 201 | +15 (−22 to 53) | .19 | 47 |
+
+**Read it as:** finding a meal from a hungry birth, these brains steer by the eye. Whatever each other sense adds here is, by those ranges, at most about a third of the eye's +176; a small use is not ruled out.
+**The forecast was half wrong:** false motion turns his push 11–18°, yet no cost in food is seen. A push that turns is not a meal lost.
+**Limits:** the page's own (ten B + K1 brains, not turned; hungry births only; says nothing about learning without a sense). 1469, a newborn net, never ate with the eye true or false, so its 0 tells nothing; nine brains carry the result.
+**Price:** ≈ 23 minutes of box CPU by wall clock on two workers, over the 15 guessed.

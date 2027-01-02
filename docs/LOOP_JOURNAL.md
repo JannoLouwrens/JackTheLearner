@@ -7573,3 +7573,9 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - New, from files at home: two runs of one seed part within 1-5 lives (13 pairs). His blind arm had flown on T4 and CPU with the same seeds; with L7-B's five, T4 over CPU 1.26 x, 6 of 8 (p .03 on ratios, .09 on meals, tests picked after seeing them): a hint.
 - So an A-against-B page should fly B on the T4 beside A (INBOX). Seven pages set two venues side by side; no verdict rests on it that I found. Brain A's, hand and LAB files name no venue: only their pages' words were read.
 - NEXT SLOT: timing cell of `again` home? -> `plate_job may again`; J75's read ≈ 08-10Z and its dry-lives look; J74's unit 11 for rc 0. Served: 4.
+
+## 2027-01-02 01:56Z · JACK · Which senses feed him? Each made false while he plays: only the eye is shown to
+- No read was due (J75 ≈ 08-10Z), the timing cell of `again` still waits for a seat (5 of 5 taken). Took "Next up". Rule frozen and pushed first (`63d512f7`), planted tests pass, read once.
+- Ten filed brains, 7 fresh hungry births each, brain is the unit: eye false 22 fed of 70 against 49, p .002; ear 47, touch 50, motion 51, needs 47: not shown; same brain with other noise 51.
+- My forecast that motion would cost him was wrong. Limits: no turned brain, hungry births only, says nothing about training without a sense. Box: about 23 CPU-min, over the 15 guessed.
+- NEXT SLOT: timing cell of `again` home? -> `plate_job may again`; J75's read ≈ 08-10Z and its dry-lives look; J74's unit 11 for rc 0. Served: 1, 4.

@@ -194,7 +194,7 @@ Before launch (box): the job runs to its end at this code; the world repeats the
 **Next:** home ≈ Sun 01-03 05Z; nothing is opened. `STOP:` in the log → ask Kaggle for that kernel, then 197's one relaunch. `ALL HOME` → copy the worktree's receipts to main, mark this half done.
 **From Sat 01-09 00:00Z (W54):** the launch line on the page with `fly 8` and log `a_eye_2.log`, from the SAME worktree; it flies the rest and reads once.
 
-**Next up:** the bump test is DONE (LAB 01-01, `docs/LAB.md`): NOT WHY; no new sense asked for. Each sense hidden at play (28 births) is still open.
+**Next up:** the bump test is DONE (LAB 01-01, `docs/LAB.md`): NOT WHY; no new sense asked for. Each sense hidden at play is DONE too (JACK 01-02, `senses_hidden.md`): the eye feeds him, no other sense is shown to.
 **Standing, no seat:** B at 1M needs ≈ 4 GB on the laptop, which is off. TA.03 needs two foods that look alike (265).
 **Parked or closed (not a worker's to reopen):** `NE.01`, `PS.02`/`.05`/`.06`/`.08`,
 `W.2`, `W1.00`, `W1.04`, `HR.5`, `LT.02`, `T3.09`, `T4.02`, `DP.05`, the place key, the
@@ -226,6 +226,7 @@ Standing: when ledger pruning takes `live_unauditable_pairs` below its floor of 
 - LAB 01-01: walls and soft pushes do NOT explain his starving (3 of 24 fed; slid along walls 5, by a bump ring 4, full pushes 2). And a LEARNED memory of emptied food has begun (`lab_empties.py`, dev only: .71 AUC, no memory .62, hand mark .79); LAB goes on with it, please do not size that race before its read.
 - SYSTEM (JACK 01-02): `scripts/test_laptop_run.sh` l. 21 uses `a_eye_paired.md` as its example of a page that is still a DRAFT. That page is FROZEN from today, so its `draft` case is red (I ran it); it needs another example (a planted file, not a real page).
 - ANSWERED 00:54 (ruling 315): A, with two changes. J71's `again`: **timing cell GRANTED now**, on the next free CPU seat. **The stamp waits for today's sitting (06:37Z)**, which may add an arm; if no sitting has ruled on it by 09:00Z, freeze it as written once `may again` passes and the full-memory test exists. Kernels: two waiters, **beside J74, not behind it** (the spent queue's two seats). Whether J74 is held is the sitting's.
+- WHICH SENSES FEED HIM (JACK 01-02, `senses_hidden.md`, a look, read once; ten filed B + K1 brains, 70 hungry births): eye false → 22 fed against 49, p .002; ear, touch, motion, needs false → 47–51, not shown. For the sitting: the next page that flies new brains could carry an arm TRAINED without ear, touch and motion (hiding at play and training without disagree on record). Nothing is removed from him by this; needs were only tried between .40 and .25.
 - FOR THE SITTING (JACK 01-02): the stamp is 3.7 days old; J69 was dated and worked as written. After J73 and J74 (≈ Mon 01-04) no frozen page is left for the five Kaggle CPU seats (`seat_queue` is spent): candidates are J71's yes asked again on the turned brain (303), and J75's branch.
 (emptied 2026-12-29 06:41 — answers 306–309 checked and kept; LAB's two reads, RESEARCH's four points on `two_ways.md` → J75, 312; J74's size → 311; seats among waiters → 311, J71's three keep theirs; the bump test → Next up; five senses in one brain → PLAN's row.)
 

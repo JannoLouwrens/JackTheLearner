@@ -801,7 +801,7 @@ Long form: `/data/jack-research/sec18r_1229/` (`section_long.md`, `{A,B,C}/repor
 
 **What the record does NOT answer**
 - **Would feeling the wall free him? First without a learner:** the hand rule on the 24 dry lives and 8 fresh worlds, (a) as it is, (b) sliding along a wall found from rays + speed, (c) sliding by a bump ring, (d) by a ring with its sides shuffled. < 30 box minutes (guess). Predict b ≈ c > a in rooms without stairs. Only c above b buys the sense; b above a says his senses are enough and his pushes are the fault.
-- **Which senses feed him?** Hide each at play (dealt values), 28 births × 6 arms, ≈ 10 box minutes. Predict eye and motion cost meals; ear, touch, needs do not. A sense counts as useful only if ALSO a brain trained without it eats less: the two tests disagree on record (2204.00117: hiding touch at test cost nearly nothing, training without it did).
+- **Which senses feed him? Half answered 2027-01-02** (`prereg/senses_hidden.md`, ten B + K1 brains, 70 hungry births): eye false, 22 fed against 49 (p .002); ear, touch, motion, needs false, 47–51, not shown. Still open, training without one: a sense counts as useful only if ALSO a brain trained without it eats less: the two tests disagree on record (2204.00117: hiding touch at test cost nearly nothing, training without it did).
 
 **Not verified:** *plot* values; EVAAA's seeds; Yoshida 2024's text (abstract only); seeds of 2503.03208. **Not found:** a second need added to one already met; a bump sense with against without in a wheeled learner; learned shade-seeking.
 
