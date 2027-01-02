@@ -32,6 +32,7 @@ from __future__ import annotations
 
 import itertools
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -90,17 +91,18 @@ def nets():
         np.savez(HOME / "nets" / f"s{s}.npz", **filed[s])
 
 
-def play(out, drivers=DRIVERS, lives=None):
+def play(out, back=None):
     Path(out).mkdir(exist_ok=True)
-    Z = {d: w.actor(HOME / "nets" / f"{d}.npz") for d in drivers}
-    for k, (_, old) in enumerate(sorted(t.filed().items())[:lives]):
+    Z = {d: w.actor(HOME / "nets" / f"{d}.npz") for d in DRIVERS}
+    for k, (_, old) in list(enumerate(sorted(t.filed().items())))[::-1 if back else 1]:       # a second worker starts at the far end
         f = Path(out, f"life_{k:02d}.json")
         if f.exists():
             continue
         start = w.to_dry(old)
         rows = [dict(w.go_on(start, z, old), driver=d) for d, z in Z.items()]
-        f.with_suffix(".part").write_text(json.dumps(rows))
-        f.with_suffix(".part").rename(f)
+        part = f.with_suffix(f".{os.getpid()}")
+        part.write_text(json.dumps(rows))
+        part.rename(f)
         print("life", k, "lived", flush=True)
 
 
