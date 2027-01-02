@@ -4342,11 +4342,12 @@
     },
     "2027-01-02": {
       "by_spec": {
-        "detached:wait_1.log": 110.19,
-        "detached:wait_2.log": 128.83,
-        "detached:wait_3.log": 92.71
+        "detached:a_eye_1.log": 12.04,
+        "detached:wait_1.log": 128.06,
+        "detached:wait_2.log": 146.1,
+        "detached:wait_3.log": 101.03
       },
-      "used_s": 331.73
+      "used_s": 387.23
     }
   },
   "last_child_s": {
