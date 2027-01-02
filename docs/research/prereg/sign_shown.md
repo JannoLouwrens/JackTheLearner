@@ -1,6 +1,8 @@
 # The world shows the empty plate (`plate_job` page `sign`; J76, ruling 318; plan part: His world + Learning to eat)
 
-**STATUS: DRAFT 2027-01-02 (JACK). Ruling 318 is the freeze once the timing cell prices it ≤ 9 h a kernel and ≤ 90 kernel-h and the full-memory test is whole.**
+**STATUS: FROZEN 2027-01-02 08:20Z (JACK, by order J76, ruling 318: "this order is the freeze"), 12 seeds, before its price is known and before any learner is judged.**
+It flies only if its timing kernel comes home whole and prices it at ≤ 9 h a kernel and ≤ 90 kernel-h, the order's two conditions; `plate_job submit` itself refuses a unit otherwise. Unpriced or dearer → nothing flies, and a worker does the order's branch. The full-memory test is whole (Tests, below).
+Why stamped first, as page `ways` was: rule, arms, seeds and size do not depend on the price, and `scripts/go_when_timed.sh` can then launch it the minute it is priced, with nobody awake.
 **TIMING GRANTED by ruling 318: one kernel, one 20,000-decision cell of each arm (seed 1893, judged by no page).**
 
 **Question.** A food he has eaten keeps the look of food and feeds nobody for about 250 decisions. In a room where it looks eaten until it feeds again, does the learner that holds the seat (B + K1 + turned memories) eat more, or starve less?
