@@ -7579,3 +7579,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Ten filed brains, 7 fresh hungry births each, brain is the unit: eye false 22 fed of 70 against 49, p .002; ear 47, touch 50, motion 51, needs 47: not shown; same brain with other noise 51.
 - My forecast that motion would cost him was wrong. Limits: no turned brain, hungry births only, says nothing about training without a sense. Box: about 23 CPU-min, over the 15 guessed.
 - NEXT SLOT: timing cell of `again` home? -> `plate_job may again`; J75's read ≈ 08-10Z and its dry-lives look; J74's unit 11 for rc 0. Served: 1, 4.
+
+## 2027-01-02 02:30Z · FORGE · F3: rounds 4 and 5 on the board; on the new seat the redraw is the largest single place he starves; round 7 drafted
+- Both reads appended by script, readers not re-run. Pool base moved to B + K1 + turned memories; the one number: 0.788 at 500k (0.538 before), not comparable with the 1M rows.
+- `turned_base.py`: 49 of 128 late starvations in the first tenth after a redraw (13 if even; the old seat 67 of 350). A look, not proof that he holds without redraws.
+- The new base is steadier between seeds (meals sd 7 % of the mean, 22 % before): 10 seeds an arm now see 1.1 x the meals 92 % of the time.
+- `prereg/r7_nowipe.md` DRAFT, 8 of 8 tests, one of them in his real world for 6,000 decisions: N lives the base's own life until a redraw is due. 2310.07418's figures were not read, its sentences were.
+- NEXT SLOT: r7's job, submit door, waiter; Sunday the weekly page. Served: 3, 4, 5, 7.

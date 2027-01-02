@@ -2,11 +2,12 @@
 
 `docs/FORGE_POOL.md` holds one line per candidate:
 
-    - **ID** · source: <tag> · wall: reach|keep · change: … · prior: … · ready: knob|code [· base: B|B+K1] [· note: …]
+    - **ID** · source: <tag> · wall: reach|keep · change: … · prior: … · ready: knob|code [· base: B|B+K1|B+K1+T] [· note: …]
 
 `base:` names what the line changes ONE thing in: `B` (the default, plain
 brain B of `pilot_b.make_b`) or `B+K1` (round 1's winner, B's keep by verdict:
-B + full resets every 50,000 decisions, replay and temperature kept). Any other
+B + full resets every 50,000 decisions, replay and temperature kept) or `B+K1+T`
+(round 5's winner, the learning-rule seat: B+K1 + turned memories). Any other
 base is refused: a candidate must say what it is measured against.
 
 `check()` refuses a pool that breaks the charter: a candidate with no `prior:`
@@ -28,7 +29,7 @@ REPO = Path(__file__).resolve().parents[2]
 POOL = REPO / "docs" / "FORGE_POOL.md"
 MAX_CANDIDATES = 20
 WALLS = ("reach", "keep")
-BASES = ("B", "B+K1")
+BASES = ("B", "B+K1", "B+K1+T")
 READY = ("knob", "code")
 REQUIRED = ("source", "wall", "change", "prior", "ready")
 _LINE = re.compile(r"^- \*\*(?P<id>[A-Za-z0-9_.-]+)\*\* · (?P<rest>.+)$")

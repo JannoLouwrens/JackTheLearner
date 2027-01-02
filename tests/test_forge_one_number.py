@@ -59,8 +59,20 @@ def test_retyped_number_caught():
         raise AssertionError(f"mutant on {key} not caught")
 
 
+def test_new_base_row_matches_round_5():
+    from statistics import mean
+
+    from experiments.forge import turned_base as B
+    C = B.load()
+    t, s = (B.numbers(C[a]) for a in "TS")
+    row = [r for r in json.loads(ONE.read_text()) if r["date"] == "2027-01-02"][0]
+    assert f"{_first(row['rate']):.3f}" == f"{mean(t['sustained']):.3f}"
+    assert f"{mean(t['meals']):.2f} meals per 1k, {mean(t['starved']):.2f} starvations" in row["rate"]
+    assert f"{mean(s['sustained']):.3f} ({mean(s['meals']):.2f} meals, {mean(s['starved']):.1f} starvations)" in row["floor"]
+
+
 if __name__ == "__main__":
-    for f in (test_row_matches_read, test_retyped_number_caught):
+    for f in (test_row_matches_read, test_retyped_number_caught, test_new_base_row_matches_round_5):
         f()
         print("ok", f.__name__)
     print("ALL PASS")
