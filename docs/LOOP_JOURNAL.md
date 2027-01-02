@@ -7646,3 +7646,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - Found by running it: J77's arms P and E have another shape of actor and crashed while saving, after the last decision. No kernel had flown. All four arms now live and save on a full memory (5,600 decisions; 300,000 not tried). Its old waiter was ended by pid, the new one is armed at `dcebe601`; the old one would also have given up after ten minutes behind J76's unit 7.
 - S54: 16 -> 20.2 GB free; 754 arXiv files and five public clones deleted, each with its address and hash (commit for clones) written first.
 - Tests: the page tests touched pass, with the real lives of pages hold, sign and predicts2; page again's and few's full-memory lives were not run again. Served: 4, 5, 6.
+
+## 2027-01-02 09:41Z · JACK · The next page for his self-taught mover, as I had proposed it, could not have answered; a DRAFT that can stands in its place. J76 is priced and flying
+- No read was due. J76: timing whole, 4.8 h a kernel, 57.6 kernel-h against a limit of 90; unit 1 out since 08:59Z, launched with nobody awake. J73 9 of 20 home, rc 0; the dry-lives look 5 of 20.
+- From runs already read, drawn again 1,000 times: the mover ALONE against the seat gives no verdict in any draw, at 17 or 20 seeds (he eats less and starves less, 273 lets neither win); and if it helps the seat as it helped old B, page `ways`' clause refuses the yes every time.
+- By age: the seat passes his meals after about 100,000 decisions; before that it starves (16.9 per 100k in the first 50,000, the mover .3). Other seeds and births: a hint.
+- `two_ways_seat.md` DRAFT: seat, + mover, + wrongly choosing mover, + mover that cannot get anywhere; each claim its own control. A yes seen .90 of the time at 1.04 x meals / .3 x starvations, .002 by luck; if mere pushing already saves him the control fails .44 of the time. Nothing built.
+- NEXT SLOT: `ways_dry/chain.log` READ ONCE (≈ 12:30Z) -> file; J74's unit 12 rc (≈ 12:45Z). Before that, nothing is due. Served: 3, 4.

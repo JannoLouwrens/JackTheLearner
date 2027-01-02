@@ -46,6 +46,7 @@ So "not shown" here means a gain under about a fifth. "Lives longer" needs about
 **The false sign's known leak** (`ripe_look.md`). To a creature that ignores marks they say nothing. One that avoids marked food leaves it uneaten, so marked food is more often READY: the mark can then point the wrong way for "avoid", and a learner could use it as "go there". That makes X stronger, so a yes over X is harder, never easier.
 
 **Price:** a guess of ≈ 5.2 h a kernel, ≈ 62 kernel-h (three of page `again`'s four cells). `plate_job may sign` refuses above 9 h a kernel or 90 kernel-h. Dearer → 10 seeds, 1881–1890, before any cell; still dearer → INBOX.
+**Price, measured after the stamp (01-02 08:50Z, kernel `jack-cpu-1798878866`, 3 of 3 cells whole):** D 4.80, S 4.74, X 4.78 h a cell; 4.8 h a kernel, 57.6 kernel-h the page. `plate_job may sign`: MAY FLY. Unit 1 went out 08:59Z, unit 7 waits for the next seat. 12 seeds stand.
 
 **Tests** (`tests/test_plate_job.py`): planted reads, and a cell with another arm's sign, or not learned on turned memories with five redraws, is no cell · D is today's world number for number · the true sign is the truth at every food and decision · the false sign marks as much food-time within a tenth and never says "ready" truly above chance (.03) ·
 a turned memory turns the sign with his eye, bin for bin · the waiter reads at unit 12, not before · every arm on an exactly full memory, and X on one that had forgotten a third and redrew. 
