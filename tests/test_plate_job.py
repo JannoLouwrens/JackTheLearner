@@ -125,12 +125,13 @@ def test_the_last_redraw_is_not_at_the_end():
 
 def test_plans():
     for p in J.PAGES:
-        flat = [c for u in J.UNITS for c in J.plan(p, u)["cells"]]
-        assert len(flat) == len(set(flat)) == 20 * len(J.PAGES[p]["arms"]) and {s for _, s in flat} == set(dict(hold=range(1741, 1761), predicts=range(1781, 1801), ways=range(1761, 1781), again=range(1821, 1841), few=range(1841, 1861)).get(p, range(1721, 1741)))
-        assert all(len({s for _, s in J.plan(p, u)["cells"]}) == 1 for u in J.UNITS)
+        flat = [c for u in J.units(p) for c in J.plan(p, u)["cells"]]
+        assert len(flat) == len(set(flat)) == (17 if p == "again" else 20) * len(J.PAGES[p]["arms"]) and {s for _, s in flat} == set(dict(hold=range(1741, 1761), predicts=range(1781, 1801), ways=range(1761, 1781), again=range(1821, 1838), few=range(1841, 1861)).get(p, range(1721, 1741)))
+        assert all(len({s for _, s in J.plan(p, u)["cells"]}) == 1 for u in J.units(p))
         t = J.plan(p, "timing")
         assert t["T"] == (20_000 if p in ("predicts", "ways", "again", "few") else 30_000) and not {s for _, s in t["cells"]} & set(range(1721, 1740)) and not {s for _, s in t["cells"]} & set(J.seeds(p))
     refused(lambda: J.plan("four", 21), "no unit")
+    refused(lambda: J.plan("again", 18), "no unit")                                       # ruling 317: seeds 1838-1840 are never flown
     refused(lambda: J.plan("five", 1), "no page")
 
 
@@ -145,7 +146,7 @@ def test_a_draft_does_not_fly():
         J.allowed = lambda t, u: True
         refused(lambda: J.body("four", 1, PIN[:10]), "40-hex")
         for p in J.PAGES:
-            for u in (*J.UNITS, "timing"):
+            for u in (*J.units(p), "timing"):
                 b = J.body(p, u, PIN)
                 compile(b, str(u), "exec")
                 assert f"in_kernel('{p}', '{u}', " in b and "__P" not in b and J.PAGES[p]["prereg"] not in b
@@ -163,7 +164,7 @@ def rec(page, a, s, T=J.T, meals=10, die=0):
 
 def plant(d, page, better, **spoil):
     J.OUT = Path(d)
-    for u in J.UNITS:
+    for u in J.units(page):
         f = J.home(page, u)
         f.parent.mkdir(exist_ok=True)
         f.write_text(json.dumps({"cells": {f"{a}|{s}": dict(rec(page, a, s, meals=better.get(a, (10, 5))[0] + s % 3, die=better.get(a, (10, 5))[1]),
@@ -217,6 +218,14 @@ def test_again_page():
                 plant(d, "again", {}, **bad)
                 refused(lambda: J.load("again"), "redraws")
             refused(lambda: J.may("again"), "not priced yet")
+            plant(d, "again", {"O": (20, 2)})
+            assert len(J.judge("again", J.load("again"))["by_seed"]["O"]) == 17
+            J.home("again", 17).unlink()
+            refused(lambda: J.load("again"), "unit 17 is not home")
+            for hours, ok in ((7.0, True), (7.1, False)):                                  # 17 kernels: 119 and 120.7 kernel-hours against the cap of 120
+                wall = hours * 3600 * (J.plan("again", "timing")["T"] - 5_000) / J.T
+                J.home("again", "timing").write_text(json.dumps({"cells": {f"{a}|{s}": dict(own("again", a, s, 20_000), **dict(good, param_resets_done=0), wall_s=wall) for a, s in J.plan("again", "timing")["cells"]}}))
+                assert J.may("again")["kernel_hours_the_page"] == 119.0 if ok else not refused(lambda: J.may("again"), "too dear")
     finally:
         J.OUT, Q.frozen = keep
         globals()["rec"] = own
@@ -406,6 +415,19 @@ def test_the_real_drafts_are_refused():
             continue
         text = (REPO / v["prereg"]).read_text()
         assert J.allowed(text, 1) == Q.frozen(text)
+
+
+def test_waiter_knows_the_last_unit():
+    """Page again reads at its 17th unit, not before; the number in the waiter is plate_job's."""
+    for p in J.PAGES:
+        n = len(J.units(p))
+        with tempfile.TemporaryDirectory(dir=TMP) as d:
+            fake = Path(d, "py")
+            fake.write_text(f'#!/bin/bash\ncase "$*" in *submit*) echo \'{{"cells": {{"O|1": {{"rc": 0}}}}}}\' > {d}/{p}/plate_${{4##*-}}.json;; *) echo READ;; esac\n')
+            fake.chmod(0o755)
+            env = dict(os.environ, PLATE_PY=str(fake), PLATE_OUT=d, JACK_SEAT_LOCK=d + "/lock", JACK_SEATS="99", PLATE_HOLD_S="0", PLATE_POLL_S="0")
+            go = lambda *u: subprocess.run(["bash", "scripts/plate_wait.sh", p, PIN, *map(str, u)], cwd=REPO, env=env, capture_output=True, text=True, timeout=60).stdout
+            assert "READ ONCE" not in go(*range(1, n)) and "READ ONCE" in go(n), p
 
 
 def test_waiter():

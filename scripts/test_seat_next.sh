@@ -24,4 +24,13 @@ touch "$T/out/home"; wait $p; ok "the waiter's own end is handed on" $? 4
 grep -q "HOME: timing" "$T/log"; ok "and its words" $? 0
 bash "$here/seat_next.sh" "$T/wt" again PIN timing > /dev/null; ok "a started unit is refused" $? 1
 free; ok "a refusal leaves the lock free" $? 0
+# two first units: the second gives up by default, and with NEXT_LOCK_S waits its turn
+rm -f "$T/out/seat" "$T/out/home" "$T"/out/again/*
+bash "$here/seat_next.sh" "$T/wt" again PIN 1 > "$T/log1" 2>&1 & p=$!
+sleep 1; NEXT_LOCK_S=1 bash "$here/seat_next.sh" "$T/wt" again PIN 10 > "$T/log10"; ok "an impatient second gives up" $? 1
+NEXT_LOCK_S=60 bash "$here/seat_next.sh" "$T/wt" again PIN 10 > "$T/log10" 2>&1 & q=$!
+sleep 2; [ ! -s "$T/log10" ]; ok "a patient one waits behind the first" $? 0
+touch "$T/out/seat"; sleep 5; [ -s "$T/out/again/submit_1.try.log" ] && [ -s "$T/out/again/submit_10.try.log" ]; ok "both are pushed, one after the other" $? 0
+free; ok "and the line is free again" $? 0
+touch "$T/out/home"; wait $p $q
 exit $bad

@@ -1,7 +1,7 @@
 #!/bin/bash
 # plate_wait.sh PAGE PIN UNIT...   JACK J71: fly the eaten-plate page's kernels (experiments/forge/plate_job.py) one after the other, each on the next free one
-#   of the five Kaggle-CPU seats. PAGE = three | four | hold (J73) | predicts (J74) | ways (J75) | again (J71 on the new learner) | few (fewer senses from birth); UNIT = timing or 1..20. plate_job itself refuses a page that is not FROZEN (timing: not GRANTED) at the pin.
-#   When all twenty units are home it reads ONCE. Several may run side by side.
+#   of the five Kaggle-CPU seats. PAGE = three | four | hold (J73) | predicts (J74) | ways (J75) | again (J71 on the new learner) | few (fewer senses from birth); UNIT = timing or 1..20 (again: 1..17, ruling 317). plate_job itself refuses a page that is not FROZEN (timing: not GRANTED) at the pin.
+#   When all its units are home it reads ONCE. Several may run side by side.
 #   Launch from a clean worktree at the pushed PIN: JACK_REPO=WT JACK_WATCHER=cpu JACK_DETACHED_EST_S=0 scripts/launch_detached.sh /data/jack-logs/j71/PAGE/wait_N.log bash -c 'for u in 1 2 3; do scripts/plate_wait.sh PAGE PIN $u; done'
 #   One unit a call: given several units, one lost kernel is a STOP that grounds all the later ones.
 #   Counts and locks as swap_wait.sh does. Ends in READ ONCE | HOME | STOP. PLATE_DRY=1: say what it would do now and stop.
@@ -9,6 +9,7 @@ set -u
 cd "$(dirname "$0")/.." || exit 2
 PAGE=${1:?page}; PIN=${2:?pin}; shift 2; [ $# -ge 1 ] || { echo "STOP: no unit named"; exit 2; }
 case "$PAGE" in three|four|hold|predicts|ways|again|few) ;; *) echo "STOP: no page $PAGE"; exit 2;; esac
+LAST=20; [ "$PAGE" = again ] && LAST=17   # plate_job.units; tests/test_plate_job.py holds the two together
 PY=(nice -n 19 "${PLATE_PY:-/data/venvs/jack-std/bin/python}"); O=${PLATE_OUT:-/data/jack-logs/j71}/$PAGE; mkdir -p "$O"
 LOCK=${JACK_SEAT_LOCK:-/tmp/jack-seat-queue-v2.lock}; SEATS=${JACK_SEATS:-5}
 [ "$(git rev-parse HEAD)" = "$PIN" ] || { echo "STOP: not at the pin"; exit 1; }
@@ -47,7 +48,7 @@ for U in "$@"; do
   done
 done
 [ "$*" = timing ] && { echo "$(date -u +%FT%TZ) HOME: timing"; "${PY[@]}" -m experiments.forge.plate_job timing "$PAGE"; exit; }
-for u in $(seq 1 20); do [ -s "$O/plate_$u.json" ] || { echo "$(date -u +%FT%TZ) HOME: $*"; exit 0; }; done
+for u in $(seq 1 $LAST); do [ -s "$O/plate_$u.json" ] || { echo "$(date -u +%FT%TZ) HOME: $*"; exit 0; }; done
 exec 9>"$O/read.lock"; flock 9; [ -s "$O/read.txt" ] && { echo "HOME: $*; read already"; exit 0; }
 "${PY[@]}" -m experiments.forge.plate_job read "$PAGE" > "$O/read.tmp" 2>&1 || { cat "$O/read.tmp"; echo "STOP: the reader refused"; exit 1; }
 mv "$O/read.tmp" "$O/read.txt"; echo "$(date -u +%FT%TZ) READ ONCE"; cat "$O/read.txt"

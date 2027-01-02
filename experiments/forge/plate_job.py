@@ -8,10 +8,10 @@ Every arm: forge round 4's B + K1 in its room, born_free=True, 300,000 decisions
   page hold  = hold.md        H one choice lasts HOLD["H"] decisions | B today | X HOLD["X"], which must not help (ruling 306); seeds 1741-1760, the look and the senses are today's (experiments/hold.py)
   page predicts = r6_predicts.md  P own encoder taught to predict | E the same encoder untaught | B today | C round 4's plain variation; seeds 1781-1800 (J74, experiments/predicts.py)
   page ways  = two_ways.md    S today | O a coin gives his self-taught mover a quarter of the turns | F the same, its choice taught wrongly | A that mover alone, no brain B; seeds 1761-1780 (J75)
-  page again = own_mark_again.md  page four's arms and rule on the seat's new learner, B + K1 + turned memories (ruling 303); the marks turn with his eye; seeds 1821-1840
+  page again = own_mark_again.md  page four's arms and rule on the seat's new learner, B + K1 + turned memories (ruling 303); the marks turn with his eye; seeds 1821-1837, so 17 units (ruling 317)
   page few   = few_senses.md  G all his senses (today) | N no ear, touch or motion from birth | W those three false | M motion, no ear or touch; the same learner; seeds 1841-1860
 Four: O is judged (over Z and F). S against Z, and O against S, are printed beside and decide nothing: S has no false twin on that page.
-    python -m experiments.lab_turned_learn submit pl-PAGE-UNIT PIN      UNIT = 1..20 | timing (that name, because every seat counter already counts it)
+    python -m experiments.lab_turned_learn submit pl-PAGE-UNIT PIN      UNIT = 1..20 (again: 1..17) | timing (that name, because every seat counter already counts it)
     python -m experiments.forge.plate_job cell PAGE ARM SEED [DECISIONS] | timing PAGE | may PAGE | read PAGE | odds hold | odds predicts | odds ways | odds again
 """
 from __future__ import annotations
@@ -32,7 +32,7 @@ PAGES = {"three": dict(prereg="docs/research/prereg/ripe_look.md", arms=("D", "S
          "hold": dict(prereg="docs/research/prereg/hold.md", arms=("H", "B", "X"), judged=("H", "B", "X"), seeds=tuple(range(1741, 1761)), timing_seed=1740),
          "predicts": dict(prereg="docs/research/prereg/r6_predicts.md", arms=("P", "E", "B", "C"), judged=("P", "B", "E"), seeds=tuple(range(1781, 1801)), timing_seed=1801, timing_T=20_000),
          "ways": dict(prereg="docs/research/prereg/two_ways.md", arms=("S", "O", "F", "A"), judged=("O", "S", "F"), seeds=tuple(range(1761, 1781)), timing_seed=1810, timing_T=20_000),
-         "again": dict(prereg="docs/research/prereg/own_mark_again.md", arms=("Z", "S", "O", "F"), judged=("O", "Z", "F"), seeds=tuple(range(1821, 1841)), timing_seed=1820, timing_T=20_000),
+         "again": dict(prereg="docs/research/prereg/own_mark_again.md", arms=("Z", "S", "O", "F"), judged=("O", "Z", "F"), seeds=tuple(range(1821, 1838)), timing_seed=1820, timing_T=20_000),
          "few": dict(prereg="docs/research/prereg/few_senses.md", arms=("G", "N", "W", "M"), judged=("G", "N", "W"), seeds=tuple(range(1841, 1861)), timing_seed=1861, timing_T=20_000)}
 GIVEN = {"G": "all", "N": "none", "W": "false", "M": "motion"}  # page few: ear, touch and motion as they are, blank, false, or motion alone
 TURNED = ("again", "few")                                      # pages on the learning-rule seat of 01-01: B + K1 + turned memories
@@ -44,7 +44,6 @@ SIGN = {"S": "true", "X": "false"}                             # the world's loo
 MARK = {"Z": "zero", "S": "zero", "O": "own", "F": "false"}    # pages four and again
 MARKED = ("four", "again")
 BRAIN, T, SEEDS = "R4-BK1", P.T, P.SEEDS
-UNITS = tuple(range(1, len(SEEDS) + 1))
 LIMITS = {"ways": (9., 150.), "again": (9., 120.), "few": (9., 120.)}                                  # hours a kernel, kernel-hours the page: stamped before its price was known, so no unit flies unpriced or dearer
 T_TIMING, SEED_TIMING = 30_000, 1720                           # a seed no page judges
 OUT = Path("/data/jack-logs/j71")
@@ -59,12 +58,16 @@ def seeds(page) -> tuple:
     return PAGES[page].get("seeds", SEEDS)
 
 
+def units(page) -> tuple:
+    return tuple(range(1, len(seeds(page)) + 1))
+
+
 def plan(page, unit) -> dict:
     if page not in PAGES:
         raise Refused(f"no page {page!r}")
     if unit == "timing":
         return dict(page=page, T=PAGES[page].get("timing_T", T_TIMING), cells=[(a, PAGES[page].get("timing_seed", SEED_TIMING)) for a in PAGES[page]["arms"]])
-    if not str(unit).isdigit() or int(unit) not in UNITS:
+    if not str(unit).isdigit() or int(unit) not in units(page):
         raise Refused(f"no unit {unit!r}")
     return dict(page=page, T=T, cells=[(a, seeds(page)[int(unit) - 1]) for a in PAGES[page]["arms"]])
 
@@ -341,7 +344,7 @@ def ways_fault(r, arm, decisions):
 
 def load(page) -> dict:
     out, bad = {}, []
-    for u in UNITS:
+    for u in units(page):
         if not home(page, u).exists():
             raise Refused(f"unit {u} is not home")
         got, p = json.loads(home(page, u).read_text())["cells"], plan(page, u)
@@ -365,7 +368,7 @@ def judge(page, runs) -> dict:
     arms = PAGES[page]["arms"]
     n = {a: np.array([number(runs[a, s]["lives"]) for s in seeds(page)]) for a in arms}
     g, today, twin = PAGES[page]["judged"]
-    v = P.judge(n[g], n[today], n[twin])
+    v = P.judge(n[g], n[today], n[twin], len(seeds(page)))
     if page == "hold":
         v = hold_says(v, P.over(n[today], n[twin]))
     if page == "predicts":
@@ -560,7 +563,7 @@ def timing(page) -> dict:
         if any(v.get("error") or v.get("rc") for v in toy.values()):
             raise Refused(f"the known answer is not whole: { {k: v.get('error', '')[-200:] for k, v in toy.items()} }")
         more = known(list(toy.values()))
-    return dict(more, hours_a_cell={a: round(x, 2) for a, x in h.items()}, hours_a_kernel=round(max(h.values()), 2), kernel_hours_the_page=round(max(h.values()) * len(UNITS), 1))
+    return dict(more, hours_a_cell={a: round(x, 2) for a, x in h.items()}, hours_a_kernel=round(max(h.values()), 2), kernel_hours_the_page=round(max(h.values()) * len(units(page)), 1))
 
 
 def may(page) -> dict:
@@ -591,7 +594,7 @@ if __name__ == "__main__":
         elif a == ["odds", "ways"]:
             ways_odds()
         elif a == ["odds", "again"]:
-            again_odds()
+            again_odds(n=len(seeds("again")))
         elif a == ["odds", "few"]:                             # printed O = G over N, F = W over N
             again_odds(truths=FEW_TRUTHS)
         elif a[:1] == ["read"]:

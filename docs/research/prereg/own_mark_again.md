@@ -11,7 +11,7 @@ and ruling 303 asks that yes again there "before anything is adopted". It is not
 **Prior.** Published: turned memories are the floor SAC baselines stand on (2203.04439); no reinforcement learner with such a mark was found (`own_mark.md`, one search); worlds show an unripe plant or remove it (PUBLISHED_PRIORS §40).
 Ours: above, and the look: 17 of 17 brains steer by the mark.
 
-**Arms**, all on B + K1 + turned memories (`lab_turned_learn.TurnedReplay`), 300,000 decisions, `born_free=True`, 20 new seeds 1821–1840, one seed's arms in one Kaggle CPU kernel:
+**Arms**, all on B + K1 + turned memories (`lab_turned_learn.TurnedReplay`), 300,000 decisions, `born_free=True`, 17 new seeds 1821–1837 (ruling 317; written as 20, cut by price before any cell lived; 1838–1840 are never added after a read), one seed's arms in one Kaggle CPU kernel:
 | arm | what he wears | world |
 |---|---|---|
 | Z | 16 zeros | today |
@@ -25,15 +25,15 @@ These kernels keep his nets **with the scales of his senses**, which page `four`
 
 **Rule:** `ripe_page.judge`, unchanged: late half (150–300k), paired sign-flip, .025 for each of meals and starvations; a yes only with O over BOTH Z and F on the SAME number.
 
-**Odds** (`plate_job odds again`, 2,000 draws; the seat's own twenty runs on file, seeds 1481–1500, over 150–300k: 3.68 meals per 1k, 2.9 starvations per 100k; seeds not paired).
+**Odds** (`plate_job odds again`, 2,000 draws; the seat's own twenty runs on file, seeds 1481–1500, over 150–300k: 3.68 meals per 1k, 2.9 starvations per 100k; seeds not paired). Redrawn 01-02 at 17 seeds.
 | O's truth: meals / starvations | any yes | "lives longer" among them | not shown |
 |---|---|---|---|
-| the same / the same | .002 | .00 | .96 |
-| 1.1 × / 0.9 × | .62 | .00 | .26 |
-| 1.2 × / 0.8 × | .89 | .03 | .07 |
-| 1.35 × / 0.66 × (as before) | 1.00 | .39 | .00 |
-| 1.5 × / 0.5 × | 1.00 | .97 | 0 |
-| 1.35 × / 0.66 ×, the false mark as good | .02 | .00 | .00 |
+| the same / the same | .005 | .00 | .96 |
+| 1.1 × / 0.9 × | .58 | .01 | .27 |
+| 1.2 × / 0.8 × | .88 | .04 | .08 |
+| 1.35 × / 0.66 × (as before) | .99 | .38 | .00 |
+| 1.5 × / 0.5 × | 1.00 | .94 | 0 |
+| 1.35 × / 0.66 ×, the false mark as good | .02 | .00 | .00 (.97: above today, not above the false mark) |
 
 **The page sees meals well and starvations poorly,** because he now starves about four times in a judged half. A repeat of .66 × would be called "lives longer" only two times in five: silence on starvations is not "no fewer".
 **My forecast: 1.1–1.2 × meals; a yes two times in three, by meals alone.**
@@ -42,7 +42,7 @@ These kernels keep his nets **with the scales of his senses**, which page `four`
 All five records are whole by the reader's own check, can be written down, and keep his nets with the scales of his senses. Not covered: 300,000 decisions themselves, their hours and their memory on the kernel.
 
 **Price.** Page `four` flew its 80 cells for 112 kernel-h. A timing cell first (20,000 decisions an arm, seed 1820, which no page judges); `plate_job may` refuses above 9 h a kernel or 120 kernel-h the page.
-**Timed 01-02 04:31Z** (seed 1820, four cells whole, only hours asked): 6.87 h a kernel, **137 kernel-h the page: over 120, so it does not fly as written.** 17 seeds would be 117: a yes at 1.1 × .58 of the time (.62 at 20), at 1.2 × .88 (.89), at the old effect .99, by luck .005. INBOX asks.
+**Timed 01-02 04:31Z** (seed 1820, four cells whole, only hours asked): 6.87 h a kernel, 137 kernel-h the page at 20 seeds, over 120. **Ruling 317: 17 seeds, 117 kernel-h; the cap of 120 stays.** `plate_job may again` passes (116.7). The three seeds cost .01–.04 of a chance to see a tenth or a fifth.
 
 **Branches, written blind.** **yes** → INBOX: the race for a LEARNED memory of what he emptied is run on the new seat; the mark itself seats nothing (ruling 299: it is carried for him) ·
 **O over Z only** → any added marks help; not adopted · **NOT SHOWN** → the gain belonged to the old learner, or is under a tenth; the learned-memory race must show its own worth on the new seat first; INBOX ·

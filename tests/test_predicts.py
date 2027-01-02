@@ -149,7 +149,7 @@ def test_the_read():
             Path(d, "predicts").mkdir()
 
             def says(better):
-                for u in J.UNITS:
+                for u in J.units("predicts"):
                     J.home("predicts", u).write_text(json.dumps({"cells": {
                         f"{a}|{s}": rec(a, s, meals=better.get(a, (10, 5))[0] + s % 3, die=better.get(a, (10, 5))[1]) for a, s in J.plan("predicts", u)["cells"]}}))
                 return J.judge("predicts", J.load("predicts"))

@@ -107,7 +107,7 @@ def planted(d, better):
     """20 whole records an arm; meals and starvations as asked."""
     import json
     J.OUT = Path(d)
-    for u in J.UNITS:
+    for u in J.units("ways"):
         cells = {}
         for a, s in J.plan("ways", u)["cells"]:
             r = Q.rec("ways", a, s, meals=better.get(a, (10, 5))[0] + s % 3, die=better.get(a, (10, 5))[1])
