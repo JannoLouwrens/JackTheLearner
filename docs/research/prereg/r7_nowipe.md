@@ -1,6 +1,8 @@
 # Forge round 7: with turned memories, can his nets be left alone? (`experiments/forge/r7_nowipe.py`; plan part: Learning to eat; seat: Learning core)
 
-**STATUS: DRAFT 2027-01-02 by FORGE. Nothing flown. FORGE freezes it under J78 (ruling 320) once it is priced at ≤ 125 kernel-h and every test passes.**
+**STATUS: FROZEN 2027-01-02 13:35Z (JACK, in FORGE's place, under order J78 and ruling 320), 44 cells, before its price is known and before any learner is judged.**
+It flies only if its timing kernel comes home whole and prices it at ≤ 125 kernel-h and ≤ 11.5 h a kernel; `r7_nowipe submit` itself refuses a unit otherwise. Unpriced or dearer → nothing flies, and a worker writes it in INBOX.
+Why stamped first, as page `sign` was: rule, arms, seeds and size do not depend on the price, and `scripts/go_when_timed.sh` can then launch it the minute it is priced, with nobody awake. Drafted by FORGE; nothing of the rule has moved since.
 **TIMING GRANTED by ruling 316**: one kernel, N and V, 60,000 decisions, at most 3 kernel-h. Each flies twice (seeds 1898 and 1899, which no page judges), so the machine is as full as a page's
 unit makes it; that costs no more kernel-hours. N must report 0 redraws and V 1. Hours only; never compared with T.
 

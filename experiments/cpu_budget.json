@@ -4358,12 +4358,12 @@
         "detached:run_1461.log": 543.91,
         "detached:run_1466.log": 696.32,
         "detached:turn0.log": 869.46,
-        "detached:wait_1.log": 2000.47,
-        "detached:wait_2.log": 2102.64,
-        "detached:wait_3.log": 1052.31,
-        "detached:wait_timing.log": 266.7
+        "detached:wait_1.log": 2002.46,
+        "detached:wait_2.log": 2106.15,
+        "detached:wait_3.log": 1052.42,
+        "detached:wait_timing.log": 267.86
       },
-      "used_s": 34161.44
+      "used_s": 34168.21
     }
   },
   "last_child_s": {
