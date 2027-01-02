@@ -4342,15 +4342,15 @@
     },
     "2027-01-02": {
       "by_spec": {
-        "detached:a_eye_1.log": 139.59,
+        "detached:a_eye_1.log": 149.9,
         "detached:run_1461.log": 543.91,
         "detached:run_1466.log": 696.32,
-        "detached:wait_1.log": 397.07,
-        "detached:wait_2.log": 416.73,
-        "detached:wait_3.log": 236.77,
-        "detached:wait_timing.log": 7.96
+        "detached:wait_1.log": 404.85,
+        "detached:wait_2.log": 423.54,
+        "detached:wait_3.log": 240.29,
+        "detached:wait_timing.log": 8.28
       },
-      "used_s": 2438.35
+      "used_s": 2467.09
     }
   },
   "last_child_s": {
