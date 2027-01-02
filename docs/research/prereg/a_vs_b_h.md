@@ -1,6 +1,8 @@
 # A-VS-B-H: brain A beside the seat's brain B, in the same rooms, on the same eye, at 300,000 decisions
 
-**STATUS: DRAFT 2027-01-02 (JACK worker). Nothing has flown, and only a sitting freezes this or grants its timing cell. A PILOT: whatever it says, no brain is chosen by it** (PLAN asks 1M decisions, about twenty runs and the battery).
+**STATUS: FROZEN 2027-01-02 by the Director (ruling 321), before J69 is read and before any B cell lived. A PILOT: whatever it says, no brain is chosen by it** (PLAN asks 1M decisions, about twenty runs and the battery).
+The match is taken as written: one body of B, 300,000 decisions in each room, against A's four bodies. That favours B where a room can be learned, so an "A" here is the stronger word of the two and a "B" must be quoted with that sentence.
+**TIMING GRANTED by ruling 321: one timing kernel on a free GPU, only after J69's four pairs of the week are home and if the quota left covers it.** The page's nine kernels fly in W55 (from 01-16), unless a sitting holds them because the room has changed (J76).
 
 Plan: part His brain, stage 2, step 4. Serves M3; philosophy 3 and 4. It is the page J69's branch "A's eye pays → the A-against-B page is sized for the sitting" asks for, sized before J69 is read.
 

@@ -1,6 +1,6 @@
 # His own mark, asked again on the new learner (`plate_job` page `again`; plan parts: Learning to eat + Memory; ruling 303)
 
-**STATUS: DRAFT 2027-01-02 (JACK), written before any cell of it lived.** No page cell flies from a draft.
+**STATUS: FROZEN 2027-01-02 by the Director (ruling 318), before any page cell lived.** Rule, arms, 17 seeds and limits as written. S over Z is printed beside; whether the WORLD shows the empty plate is judged on its own page (J76), not here.
 **TIMING GRANTED by ruling 315: one kernel, one 20,000-decision cell of each arm (seed 1820, judged by no page).**
 
 **Why again.** `own_mark.md` said yes on B + K1: 1.35 × meals, .66 × starvations, over today and over the false mark. Turned memories have since taken the learning-rule seat,

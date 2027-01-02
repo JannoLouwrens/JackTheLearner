@@ -1,6 +1,7 @@
 # Forge round 6: brain B that also predicts what comes next (`experiments/predicts.py`, page `predicts` of `experiments/forge/plate_job.py`; J74, ruling 305; plan part: His brain; seat Learning core)
 
-**STATUS: FROZEN 2026-12-29 by the Director (ruling 311): choice 3, all TWENTY seeds (1781–1800), four arms, 300,000 decisions, `born_free=True`; read once.** The price limit for this page is 170 kernel-h; a gain of a quarter is still missed about one time in two, so NOT SHOWN is never written as "no better".
+**STATUS: HELD 2027-01-02 by the Director (ruling 319), blind: two of its twenty units flew (11 home, 12 in the air), none was opened.** It asks for a gain over a learner that lost its seat on 01-01 (turned memories: 1.36 × meals, .37 × starvations). The two units are kept and never read as a result. The question is asked again on the new seat (J77).
+(was: **STATUS FROZEN 2026-12-29 by the Director (ruling 311): choice 3, all TWENTY seeds (1781–1800), four arms, 300,000 decisions, `born_free=True`; read once.** The price limit for this page is 170 kernel-h; a gain of a quarter is still missed about one time in two, so NOT SHOWN is never written as "no better".)
 **TIMING GRANTED by order J74 (ruling 305): one kernel, one 20,000-decision cell of each arm (seed 1801, judged by no page), at most an hour.**
 
 **Question.** Does teaching brain B's own encoder to predict his next moment make him eat more or starve less? If yes, brain A must beat THIS arm, not plain B.
