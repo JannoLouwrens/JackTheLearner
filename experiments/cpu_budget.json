@@ -4348,15 +4348,15 @@
         "T0.14": 49.66,
         "T0.28": 98.26,
         "T0.29": 184.13,
-        "detached:a_eye_1.log": 930.87,
+        "detached:a_eye_1.log": 941.47,
         "detached:run_1461.log": 543.91,
         "detached:run_1466.log": 696.32,
-        "detached:wait_1.log": 912.91,
-        "detached:wait_2.log": 867.95,
-        "detached:wait_3.log": 472.95,
+        "detached:wait_1.log": 935.06,
+        "detached:wait_2.log": 948.84,
+        "detached:wait_3.log": 483.51,
         "detached:wait_timing.log": 107.65
       },
-      "used_s": 5130.2
+      "used_s": 5254.4
     }
   },
   "last_child_s": {
