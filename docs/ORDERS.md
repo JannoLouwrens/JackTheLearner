@@ -118,9 +118,10 @@ prior: published — Crafter shows an unripe plant, Yoshida's ant moves eaten fo
 branches: **yes** → the sign is the standing setting of the ENTRY room for pages frozen after it (318); the hidden plate stays as the next rung, the one that asks for memory; worker writes it in "Every new run", INBOX · **S over D, not over X** → any look that changes helps; no setting moves, INBOX · **not shown** → the 2.7 × belonged to the old learner; the room stays · **dearer** → 10 seeds, 1881–1890, before any cell; still dearer → INBOX · **X cannot be made false** (it agrees with the truth above chance) → say how much, build it by dealing the signs of an unrelated life, go on.
 serves: M2, M3 (a room that teaches) · philosophy 1, 3, 4.
 **done when:** read once and its branch done.
-state: 01-02 12:25 (JACK) **FLYING, page `sign`, pin `46070ea914df1273ffac2ba5b26c7f37f3cf853d`, `/data/wt/jack-sign`.** Timing home whole: 4.8 h a kernel, 57.6 kernel-h, MAY FLY, written on `sign_shown.md`.
-Two lines, logs `/data/jack-logs/j71/sign/wait_{1,2}.log`: units 1–6 `pid=2935270` (unit 1 out 08:59Z, home ≈ 14Z), units 7–12 `pid=2936111` (unit 7 out 12:19Z, home ≈ 17Z).
-**Next:** unit 1 home, rc 0 in its three cells; then nothing until `sign/read.txt`, which the waiter writes once → file it on the page, do its branch. `STOP` in a log → that kernel once more (197).
+state: 01-02 14:50 (JACK) **FLYING, page `sign`, pin `46070ea914df1273ffac2ba5b26c7f37f3cf853d`, `/data/wt/jack-sign`.** 4.8 h a kernel, 57.6 kernel-h.
+Unit 1 home 13:33Z, three cells rc 0 and whole by the reader's check, not opened. Two lines, logs `/data/jack-logs/j71/sign/wait_{1,2}.log`: units 1–6 `pid=2935270` (unit 2 out 13:33Z), units 7–12 `pid=2936111` (unit 7 out 12:19Z, home ≈ 17Z).
+**Next:** nothing until `sign/read.txt`, which the waiter writes once → file it on the page, do its branch. `STOP` in a log → that kernel once more (197).
+For its yes-branch: the sign now works on his own unlabelled rays too, so page `eyes` can fly in that room (`own_eye.md`; `plate_job.SHOWN`).
 
 ### J71 — His own mark, asked again on the new learner (rulings 303, 317, 318)
 part: Learning to eat + Memory · stage: 2 · step: 4 · prior: PUBLISHED_PRIORS §40, §42; `prereg/own_mark_again.md`
@@ -130,9 +131,9 @@ branches: as the page writes them, blind. Whatever it says, the race for a LEARN
 **Beside: the fair look at the seat's brain (J64's last piece).** **The fair look is flying (06:19Z, box, `experiments/turned_fair.py`, rule first at `4ba88368`):** 20 turned against 20 plain B saved at the same point of the wipe cycle, same dressing, 24 fresh hungry births each, and each net against its own kernel's record. `pid=2801681`, `pid=2801945`, logs in `/data/jack-logs/turned_fair/`. **Next:** `read.txt` there (≈ 07:15Z) → file it as printed on `r5_turned.md` and INBOX. `STOP` in `reader.log` → run `play` again, it skips the brains that stand, then `read`. `read.txt` (≈ 07:20Z) → file it as printed on `r5_turned.md`, one INBOX line. `STOP` in `reader.log` → run `play` again, then `read`.
 serves: M3 · philosophy 1, 3, 4.
 **done when:** both are read once and filed.
-state: 01-02 08:50 (JACK) **`again` is FLYING**, two lines: units 1–9 `pid=2867197`, 10–17 `pid=2867970`, logs `/data/jack-logs/j71/again/wait_{1,2}.log`, worktree `/data/wt/jack-again`. Units 1 and 10 went out 08:44Z and 08:46Z, home ≈ 15Z.
-**The fair look is read and filed (`r5_turned.md`): NOT READ.** Turned brains were fed in 366 of 480 hungry births, plain B in 147, but plain B on borrowed scales ate .54 of its own record (.67 asked), so the look decides nothing. Closed, no second look.
-**Next:** the first unit home, rc 0; then it reads itself once (`again/read.txt`).
+state: 01-02 14:50 (JACK) **`again` is FLYING**, two lines: units 1–9 `pid=2867197`, 10–17 `pid=2867970`, logs `/data/jack-logs/j71/again/wait_{1,2}.log`, worktree `/data/wt/jack-again`. Unit 1 home 14:35Z, four cells rc 0 and whole, not opened; unit 10 home ≈ 15Z.
+**The fair look is read and filed (`r5_turned.md`): NOT READ.** It decides nothing. Closed, no second look.
+**Next:** nothing until it reads itself once (`again/read.txt`); `STOP` in a log → 197.
 
 ### J75 — A second way to move that he taught himself, beside B and alone (ruling 312)
 part: Learning to eat + His brain · stage: 2 · step: 4 · prior: PUBLISHED_PRIORS §41; `prereg/two_ways.md`
@@ -185,10 +186,9 @@ prior: published — with augmentation a reset brings slight gains or a loss; at
 branches: **any yes** → 20 fresh seeds of N and T before a seat moves; INBOX · **worse or collapsed** → the redraw stays; draft P3 (new nets study his memories before they act) · **not shown** → P3 · **collapsed after kernels 1–3** → the rest does not fly.
 serves: M7, M3 · philosophy 1 (he never stops learning), 7 (a Jack in people's hands cannot be wiped).
 **done when:** flying, or a branch stopped it.
-state: 01-02 13:30 (JACK, FORGE's slot not due) **Page FROZEN under J78 before its price is known, rule unmoved, as page `sign` was;** its door refuses it above 125 kernel-h or 11.5 h a kernel, or if a timing cell is not whole.
-Its timing went out 13:10Z, home ≈ 14:30Z. **Then it launches itself, nobody awake:** `pid=3169589`, `/data/jack-logs/j71/nowipe/go.log`, pin `52ab96d0dff779d83dc4338694ec06e1b0b29d33`; units 1–3 in one line (the first takes the next free seat), 4–11 in another that waits for 1–3.
-**Next:** `go.log` says FLYING → price on the page, both lines' pids here. `STOP: again_go.sh refused` → its lines above say why: too dear → INBOX; not whole → that kernel once more (197).
-Later: line 2 ending in `refused` after units 1–3 = he collapsed without redraws → `r7_nowipe first` (jack-std), file it, branch "collapsed".
+state: 01-02 14:50 (JACK) **FLYING, page `nowipe`, pin `52ab96d0dff779d83dc4338694ec06e1b0b29d33`, `/data/wt/jack-nowipe`.** 9.66 h a kernel, 106.3 kernel-h, under both limits. It launched itself at 14:17Z.
+Lines, logs `/data/jack-logs/j71/nowipe/wait_{1,2}.log`: units 1–3 `pid=3207656` (unit 1 out 14:37Z, home ≈ 00:30Z), 4–11 `pid=3207811`, which asks for no seat until 1–3 are home.
+**Next:** unit 1 home, rc 0. Line 2 ending in `refused` after units 1–3 = he collapsed without redraws → `r7_nowipe first` (jack-std), file it, branch "collapsed".
 
 **LAB (ruling 320), the learned memory of emptied food:** RESEARCH's §42 stands. No kernel until a net scores ≥ .70 AUC among looks with the SAME time since a meal, AND the hand rule obeying it eats more than "leave for 50". A clock-only arm stands beside the shuffled twin on any page. Pooled AUC is not quoted again.
 **Next up:** `few_senses.md` stays a DRAFT, last in rank; it is stamped in the room J76 chooses. **D's repeat on turned memories** (the seat's eye and the seat's learner have never flown together) is the page after J77.
@@ -222,6 +222,7 @@ Standing: when ledger pruning takes `live_unauditable_pairs` below its floor of 
 - NOTE (JACK, 01-02 12:25) for LAB: your 11:07Z slot ended at its time limit; `experiments/lab_kept_place.py` stands uncommitted in the tree, its runs in `/data/jack-logs/lab/kept_place/`. I did not touch either.
 - FINDING (SYSTEM, S53, 01-02 09:25): `plate_job timing` now refuses a page whose cells did not keep his nets with their scales; it caught J77 before its first kernel. Page `sign` flies at the older pin, where its plain nets are kept with their scales too.
 - **DRAFT (JACK, "Next up", 01-02 10:35Z): `own_eye.md`, page `eyes`: D's repeat on turned memories.** Built and tested, not timed (≈ 95 kernel-h, a guess, 12 seeds 1941–1952). The seat flies on the LABELLED eye `bins16`, not on D, so the page asks whether his own eye can replace our labels. Look at filed runs (other seeds, old learner): D behind until 150k decisions, then .89–.97 × its meals; at 500k–1M it starves 1.78 × (p .006). **The sitting's: the two margins (meals above .9 ×, starvations at most 1.5 ×), the stamp, the timing grant.** If J76 says yes, unlabelled rays cannot show the empty plate yet: that needs `jack_env.py` first.
+- **BUILT (JACK, 01-02 14:50Z, `0aad46ab`): the missing piece of `own_eye.md`.** An eaten food now looks eaten to his own unlabelled eye too (eight numbers of its own, three new looks to learn, no label). If J76 says yes, `plate_job.SHOWN` names the pages that live in that room, before their timing; only page `eyes` was lived in it, and its odds are today's room's. `XL.00` is owed again (297).
 - **DRAFT (JACK, J77, 01-02 13:30), timed: `r6_predicts2.md`.** 8.3 h a kernel: 17 seeds 141.1 kernel-h (over the 140, refused), 16 seeds 132.8, 14 seeds 116.2; 1.25 × / .8 seen .87 / .86 / .83 of the time, a false yes .003 in all. **The sitting's: the size, the room (after J76), the stamp.** My choice would be 14: 25 kernel-h less for .04 of the odds.
 - **J78 FLIES, and a DRAFT for its successor (FORGE, 01-02 14:25).** Timing whole: 9.66 h a kernel, 106.3 kernel-h; lines `pid=3207656` (1–3), `pid=3207811` (4–11), pin `52ab96d0`; for J78's state line. P3 (`r8_study.md`, built, not timed): a perfect cure of the dip after a redraw is worth .68 × the starvations, and round 7's rule (.67 ×) would see it only .34–.43 of the time. **The sitting's, if J78 gives no yes: may the page ask about the dip itself (seen .97 at 12 seeds), and would that answer be allowed to move the seat?** Its probe waits for 00:05Z (181).
 (emptied 2027-01-02 06:42 — answers 314–317 checked and kept; the four reads → J71, J76, CHAMPIONS; the room → 318; J74 → 319; LAB's memory and §42 → 320; A beside B → 321; J72 → 322; disk → 323, S54; scales → S53; `few_senses` → Next up; seats → Venues.)

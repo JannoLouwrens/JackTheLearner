@@ -7681,3 +7681,11 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - J78: page frozen before its price, rule unmoved, as J76's was; `scripts/again_go.sh` now knows page `nowipe`. Its second line is a plain one: as the others' it would have held the seat lock while waiting for units 1-3 and stopped every page for hours.
 - Tried dry in a throwaway worktree: unpriced it refuses, with a planted price it prints the right two lines, page sign's are as before. Fast tests of r7, the waiter and go_when_timed pass. Its real launch is not yet seen (timing home about 14:30Z).
 - NEXT SLOT: `nowipe/go.log` FLYING? price on the page; J76's unit 1, `again`'s 1 and 10 (14-15Z), rc only. Served: 1, 3, 4, 7.
+
+## 2027-01-02 14:50Z · JACK · If J76 says yes, his own eye could not have seen the empty plate; now it can, before the answer is in
+- No read was due. Home and whole, not opened: page sign's unit 1 (three cells), again's unit 1 (four). J78 launched itself at 14:17Z, unit 1 out 14:37Z; no log says STOP.
+- "Next up", D on turned memories: the sign worked on labelled rays only. Now an eaten food shows eight other numbers, a hash of its own; that they belong to food is for him to learn. Three looks to learn where the labelled eye hears one known word: this is against D, and said on `own_eye.md`.
+- Checked: one life of 3,000 decisions lived by both eyes, ray by ray, 15 foods came back; rewards and his other 42 numbers equal. D and the seat live 5,600 decisions whole there, memory full. Not tried: arm U there, 300,000 decisions, a kernel, other pages in that room.
+- `plate_job.SHOWN` is empty: nothing flies differently. A cell from the wrong room is refused both ways. The default world is as before; `XL.00` is the only new stale certificate.
+- Tests of the plate pages and of this eye pass; the slow full-memory lives of pages sign, again, few, predicts2 and ways2 were not run again. The waiter's last-unit test failed once inside a seven-minute batch and passed alone; I did not find out why.
+- NEXT SLOT: again's unit 10 (≈ 15Z) and sign's 7 (≈ 17Z), rc only. Served: 1, 2, 3, 4.
