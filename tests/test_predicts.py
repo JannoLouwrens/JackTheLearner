@@ -124,7 +124,9 @@ def test_true_lives(page="predicts"):
         return seen[-1]
     B.make_b = sized
     try:
-        R = {a: dict(J.cell(page, a, seed, n), rc=0) for a in "PEBC"}
+        with tempfile.TemporaryDirectory(dir="/data/tmp") as d:      # with its nets kept, as in the kernel: P and E crashed there until 01-02, after every decision was lived
+            R = {a: dict(J.cell(page, a, seed, n, keep=d), rc=0) for a in "PEBC"}
+            assert all(r["kept"] is True and np.load(f"{d}/actor_{page}_{a}_{seed}.npz")["mean"].shape == (122,) for a, r in R.items()), {a: r["kept"] for a, r in R.items()}
         assert B.make_b is sized
     finally:
         B.make_b = was
@@ -168,7 +170,7 @@ def test_one_turn_for_look_push_and_next_look():
 def rec(a, s, T=300_000, meals=10, die=0):
     lives = [dict(decisions=5000, floor_meals=meals, apples=0, cause="energy" if i % 10 < die else "capped") for i in range(T // 5000)]
     lives[-1]["decisions"] += J.due(T) - T
-    return dict(page="predicts", plate=a, seed=s, born_free=True, rc=0, decisions=J.due(T), senses=122, lives=lives, wall_s=1000., looks_with_food=[10, 10], nearest_feeds=[2, 5],
+    return dict(page="predicts", plate=a, seed=s, born_free=True, kept=True, rc=0, decisions=J.due(T), senses=122, lives=lives, wall_s=1000., looks_with_food=[10, 10], nearest_feeds=[2, 5],
                 looks_with_a_mark=[0, 0], param_resets_done=5 if T == 300_000 else 0, pilot_arm="R4-C5" if a == "C" else "R4-BK1", weight={"P": 10., "E": 0.}.get(a), updates=T,
                 latent=dict(directions=9., miss_ratio=.5) if a in "PE" else None)
 

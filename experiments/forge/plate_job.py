@@ -174,6 +174,24 @@ def beside(measure, m) -> dict:
         return dict(looks=None, share=None, agree=None, not_taken=repr(e)[:200])
 
 
+def keep_brain(keep, name, m):
+    """His nets with the scales of his senses, or neither (S53). True, or why not: a save that fails never costs the lived life, and timing() refuses a page that cannot.
+    actor_NAME.npz holds the scales, and a plain actor's layers too; an actor of another shape (page predicts2, P and E) is in brain_NAME.zip only."""
+    from experiments import watch_b as W
+    try:
+        venv = m.get_vec_normalize_env()
+        s = W.scales(venv)
+        try:
+            s = W.snapshot(m, venv)
+        except ValueError:                                     # not the plain actor
+            pass
+        np.savez(Path(keep, f"actor_{name}.npz"), **s)
+        m.save(str(Path(keep, f"brain_{name}.zip")))
+        return True
+    except Exception as e:
+        return repr(e)[:200]
+
+
 def cell(page, arm, seed, decisions=T, keep=None) -> dict:
     from experiments import pilot_b as b, pilot_b2 as b2
     R, h, made, own_make, own_b, own_cfg, own_lives = b2.PILOT_RULE, {}, [], b2.make_world, b.make_b, b2.arm_cfg, b.PilotLives
@@ -227,17 +245,10 @@ def cell(page, arm, seed, decisions=T, keep=None) -> dict:
         q = getattr(m, "replay_buffer", None)
         r.update(turned=bool(getattr(q, "push", False) and not getattr(q, "still", True)), marks_turned=bool(getattr(q, "marks", False)))
     if keep:
-        if made:
-            m = made[-1][0] if isinstance(made[-1], tuple) else made[-1]
-            m.save(str(Path(keep, f"brain_{page}_{arm}_{seed}.zip")))
-        if page in ("ways", *TURNED):                          # for the 24 dry lives after the read: his actor with the scales of his senses, and the mover's nets
-            if made:
-                from experiments.watch_b import snapshot
-                np.savez(Path(keep, f"actor_{page}_{arm}_{seed}.npz"), **snapshot(m, m.get_vec_normalize_env()))
-            if page == "ways" and arm in WAYS:
-                from experiments.lab_own_choice import keep as keep_mover
-                keep_mover(h["two"].me, str(Path(keep, f"mover_{page}_{arm}_{seed}.pt")))
-        r["kept"] = True
+        r["kept"] = keep_brain(keep, f"{page}_{arm}_{seed}", made[-1][0] if isinstance(made[-1], tuple) else made[-1]) if made else True
+        if page == "ways" and arm in WAYS:
+            from experiments.lab_own_choice import keep as keep_mover
+            keep_mover(h["two"].me, str(Path(keep, f"mover_{page}_{arm}_{seed}.pt")))
     return r
 
 
@@ -594,6 +605,9 @@ def timing(page) -> dict:
     bad = {a: fault(c.get(f"{a}|{s}"), page, a, s, p["T"], as_flown(a)) for a, s in p["cells"]}
     if any(bad.values()):
         raise Refused(f"not whole: {bad}")
+    lost = {a: c[f"{a}|{s}"].get("kept") for a, s in p["cells"] if c[f"{a}|{s}"].get("kept") is not True}
+    if lost:
+        raise Refused(f"his nets are not kept with the scales of his senses: {lost}")
     h = {a: c[f"{a}|{s}"]["wall_s"] / 3600 * T / p["T"] for a, s in p["cells"]}
     more = {}
     if page in PREDICTS:                                     # 20,000 decisions hold 5,000 of warm-up, which cost next to nothing: scale by the decisions he learned on, a little dear

@@ -68,9 +68,8 @@ def cell(arm, seed, T=T_DEC, keep=None) -> dict:
     m = made[-1][0] if isinstance(made[-1], tuple) else made[-1]          # read off the learner that lived, not off the arm's name
     r.update(r7=arm, rc=0, turned=isinstance(m.replay_buffer, TurnedReplay), redraws=int(getattr(m, "reset_idx", 0)))
     if keep:
-        from experiments.watch_b import snapshot
-        m.save(str(Path(keep, f"brain_{arm}_{seed}.zip")))
-        np.savez(Path(keep, f"actor_{arm}_{seed}.npz"), **snapshot(m, m.get_vec_normalize_env()))
+        from experiments.forge.plate_job import keep_brain
+        r["kept"] = keep_brain(keep, f"{arm}_{seed}", m)
     return r
 
 

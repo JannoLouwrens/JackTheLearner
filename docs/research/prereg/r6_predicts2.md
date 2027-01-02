@@ -37,6 +37,7 @@ Far above the order's floor of .4: the new seat's twenty runs differ much less f
 
 **Tests** (`tests/test_predicts.py`, `tests/test_plate_job.py`), 01-02: on turned memories P with weight 0 is E number for number, and with the loss it is not · look, push and next look of each row fit one and the same turn, and the rows are not all turned alike · planted reads, and a cell that did not learn on turned memories is refused.
 Full memory in his world, learning on, 5,600 decisions, seed 1918: P, E, B and C all whole by the reader's own check, and each refused when it is another learner. His inner picture there, one young net: P uses 11.0 directions and misses .73 of "nothing changes", E uses 2.0 (the critic pulls 8.2 on P's encoder, the prediction 14.7). Not covered: 300,000 decisions.
+Mended 01-02 before any kernel (S53): P and E crashed while saving their nets, after every decision was lived; the tests had not saved any. All four arms now keep nets and scales in that test.
 
 **Branches, written blind.** **yes** → INBOX: P is the arm brain A must beat, and a candidate for the Learning core seat · **above today, not above E** → the extra layers, not the loss · **above both, not above plain variation** → no yes · **predicting costs him** → closed for brain B · **not shown** → "this build did not help him", not "prediction does not help" · a cell not whole → its kernel once more (197).
 **END-FIT:** as `r6_predicts.md`; the turn holds for a ring eye, not for legs (`r5_turned.md`).

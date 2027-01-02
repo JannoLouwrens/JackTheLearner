@@ -8,6 +8,7 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+from types import SimpleNamespace
 
 import numpy as np
 
@@ -29,18 +30,24 @@ def refused(f, words):
         raise AssertionError(f"not refused: {words}")
 
 
+class Net:
+    """A learner that can only be kept: its senses' scales, or none."""
+    def __init__(self, scaled=True):
+        rms = SimpleNamespace(mean=np.zeros(3), var=np.ones(3))
+        self.venv = SimpleNamespace(obs_rms=rms, epsilon=1e-8, clip_obs=10.) if scaled else None
+
+    def save(self, p):
+        Path(p).write_text("net")
+
+    def get_vec_normalize_env(self):
+        return self.venv
+
+
 def lived(page, arm, seed=1720, n=700, blind=False):
     """cell() with the learner taken out: the hand rule lives in exactly the world run_b would be given."""
     from experiments.j24_bins_forager import BinsForager
     from experiments import watch_b
     seen, was, snap = [], (B.run_b, B.make_b, B2.make_world), watch_b.snapshot
-
-    class Net:
-        def save(self, p):
-            Path(p).write_text("net")
-
-        def get_vec_normalize_env(self):
-            return None
 
     def no_learner(s, T, world=None, partial_path=None, **kw):
         assert kw["ent_coef"] == "auto" and kw["param_resets"][0] == 50_000
@@ -63,7 +70,7 @@ def lived(page, arm, seed=1720, n=700, blind=False):
     try:
         with tempfile.TemporaryDirectory(dir=TMP) as d:
             r = J.cell(page, arm, seed, n, keep=d)
-            assert sorted(os.listdir(d)) == [f"actor_{page}_{arm}_{seed}.npz"] * (page in ("few", "sign")) + [f"brain_{page}_{arm}_{seed}.zip"]
+            assert sorted(os.listdir(d)) == [f"actor_{page}_{arm}_{seed}.npz", f"brain_{page}_{arm}_{seed}.zip"] and r["kept"] is True
         assert B.make_b is fake and B2.make_world is was[2], "the patches must be taken off again"
     finally:
         B.run_b, B.make_b, watch_b.snapshot = *was[:2], snap
@@ -158,7 +165,7 @@ def rec(page, a, s, T=J.T, meals=10, die=0):
     lives = [dict(decisions=5000, floor_meals=meals, apples=0, cause="energy" if i % 10 < die else "capped") for i in range(T // 5000)]
     lives[-1]["decisions"] += J.due(T) - T
     more = dict(hold=J.HOLD.get(a, 1), updates=T, param_resets_done=5 if T == J.T else 0, gap=dict(looks=900, share=.03, agree=.4)) if page == "hold" else {}
-    return dict(more, page=page, plate=a, seed=s, born_free=True, rc=0, decisions=J.due(T), senses=138 if page == "four" else 122, lives=lives, wall_s=1000.0,
+    return dict(more, page=page, plate=a, seed=s, born_free=True, kept=True, rc=0, decisions=J.due(T), senses=138 if page == "four" else 122, lives=lives, wall_s=1000.0,
                 looks_with_food=[10, 10], nearest_feeds=[2, 5], looks_with_a_mark=[0, 1])
 
 
@@ -196,6 +203,10 @@ def test_read():
             refused(lambda: J.read("four"), "already read once")
             J.home("four", "timing").write_text(json.dumps({"cells": {f"{a}|{s}": rec("four", a, s, J.T_TIMING) for a, s in J.plan("four", "timing")["cells"]}}))
             t = J.timing("four")
+            whole = J.home("four", "timing").read_text()
+            J.home("four", "timing").write_text(whole.replace('"kept": true', '"kept": "no scales"', 1))
+            refused(lambda: J.timing("four"), "not kept with the scales")      # S53
+            J.home("four", "timing").write_text(whole)
             assert t["hours_a_kernel"] == 2.78 and set(t) == {"hours_a_cell", "hours_a_kernel", "kernel_hours_the_page"}
     finally:
         J.OUT, Q.frozen = keep
@@ -311,7 +322,7 @@ def test_again_on_a_full_memory(page="again"):
             m = seen[-1][0] if isinstance(seen[-1], tuple) else seen[-1]
             q = m.replay_buffer
             assert q.full and q.size() == n and q.pos == r["decisions"] % n and m._n_updates > 0, (q.full, q.pos, n)
-            assert r["param_resets_done"] == bool(marks) and r["kept"] and r["turned"] and r["marks_turned"] == (page == "again")
+            assert r["param_resets_done"] == bool(marks) and r["kept"] is True and r["turned"] and r["marks_turned"] == (page == "again")
             assert J.fault(dict(r, param_resets_done=0), page, a, seed, T) is None, J.fault(r, page, a, seed, T)
             J.number(r["lives"])
             print("   ", a, r["decisions"], "decisions in a memory of", n, "|", m._n_updates, "updates | redraws", r["param_resets_done"], "|", r.get("given") or r.get("sign") or r["looks_with_a_mark"], flush=True)
@@ -516,6 +527,16 @@ case "$*" in *submit*) u=${{4##*-}}; [ "$u" = 7 ] && [ ! -e {d}/no ] && {{ touch
         assert go(20).stdout.strip().endswith("read already")
         calls = Path(d, "calls").read_text().splitlines()
         assert sum(x.endswith("read four") for x in calls) == 1 and all("lab_turned_learn submit pl-four-" in x for x in calls if "submit" in x), calls
+
+
+def test_no_nets_without_their_scales():
+    """S53. Planted: a learner whose senses have no scales keeps nothing and says why, and the life lived is not lost; an actor of another shape keeps its scales."""
+    with tempfile.TemporaryDirectory(dir=TMP) as d:
+        assert "no scales" in J.keep_brain(d, "x", Net(scaled=False)) and os.listdir(d) == []
+        shaped = Net()
+        shaped.policy = SimpleNamespace(actor_state=SimpleNamespace(params={"params": {"encoder": {}, "head": {}}}))
+        assert J.keep_brain(d, "y", shaped) is True and sorted(os.listdir(d)) == ["actor_y.npz", "brain_y.zip"]
+        assert sorted(np.load(Path(d, "actor_y.npz")).files) == ["clip", "eps", "mean", "var"]
 
 
 def test_a_side_number_never_costs_a_life():

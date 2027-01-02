@@ -23,12 +23,19 @@ def due(n: int) -> bool:
     return n in (2_000, 20_000) or n % 50_000 == 45_000
 
 
+def scales(venv) -> dict:
+    """The running mean and spread his senses are scaled by: without them his nets replay only on borrowed scales."""
+    if getattr(venv, "obs_rms", None) is None:
+        raise ValueError("no scales of his senses")
+    return dict(mean=venv.obs_rms.mean.copy(), var=venv.obs_rms.var.copy(), eps=venv.epsilon, clip=venv.clip_obs)
+
+
 def snapshot(model, venv) -> dict:
     p = model.policy.actor_state.params["params"]
     if tuple(sorted(p)) != LAYERS or any(set(p[k]) != {"kernel", "bias"} for k in LAYERS):
         raise ValueError(f"watch_b plays the plain actor only, not {sorted(p)}")
     out = {f"{k}_{w}": np.asarray(p[k][w], np.float32) for k in LAYERS for w in ("kernel", "bias")}
-    return dict(out, mean=venv.obs_rms.mean.copy(), var=venv.obs_rms.var.copy(), eps=venv.epsilon, clip=venv.clip_obs)
+    return dict(out, **scales(venv))
 
 
 def put(path: Path, write) -> None:
