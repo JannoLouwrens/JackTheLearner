@@ -150,8 +150,8 @@ serves: M3 · philosophy 3, 4.
 state: 01-02 05:55 (JACK) 6 of 20 units home, every cell rc 0 (1, 2, 8, 9, 15, 16; not opened). **J73's first flight was lost to our own code and is unread:** a side number refused plain B's memory (full, nothing forgotten) after 300,000 decisions, in all 20 B cells. Mended, tested; its 20 kernels fly once more, whole (197; reasons on `hold.md`).
 Three waiters from `/data/wt/jack-hold2` at pin `b7c6f8c931a059cf7cf17cf23b1bd1d812917418`, logs `/data/jack-logs/j71/hold/wait_{1,2,3}.log`: units 1–7 `pid=2093548`, 8–14 `pid=2034107`, 15–20 `pid=2039860`. Each stops its J73 line at the first kernel not whole. A second loss of a cell → INBOX. Unit 1 is version 1 of `jack-cpu-1798835152`, unit 8 is version 2 (one name, pushed in one second); `scripts/version_rescue.py` brings unit 1 home by its version.
 J74: 20 seeds, pin `22b4102436dc2315985aa1558ad61d28b77ec27b` in `/data/wt/jack-predicts`. The old waiters 2990608 / 2990822 fly it from units 1 and 11 after J75; the three above take the far ends after J73 (`scripts/plate_tail.sh` keeps them apart).
-**J74 is safe from what killed J73 (01-02 03:30Z):** at its flying pin all four arms came out whole with a memory exactly full, and P with one that had forgotten and been redrawn. Its first unit is still to be looked at for rc 0 (≈ 07:15Z).
-**Next:** tend. J73 home ≈ Sun 01-03 early, J74 ≈ Mon 01-04 (my sum: 4.6 and 8.3 h a kernel).
+**J74 is safe from what killed J73 (01-02 05:55Z):** its first unit (11, seed 1791) is home whole at full length, four arms of 300,000 decisions, all rc 0, 6.9 h a kernel and not 8.3; not opened. Unit 12 went out 05:51Z.
+**Next:** tend. J73 home ≈ Sun 01-03 early; J74 ≈ Mon 01-04 or a little before.
 
 ### J64 — Forge: turned memories at 500k, and P6's rerun (rulings 282, 300, 303)
 part: The science lab + Learning to eat · stage: 2 · step: 4 · prior: `r5_turned.md`, `forge_r4.md`; PUBLISHED_PRIORS §34, §19

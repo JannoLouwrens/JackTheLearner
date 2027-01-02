@@ -7621,7 +7621,7 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - NEXT SLOT: the sitting's word (06:37Z) or 09:00Z -> stamp, `again_go.sh`; J74's unit 11 for rc 0 (≈ 07:15Z); J75's read ≈ 08-10Z and its dry-lives look. Served: 4, 5.
 
 ## 2027-01-02 05:55Z · JACK · Does the new seat still starve with food in sight? 20 turned brains are living the 24 dry lives; no answer yet
-- No read was due. J73: 6 of 20 units home, every cell rc 0; J75 19 of 20; J69's second life out. All five seats taken.
+- No read was due. J73: 6 of 20 units home, every cell rc 0; J75 19 of 20; J69's second life out. J74's FIRST unit home at full length, four arms all rc 0 (6.9 h): the fault that cost J73 20 kernels is not in it. All five seats taken.
 - The seat moved to turned memories on whole lives (.37 x the starvations); nobody had put it into the lives where older B got stuck (B 3 of 24, second mover 15, hand 18). Rule committed before any life (`c9fe4df2`): 20 turned brains against the five older B that did not live them, .025 each way.
 - Its kernels left out the scales of his senses. Plain borrowing was poor on his own last look (9 of 20 under .9, two pointing backwards), so the scales are now fitted from that look: on ten filed brains, whose scales are known, cosine .955 against .893, closer on 10 of 10.
 - Limits: five older brains beside 20, nothing paired, older B had more practice; a yes stands the doubt about the scales, a no does not.
