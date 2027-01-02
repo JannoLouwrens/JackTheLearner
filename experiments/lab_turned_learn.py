@@ -26,23 +26,25 @@ OUT = Path("/data/jack-logs/lab_turned/learn")
 UNITS = (1, 2)
 
 
-def turn(o, k):
-    """(n, 122) looks, each turned by its own k (n,) bins."""
+def turn(o, k, marks=False):
+    """(n, 122) looks, each turned by its own k (n,) bins; marks: 16 more numbers, a ring of their own."""
     o = np.array(o, np.float32)
     at = (np.arange(N)[None] - k[:, None]) % N
     ring = o[:, :80].reshape(len(o), 5, N)
     o[:, :80] = np.take_along_axis(ring, np.repeat(at[:, None], 5, 1), 2).reshape(len(o), 80)
     o[:, V] = spin(o[:, V], k)
+    if marks:                                                                     # own_mark.OwnMark: one number a food bin, so it turns with the eye
+        o[:, 122:] = np.take_along_axis(o[:, 122:], at, 1)
     return o
 
 
 class TurnedReplay(ReplayBuffer):
     """SB3's buffer; only what a draw hands over is turned. SB3's own random stream is left as it is."""
 
-    def __init__(self, *a, turn_seed=0, push=True, still=False, **k):
+    def __init__(self, *a, turn_seed=0, push=True, still=False, marks=False, **k):
         super().__init__(*a, **k)
-        assert self.n_envs == 1 and not self.optimize_memory_usage and self.obs_shape == (122,), "this body, this eye"
-        self.turns, self.push, self.still = np.random.default_rng([turn_seed, 1226]), push, still
+        assert self.n_envs == 1 and not self.optimize_memory_usage and self.obs_shape == ((138,) if marks else (122,)), "this body, this eye"
+        self.turns, self.push, self.still, self.marks = np.random.default_rng([turn_seed, 1226]), push, still, marks
 
     def _get_samples(self, batch_inds, env=None):
         np.random.randint(0, high=self.n_envs, size=(len(batch_inds),))          # SB3 draws the env here: same stream
@@ -51,8 +53,8 @@ class TurnedReplay(ReplayBuffer):
         if self.push:
             act[:, P] = np.clip(spin(act[:, P], k), -1, 1)                        # a corner push loses its overhang, as his world clips it
         done = self.dones[batch_inds, 0] * (1 - self.timeouts[batch_inds, 0])
-        data = (self._normalize_obs(turn(self.observations[batch_inds, 0], k), env), act,
-                self._normalize_obs(turn(self.next_observations[batch_inds, 0], k), env), done.reshape(-1, 1),
+        data = (self._normalize_obs(turn(self.observations[batch_inds, 0], k, self.marks), env), act,
+                self._normalize_obs(turn(self.next_observations[batch_inds, 0], k, self.marks), env), done.reshape(-1, 1),
                 self._normalize_reward(self.rewards[batch_inds, 0].reshape(-1, 1), env))
         return ReplayBufferSamples(*map(self.to_torch, data))
 

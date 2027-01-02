@@ -44,6 +44,27 @@ def main():
     t = M.turn(o, np.arange(16))
     p = L.spin(np.repeat([[0., 1.]], 16, 0), np.arange(16))
     assert np.allclose(np.cos(np.arctan2(p[:, 1], p[:, 0]) - 2 * np.pi * t[:, :16].argmax(1) / 16), 1)
+    # page again: 16 marks worn beside the eye turn with it, so a mark stays on its food; the 122 others turn as they did, by the same dice
+    wide, r = spaces.Box(-np.inf, np.inf, (138,), np.float32), np.random.default_rng(1)
+    seen = np.zeros((200, 138), np.float32)
+    seen[:, :122] = r.random((200, 122))
+    seen[:, 122:] = seen[:, :16]                                                  # each bin's mark is its food's own number: they must agree after any turn
+    k = r.integers(0, 16, 200)
+    got = M.turn(seen, k, marks=True)
+    assert np.array_equal(got[:, 122:], got[:, :16]) and np.array_equal(got[:, :122], M.turn(seen[:, :122], k)) and not np.array_equal(got, seen)
+    a, b = M.TurnedReplay(300, O, A, "cpu", turn_seed=7), M.TurnedReplay(300, wide, A, "cpu", turn_seed=7, marks=True)
+    for i in range(199):
+        act = r.uniform(-.7, .7, 8)
+        for buf, n in ((a, 122), (b, 138)):
+            buf.add(seen[i, :n][None], seen[i + 1, :n][None], act[None], np.array([0.]), np.array([False]), [{}])
+    (x, _), (y, _) = draw(a), draw(b)
+    assert all(np.array_equal(x[j], y[j][:, :122]) and np.array_equal(y[j][:, 122:], y[j][:, :16]) for j in (0, 2)) and np.array_equal(x[1], y[1])
+    for space, kw in ((wide, {}), (O, dict(marks=True))):
+        try:
+            M.TurnedReplay(300, space, A, "cpu", **kw)
+        except AssertionError:
+            continue
+        raise AssertionError("added numbers that nobody called a ring were taken")
     flat = M.cells(1) + M.cells(2)
     assert len(flat) == len(set(flat)) == 16 and len(M.cells(1)) == len(M.cells(2)) == 8
     assert {s for a, s in flat if a == "T"} == set(M.SEEDS) and {s for a, s in flat if a == "X"} == set(M.TWIN)

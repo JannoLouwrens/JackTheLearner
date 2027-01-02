@@ -119,10 +119,10 @@ def test_the_last_redraw_is_not_at_the_end():
 def test_plans():
     for p in J.PAGES:
         flat = [c for u in J.UNITS for c in J.plan(p, u)["cells"]]
-        assert len(flat) == len(set(flat)) == 20 * len(J.PAGES[p]["arms"]) and {s for _, s in flat} == set(dict(hold=range(1741, 1761), predicts=range(1781, 1801), ways=range(1761, 1781)).get(p, range(1721, 1741)))
+        assert len(flat) == len(set(flat)) == 20 * len(J.PAGES[p]["arms"]) and {s for _, s in flat} == set(dict(hold=range(1741, 1761), predicts=range(1781, 1801), ways=range(1761, 1781), again=range(1821, 1841)).get(p, range(1721, 1741)))
         assert all(len({s for _, s in J.plan(p, u)["cells"]}) == 1 for u in J.UNITS)
         t = J.plan(p, "timing")
-        assert t["T"] == (20_000 if p in ("predicts", "ways") else 30_000) and not {s for _, s in t["cells"]} & set(range(1721, 1740)) and not {s for _, s in t["cells"]} & set(J.seeds(p))
+        assert t["T"] == (20_000 if p in ("predicts", "ways", "again") else 30_000) and not {s for _, s in t["cells"]} & set(range(1721, 1740)) and not {s for _, s in t["cells"]} & set(J.seeds(p))
     refused(lambda: J.plan("four", 21), "no unit")
     refused(lambda: J.plan("five", 1), "no page")
 
@@ -191,6 +191,28 @@ def test_read():
             assert t["hours_a_kernel"] == 2.78 and set(t) == {"hours_a_cell", "hours_a_kernel", "kernel_hours_the_page"}
     finally:
         J.OUT, Q.frozen = keep
+
+
+def test_again_page():
+    """Page four's rule on the new learner: a cell whose memories, or whose marks, were not turned is no cell of it; priced before it flies."""
+    import functools
+    keep, own = (J.OUT, Q.frozen), rec
+    good = dict(senses=138, turned=True, marks_turned=True, param_resets_done=5)
+    try:
+        with tempfile.TemporaryDirectory(dir=TMP) as d:
+            globals()["rec"] = functools.wraps(own)(lambda *a, **k: dict(own(*a, **k), **good))
+            Q.frozen = lambda t: True
+            plant(d, "again", {"O": (20, 2)})
+            assert J.judge("again", J.load("again"))["says"] == "EATS MORE AND LIVES LONGER"
+            plant(d, "again", {"O": (20, 2), "F": (20, 2)})
+            assert J.judge("again", J.load("again"))["says"].startswith("HELPS, BUT NOT")
+            for bad in (dict(turned=False), dict(marks_turned=False), dict(param_resets_done=6), dict(turned=None)):
+                plant(d, "again", {}, **bad)
+                refused(lambda: J.load("again"), "redraws")
+            refused(lambda: J.may("again"), "not priced yet")
+    finally:
+        J.OUT, Q.frozen = keep
+        globals()["rec"] = own
 
 
 def test_hold_page():
@@ -292,7 +314,7 @@ def test_waiter():
         fake.write_text(f'''#!/bin/bash
 echo "$*" >> {d}/calls
 case "$*" in *submit*) u=${{4##*-}}; [ "$u" = 7 ] && [ ! -e {d}/no ] && {{ touch {d}/no; echo busy; exit 1; }}
-  [ "$u" = 9 ] && [ -e {d}/lost ] && {{ echo "successfully pushed"; exit 1; }}; echo '{{}}' > {d}/four/plate_$u.json; echo HOME;;
+  [ "$u" = 9 ] && [ -e {d}/lost ] && {{ echo "successfully pushed"; exit 1; }}; echo '{{"cells": {{"O|1": {{"rc": 0}}}}}}' > {d}/four/plate_$u.json; echo HOME;;
  *) echo READ;; esac
 ''')
         fake.chmod(0o755)
