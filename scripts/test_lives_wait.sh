@@ -2,7 +2,7 @@
 # Planted test for lives_wait.sh: it lets the look-back cell and every W50 unit go first, waits while the seats are full, tries again when Kaggle
 # took no kernel, stops when a pushed kernel is lost, reads once when it comes home. The python is a stub; the live seat count is real.
 set -u
-M=$(cd "$(dirname "$0")/.." && pwd); T=$(mktemp -d /data/tmp/lwtest.XXXX); trap 'rm -rf "$T"' EXIT; fail=0; PIN=$(git -C "$M" rev-parse HEAD)
+M=$(cd "$(dirname "$0")/.." && pwd); T=$(mktemp -d /data/tmp/lwtest.XXXX); trap 'rm -rf "$T"' EXIT; fail=0
 cat > "$T/py" <<'P'
 #!/bin/bash
 echo "$3" >> "$T/calls"
@@ -11,7 +11,7 @@ case $(sed -n "$(grep -c submit "$T/calls")p" "$T/plan") in
   full) echo "Maximum batch CPU session count of 5 reached."; exit 1;; lost) echo "Kernel version 1 successfully pushed."; exit 1;; *) echo HOME; exit 0;; esac
 P
 chmod +x "$T/py"; export T
-run() { : > "$T/calls"; printf '%s\n' $1 > "$T/plan"; shift; env LIVES_PY="$T/py" LIVES_OUT="$T/o" LIVES_LAB="$T/lab" JACK_SEAT_QUEUE="$T/q" JACK_SEAT_LOCK="$T/lock" LIVES_POLL_S=0 LIVES_HOLD_S=0 "$@" timeout 20 bash "$M/scripts/lives_wait.sh" "$PIN" 2>&1; }
+run() { : > "$T/calls"; printf '%s\n' $1 > "$T/plan"; shift; env LIVES_PY="$T/py" LIVES_OUT="$T/o" LIVES_LAB="$T/lab" JACK_SEAT_QUEUE="$T/q" JACK_SEAT_LOCK="$T/lock" LIVES_POLL_S=0 LIVES_HOLD_S=0 "$@" timeout 20 bash "$M/scripts/lives_wait.sh" "$(git -C "$M" rev-parse HEAD)" 2>&1; }
 ok() { [[ "$2" == *"$3"* ]] || { echo "FAIL $1: $2"; fail=1; }; }
 echo "# x|x|x|r4w|9
 $T/a|w|p|r4w|1

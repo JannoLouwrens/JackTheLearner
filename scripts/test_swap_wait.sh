@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Planted test for swap_wait.sh: full seats wait; a refused push is tried again; a lost kernel or a refusal stops; nothing is read before all ten are home, then once.
 set -u
-M=$(cd "$(dirname "$0")/.." && pwd); T=$(mktemp -d /data/tmp/swtest.XXXX); trap 'rm -rf "$T"' EXIT; fail=0; PIN=$(git -C "$M" rev-parse HEAD); mkdir "$T/o"
+M=$(cd "$(dirname "$0")/.." && pwd); T=$(mktemp -d /data/tmp/swtest.XXXX); trap 'rm -rf "$T"' EXIT; fail=0; mkdir "$T/o"
 cat > "$T/py" <<'P'
 #!/bin/bash
 echo "$3" >> "$T/calls"
@@ -11,7 +11,7 @@ case $(sed -n "$(grep -c submit "$T/calls")p" "$T/plan") in
   no) echo "REFUSED: not FROZEN"; exit 1;; *) echo x > "$T/o/swap_$4.json"; echo HOME; exit 0;; esac
 P
 chmod +x "$T/py"; export T
-run() { : > "$T/calls"; printf '%s\n' $1 > "$T/plan"; shift; u=$1; shift; env SWAP_PY="$T/py" SWAP_OUT="$T/o" JACK_SEAT_LOCK="$T/lock" SWAP_POLL_S=0 SWAP_HOLD_S=0 "$@" timeout 20 bash "$M/scripts/swap_wait.sh" "$PIN" $u 2>&1; }
+run() { : > "$T/calls"; printf '%s\n' $1 > "$T/plan"; shift; u=$1; shift; env SWAP_PY="$T/py" SWAP_OUT="$T/o" JACK_SEAT_LOCK="$T/lock" SWAP_POLL_S=0 SWAP_HOLD_S=0 "$@" timeout 20 bash "$M/scripts/swap_wait.sh" "$(git -C "$M" rev-parse HEAD)" $u 2>&1; }
 ok() { [[ "$2" == *"$3"* ]] || { echo "FAIL $1: $2"; fail=1; }; }
 ok "free" "$(run home timing JACK_SEATS=99 SWAP_DRY=1)" "would submit"
 ok "full" "$(run home timing JACK_SEATS=0 SWAP_DRY=1)" "would wait"

@@ -17,7 +17,8 @@ sys.path.insert(0, str(REPO))
 from experiments import pilot_b as B, pilot_b2 as B2, stage2_venue as Q     # noqa: E402
 from experiments.forge import plate_job as J                                # noqa: E402
 
-PIN = subprocess.run(["git", "rev-parse", "HEAD"], cwd=REPO, capture_output=True, text=True).stdout.strip()
+head = lambda: subprocess.run(["git", "rev-parse", "HEAD"], cwd=REPO, capture_output=True, text=True).stdout.strip()   # asked at each waiter call: a cron commit may land in mid-test
+PIN = head()
 TMP = os.environ.get("TMPDIR", "/data/tmp")
 
 
@@ -499,7 +500,7 @@ def test_waiter_knows_the_last_unit():
             fake.write_text(f'#!/bin/bash\ncase "$*" in *submit*) echo \'{{"cells": {{"O|1": {{"rc": 0}}}}}}\' > {d}/{p}/plate_${{4##*-}}.json;; *) echo READ;; esac\n')
             fake.chmod(0o755)
             env = dict(os.environ, PLATE_PY=str(fake), PLATE_OUT=d, JACK_SEAT_LOCK=d + "/lock", JACK_SEATS="99", PLATE_HOLD_S="0", PLATE_POLL_S="0")
-            go = lambda *u: subprocess.run(["bash", "scripts/plate_wait.sh", p, PIN, *map(str, u)], cwd=REPO, env=env, capture_output=True, text=True, timeout=60).stdout
+            go = lambda *u: subprocess.run(["bash", "scripts/plate_wait.sh", p, head(), *map(str, u)], cwd=REPO, env=env, capture_output=True, text=True, timeout=60).stdout
             assert "READ ONCE" not in go(*range(1, n)) and "READ ONCE" in go(n), p
 
 
@@ -514,7 +515,7 @@ case "$*" in *submit*) u=${{4##*-}}; [ "$u" = 7 ] && [ ! -e {d}/no ] && {{ touch
 ''')
         fake.chmod(0o755)
         env = dict(os.environ, PLATE_PY=str(fake), PLATE_OUT=d, JACK_SEAT_LOCK=d + "/lock", JACK_SEATS="99", PLATE_HOLD_S="0", PLATE_POLL_S="0")
-        go = lambda *u: subprocess.run(["bash", "scripts/plate_wait.sh", "four", PIN, *map(str, u)], cwd=REPO, env=env, capture_output=True, text=True, timeout=60)
+        go = lambda *u: subprocess.run(["bash", "scripts/plate_wait.sh", "four", head(), *map(str, u)], cwd=REPO, env=env, capture_output=True, text=True, timeout=60)
         assert "HOME: timing" in go("timing").stdout
         a = go(*range(1, 9))
         assert a.returncode == 0 and a.stdout.strip().endswith("HOME: 1 2 3 4 5 6 7 8") and "no kernel was taken" in a.stdout, a

@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Planted test for plate_wait.sh's guard: a unit home with a dead cell stops the page before the next push; whole units, and a file half written, do not.
 set -u
-M=$(cd "$(dirname "$0")/.." && pwd); T=$(mktemp -d /data/tmp/pwtest.XXXX); trap 'rm -rf "$T"' EXIT; fail=0; PIN=$(git -C "$M" rev-parse HEAD); mkdir -p "$T/o/hold"
+M=$(cd "$(dirname "$0")/.." && pwd); T=$(mktemp -d /data/tmp/pwtest.XXXX); trap 'rm -rf "$T"' EXIT; fail=0; mkdir -p "$T/o/hold"
 printf '#!/bin/bash\necho "$*" >> "%s/calls"\necho "REFUSED: the stub"\nexit 1\n' "$T" > "$T/py"; chmod +x "$T/py"
-run() { : > "$T/calls"; env PLATE_PY="$T/py" PLATE_OUT="$T/o" JACK_SEAT_LOCK="$T/lock" JACK_SEATS=99 PLATE_POLL_S=0 PLATE_HOLD_S=0 timeout 20 bash "${PW_SCRIPT:-$M/scripts/plate_wait.sh}" hold "$PIN" 9 2>&1; }
+run() { : > "$T/calls"; env PLATE_PY="$T/py" PLATE_OUT="$T/o" JACK_SEAT_LOCK="$T/lock" JACK_SEATS=99 PLATE_POLL_S=0 PLATE_HOLD_S=0 timeout 20 bash "${PW_SCRIPT:-$M/scripts/plate_wait.sh}" hold "$(git -C "$M" rev-parse HEAD)" 9 2>&1; }
 ok() { [[ "$2" == *"$3"* ]] && [ "$(wc -l < "$T/calls")" = "$4" ] || { echo "FAIL $1: $2 ($(wc -l < "$T/calls") calls)"; fail=1; }; }
 one() { echo "$2" > "$T/o/hold/plate_$1.json"; }
 r=$(run); ok "nothing home" "$r" "9 refused" 1
