@@ -133,10 +133,10 @@ def test_the_last_redraw_is_not_at_the_end():
 def test_plans():
     for p in J.PAGES:
         flat = [c for u in J.units(p) for c in J.plan(p, u)["cells"]]
-        assert len(flat) == len(set(flat)) == {"again": 17, "few": 17, "sign": 12, "eyes": 12, "predicts2": 17}.get(p, 20) * len(J.PAGES[p]["arms"]) and {s for _, s in flat} == set(dict(hold=range(1741, 1761), predicts=range(1781, 1801), ways=range(1761, 1781), again=range(1821, 1838), few=range(1841, 1858), sign=range(1881, 1893), eyes=range(1941, 1953), predicts2=range(1901, 1918)).get(p, range(1721, 1741)))
+        assert len(flat) == len(set(flat)) == {"again": 17, "few": 17, "sign": 12, "eyes": 12, "predicts2": 17, "ways2": 17}.get(p, 20) * len(J.PAGES[p]["arms"]) and {s for _, s in flat} == set(dict(hold=range(1741, 1761), predicts=range(1781, 1801), ways=range(1761, 1781), again=range(1821, 1838), few=range(1841, 1858), sign=range(1881, 1893), eyes=range(1941, 1953), ways2=range(1961, 1978), predicts2=range(1901, 1918)).get(p, range(1721, 1741)))
         assert all(len({s for _, s in J.plan(p, u)["cells"]}) == 1 for u in J.units(p))
         t = J.plan(p, "timing")
-        assert t["T"] == (20_000 if p in ("predicts", "predicts2", "ways", "again", "few", "sign", "eyes") else 30_000) and not {s for _, s in t["cells"]} & set(range(1721, 1740)) and not {s for _, s in t["cells"]} & set(J.seeds(p))
+        assert t["T"] == (20_000 if p in ("predicts", "predicts2", "ways", "again", "few", "sign", "eyes", "ways2") else 30_000) and not {s for _, s in t["cells"]} & set(range(1721, 1740)) and not {s for _, s in t["cells"]} & set(J.seeds(p))
     refused(lambda: J.plan("four", 21), "no unit")
     refused(lambda: J.plan("again", 18), "no unit")                                       # ruling 317: seeds 1838-1840 are never flown
     refused(lambda: J.plan("five", 1), "no page")

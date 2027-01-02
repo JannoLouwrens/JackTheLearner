@@ -9,6 +9,7 @@ Every arm: forge round 4's B + K1 in its room, born_free=True, 300,000 decisions
   page predicts = r6_predicts.md  P own encoder taught to predict | E the same encoder untaught | B today | C round 4's plain variation; seeds 1781-1800 (J74, experiments/predicts.py)
   page predicts2 = r6_predicts2.md  the same four arms, all on turned memories (J77, ruling 319); seeds 1901-1917, so 17 units
   page ways  = two_ways.md    S today | O a coin gives his self-taught mover a quarter of the turns | F the same, its choice taught wrongly | A that mover alone, no brain B; seeds 1761-1780 (J75)
+  page ways2 = two_ways_seat.md  T the seat (B + K1 + turned) | G + a quarter of the turns to his self-taught mover | W its choice taught wrongly | N its way of getting there taught wrongly; seeds 1961-1977
   page again = own_mark_again.md  page four's arms and rule on the seat's new learner, B + K1 + turned memories (ruling 303); the marks turn with his eye; seeds 1821-1837, so 17 units (ruling 317)
   page few   = few_senses.md  G all his senses (today) | N no ear, touch or motion from birth | W those three false | M motion, no ear or touch; the same learner; seeds 1841-1857, 17 units (again's price)
 Four: O is judged (over Z and F). S against Z, and O against S, are printed beside and decide nothing: S has no false twin on that page.
@@ -36,15 +37,17 @@ PAGES = {"three": dict(prereg="docs/research/prereg/ripe_look.md", arms=("D", "S
          "predicts": dict(prereg="docs/research/prereg/r6_predicts.md", arms=("P", "E", "B", "C"), judged=("P", "B", "E"), seeds=tuple(range(1781, 1801)), timing_seed=1801, timing_T=20_000),
          "predicts2": dict(prereg="docs/research/prereg/r6_predicts2.md", arms=("P", "E", "B", "C"), judged=("P", "B", "E"), seeds=tuple(range(1901, 1918)), timing_seed=1918, timing_T=20_000),
          "ways": dict(prereg="docs/research/prereg/two_ways.md", arms=("S", "O", "F", "A"), judged=("O", "S", "F"), seeds=tuple(range(1761, 1781)), timing_seed=1810, timing_T=20_000),
+         "ways2": dict(prereg="docs/research/prereg/two_ways_seat.md", arms=("T", "G", "W", "N"), judged=("G", "T", "N"), seeds=tuple(range(1961, 1978)), timing_seed=1978, timing_T=20_000),
          "again": dict(prereg="docs/research/prereg/own_mark_again.md", arms=("Z", "S", "O", "F"), judged=("O", "Z", "F"), seeds=tuple(range(1821, 1838)), timing_seed=1820, timing_T=20_000),
          "few": dict(prereg="docs/research/prereg/few_senses.md", arms=("G", "N", "W", "M"), judged=("G", "N", "W"), seeds=tuple(range(1841, 1858)), timing_seed=1861, timing_T=20_000),
          "sign": dict(prereg="docs/research/prereg/sign_shown.md", arms=("D", "S", "X"), judged=("S", "D", "X"), seeds=tuple(range(1881, 1893)), timing_seed=1893, timing_T=20_000),
          "eyes": dict(prereg="docs/research/prereg/own_eye.md", arms=("D", "B", "U"), judged=("D", "B", "U"), seeds=tuple(range(1941, 1953)), timing_seed=1953, timing_T=20_000)}
 GIVEN = {"G": "all", "N": "none", "W": "false", "M": "motion"}  # page few: ear, touch and motion as they are, blank, false, or motion alone
 PREDICTS = ("predicts", "predicts2")
-TURNED = ("again", "few", "sign", "predicts2", "eyes")                              # pages on the learning-rule seat of 01-01: B + K1 + turned memories
+TURNED = ("again", "few", "sign", "predicts2", "eyes", "ways2")                              # pages on the learning-rule seat of 01-01: B + K1 + turned memories
 OWN_EYE, UNTURNED = {"eyes": ("D", "U")}, {"eyes": ("U",)}      # page eyes: who sees by the eye he learns himself, whose memories stay as lived
 WAYS, WAYS_TURN, WAYS_SHARE = {"O": "choice", "F": "shuffled", "A": "alone"}, 128, .25      # page ways (J75, ruling 312)
+WAYS2 = {"G": "choice", "W": "shuffled", "N": "lame"}         # page ways2: the same coin and turn
 LEARNER = {"C": "R4-C5"}                                       # page predicts: the charter's plain variation; every other arm is BRAIN
 HOLD = {"H": 4, "X": 64}                                       # page hold (J73): decisions one choice lasts; B chooses every decision. X = 64: ruling 306
 X_TIMED = 16                                                   # the timing cell flew X at 16 (pin 55188ef8), with the same updates a decision: its price stands (306)
@@ -53,7 +56,7 @@ SIGNED = ("three", "four", "again", "sign")                    # the pages whose
 MARK = {"Z": "zero", "S": "zero", "O": "own", "F": "false"}    # pages four and again
 MARKED = ("four", "again")
 BRAIN, T, SEEDS = "R4-BK1", P.T, P.SEEDS
-LIMITS = {"ways": (9., 150.), "again": (9., 120.), "few": (9., 120.), "sign": (9., 90.), "predicts2": (9., 140.), "eyes": (9., 108.)}                                  # hours a kernel, kernel-hours the page: stamped before its price was known, so no unit flies unpriced or dearer
+LIMITS = {"ways": (9., 150.), "again": (9., 120.), "few": (9., 120.), "sign": (9., 90.), "predicts2": (9., 140.), "eyes": (9., 108.), "ways2": (9., 120.)}                                  # hours a kernel, kernel-hours the page: stamped before its price was known, so no unit flies unpriced or dearer
 T_TIMING, SEED_TIMING = 30_000, 1720                           # a seed no page judges
 OUT = Path("/data/jack-logs/j71")
 CHUNK = 32                                                     # he learns every 32 decisions: a life ends on the next multiple
@@ -77,6 +80,11 @@ def look_of(page, arm):
 
 def own_eye(page, arm) -> bool:
     return arm in OWN_EYE.get(page, ())
+
+
+def mover(page, arm):
+    """What his self-taught mover is in this arm (two_ways.py's mode), or None."""
+    return {"ways": WAYS, "ways2": WAYS2}.get(page, {}).get(arm)
 
 
 def turns(page, arm) -> bool:
@@ -166,9 +174,9 @@ def dress(own_make, page, arm, decisions, holder):
         if page in MARKED:
             from experiments.own_mark import OwnMark
             env = OwnMark(env, MARK[arm], seed)
-        if page == "ways" and arm in WAYS:
+        if mover(page, arm):
             from experiments.two_ways import TwoWays
-            env = holder["two"] = TwoWays(env, WAYS[arm], seed, share=WAYS_SHARE, turn=WAYS_TURN, half=decisions // 2)
+            env = holder["two"] = TwoWays(env, mover(page, arm), seed, share=WAYS_SHARE, turn=WAYS_TURN, half=decisions // 2)
         if page == "few":
             from experiments.few_senses import GivenSenses
             env = holder["given"] = GivenSenses(env, GIVEN[arm], seed)
@@ -226,6 +234,8 @@ def cell(page, arm, seed, decisions=T, keep=None) -> dict:
         from experiments.lab_turned_learn import TurnedReplay as Memory
         if own_eye(page, arm):
             from experiments.own_eye import TurnedRays as Memory
+        if mover(page, arm):
+            from experiments.two_ways import PushedTurned as Memory
         b._replay_kw = lambda name, size, s: {"replay_buffer_class": Memory, "replay_buffer_kwargs": {"turn_seed": int(s), "marks": page in MARKED}}
 
     def catch(*a, **k):
@@ -249,7 +259,7 @@ def cell(page, arm, seed, decisions=T, keep=None) -> dict:
     if page in PREDICTS:
         m = made[-1][0] if isinstance(made[-1], tuple) else made[-1]
         r.update(weight=getattr(m, "weight", None), updates=int(m._n_updates), latent=dict(X.probe(m), pulls=X.pulls(m)) if arm in "PE" else None)
-    if page == "ways" and arm in WAYS:
+    if mover(page, arm):
         two = h["two"]
         r.update(two_ways=two.mode, turn=two.turn, turns=two.turns, late_turns=two.late, fed=two.fed, trips=two.me.trips, effort=two.me.effort.tolist())
     if page == "few":
@@ -264,7 +274,7 @@ def cell(page, arm, seed, decisions=T, keep=None) -> dict:
             r["ray_decoder"] = "front" in m.policy.actor_state.params["params"] and "front" in m.policy.qf_state.params["params"]
     if keep:
         r["kept"] = keep_brain(keep, f"{page}_{arm}_{seed}", made[-1][0] if isinstance(made[-1], tuple) else made[-1]) if made else True
-        if page == "ways" and arm in WAYS:
+        if mover(page, arm):
             from experiments.lab_own_choice import keep as keep_mover
             keep_mover(h["two"].me, str(Path(keep, f"mover_{page}_{arm}_{seed}.pt")))
     return r
@@ -363,8 +373,10 @@ def fault(r, page, arm, seed, decisions, hold=None):
         return f"learner {r.get('pilot_arm')}, weight {r.get('weight')}, {r.get('param_resets_done')} redraws"
     if page == "predicts2" and (r.get("turned") is not True or r.get("marks_turned") is not False):
         return f"turned {r.get('turned')}, marks turned {r.get('marks_turned')}"
-    if page == "ways":
-        return ways_fault(r, arm, decisions)
+    if page == "ways2" and (r.get("turned") is not True or r.get("marks_turned") is not False):
+        return f"turned {r.get('turned')}, marks turned {r.get('marks_turned')}"
+    if page in ("ways", "ways2"):
+        return ways_fault(r, page, arm, decisions)
     if page == "again" and (r.get("turned") is not True or r.get("marks_turned") is not True
                             or r.get("param_resets_done") != sum(m < decisions for m in range(50_000, decisions, 50_000))):
         return f"turned {r.get('turned')}, marks turned {r.get('marks_turned')}, {r.get('param_resets_done')} redraws"
@@ -401,14 +413,14 @@ def signs(rows) -> dict:
     return dict(marked=of(n[1].sum(), n.sum()), regrowing=of(n[:, 1].sum(), n.sum()), regrowing_if_marked=of(n[1, 1], n[1].sum()), regrowing_if_not=of(n[0, 1], n[0].sum()))
 
 
-def ways_fault(r, arm, decisions):
-    n, t = r["decisions"], r.get("turns") or [0, 0]
-    if r.get("two_ways") != WAYS.get(arm) or (arm in WAYS and (sum(t) != n or r.get("turn") != WAYS_TURN)):
+def ways_fault(r, page, arm, decisions):
+    how, n, t = mover(page, arm), r["decisions"], r.get("turns") or [0, 0]
+    if r.get("two_ways") != how or (how and (sum(t) != n or r.get("turn") != WAYS_TURN)):
         return f"mover {r.get('two_ways')}, turns {t}"
     want, sd = WAYS_SHARE * (1 - 2_000 / n), (WAYS_SHARE * (1 - WAYS_SHARE) * WAYS_TURN / n) ** .5      # his first lesson comes at 2,000; five spreads of a fair coin
-    if arm == "A" and t[0] or arm in "OF" and (not t[1] or abs(t[1] / n - want) > 5 * sd):
+    if how == "alone" and t[0] or how not in (None, "alone") and (not t[1] or abs(t[1] / n - want) > 5 * sd):
         return f"the mover drove {t[1]} of {n}"
-    if r.get("param_resets_done") != (None if arm == "A" else sum(m < decisions for m in range(50_000, decisions, 50_000))):
+    if r.get("param_resets_done") != (None if how == "alone" else sum(m < decisions for m in range(50_000, decisions, 50_000))):
         return f"{r.get('param_resets_done')} redraws"
     return None
 
@@ -446,6 +458,8 @@ def judge(page, runs) -> dict:
         v = predicts_says(v, n["P"], n["C"], P.over(n["E"], n["B"]))
     if page == "ways":
         v = ways_says(v)
+    if page == "ways2":
+        v = ways2_says(v, P.over(n["G"], n["W"]))
     if page == "few":
         v = few_says(v)
     if page == "eyes":                                         # a rule of its own: as good as, not better than
@@ -468,8 +482,11 @@ def judge(page, runs) -> dict:
         out["beside"] = {f"{a}_over_{b}": P.over(n[a], n[b]) for a, b in (("N", "G"), ("M", "N"), ("G", "M"), ("M", "G"), ("N", "W"))}
     if page == "ways":
         out["alone"] = dict(over_today=P.over(n["A"], n["S"]), today_over_alone=P.over(n["S"], n["A"]))
+    if page == "ways2":
+        out["beside"] = {f"{a}_over_{b}": P.over(n[a], n[b]) for a, b in (("W", "T"), ("W", "N"))}
+    if page in ("ways", "ways2"):
         rate = lambda a, who: 1e3 * sum(w == who and at > T // 2 for s in seeds(page) for at, w in runs[a, s]["fed"]) / max(1, sum(runs[a, s]["late_turns"][who] for s in seeds(page)))
-        out["late_meals_per_1k_by_who_drove"] = {a: dict(brain_b=round(rate(a, 0), 3), mover=round(rate(a, 1), 3)) for a in "OF"}
+        out["late_meals_per_1k_by_who_drove"] = {a: dict(brain_b=round(rate(a, 0), 3), mover=round(rate(a, 1), 3)) for a in arms if mover(page, a) not in (None, "alone")}
     return out
 
 
@@ -483,6 +500,15 @@ def ways_says(v) -> dict:
     bad = v["twin_over_today"]["eats"] or v["twin_over_today"]["lives"]
     says = {"THE SIGN COSTS HIM": "THE SECOND WAY COSTS HIM", "HELPS, BUT NOT SHOWN TO BE THE TRUTH OF THE SIGN": "ABOVE TODAY, BUT NOT SHOWN ABOVE THE TWIN"}.get(v["says"], v["says"])
     return dict(v, says="THE CONTROL DID NOT FAIL: NO YES" if bad else says)
+
+
+def ways2_says(v, over_wrong_choice) -> dict:
+    """two_ways_seat.md's rule on ripe_page.judge's verdict. 1: a second way to walk helps (G over T and over N on one number), unless N is shown over T. 2, asked only after a yes: his choice adds (G over W)."""
+    bad = v["twin_over_today"]["eats"] or v["twin_over_today"]["lives"]
+    yes = not bad and v["says"].startswith(("EATS", "LIVES"))
+    says = {"THE SIGN COSTS HIM": "THE SECOND WAY COSTS HIM", "HELPS, BUT NOT SHOWN TO BE THE TRUTH OF THE SIGN": "ABOVE TODAY, BUT NOT SHOWN ABOVE THE LAME ONE"}.get(v["says"], v["says"])
+    adds = (over_wrong_choice["eats"] or over_wrong_choice["lives"]) if yes else None
+    return dict(v, says="THE CONTROL DID NOT FAIL: NO YES" if bad else says, over_wrong_choice=over_wrong_choice, his_choice={None: "NOT ASKED", True: "ADDS"}.get(adds, "NOT SHOWN TO ADD"))
 
 
 def ways_odds(sims=2000, sizes=(20, 16, 13)) -> list:

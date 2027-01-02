@@ -2,12 +2,14 @@
 
 TwoWays      wraps his world. Who pushes: brain B, or his own Way net going to what his own meals have paid for. switch "coin": every TURN decisions, by chance SHARE;
              switch "hunger": the Way net whenever he feels his energy under LOW (12-29: on the dry lives that is 15 of 24 fed). The Way net learns from everything he lived, whoever pushed. What was really pushed is told in info["pushed"].
+PushedTurned both memories in one, for the seat's learner: it holds the push that was made, and turns it with the look on the draw (page ways2)
 PushedReplay SB3's memory, same draws; a row holds the push that was MADE, so brain B learns from the turns it did not drive (off-policy, as IBRL 2311.02198 and
              JSRL 2204.02372 do with another's policy; here the other is himself).
   mode "own"    his Way net, target by our rule (a count for each kind, the nearest of it)
   mode "choice" his Way net, and what to go to is his own learned choice too (lab_own_choice.py's C; ruling 308)
   mode "shuffled" THE TWIN of "choice": he gets to places as well, but each meal is dealt to another thing he stood at (lab_own_choice.py's S)
   mode "alone"  "choice" drives always and there is no brain B (run_alone); no coin, and a goal is dropped only when he arrives, is stuck or dies
+  mode "lame"   page ways2's control: "choice", but the net that should get him there is taught with shuffled lessons (the way, not the choice, is wrong)
   mode "false"  THE TWIN of "own": the same net taught with shuffled lessons: as many turns away from brain B, as much other pushing, no knowledge in it
   mode "off"    the coin is thrown and brain B always drives: today's learner, number for number (tests/test_two_ways.py)
 """
@@ -22,9 +24,10 @@ from stable_baselines3.common.buffers import ReplayBuffer
 
 from experiments import lab_own_choice as C
 from experiments import lab_own_way as W
+from experiments.lab_turned_learn import TurnedReplay
 from experiments.pilot_b import _Wrapper
 
-TURN, SHARE, MODES = 32, .25, ("own", "choice", "shuffled", "alone", "false", "off")
+TURN, SHARE, MODES = 32, .25, ("own", "choice", "shuffled", "alone", "lame", "false", "off")
 EVERY, RECENT = 1_000, 50_000              # he takes lessons every EVERY decisions, from his last RECENT
 
 ENERGY, LOW = -6, .25                      # where he feels his energy; hand_over.py's "dry"
@@ -61,8 +64,10 @@ class Wheel(W.Jack):
 class ChoiceWheel(C.Jack):
     """lab_own_choice's Jack, who may also only watch: what brain B walked up to is a lesson for his choice as well."""
 
-    def __init__(self, seed, kind="C"):
+    def __init__(self, seed, kind="C", lame=False):
         super().__init__(kind, seed)
+        if lame:
+            self.way = W.Way(seed, True)                                       # the same net at birth; only its lessons are dealt wrongly
         self.learns = False
 
     drive = Wheel.drive
@@ -102,7 +107,7 @@ class TwoWays(_Wrapper):
             raise ValueError((mode, switch))
         super().__init__(env)
         self.mode, self.share, self.switch, self.turn, self.half, self.coin = mode, share, switch, turn, half, np.random.default_rng([seed, 0x2A75])
-        self.me = None if mode == "off" else ChoiceWheel(seed, "S" if mode == "shuffled" else "C") if mode in ("choice", "shuffled", "alone") else Wheel("X" if mode == "false" else "O", seed)
+        self.me = None if mode == "off" else ChoiceWheel(seed, "S" if mode == "shuffled" else "C", mode == "lame") if mode in ("choice", "shuffled", "alone", "lame") else Wheel("X" if mode == "false" else "O", seed)
         self.n, self.mine, self.turns, self.late, self.fed, self.o = 0, False, [0, 0], [0, 0], [], None      # fed: (decision, was it his second way that drove)
 
     def reset(self, **kw):
@@ -146,6 +151,10 @@ class PushedReplay(ReplayBuffer):
     def add(self, obs, next_obs, action, reward, done, infos):
         action = np.stack([i.get("pushed", a) for i, a in zip(infos, np.asarray(action))])
         super().add(obs, next_obs, action, reward, done, infos)
+
+
+class PushedTurned(PushedReplay, TurnedReplay):
+    """add() is PushedReplay's, the draw TurnedReplay's."""
 
 
 def remembering(own):

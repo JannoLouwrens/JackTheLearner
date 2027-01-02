@@ -9,7 +9,7 @@ import json
 import numpy as np
 
 from experiments import ripe_page as P
-from experiments.forge.plate_job import load, seat
+from experiments.forge.plate_job import load, seat, ways2_says
 from experiments.forge.r5_turned import OUT as AT, UNITS as SIX
 from experiments.stay_alive import meals, starved
 
@@ -52,13 +52,8 @@ def main(sims=1000):
 
 def helps(x, today, wrong, blank, p) -> tuple:
     """The DRAFT rule of prereg/two_ways_seat.md. (1) a second way he taught himself helps: G over T and over N on the same number, N not shown over T. (2), asked only after (1): the choice adds, G over W."""
-    v = P.judge(x, today, blank, len(x), p)
-    if v["twin_over_today"]["eats"] or v["twin_over_today"]["lives"]:
-        return "control did not fail", False
-    if not v["says"].startswith(("EATS", "LIVES")):
-        return "no yes", False
-    w = P.over(x, wrong, p)
-    return "yes", bool(w["eats"] or w["lives"])
+    v = ways2_says(P.judge(x, today, blank, len(x), p), P.over(x, wrong, p))
+    return ("control did not fail" if v["says"].startswith("THE CONTROL") else "no yes" if v["his_choice"] == "NOT ASKED" else "yes"), v["his_choice"] == "ADDS"
 
 
 def draft(sims=1000):

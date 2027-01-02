@@ -1,6 +1,6 @@
 # His self-taught mover beside the SEAT'S learner: does a second way to walk help, and does his choice add to it? (J75's branch; seats: Fast/slow coupling, Learning core)
 
-**STATUS: DRAFT (JACK, 2027-01-02). Not built, not timed, not granted. A Director sitting rules on the question first.**
+**STATUS: DRAFT (JACK, 2027-01-02). Built and tested (page `ways2` of `experiments/forge/plate_job.py`), not timed, not granted. A Director sitting rules on the question first.**
 It replaces the five-arm page proposed in INBOX at 08:45Z, which could not have answered. Why is the next paragraph.
 
 **Why the five-arm page is not worth its seats** (`experiments/forge/mover_odds.py`; runs already read, drawn again 1,000 times; `/data/jack-logs/mover_odds/out.txt`).
@@ -21,7 +21,7 @@ The seat passes the mover's meals after about 100,000 decisions; until then it s
 **Prior** (PUBLISHED_PRIORS §41, §19). A goal-reacher driving .2 of the stretches beside a paid learner matched a full hierarchy on 3 of 4 ant tasks (1909.10618); a fair guide took an ant maze 15.7 → 81.5, a poor one 0 → 0 (2204.02372), and with full data a guide's gain can vanish. Nobody tested it with turned memories.
 **Forecast: G eats about 1.04 × the seat and starves .3–.7 ×.** In page `ways` the mover's own turns gave 4.28 meals per 1k and the seat makes 3.68, so a quarter of the turns buys 4 % in meals at most; the gain, if any, is in staying alive.
 
-**Arms** (all B + K1 + turned memories, `born_free=True`, 300,000 decisions, one seed's four arms in one kernel, the room J76 chooses; 17 new seeds, to be named at the stamp).
+**Arms** (all B + K1 + turned memories, `born_free=True`, 300,000 decisions, one seed's four arms in one kernel, the room J76 chooses; 17 new seeds 1961–1977, timing seed 1978).
 | arm | |
 |---|---|
 | **T** | the seat |
@@ -49,9 +49,18 @@ W over T is printed and refuses nothing here, because W is not the control of cl
 
 **Price, a guess:** page `ways`' cells took 4.6–4.9 h, four to a kernel: ≈ 5 h a kernel, ≈ 85 kernel-h at 17 seeds.
 
-**Owed before a stamp.**
-- **A clash in the code (read, not run):** `plate_job.cell` gives the turned memory through `_replay_kw`, and `two_ways.remembering` puts its own memory class in the same argument. Put together as they stand, his own class would be handed the turning's settings, which it does not know, and the cell should die at birth. One class must do both (it keeps the push that was MADE, and turns it on the draw), with a test that reads both off the learner that lived.
-- Arm N does not exist yet: `ChoiceWheel` with `Way(wrong=True)`. Page `ways`' old mode "false" also changed the rule for the target, so it is not N.
-- With the coin off, T number for number; a full-memory cell of each arm, whole; nets and scales kept (S53); the reader and its planted reads; the timing kernel.
+**What the dry lives add (read 01-02, `two_ways.md`).** On old B, the B that had shared the wheel got loose ALONE in 123 of 480 lives, with the wrongly choosing mover 102, with no company 40. So the mover may teach and not only carry.
+Most of that came with the wrong choice too, which is why W is not the control of claim 1. Turned memories may teach the same thing already (7.1 of 24, other seeds). Every kernel keeps the nets, so the same look can be asked of this page's B afterwards; its rule is to be written before the read.
+
+**Built (01-02), code `two_ways.PushedTurned`, mode "lame", page `ways2`.** The clash named in the first draft was real and is gone: one memory class holds the push that was MADE and turns it on the draw.
+**Tests** (`tests/test_ways2_page.py`, all pass, box):
+- one memory does both: planted rows, the drawn push is the given one and not the chosen one, and look, motion and push turn by one angle;
+- with the coin off, G is T number for number: memory, rewards, nets (5,600 decisions);
+- G, W and N each live 5,600 decisions on an exactly full memory, and G once more in one that forgot a third and redrew its nets: records whole, nets and scales kept (S53), the memory holds every push the world was given;
+- **N is lame:** its pushes lie along its goal by −.08 on average (0 = no idea where it goes), G's by .89, W's by .93. One life each, 5,600 decisions;
+- planted reads: both claims, W above T refuses nothing, N above T refuses the yes, records of another arm or learner are refused. The rule stands once, in `plate_job.ways2_says`; the odds above, drawn again through it, are the same to the last digit.
+
+**Owed before it flies:** the sitting's word on the question, the room (J76), the timing grant and its kernel. Limits set blind in the code: 9 h a kernel, 120 kernel-h (J75's branch). Not run: 300,000 decisions, a kernel.
+If J76 says yes, the room changes for all four arms alike: that is one line in `plate_job.look_of`, and a test.
 
 **END-FIT.** As `two_ways.md`: a fast path under a slow one, both his, both still learning.
