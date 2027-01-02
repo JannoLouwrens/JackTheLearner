@@ -11,8 +11,9 @@ Every arm: forge round 4's B + K1 in its room, born_free=True, 300,000 decisions
   page again = own_mark_again.md  page four's arms and rule on the seat's new learner, B + K1 + turned memories (ruling 303); the marks turn with his eye; seeds 1821-1837, so 17 units (ruling 317)
   page few   = few_senses.md  G all his senses (today) | N no ear, touch or motion from birth | W those three false | M motion, no ear or touch; the same learner; seeds 1841-1857, 17 units (again's price)
 Four: O is judged (over Z and F). S against Z, and O against S, are printed beside and decide nothing: S has no false twin on that page.
-    python -m experiments.lab_turned_learn submit pl-PAGE-UNIT PIN      UNIT = 1..20 (again, few: 1..17) | timing (that name, because every seat counter already counts it)
-    python -m experiments.forge.plate_job cell PAGE ARM SEED [DECISIONS] | timing PAGE | may PAGE | read PAGE | odds hold | odds predicts | odds ways | odds again
+  page sign  = sign_shown.md  page three's arms and rule on the seat's new learner (J76, ruling 318); seeds 1881-1892, so 12 units
+    python -m experiments.lab_turned_learn submit pl-PAGE-UNIT PIN      UNIT = 1..20 (again, few: 1..17; sign: 1..12) | timing (that name, because every seat counter already counts it)
+    python -m experiments.forge.plate_job cell PAGE ARM SEED [DECISIONS] | timing PAGE | may PAGE | read PAGE | odds hold | odds predicts | odds ways | odds again | odds few | odds sign
 """
 from __future__ import annotations
 
@@ -33,18 +34,20 @@ PAGES = {"three": dict(prereg="docs/research/prereg/ripe_look.md", arms=("D", "S
          "predicts": dict(prereg="docs/research/prereg/r6_predicts.md", arms=("P", "E", "B", "C"), judged=("P", "B", "E"), seeds=tuple(range(1781, 1801)), timing_seed=1801, timing_T=20_000),
          "ways": dict(prereg="docs/research/prereg/two_ways.md", arms=("S", "O", "F", "A"), judged=("O", "S", "F"), seeds=tuple(range(1761, 1781)), timing_seed=1810, timing_T=20_000),
          "again": dict(prereg="docs/research/prereg/own_mark_again.md", arms=("Z", "S", "O", "F"), judged=("O", "Z", "F"), seeds=tuple(range(1821, 1838)), timing_seed=1820, timing_T=20_000),
-         "few": dict(prereg="docs/research/prereg/few_senses.md", arms=("G", "N", "W", "M"), judged=("G", "N", "W"), seeds=tuple(range(1841, 1858)), timing_seed=1861, timing_T=20_000)}
+         "few": dict(prereg="docs/research/prereg/few_senses.md", arms=("G", "N", "W", "M"), judged=("G", "N", "W"), seeds=tuple(range(1841, 1858)), timing_seed=1861, timing_T=20_000),
+         "sign": dict(prereg="docs/research/prereg/sign_shown.md", arms=("D", "S", "X"), judged=("S", "D", "X"), seeds=tuple(range(1881, 1893)), timing_seed=1893, timing_T=20_000)}
 GIVEN = {"G": "all", "N": "none", "W": "false", "M": "motion"}  # page few: ear, touch and motion as they are, blank, false, or motion alone
-TURNED = ("again", "few")                                      # pages on the learning-rule seat of 01-01: B + K1 + turned memories
+TURNED = ("again", "few", "sign")                              # pages on the learning-rule seat of 01-01: B + K1 + turned memories
 WAYS, WAYS_TURN, WAYS_SHARE = {"O": "choice", "F": "shuffled", "A": "alone"}, 128, .25      # page ways (J75, ruling 312)
 LEARNER = {"C": "R4-C5"}                                       # page predicts: the charter's plain variation; every other arm is BRAIN
 HOLD = {"H": 4, "X": 64}                                       # page hold (J73): decisions one choice lasts; B chooses every decision. X = 64: ruling 306
 X_TIMED = 16                                                   # the timing cell flew X at 16 (pin 55188ef8), with the same updates a decision: its price stands (306)
 SIGN = {"S": "true", "X": "false"}                             # the world's look; every other arm lives in today's
+SIGNED = ("three", "four", "again", "sign")                    # the pages whose S and X mean that. Until 01-02 page hold's X (a push held 64) took the false sign by its letter: hold.md says so
 MARK = {"Z": "zero", "S": "zero", "O": "own", "F": "false"}    # pages four and again
 MARKED = ("four", "again")
 BRAIN, T, SEEDS = "R4-BK1", P.T, P.SEEDS
-LIMITS = {"ways": (9., 150.), "again": (9., 120.), "few": (9., 120.)}                                  # hours a kernel, kernel-hours the page: stamped before its price was known, so no unit flies unpriced or dearer
+LIMITS = {"ways": (9., 150.), "again": (9., 120.), "few": (9., 120.), "sign": (9., 90.)}                                  # hours a kernel, kernel-hours the page: stamped before its price was known, so no unit flies unpriced or dearer
 T_TIMING, SEED_TIMING = 30_000, 1720                           # a seed no page judges
 OUT = Path("/data/jack-logs/j71")
 CHUNK = 32                                                     # he learns every 32 decisions: a life ends on the next multiple
@@ -60,6 +63,10 @@ def seeds(page) -> tuple:
 
 def units(page) -> tuple:
     return tuple(range(1, len(seeds(page)) + 1))
+
+
+def look_of(page, arm):
+    return SIGN.get(arm) if page in SIGNED else None
 
 
 def plan(page, unit) -> dict:
@@ -91,6 +98,7 @@ def _outer():
         def __init__(self, env, half):
             super().__init__(env)
             self.half, self.n, self.looks, self.ready, self.shown = half, 0, [0, 0], [0, 0], [0, 0]
+            self.sign = np.zeros((2, 2, 2), int)               # by half: food-decisions [marked as eaten?][regrowing in truth?]
 
         FORWARD_SET = ("_pending_obs", "_truncated", "_died")
 
@@ -119,6 +127,8 @@ def _outer():
                 eaten = {f: d.t < look.until[f] for f in look.foods}
             hit = [(x, gid[int(g)]) for x, g in zip(w._row_dist, w._row_gid) if int(g) in gid and 0 <= x <= 8.0 and not eaten.get(gid[int(g)])]
             h = int(self.n >= self.half)
+            for f in je.floor_foods:
+                self.sign[h, int(bool(eaten.get(f))), int(d.t < d._respawn_at[f])] += 1
             self.shown[h] += bool(len(out[0]) > 122 and out[0][122:].any())
             if hit:
                 self.looks[h] += 1
@@ -134,10 +144,10 @@ def dress(own_make, page, arm, decisions, holder):
         raise Refused(f"no arm {arm!r} on page {page}")
 
     def make(seed, *a, room=None, **k):
-        more = dict(room or {}, born_free=True, **({"ripe_look": SIGN[arm]} if arm in SIGN and page != "ways" else {}))
+        more = dict(room or {}, born_free=True, **({"ripe_look": look_of(page, arm)} if look_of(page, arm) else {}))
         env = own_make(seed, *a, room=more, **k)
         je = env.unwrapped
-        if not je.born_free or je.ripe_look != (None if page == "ways" else SIGN.get(arm)):
+        if not je.born_free or je.ripe_look != look_of(page, arm):
             raise Refused("the world did not take the arm")
         if page in MARKED:
             from experiments.own_mark import OwnMark
@@ -207,6 +217,8 @@ def cell(page, arm, seed, decisions=T, keep=None) -> dict:
         r.update(two_ways=two.mode, turn=two.turn, turns=two.turns, late_turns=two.late, fed=two.fed, trips=two.me.trips, effort=two.me.effort.tolist())
     if page == "few":
         r["given"] = h["given"].record()
+    if page == "sign":
+        r["sign"] = dict(look=w.unwrapped.ripe_look, food_decisions=w.sign.tolist())
     if page in TURNED:                                         # read off the learner that lived, not off the page's name
         m = made[-1][0] if isinstance(made[-1], tuple) else made[-1]
         q = getattr(m, "replay_buffer", None)
@@ -327,7 +339,28 @@ def fault(r, page, arm, seed, decisions, hold=None):
         if r.get("turned") is not True or r.get("marks_turned") is not False or r.get("param_resets_done") != sum(m < decisions for m in range(50_000, decisions, 50_000)):
             return f"turned {r.get('turned')}, marks turned {r.get('marks_turned')}, {r.get('param_resets_done')} redraws"
         return not_given(r.get("given"), GIVEN[arm])
+    if page == "sign":
+        return sign_fault(r, arm, decisions)
     return None
+
+
+def sign_fault(r, arm, decisions):
+    if r.get("turned") is not True or r.get("marks_turned") is not False or r.get("param_resets_done") != sum(m < decisions for m in range(50_000, decisions, 50_000)):
+        return f"turned {r.get('turned')}, marks turned {r.get('marks_turned')}, {r.get('param_resets_done')} redraws"
+    s = r.get("sign") or {}
+    n = np.array(s.get("food_decisions") or np.zeros((2, 2, 2), int)).sum(0)
+    if s.get("look") != SIGN.get(arm) or not n.sum():
+        return f"look {s.get('look')}"
+    if {"D": n[1].any(), "S": n[0, 1] or n[1, 0], "X": False}[arm]:
+        return f"the sign shown is not arm {arm}'s: {n.tolist()}"
+    return None
+
+
+def signs(rows) -> dict:
+    """How much was marked and how true the marks were, over the late half: share of food-time marked, regrowing in truth, and regrowing among the marked and the unmarked."""
+    n = np.sum([r["sign"]["food_decisions"][1] for r in rows], 0).astype(float)
+    of = lambda a, b: round(float(a / b), 3) if b else None
+    return dict(marked=of(n[1].sum(), n.sum()), regrowing=of(n[:, 1].sum(), n.sum()), regrowing_if_marked=of(n[1, 1], n[1].sum()), regrowing_if_not=of(n[0, 1], n[0].sum()))
 
 
 def ways_fault(r, arm, decisions):
@@ -388,6 +421,8 @@ def judge(page, runs) -> dict:
         out["updates"] = {a: int(np.median([runs[a, s]["updates"] for s in seeds(page)])) for a in arms}
     if page == "predicts":
         out["latent"] = {a: {k: round(float(np.median([runs[a, s]["latent"][k] for s in seeds(page)])), 3) for k in ("directions", "miss_ratio")} for a in "PE"}
+    if page == "sign":
+        out["signs"] = {a: signs([runs[a, s] for s in seeds(page)]) for a in arms}
     if page == "few":
         out["beside"] = {f"{a}_over_{b}": P.over(n[a], n[b]) for a, b in (("N", "G"), ("M", "N"), ("G", "M"), ("M", "G"), ("N", "W"))}
     if page == "ways":
@@ -431,6 +466,9 @@ def ways_odds(sims=2000, sizes=(20, 16, 13)) -> list:
 AGAIN_TRUTHS = (((1, 1), (1, 1)), ((1.1, .9), (1, 1)), ((1.2, .8), (1, 1)), ((1.35, .66), (1, 1)), ((1.5, .5), (1, 1)), ((1.35, .66), (1.35, .66)))
 # page few: G's factors over N, then W's over N (false numbers can only cost, or do nothing)
 FEW_TRUTHS = (((1, 1), (1, 1)), ((1, 1), (.9, 1.1)), ((1.1, .9), (1, 1)), ((1.2, .8), (1, 1)), ((1.35, .66), (1, 1)), ((1.35, .66), (.9, 1.1)), ((.9, 1.1), (.9, 1.1)), ((.83, 1.25), (.83, 1.25)))
+
+# page sign: S's factors over D, then X's over D
+SIGN_TRUTHS = (((1, 1), (1, 1)), ((1.1, .9), (1, 1)), ((1.2, .8), (1, 1)), ((1.35, .66), (1, 1)), ((1.5, .5), (1, 1)), ((1.5, .5), (1.1, .9)), ((2, .3), (1, 1)), ((2, .3), (1.35, .66)), ((1.5, .5), (1.5, .5)), ((.8, 1.25), (1, 1)))
 
 
 def again_odds(sims=2000, n=len(SEEDS), truths=AGAIN_TRUTHS) -> list:
@@ -597,6 +635,8 @@ if __name__ == "__main__":
             again_odds(n=len(seeds("again")))
         elif a == ["odds", "few"]:                             # printed O = G over N, F = W over N
             again_odds(n=len(seeds("few")), truths=FEW_TRUTHS)
+        elif a == ["odds", "sign"]:                            # printed O = S over D, F = X over D
+            again_odds(n=len(seeds("sign")), truths=SIGN_TRUTHS)
         elif a[:1] == ["read"]:
             print(json.dumps(read(a[1]), indent=1))
         else:

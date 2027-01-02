@@ -94,5 +94,9 @@ The reader refused the page and named the twenty cells; no meal or life of H or 
 **Second flight = the branch "a cell not whole → its kernel once more":** all twenty kernels, all three arms, same seeds, rule and arms. B alone would cost about 25 kernel-h instead of 80, but would set B on other machines than H and X, and J72 has just read that machines matter; this page promised one kernel a seed.
 The ≤ 120 kernel-h limit is read as one flight's price (≈ 80). **The second flight is the one that is judged, whatever the first one's H and X hold.** A second loss of any cell → INBOX.
 
+**A fault in the control, found 01-02 before the read (J76's build; no cell opened).** At the flying pin `b7c6f8c9` `plate_job` gives the false sign to every arm called X on any page but `ways`. So this page's X lives held 64 AND in a room where wrong foods look eaten; H and B live in today's room, as written.
+What that touches: H against B, which carries the claim, is clean. X below B can no longer be laid to the long hold alone. X above B would still refuse a yes. A yes still needs H over X, and that bar may be easier or harder by what the false sign does to him, which J76 measures on the newer learner.
+Mended for pages launched from now on (`look_of`, with a test); the cells in the air are not changed, the rule is not moved. What X is worth to the verdict is the sitting's to say.
+
 ## RESULT
 (empty)

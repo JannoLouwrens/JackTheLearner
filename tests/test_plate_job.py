@@ -63,7 +63,7 @@ def lived(page, arm, seed=1720, n=700, blind=False):
     try:
         with tempfile.TemporaryDirectory(dir=TMP) as d:
             r = J.cell(page, arm, seed, n, keep=d)
-            assert sorted(os.listdir(d)) == [f"actor_{page}_{arm}_{seed}.npz"] * (page == "few") + [f"brain_{page}_{arm}_{seed}.zip"]
+            assert sorted(os.listdir(d)) == [f"actor_{page}_{arm}_{seed}.npz"] * (page in ("few", "sign")) + [f"brain_{page}_{arm}_{seed}.zip"]
         assert B.make_b is fake and B2.make_world is was[2], "the patches must be taken off again"
     finally:
         B.run_b, B.make_b, watch_b.snapshot = *was[:2], snap
@@ -126,10 +126,10 @@ def test_the_last_redraw_is_not_at_the_end():
 def test_plans():
     for p in J.PAGES:
         flat = [c for u in J.units(p) for c in J.plan(p, u)["cells"]]
-        assert len(flat) == len(set(flat)) == (17 if p in ("again", "few") else 20) * len(J.PAGES[p]["arms"]) and {s for _, s in flat} == set(dict(hold=range(1741, 1761), predicts=range(1781, 1801), ways=range(1761, 1781), again=range(1821, 1838), few=range(1841, 1858)).get(p, range(1721, 1741)))
+        assert len(flat) == len(set(flat)) == {"again": 17, "few": 17, "sign": 12}.get(p, 20) * len(J.PAGES[p]["arms"]) and {s for _, s in flat} == set(dict(hold=range(1741, 1761), predicts=range(1781, 1801), ways=range(1761, 1781), again=range(1821, 1838), few=range(1841, 1858), sign=range(1881, 1893)).get(p, range(1721, 1741)))
         assert all(len({s for _, s in J.plan(p, u)["cells"]}) == 1 for u in J.units(p))
         t = J.plan(p, "timing")
-        assert t["T"] == (20_000 if p in ("predicts", "ways", "again", "few") else 30_000) and not {s for _, s in t["cells"]} & set(range(1721, 1740)) and not {s for _, s in t["cells"]} & set(J.seeds(p))
+        assert t["T"] == (20_000 if p in ("predicts", "ways", "again", "few", "sign") else 30_000) and not {s for _, s in t["cells"]} & set(range(1721, 1740)) and not {s for _, s in t["cells"]} & set(J.seeds(p))
     refused(lambda: J.plan("four", 21), "no unit")
     refused(lambda: J.plan("again", 18), "no unit")                                       # ruling 317: seeds 1838-1840 are never flown
     refused(lambda: J.plan("five", 1), "no page")
@@ -299,7 +299,7 @@ def test_again_on_a_full_memory(page="again"):
             return seen[-1]
         return make
     try:
-        for a, n, marks in (*((a, T, None) for a in J.PAGES[page]["arms"]), ({"again": "O", "few": "W"}[page], 3_712, [5_300])):
+        for a, n, marks in (*((a, T, None) for a in J.PAGES[page]["arms"]), ({"again": "O", "few": "W", "sign": "X"}[page], 3_712, [5_300])):
             B.make_b = sized(n)
             if marks:
                 B2.arm_cfg = lambda x: dict(cfg(x), param_resets=marks)
@@ -314,7 +314,7 @@ def test_again_on_a_full_memory(page="again"):
             assert r["param_resets_done"] == bool(marks) and r["kept"] and r["turned"] and r["marks_turned"] == (page == "again")
             assert J.fault(dict(r, param_resets_done=0), page, a, seed, T) is None, J.fault(r, page, a, seed, T)
             J.number(r["lives"])
-            print("   ", a, r["decisions"], "decisions in a memory of", n, "|", m._n_updates, "updates | redraws", r["param_resets_done"], "|", r.get("given") or r["looks_with_a_mark"], flush=True)
+            print("   ", a, r["decisions"], "decisions in a memory of", n, "|", m._n_updates, "updates | redraws", r["param_resets_done"], "|", r.get("given") or r.get("sign") or r["looks_with_a_mark"], flush=True)
     finally:
         B.make_b, B2.arm_cfg = own, cfg
 
@@ -322,6 +322,68 @@ def test_again_on_a_full_memory(page="again"):
 def test_few_on_a_full_memory():
     """The same for page few (ruling 315's lesson): every arm, learning on, and W with a memory that forgot and nets redrawn once."""
     test_again_on_a_full_memory("few")
+
+
+def test_sign_on_a_full_memory():
+    test_again_on_a_full_memory("sign")
+
+
+def test_only_the_sign_pages_read_the_letters():
+    """Page hold's X is a push held 64, not the false sign (it flew with it: hold.md)."""
+    make = lambda p, a: J.dress(B2.make_world, p, a, 100, {})(3, food_floor_only=True, eye_frame="body", motor_frame="body", native_substep=True, paint="kind", eye="bins16").unwrapped.ripe_look
+    assert [make("hold", "X"), make("sign", "X"), make("sign", "S"), make("sign", "D"), make("three", "X"), make("again", "S")] == [None, "false", "true", None, "false", "true"]
+
+
+def test_signs_in_the_room():
+    """D, S and X as the learner gets them. The true sign is the truth at every food and decision; the false one marks as much food-time and says nothing of the truth."""
+    from experiments.lab_turned_learn import turn
+    from experiments.lab_turned import N
+    R = {a: lived("sign", a, n=12_000) for a in "DSX"}
+    assert (R["D"][1] == lived("three", "D", n=12_000)[1]).all(), "D is today's world, number for number"
+    for a in "DSX":
+        r = dict(R[a][0], rc=0, turned=True, marks_turned=False, param_resets_done=0)
+        assert [b for b in "DSX" if J.sign_fault(r, b, 12_000) is None] == [a]
+    s, x = (J.signs([dict(sign=dict(food_decisions=[[[0, 0], [0, 0]], np.sum(R[a][0]["sign"]["food_decisions"], 0).tolist()]))]) for a in "SX")
+    print("   true", s, "| false", x)
+    assert s["marked"] == s["regrowing"] and s["regrowing_if_marked"] == 1 and s["regrowing_if_not"] == 0
+    # the hand rule obeys the marks, so what it leaves alone is ready: the false marks may point the wrong way, never the right one
+    assert abs(x["marked"] / x["regrowing"] - 1) < .1 and x["regrowing_if_marked"] <= x["regrowing_if_not"] + .03, x
+    # a turned memory turns the sign with the eye: whatever stood at a bin stands k bins on, food and "obstacle" alike
+    o = R["S"][1][::40].astype(np.float32)
+    k = np.random.default_rng(0).integers(0, N, len(o))
+    t = turn(o, k)
+    for q in range(5):
+        for i in range(0, len(o), 7):
+            assert np.array_equal(t[i, q * N:(q + 1) * N], np.roll(o[i, q * N:(q + 1) * N], k[i]))
+    assert np.array_equal(t[:, 80:104], o[:, 80:104])
+
+
+def test_sign_page():
+    """Planted reads: a yes needs S over D and over X; a cell with another sign, or learned another way, is no cell; priced before it flies."""
+    import functools
+    keep, own = (J.OUT, Q.frozen), rec
+    shown = dict(D=[[600, 400], [0, 0]], S=[[600, 0], [0, 400]], X=[[360, 240], [240, 160]])
+    good = lambda a: dict(turned=True, marks_turned=False, param_resets_done=5, sign=dict(look=J.SIGN.get(a), food_decisions=[shown[a]] * 2))
+    try:
+        with tempfile.TemporaryDirectory(dir=TMP) as d:
+            globals()["rec"] = functools.wraps(own)(lambda page, a, *b, **k: dict(own(page, a, *b, **k), **good(a)))
+            Q.frozen = lambda t: True
+            says = lambda b: (plant(d, "sign", b), J.judge("sign", J.load("sign")))[1]
+            v = says({"S": (20, 2)})
+            assert v["says"] == "EATS MORE AND LIVES LONGER" and len(v["by_seed"]["S"]) == 12 and v["signs"]["X"]["marked"] == .4 and v["signs"]["S"]["regrowing_if_marked"] == 1
+            assert says({"S": (20, 2), "X": (20, 2)})["says"].startswith("HELPS, BUT NOT") and says({})["says"] == "NOT SHOWN" and says({"S": (4, 8)})["says"] == "THE SIGN COSTS HIM"
+            for bad, words in ((dict(turned=False), "redraws"), (dict(param_resets_done=6), "redraws"), (dict(sign=None), "look"), (dict(good("S")), "look true"),
+                               (dict(sign=dict(look=None, food_decisions=[shown["X"]] * 2)), "not arm D's")):
+                plant(d, "sign", {}, **bad)
+                refused(lambda: J.load("sign"), words)
+            refused(lambda: J.may("sign"), "not priced yet")
+            for hours, ok in ((7.5, True), (7.6, False)):                                  # 12 kernels: 90 and 91.2 kernel-hours against the cap of 90
+                wall = hours * 3600 * 15_000 / J.T
+                J.home("sign", "timing").write_text(json.dumps({"cells": {f"{a}|{s}": dict(own("sign", a, s, 20_000), **dict(good(a), param_resets_done=0), wall_s=wall) for a, s in J.plan("sign", "timing")["cells"]}}))
+                assert J.may("sign")["kernel_hours_the_page"] == 90.0 if ok else not refused(lambda: J.may("sign"), "too dear")
+    finally:
+        J.OUT, Q.frozen = keep
+        globals()["rec"] = own
 
 
 def test_hold_page():
