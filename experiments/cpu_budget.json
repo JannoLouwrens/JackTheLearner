@@ -4334,11 +4334,19 @@
         "detached:chain_e41m_10.log": 537.34,
         "detached:play_0.log": 413.87,
         "detached:reader.log": 33.97,
-        "detached:wait_1.log": 1901.33,
-        "detached:wait_2.log": 2104.82,
-        "detached:wait_3.log": 233.59
+        "detached:wait_1.log": 1910.94,
+        "detached:wait_2.log": 2121.74,
+        "detached:wait_3.log": 242.41
       },
-      "used_s": 5388.73
+      "used_s": 5424.08
+    },
+    "2027-01-02": {
+      "by_spec": {
+        "detached:wait_1.log": 93.48,
+        "detached:wait_2.log": 111.32,
+        "detached:wait_3.log": 83.91
+      },
+      "used_s": 288.71
     }
   },
   "last_child_s": {

@@ -1,7 +1,6 @@
 # A-EYE: does brain A do better because he sees? (paired seeing and blind lives on H; ORDERS J69)
 
-**STATUS: DRAFT 2026-12-26 (JACK worker; first written 12-23, J62). Nothing has flown. ORDERS J69 of 12-28 is the freeze: a
-worker stamps it as written from Sat 01-02 00:00Z.** No verdict on brains, no ledger row, no seat moves.
+**STATUS: FROZEN 2027-01-02 (ORDERS J69 of 12-28 is the freeze; stamped as written by a JACK worker before any life flew; drafted 12-26).** No verdict on brains, no ledger row, no seat moves.
 
 Plan: part His brain (A), stage 2, step 4. Serves M3; philosophy 3 and 4.
 Redone 12-26, before any life flew: the unit, the seeds, the venue, the rule (both counts, ruling 273), the odds, the reader. The old text is in git (`7de0cb20`).
@@ -90,7 +89,13 @@ Anything about another eye or room, 1M decisions, or A against B; *how* he uses 
 
 `tests/test_a_eye.py`, `tests/test_a_v7.py` (jack-std): the jobs equal the flown `h2` and `hz` jobs but for name, seed and cut; the command line names the right life; no room is shared; every line
 is reached; lost and misfiled lives do not count; half time is not opened; it reads once; it fails when the eye is worth nothing. Eleven planted faults all go red.
-Not shown: a run at the frozen pin.
+Added at the stamp, 01-02, before any life flew; no rule, seed or arm moved:
+- The box (CPU, compile off, 800 decisions, nothing learned yet): both lives run to the end of the job at this code and write their life logs.
+- 1,500 random pushes in each world, at the code the last A life flew on (`f2ab5559`) and at today's: the same inputs and pay to the last bit. The blind one differs in exactly
+  256 inputs, all of them 0. (Ten of the 298 inputs were 0 in both worlds throughout; I did not look up which.)
+- These jobs keep no brain (`checkpoint.save_last=False`, as every A pilot): after the read only the lives can be asked.
+
+Not shown: a life at full length at the frozen pin; the first one home shows it, and a life that is not whole stops the rest.
 
 ## RESULT
 
