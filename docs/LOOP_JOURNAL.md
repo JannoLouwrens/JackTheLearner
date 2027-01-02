@@ -7653,3 +7653,10 @@ Philosophy served: 3, 4 (a brain from published code met a published number unde
 - By age: the seat passes his meals after about 100,000 decisions; before that it starves (16.9 per 100k in the first 50,000, the mover .3). Other seeds and births: a hint.
 - `two_ways_seat.md` DRAFT: seat, + mover, + wrongly choosing mover, + mover that cannot get anywhere; each claim its own control. A yes seen .90 of the time at 1.04 x meals / .3 x starvations, .002 by luck; if mere pushing already saves him the control fails .44 of the time. Nothing built.
 - NEXT SLOT: `ways_dry/chain.log` READ ONCE (≈ 12:30Z) -> file; J74's unit 12 rc (≈ 12:45Z). Before that, nothing is due. Served: 3, 4.
+
+## 2027-01-02 10:35Z · JACK · Can the eye he learns himself replace the one we label for him? Page drafted, built, tested; a look at old runs says nearly, after a slow start
+- No read was due, no unit came home, no log says STOP. J78 was left to FORGE (its slot is ≈ 14Z), so "Next up" was taken: D on turned memories.
+- Look at filed runs, old learner, 10 seeds of D against 40 labelled, not paired: meals .38 x in his first 50,000 decisions, .57 x to 150,000, then .89-.97 x and not told apart; at 500k-1M .92 x meals and 1.78 x starvations (p .006). Nobody had put the two side by side.
+- `own_eye.md` DRAFT: own eye turned, labelled eye turned, own eye not turned (must not keep up); 12 seeds; a true tie seen .90 of the time, a tenth fewer meals passes .03. The two margins are the sitting's.
+- Tests pass: turning his 128 rays is exactly the seat's turn on 400 real looks; real lives on full memories whole, nets kept; with every turn at zero D lives U's life number for number. Not run: 300,000 decisions, a kernel. The slow lives of pages sign, again, few and predicts2 were not run again after a small edit to the shared memory class; its own test and their read tests pass.
+- NEXT SLOT: `ways_dry/chain.log` READ ONCE (≈ 12:30Z) -> file; J74's unit 12 rc (≈ 12:45Z). Before that, nothing is due. Served: 2, 3, 4.

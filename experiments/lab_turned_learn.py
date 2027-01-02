@@ -39,12 +39,16 @@ def turn(o, k, marks=False):
 
 
 class TurnedReplay(ReplayBuffer):
-    """SB3's buffer; only what a draw hands over is turned. SB3's own random stream is left as it is."""
+    """SB3's buffer; only what a draw hands over is turned. SB3's own random stream is left as it is. Another eye: another SIZE and look() (own_eye.TurnedRays)."""
+    SIZE = 122
 
     def __init__(self, *a, turn_seed=0, push=True, still=False, marks=False, **k):
         super().__init__(*a, **k)
-        assert self.n_envs == 1 and not self.optimize_memory_usage and self.obs_shape == ((138,) if marks else (122,)), "this body, this eye"
+        assert self.n_envs == 1 and not self.optimize_memory_usage and self.obs_shape == (self.SIZE + 16 * marks,), "this body, this eye"
         self.turns, self.push, self.still, self.marks = np.random.default_rng([turn_seed, 1226]), push, still, marks
+
+    def look(self, o, k):
+        return turn(o, k, self.marks)
 
     def _get_samples(self, batch_inds, env=None):
         np.random.randint(0, high=self.n_envs, size=(len(batch_inds),))          # SB3 draws the env here: same stream
@@ -53,8 +57,8 @@ class TurnedReplay(ReplayBuffer):
         if self.push:
             act[:, P] = np.clip(spin(act[:, P], k), -1, 1)                        # a corner push loses its overhang, as his world clips it
         done = self.dones[batch_inds, 0] * (1 - self.timeouts[batch_inds, 0])
-        data = (self._normalize_obs(turn(self.observations[batch_inds, 0], k, self.marks), env), act,
-                self._normalize_obs(turn(self.next_observations[batch_inds, 0], k, self.marks), env), done.reshape(-1, 1),
+        data = (self._normalize_obs(self.look(self.observations[batch_inds, 0], k), env), act,
+                self._normalize_obs(self.look(self.next_observations[batch_inds, 0], k), env), done.reshape(-1, 1),
                 self._normalize_reward(self.rewards[batch_inds, 0].reshape(-1, 1), env))
         return ReplayBufferSamples(*map(self.to_torch, data))
 

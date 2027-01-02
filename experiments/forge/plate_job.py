@@ -12,8 +12,9 @@ Every arm: forge round 4's B + K1 in its room, born_free=True, 300,000 decisions
   page again = own_mark_again.md  page four's arms and rule on the seat's new learner, B + K1 + turned memories (ruling 303); the marks turn with his eye; seeds 1821-1837, so 17 units (ruling 317)
   page few   = few_senses.md  G all his senses (today) | N no ear, touch or motion from birth | W those three false | M motion, no ear or touch; the same learner; seeds 1841-1857, 17 units (again's price)
 Four: O is judged (over Z and F). S against Z, and O against S, are printed beside and decide nothing: S has no false twin on that page.
+  page eyes  = own_eye.md     D the eye he learns wholly by himself, memories turned | B the labelled eye, the seat | U D's eye, memories not turned, which must not keep up; seeds 1941-1952, 12 units (experiments/own_eye.py)
   page sign  = sign_shown.md  page three's arms and rule on the seat's new learner (J76, ruling 318); seeds 1881-1892, so 12 units
-    python -m experiments.lab_turned_learn submit pl-PAGE-UNIT PIN      UNIT = 1..20 (again, few, predicts2: 1..17; sign: 1..12) | timing (that name, because every seat counter already counts it)
+    python -m experiments.lab_turned_learn submit pl-PAGE-UNIT PIN      UNIT = 1..20 (again, few, predicts2: 1..17; sign, eyes: 1..12) | timing (that name, because every seat counter already counts it)
     python -m experiments.forge.plate_job cell PAGE ARM SEED [DECISIONS] | timing PAGE | may PAGE | read PAGE | odds hold | odds predicts | odds ways | odds again | odds few | odds sign | odds predicts2
 """
 from __future__ import annotations
@@ -37,10 +38,12 @@ PAGES = {"three": dict(prereg="docs/research/prereg/ripe_look.md", arms=("D", "S
          "ways": dict(prereg="docs/research/prereg/two_ways.md", arms=("S", "O", "F", "A"), judged=("O", "S", "F"), seeds=tuple(range(1761, 1781)), timing_seed=1810, timing_T=20_000),
          "again": dict(prereg="docs/research/prereg/own_mark_again.md", arms=("Z", "S", "O", "F"), judged=("O", "Z", "F"), seeds=tuple(range(1821, 1838)), timing_seed=1820, timing_T=20_000),
          "few": dict(prereg="docs/research/prereg/few_senses.md", arms=("G", "N", "W", "M"), judged=("G", "N", "W"), seeds=tuple(range(1841, 1858)), timing_seed=1861, timing_T=20_000),
-         "sign": dict(prereg="docs/research/prereg/sign_shown.md", arms=("D", "S", "X"), judged=("S", "D", "X"), seeds=tuple(range(1881, 1893)), timing_seed=1893, timing_T=20_000)}
+         "sign": dict(prereg="docs/research/prereg/sign_shown.md", arms=("D", "S", "X"), judged=("S", "D", "X"), seeds=tuple(range(1881, 1893)), timing_seed=1893, timing_T=20_000),
+         "eyes": dict(prereg="docs/research/prereg/own_eye.md", arms=("D", "B", "U"), judged=("D", "B", "U"), seeds=tuple(range(1941, 1953)), timing_seed=1953, timing_T=20_000)}
 GIVEN = {"G": "all", "N": "none", "W": "false", "M": "motion"}  # page few: ear, touch and motion as they are, blank, false, or motion alone
 PREDICTS = ("predicts", "predicts2")
-TURNED = ("again", "few", "sign", "predicts2")                              # pages on the learning-rule seat of 01-01: B + K1 + turned memories
+TURNED = ("again", "few", "sign", "predicts2", "eyes")                              # pages on the learning-rule seat of 01-01: B + K1 + turned memories
+OWN_EYE, UNTURNED = {"eyes": ("D", "U")}, {"eyes": ("U",)}      # page eyes: who sees by the eye he learns himself, whose memories stay as lived
 WAYS, WAYS_TURN, WAYS_SHARE = {"O": "choice", "F": "shuffled", "A": "alone"}, 128, .25      # page ways (J75, ruling 312)
 LEARNER = {"C": "R4-C5"}                                       # page predicts: the charter's plain variation; every other arm is BRAIN
 HOLD = {"H": 4, "X": 64}                                       # page hold (J73): decisions one choice lasts; B chooses every decision. X = 64: ruling 306
@@ -50,7 +53,7 @@ SIGNED = ("three", "four", "again", "sign")                    # the pages whose
 MARK = {"Z": "zero", "S": "zero", "O": "own", "F": "false"}    # pages four and again
 MARKED = ("four", "again")
 BRAIN, T, SEEDS = "R4-BK1", P.T, P.SEEDS
-LIMITS = {"ways": (9., 150.), "again": (9., 120.), "few": (9., 120.), "sign": (9., 90.), "predicts2": (9., 140.)}                                  # hours a kernel, kernel-hours the page: stamped before its price was known, so no unit flies unpriced or dearer
+LIMITS = {"ways": (9., 150.), "again": (9., 120.), "few": (9., 120.), "sign": (9., 90.), "predicts2": (9., 140.), "eyes": (9., 108.)}                                  # hours a kernel, kernel-hours the page: stamped before its price was known, so no unit flies unpriced or dearer
 T_TIMING, SEED_TIMING = 30_000, 1720                           # a seed no page judges
 OUT = Path("/data/jack-logs/j71")
 CHUNK = 32                                                     # he learns every 32 decisions: a life ends on the next multiple
@@ -70,6 +73,14 @@ def units(page) -> tuple:
 
 def look_of(page, arm):
     return SIGN.get(arm) if page in SIGNED else None
+
+
+def own_eye(page, arm) -> bool:
+    return arm in OWN_EYE.get(page, ())
+
+
+def turns(page, arm) -> bool:
+    return page in TURNED and arm not in UNTURNED.get(page, ())
 
 
 def plan(page, unit) -> dict:
@@ -211,15 +222,20 @@ def cell(page, arm, seed, decisions=T, keep=None) -> dict:
             b.run_b = TW.run_alone
         else:
             make_b = TW.remembering(own_b)
-    if page in TURNED:
-        from experiments.lab_turned_learn import TurnedReplay
-        b._replay_kw = lambda name, size, s: {"replay_buffer_class": TurnedReplay, "replay_buffer_kwargs": {"turn_seed": int(s), "marks": page in MARKED}}
+    if turns(page, arm):
+        from experiments.lab_turned_learn import TurnedReplay as Memory
+        if own_eye(page, arm):
+            from experiments.own_eye import TurnedRays as Memory
+        b._replay_kw = lambda name, size, s: {"replay_buffer_class": Memory, "replay_buffer_kwargs": {"turn_seed": int(s), "marks": page in MARKED}}
 
     def catch(*a, **k):
         made.append(make_b(*a, **k))
         return made[-1]
     b2.make_world, b.make_b = dress(own_make, page, arm, decisions, h), catch
-    b2.arm_cfg = lambda a: dict(own_cfg(a), param_resets=redraws(own_cfg(a)["param_resets"], decisions))
+    eye = {}
+    if own_eye(page, arm):
+        from experiments.own_eye import EYE as eye
+    b2.arm_cfg = lambda a: {**own_cfg(a), "param_resets": redraws(own_cfg(a)["param_resets"], decisions), **eye}
     try:
         r = b2.run_pilot_cell(LEARNER.get(arm, BRAIN) if page in PREDICTS else BRAIN, seed, R["food_floor_only"], T=decisions, eye_frame=R["eye_frame"], motor_frame=R["motor_frame"], native_substep=R["native_substep"])
     finally:
@@ -244,6 +260,8 @@ def cell(page, arm, seed, decisions=T, keep=None) -> dict:
         m = made[-1][0] if isinstance(made[-1], tuple) else made[-1]
         q = getattr(m, "replay_buffer", None)
         r.update(turned=bool(getattr(q, "push", False) and not getattr(q, "still", True)), marks_turned=bool(getattr(q, "marks", False)))
+        if page in OWN_EYE:
+            r["ray_decoder"] = "front" in m.policy.actor_state.params["params"] and "front" in m.policy.qf_state.params["params"]
     if keep:
         r["kept"] = keep_brain(keep, f"{page}_{arm}_{seed}", made[-1][0] if isinstance(made[-1], tuple) else made[-1]) if made else True
         if page == "ways" and arm in WAYS:
@@ -335,7 +353,7 @@ def fault(r, page, arm, seed, decisions, hold=None):
     whole = decisions <= (r.get("decisions") or 0) < decisions + max(CHUNK, hold) if page == "hold" and arm in HOLD else r.get("decisions") == due(decisions)
     if not whole or not r.get("lives"):
         return f"{r.get('decisions')} decisions of {due(decisions)}"
-    if r.get("senses") != (138 if page in MARKED else 122):
+    if r.get("senses") != (138 if page in MARKED else 1194 if own_eye(page, arm) else 122):
         return f"{r.get('senses')} senses"
     if page == "hold" and (r.get("hold") != hold or sum(x["decisions"] for x in r["lives"]) != r["decisions"] or "gap" not in r
                            or r.get("param_resets_done") != sum(m < decisions for m in range(50_000, decisions, 50_000))):
@@ -357,6 +375,10 @@ def fault(r, page, arm, seed, decisions, hold=None):
         return not_given(r.get("given"), GIVEN[arm])
     if page == "sign":
         return sign_fault(r, arm, decisions)
+    if page in OWN_EYE:
+        got = tuple(r.get(k) for k in ("turned", "marks_turned", "ray_decoder", "eye", "paint", "param_resets_done"))
+        want = (turns(page, arm), False, own_eye(page, arm), *(("row128", "namebits") if own_eye(page, arm) else ("bins16", "kind")), sum(m < decisions for m in range(50_000, decisions, 50_000)))
+        return None if got == want else f"turned, marks, ray decoder, eye, paint, redraws: {got}, not {want}"
     return None
 
 
@@ -426,6 +448,9 @@ def judge(page, runs) -> dict:
         v = ways_says(v)
     if page == "few":
         v = few_says(v)
+    if page == "eyes":                                         # a rule of its own: as good as, not better than
+        from experiments.own_eye import says
+        v = says(n["D"], n["B"], n["U"])
     share = lambda a: (lambda k, m: round(k / m, 3) if m else None)(*(sum(runs[a, s][q][1] for s in seeds(page)) for q in ("nearest_feeds", "looks_with_food")))
     out = dict(judged=g, today=today, twin=twin, **v, mean={a: n[a].mean(0).round(3).tolist() for a in arms}, by_seed={a: n[a].round(3).tolist() for a in arms},
                nearest_that_looks_like_food_feeds={a: share(a) for a in arms})
